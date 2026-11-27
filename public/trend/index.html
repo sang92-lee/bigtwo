@@ -222,7 +222,7 @@ function draw(cv,q,o={}){
     const w=Math.max(1,cw*0.7);c.fillRect(x(i)-w/2,y(Math.max(b[0],b[3])),w,Math.max(1,Math.abs(y(b[0])-y(b[3]))))}
   if(o.mark22){c.strokeStyle=css('--ink');c.lineWidth=2;[L-22,L].forEach(i=>{c.beginPath();c.arc(x(i),y(q.ma[2][i]),6,0,7);c.stroke()})}
   if(o.consLabels){c.fillStyle=css('--ink');c.font='bold 11px IBM Plex Mono, monospace';q.cons.forEach(([a,b,d])=>c.fillText('-'+Math.round(d*100)+'%',x(b)-12,y(q.bars[b][2])+14))}
-  const p0=Math.max(s,(q.cons[0]||[L-60])[0]);
+  const p0=Math.max(s,o.pivotFrom??(q.cons[0]||[L-60])[0]);
   if(o.pivot){c.strokeStyle=css('--hl');c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x(p0),y(q.pivot));c.lineTo(x(end)+cw,y(q.pivot));c.stroke();c.setLineDash([]);tags.push({v:q.pivot,t:'피벗',col:'--hl',dark:true})}
   if(o.entry){c.fillStyle=css('--ink');c.beginPath();c.moveTo(x(L),y(q.bars[L][2])+6);c.lineTo(x(L)-5,y(q.bars[L][2])+14);c.lineTo(x(L)+5,y(q.bars[L][2])+14);c.fill();c.font='11px IBM Plex Sans KR, sans-serif';c.fillText('산 날',x(L)-14,y(q.bars[L][2])+26)}
   (o.lines||[]).forEach(([v,t,col])=>{const yy=y(v);c.strokeStyle=css(col);c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x(Math.max(s,L-90)),yy);c.lineTo(x(end)+cw,yy);c.stroke();c.setLineDash([]);tags.push({v,t,col})});
@@ -989,7 +989,7 @@ async function watch(V){
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'피벗·발표일 바꾸기',onclick:()=>{f.s.value=h.s;f.pivot.value=h.pivot||'';f.earn.value=h.earn||'';f.why.value=h.why||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.pivot.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveW(loadW().filter(x=>x.s!==h.s));watch(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
           el('p',{class:'sub',style:'margin:0',text:'규칙 신호를 보여주는 점검표예요. 사고팔지는 해기가 정해요.'})],
-        draw:()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop})}}
+        draw:()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop,...(r.cons.length?{pivotFrom:r.cons[r.cons.length-1][0],marks:[[r.cons[r.cons.length-1][0],'마지막 조임 고점']]}:{})})}}
     catch(e){return{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}}}))).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s));
   load.replaceWith(compactList('watch',items,['전체','필수 다 맞음','돌파·코앞','기다림','늦음·깨짐']));
 }
