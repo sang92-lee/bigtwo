@@ -789,7 +789,7 @@ async function quote(s){if(QC[s])return QC[s];const r=await fetch('/api/chart?s=
   const w0=L-251,hiI=w0+B.slice(w0).reduce((m,b,k,a)=>b[1]>a[m][1]?k:m,0),loI=w0+B.slice(w0).reduce((m,b,k,a)=>b[2]<a[m][2]?k:m,0);
   const q={s,name:d.name,bars:B,T,ma,look:L,cons:[],pivot:Math.max(...B.slice(L-60,L).map(b=>b[1])),hi52:[hiI,B[hiI][1]],lo52:[loI,B[loI][2]],price:B[L][3]};
   const c=B[L][3],m50=ma[0][L],m150=ma[1][L],m200=ma[2][L];q.tp=[c>m150&&c>m200,m150>m200,m200>ma[2][L-22],m50>m150&&m50>m200,c>m50,c>=1.3*q.lo52[1],c>=0.75*q.hi52[1]];
-  let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];q.vr=B[L][4]/(sm/50);q.earn=d.earn||null;q.dist=c/q.pivot-1;q.date=new Date(T[L]*1000).toISOString().slice(0,10);QC[s]=q;return q}
+  let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];q.vr=B[L][4]/(sm/50);q.earn=d.earn||null;q.earnEst=!!d.earnEst;q.dist=c/q.pivot-1;q.date=new Date(T[L]*1000).toISOString().slice(0,10);QC[s]=q;return q}
 const usd=v=>'$'+Math.round(v).toLocaleString();
 async function paper(V){
   const PP=loadPP();V.replaceChildren();
@@ -907,7 +907,7 @@ function watchCheck(h,q,spy,F){
   let dry=0;for(let k=L-10;k<L;k++)dry+=B[k][4];dry=dry/10/va;
   const stop=last?B[last[1]][2]:baseLo,risk=1-stop/Math.max(c,pivot);
   const shrink=C.length>=2&&C.every((x,k)=>!k||x[2]<=C[k-1][2]*1.05||x[2]<=C[k-1][2]+0.015);
-  const ER=h.earn||q.earn,etag=h.earn?'':' · 자동, 예정일',ed=ER?Math.round((new Date(ER)-new Date(q.date))/864e5):null;
+  const ER=h.earn||q.earn,etag=h.earn?'':q.earnEst?' · 추정: 지난 발표+3개월':' · 자동, 예정일',ed=ER?Math.round((new Date(ER)-new Date(q.date))/864e5):null;
   const rsd=spy?rsScore(q)-rsScore(spy):null;
   const pv=`피벗 $${pivot.toFixed(2)}`+(h.pivot?' (내가 정한 값)':' (마지막 조임의 고점)');
   // ---- 필수: one ✗ and the book says no ----

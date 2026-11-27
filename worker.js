@@ -22,7 +22,15 @@ export default {
         const m = e.ok && ((await e.json()).data?.reportText || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
         if (m) earn = `${m[3]}-${m[1]}-${m[2]}`; else earnWhy = 'nasdaq ' + e.status;
       } catch (err) { earnWhy = String(err).slice(0, 60); }
-      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: res0.meta.regularMarketPrice, earn, earnWhy, bars});
+      // no expected date yet: estimate from the last report + 91 days (marked as an estimate)
+      let earnEst = false;
+      if (!earn) try {
+        const e2 = await fetch(`https://api.nasdaq.com/api/company/${encodeURIComponent(s)}/earnings-surprise`, {headers: {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}, cf: {cacheTtl: 21600}});
+        const row = e2.ok && (await e2.json()).data?.earningsSurpriseTable?.rows?.[0];
+        const m2 = row && String(row.dateReported || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+        if (m2) { const d0 = new Date(`${m2[3]}-${m2[1]}-${m2[2]}T00:00:00Z`); d0.setUTCDate(d0.getUTCDate() + 91); earn = d0.toISOString().slice(0, 10); earnEst = true; }
+      } catch (err) {}
+      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: res0.meta.regularMarketPrice, earn, earnEst, earnWhy, bars});
       out.headers.set('Cache-Control', 'public, max-age=600');
       ctx.waitUntil(cache.put(key, out.clone()));
       return out;
