@@ -15,7 +15,14 @@ export default {
       const q = res0.indicators.quote[0], t = res0.timestamp || [], bars = [];
       for (let i = 0; i < t.length; i++) { if (q.close[i] == null || q.open[i] == null) continue;
         bars.push([t[i], +q.open[i].toFixed(4), +q.high[i].toFixed(4), +q.low[i].toFixed(4), +q.close[i].toFixed(4), q.volume[i] || 0]); }
-      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: res0.meta.regularMarketPrice, bars});
+      // next earnings date (Nasdaq, "expected" date); null when unknown
+      let earn = null;
+      try {
+        const e = await fetch(`https://api.nasdaq.com/api/analyst/${encodeURIComponent(s)}/earnings-date`, {headers: {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}, cf: {cacheTtl: 21600}});
+        const m = e.ok && ((await e.json()).data?.reportText || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+        if (m) earn = `${m[3]}-${m[1]}-${m[2]}`;
+      } catch (err) {}
+      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: res0.meta.regularMarketPrice, earn, bars});
       out.headers.set('Cache-Control', 'public, max-age=600');
       ctx.waitUntil(cache.put(key, out.clone()));
       return out;

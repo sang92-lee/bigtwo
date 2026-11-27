@@ -774,7 +774,7 @@ async function quote(s){if(QC[s])return QC[s];const r=await fetch('/api/chart?s=
   const w0=L-251,hiI=w0+B.slice(w0).reduce((m,b,k,a)=>b[1]>a[m][1]?k:m,0),loI=w0+B.slice(w0).reduce((m,b,k,a)=>b[2]<a[m][2]?k:m,0);
   const q={s,name:d.name,bars:B,T,ma,look:L,cons:[],pivot:Math.max(...B.slice(L-60,L).map(b=>b[1])),hi52:[hiI,B[hiI][1]],lo52:[loI,B[loI][2]],price:B[L][3]};
   const c=B[L][3],m50=ma[0][L],m150=ma[1][L],m200=ma[2][L];q.tp=[c>m150&&c>m200,m150>m200,m200>ma[2][L-22],m50>m150&&m50>m200,c>m50,c>=1.3*q.lo52[1],c>=0.75*q.hi52[1]];
-  let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];q.vr=B[L][4]/(sm/50);q.dist=c/q.pivot-1;q.date=new Date(T[L]*1000).toISOString().slice(0,10);QC[s]=q;return q}
+  let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];q.vr=B[L][4]/(sm/50);q.earn=d.earn||null;q.dist=c/q.pivot-1;q.date=new Date(T[L]*1000).toISOString().slice(0,10);QC[s]=q;return q}
 const usd=v=>'$'+Math.round(v).toLocaleString();
 async function paper(V){
   const PP=loadPP();V.replaceChildren();
@@ -919,7 +919,7 @@ function watchCheck(h,q){
   let dry=0;for(let k=L-10;k<L;k++)dry+=B[k][4];dry=dry/10/va;
   const stop=last?B[last[1]][2]:baseLo,risk=1-stop/Math.max(c,pivot);
   const shrink=C.length>=2&&C.every((x,k)=>!k||x[2]<=C[k-1][2]*1.05);
-  const ed=h.earn?Math.round((new Date(h.earn)-new Date(q.date))/864e5):null;
+  const ER=h.earn||q.earn,etag=h.earn?'':' · 자동, 예정일',ed=ER?Math.round((new Date(ER)-new Date(q.date))/864e5):null;
   // checks
   out.push([n===7?'ok':n>=5?'meh':'bad','추세 템플릿',`${n}/7`+(n<7?`\n빠진 것: ${q.tp.map((v,k)=>v?null:TPn[k]).filter(Boolean).slice(0,3).join(', ')}`:'\n2단계(오르는 시기) 모양이에요.')]);
   if(!C.length)out.push(['meh','베이스','최근 고점에서 5% 넘게 흔들린 적이 없어요.\n신고가 근처를 달리는 중이라, 쉬어가는 박스가 생길 때까지 기다리는 자리예요.']);
@@ -942,9 +942,9 @@ function watchCheck(h,q){
     :`${pv}까지 ${Math.round(-dist*1000)/10}% 남았어요.\n넘는 날 거래량이 평소보다 크게(1.4배 이상) 터지는지 봐요.`;
   out.push([tone,'피벗과 거리',dtxt]);
   out.push([risk<=0.08?'ok':risk<=0.1?'meh':'bad','손절 거리',`손절 후보 $${stop.toFixed(2)} (마지막 흔들림의 저점)\n피벗에서 사면 ${pct(-risk)}예요.`+(risk>0.1?' 책 기준(10%)보다 넓어서, 박스가 더 조여지길 기다리는 게 책 방식이에요.':'')]);
-  if(ed!=null&&ed>=0&&ed<=14){out.push(['meh','실적 발표',`${ed}일 뒤(${h.earn}) 발표예요.\n책은 발표 직전엔 새로 사지 않고 기다려요.`]);if(tone==='ok'){st='발표 대기';tone='meh'}}
-  else if(ed!=null&&ed>14)out.push(['ok','실적 발표',`${ed}일 뒤(${h.earn})라 여유가 있어요.`]);
-  else out.push(['meh','실적 발표','발표일을 넣어두면 코앞일 때 알려줘요.']);
+  if(ed!=null&&ed>=0&&ed<=14){out.push(['meh','실적 발표',`${ed}일 뒤(${ER}${etag}) 발표예요.\n책은 발표 직전엔 새로 사지 않고 기다려요.`]);if(tone==='ok'){st='발표 대기';tone='meh'}}
+  else if(ed!=null&&ed>14)out.push(['ok','실적 발표',`${ed}일 뒤(${ER}${etag})라 여유가 있어요.`]);
+  else out.push(['meh','실적 발표','다음 발표일을 못 찾았어요.\n회사 공지에서 확인해 넣어두면 코앞일 때 알려줘요.']);
   const word={'타점 범위':'책 조건이 다 맞는 자리예요. 이제 해기가 판단할 차례예요.','돌파 확인 필요':'피벗은 넘었는데, 거래량이나 템플릿이 아직 확인이 안 됐어요.','피벗 코앞':'피벗 바로 아래예요. 넘는 날 거래량을 지켜봐요.','기다림':(last&&last[2]>0.12?'박스가 아직 덜 조여졌어요. 흔들림이 10% 안쪽으로 작아지길 기다리는 중이에요.':'아직 피벗 아래예요. 박스가 조여지길 기다리는 중이에요.'),'늦음':'첫 타점은 지났어요. 다음 박스(새 피벗)를 기다리는 자리예요.','조건 깨짐':'추세 조건이 많이 빠졌어요. 목록에서 뺄지 다시 봐요.','발표 대기':'조건은 맞지만 실적 발표가 코앞이에요.'}[st];
   return{out,st,tone,word,pivot,stop,cons:C,dist}
 }
@@ -964,7 +964,7 @@ async function watch(V){
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
       const old=loadW().find(x=>x.s===s);const M2=loadW().filter(x=>x.s!==s);
       M2.push({s,pivot:f.pivot.value?+f.pivot.value:null,earn:f.earn.value||null,why:f.why.value.trim(),added:old?.added||new Date().toISOString().slice(0,10)});saveW(M2);watch(V)}},
-    [el('h2',{text:'기다릴 종목 넣기'}),f.s,f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (선택)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg]);
+    [el('h2',{text:'기다릴 종목 넣기'}),f.s,f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (비우면 자동으로 찾아요)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg]);
   V.append(form);
   if(!M.length){list.append(el('div',{class:'card sub',text:'아직 기다리는 종목이 없어요.\n일지에서 "회사는 좋은데 차트가 아직"인 종목을 넣어보세요.'}));return}
   try{await quote(M[0].s)}catch(e){list.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'기다림 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
@@ -982,7 +982,7 @@ async function watch(V){
         el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'피벗·발표일 바꾸기',onclick:()=>{f.s.value=h.s;f.pivot.value=h.pivot||'';f.earn.value=h.earn||'';f.why.value=h.why||'';f.pivot.focus();form.scrollIntoView({behavior:'smooth',block:'center'})}}),
           el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveW(loadW().filter(x=>x.s!==h.s));watch(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
         el('p',{class:'sub',style:'margin:0',text:'규칙 신호를 보여주는 점검표예요. 사고팔지는 해기가 정해요.'}));
-      requestAnimationFrame(()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,consLabels:true,pivot:true,stopPx:r.stop}))}
+      requestAnimationFrame(()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop}))}
     catch(e){card.dataset.o=9;card.replaceChildren(el('b',{text:h.s}),el('span',{class:'sub',text:' 가격을 못 불러왔어요'}))}}));
   cards.sort((a,b)=>(+a[1].dataset.o)-(+b[1].dataset.o)).forEach(([,c])=>list.append(c));
   Object.keys(WORDER).filter(k=>cnt[k]).forEach(k=>sum.append(el('span',{class:'chip',text:`${k} ${cnt[k]}`})));
