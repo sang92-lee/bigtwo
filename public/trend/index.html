@@ -1088,7 +1088,8 @@ $('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib
   if(db){try{const s=await db.doc('progress/v3').get();if(s.exists){const r=s.data();if((r.tot?.n||0)>=(P.tot?.n||0))P={...blank(),...r}}}catch(e){} if(tab==='home'&&!S)home()}
 })();
 // home-screen app: offline shell + install button (only on the real site)
-if('serviceWorker' in navigator&&/workers\.dev$/.test(location.hostname)){navigator.serviceWorker.register('/trend/sw.js',{scope:'/trend/'}).catch(()=>{});
+if('serviceWorker' in navigator&&/workers\.dev$/.test(location.hostname)&&!/TrendApp/.test(navigator.userAgent)){navigator.serviceWorker.register('/trend/sw.js',{scope:'/trend/'}).then(r=>{addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});
+  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&navigator.serviceWorker.controller){reloaded=true;location.reload()}});
   let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('inst').hidden=false});
   $('inst').addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;$('inst').hidden=true});
   addEventListener('appinstalled',()=>{$('inst').hidden=true})}
