@@ -900,7 +900,7 @@ function watchCheck(h,q,spy,F){
   const since=cross<0?null:L-cross,bvr=cross<0?0:B[cross][4]/avgVol(q,cross);
   let dry=0;for(let k=L-10;k<L;k++)dry+=B[k][4];dry=dry/10/va;
   const stop=last?B[last[1]][2]:baseLo,risk=1-stop/Math.max(c,pivot);
-  const shrink=C.length>=2&&C.every((x,k)=>!k||x[2]<=C[k-1][2]*1.05);
+  const shrink=C.length>=2&&C.every((x,k)=>!k||x[2]<=C[k-1][2]*1.05||x[2]<=C[k-1][2]+0.015);
   const ER=h.earn||q.earn,etag=h.earn?'':' · 자동, 예정일',ed=ER?Math.round((new Date(ER)-new Date(q.date))/864e5):null;
   const rsd=spy?rsScore(q)-rsScore(spy):null;
   const pv=`피벗 $${pivot.toFixed(2)}`+(h.pivot?' (내가 정한 값)':' (마지막 조임의 고점)');
