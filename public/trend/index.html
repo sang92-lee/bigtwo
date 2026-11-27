@@ -827,7 +827,7 @@ async function paper(V){
     let stop=0.07,risk=0.0125;
     function paintBuy(){const sh=Math.max(0,Math.floor(Math.min(eq*risk/(q.price*stop),PPc.cash/q.price))),amt=sh*q.price;
       buyBox.replaceChildren(el('h2',{text:'가상으로 산다'}),
-        el('div',{class:'sub',text:'① 손절선 (사기 전에 정해요)'}),el('div',{class:'opts three'},[0.05,0.07,0.1].map(v=>{const b=opt(`-${v*100}%`,'$'+(q.price*(1-v)).toFixed(2),v,()=>{stop=v;paintBuy()});if(v===stop)b.classList.add('right');return b})),
+        el('div',{class:'sub',text:'① 손절선 (사기 전에 정해요)'}),el('div',{class:'opts three'},[0.05,0.07,0.1].map(v=>{const b=opt(`-${Math.round(v*100)}%`,'$'+(q.price*(1-v)).toFixed(2),v,()=>{stop=v;paintBuy()});if(v===stop)b.classList.add('right');return b})),
         el('div',{class:'sub',text:'② 배팅 크기: 틀리면 총자산의 몇 %를 잃을까'}),el('div',{class:'opts three'},[0.0125,0.02,0.025,0.05].map(v=>{const b=opt(`${(v*100).toFixed(v===0.0125?2:1)}%`,v>0.025?'책 기준보다 큼':null,v,()=>{risk=v;paintBuy()});if(v===risk)b.classList.add(v>0.025?'wrong':'right');return b})),
         el('div',{class:'fb'},[el('div',{class:'sec'},[el('span',{text:'살 수량'}),el('span',{text:`${sh}주 · ${usd(amt)} (총자산의 ${Math.round(amt/eq*100)}%)`})]),el('div',{class:'sec'},[el('span',{text:'틀리면'}),el('span',{text:`약 ${usd(amt*stop)} 잃어요 (총자산의 ${(amt*stop/eq*100).toFixed(1)}%)`})])]),
         el('button',{class:'btn',type:'button',text:sh?`${sh}주 산다`:'현금이 부족해요',disabled:!sh||null,onclick:()=>{const P2=loadPP();const score=checks.filter(c=>c[0]).length+(risk<=0.025?1:0);
