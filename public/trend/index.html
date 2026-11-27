@@ -24,6 +24,7 @@ h1{font-size:20px;margin:0;line-height:1.2;display:flex;align-items:center;gap:8
 h1::before{content:"";width:22px;height:22px;border-radius:7px;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M4 15l5-5 3 3 6-6' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 header .sub{display:none}
 h2{font-size:18px;margin:0 0 6px;line-height:1.45;text-wrap:balance;letter-spacing:-.01em}
+body{word-break:keep-all;overflow-wrap:anywhere}
 #view{display:flex;flex-direction:column;gap:12px;min-width:0}#view>*{margin-block:0!important;min-width:0}
 .sub{font-size:13px;color:var(--muted)}
 .prog{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;white-space:nowrap}.prog b{color:var(--ink);font-family:var(--num);font-size:15px}
@@ -113,7 +114,7 @@ canvas{display:block;width:100%;height:auto}
 <div class="wrap">
   <header>
     <div><h1>추세 감별사</h1><div class="sub">미너비니 규칙을 매일 조금씩, 잊을 때쯤 다시</div></div>
-    <button type="button" id="inst" class="btn" hidden style="padding:6px 12px;font-size:13px;width:auto">앱으로 설치</button>
+    <button type="button" id="inst" class="chip ok" hidden style="border:0;cursor:pointer;min-height:32px;padding:4px 12px;font-size:12.5px">앱으로 설치</button>
     <div class="prog" id="prog"></div>
   </header>
   <nav class="tabs" aria-label="화면"><button type="button" id="tHome" aria-pressed="true">수련</button><button type="button" id="tPrac" aria-pressed="false">연습</button><button type="button" id="tWatch" aria-pressed="false">관심</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tLib" aria-pressed="false">규칙</button></nav>
