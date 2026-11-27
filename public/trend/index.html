@@ -846,7 +846,8 @@ function coachHolding(h,q){
   const B=q.bars,L=q.look,c=q.price,g=c/h.cost-1,ma=q.ma,out=[];
   const n=q.tp.filter(Boolean).length,stage=n===7?'② 오르는 시기':(c<ma[2][L]&&ma[2][L]<=ma[2][L-22])?'④ 내리는 시기':'①·③ 옆으로 / 애매';
   out.push([n===7?'ok':n>=5?'meh':'bad','지금 시기',`${stage} · 추세 템플릿 ${n}/7`+(n<7?`\n빠진 것: ${q.tp.map((v,k)=>v?null:TPn[k]).filter(Boolean).slice(0,3).join(', ')}`:'')]);
-  if(h.stop){const sd=c/h.stop-1;out.push([c<=h.stop?'bad':sd<0.03?'meh':'ok','내 손절선',c<=h.stop?`지금 가격이 정해둔 손절선($${h.stop}) 아래예요.\n책 규칙으로는 이미 정리했어야 하는 자리예요.`:`손절선 $${h.stop}까지 ${pct(-sd)} 남았어요.`])}
+  if(h.stop){const sd=h.stop/c-1,w=1-h.stop/h.cost;out.push([c<=h.stop?'bad':sd>-0.03?'meh':'ok','내 손절선',c<=h.stop?`지금 가격이 정해둔 손절선($${h.stop}) 아래예요.\n책 규칙으로는 이미 정리했어야 하는 자리예요.`:`지금 가격에서 ${pct(sd)} 떨어지면 손절선 $${h.stop}에 닿아요.`]);
+    if(w>0.1)out.push(['meh','손절폭',`산 값 대비 손절폭이 ${pct(-w)}예요.\n책 기준(최대 10%)보다 넓어요.`])}
   else out.push(['meh','내 손절선','정해둔 손절선이 없어요.\n미너비니는 사기 전에 "틀리면 어디서 판다"를 정해요.\n책 기준(최대 10% 안)이면 산 값 기준 $'+(h.cost*0.92).toFixed(2)+'~$'+(h.cost*0.9).toFixed(2)+' 부근이에요.']);
   const risk=h.stop?1-h.stop/h.cost:0.08;
   if(g>=2*risk&&(!h.stop||h.stop<h.cost))out.push(['meh','본전 손절',`수익 ${pct(g)}, 손절폭의 2배를 넘었어요.\n책 규칙으로는 손절선을 산 값($${h.cost})으로 올릴 때예요.`]);
