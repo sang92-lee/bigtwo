@@ -979,6 +979,13 @@ async function watch(V){
     el('p',{class:'sub',style:'margin:0',text:`11/27에 규칙으로 걸러본 결과표의 종목이에요 (SEPA 결과표 + 질적 성장).\n피벗·조임을 보는 연습용이에요.`}),
     el('button',{class:'btn',type:'button',text:`${miss.length}종목 한 번에 넣기`,onclick:()=>{const t=new Date().toISOString().slice(0,10);saveW(loadW().concat(miss.map(([s,why])=>({s,pivot:null,earn:null,why:'[공부용] '+why,added:t}))));watch(V)}})])]);
     if(!M.length)sd.open=true;V.append(sd)}
+  try{const SC=await (await fetch('scan.json')).json(),add=L=>{const t=new Date().toISOString().slice(0,10),cur=new Set(loadW().map(x=>x.s));saveW(loadW().concat(L.filter(x=>!cur.has(x.s)).map(x=>({s:x.s,pivot:null,earn:null,why:x.why,added:t}))));watch(V)};
+    const np=SC.pass.filter(x=>!have.has(x.s)),nn=SC.near.filter(x=>!have.has(x.s));
+    if(np.length||nn.length){const d=el('details',{class:'card addbox'},[el('summary',{text:`${SC.asof.slice(5).replace('-','/')} 스캔: 필수 통과 ${SC.pass.length}개 · 아깝게 빠진 ${SC.near.length}개`}),el('div',{style:'display:grid;gap:8px;margin-top:10px'},[
+      el('p',{class:'sub',style:'margin:0',text:`신고가 근처 미국 종목 ${SC.n}개에 필수 6개 규칙을 돌린 결과예요.\n통과: ${SC.pass.map(x=>x.s).join(', ')}\n아깝게 빠짐: ${SC.near.map(x=>x.s).join(', ')}\n규칙 결과표이고, 추천이 아니에요.`}),
+      np.length?el('button',{class:'btn',type:'button',text:`필수 통과 ${np.length}개 넣기`,onclick:()=>add(np)}):'',
+      nn.length?el('button',{class:'btn ghost',type:'button',text:`아깝게 빠진 ${nn.length}개도 넣기`,onclick:()=>add(nn)}):''])]);
+      if(!M.length)d.open=true;V.append(d)}}catch(e){}
   if(!M.length)return;
   try{await quote(M[0].s)}catch(e){V.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'관심 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   const load=el('div',{class:'sub',text:`${M.length}종목 점검하는 중…`});V.append(load);
