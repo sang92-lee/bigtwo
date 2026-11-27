@@ -965,6 +965,12 @@ async function watch(V){
       const old=loadW().find(x=>x.s===s);const M2=loadW().filter(x=>x.s!==s);
       M2.push({s,pivot:f.pivot.value?+f.pivot.value:null,earn:f.earn.value||null,why:f.why.value.trim(),added:old?.added||new Date().toISOString().slice(0,10)});saveW(M2);watch(V)}},
     [el('h2',{text:'기다릴 종목 넣기'}),f.s,f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (비우면 자동으로 찾아요)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg]);
+  const STUDY=[['RS','SEPA 결과표: 이익 3분기 가속(+37→+42→+120%), 매출 +43%'],['EXPD','SEPA 결과표: 이익 3분기 가속, 매출 +42%'],['SN','SEPA 결과표: 이익 가속. 단, 이번 분기 이익률엔 관세 환급(일회성)이 섞임'],['CNK','SEPA 결과표: 이익 가속. 단, 연 매출은 제자리'],['ZIM','SEPA 결과표: 이익 급증. 단, 해운은 운임 따라 오르내림'],['U','이익 가속, 새 박스 만드는 중'],
+    ['ANET','질적 성장: 매출 3년 +20~34%, 영업이익률 35→43%'],['META','질적 성장: 영업이익률 25→41%'],['HALO','질적 성장: 영업이익률 41→57%'],['FTNT','질적 성장: 영업이익률 22→31%'],['PLTR','질적 성장: 매출 가속(+17→+29→+56%), 이익률 -8→32%'],['SHOP','질적 성장: 매출 3년 +26~30%'],['HEI','질적 성장: 매출 3년 +16~34%'],['WT','질적 성장: 영업이익률 26→36%'],['ARGX','적자→흑자 전환, 매출 +52%']];
+  const have=new Set(M.map(x=>x.s)),miss=STUDY.filter(([s])=>!have.has(s));
+  if(miss.length)V.insertBefore(el('div',{class:'card',style:'display:grid;gap:8px'},[el('h2',{text:'공부용 종목 넣기'}),
+    el('p',{class:'sub',style:'margin:0',text:`11/27에 규칙으로 걸러본 결과표의 ${STUDY.length}종목이에요 (SEPA 결과표 + 질적 성장).\n추천이 아니라, 피벗·조임을 보는 연습용이에요.`}),
+    el('button',{class:'btn',type:'button',text:`${miss.length}종목 한 번에 넣기`,onclick:()=>{const t=new Date().toISOString().slice(0,10);saveW(loadW().concat(miss.map(([s,why])=>({s,pivot:null,earn:null,why:'[공부용] '+why,added:t}))));watch(V)}})]),list);
   V.append(form);
   if(!M.length){list.append(el('div',{class:'card sub',text:'아직 기다리는 종목이 없어요.\n일지에서 "회사는 좋은데 차트가 아직"인 종목을 넣어보세요.'}));return}
   try{await quote(M[0].s)}catch(e){list.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'기다림 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
