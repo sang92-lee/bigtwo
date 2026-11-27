@@ -193,13 +193,13 @@ function draw(cv,q,o={}){
   if(!cv||!q)return;const dpr=window.devicePixelRatio||1,W=cv.clientWidth||640,H=Math.round(W*0.64);
   cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
   const L=q.look,end=o.end??L,show=o.before??(o.zoom?252:140),s=Math.max(0,(o.anchor??L)-show+1),N=Math.max(end,(o.anchor??L)+(o.pad||0))-s+1;
-  const R=38,top=10,ph=Math.round(H*0.70),vt=ph+12,vh=H-vt-14,cw=(W-R)/N,x=i=>(i-s)*cw+cw/2;
+  const R=Math.max(58,Math.round(W*0.16)),top=10,ph=Math.round(H*0.70),vt=ph+12,vh=H-vt-14,cw=(W-R)/N,x=i=>(i-s)*cw+cw/2;
   let hi=-1e9,lo=1e9;for(let i=s;i<=end;i++){hi=Math.max(hi,q.bars[i][1]);lo=Math.min(lo,q.bars[i][2]);for(const m of q.ma)if(m[i]!=null){hi=Math.max(hi,m[i]);lo=Math.min(lo,m[i])}}
   if(o.stopPx)lo=Math.min(lo,o.stopPx);(o.lines||[]).forEach(([v])=>{lo=Math.min(lo,v);hi=Math.max(hi,v)});if(o.w52){hi=Math.max(hi,q.hi52[1]);lo=Math.min(lo,q.lo52[1])}
   const pr=(hi-lo)*0.07;hi+=pr;lo-=pr;const y=v=>top+(hi-v)/(hi-lo)*(ph-top);
   c.font='11px IBM Plex Mono, monospace';c.lineWidth=1;
   const st0=Math.pow(10,Math.floor(Math.log10((hi-lo)/4))),stp=[1,2,5,10].map(k=>k*st0).find(k=>(hi-lo)/k<=5);
-  for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp){c.strokeStyle=css('--grid');c.beginPath();c.moveTo(0,y(v));c.lineTo(W-R,y(v));c.stroke();c.fillStyle=css('--muted');c.fillText(+v.toFixed(1),W-R+4,y(v)+4)}
+  const ticks=[],tags=[];for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp){c.strokeStyle=css('--grid');c.beginPath();c.moveTo(0,y(v));c.lineTo(W-R,y(v));c.stroke();ticks.push(v)}
   c.save();c.beginPath();c.rect(0,top-2,W-R,ph-top+4);c.clip();
   if(o.base&&q.cons.length){const b0=q.cons[0][0];let bh=-1e9,bl=1e9;for(let i=b0;i<=L;i++){bh=Math.max(bh,q.bars[i][1]);bl=Math.min(bl,q.bars[i][2])}
     c.fillStyle=css('--base')+'22';c.strokeStyle=css('--base');c.setLineDash([3,3]);c.fillRect(x(b0)-cw/2,y(bh)-4,x(L)-x(b0)+cw,y(bl)-y(bh)+8);c.strokeRect(x(b0)-cw/2,y(bh)-4,x(L)-x(b0)+cw,y(bl)-y(bh)+8);c.setLineDash([])}
@@ -212,18 +212,23 @@ function draw(cv,q,o={}){
   if(o.mark22){c.strokeStyle=css('--ink');c.lineWidth=2;[L-22,L].forEach(i=>{c.beginPath();c.arc(x(i),y(q.ma[2][i]),6,0,7);c.stroke()})}
   if(o.consLabels){c.fillStyle=css('--ink');c.font='bold 11px IBM Plex Mono, monospace';q.cons.forEach(([a,b,d])=>c.fillText('-'+Math.round(d*100)+'%',x(b)-12,y(q.bars[b][2])+14))}
   const p0=Math.max(s,(q.cons[0]||[L-60])[0]);
-  if(o.pivot){c.strokeStyle=css('--hl');c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x(p0),y(q.pivot));c.lineTo(x(end)+cw,y(q.pivot));c.stroke();c.setLineDash([]);c.fillStyle=css('--ink');c.font='11px IBM Plex Sans KR, sans-serif';c.fillText('피벗',x(p0),y(q.pivot)-5)}
+  if(o.pivot){c.strokeStyle=css('--hl');c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x(p0),y(q.pivot));c.lineTo(x(end)+cw,y(q.pivot));c.stroke();c.setLineDash([]);tags.push({v:q.pivot,t:'피벗',col:'--hl',dark:true})}
   if(o.entry){c.fillStyle=css('--ink');c.beginPath();c.moveTo(x(L),y(q.bars[L][2])+6);c.lineTo(x(L)-5,y(q.bars[L][2])+14);c.lineTo(x(L)+5,y(q.bars[L][2])+14);c.fill();c.font='11px IBM Plex Sans KR, sans-serif';c.fillText('산 날',x(L)-14,y(q.bars[L][2])+26)}
-  (o.lines||[]).forEach(([v,t,col],k)=>{const yy=y(v),x0=x(Math.max(s,L-90));c.strokeStyle=css(col);c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x0,yy);c.lineTo(x(end)+cw,yy);c.stroke();c.setLineDash([]);c.font='bold 12px IBM Plex Sans KR, sans-serif';const tw=c.measureText(t).width+8,lx=x0+k*Math.min(80,(W-R-x0)/3),ly=yy-4<top+12?yy+16:yy-4;c.fillStyle=css('--card');c.fillRect(lx,ly-12,tw,16);c.fillStyle=css('--ink');c.fillText(t,lx+4,ly)});
-  if(o.stopPx){const ys=y(o.stopPx);c.strokeStyle=dn;c.lineWidth=1.5;c.setLineDash([4,3]);c.beginPath();c.moveTo(x(L),ys);c.lineTo(W-R,ys);c.stroke();c.setLineDash([]);c.fillStyle=dn;c.font='11px IBM Plex Sans KR, sans-serif';c.fillText(o.stopPx===100?'손절(본전)':`손절 ${pct(o.stopPx/100-1)}`,W-R-70,ys+13)}
+  (o.lines||[]).forEach(([v,t,col])=>{const yy=y(v);c.strokeStyle=css(col);c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x(Math.max(s,L-90)),yy);c.lineTo(x(end)+cw,yy);c.stroke();c.setLineDash([]);tags.push({v,t,col})});
+  if(o.stopPx){const ys=y(o.stopPx);c.strokeStyle=dn;c.lineWidth=1.5;c.setLineDash([4,3]);c.beginPath();c.moveTo(x(L),ys);c.lineTo(W-R,ys);c.stroke();c.setLineDash([]);tags.push({v:o.stopPx,t:o.stopPx===100?'본전':'손절',col:'--down'})}
   (o.marks||[]).forEach(([i,t])=>{if(i>end)return;const yy=Math.max(top+22,y(q.bars[i][1])-6);c.fillStyle=css('--ink');c.beginPath();c.arc(x(i),yy,3,0,7);c.fill();c.font='10px IBM Plex Sans KR, sans-serif';c.fillText(t,Math.min(x(i)-6,W-R-40),yy-6)});
   c.restore();
-  { // direct labels at the right end of each moving average
-    const lab=[['50일',0,'--m50'],['150일',1,'--m150'],['200일',2,'--m200']].map(([t,k,col])=>({t,col,v:q.ma[k][end]})).filter(a=>a.v!=null).map(a=>({...a,y:y(a.v)})).sort((a,b)=>a.y-b.y);
-    for(let k=1;k<lab.length;k++)if(lab[k].y-lab[k-1].y<13)lab[k].y=lab[k-1].y+13;
-    c.font='bold 11px IBM Plex Sans KR, sans-serif';lab.forEach(a=>{if(a.y<top||a.y>ph)return;const tw=c.measureText(a.t).width+8,xx=W-R-tw-2;c.fillStyle=css('--card');c.globalAlpha=.85;c.fillRect(xx,a.y-8,tw,15);c.globalAlpha=1;c.fillStyle=css(a.col);c.fillText(a.t,xx+4,a.y+4)});
+  [['50일',0,'--m50'],['150일',1,'--m150'],['200일',2,'--m200']].forEach(([t,k,col])=>{const v=q.ma[k][end];if(v!=null)tags.push({v,t,col})});
+  { // gutter: every label lives right of the chart so nothing covers a candle
+    if(o.w52){if(q.hi52[0]>=s)tags.push({v:q.hi52[1],t:'1년최고',col:'--up'});if(q.lo52[0]>=s)tags.push({v:q.lo52[1],t:'1년최저',col:'--down'})}
+    tags.forEach(a=>a.y=Math.min(ph-6,Math.max(top+6,y(a.v))));tags.sort((a,b)=>a.y-b.y);
+    for(let k=1;k<tags.length;k++)if(tags[k].y-tags[k-1].y<15)tags[k].y=tags[k-1].y+15;
+    for(let k=tags.length-1;k>0;k--)if(tags[k].y>ph+4){tags[k].y=ph+4;if(tags[k].y-tags[k-1].y<15)tags[k-1].y=tags[k].y-15}
+    c.font='11px IBM Plex Mono, monospace';c.fillStyle=css('--muted');ticks.forEach(v=>{const yy=y(v);if(!tags.some(a=>Math.abs(a.y-yy)<12))c.fillText(+v.toFixed(1),W-R+6,yy+4)});
+    c.font='bold 10.5px IBM Plex Sans KR, sans-serif';tags.forEach(a=>{const col=css(a.col),gx=W-R+3,gw=R-5;c.strokeStyle=col;c.lineWidth=1;c.beginPath();c.moveTo(W-R-2,y(a.v));c.lineTo(gx,a.y);c.stroke();
+      c.fillStyle=col;c.beginPath();c.roundRect?c.roundRect(gx,a.y-7,gw,14,4):c.rect(gx,a.y-7,gw,14);c.fill();c.fillStyle=a.dark?'#1d262e':css('--card');let t=a.t;while(c.measureText(t).width>gw-6&&t.length>1)t=t.slice(0,-1);c.fillText(t,gx+3,a.y+4)});
   }
-  if(o.w52){[[q.hi52,'52주 최고'],[q.lo52,'52주 최저']].forEach(([[i,v],t])=>{if(i<s)return;c.fillStyle=css('--ink');c.beginPath();c.arc(x(i),y(v),3.5,0,7);c.fill();c.font='11px IBM Plex Sans KR, sans-serif';c.fillText(t,Math.min(x(i)+6,W-R-60),y(v)+(t.includes('최고')?-6:14))})}
+  if(o.w52){[[q.hi52,'1년최고','--up'],[q.lo52,'1년최저','--down']].forEach(([[i,v],t,col])=>{if(i<s)return;c.fillStyle=css(col);c.beginPath();c.arc(x(i),y(v),4,0,7);c.fill();c.strokeStyle=css(col);c.setLineDash([2,3]);c.beginPath();c.moveTo(x(i),y(v));c.lineTo(W-R,y(v));c.stroke();c.setLineDash([])})}
   const cap=3*avgVol(q,L);
   if(o.volZone){c.fillStyle=css('--base')+'22';c.fillRect(x(L-10)-cw/2,vt,cw*10,vh)}
   for(let i=s;i<=end;i++){const b=q.bars[i];c.fillStyle=(b[3]>=b[0]?up:dn)+(i===end?'':'88');const h=Math.min(b[4],cap)/cap*vh;c.fillRect(x(i)-Math.max(1,cw*0.7)/2,vt+vh-h,Math.max(1,cw*0.7),h)}
@@ -338,13 +343,13 @@ function advQ(kind){
     return{q,text:'문턱(피벗)은 A·B·C 중 어디일까?',look:'피벗은 바닥 다지기의 맨 마지막, 가장 좁게 흔들린 구간의 꼭대기예요. 왼쪽 큰 꼭대기가 아니에요.',
       opts:letters.map(l=>[l,null,l]),cls:'three',ansv,ansLabel:ansv,see:`${ansv} 선이 마지막 좁은 구간의 꼭대기예요. 다른 선은 앞쪽의 큰 꼭대기이거나 바닥 중간이에요.`,
       why:'문턱을 정확히 알아야 "넘었다"를 판단하고, 손절선도 가깝게 잡을 수 있어요.',draw:{base:true,lines:cand.map((c,i)=>[c[0],letters[i],'--hl'])},after:{base:true},rule:'R12'}}
-  if(kind==='stopplace'){const q=pickFresh(BUYS.filter(x=>x.cons.length>=1));const lc=q.cons[q.cons.length-1],low=lowOf(q,lc[1]),r=1-low/100;
+  if(kind==='stopplace'){const far=Math.random()<0.4,cand=BUYS.filter(x=>x.cons.length>=1&&((1-x.bars[x.cons[x.cons.length-1][1]][2]/100)>0.1)===far);const q=pickFresh(cand.length?cand:BUYS.filter(x=>x.cons.length>=1));const lc=q.cons[q.cons.length-1],low=lowOf(q,lc[1]),r=1-low/100;
     const good=r<=0.10;const m200=q.ma[2][q.look],r200=1-m200/100;
-    const opts=[['마지막 수축 바닥 바로 아래',`약 ${pct(-(r+0.005))}`,'low'],['200일선 아래',`약 ${pct(-(r200+0.01))}`,'m200'],['넉넉하게 -15%',null,'wide']];
+    const opts=[['마지막 수축 바닥 바로 아래',`약 ${pct(-(r+0.005))}`,'low'],['200일선 아래',`약 ${pct(-(r200+0.01))}`,'m200'],['넉넉하게 -15%',null,'wide'],['수축 바닥과 상관없이 -8%',null,'eight']];
     return{q,text:'오늘 문턱을 넘어서 산다면, 손절선은 어디가 맞을까?',look:'빨간 점선 세 개가 후보예요. 손실이 최대 10% 안이면서, "여기 깨지면 모양이 망가졌다"는 자리가 좋아요.',
-      opts,cls:'one',right:v=>good?v==='low':v==='low'||v==='m200'&&r200<=0.1,ansLabel:good?'마지막 수축 바닥 바로 아래':'마지막 수축 바닥이 10%보다 멀어요. 이럴 땐 -8~10%로 끊어요',
+      opts,cls:'one',right:v=>good?v==='low':v==='eight',ansLabel:good?'마지막 수축 바닥 바로 아래':'-8% (수축 바닥이 10%보다 멀어서)',
       see:`마지막 수축의 바닥은 오늘보다 ${pct(-r)} 아래예요. 200일선은 ${pct(-r200)} 아래예요.`,
-      why:'마지막 수축의 바닥이 깨지면 모양이 무너진 거라 틀렸다고 인정하기 쉬워요. 다만 손실은 최대 10% 안으로.',draw:{pivot:true,lines:[[low*0.995,'수축 바닥','--down'],[m200*0.99,'200일','--down'],[85,'-15%','--down']]},rule:'R16'}}
+      why:'마지막 수축의 바닥이 깨지면 모양이 무너진 거라 틀렸다고 인정하기 쉬워요. 다만 손실은 최대 10% 안으로.',draw:{pivot:true,lines:[[low*0.995,'수축바닥','--down'],[m200*0.99,'200선↓','--down'],[85,'-15%','--down'],[92,'-8%','--down']]},rule:'R16'}}
   if(kind==='follow'){const q=pickFresh(BUYS);const D=6,L=q.look,B=q.bars;const up=[1,2,3,4,5,6].filter(k=>B[L+k][3]>B[L+k-1][3]).length,below=[1,2,3,4,5,6].some(k=>B[L+k][3]<q.pivot);
     const ans=below||up<=2?'b':up>=4?'g':'m';
     return{q,text:'산 뒤 6일이 지났어요. 이 출발, 어떻게 볼까?',look:'"산 날" 오른쪽 6개 봉을 봐요. 전날보다 높게 끝난 날이 몇 개인지, 노란 문턱 아래로 다시 내려간 날이 있는지 세어봐요.',
@@ -449,6 +454,7 @@ function drill(V,kind,asRule){
     accum:['바닥에서 큰손은 사 모았을까, 팔고 있었을까?','바닥 구간 거래량, 어느 쪽 힘이 더 셌을까?'],
     compare:['둘 중 하나만 살 수 있다면?','책대로라면 오늘 어느 쪽을 고를까?']};
   if(QV[kind]&&!asRule)Qd.text=rnd([Qd.text,...QV[kind]]);
+  if(Qd.cls==='one'&&!['which','conscount'].includes(kind))Qd.opts=Qd.opts.slice().sort(()=>Math.random()-0.5);
   const right=Qd.right||(v=>v===Qd.ansv);
   const cvId='cv'+Math.random().toString(36).slice(2,7);
   V.append(el('div',{class:'kicker',text:asRule?`복습 · 규칙을 새 차트로 · ${DRILL_NAME[kind]}`:`${DRILL_NAME[kind]} · ${fresh?'처음':'복습'}`}));
@@ -750,9 +756,9 @@ function lib(){
 function setTabs(){$('tHome').setAttribute('aria-pressed',tab==='home');$('tLib').setAttribute('aria-pressed',tab==='lib');$('tPrac').setAttribute('aria-pressed',tab==='prac')}
 function prac(){
   tab='prac';setTabs();header();const V=$('view');V.replaceChildren();
-  V.append(el('p',{class:'sub',text:'원하는 것만 골라서 차트로 연습해요. 한 번에 10문제, 여기서 푼 것도 복습 일정에 반영돼요.'}));
+  V.append(el('p',{class:'sub',text:'고른 연습 5문제 + 다른 연습 5문제가 번갈아 나와요. 여기서 푼 것도 복습 일정에 반영돼요.'}));
   const PICK={ma:'maorder',stage:'stages',which:'w52',vcp:'vcp',dry:'vcp',act:'pivot',stop:'stop',size:'size',ev:'rr',cut:'stop',compare:'pivot',pivotpick:'pivot',stopplace:'stop',follow:'updays',sellext:'climax',ma50brk:'ma50break',conscount:'vcp',accum:'vcp'};
-  const tiles=list=>{const L=el('div',{class:'tiles'});list.forEach(k=>{const c=it('d:'+k);L.append(el('button',{type:'button',class:'tile',onclick:()=>{S={list:Array(10).fill('d:'+k),i:0,ok:0,n:0,retry:new Set(),free:true};step()}},
+  const tiles=list=>{const L=el('div',{class:'tiles'});list.forEach(k=>{const c=it('d:'+k);L.append(el('button',{type:'button',class:'tile',onclick:()=>{const others=DRILLS.filter(x=>x!==k&&!(P.skipBasic&&BASIC.includes(x)));S={list:Array.from({length:10},(_,j)=>'d:'+(j%2===0?k:rnd(others))),i:0,ok:0,n:0,retry:new Set(),free:true};step()}},
     [pic(PICK[k]),el('span',{class:'st',text:c?(c.box>=3?'익힘 ✓':'연습 중'):'새로'}),el('b',{text:DRILL_NAME[k]}),el('span',{class:'sub',text:PRAC_DESC[k]})]))});return L};
   V.append(el('div',{class:'kicker',text:'판단 연습 · 여러 신호를 같이 보고 결정해요'}),tiles(ADV));
   V.append(el('button',{type:'button',class:'btn ghost',text:'판단 연습 섞어서 10문제',onclick:()=>{S={list:Array.from({length:10},()=>'d:'+rnd(ADV)),i:0,ok:0,n:0,retry:new Set(),free:true};step()}}));
