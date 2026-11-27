@@ -27,7 +27,7 @@ h2{font-size:18px;margin:0 0 6px;line-height:1.45;text-wrap:balance;letter-spaci
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--m50);outline-offset:2px}
 .tabs{display:flex;gap:4px;background:var(--track);padding:4px;border-radius:12px}
-.tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 4px;cursor:pointer;font-size:14px;color:var(--muted);font-weight:500}
+.tabs button{flex:1;white-space:nowrap;border:0;background:transparent;border-radius:9px;padding:8px 4px;cursor:pointer;font-size:14px;color:var(--muted);font-weight:500}
 .tabs button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 .btn{border:0;background:var(--brand);color:var(--brand-ink);border-radius:12px;padding:13px;font-weight:700;cursor:pointer;min-height:50px;width:100%;font-size:16px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -102,7 +102,7 @@ canvas{display:block;width:100%;height:auto}
     <div><h1>추세 감별사</h1><div class="sub">미너비니 규칙을 매일 조금씩, 잊을 때쯤 다시</div></div>
     <div class="prog" id="prog"></div>
   </header>
-  <nav class="tabs" aria-label="화면"><button type="button" id="tHome" aria-pressed="true">오늘 수련</button><button type="button" id="tPrac" aria-pressed="false">차트 연습</button><button type="button" id="tWatch" aria-pressed="false">기다림</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tLib" aria-pressed="false">규칙</button></nav>
+  <nav class="tabs" aria-label="화면"><button type="button" id="tHome" aria-pressed="true">수련</button><button type="button" id="tPrac" aria-pressed="false">연습</button><button type="button" id="tWatch" aria-pressed="false">관심</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tLib" aria-pressed="false">규칙</button></nav>
   <main id="view" aria-live="polite"><p class="sub">불러오는 중…</p></main>
 </div>
 
@@ -951,7 +951,7 @@ function watchCheck(h,q){
 const WORDER={'타점 범위':0,'발표 대기':1,'돌파 확인 필요':2,'피벗 코앞':3,'기다림':4,'늦음':5,'조건 깨짐':6};
 async function watch(V){
   tab='watch';setTabs();header();const M=loadW();V.replaceChildren();
-  V.append(el('div',{class:'kicker',text:'기다리는 종목 · 지금 타점인지 점검'}));
+  V.append(el('div',{class:'kicker',text:'관심 종목 · 지금 타점인지 점검'}));
   V.append(el('p',{class:'sub',text:'좋은 회사를 넣어두면, 오늘 종가 기준으로 피벗·조임·거래량·손절 거리를 책 규칙에 맞춰 체크해요.\n매매 지시가 아니라 점검표예요. 기록은 이 기기에만 저장돼요.'}));
   const sum=el('div',{class:'row',style:'flex-wrap:wrap;gap:6px'});V.append(sum);
   const list=el('div',{style:'display:grid;gap:12px'});V.append(list);
@@ -964,7 +964,7 @@ async function watch(V){
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
       const old=loadW().find(x=>x.s===s);const M2=loadW().filter(x=>x.s!==s);
       M2.push({s,pivot:f.pivot.value?+f.pivot.value:null,earn:f.earn.value||null,why:f.why.value.trim(),added:old?.added||new Date().toISOString().slice(0,10)});saveW(M2);watch(V)}},
-    [el('h2',{text:'기다릴 종목 넣기'}),f.s,f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (비우면 자동으로 찾아요)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg]);
+    [el('h2',{text:'관심 종목 넣기'}),f.s,f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (비우면 자동으로 찾아요)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg]);
   const STUDY=[['RS','SEPA 결과표: 이익 3분기 가속(+37→+42→+120%), 매출 +43%'],['EXPD','SEPA 결과표: 이익 3분기 가속, 매출 +42%'],['SN','SEPA 결과표: 이익 가속. 단, 이번 분기 이익률엔 관세 환급(일회성)이 섞임'],['CNK','SEPA 결과표: 이익 가속. 단, 연 매출은 제자리'],['ZIM','SEPA 결과표: 이익 급증. 단, 해운은 운임 따라 오르내림'],['U','이익 가속, 새 박스 만드는 중'],
     ['ANET','질적 성장: 매출 3년 +20~34%, 영업이익률 35→43%'],['META','질적 성장: 영업이익률 25→41%'],['HALO','질적 성장: 영업이익률 41→57%'],['FTNT','질적 성장: 영업이익률 22→31%'],['PLTR','질적 성장: 매출 가속(+17→+29→+56%), 이익률 -8→32%'],['SHOP','질적 성장: 매출 3년 +26~30%'],['HEI','질적 성장: 매출 3년 +16~34%'],['WT','질적 성장: 영업이익률 26→36%'],['ARGX','적자→흑자 전환, 매출 +52%']];
   const have=new Set(M.map(x=>x.s)),miss=STUDY.filter(([s])=>!have.has(s));
@@ -972,15 +972,15 @@ async function watch(V){
     el('p',{class:'sub',style:'margin:0',text:`11/27에 규칙으로 걸러본 결과표의 ${STUDY.length}종목이에요 (SEPA 결과표 + 질적 성장).\n추천이 아니라, 피벗·조임을 보는 연습용이에요.`}),
     el('button',{class:'btn',type:'button',text:`${miss.length}종목 한 번에 넣기`,onclick:()=>{const t=new Date().toISOString().slice(0,10);saveW(loadW().concat(miss.map(([s,why])=>({s,pivot:null,earn:null,why:'[공부용] '+why,added:t}))));watch(V)}})]),list);
   V.append(form);
-  if(!M.length){list.append(el('div',{class:'card sub',text:'아직 기다리는 종목이 없어요.\n일지에서 "회사는 좋은데 차트가 아직"인 종목을 넣어보세요.'}));return}
-  try{await quote(M[0].s)}catch(e){list.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'기다림 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
+  if(!M.length){list.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요.\n일지에서 "회사는 좋은데 차트가 아직"인 종목을 넣어보세요.'}));return}
+  try{await quote(M[0].s)}catch(e){list.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'관심 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   const cards=[],cnt={};
   await Promise.all(M.map(async h=>{const card=el('div',{class:'card',style:'display:grid;gap:10px'},[el('div',{class:'sub',text:h.s+' 불러오는 중…'})]);cards.push([h,card]);
     try{const q=await quote(h.s),r=watchCheck(h,q),id='cvW'+h.s.replace(/[^A-Z0-9]/g,'');card.dataset.o=WORDER[r.st];cnt[r.st]=(cnt[r.st]||0)+1;
       const w={...q,cons:r.cons,pivot:r.pivot};
       card.replaceChildren(
         el('div',{style:'display:flex;justify-content:space-between;align-items:baseline;gap:8px'},[el('h2',{style:'margin:0',text:h.s}),el('span',{class:'chip '+r.tone,text:r.st})]),
-        el('div',{class:'sub',text:`${q.name} · 지금 $${q.price.toFixed(2)} (${q.date} 종가) · ${h.added}부터 기다림`}),
+        el('div',{class:'sub',text:`${q.name} · 지금 $${q.price.toFixed(2)} (${q.date} 종가) · ${h.added}부터 관심`}),
         h.why?el('div',{class:'sub',text:'메모: '+h.why}):'',
         el('div',{class:'verdict '+r.tone},[el('b',{text:'한마디'}),el('span',{class:'why',text:r.word})]),
         el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트, 피벗과 손절 후보 표시'}),
