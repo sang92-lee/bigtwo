@@ -1351,12 +1351,12 @@ function coachHolding(h,q){
   // 오늘 할 일 한 줄: 팔기 / 손절선 올리기 / 보유 (책 규칙으로 정리한 결론)
   {const low10=Math.min(...B.slice(L-9,L+1).map(b=>b[2])),cur=h.stop||h.cost*0.92,brk50=c<m50&&out.some(o=>o[1]==='50일선'&&o[0]==='bad'),warn=out.find(o=>o[1]==='경고 신호');
    let act,tone,why,ns=null;
-   if(h.stop&&c<=h.stop){act='팔기';tone='bad';why=`손절선 $${h.stop} 아래예요. 이유는 나중에, 먼저 정리해요.`}
-   else if(brk50&&g>0){act='팔기 고려';tone='bad';why='큰 거래량으로 50일선을 깼어요. 수익이 남아 있을 때 지키는 쪽이에요.'}
-   else if(warn&&warn[0]==='bad'&&g<0.1){act='줄이기 고려';tone='bad';why='산 뒤 경고가 여러 개 겹쳤어요. 책은 작게 끊는 쪽이에요.'}
+   if(h.stop&&c<=h.stop){act='팔기';tone='bad';why=`종가 $${c.toFixed(2)}가 손절선 $${h.stop} 아래예요. 다음 장에 전량 정리해요. 이유는 나중에 봐요.`}
+   else if(brk50&&g>0){act='팔기';tone='bad';why=`큰 거래량으로 50일선($${m50.toFixed(2)})을 깼어요. 수익 ${pct(g)}가 남아 있을 때 전량 정리해요.`}
+   else if(warn&&warn[0]==='bad'&&g<0.1){act='절반 팔기';tone='bad';why=`산 뒤 ${warn[2].replace(/^.*기준 /,'')}\n절반을 팔고, 나머지는 손절선 $${h.stop||(h.cost*0.945).toFixed(2)}까지만 들고 가요.`}
    else if(g>=2*risk&&cur<h.cost){act='손절선 올리기';tone='meh';ns=h.cost;why=`수익이 손절폭의 2배를 넘었어요. 본전($${h.cost})으로 올려 지는 거래를 없애요.`}
    else if(g>=0.1&&low10*0.99>cur){act='손절선 올리기';tone='meh';ns=+(low10*0.99).toFixed(2);why=`최근 10일 저점($${low10.toFixed(2)}) 바로 아래로 올려 수익을 지켜요.`}
-   else{act='보유';tone='ok';why=h.stop?`손절선 $${h.stop}만 지키며 들고 가요. 지금에서 ${pct(h.stop/c-1)}.`:'손절선부터 정해요. 정해 두면 그 아래로만 안 가면 들고 가요.'}
+   else{act='보유';tone='ok';why=h.stop?`할 일 없어요. 손절선 $${h.stop}(현재가에서 ${pct(h.stop/c-1)})만 지키며 들고 가요.`:'손절선부터 정해요. 정해 두면 그 아래로만 안 가면 들고 가요.'}
    if(act!=='팔기')why+=`
 팔 때: ${h.stop?'종가가 $'+h.stop+' 아래로 가거나, ':''}큰 거래량으로 50일선($${m50.toFixed(2)})을 깨는 날${run>=0.25?', 또는 급등 끝에 강할 때 일부':''}.`;
    out.unshift([tone,'오늘 할 일: '+act+(ns?` → $${ns}`:''),why]);out.ns=ns;}
@@ -1578,10 +1578,10 @@ async function mine(V){
       const group=bad?'위험':meh?'챙길 것':'건강';
       return{s:h.s,group,ord:bad?0:meh?1:2,chip:el('span',{class:'chip '+r.out[0][0],text:r.out[0][1].replace('오늘 할 일: ','').replace(/ → .*/,'')}),
         mid:el('span',{class:'pnl tk '+(r.g>=0?'pos':'neg'),cx:'t15',text:pct(r.g)}),
-        mini:`평단 $${h.cost} · 지금 $${q.price.toFixed(2)}`+(h.stop?` · 손절 $${h.stop}`:' · 손절선 없음')+(/→/.test(r.out[0][1])?' → '+r.out[0][1].split('→ ')[1]:''),
-        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['지금','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2&&!h.stop?'down':'',text:v})]))),stopLog(h),
-          el('div',{class:'verdict '+(bad?'bad':meh?'meh':'ok')},[el('b',{text:'코치 한마디'}),el('span',{class:'why',text:r.word})]),histBox(h.s),
-          el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),chkList(r.out),
+        mini:`평단 $${h.cost} · 현재가 $${q.price.toFixed(2)}`+(h.stop?` · 손절 $${h.stop}`:' · 손절선 없음')+(/→/.test(r.out[0][1])?' → '+r.out[0][1].split('→ ')[1]:''),
+        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2&&!h.stop?'down':'',text:v})]))),stopLog(h),
+          el('div',{class:'verdict '+({bad:'bad',meh:'meh',ok:'ok'}[r.out[0][0]]||'info')},[el('b',{cx:'t22',text:r.out[0][1].replace('오늘 할 일: ','')}),el('span',{class:'why',text:r.out[0][2]})]),histBox(h.s),
+          el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),chkList(r.out.slice(1)),
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'손절선 바꾸기',onclick:()=>{f.s.value=h.s;f.cost.value=h.cost;f.stop.value=h.stop||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.stop.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveMine(loadMine().filter(x=>x.s!==h.s));mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
           null],
