@@ -1200,7 +1200,7 @@ async function market(V){
   const b=M.breadth,tot=Math.max(1,b.nh+b.nl),PB=(M.bh||[]).filter(x=>x.asof<M.asof).slice(-1)[0]||null;
   V.append(el('div',{class:'card',style:'display:grid;gap:10px'},[el('h2',{style:'margin:0',text:`시장 체력 · 미국 ${b.n.toLocaleString()}종목`}),
     el('div',{style:'display:grid;gap:4px'},[el('div',{style:'display:flex;justify-content:space-between'},[el('span',{class:'pos',text:`신고가 ${b.nh}`}),el('span',{class:'neg',text:`신저가 ${b.nl}`})]),
-      el('span',{style:'display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--track)'},[el('span',{style:`width:${b.nh/tot*100}%;background:var(--up)`}),el('span',{style:`width:${b.nl/tot*100}%;background:var(--down)`})])]),
+      el('span',{style:'display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--track)'},[el('span',{style:`width:${b.nh/tot*100}%;background:var(--rise)`}),el('span',{style:`width:${b.nl/tot*100}%;background:var(--fall)`})])]),
     el('div',{class:'stats'},[el('div',{},[el('b',{text:pp(b.a50)}),tx('50일선 위'),PB?arw(b.a50-PB.a50,true,x=>Math.round(x*1000)/10+'%p'):'']),el('div',{},[el('b',{text:pp(b.a200)}),tx('200일선 위'),PB?arw(b.a200-PB.a200,true,x=>Math.round(x*1000)/10+'%p'):'']),el('div',{},[el('b',{text:String(b.t7)}),tx('템플릿 7/7'),PB?arw(b.t7-PB.t7,true,x=>x+'개'):''])]),
     PB?el('p',{class:'sub',style:'margin:0',text:`화살표는 전날(${PB.asof.slice(5).replace('-','/')}) 대비예요. 신고가 ${b.nh-PB.nh>=0?'+':''}${b.nh-PB.nh} · 신저가 ${b.nl-PB.nl>=0?'+':''}${b.nl-PB.nl}`}):el('p',{class:'sub',style:'margin:0',text:'전날 대비 화살표는 내일 아침 스캔부터 나와요.'}),
     el('p',{class:'sub',style:'margin:0',text:'신고가 종목이 많고 200일선 위 종목이 절반을 넘으면 건강한 장이에요. 템플릿 7/7 종목이 늘수록 후보가 많아져요.'})]));
