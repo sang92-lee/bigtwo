@@ -1836,16 +1836,16 @@ async function surge(V){
 
   // 3) 동전주 밥그릇
   let bv=null;
-  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'동전주 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 종목 · $5 미만 동전주 중 조건 7개 중 5개 이상 ${D.nbowl}개`})]);
+  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'동전주 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 $5 미만 동전주 · 점수 10점 중 4점 이상 ${D.nbowl}개 · 점수 순`})]);
     if(!BW.length)bv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
-    BW.forEach(x=>bv.append(row(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.n}/7`,x.n>=6,[
+    BW.forEach(x=>bv.append(row(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.tot??x.n}/10`,(x.tot??0)>=5,[
       bowlChart(x),
-      el('b',{text:'밥그릇 조건 (1·2는 필수, 많을수록 좋음)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`바닥 +${Math.round(x.off*100)}%`,`${x.days}일째`,`평소의 ${x.dry}배`,`${x.ud}배`,`20일 폭 ${Math.round(x.rng*100)}%`,`$${x.px}`][i]]),true),
-      x.bonus?el('b',{text:`전문가 가산점 ${x.bonus.filter(Boolean).length}/5`}):'',x.bonus?checks(['바닥 120일 넘게 다짐 (와인스타인 1단계)','소외주: 하루 거래대금 200만$ 미만','와이코프 매집: 오른 날 거래량 1.5배 넘음','주가 $2 미만','최근 20일 안에 거래량 2배 터진 날'].map((t,i)=>[t,x.bonus[i],i===1?'$'+Math.round((x.dvol||0)/1e4)/100+'M':i===2?x.ud+'배':undefined])):'',
+      el('b',{text:'밥그릇 조건 (1·2 필수 · 3~7은 1점씩)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`바닥 +${Math.round(x.off*100)}%`,`${x.days}일째`,`평소의 ${x.dry}배`,`${x.ud}배`,`20일 폭 ${Math.round(x.rng*100)}%`,`$${x.px}`][i]]),true),
+      x.bonus?el('b',{text:`전문가 가산점 (1점씩) · 합계 ${x.tot}/10점`}):'',x.bonus?checks(['바닥 120일 넘게 다짐 (와인스타인 1단계)','소외주: 하루 거래대금 200만$ 미만','와이코프 매집: 오른 날 거래량 1.5배 넘음','주가 $2 미만','최근 20일 안에 거래량 2배 터진 날'].map((t,i)=>[t,x.bonus[i],i===1?'$'+Math.round((x.dvol||0)/1e4)/100+'M':i===2?x.ud+'배':undefined])):'',
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px} · 20일 폭 ${Math.round(x.rng*100)}%`}),
       addW(x,null,'[동전주 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
     bv.append(how('전문가 규칙, 데이터로 점검',`폭락 70%↑ + 바닥에서 10~50%(기본 2배 확률 30%)에 유명한 규칙을 하나씩 더해 봤어요. 5년치 미국 종목 기준이에요.\n\n도움 됨 ✓\n· 주가 $2 미만 69% · $5 미만 59%\n· 소외주(거래대금 200만$ 미만) 43%: 아무도 안 볼 때가 바닥이에요\n· 바닥 120일 넘게 다짐(와인스타인 1단계) 39%\n· 거래량 바짝 마름(와이코프: 팔 사람이 다 팖) 39%\n· 거래량 2배 터진 날(와이코프 신호) 37%\n· 오른 날 거래량 1.5배(와이코프 매집) 36%\n\n안 맞음 ✗\n· 40일 고점 돌파 뒤 매수(오닐·와인스타인 돌파) 0%(10번): 폭락주는 돌파 때 이미 늦거나 실패했어요\n· 50일선 위 21% · 200일선 위 17%: 추세 확인을 기다리면 바닥 반등을 놓쳐요\n· 거래대금 큰 종목 18%\n\n표본이 수십~수백 번이라 참고만 해요.`));
-    bv.append(how('7가지 조건과 과거 성적',`미국 5년치에서 고른 조건이에요.\n${D.bowlN.map((t,i)=>(i+1)+'. '+t).join('\n')}\n\n6개월 안 2배 확률: 아무 날 4% · 필수 2개만 30% · 5개 45% · 6개 56%.\n표본이 작고(5개 이상 133번), 살아남은 종목만 센 거라 실제보다 좋게 나와요. 동전주는 반토막·증자·상장폐지도 흔해요. 재미용이에요.`));
+    bv.append(how('점수와 과거 성적',`필수 2개(폭락 70%↑, 바닥에서 50% 안)를 넘은 종목에 기본 5개 + 전문가 5개를 1점씩 더해 10점 만점이에요.\n\n6개월 안 2배 확률(5년치): 아무 날 4% · 필수만 30% · 2~3점 31% · 4점 52% · 5점 58% · 4점 이상 전체 54%(134번).\n7점 넘는 경우는 9번뿐이라 점수가 높다고 더 좋진 않았어요.\n살아남은 종목만 센 거라 실제보다 좋게 나와요. 동전주는 반토막·증자·상장폐지도 흔해요. 재미용이에요.`));
     sv.before(bv)}
 
   // 5) 이미 터진 밥그릇 해부 (접힘 · 퀴즈)
