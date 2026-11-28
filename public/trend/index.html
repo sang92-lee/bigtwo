@@ -10,7 +10,7 @@
   --bg:#f2f4f6; --card:#ffffff; --ink:#191f28; --muted:#6b7684; --line:#e5e8eb; --grid:#f2f4f6; --track:#eef0f3; --soft:#f9fafb;
   --brand:#13a06a; --brand-ink:#ffffff; --brand-soft:#e6f6ee;
   --up:#13a06a; --down:#e5484d; --rise:#f04452; --fall:#3182f6; --m50:#8b5cf6; --m150:#f59f00; --m200:#8b95a1; --hl:#ffc21a; --base:#8b5cf6;
-  --ok-bg:#e4f4ec; --bad-bg:#fbe8e3; --info-bg:#eaf1fa; --chip:#eef1f4; --meh-bg:#fbf3d4;
+  --c1:#e5484d; --c2:#6b7684; --c3:#191f28; --c4:#f08c00; --ok-bg:#e4f4ec; --bad-bg:#fbe8e3; --info-bg:#eaf1fa; --chip:#eef1f4; --meh-bg:#fbf3d4;
   --shadow:0 1px 2px rgba(0,25,60,.03),0 6px 20px rgba(0,25,60,.04);
   --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif; --num:var(--font);
 }
@@ -239,20 +239,24 @@ function draw(cv,q,o={}){
   for(let i=s;i<=end;i++){const b=q.bars[i],col=b[3]>=b[0]?up:dn;c.strokeStyle=col;c.fillStyle=col;c.beginPath();c.moveTo(x(i),y(b[1]));c.lineTo(x(i),y(b[2]));c.stroke();
     const w=Math.max(1,cw*0.7);c.fillRect(x(i)-w/2,y(Math.max(b[0],b[3])),w,Math.max(1,Math.abs(y(b[0])-y(b[3]))))}
   if(o.mark22){c.strokeStyle=css('--ink');c.lineWidth=2;[L-22,L].forEach(i=>{c.beginPath();c.arc(x(i),y(q.ma[2][i]),6,0,7);c.stroke()})}
+  if(o.consMarks&&q.cons.length){q.cons.forEach(([a,b,d],k)=>{if(a<s)return;const xa=x(a),ya=y(q.bars[a][1]),xb=x(b),yb=y(q.bars[b][2]);
+    c.strokeStyle='#e5484d';c.lineWidth=1.8;c.setLineDash([5,3]);c.beginPath();c.moveTo(xa,ya);c.lineTo(xb,yb);c.stroke();c.setLineDash([]);
+    c.fillStyle='#191f28';c.beginPath();c.arc(xa,ya-12,9,0,7);c.fill();c.fillStyle='#fff';c.font='bold 11px Pretendard, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(String(k+1),xa,ya-11.5);
+    const t='-'+Math.round(d*100)+'%';c.font='bold 11px Pretendard, sans-serif';const tw=c.measureText(t).width+10;c.fillStyle='#fbe6e3';c.beginPath();c.roundRect?c.roundRect(xb-tw/2,yb+6,tw,17,8):c.rect(xb-tw/2,yb+6,tw,17);c.fill();c.fillStyle='#c2473a';c.fillText(t,xb,yb+15);c.textAlign='left';c.textBaseline='alphabetic'})}
   if(o.consLabels){c.fillStyle=css('--ink');c.font='bold 11px IBM Plex Mono, monospace';q.cons.forEach(([a,b,d])=>c.fillText('-'+Math.round(d*100)+'%',x(b)-12,y(q.bars[b][2])+14))}
   const p0=Math.max(s,o.pivotFrom??(q.cons[0]||[L-60])[0]);
   if(o.pivot){c.strokeStyle=css('--hl');c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x(p0),y(q.pivot));c.lineTo(x(end)+cw,y(q.pivot));c.stroke();c.setLineDash([]);tags.push({v:q.pivot,t:'피벗',col:'--hl',dark:true})}
   if(o.entry){c.fillStyle=css('--ink');c.beginPath();c.moveTo(x(L),y(q.bars[L][2])+6);c.lineTo(x(L)-5,y(q.bars[L][2])+14);c.lineTo(x(L)+5,y(q.bars[L][2])+14);c.fill();c.font='11px IBM Plex Sans KR, sans-serif';c.fillText('산 날',x(L)-14,y(q.bars[L][2])+26)}
-  (o.lines||[]).forEach(([v,t,col])=>{const yy=y(v);c.strokeStyle=css(col);c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x(Math.max(s,L-90)),yy);c.lineTo(x(end)+cw,yy);c.stroke();c.setLineDash([]);tags.push({v,t,col})});
+  (o.lines||[]).forEach(([v,t,col])=>{const yy=y(v),x0=x(Math.max(s,L-90));c.strokeStyle=css(col);c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x0,yy);c.lineTo(x(end)+cw,yy);c.stroke();c.setLineDash([]);if(o.lineLabels){c.font='bold 10.5px Pretendard, sans-serif';const tw=c.measureText(t).width+10;c.fillStyle=css(col);c.beginPath();c.roundRect?c.roundRect(x0,yy-8,tw,16,8):c.rect(x0,yy-8,tw,16);c.fill();c.fillStyle='#fff';c.textBaseline='middle';c.fillText(t,x0+5,yy+.5);c.textBaseline='alphabetic'}else tags.push({v,t,col})});
   if(o.stopPx){const ys=y(o.stopPx);c.strokeStyle=stopC;c.lineWidth=1.5;c.setLineDash([4,3]);c.beginPath();c.moveTo(x(L),ys);c.lineTo(W-R,ys);c.stroke();c.setLineDash([]);tags.push({v:o.stopPx,t:o.stopPx===100?'본전':'손절',col:'--down'})}
   (o.marks||[]).forEach(([i,t])=>{if(i>end)return;const yy=Math.max(top+22,y(q.bars[i][1])-6);c.fillStyle=css('--ink');c.beginPath();c.arc(x(i),yy,3,0,7);c.fill();c.font='10px IBM Plex Sans KR, sans-serif';c.fillText(t,Math.min(x(i)-6,W-R-40),yy-6)});
   c.restore();
-  [['50일',0,'--m50'],['150일',1,'--m150'],['200일',2,'--m200']].forEach(([t,k,col])=>{const v=q.ma[k][end];if(v!=null)tags.push({v,t,col})});
+  if(!o.noMa)[['50일',0,'--m50'],['150일',1,'--m150'],['200일',2,'--m200']].forEach(([t,k,col])=>{const v=q.ma[k][end];if(v!=null)tags.push({v,t,col})});
   { // gutter: every label lives right of the chart so nothing covers a candle
     if(o.w52){if(q.hi52[0]>=s)tags.push({v:q.hi52[1],t:'1년최고',col:'--up'});if(q.lo52[0]>=s)tags.push({v:q.lo52[1],t:'1년최저',col:'--down'})}
     tags.forEach(a=>a.y=Math.min(ph-6,Math.max(top+6,y(a.v))));tags.sort((a,b)=>a.y-b.y);
     for(let k=1;k<tags.length;k++)if(tags[k].y-tags[k-1].y<15)tags[k].y=tags[k-1].y+15;
-    for(let k=tags.length-1;k>0;k--)if(tags[k].y>ph+4){tags[k].y=ph+4;if(tags[k].y-tags[k-1].y<15)tags[k-1].y=tags[k].y-15}
+    if(tags.length&&tags[tags.length-1].y>ph+4)tags[tags.length-1].y=ph+4;for(let k=tags.length-2;k>=0;k--)if(tags[k+1].y-tags[k].y<15)tags[k].y=tags[k+1].y-15;
     c.font='11px IBM Plex Mono, monospace';c.fillStyle=css('--muted');ticks.forEach(v=>{const yy=y(v);if(!tags.some(a=>Math.abs(a.y-yy)<12))c.fillText(+v.toFixed(1),W-R+6,yy+4)});
     c.font='bold 10.5px IBM Plex Sans KR, sans-serif';tags.forEach(a=>{const col=css(a.col),gx=W-R+3,gw=R-5;c.strokeStyle=col;c.lineWidth=1;c.beginPath();c.moveTo(W-R-2,y(a.v));c.lineTo(gx,a.y);c.stroke();
       c.fillStyle=col;c.beginPath();c.roundRect?c.roundRect(gx,a.y-7,gw,14,4):c.rect(gx,a.y-7,gw,14);c.fill();c.fillStyle=a.dark?'#1d262e':css('--card');let t=a.t;while(c.measureText(t).width>gw-6&&t.length>1)t=t.slice(0,-1);c.fillText(t,gx+3,a.y+4)});
@@ -396,10 +400,10 @@ function advQ(kind){
   if(kind==='stopplace'){const far=Math.random()<0.4,cand=BUYS.filter(x=>x.cons.length>=1&&((1-x.bars[x.cons[x.cons.length-1][1]][2]/100)>0.1)===far);const q=pickFresh(cand.length?cand:BUYS.filter(x=>x.cons.length>=1));const lc=q.cons[q.cons.length-1],low=lowOf(q,lc[1]),r=1-low/100;
     const good=r<=0.10;const m200=q.ma[2][q.look],r200=1-m200/100;
     const opts=[['마지막 수축 바닥 바로 아래',`약 ${pct(-(r+0.005))}`,'low'],['200일선 아래',`약 ${pct(-(r200+0.01))}`,'m200'],['넉넉하게 -15%',null,'wide'],['수축 바닥과 상관없이 -8%',null,'eight']];
-    return{q,text:'오늘 문턱을 넘어서 산다면, 손절선은 어디가 맞을까?',look:'빨간 점선 세 개가 후보예요. 손실이 최대 10% 안이면서, "여기 깨지면 모양이 망가졌다"는 자리가 좋아요.',
+    return{q,text:'오늘 문턱을 넘어서 산다면, 손절선은 어디가 맞을까?',look:'색 점선 4개가 후보예요(선 왼쪽에 이름). 손실이 최대 10% 안이면서, "여기 깨지면 모양이 망가졌다"는 자리가 좋아요.',
       opts,cls:'one',right:v=>good?v==='low':v==='eight',ansLabel:good?'마지막 수축 바닥 바로 아래':'-8% (수축 바닥이 10%보다 멀어서)',
       see:`마지막 수축의 바닥은 오늘보다 ${pct(-r)} 아래예요. 200일선은 ${pct(-r200)} 아래예요.`,
-      why:'마지막 수축의 바닥이 깨지면 모양이 무너진 거라 틀렸다고 인정하기 쉬워요. 다만 손실은 최대 10% 안으로.',draw:{pivot:true,lines:[[low*0.995,'수축바닥','--down'],[m200*0.99,'200선↓','--down'],[85,'-15%','--down'],[92,'-8%','--down']]},rule:'R16'}}
+      why:'마지막 수축의 바닥이 깨지면 모양이 무너진 거라 틀렸다고 인정하기 쉬워요. 다만 손실은 최대 10% 안으로.',draw:{pivot:true,noMa:true,lineLabels:true,lines:[[low*0.995,'수축 바닥','--c1'],[m200*0.99,'200일선','--c2'],[85,'-15%','--c3'],[92,'-8%','--c4']]},rule:'R16'}}
   if(kind==='follow'){const q=pickFresh(BUYS);const D=6,L=q.look,B=q.bars;const up=[1,2,3,4,5,6].filter(k=>B[L+k][3]>B[L+k-1][3]).length,below=[1,2,3,4,5,6].some(k=>B[L+k][3]<q.pivot);
     const ans=below||up<=2?'b':up>=4?'g':'m';
     return{q,text:'산 뒤 6일이 지났어요. 이 출발, 어떻게 볼까?',look:'"산 날" 오른쪽 6개 봉을 봐요. 전날보다 높게 끝난 날이 몇 개인지, 노란 문턱 아래로 다시 내려간 날이 있는지 세어봐요.',
@@ -421,8 +425,8 @@ function advQ(kind){
   if(kind==='conscount'){const q=pickFresh(Q.filter(x=>x.vcp&&x.cons.length>=2&&x.cons.length<=4));const n=q.cons.length;
     return{q,text:'파란 상자 안에서, 꼭대기→바닥으로 크게 빠진 횟수(수축)는 몇 번일까?',look:'5% 넘게 빠졌다가 다시 오른 걸 한 번으로 세요. 왼쪽부터 손가락으로 따라가 봐요.',
       opts:[['2번',null,'2'],['3번',null,'3'],['4번',null,'4']],cls:'three',ansv:String(n),ansLabel:n+'번',
-      see:`빠진 폭: ${q.cons.map(c=>'-'+Math.round(c[2]*100)+'%').join(' → ')} (차트에 숫자로 표시했어요).`,why:'수축이 2~6번, 갈수록 얕아지면 좋은 VCP예요. 마지막 수축이 작을수록 손절선을 가깝게 잡을 수 있어요.',
-      draw:{base:true},after:{base:true,consLabels:true},rule:'R10'}}
+      see:`빠진 폭: ${q.cons.map((c,k)=>'①②③④⑤⑥'[k]+' -'+Math.round(c[2]*100)+'%').join(' → ')}. 차트에 번호(꼭대기)와 빨간 점선(꼭대기→바닥)으로 표시했어요.`,why:'수축이 2~6번, 갈수록 얕아지면 좋은 VCP예요. 마지막 수축이 작을수록 손절선을 가깝게 잡을 수 있어요.',
+      draw:{base:true,before:Math.max(70,q.look-q.cons[0][0]+30)},after:{base:true,consMarks:true,before:Math.max(70,q.look-q.cons[0][0]+30)},rule:'R10'}}
   if(kind==='accum'){let q,ratio;for(let t=0;t<30;t++){q=pickFresh(Q.filter(x=>x.cons.length));const L=q.look,b0=q.cons[0][0];let uv=0,dv=0;for(let i=b0;i<=L;i++){const b=q.bars[i];if(b[3]>=q.bars[i-1][3])uv+=b[4];else dv+=b[4]}ratio=uv/dv;if(ratio>1.25||ratio<0.85)break}
     const ans=ratio>=1?'up':'down';
     return{q,text:'파란 상자(바닥) 안에서, 거래량이 많았던 날은 주로 오른 날일까, 내린 날일까?',look:'초록 막대(오른 날)와 빨간 막대(내린 날) 중 어느 쪽이 대체로 더 긴지 봐요.',
