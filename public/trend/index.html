@@ -1267,10 +1267,10 @@ function practiceCard(){
       el('span',{class:'sub',style:'font-size:10.5px',text:x.n?String(x.n):''}),
       el('span',{style:`display:block;width:100%;max-width:28px;height:${Math.max(3,x.n/mx*40)}px;border-radius:6px 6px 3px 3px;background:${i===6?'var(--brand)':x.n?'#9fd3b8':'var(--track)'}`}),
       el('span',{class:'sub',style:'font-size:10.5px;'+(i===6?'font-weight:700;color:var(--ink)':''),text:i===6?'오늘':wd[new Date(x.k+'T00:00:00').getDay()]})]))),
-    el('div',{style:'display:grid;gap:5px'},[el('div',{style:'display:flex;justify-content:space-between'},[el('span',{class:'sub',text:'이번 주 목표'}),el('b',{style:'font-size:13px',text:`${Math.min(wk,GOAL)} / ${GOAL}문제`})]),
+    el('div',{style:'display:grid;gap:5px'},[el('div',{style:'display:flex;justify-content:space-between'},[el('span',{class:'sub',text:'7일 목표'}),el('b',{style:'font-size:13px',text:`${Math.min(wk,GOAL)} / ${GOAL}문제`})]),
       el('span',{style:'display:block;height:8px;border-radius:4px;background:var(--track);overflow:hidden'},[el('span',{style:`display:block;height:100%;width:${Math.min(100,wk/GOAL*100)}%;background:var(--brand);border-radius:4px`})]),
       el('div',{class:'fbar'},[25,50,100].map(g=>el('button',{type:'button','aria-pressed':String(GOAL===g),onclick:()=>{P.goal=g;save();prac()}},[tx(`주 ${g}문제`)]))) ]),
-    el('div',{class:'sub',text:`연습 ${all.length}가지 중 익힘 ${done} · 연습 중 ${ing} · 새로 ${all.length-done-ing}`+(wk>=GOAL?'\n이번 주 목표 달성! 미너비니도 매일 같은 연습을 반복했대요.':'')})]);
+    el('div',{class:'sub',text:`연습 ${all.length}가지 중 익힘 ${done} · 연습 중 ${ing} · 새로 ${all.length-done-ing}`+(wk>=GOAL?'\n7일 목표 달성! 미너비니도 매일 같은 연습을 반복했대요.':'')})]);
 }
 function prac(){
   tab='prac';setTabs();header();const V=$('view');V.replaceChildren();
