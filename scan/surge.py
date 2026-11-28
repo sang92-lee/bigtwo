@@ -56,7 +56,7 @@ def analyze(s, d, spy):
     tight = len(cons) >= 2 and all(cons[j] < cons[j - 1] for j in range(1, len(cons))) and cons[-1] <= 0.12
     sc = spy['Close']; sk = sc.index.get_indexer([d.index[k]], method='nearest')[0]
     strong = bool(_rs(C[:k + 1]) > _rs(sc.values[:sk + 1]))
-    if gap >= 0.08: kind, note = '갭 급등형', f'하루 만에 {gap * 100:.0f}% 뛰어서 시작했어요. 실적·뉴스 같은 깜짝 소식일 때가 많아서 규칙으로 미리 잡기는 어려워요.'
+    if gap >= 0.08: kind, note = '갭 상승형', f'하루 만에 {gap * 100:.0f}% 뛰어서 시작했어요. 실적·뉴스 같은 깜짝 소식일 때가 많아서 규칙으로 미리 잡기는 어려워요.'
     elif n7 >= 6 and tight and bvr >= 1.4 and weeks >= 3: kind, note = '교과서형', f'{weeks}주 바닥에서 흔들림이 {len(cons)}번 줄어든 뒤 거래량 {bvr:.1f}배로 돌파했어요. 미너비니 규칙으로 잡을 수 있던 모양이에요.'
     elif n7 >= 6: kind, note = '추세 이어가기형', '이미 오르는 중인 주식이 잠깐 쉬었다가 다시 출발했어요. 조임이나 거래량 중 빠진 게 있었어요.'
     elif n7 <= 4: kind, note = '바닥 탈출형', '내리막이나 바닥에 있던 주식이 갑자기 방향을 틀었어요. 템플릿(2단계) 전이라 규칙으로는 아직 살 때가 아니었어요.'

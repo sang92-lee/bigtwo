@@ -502,7 +502,7 @@ function routineCard(trainSub,startBtn){
 const ring=(v,max,lbl,frac,sub2)=>{const f=frac!=null?frac:max?v/max:0,R=26,C=2*Math.PI*R;const d=document.createElement('div');d.className='ringbox';
   d.innerHTML=`<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--track)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="${f?'round':'butt'}" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/></svg>`;
   d.firstChild.insertAdjacentElement('afterend',el('b',{class:'rn',text:`${v}/${max}`}));d.append(el('span',{class:'rl',text:lbl}));if(sub2)d.append(el('span',{class:'rl',style:'color:var(--brand);font-weight:700',text:sub2}));return d};
-const ICN={train:'<path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M7 10v4.5c0 1.5 2.2 3 5 3s5-1.5 5-3V10"/>',mkt:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.3 3.2 5 3.2 8s-1 5.7-3.2 8c-2.2-2.3-3.2-5-3.2-8s1-5.7 3.2-8z"/>',watch:'<path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/>',paper:'<rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>',rule:'<path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/>',check:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/>',flame:'<path d="M12 3c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.6 2.4-4.8.3 1.6 1 2.6 2.1 2.8C11 9 11.2 5.6 12 3z"/>',trade:'<path d="M4 18l5-5 3 3 7-8"/><path d="M15 8h4v4"/>'};
+const ICN={train:'<path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M7 10v4.5c0 1.5 2.2 3 5 3s5-1.5 5-3V10"/>',mkt:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.3 3.2 5 3.2 8s-1 5.7-3.2 8c-2.2-2.3-3.2-5-3.2-8s1-5.7 3.2-8z"/>',watch:'<path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/>',paper:'<rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>',rule:'<path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/>',check:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/>',bowl:'<path d="M3.5 11.5h17a8.5 7.5 0 0 1-17 0z"/><path d="M6.5 11.5c.6-2.8 2.8-4.6 5.5-4.6s4.9 1.8 5.5 4.6"/><path d="M9 21h6"/>',flame:'<path d="M12 3c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.6 2.4-4.8.3 1.6 1 2.6 2.1 2.8C11 9 11.2 5.6 12 3z"/>',trade:'<path d="M4 18l5-5 3 3 7-8"/><path d="M15 8h4v4"/>'};
 const icn=(k,col)=>{const d=document.createElement('span');d.style.display='inline-flex';d.style.color=col;d.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICN[k]}</svg>`;return d};
 // 건강 앱 요약 카드: 색 아이콘 + 이름(같은 색) + 오른쪽 상태, 큰 숫자 하나, 한 줄 설명
 function hcard({ic,col,name,when,val,unit,note,go,tag='button',kids}){return el(tag,tag==='button'?{type:'button',class:'hcard',onclick:go}:{class:'hcard hero'},[
@@ -1812,7 +1812,7 @@ async function surge(V){
   let D;try{const r=await fetch('surge.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw 0;D=await r.json()}catch(e){V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'밥그릇 자료가 아직 없어요'}),el('p',{class:'why',text:'평일 아침 8시쯤 스캔이 돌면 새로 만들어져요.'})]));return}
   V.replaceChildren();
   const pc=x=>(x>=0?'+':'')+Math.round(x*100)+'%',asof=D.asof.slice(5).replace('-','/'),SU=D.setup||[],BW=D.bowl||[],RB=D.rebound||[];
-  const tone={'교과서형':'ok','추세 이어가기형':'meh','애매형':'meh','바닥 탈출형':'bad','갭 급등형':'bad'};
+  const tone={'교과서형':'ok','추세 이어가기형':'meh','애매형':'meh','바닥 탈출형':'bad','갭 상승형':'bad'};
   const SIG8=['템플릿 7/7','시장보다 강함','거래량 바짝 마름','마지막 조임 6% 안','피벗 3% 안','매집(오른 날 거래량이 더 많음)','최근 5일 조용한 마감','포켓 피벗(조용히 큰 매수)'];
   const addW=(x,pivot,why)=>el('button',{type:'button',class:'btn ghost',text:'관심 종목에 넣기',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot,earn:null,why,added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}});
   const checks=(list,num)=>chkList(list.map(([t,ok,v],i)=>[ok?'ok':'bad',(num?(i+1)+'. ':'')+t,v||(ok?'맞아요':'아직이에요')]));
@@ -1820,17 +1820,17 @@ async function surge(V){
   const how=(t,lines)=>el('details',{class:'addbox',style:'border-top:.5px solid var(--line);padding-top:12px'},[el('summary',{style:'font-size:15px',text:t}),el('p',{class:'sub',style:'margin:8px 0 0',text:lines})]);
 
   // 1) 요약 (다른 탭과 같은 첫 카드)
-  V.append(hcard({tag:'div',ic:'flame',col:'var(--orange)',name:'오늘 급등 후보',when:`${asof} 종가`,val:`${SU.length+BW.length}종목`,
-    note:`동전주 밥그릇 ${BW.length} · 급등 냄새 ${SU.length}. 아직 안 터진 종목을 규칙으로 골랐어요. 재미용이고 추천은 아니에요.`}));
+  V.append(hcard({tag:'div',ic:'bowl',col:'var(--orange)',name:'오늘 밥그릇 후보',when:`${asof} 종가`,val:`${SU.length+BW.length}종목`,
+    note:`동전주 밥그릇 ${BW.length} · 밥그릇 냄새 ${SU.length}. 아직 안 터진 종목을 규칙으로 골랐어요. 재미용이고 추천은 아니에요.`}));
 
-  // 2) 급등 냄새
-  const sv=el('details',{class:'card addbox'},[el('summary',{text:'급등 냄새'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
+  // 2) 밥그릇 냄새
+  const sv=el('details',{class:'card addbox'},[el('summary',{text:'밥그릇 냄새'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
   if(!SU.length)sv.append(el('p',{class:'why',text:'오늘은 조건에 맞는 종목이 없어요. 시장이 약할 땐 원래 잘 안 나와요.'}));
   SU.forEach(x=>sv.append(row(x,`피벗 $${x.piv}까지 ${Math.round(-x.dist*1000)/10}% · 바닥 ${x.weeks}주`,`${x.score}/${x.max||8}`,x.score>=5,[
     surgeChart({...x,b:x.c.length-1},true,'today'),
-    el('b',{text:'급등 냄새 신호 (많을수록 좋음)'}),checks(SIG8.map(t=>[t,(x.sig||[]).includes(t)]),true),
+    el('b',{text:'밥그릇 냄새 신호 (많을수록 좋음)'}),checks(SIG8.map(t=>[t,(x.sig||[]).includes(t)]),true),
     el('p',{class:'sub',style:'margin:0',text:`조임 ${x.cons.map(v=>'-'+Math.round(v*100)+'%').join(' → ')} · 거래량 평소의 ${x.dry}배 · 템플릿 ${x.n7}/7`}),
-    addW(x,x.piv,'[급등 냄새] '+x.score+'/'+(x.max||8)+' · '+(x.sig||[]).join(', '))])));
+    addW(x,x.piv,'[밥그릇 냄새] '+x.score+'/'+(x.max||8)+' · '+(x.sig||[]).join(', '))])));
   sv.append(how('읽는 법','사는 날은 지금이 아니라 피벗을 거래량 실어(평소 1.4배 넘게) 뚫는 날이에요.\n냄새가 나도 대부분은 안 터져요. 지켜볼 종목을 고르는 용도예요.'));
   V.append(sv);
 
@@ -1870,7 +1870,7 @@ async function surge(V){
       el('button',{type:'button',class:'btn',text:'여기서 산다',onclick:()=>reveal(true)}),el('button',{type:'button',class:'btn ghost',text:'안 산다',onclick:()=>reveal(false)})]));
     lst.append(el('div',{style:'display:grid;gap:10px;padding:14px 0;border-top:.5px solid var(--line)'},[el('div',{style:'display:flex;justify-content:space-between;align-items:baseline'},[el('b',{style:'font-size:17px;font-weight:600',text:`${i+1}. ${x.s}${x.penny?' · $3 미만':''}`}),el('span',{class:'sub',text:`출발 ${x.start.slice(5).replace('-','/')}`})]),box,info]));
   });
-  V.append(el('details',{class:'card addbox'},[el('summary',{text:`이미 터진 밥그릇 해부 ${ALL.length}`}),sc,kinds,el('p',{class:'sub',style:'margin:8px 0 0',text:`최근 3개월 급등 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 유형별로 나눈 숫자예요. 교과서형이 "규칙으로 잡을 수 있던 급등"이에요. 초록 점선 = 40일 고점을 처음 넘은 날(출발).`}),lst]));
+  V.append(el('details',{class:'card addbox'},[el('summary',{text:`이미 터진 밥그릇 해부 ${ALL.length}`}),sc,kinds,el('p',{class:'sub',style:'margin:8px 0 0',text:`최근 3개월 크게 오른 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 유형별로 나눈 숫자예요. 교과서형이 "규칙으로 잡을 수 있던 상승"이에요. 초록 점선 = 40일 고점을 처음 넘은 날(출발).`}),lst]));
 }
 
 function lib(){
@@ -1961,7 +1961,7 @@ if('serviceWorker' in navigator&&/workers\.dev$/.test(location.hostname)&&!/Tren
   addEventListener('appinstalled',()=>{$('inst').hidden=true})}
 
 // 아래 탭 막대 아이콘
-(()=>{const I={'tHome': '<path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M7 10v4.5c0 1.5 2.2 3 5 3s5-1.5 5-3V10"/><path d="M20 7.5V13"/>', 'tPrac': '<path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M15 7h3v3"/>', 'tMkt': '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.3 3.2 5 3.2 8s-1 5.7-3.2 8c-2.2-2.3-3.2-5-3.2-8s1-5.7 3.2-8z"/>', 'tSurge': '<path d="M3.5 12.5h17a8.5 7.5 0 0 1-17 0z"/><path d="M8.5 20.5h7"/><path d="M12 2.5c.4 1.8 2.6 2.8 2.6 5.3a2.6 2.6 0 0 1-5.2 0c0-1.1.6-1.8 1.1-2.3.1.9.6 1.4 1.1 1.6-.3-1.6-.2-3.2.4-4.6z"/>', 'tWatch': '<path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/>', 'tMine': '<rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12h17"/>', 'tLib': '<path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9.5"/>'};for(const[k,v]of Object.entries(I)){const b=document.getElementById(k);if(b&&!b.querySelector('svg')){const t=b.textContent;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v+'</svg><span>'+t+'</span>'}}})();
+(()=>{const I={'tHome': '<path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M7 10v4.5c0 1.5 2.2 3 5 3s5-1.5 5-3V10"/><path d="M20 7.5V13"/>', 'tPrac': '<path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M15 7h3v3"/>', 'tMkt': '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.3 3.2 5 3.2 8s-1 5.7-3.2 8c-2.2-2.3-3.2-5-3.2-8s1-5.7 3.2-8z"/>', 'tSurge': '<path d="M3.5 11.5h17a8.5 7.5 0 0 1-17 0z"/><path d="M6.5 11.5c.6-2.8 2.8-4.6 5.5-4.6s4.9 1.8 5.5 4.6"/><path d="M9 21h6"/>', 'tWatch': '<path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/>', 'tMine': '<rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12h17"/>', 'tLib': '<path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9.5"/>'};for(const[k,v]of Object.entries(I)){const b=document.getElementById(k);if(b&&!b.querySelector('svg')){const t=b.textContent;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v+'</svg><span>'+t+'</span>'}}})();
 
 // 카드 첫 줄 제목은 카드 밖 섹션 제목으로 뺀다(아이폰 묶음 목록 방식). 문제 푸는 화면은 그대로.
 (()=>{const V=document.getElementById('view');const lift=()=>{if(V.querySelector(':scope>.top'))return;V.querySelectorAll(':scope>.card').forEach(c=>{const h=c.firstElementChild;if(h&&h.tagName==='H2'&&!c.dataset.lifted){c.dataset.lifted='1';const t=document.createElement('h2');t.className='sechead';t.textContent=h.textContent;c.before(t);h.remove()}})};
