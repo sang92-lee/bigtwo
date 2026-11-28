@@ -1781,7 +1781,8 @@ function surgeChart(x,open){
   let g=x.v.slice(0,c.length).map((v,i)=>`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(H-v/vmax*VH).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v/vmax*VH).toFixed(1)}" style="fill:var(${i===x.b?'--up':'--muted'});opacity:${i===x.b?.9:.35}"/>`).join('');
   const pre=c.slice(0,x.b+1).map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
   g+=`<polyline points="${pre}" fill="none" style="stroke:var(--ink);stroke-width:1.8" stroke-linejoin="round"/>`;
-  if(open)g+=`<polyline points="${c.slice(x.b).map((v,i)=>X(i+x.b).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" style="stroke:var(--rise);stroke-width:2.2" stroke-linejoin="round"/>`;
+  if(open&&c.length>x.b+1){const pk=x.b+c.slice(x.b).indexOf(Math.max(...c.slice(x.b))),seg=(a,z,col)=>z>a?`<polyline points="${c.slice(a,z+1).map((v,i)=>X(i+a).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" style="stroke:var(${col});stroke-width:2.2" stroke-linejoin="round"/>`:'';
+    g+=seg(x.b,pk,'--rise')+seg(pk,c.length-1,'--fall');if(pk<c.length-1)g+=`<circle cx="${X(pk)}" cy="${Y(c[pk])}" r="3" style="fill:var(--rise)"/>`}
   else g+=`<rect x="${X(x.b)+2}" y="0" width="${W-X(x.b)-2}" height="${H}" rx="8" style="fill:var(--track)"/><text x="${(X(x.b)+W)/2}" y="${H/2}" text-anchor="middle" style="fill:var(--muted);font-size:26px;font-weight:700">?</text>`;
   g+=`<line x1="${X(x.b)}" x2="${X(x.b)}" y1="0" y2="${H}" style="stroke:var(--up);stroke-width:1" stroke-dasharray="3 3"/><circle cx="${X(x.b)}" cy="${Y(all[x.b])}" r="3.5" style="fill:var(--up)"/>`;
   const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${x.s} 차트" style="display:block">${g}</svg>`;return d.firstChild;
@@ -1822,7 +1823,8 @@ async function surge(V){
     const ruleBuy=x.kind==='교과서형';
     const reveal=mine=>{box.replaceChildren(surgeChart(x,true));if(mine!=null){tried++;if(mine===ruleBuy)score++;upd();buzz(mine===ruleBuy)}
       info.replaceChildren(
-        el('div',{style:'display:flex;gap:8px;align-items:center;flex-wrap:wrap'},[el('span',{class:'chip '+(tone[x.kind]||''),text:x.kind}),el('b',{class:'pos',text:`출발 뒤 최고 ${pc(x.run)}`}),el('span',{class:'sub',text:`${x.days}일 만 · 지금 ${pc(x.now)}`})]),
+        el('div',{style:'display:flex;gap:8px;align-items:center;flex-wrap:wrap'},[el('span',{class:'chip '+(tone[x.kind]||''),text:x.kind}),el('b',{class:'pos',text:`출발 뒤 최고 ${pc(x.run)}`}),el('span',{class:'sub',text:`${x.days?x.days+'일 만':'터진 날'} · 지금 ${pc(x.now)} · 꼭대기 대비 ${pc((1+x.now)/(1+x.run)-1)}`})]),
+        x.days<=2&&(1+x.now)/(1+x.run)-1<=-0.1?el('p',{class:'why',style:'margin:0;color:var(--down);font-weight:600',text:`⚠️ 터진 날${x.days?' 바로 뒤':''}가 꼭대기였어요. 그날 쫓아 샀으면 지금 ${pc((1+x.now)/(1+x.run)-1)}예요. 그래서 "피벗 5% 넘게 오른 건 쫓지 않는다"가 규칙이에요.`}):'',
         mine!=null?el('p',{style:'margin:0;font-weight:600',text:(mine===ruleBuy?'✓ 규칙과 같은 판단이에요. ':'✗ 규칙과 달라요. ')+(ruleBuy?'규칙대로면 여기서 살 수 있었어요.':'규칙대로면 여기선 안 사는 자리예요. 올랐어도 운에 가까워요.')}):'',
         el('p',{class:'why',style:'margin:0',text:x.note}),
         el('div',{class:'ilist',style:'margin:0'},[
