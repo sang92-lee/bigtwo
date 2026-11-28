@@ -209,6 +209,12 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .finds{display:grid;background:var(--soft);border-radius:10px;overflow:hidden}.finds:empty{display:none}
 .finds button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;border:0;background:none;padding:11px 14px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer}
 .finds button+button{border-top:.5px solid var(--line)}.finds b{font-size:15px;font-weight:600}.finds span{font-size:13px;color:var(--muted)}
+.tsum{display:grid;gap:4px;padding:20px var(--pad)}.tsum .lab{font-size:15px;color:var(--muted)}
+.tsum .big{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.2}.tsum .chg{font-size:15px;font-weight:600}
+.sbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-top:14px;background:var(--track)}.sbar i{display:block;height:100%}
+.sleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:13px;color:var(--ink2)}.sleg span{display:inline-flex;align-items:center;gap:5px}.sleg i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.rowi .r .val{font-size:17px;font-weight:600;letter-spacing:-.02em}.rowi .r .val+span{font-size:13px;font-weight:600}
+.more>summary{font-size:15px;font-weight:600;color:var(--blue);min-height:44px}.more>summary::after{border-color:var(--blue)}
 /* 12. 판정·설명 상자 ------------------------------------------------- */
 .verdict{display:grid;gap:4px;border-radius:var(--r-inner);padding:12px 14px}.verdict b{font-size:17px;font-weight:600}
 .verdict.ok{background:var(--ok-bg)}.verdict.bad{background:var(--bad-bg)}.verdict.info{background:var(--info-bg)}.verdict.meh{background:var(--meh-bg)}
@@ -1457,13 +1463,16 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>q.price).catch((
   const won=v=>v>=1e8?(v/1e8).toFixed(2)+'억':Math.round(v/1e4).toLocaleString()+'만';
   let a0=-Math.PI/2;const R=56,c=66,arcs=L.map((x,i)=>{const a1=a0+2*Math.PI*x.krw/T,big=a1-a0>Math.PI?1:0,p=`M${c+R*Math.cos(a0)} ${c+R*Math.sin(a0)}A${R} ${R} 0 ${big} 1 ${c+R*Math.cos(a1-0.0001)} ${c+R*Math.sin(a1-0.0001)}`;a0=a1;return`<path d="${p}" fill="none" stroke="${COL[i%COL.length]}" stroke-width="20"/>`}).join('');
   const svg=el('div',{});svg.innerHTML=`<svg viewBox="0 0 132 132" role="img" aria-label="포트폴리오 구성">${arcs}<text x="66" y="62" text-anchor="middle" font-size="11" fill="var(--muted)">총 평가</text><text x="66" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${won(T)}</text></svg>`;
-  const g=TC?T/TC-1:0;
-  return grp('포트폴리오',null,null,[el('div',{class:'card',cx:'st12'},[
-    el('div',{class:'kv'},[['총 평가',won(T)+'원'],['총 손익',(T-TC>=0?'+':'-')+won(Math.abs(T-TC))+'원'],['수익률',pct(g)],['환율',Math.round(fx).toLocaleString()+'원']].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===1||i===2?(g>=0?'pos':'neg'):'',text:v})]))),
-    el('div',{class:'pf'},[svg.firstElementChild,el('div',{class:'pfl'},L.map((x,i)=>el('div',{},[el('i',{style:`background:${COL[i%COL.length]}`}),el('span',{},[el('b',{text:KO[x.s]||x.s}),el('small',{text:`${x.qty}주 · ${won(x.krw)}원 · ${pct(x.px/x.cost-1)}`})]),el('em',{text:Math.round(x.krw/T*100)+'%'})])))]),
+  const g=TC?T/TC-1:0,d=T-TC;
+  return el('div',{class:'card tsum'},[
+    el('span',{class:'lab',text:'내 주식 평가금액'}),el('b',{class:'big',text:Math.round(T).toLocaleString()+'원'}),
+    el('span',{class:'chg '+(d>=0?'pos':'neg'),text:`${d>=0?'+':'-'}${Math.round(Math.abs(d)).toLocaleString()}원 (${pct(g)})`}),
+    L.length?el('div',{class:'sbar'},L.map((x,i)=>el('i',{style:`width:${x.krw/T*100}%;background:${COL[i%COL.length]}`}))):null,
+    L.length?el('div',{class:'sleg'},L.map((x,i)=>el('span',{},[el('i',{style:`background:${COL[i%COL.length]}`}),tx(`${KO[x.s]||x.s} ${Math.round(x.krw/T*100)}%`)]))):null,
+    el('span',{class:'sub',cx:'mt8',text:`달러 종목은 환율 ${Math.round(fx).toLocaleString()}원으로 계산했어요.`}),
     ...PF.filter(x=>!(x.qty>0)).map(x=>{const inp=el('input',{type:'number',min:'1',step:'1',class:'field',placeholder:'보유 수량 (주)','aria-label':x.s+' 수량'});
       return el('form',{class:'cols2 g8',onsubmit:e=>{e.preventDefault();const n=+inp.value;if(!(n>0))return;const M=loadMine(),h=M.find(y=>y.s===x.s);if(!h)return;h.qty=n;h.trades=h.trades||[[h.date||today(),'매수',n,h.cost,'처음 넣은 보유']];saveMine(M);mine($('view'))}},
-        [el('span',{class:'t15',cx:'ac'},[el('b',{text:KO[x.s]||x.s}),tx(' 수량을 넣으면 그림에 들어가요')]),el('span'),inp,el('button',{class:'btn btn-s',type:'submit',text:'넣기'})])})])])}
+        [el('span',{class:'t15',cx:'ac'},[el('b',{text:KO[x.s]||x.s}),tx(' 수량을 넣으면 합계에 들어가요')]),el('span'),inp,el('button',{class:'btn btn-s',type:'submit',text:'넣기'})])})])}
 // ===== 연금: 미너비니 단기 규칙과 따로. 장기 기준(쏠림 · 200일선 · 비중)만 본다 =====
 const PNKEY='tt-pension',loadPen=()=>{try{return JSON.parse(localStorage.getItem(PNKEY)||'[]')}catch(e){return[]}},savePen=L=>{try{localStorage.setItem(PNKEY,JSON.stringify(L))}catch(e){}syncPush()};
 function penForm(V){const f={acct:el('select',{class:'field','aria-label':'계좌'},['개인연금','퇴직연금(DC)','퇴직연금(IRP)'].map(a=>el('option',{text:a}))),kind:el('select',{class:'field','aria-label':'종류'},['ETF','펀드','현금'].map(a=>el('option',{text:a}))),
@@ -1691,14 +1700,14 @@ function compactList(key,items,groups){
   const wrap=el('div',{cx:'st8'}),bar=el('div',{class:'fbar',role:'group','aria-label':'목록 거르기'}),box=el('div',{class:'rows'});
   const search=el('input',{type:'search',placeholder:'종목 찾기','aria-label':'종목 찾기',value:S.q,oninput:e=>{S.q=e.target.value.trim().toUpperCase();render()},
     cx:'field'});
-  wrap.append(bar);if(items.length>6)wrap.append(search);wrap.append(box);
+  if(groups.length>1)wrap.append(bar);if(items.length>6)wrap.append(search);wrap.append(box);
   function render(){
     bar.replaceChildren(...groups.map(g=>{const n=g==='전체'?items.length:items.filter(it=>it.group===g).length;if(!n&&g!=='전체')return null;
       return el('button',{type:'button','aria-pressed':S.g===g?'true':'false',onclick:()=>{S.g=g;render()}},[tx(g+' '),el('b',{text:String(n)})])}).filter(Boolean));
     const vis=items.filter(it=>(S.g==='전체'||it.group===S.g)&&(!S.q||it.s.includes(S.q)));
     box.replaceChildren(...(vis.length?vis.map(it=>{const on=S.open===it.s;
       const row=el('button',{type:'button',class:'rowi','aria-expanded':on?'true':'false',onclick:()=>{S.open=on?null:it.s;render();if(!on)requestAnimationFrame(()=>box.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest',behavior:'smooth'}))}},
-        [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:it.s}),KO[it.s]?el('span',{class:'ko',text:KO[it.s]}):'']),el('span',{class:'mini',text:it.mini})]),el('span',{class:'r'},[it.chip,it.mid||''])]);
+        [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:it.title||it.s}),it.title?(it.title!==it.s?el('span',{class:'ko',text:it.s}):''):KO[it.s]?el('span',{class:'ko',text:KO[it.s]}):'']),el('span',{class:'mini',text:it.mini})]),el('span',{class:'r'},[it.chip,it.mid||''])]);
       const w=el('div',{class:'rowwrap'},[row]);if(on){w.append(el('div',{class:'rowd'},[].concat(it.detail(),[tossBtn({s:it.s})])));requestAnimationFrame(it.draw)}return w})
       :[el('div',{class:'card sub',text:'이 조건에 맞는 종목이 없어요.'})]));
   }
@@ -1724,19 +1733,21 @@ async function mine(V){
   const load=el('div',{class:'sub',text:'불러오는 중…'});LB.append(load);await loadHist();
   const PF=[];const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s);PF.push({s:h.s,qty:+h.qty||0,px:q.price,cost:h.cost,cur:q.cur||(/\.KS$/.test(h.s)?'KRW':'USD')});const r=autoStop(h,q),[spy,F]=await wDeps(),w=(()=>{try{return watchCheck({s:h.s,pivot:null,earn:null},q,spy,F)}catch(e){return null}})(),addQ=addOn(h,q,r,w),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
       const group=bad?'위험':meh?'챙길 것':'건강';
-      return{krw:q.cur==='KRW'||/\.K[SQ]$/.test(h.s),s:h.s,group,ord:bad?0:meh?1:2,chip:el('span',{class:'chip '+r.out[0][0],text:r.out[0][1].replace('오늘 할 일: ','').replace(/ → .*/,'')}),
-        mid:el('span',{class:'pnl tk '+(r.g>=0?'pos':'neg'),cx:'t15',text:pct(r.g)}),
-        mini:(h.qty?`${h.qty}주 · `:'')+`평단 $${h.cost} · 현재가 $${q.price.toFixed(2)}`+(h.stop?` · 손절 $${h.stop}`:' · 손절선 없음')+(/→/.test(r.out[0][1])?' → '+r.out[0][1].split('→ ')[1]:''),
-        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),h.qty?el('p',{class:'qv',cx:'m0 tc',text:`${h.qty}주 · 평가금액 $${Math.round(q.price*h.qty).toLocaleString()} · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),
-          mmCmds(h,q,r,w,addQ),mmWhy(h,q,r,w,addQ),histBox(h.s),
-          el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),chkList(r.out.slice(1)),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h)),(h.trades||[]).length>1?el('button',{class:'linkbtn',type:'button',text:'마지막 기록 지우기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){undoTrade(h.s);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}):null]):null,tradeForm(h,q,addQ,()=>mine(V)),
+      return{krw:q.cur==='KRW'||/\.K[SQ]$/.test(h.s),s:h.s,title:KO[h.s]||h.s,group,ord:bad?0:meh?1:2,
+        chip:el('span',{class:'val',text:h.qty?((q.cur==='KRW'||/\.K[SQ]$/.test(h.s))?Math.round(q.price*h.qty).toLocaleString()+'원':'$'+Math.round(q.price*h.qty).toLocaleString()):(/\.K[SQ]$/.test(h.s)?q.price.toLocaleString()+'원':'$'+q.price.toFixed(2))}),
+        mid:el('span',{class:r.g>=0?'pos':'neg',text:pct(r.g)}),
+        mini:(h.qty?`${h.qty}주`:'수량 없음')+(()=>{const a=r.out[0][1].replace('오늘 할 일: ','');return /^(보유|할 일)/.test(a)?'':' · '+a})(),
+        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),mmCmds(h,q,r,w,addQ),
+          el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),tradeForm(h,q,addQ,()=>mine(V)),
+          el('details',{class:'addbox more'},[el('summary',{text:'자세히 보기'}),el('div',{cx:'st12 mt8'},[
+          h.qty?el('p',{class:'qv',cx:'m0',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),mmWhy(h,q,r,w,addQ),histBox(h.s),chkList(r.out.slice(1)),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h)),(h.trades||[]).length>1?el('button',{class:'linkbtn',type:'button',text:'마지막 기록 지우기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){undoTrade(h.s);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}):null]):null,
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'손절선 바꾸기',onclick:()=>{f.s.value=h.s;f.cost.value=h.cost;f.stop.value=h.stop||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.stop.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveMine(loadMine().filter(x=>x.s!==h.s));mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
-          null],
+          null])])],
         draw:()=>draw($(id),q,{before:160,stopPx:h.stop||null,lines:[[h.cost,'평단','--m50'],...(w&&w.pivot&&w.pivot>h.cost?[[w.pivot,'피벗','--up']]:[])]})}}
     catch(e){let px=null;try{const d=await (await fetch('/api/chart?s='+encodeURIComponent(h.s))).json();px=d.price;PF.push({s:h.s,qty:+h.qty||0,px:d.price,cost:h.cost,cur:d.cur})}catch(_){}return{s:h.s,group:'위험',ord:3,chip:el('span',{class:'chip',text:px?'점검 불가':'못 불러옴'}),mini:px?`${h.qty?h.qty+'주 · ':''}평단 ${h.cost.toLocaleString()} · 현재가 ${px.toLocaleString()} · 상장 1년 안 돼 규칙 점검 불가`:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}}}))).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s));
   {const fix=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);for(let t;t=w.nextNode();)if(t.nodeValue.includes('$'))t.nodeValue=t.nodeValue.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v.replace(/,/g,'')).toLocaleString()+'원')};items.forEach(it=>{if(!it.krw)return;const d=it.detail;it.detail=()=>{const a=[].concat(d());a.forEach(x=>x&&x.nodeType===1&&fix(x));return a};it.mini=it.mini.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v).toLocaleString()+'원')})}
-  load.replaceWith(compactList('mine',items,['전체','위험','챙길 것','건강']));
+  load.replaceWith(compactList('mine',items,['전체']));
   {const pc=await pfCard(PF).catch(()=>null);if(pc&&tab==='mine'){const g0=LB.closest('.grp');g0.parentNode.insertBefore(pc,g0)}}
 }
 
