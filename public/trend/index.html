@@ -92,6 +92,8 @@ canvas{display:block;width:100%;height:auto}
 .simbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
 .simbar .pnl{font-family:var(--num);font-size:17px;margin-left:auto;font-weight:500}
 .pos{color:var(--up)}.neg{color:var(--down)}.warn{color:#c98f00;font-weight:700}
+.loading{display:flex;align-items:center;gap:8px}.loading::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--track);border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.loading::before{animation-duration:2.4s}}
 .mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;line-height:1;margin-top:1px;color:#fff;font-family:system-ui,sans-serif}.mk.ok{background:#e3f2e9;color:#2e7d52}.mk.meh{background:#fdf1d6;color:#b7791f}.mk.bad{background:#fbe6e3;color:#c2473a}.mk.info{background:var(--track);color:var(--muted)}
 .fbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.fbar::-webkit-scrollbar{display:none}
 .fbar button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
@@ -120,13 +122,13 @@ canvas{display:block;width:100%;height:auto}
     <div class="prog" id="prog"></div>
   </header>
   <nav class="tabs" aria-label="화면"><button type="button" id="tHome" aria-pressed="true">수련</button><button type="button" id="tPrac" aria-pressed="false">연습</button><button type="button" id="tMkt" aria-pressed="false">시장</button><button type="button" id="tWatch" aria-pressed="false">관심</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tLib" aria-pressed="false">규칙</button></nav>
-  <main id="view" aria-live="polite"><p class="sub">불러오는 중…</p></main>
+  <main id="view" aria-live="polite"><p class="sub loading">불러오는 중…</p></main>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
 const brk=t=>t.length>40?t.replace(/([.!?])\s+(?=\S)/g,'$1\n'):t;
-const el=(t,p={},k=[])=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a==='text'){const b=typeof v==='string'&&!['button','option','h2','summary'].includes(t)?brk(v):v;e.textContent=b;if(b!==v)e.style.whiteSpace='pre-line'}else if(a==='class')e.className=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}for(const c of[].concat(k))if(c!=null&&c!==false)e.append(c);return e};
+const el=(t,p={},k=[])=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a==='text'){const b=typeof v==='string'&&!['button','option','h2','summary'].includes(t)?brk(v):v;e.textContent=b;if(b!==v)e.style.whiteSpace='pre-line'}else if(a==='class')e.className=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}for(const c of[].concat(k))if(c!=null&&c!==false)e.append(c);if(!e.children.length&&t!=='button'&&/중…$/.test(e.textContent))e.classList.add('loading');return e};
 const tx=s=>document.createTextNode(s);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, today=()=>ymd(new Date());
