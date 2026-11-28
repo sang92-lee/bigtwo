@@ -1793,6 +1793,20 @@ function surgeChart(x,open,leg){
     today:'최근 6개월 · 초록 점 = 오늘 · 오른쪽 숫자 = 가격 · 아래 막대 = 거래량'};
   return el('div',{style:'display:grid;gap:4px'},[d.firstChild,el('span',{class:'sub',style:'font-size:12px',text:LG[leg]})]);
 }
+function bowlChart(x){
+  const W=340,H=170,VH=30,AX=44,c=x.c,n=c.length,pad=4,lim=x.low*1.5,hiP=Math.max(...c),lo=Math.min(x.low,...c),hi=Math.max(hiP,lim);
+  const X=i=>pad+i*(W-2*pad-AX)/(n-1),Y=v=>pad+8+(hi-v)/((hi-lo)||1)*(H-VH-2*pad-16);
+  const fp=v=>'$'+(v>=100?Math.round(v):v>=10?v.toFixed(1):v.toFixed(2));
+  const vmax=Math.max(...x.v)||1,bw=Math.max(1,(W-2*pad-AX)/n-0.6);
+  let g=`<rect x="${X(x.b)}" y="0" width="${W-AX-X(x.b)}" height="${H-VH}" style="fill:var(--brand-soft);opacity:.6"/>`;
+  g+=x.v.map((v,i)=>`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(H-v/vmax*VH).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v/vmax*VH).toFixed(1)}" style="fill:var(--muted);opacity:.35"/>`).join('');
+  const hl=(v,col,dash,lab)=>`<line x1="${pad}" x2="${W-AX}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(${col});stroke-width:1.2" ${dash?'stroke-dasharray="4 3"':''}/><text x="${W-AX+4}" y="${(Y(v)+3.5).toFixed(1)}" style="fill:var(${col});font-size:10.5px;font-family:var(--num)">${lab}</text>`;
+  g+=hl(hiP,'--line',true,fp(hiP))+hl(lim,'--down',true,'+50%')+hl(x.low,'--up',false,fp(x.low));
+  g+=`<polyline points="${c.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" style="stroke:var(--ink);stroke-width:1.8" stroke-linejoin="round"/>`;
+  g+=`<circle cx="${X(x.b)}" cy="${Y(x.low)}" r="3.5" style="fill:var(--up)"/><circle cx="${X(n-1)}" cy="${Y(c[n-1])}" r="4" style="fill:var(--brand);stroke:var(--card);stroke-width:1.5"/>`;
+  const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${x.s} 밥그릇 차트" style="display:block">${g}</svg>`;
+  return el('div',{style:'display:grid;gap:4px'},[d.firstChild,el('span',{class:'sub',style:'font-size:12px',text:'초록 선 = 바닥 · 빨간 점선 = 바닥 +50% (이 아래면 아직 안 오름) · 색칠 = 바닥 다지는 중 · 파란 점 = 오늘 · 맨 위 점선 = 1년 최고가'})]);
+}
 async function surge(V){
   tab='surge';setTabs();header();V.replaceChildren(el('div',{class:'sub',text:'불러오는 중…'}));
   let D;try{const r=await fetch('surge.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw 0;D=await r.json()}catch(e){V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'급등주 자료가 아직 없어요'}),el('p',{class:'why',text:'평일 아침 8시쯤 스캔이 돌면 새로 만들어져요.'})]));return}
@@ -1825,7 +1839,7 @@ async function surge(V){
   if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'동전주 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 종목 · $5 미만 동전주 중 조건 7개 중 5개 이상 ${D.nbowl}개`})]);
     if(!BW.length)bv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
     BW.forEach(x=>bv.append(row(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.n}/7`,x.n>=6,[
-      surgeChart(x,true,'bottom'),
+      bowlChart(x),
       el('b',{text:'밥그릇 조건 (1·2는 필수, 많을수록 좋음)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`바닥 +${Math.round(x.off*100)}%`,`${x.days}일째`,`평소의 ${x.dry}배`,`${x.ud}배`,`20일 폭 ${Math.round(x.rng*100)}%`,`$${x.px}`][i]]),true),
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px} · 20일 폭 ${Math.round(x.rng*100)}%`}),
       addW(x,null,'[동전주 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
