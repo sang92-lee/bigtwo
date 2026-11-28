@@ -1708,9 +1708,10 @@ async function market(V){
 const SKEY='tt-sync',STS='tt-sync-ts';
 const syncCode=()=>{try{return localStorage.getItem(SKEY)||''}catch(e){return''}};
 let syncTimer=null,syncMsg='';
-function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct}}
+function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl()}}
 // 서버 쪽이 더 많이 진행됐으면 가져온다 (수련: 푼 문제 수, 가상 계좌: 매매 수)
 function syncTake(d){
+  if(Array.isArray(d.bowl)&&d.bowl.length>=loadBowl().length){try{localStorage.setItem('tt-bowl',JSON.stringify(d.bowl))}catch(e){}}
   if(d.prog&&((d.prog.tot&&d.prog.tot.n)||0)>((P&&P.tot&&P.tot.n)||0)){P={...blank(),...d.prog};try{localStorage.setItem('tt3',JSON.stringify(P))}catch(e){}}
   const pn=x=>x?((x.hist||[]).length+(x.pos||[]).length):-1,lp=loadPP();
   if(d.paper&&pn(d.paper)>pn(lp)){try{localStorage.setItem(PKEY,JSON.stringify(d.paper))}catch(e){}}
@@ -1816,6 +1817,31 @@ const sAddW=(x,pivot,why)=>el('button',{type:'button',class:'btn ghost',text:'�
 const sChecks=(list,num)=>chkList(list.map(([t,ok,v],i)=>[ok?'ok':'bad',(num?(i+1)+'. ':'')+t,v||(ok?'맞아요':'아직이에요')]));
 const sRow=(x,sub,score,good,body)=>el('details',{class:'srow'},[el('summary',{},[el('span',{class:'tt'},[el('b',{},[tx(x.s),x.ko?el('span',{style:'font-weight:400;color:var(--muted);font-size:14px;margin-left:6px',text:x.ko}):'']),el('span',{class:'sub',text:sub})]),el('span',{class:'tk',style:'font-size:17px;color:'+(good?'var(--up)':'var(--muted)'),text:score}),el('span',{class:'chev','aria-hidden':'true'})]),el('div',{class:'sbody'},body)]);
 const sHow=(t,lines)=>el('details',{class:'addbox',style:'border-top:.5px solid var(--line);padding-top:12px'},[el('summary',{style:'font-size:15px',text:t}),el('p',{class:'sub',style:'margin:8px 0 0',text:lines})]);
+const tossLink=t=>'https://toss.onelink.me/3563614660?pid=referral&af_force_deeplink=true&af_dp='+encodeURIComponent('supertoss://securities?url='+encodeURIComponent('https://service.tossinvest.com/?nextLandingUrl='+encodeURIComponent('/stocks/'+t))+'&clearHistory=true')+'&af_web_dp='+encodeURIComponent('https://www.tossinvest.com/stocks/'+t);
+const BKEY='tt-bowl',loadBowl=()=>{try{return JSON.parse(localStorage.getItem(BKEY)||'[]')}catch(e){return[]}},saveBowl=L=>{try{localStorage.setItem(BKEY,JSON.stringify(L))}catch(e){}try{syncPush()}catch(e){}};
+function myBowlCard(){
+  const L=loadBowl(),pc=v=>(v>=0?'+':'')+Math.round(v*100)+'%';
+  const card=el('details',{class:'card addbox'},[el('summary',{text:`내 밥그릇 ${L.length}`}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:L.length?'등록한 날 가격으로 샀다고 치고 따라가요. 산 뒤 규칙(손절 -30%, 20일 신호, 더 사기, 6개월)으로 지금 할 일을 알려 줘요.':'아래 동전주 밥그릇에서 종목을 펼쳐 "내 밥그릇에 등록"을 누르면 여기서 따라가요.'})]);
+  if(L.length)card.open=true;
+  L.forEach(b=>{const box=el('div',{class:'sub',text:'불러오는 중…'});
+    card.append(el('div',{style:'display:grid;gap:6px;padding:12px 0;border-top:.5px solid var(--line)'},[
+      el('div',{style:'display:flex;justify-content:space-between;align-items:baseline;gap:8px'},[el('b',{style:'font-size:17px;font-weight:600'},[tx(b.s),b.ko?el('span',{style:'font-weight:400;color:var(--muted);font-size:14px;margin-left:6px',text:b.ko}):'']),el('span',{class:'sub',text:`${b.d.slice(5).replace('-','/')} $${b.px} 등록`})]),box,
+      el('button',{type:'button',class:'btn ghost',style:'min-height:40px;padding:8px;font-size:14px',text:'내 밥그릇에서 빼기',onclick:e=>{const t=e.currentTarget;if(t.dataset.sure){saveBowl(loadBowl().filter(x=>x.s!==b.s));surge($('view'))}else{t.dataset.sure='1';t.textContent='한 번 더 누르면 빠져요'}}})]));
+    (async()=>{try{const q=await quote(b.s),T=q.T,B=q.bars,L2=B.length-1,i0=Math.max(0,T.findIndex(t=>String(t).slice(0,10)>=b.d));
+      const now=B[L2][3],r=now/b.px-1,mx=Math.max(...B.slice(i0).map(x=>x[1]))/b.px-1,mn=Math.min(...B.slice(i0).map(x=>x[2]))/b.px-1,held=L2-i0,m50=q.ma[0][L2];
+      const r20=held>=20?B[i0+20][3]/b.px-1:null,days=Math.round((Date.now()-new Date(b.d))/864e5);
+      const acts=[];
+      if(mn<=-0.3)acts.push(['bad','손절선 닿음 → 판다',`손절 $${(b.px*0.7).toFixed(2)} (-30%) 아래로 내려갔어요. 이유는 나중에, 먼저 정리해요.`]);
+      else if(days>=182)acts.push(['meh','6개월 끝 → 정리',`등록한 지 ${days}일. 규칙상 6개월 보유가 끝났어요.`]);
+      else acts.push(['ok','들고 가요',`손절 $${(b.px*0.7).toFixed(2)}까지 ${pc(b.px*0.7/now-1)} 남음 · 6개월까지 ${182-days}일`]);
+      if(r20!=null)acts.push([r20>=0.1?'ok':r20<=-0.1?'meh':'info','20일 신호',r20>=0.1?`20일 뒤 ${pc(r20)}: 좋은 신호예요(과거 2배 확률 68%).`:r20<=-0.1?`20일 뒤 ${pc(r20)}: 약한 신호예요(35%). 미리 팔진 말고 손절선만 지켜요.`:`20일 뒤 ${pc(r20)}: 보통(40~50%).`]);
+      else acts.push(['info','20일 신호',`산 지 ${held}거래일. 20일째에 다시 봐요.`]);
+      if(mn>-0.3&&now>=b.px*1.2&&now>m50)acts.push(['ok','더 사기 조건 맞음','+20% 넘고 50일선 위예요. 사려면 처음 금액만큼만, 추가분 손절은 -15%.']);
+      box.replaceChildren(el('div',{style:'display:flex;gap:12px;flex-wrap:wrap;font-size:15px'},[el('span',{},[tx('지금 '),el('b',{class:'tk '+(r>=0?'pos':'neg'),text:pc(r)})]),el('span',{class:'sub',text:`$${now.toFixed(2)} · 최고 ${pc(mx)} · 최저 ${pc(mn)}`})]),chkList(acts));
+    }catch(e){box.textContent='가격을 못 가져왔어요. 앱(사이트 주소)에서 열어 주세요.'}})();
+  });
+  return card;
+}
 function smellCard(D){
   const SU=D.setup||[];
   const sv=el('details',{class:'card addbox'},[el('summary',{text:'추세 냄새'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
@@ -1841,10 +1867,7 @@ async function surge(V){
 
 
   // 3) 동전주 밥그릇
-  try{const G=await (await fetch('bowl_log.json?d='+new Date().toISOString().slice(0,13))).json();if(G.length){const pc2=v=>(v>=0?'+':'')+Math.round(v*100)+'%';
-    const L=G.slice().reverse().slice(0,30),hit=G.filter(g=>g.hi>=g.px*2).length,stp=G.filter(g=>g.end==='손절 -30%').length;
-    V.append(el('details',{class:'card addbox'},[el('summary',{text:`뽑은 뒤 성적 ${G.length}`}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`뽑힌 날 가격으로 샀다고 치고 매일 따라가요 · 2배 간 종목 ${hit} · 손절 -30% ${stp} · 진행 중 ${G.filter(g=>g.open!==false).length}`}),
-      chkList(L.map(g=>{const r=g.now/g.px-1,mx=g.hi/g.px-1;return[g.end==='손절 -30%'?'bad':mx>=1?'ok':r>=0?'ok':'meh',`${g.s}${g.ko?' '+g.ko:''}`,`${g.d.slice(5).replace('-','/')} $${g.px} → 지금 ${pc2(r)} · 최고 ${pc2(mx)}${g.end?' · '+g.end:''}`]}))]))}}catch(e){}
+  V.append(myBowlCard());
   let bv=null;
   if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'동전주 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 $5 미만 동전주 · 점수 11점 중 4점 이상 ${D.nbowl}개 · 점수 순`})]);
     if(!BW.length)bv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
@@ -1854,7 +1877,8 @@ async function surge(V){
       x.bonus?el('b',{text:`전문가 가산점 (1점씩) · 합계 ${x.tot}/${x.bonus.length+5}점`}):'',x.bonus?sChecks(['바닥 120일 넘게 다짐 (와인스타인 1단계)','소외주: 하루 거래대금 200만$ 미만','와이코프 매집: 오른 날 거래량 1.5배 넘음','주가 $2 미만','최근 20일 안에 거래량 2배 터진 날','아직 50일선 아래 (첫 반등 전)'].map((t,i)=>[t,x.bonus[i],i===1?'$'+Math.round((x.dvol||0)/1e4)/100+'M':i===2?x.ud+'배':undefined])):'',
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px} · 20일 폭 ${Math.round(x.rng*100)}%`}),
       el('p',{class:'sub',style:'margin:0',text:`오늘 $${x.px}에 산다면 손절 $${(x.px*0.7).toFixed(2)} (-30%) · 6개월 보유`}),
-      el('a',{class:'btn ghost',href:'https://m.stock.naver.com/worldstock/stock/'+(x.nv||x.s+'.O')+'/discussion',target:'_blank',rel:'noopener',style:'display:grid;place-items:center;text-decoration:none'},[tx('종목토론 보기 (네이버 증권)')]),
+      el('button',{type:'button',class:'btn',text:loadBowl().some(b=>b.s===x.s)?'내 밥그릇에 있어요 ✓':`내 밥그릇에 등록 ($${x.px})`,disabled:loadBowl().some(b=>b.s===x.s),onclick:e=>{saveBowl(loadBowl().concat([{s:x.s,ko:x.ko||'',d:D.asof,px:x.px}]));surge($('view'))}}),
+      el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},[el('a',{class:'btn ghost',href:tossLink(x.s),target:'_blank',rel:'noopener',style:'display:grid;place-items:center;text-decoration:none;font-size:15px'},[tx('토스 앱에서 보기')]),el('a',{class:'btn ghost',href:'https://m.stock.naver.com/worldstock/stock/'+(x.nv||x.s+'.O')+'/discussion',target:'_blank',rel:'noopener',style:'display:grid;place-items:center;text-decoration:none;font-size:15px'},[tx('네이버 종목토론')])]),
       sAddW(x,null,'[동전주 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
     bv.append(sHow('전문가 규칙, 데이터로 점검',`폭락 70%↑ + 바닥에서 10~50%(기본 2배 확률 30%)에 유명한 규칙을 하나씩 더해 봤어요. 5년치 미국 종목 기준이에요.\n\n도움 됨 ✓\n· 주가 $2 미만 69% · $5 미만 59%\n· 소외주(거래대금 200만$ 미만) 43%: 아무도 안 볼 때가 바닥이에요\n· 바닥 120일 넘게 다짐(와인스타인 1단계) 39%\n· 거래량 바짝 마름(와이코프: 팔 사람이 다 팖) 39%\n· 거래량 2배 터진 날(와이코프 신호) 37%\n· 오른 날 거래량 1.5배(와이코프 매집) 36%\n\n안 맞음 ✗\n· 40일 고점 돌파 뒤 매수(오닐·와인스타인 돌파) 0%(10번): 폭락주는 돌파 때 이미 늦거나 실패했어요\n· 50일선 위 21% · 200일선 위 17%: 추세 확인을 기다리면 바닥 반등을 놓쳐요\n· 거래대금 큰 종목 18%\n\n표본이 수십~수백 번이라 참고만 해요.`));
     bv.append(sHow('산 뒤 규칙 (손절·추가·지켜보기)',`5년치 동전주 밥그릇 ${'207'}번을 6개월 동안 따라가며 시험한 결과예요.\n\n손절: 산 가격 -30%에서 판다\n· -15% 손절은 오히려 손해예요. 동전주는 원래 크게 흔들려서, 나중에 2배 갈 종목도 먼저 털려요(2배 성공 44% → 27%).\n· -30%가 돈을 지키면서 2배 기회를 가장 많이 남겼어요(30%↓ 큰 손실 10% → 0%에 가깝게).\n\n파는 때: 6개월 들고 간다\n· +100%에 절반 팔기, 고점 대비 -25%에 팔기, 50일선 깨면 팔기 모두 평균 수익을 줄였어요. 큰 상승을 중간에 끊어서예요.\n\n지켜보기: 산 뒤 20일이 신호예요\n· 20일 뒤 +10% 넘게 올랐으면 이후 2배 확률 68%\n· 20일 뒤 -10% 아래면 35% (팔지는 말고 손절선만 지켜요. 미리 팔아도 성적이 안 좋아졌어요)\n\n더 사기: +20% 넘고 50일선 위일 때만 처음 금액만큼\n· 추가분은 손절 -15%. 평균은 +42%지만 이길 확률이 35%라 작게만 해요.\n\n⚠️ 지금 살아남은 종목으로만 시험해서 평균 수익(+100%대)은 크게 부풀려져 있어요. 규칙끼리 비교하는 용도로만 봐요.`));
