@@ -145,11 +145,13 @@ def bowl_now(s, d):
     ud = float(uv / dv) if dv else 3.0
     rng = C[t - 19:t + 1].max() / C[t - 19:t + 1].min() - 1
     ok = [True, True, base_days >= 60, dry < 0.7, ud >= 1.2, rng >= 0.2, C[t] < 5]
+    dvol = float(C[t] * av)
+    bonus = [base_days >= 120, dvol < 2e6, ud >= 1.5, C[t] < 2, (float(V[t - 19:t + 1].max() / av) >= 2) if av else False]
     n = int(sum(map(bool, ok)))
     if n < 5 or C[t] >= 5: return None
     st = t - 250
     return dict(s=s, n=n, ok=[bool(x) for x in ok], crash=round(float(crash), 3), days=int(base_days), off=round(float(off), 3), rng=round(float(rng), 3),
-                dry=round(dry, 2), ud=round(ud, 2), px=round(float(C[t]), 2), low=round(lo, 2), hi=round(hi_before, 2), b=max(0, lo_i - st),
+                dry=round(dry, 2), ud=round(ud, 2), dvol=round(dvol), bonus=[bool(x) for x in bonus], px=round(float(C[t]), 2), low=round(lo, 2), hi=round(hi_before, 2), b=max(0, lo_i - st),
                 c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
 
 def penny_bowl(spy):
