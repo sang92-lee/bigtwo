@@ -223,6 +223,9 @@ h1{font-size:30px;font-weight:700}
 .lib details:has(+.cat),.lib details:last-child{border-bottom-left-radius:12px;border-bottom-right-radius:12px}
 .lib .cat+details:has(+.cat),.lib .cat+details:last-child{border-radius:12px}
 .lib summary{font-size:17px;font-weight:400;line-height:1.4}
+.addbox summary{font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:28px}.addbox summary::after{content:'';width:8px;height:8px;border-right:2px solid #c4c4c7;border-bottom:2px solid #c4c4c7;transform:rotate(45deg) translateY(-3px);transition:transform .2s}.addbox[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+input::placeholder{color:#a1a1a6}
+.rowi .car{font-size:22px;font-weight:300;color:#c4c4c7;line-height:1}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -1240,14 +1243,14 @@ const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 �
 async function watch(V){
   rtMark('watch');
   tab='watch';setTabs();header();const M=loadW();if(Date.now()-(watch.pt||0)>120e3){watch.pt=Date.now();syncPull().then(c=>{if(c&&tab==='watch')watch(V)})}V.replaceChildren();
-  V.append(el('p',{class:'sub',text:'필수 7개(차트 6 + 실적 1)가 다 ✓여야 책 기준 타점이에요. 줄을 누르면 차트와 체크리스트가 열려요.\n오늘 종가 기준 점검표이고, 매매 지시가 아니에요. 기기 연결을 하면 목록이 서버에도 저장돼요.'}));
-  {const mb=el('button',{type:'button',class:'rowi',style:'background:var(--card);border:1px solid var(--line);border-radius:14px',onclick:()=>market($('view'))},[el('span',{class:'tk',text:'시장'}),el('span',{class:'sub',text:'불러오는 중…'}),el('span'),el('span',{class:'mini',text:''}),el('span',{class:'car',text:'›'})]);V.append(mb);
+  V.append(el('p',{class:'sub',text:'필수 7개가 다 맞아야 책 기준 타점이에요. 오늘 종가 기준 점검표예요.'}));
+  {const mb=el('button',{type:'button',class:'rowi',style:'background:var(--card);border-radius:12px',onclick:()=>market($('view'))},[el('span',{class:'tk',text:'시장'}),el('span',{class:'sub',text:'불러오는 중…'}),el('span'),el('span',{class:'mini',text:''}),el('span',{class:'car',text:'›'})]);V.append(mb);
    loadMkt().then(M=>{const v=mktVerdict(M);mb.replaceChildren(el('b',{style:'font-size:16px;white-space:nowrap',text:'시장 날씨'}),el('span'),el('span',{class:'chip '+v.tone,text:v.word}),el('span',{class:'mini',text:v.act}),el('span',{class:'car',text:'›'}))}).catch(()=>mb.remove())}
   const f={s:el('input',{type:'text',placeholder:'종목 (예: ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
     earn:el('input',{type:'date','aria-label':'다음 실적 발표일'}),why:el('input',{type:'text',placeholder:'왜 관심 있나 (예: 매출 3년 +30%, 템플릿 6/7)','aria-label':'메모'})};
   Object.values(f).forEach(i=>i.setAttribute('style',inputStyle));
   const msg=el('div',{class:'sub'});
-  const det=el('details',{class:'card addbox'},[el('summary',{text:'+ 관심 종목 넣기 · 고치기'}),el('form',{style:'display:grid;gap:8px;margin-top:10px',onsubmit:async e=>{e.preventDefault();const s=f.s.value.trim().toUpperCase();
+  const det=el('details',{class:'card addbox'},[el('summary',{text:'관심 종목 넣기'}),el('form',{style:'display:grid;gap:8px;margin-top:10px',onsubmit:async e=>{e.preventDefault();const s=f.s.value.trim().toUpperCase();
       if(!s){msg.textContent='종목 코드를 넣어주세요.';return}
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
       const old=loadW().find(x=>x.s===s);const M2=loadW().filter(x=>x.s!==s);
@@ -1264,8 +1267,8 @@ async function watch(V){
     if(!M.length)sd.open=true;V.append(sd)}
   try{const SC=await (await fetch('scan.json')).json(),add=L=>{const t=new Date().toISOString().slice(0,10),cur=new Set(loadW().map(x=>x.s));saveW(loadW().concat(L.filter(x=>!cur.has(x.s)).map(x=>({s:x.s,pivot:null,earn:null,why:x.why,added:t}))));watch(V)};
     const np=SC.pass.filter(x=>!have.has(x.s)),nn=SC.near.filter(x=>!have.has(x.s));
-    if(np.length||nn.length){const d=el('details',{class:'card addbox'},[el('summary',{text:`${SC.asof.slice(5).replace('-','/')} 스캔: 필수 통과 ${SC.pass.length}개 · 아깝게 빠진 ${SC.near.length}개`}),el('div',{style:'display:grid;gap:8px;margin-top:10px'},[
-      el('p',{class:'sub',style:'margin:0',text:`신고가 근처 미국 종목 ${SC.n}개에 필수 7개(차트 6 + 실적) 규칙을 돌린 결과예요.\n통과: ${SC.pass.map(x=>x.s).join(', ')}\n아깝게 빠짐: ${SC.near.map(x=>x.s).join(', ')}\n규칙 결과표이고, 추천이 아니에요.`}),
+    if(np.length||nn.length){const d=el('details',{class:'card addbox'},[el('summary',{text:`오늘의 스캔 (${SC.asof.slice(5).replace('-','/')} 종가)`}),el('div',{style:'display:grid;gap:8px;margin-top:10px'},[
+      el('p',{class:'sub',style:'margin:0',text:`미국 ${SC.n.toLocaleString()}종목에 필수 7개를 돌린 결과예요. 추천이 아니에요.\n통과 ${SC.pass.length}개: ${SC.pass.map(x=>x.s).join(', ')||'없음'}\n아깝게 빠짐 ${SC.near.length}개: ${SC.near.map(x=>x.s).join(', ')||'없음'}`}),
       np.length?el('button',{class:'btn',type:'button',text:`필수 통과 ${np.length}개 넣기`,onclick:()=>add(np)}):'',
       nn.length?el('button',{class:'btn ghost',type:'button',text:`아깝게 빠진 ${nn.length}개도 넣기`,onclick:()=>add(nn)}):''])]);
       if(!M.length||np.length)d.open=true;V.insertBefore(d,det)}}catch(e){}
@@ -1314,7 +1317,7 @@ function compactList(key,items,groups){
   }
   render();return wrap;
 }
-const inputStyle='font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0;width:100%';
+const inputStyle='font:inherit;font-size:17px;padding:11px 14px;min-height:44px;border:0;border-radius:10px;background:var(--track);color:var(--ink);min-width:0;width:100%';
 async function mine(V){
   tab='mine';setTabs();header();const M=loadMine();if(Date.now()-(mine.pt||0)>120e3){mine.pt=Date.now();syncPull().then(c=>{if(c&&tab==='mine')mine(V)})}V.replaceChildren();
   V.append(el('p',{class:'sub',text:'실제로 가진 주식을 책 규칙에 비춰 봐요. 줄을 누르면 차트와 점검표가 열려요.\n매매 지시가 아니라 점검표예요. 기기 연결을 하면 목록이 서버에도 저장돼요.'}));
