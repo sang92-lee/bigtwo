@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>화면 제작 도구</title>
+<style>
+:root{--bg:#e9e9ee;--card:#fff;--ink:#000;--muted:#8a8a8e;--line:rgba(60,60,67,.16);--blue:#007aff;--pick:#ff2d55}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#fff;--muted:#98989f;--line:rgba(84,84,88,.6)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,'Apple SD Gothic Neo',system-ui,sans-serif;letter-spacing:-.01em}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:.5px solid var(--line)}
+h1{font-size:20px;margin:0 auto 0 0;letter-spacing:-.02em}
+button{font:inherit;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.grid{display:flex;flex-wrap:wrap;gap:28px 24px;padding:20px 16px 120px;justify-content:center}
+figure{margin:0;display:grid;gap:8px;justify-items:center}
+figcaption{font-size:13px;color:var(--muted)}figcaption b{color:var(--ink);font-weight:600;margin-right:6px}
+.phone{width:calc(390px*var(--z));height:calc(844px*var(--z));border-radius:calc(46px*var(--z));background:#111;padding:calc(10px*var(--z));box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.phone>div{width:100%;height:100%;border-radius:calc(37px*var(--z));overflow:hidden;background:#f2f2f7}
+iframe{width:370px;height:824px;border:0;transform:scale(var(--z));transform-origin:0 0;display:block}
+#bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.2);display:none;gap:6px}
+#bar.on{display:grid}#bar code{font:13px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+#bar .sub{font-size:12px;color:var(--muted)}
+</style></head><body>
+<header><h1>화면 제작 도구</h1>
+<button id="pick" aria-pressed="false">요소 집기</button>
+<button id="zoom">크게 보기</button>
+<button id="reload">새로 고침</button></header>
+<div class="grid" id="grid"></div>
+<div id="bar"><span class="sub">집은 요소 (복사됐어요 · 채팅에 붙여 넣고 "이거 이렇게 고쳐" 하면 돼요)</span><code id="out"></code></div>
+<script>
+const S=[['home','수련','첫 화면'],['prac','연습',''],['mkt','시장',''],['surge','밥그릇','목록'],['watch','관심','목록'],['watch-open','관심','종목 펼침'],['watch-empty','관심','빈 상태'],['mine','내 주식','목록'],['mine-open','내 주식','종목 펼침'],['mine-empty','내 주식','빈 상태'],['lib','규칙','']];
+let z=.62,pick=false;const G=document.getElementById('grid'),out=document.getElementById('out'),bar=document.getElementById('bar');
+document.documentElement.style.setProperty('--z',z);
+function label(n,name){const parts=[];for(let e=n;e&&e.id!=='view'&&e.tagName!=='BODY';e=e.parentElement){let t=e.tagName.toLowerCase();if(e.classList.length)t+='.'+[...e.classList].join('.');parts.unshift(t)}
+  const txt=(n.innerText||n.textContent||'').trim().replace(/\s+/g,' ').slice(0,40);return `[${name}] ${parts.slice(-4).join(' > ')}\n글자: "${txt}"`}
+function hook(f,name){const d=f.contentDocument;if(!d)return;const st=d.createElement('style');st.textContent='.__pk{outline:2px solid #ff2d55!important;outline-offset:1px}';d.head.append(st);let last=null;
+  d.addEventListener('mouseover',e=>{if(!pick)return;last&&last.classList.remove('__pk');last=e.target;last.classList.add('__pk')},true);
+  d.addEventListener('click',e=>{if(!pick)return;e.preventDefault();e.stopPropagation();last&&last.classList.remove('__pk');const t=label(e.target,name);out.textContent=t;bar.classList.add('on');navigator.clipboard?.writeText(t).catch(()=>{})},true)}
+function build(){G.replaceChildren(...S.map(([k,n,st])=>{const f=document.createElement('iframe');f.src='./?demo='+k+'&t='+Date.now();f.title=n+' '+st;f.addEventListener('load',()=>hook(f,n+(st?' · '+st:'')));
+  const fig=document.createElement('figure');fig.innerHTML=`<div class="phone"><div></div></div><figcaption><b>${n}</b>${st}</figcaption>`;fig.querySelector('.phone>div').append(f);return fig}))}
+document.getElementById('pick').onclick=e=>{pick=!pick;e.currentTarget.setAttribute('aria-pressed',pick);if(!pick)bar.classList.remove('on')};
+document.getElementById('zoom').onclick=e=>{z=z<.8?1:.62;e.currentTarget.textContent=z<.8?'크게 보기':'작게 보기';document.documentElement.style.setProperty('--z',z)};
+document.getElementById('reload').onclick=build;
+build();
+</script></body></html>

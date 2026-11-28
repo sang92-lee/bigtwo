@@ -327,6 +327,8 @@ h1{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.03em;padding-
 
 <script>
 // 화면에 빈 값(null·false)이 'null' 글자로 찍히지 않게: 넣을 때 빈 값은 건너뛴다
+// 디자인 미리보기용 데모 모드(?demo=화면): 저장소를 메모리로 바꿔 진짜 목록·동기화는 건드리지 않는다
+if(/[?&]demo=/.test(location.search)){const m={};try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},clear:()=>{for(const k in m)delete m[k]}}})}catch(e){}window.__DEMO=new URLSearchParams(location.search).get('demo')}
 ['append','prepend','replaceChildren','before','after'].forEach(m=>{for(const P of [Element.prototype]){const o=P[m];if(o)P[m]=function(...a){return o.apply(this,a.filter(x=>x!=null&&x!==false))}}});
 const $=id=>document.getElementById(id);
 const brk=t=>t.length>40?t.replace(/([.!?])\s+(?=\S)/g,'$1\n'):t;
@@ -1998,6 +2000,10 @@ $('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib
   P={...blank(),...P};
   try{Q=await (await fetch('data.json')).json();BUYS=Q.filter(q=>q.kind==='buy')}catch(e){$('view').textContent='문제 데이터를 못 불러왔어요. 새로고침해 주세요.';return}
   if(syncCode())await syncPull();
+  if(window.__DEMO){const D=__DEMO,t='2026-11-20',W=['ANET','META','PLTR','RS'].map(x=>({s:x,pivot:null,earn:null,why:'',added:t}));
+    if(!/empty/.test(D)){saveW(W);saveMine([{s:'META',cost:600,stop:540,date:t},{s:'ANET',cost:150,stop:138,date:t}]);try{localStorage.setItem('tt-bowl',JSON.stringify([{s:'CRDF',ko:'카디프 온콜로지',d:t,px:0.9}]))}catch(e){}}
+    const k=D.split('-')[0];if(/open/.test(D))LSTATE[k]={g:'전체',q:'',open:k==='mine'?'META':'ANET'};
+    ({home,prac,lib,mkt:()=>market($('view')),surge:()=>surge($('view')),watch:()=>watch($('view')),mine:()=>mine($('view'))}[k]||home)();return}
   home();
   db=await (window.claude?.use?.('db')??null);
   if(db){try{const s=await db.doc('progress/v3').get();if(s.exists){const r=s.data();if((r.tot?.n||0)>=(P.tot?.n||0))P={...blank(),...r}}}catch(e){} if(tab==='home'&&!S)home()}
