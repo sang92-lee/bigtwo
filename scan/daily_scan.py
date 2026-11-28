@@ -68,6 +68,7 @@ def zig(H, Lw, s, e, th=0.05):
 
 # 3) 필수 1~5 (차트) — 관심 탭 watchCheck 와 같은 규칙
 res = []
+BR = dict(n=0, a50=0, a200=0, t7=0, nh=0, nl=0)
 for s, d in frames.items():
     try:
         H, Lw, C, V = d['High'].values, d['Low'].values, d['Close'].values, d['Volume'].values
@@ -76,6 +77,8 @@ for s, d in frames.items():
         tp = [c > m150[L] and c > m200[L], m150[L] > m200[L], m200[L] > m200[L - 22], m50[L] > m150[L] and m50[L] > m200[L],
               c > m50[L], c >= 1.3 * Lw[L - 251:].min(), c >= 0.75 * H[L - 251:].max()]
         n = int(sum(map(bool, tp)))
+        BR['n'] += 1; BR['a50'] += int(c > m50[L]); BR['a200'] += int(c > m200[L]); BR['t7'] += int(n == 7)
+        BR['nh'] += int(H[L] >= H[L - 251:L].max()); BR['nl'] += int(Lw[L] <= Lw[L - 251:L].min())
         if n < 7: continue
         rsd = rs(C) - SRS
         a0 = max(0, L - 250)
@@ -150,3 +153,40 @@ except Exception: hist = []
 hist = [h for h in hist if h.get('asof') != out['asof']] + [dict(asof=out['asof'], n=out['n'], pass_list=[p['s'] for p in P], near=[p['s'] for p in N])]
 json.dump(hist[-120:], open(HIST, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('pass', [p['s'] for p in P], 'near', [p['s'] for p in N])
+
+# 5) 시장 현황판 (trend/mkt.json): 지수·VIX·금리·업종 날씨·시장 체력·스캔 추이
+MK = os.path.join(HERE, '..', 'public', 'trend', 'mkt.json')
+SECT = {'XLK': '기술', 'SMH': '반도체', 'IGV': '소프트웨어', 'XLC': '통신·미디어', 'XLY': '경기소비재', 'XLP': '필수소비재', 'XLV': '헬스케어',
+        'XLF': '금융', 'XLI': '산업재', 'XLE': '에너지', 'XLB': '소재', 'XLRE': '부동산', 'XLU': '유틸리티'}
+IDX = {'SPY': 'S&P500', 'QQQ': '나스닥100', 'IWM': '중소형주(러셀2000)'}
+raw = dl(list(SECT) + list(IDX) + ['^VIX', '^TNX'])
+def ser(t):
+    try: return raw[t]['Close'].dropna()
+    except Exception: return None
+def trend(c):
+    v = c.values; L = len(v) - 1; m50 = c.rolling(50).mean().values; m200 = c.rolling(200).mean().values
+    return dict(last=round(float(v[L]), 2), r20=round(float(v[L] / v[L - 20] - 1), 4), r63=round(float(v[L] / v[L - 63] - 1), 4),
+                a50=bool(v[L] > m50[L]), a200=bool(v[L] > m200[L]), up50=bool(m50[L] > m50[L - 10]))
+def ddays(t):
+    try:
+        d = raw[t].dropna(); C, V = d['Close'].values, d['Volume'].values
+        return int(sum(1 for i in range(len(C) - 25, len(C)) if C[i] < C[i - 1] * 0.998 and V[i] > V[i - 1]))
+    except Exception: return None
+idx = {}
+for t, nm in IDX.items():
+    c = ser(t)
+    if c is not None: idx[t] = dict(name=nm, dd=ddays(t), **trend(c))
+sect = []
+for t, nm in SECT.items():
+    c = ser(t)
+    if c is not None: sect.append(dict(t=t, name=nm, **trend(c)))
+sect.sort(key=lambda x: -(x['r20'] + x['r63']))
+vix = ser('^VIX'); tnx = ser('^TNX')
+mk = dict(asof=out['asof'], made=out['made'], idx=idx, sect=sect,
+          vix=None if vix is None else dict(last=round(float(vix.iloc[-1]), 2), chg20=round(float(vix.iloc[-1] - vix.iloc[-21]), 2)),
+          tnx=None if tnx is None else dict(last=round(float(tnx.iloc[-1]), 2), chg20=round(float(tnx.iloc[-1] - tnx.iloc[-21]), 2)),
+          breadth=dict(n=BR['n'], a50=round(BR['a50'] / max(1, BR['n']), 3), a200=round(BR['a200'] / max(1, BR['n']), 3),
+                       t7=BR['t7'], nh=BR['nh'], nl=BR['nl']),
+          scan=[dict(asof=h['asof'], p=len(h.get('pass_list', [])), n=len(h.get('near', []))) for h in hist[-10:]])
+json.dump(mk, open(MK, 'w'), ensure_ascii=False, separators=(',', ':'))
+print('market', mk['breadth'], [x['name'] for x in sect[:3]])
