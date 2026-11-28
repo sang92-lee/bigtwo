@@ -335,6 +335,7 @@ const mk=k=>el('span',{class:'mk '+(k==='ok'?'ok':k==='bad'?'bad':k==='info'?'in
 const pct=x=>(x>=0?'+':'')+(Math.round(x*1000)/10)+'%';
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const NT=window.TrendNative;
+let KO={};fetch('names_ko.json').then(r=>r.ok?r.json():{}).then(j=>{KO=j||{}}).catch(()=>{});
 const buzz=ok=>{try{if(NT){ok?NT.ok():NT.err()}else navigator.vibrate&&navigator.vibrate(ok?8:[12,40,12])}catch(e){}};
 // 누르는 손맛: 안드로이드 WebView는 터치 리스너가 있어야 :active(눌림 모양)가 보인다. 앱에서는 누르는 순간 폰 '틱' 진동도.
 document.addEventListener('touchstart',()=>{},{passive:true});
@@ -1500,6 +1501,7 @@ async function watch(V){
       np.length?el('button',{class:'btn',type:'button',text:`필수 통과 ${np.length}개 넣기`,onclick:()=>add(np)}):'',
       nn.length?el('button',{class:'btn ghost',type:'button',text:`아깝게 빠진 ${nn.length}개도 넣기`,onclick:()=>add(nn)}):''])]);
       if(!M.length||np.length)d.open=true;V.insertBefore(d,det)}}catch(e){}
+  try{const SD=await (await fetch('surge.json?d='+new Date().toISOString().slice(0,13))).json();if(SD.setup)V.insertBefore(smellCard(SD),det)}catch(e){}
   if(!M.length)return;
   if(!M.every(h=>loadSum()[h.s+'|'+(h.pivot||'')+'|'+(h.earn||'')]))try{await quote(M[0].s)}catch(e){V.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'관심 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   // 지난 점검 결과(요약)를 저장해두고 바로 보여준다. 30분 지났을 때만 뒤에서 새로 점검.
@@ -1539,7 +1541,7 @@ function compactList(key,items,groups){
     const vis=items.filter(it=>(S.g==='전체'||it.group===S.g)&&(!S.q||it.s.includes(S.q)));
     box.replaceChildren(...(vis.length?vis.map(it=>{const on=S.open===it.s;
       const row=el('button',{type:'button',class:'rowi','aria-expanded':on?'true':'false',onclick:()=>{S.open=on?null:it.s;render();if(!on)requestAnimationFrame(()=>box.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest',behavior:'smooth'}))}},
-        [el('span',{class:'tk',text:it.s}),it.mid||el('span'),it.chip,el('span',{class:'mini',text:it.mini}),el('span',{class:'car'+(on?' on':''),text:'›','aria-hidden':'true'})]);
+        [el('span',{class:'tk'},[tx(it.s),KO[it.s]?el('span',{style:'font-weight:400;font-size:13px;color:var(--muted);margin-left:6px',text:KO[it.s]}):'']),it.mid||el('span'),it.chip,el('span',{class:'mini',text:it.mini}),el('span',{class:'car'+(on?' on':''),text:'›','aria-hidden':'true'})]);
       const w=el('div',{class:'rowwrap'},[row]);if(on){w.append(el('div',{class:'rowd'},it.detail()));requestAnimationFrame(it.draw)}return w})
       :[el('div',{class:'card sub',text:'이 조건에 맞는 종목이 없어요.'})]));
   }
@@ -1794,18 +1796,36 @@ function surgeChart(x,open,leg){
   return el('div',{style:'display:grid;gap:4px'},[d.firstChild,el('span',{class:'sub',style:'font-size:12px',text:LG[leg]})]);
 }
 function bowlChart(x){
-  const W=340,H=170,VH=30,AX=44,c=x.c,n=c.length,pad=4,lim=x.low*1.5,hiP=Math.max(...c),lo=Math.min(x.low,...c),hi=Math.max(hiP,lim);
+  const W=340,H=170,VH=30,AX=44,c=x.c,n=c.length,pad=4,lim=x.low*1.5,hiP=Math.max(...c),lo=Math.min(x.low,c[c.length-1]*0.7,...c),hi=Math.max(hiP,lim);
   const X=i=>pad+i*(W-2*pad-AX)/(n-1),Y=v=>pad+8+(hi-v)/((hi-lo)||1)*(H-VH-2*pad-16);
   const fp=v=>'$'+(v>=100?Math.round(v):v>=10?v.toFixed(1):v.toFixed(2));
   const vmax=Math.max(...x.v)||1,bw=Math.max(1,(W-2*pad-AX)/n-0.6);
   let g=`<rect x="${X(x.b)}" y="0" width="${W-AX-X(x.b)}" height="${H-VH}" style="fill:var(--brand-soft);opacity:.6"/>`;
   g+=x.v.map((v,i)=>`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(H-v/vmax*VH).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v/vmax*VH).toFixed(1)}" style="fill:var(--muted);opacity:.35"/>`).join('');
   const hl=(v,col,dash,lab)=>`<line x1="${pad}" x2="${W-AX}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(${col});stroke-width:1.2" ${dash?'stroke-dasharray="4 3"':''}/><text x="${W-AX+4}" y="${(Y(v)+3.5).toFixed(1)}" style="fill:var(${col});font-size:10.5px;font-family:var(--num)">${lab}</text>`;
-  g+=hl(hiP,'--line',true,fp(hiP))+hl(lim,'--down',true,'+50%')+hl(x.low,'--up',false,fp(x.low));
+  const stp=c[n-1]*0.7;
+  g+=hl(hiP,'--line',true,fp(hiP))+hl(lim,'--down',true,'+50%')+hl(x.low,'--up',false,fp(x.low))+(stp>=lo?hl(stp,'--down',false,'손절'):'');
   g+=`<polyline points="${c.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" style="stroke:var(--ink);stroke-width:1.8" stroke-linejoin="round"/>`;
   g+=`<circle cx="${X(x.b)}" cy="${Y(x.low)}" r="3.5" style="fill:var(--up)"/><circle cx="${X(n-1)}" cy="${Y(c[n-1])}" r="4" style="fill:var(--brand);stroke:var(--card);stroke-width:1.5"/>`;
   const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${x.s} 밥그릇 차트" style="display:block">${g}</svg>`;
-  return el('div',{style:'display:grid;gap:4px'},[d.firstChild,el('span',{class:'sub',style:'font-size:12px',text:'초록 선 = 바닥 · 빨간 점선 = 바닥 +50% (이 아래면 아직 안 오름) · 색칠 = 바닥 다지는 중 · 파란 점 = 오늘 · 맨 위 점선 = 1년 최고가'})]);
+  return el('div',{style:'display:grid;gap:4px'},[d.firstChild,el('span',{class:'sub',style:'font-size:12px',text:'약 1년(250거래일) · 초록 선 = 바닥 · 빨간 실선 = 오늘 사면 손절선(-30%) · 빨간 점선 = 바닥 +50% (이 아래면 아직 안 오름) · 색칠 = 바닥 다지는 중 · 파란 점 = 오늘 · 맨 위 점선 = 1년 최고가'})]);
+}
+const SIG8=['템플릿 7/7','시장보다 강함','거래량 바짝 마름','마지막 조임 6% 안','피벗 3% 안','매집(오른 날 거래량이 더 많음)','최근 5일 조용한 마감','포켓 피벗(조용히 큰 매수)'];
+const sAddW=(x,pivot,why)=>el('button',{type:'button',class:'btn ghost',text:'관심 종목에 넣기',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot,earn:null,why,added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}});
+const sChecks=(list,num)=>chkList(list.map(([t,ok,v],i)=>[ok?'ok':'bad',(num?(i+1)+'. ':'')+t,v||(ok?'맞아요':'아직이에요')]));
+const sRow=(x,sub,score,good,body)=>el('details',{class:'srow'},[el('summary',{},[el('span',{class:'tt'},[el('b',{},[tx(x.s),x.ko?el('span',{style:'font-weight:400;color:var(--muted);font-size:14px;margin-left:6px',text:x.ko}):'']),el('span',{class:'sub',text:sub})]),el('span',{class:'tk',style:'font-size:17px;color:'+(good?'var(--up)':'var(--muted)'),text:score}),el('span',{class:'chev','aria-hidden':'true'})]),el('div',{class:'sbody'},body)]);
+const sHow=(t,lines)=>el('details',{class:'addbox',style:'border-top:.5px solid var(--line);padding-top:12px'},[el('summary',{style:'font-size:15px',text:t}),el('p',{class:'sub',style:'margin:8px 0 0',text:lines})]);
+function smellCard(D){
+  const SU=D.setup||[];
+  const sv=el('details',{class:'card addbox'},[el('summary',{text:'추세 냄새'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
+  if(!SU.length)sv.append(el('p',{class:'why',text:'오늘은 조건에 맞는 종목이 없어요. 시장이 약할 땐 원래 잘 안 나와요.'}));
+  SU.forEach(x=>sv.append(sRow(x,`피벗 $${x.piv}까지 ${Math.round(-x.dist*1000)/10}% · 바닥 ${x.weeks}주`,`${x.score}/${x.max||8}`,x.score>=5,[
+    surgeChart({...x,b:x.c.length-1},true,'today'),
+    el('b',{text:'추세 냄새 신호 (많을수록 좋음)'}),sChecks(SIG8.map(t=>[t,(x.sig||[]).includes(t)]),true),
+    el('p',{class:'sub',style:'margin:0',text:`조임 ${x.cons.map(v=>'-'+Math.round(v*100)+'%').join(' → ')} · 거래량 평소의 ${x.dry}배 · 템플릿 ${x.n7}/7`}),
+    sAddW(x,x.piv,'[추세 냄새] '+x.score+'/'+(x.max||8)+' · '+(x.sig||[]).join(', '))])));
+  sv.append(sHow('읽는 법','사는 날은 지금이 아니라 피벗을 거래량 실어(평소 1.4배 넘게) 뚫는 날이에요.\n냄새가 나도 대부분은 안 터져요. 지켜볼 종목을 고르는 용도예요.'));
+  return sv;
 }
 async function surge(V){
   tab='surge';setTabs();header();V.replaceChildren(el('div',{class:'sub',text:'불러오는 중…'}));
@@ -1813,40 +1833,32 @@ async function surge(V){
   V.replaceChildren();
   const pc=x=>(x>=0?'+':'')+Math.round(x*100)+'%',asof=D.asof.slice(5).replace('-','/'),SU=D.setup||[],BW=D.bowl||[],RB=D.rebound||[];
   const tone={'교과서형':'ok','추세 이어가기형':'meh','애매형':'meh','바닥 탈출형':'bad','갭 상승형':'bad'};
-  const SIG8=['템플릿 7/7','시장보다 강함','거래량 바짝 마름','마지막 조임 6% 안','피벗 3% 안','매집(오른 날 거래량이 더 많음)','최근 5일 조용한 마감','포켓 피벗(조용히 큰 매수)'];
-  const addW=(x,pivot,why)=>el('button',{type:'button',class:'btn ghost',text:'관심 종목에 넣기',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot,earn:null,why,added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}});
-  const checks=(list,num)=>chkList(list.map(([t,ok,v],i)=>[ok?'ok':'bad',(num?(i+1)+'. ':'')+t,v||(ok?'맞아요':'아직이에요')]));
-  const row=(x,sub,score,good,body)=>el('details',{class:'srow'},[el('summary',{},[el('span',{class:'tt'},[el('b',{},[tx(x.s),x.ko?el('span',{style:'font-weight:400;color:var(--muted);font-size:14px;margin-left:6px',text:x.ko}):'']),el('span',{class:'sub',text:sub})]),el('span',{class:'tk',style:'font-size:17px;color:'+(good?'var(--up)':'var(--muted)'),text:score}),el('span',{class:'chev','aria-hidden':'true'})]),el('div',{class:'sbody'},body)]);
-  const how=(t,lines)=>el('details',{class:'addbox',style:'border-top:.5px solid var(--line);padding-top:12px'},[el('summary',{style:'font-size:15px',text:t}),el('p',{class:'sub',style:'margin:8px 0 0',text:lines})]);
 
   // 1) 요약 (다른 탭과 같은 첫 카드)
-  V.append(hcard({tag:'div',ic:'bowl',col:'var(--orange)',name:'오늘 밥그릇 후보',when:`${asof} 종가`,val:`${SU.length+BW.length}종목`,
-    note:`동전주 밥그릇 ${BW.length} · 밥그릇 냄새 ${SU.length}. 아직 안 터진 종목을 규칙으로 골랐어요. 재미용이고 추천은 아니에요.`}));
+  V.append(hcard({tag:'div',ic:'bowl',col:'var(--orange)',name:'오늘 밥그릇 후보',when:`${asof} 종가`,val:`${BW.length}종목`,
+    note:`폭락 뒤 바닥에서 아직 안 오른 동전주를 점수로 골랐어요. 재미용이고 추천은 아니에요.`}));
 
-  // 2) 밥그릇 냄새
-  const sv=el('details',{class:'card addbox'},[el('summary',{text:'밥그릇 냄새'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
-  if(!SU.length)sv.append(el('p',{class:'why',text:'오늘은 조건에 맞는 종목이 없어요. 시장이 약할 땐 원래 잘 안 나와요.'}));
-  SU.forEach(x=>sv.append(row(x,`피벗 $${x.piv}까지 ${Math.round(-x.dist*1000)/10}% · 바닥 ${x.weeks}주`,`${x.score}/${x.max||8}`,x.score>=5,[
-    surgeChart({...x,b:x.c.length-1},true,'today'),
-    el('b',{text:'밥그릇 냄새 신호 (많을수록 좋음)'}),checks(SIG8.map(t=>[t,(x.sig||[]).includes(t)]),true),
-    el('p',{class:'sub',style:'margin:0',text:`조임 ${x.cons.map(v=>'-'+Math.round(v*100)+'%').join(' → ')} · 거래량 평소의 ${x.dry}배 · 템플릿 ${x.n7}/7`}),
-    addW(x,x.piv,'[밥그릇 냄새] '+x.score+'/'+(x.max||8)+' · '+(x.sig||[]).join(', '))])));
-  sv.append(how('읽는 법','사는 날은 지금이 아니라 피벗을 거래량 실어(평소 1.4배 넘게) 뚫는 날이에요.\n냄새가 나도 대부분은 안 터져요. 지켜볼 종목을 고르는 용도예요.'));
-  V.append(sv);
 
   // 3) 동전주 밥그릇
+  try{const G=await (await fetch('bowl_log.json?d='+new Date().toISOString().slice(0,13))).json();if(G.length){const pc2=v=>(v>=0?'+':'')+Math.round(v*100)+'%';
+    const L=G.slice().reverse().slice(0,30),hit=G.filter(g=>g.hi>=g.px*2).length,stp=G.filter(g=>g.end==='손절 -30%').length;
+    V.append(el('details',{class:'card addbox'},[el('summary',{text:`뽑은 뒤 성적 ${G.length}`}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`뽑힌 날 가격으로 샀다고 치고 매일 따라가요 · 2배 간 종목 ${hit} · 손절 -30% ${stp} · 진행 중 ${G.filter(g=>g.open!==false).length}`}),
+      chkList(L.map(g=>{const r=g.now/g.px-1,mx=g.hi/g.px-1;return[g.end==='손절 -30%'?'bad':mx>=1?'ok':r>=0?'ok':'meh',`${g.s}${g.ko?' '+g.ko:''}`,`${g.d.slice(5).replace('-','/')} $${g.px} → 지금 ${pc2(r)} · 최고 ${pc2(mx)}${g.end?' · '+g.end:''}`]}))]))}}catch(e){}
   let bv=null;
-  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'동전주 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 $5 미만 동전주 · 점수 10점 중 4점 이상 ${D.nbowl}개 · 점수 순`})]);
+  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'동전주 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 $5 미만 동전주 · 점수 11점 중 4점 이상 ${D.nbowl}개 · 점수 순`})]);
     if(!BW.length)bv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
-    BW.forEach(x=>bv.append(row(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.tot??x.n}/10`,(x.tot??0)>=5,[
+    BW.forEach(x=>bv.append(sRow(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.tot??x.n}/${x.bonus?x.bonus.length+5:10}`,(x.tot??0)>=5,[
       bowlChart(x),
-      el('b',{text:'밥그릇 조건 (1·2 필수 · 3~7은 1점씩)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`바닥 +${Math.round(x.off*100)}%`,`${x.days}일째`,`평소의 ${x.dry}배`,`${x.ud}배`,`20일 폭 ${Math.round(x.rng*100)}%`,`$${x.px}`][i]]),true),
-      x.bonus?el('b',{text:`전문가 가산점 (1점씩) · 합계 ${x.tot}/10점`}):'',x.bonus?checks(['바닥 120일 넘게 다짐 (와인스타인 1단계)','소외주: 하루 거래대금 200만$ 미만','와이코프 매집: 오른 날 거래량 1.5배 넘음','주가 $2 미만','최근 20일 안에 거래량 2배 터진 날'].map((t,i)=>[t,x.bonus[i],i===1?'$'+Math.round((x.dvol||0)/1e4)/100+'M':i===2?x.ud+'배':undefined])):'',
+      el('b',{text:'밥그릇 조건 (1·2 필수 · 3~7은 1점씩)'}),sChecks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`바닥 +${Math.round(x.off*100)}%`,`${x.days}일째`,`평소의 ${x.dry}배`,`${x.ud}배`,`20일 폭 ${Math.round(x.rng*100)}%`,`$${x.px}`][i]]),true),
+      x.bonus?el('b',{text:`전문가 가산점 (1점씩) · 합계 ${x.tot}/${x.bonus.length+5}점`}):'',x.bonus?sChecks(['바닥 120일 넘게 다짐 (와인스타인 1단계)','소외주: 하루 거래대금 200만$ 미만','와이코프 매집: 오른 날 거래량 1.5배 넘음','주가 $2 미만','최근 20일 안에 거래량 2배 터진 날','아직 50일선 아래 (첫 반등 전)'].map((t,i)=>[t,x.bonus[i],i===1?'$'+Math.round((x.dvol||0)/1e4)/100+'M':i===2?x.ud+'배':undefined])):'',
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px} · 20일 폭 ${Math.round(x.rng*100)}%`}),
-      addW(x,null,'[동전주 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
-    bv.append(how('전문가 규칙, 데이터로 점검',`폭락 70%↑ + 바닥에서 10~50%(기본 2배 확률 30%)에 유명한 규칙을 하나씩 더해 봤어요. 5년치 미국 종목 기준이에요.\n\n도움 됨 ✓\n· 주가 $2 미만 69% · $5 미만 59%\n· 소외주(거래대금 200만$ 미만) 43%: 아무도 안 볼 때가 바닥이에요\n· 바닥 120일 넘게 다짐(와인스타인 1단계) 39%\n· 거래량 바짝 마름(와이코프: 팔 사람이 다 팖) 39%\n· 거래량 2배 터진 날(와이코프 신호) 37%\n· 오른 날 거래량 1.5배(와이코프 매집) 36%\n\n안 맞음 ✗\n· 40일 고점 돌파 뒤 매수(오닐·와인스타인 돌파) 0%(10번): 폭락주는 돌파 때 이미 늦거나 실패했어요\n· 50일선 위 21% · 200일선 위 17%: 추세 확인을 기다리면 바닥 반등을 놓쳐요\n· 거래대금 큰 종목 18%\n\n표본이 수십~수백 번이라 참고만 해요.`));
-    bv.append(how('점수와 과거 성적',`필수 2개(폭락 70%↑, 바닥에서 50% 안)를 넘은 종목에 기본 5개 + 전문가 5개를 1점씩 더해 10점 만점이에요.\n\n6개월 안 2배 확률(5년치): 아무 날 4% · 필수만 30% · 2~3점 31% · 4점 52% · 5점 58% · 4점 이상 전체 54%(134번).\n7점 넘는 경우는 9번뿐이라 점수가 높다고 더 좋진 않았어요.\n살아남은 종목만 센 거라 실제보다 좋게 나와요. 동전주는 반토막·증자·상장폐지도 흔해요. 재미용이에요.`));
-    sv.before(bv)}
+      el('p',{class:'sub',style:'margin:0',text:`오늘 $${x.px}에 산다면 손절 $${(x.px*0.7).toFixed(2)} (-30%) · 6개월 보유`}),
+      el('a',{class:'btn ghost',href:'https://www.tossinvest.com/search?query='+x.s,target:'_blank',rel:'noopener',style:'display:grid;place-items:center;text-decoration:none'},[tx('토스에서 보기 (종목토론)')]),
+      sAddW(x,null,'[동전주 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
+    bv.append(sHow('전문가 규칙, 데이터로 점검',`폭락 70%↑ + 바닥에서 10~50%(기본 2배 확률 30%)에 유명한 규칙을 하나씩 더해 봤어요. 5년치 미국 종목 기준이에요.\n\n도움 됨 ✓\n· 주가 $2 미만 69% · $5 미만 59%\n· 소외주(거래대금 200만$ 미만) 43%: 아무도 안 볼 때가 바닥이에요\n· 바닥 120일 넘게 다짐(와인스타인 1단계) 39%\n· 거래량 바짝 마름(와이코프: 팔 사람이 다 팖) 39%\n· 거래량 2배 터진 날(와이코프 신호) 37%\n· 오른 날 거래량 1.5배(와이코프 매집) 36%\n\n안 맞음 ✗\n· 40일 고점 돌파 뒤 매수(오닐·와인스타인 돌파) 0%(10번): 폭락주는 돌파 때 이미 늦거나 실패했어요\n· 50일선 위 21% · 200일선 위 17%: 추세 확인을 기다리면 바닥 반등을 놓쳐요\n· 거래대금 큰 종목 18%\n\n표본이 수십~수백 번이라 참고만 해요.`));
+    bv.append(sHow('산 뒤 규칙 (손절·추가·지켜보기)',`5년치 동전주 밥그릇 ${'207'}번을 6개월 동안 따라가며 시험한 결과예요.\n\n손절: 산 가격 -30%에서 판다\n· -15% 손절은 오히려 손해예요. 동전주는 원래 크게 흔들려서, 나중에 2배 갈 종목도 먼저 털려요(2배 성공 44% → 27%).\n· -30%가 돈을 지키면서 2배 기회를 가장 많이 남겼어요(30%↓ 큰 손실 10% → 0%에 가깝게).\n\n파는 때: 6개월 들고 간다\n· +100%에 절반 팔기, 고점 대비 -25%에 팔기, 50일선 깨면 팔기 모두 평균 수익을 줄였어요. 큰 상승을 중간에 끊어서예요.\n\n지켜보기: 산 뒤 20일이 신호예요\n· 20일 뒤 +10% 넘게 올랐으면 이후 2배 확률 68%\n· 20일 뒤 -10% 아래면 35% (팔지는 말고 손절선만 지켜요. 미리 팔아도 성적이 안 좋아졌어요)\n\n더 사기: +20% 넘고 50일선 위일 때만 처음 금액만큼\n· 추가분은 손절 -15%. 평균은 +42%지만 이길 확률이 35%라 작게만 해요.\n\n⚠️ 지금 살아남은 종목으로만 시험해서 평균 수익(+100%대)은 크게 부풀려져 있어요. 규칙끼리 비교하는 용도로만 봐요.`));
+    bv.append(sHow('점수와 과거 성적',`필수 2개(폭락 70%↑, 바닥에서 50% 안)를 넘은 종목에 기본 5개 + 전문가 6개를 1점씩 더해 11점 만점이에요. 50일선 아래는 가중치 분석에서 두 번째로 중요했던 조건이에요.\n\n6개월 안 2배 확률(5년치): 아무 날 4% · 필수만 30% · 2~3점 31% · 4점 52% · 5점 58% · 4점 이상 전체 54%(134번).\n7점 넘는 경우는 9번뿐이라 점수가 높다고 더 좋진 않았어요.\n살아남은 종목만 센 거라 실제보다 좋게 나와요. 동전주는 반토막·증자·상장폐지도 흔해요. 재미용이에요.`));
+    V.append(bv)}
 
   // 5) 이미 터진 밥그릇 해부 (접힘 · 퀴즈)
   let score=0,tried=0;const sc=el('p',{class:'sub',style:'margin:10px 0 0'});
@@ -1863,7 +1875,7 @@ async function surge(V){
         x.days<=2&&drop<=-0.1?el('p',{class:'why',style:'margin:0;color:var(--down)',text:`터진 날${x.days?' 바로 뒤':''}가 꼭대기였어요. 그날 쫓아 샀으면 지금 ${pc(drop)}예요. 그래서 "피벗 5% 넘게 오른 건 쫓지 않는다"가 규칙이에요.`}):'',
         mine!=null?el('p',{style:'margin:0;font-weight:600',text:(mine===ruleBuy?'✓ 규칙과 같은 판단. ':'✗ 규칙과 달라요. ')+(ruleBuy?'규칙대로면 여기서 살 수 있었어요.':'규칙대로면 안 사는 자리예요. 올랐어도 운에 가까워요.')}):'',
         el('p',{class:'why',style:'margin:0',text:x.note}),
-        checks([['템플릿(필수 1~7 차트)',x.n7>=6,x.n7+'/7'],['바닥 기간',x.weeks>=3&&x.depth<=0.35,`${x.weeks}주 · -${Math.round(x.depth*100)}%`],
+        sChecks([['템플릿(필수 1~7 차트)',x.n7>=6,x.n7+'/7'],['바닥 기간',x.weeks>=3&&x.depth<=0.35,`${x.weeks}주 · -${Math.round(x.depth*100)}%`],
           ['흔들림 줄었나',x.tight,x.cons.length?x.cons.map(v=>'-'+Math.round(v*100)+'%').join('→'):'없음'],['직전 거래량 마름',x.dry<0.85,x.dry+'배'],
           ['출발 날 거래량',x.bvr>=1.4,x.bvr+'배'],['출발 날 갭 작음',x.gap<0.08,pc(x.gap)],['시장보다 강함',x.strong,x.strong?'강함':'약함']]))};
     info.append(el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},[

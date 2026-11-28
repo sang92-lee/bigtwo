@@ -146,8 +146,8 @@ def bowl_now(s, d):
     rng = C[t - 19:t + 1].max() / C[t - 19:t + 1].min() - 1
     ok = [True, True, base_days >= 60, dry < 0.7, ud >= 1.2, rng >= 0.2, C[t] < 5]
     dvol = float(C[t] * av)
-    bonus = [base_days >= 120, dvol < 2e6, ud >= 1.5, C[t] < 2, (float(V[t - 19:t + 1].max() / av) >= 2) if av else False]
-    tot = int(sum(map(bool, ok[2:]))) + int(sum(map(bool, bonus)))  # 기본 5 + 전문가 5 = 10점. 4점↑이면 과거 2배 54%
+    bonus = [base_days >= 120, dvol < 2e6, ud >= 1.5, C[t] < 2, (float(V[t - 19:t + 1].max() / av) >= 2) if av else False, C[t] < C[t - 49:t + 1].mean()]
+    tot = int(sum(map(bool, ok[2:]))) + int(sum(map(bool, bonus)))  # 기본 5 + 전문가 6 = 11점
     if tot < 4 or C[t] >= 5: return None
     n = int(sum(map(bool, ok)))
     st = t - 250
@@ -162,7 +162,7 @@ def penny_bowl(spy):
     num = lambda x: float(str(x).replace('$', '').replace(',', '') or 0)
     rows = json.loads(r.stdout)['data']['rows']
     U = sorted({x['symbol'].strip() for x in rows if 0.5 <= num(x['lastsale']) < 5 and num(x['marketCap']) >= 5e7 and re.fullmatch(r'[A-Z]{1,5}', x['symbol'].strip())})
-    out = []; sg = []
+    out = []; sg = []; PX = {}
     for i in range(0, len(U), 300):
         part = U[i:i + 300]
         try: raw = yf.download(part, period='2y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
@@ -170,6 +170,7 @@ def penny_bowl(spy):
         for s in part:
             try:
                 d = raw[s].dropna()
+                if len(d): PX[s] = (float(d['Close'].values[-1]), float(d['Low'].values[-1]))
                 if len(d) < 260 or (d['Close'].values[-20:] * d['Volume'].values[-20:]).mean() < 5e5: continue
                 b = bowl_now(s, d)
                 if b: out.append(b)
@@ -179,9 +180,9 @@ def penny_bowl(spy):
             except Exception: pass
     out.sort(key=lambda x: (-x['n'], -x['crash']))
     print('penny universe', len(U), 'bowl', [(x['s'], x['n']) for x in out[:15]])
-    return out, len(U), sg
+    return out, len(U), sg, PX
 
-NAMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names_ko.json')
+NAMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'trend', 'names_ko.json')
 def ko_names(tickers):
     # 네이버 증권에서 한글 종목명을 받아 scan/names_ko.json 에 모아 둔다 (한 번 받은 건 다시 안 받음)
     import subprocess
@@ -197,6 +198,24 @@ def ko_names(tickers):
             except Exception: pass
     json.dump(N, open(NAMES, 'w'), ensure_ascii=False, separators=(',', ':'))
     return N
+
+LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'trend', 'bowl_log.json')
+def track_picks(bowl, PX, asof):
+    # 뽑힌 날 가격을 적어 두고, 매일 지금 가격·최고·최저를 갱신한다 (손절 -30% 닿았는지, 2배 갔는지)
+    try: G = json.load(open(LOG))
+    except Exception: G = []
+    have = {g['s'] for g in G if g.get('open', True)}
+    for x in bowl:
+        if x['s'] not in have: G.append(dict(s=x['s'], ko=x.get('ko'), d=asof, px=x['px'], tot=x.get('tot'), hi=x['px'], lo=x['px'], now=x['px'], open=True))
+    for g in G:
+        if not g.get('open', True) or g['s'] not in PX: continue
+        c, l = PX[g['s']]
+        g['now'] = round(c, 3); g['hi'] = round(max(g['hi'], c), 3); g['lo'] = round(min(g['lo'], l), 3)
+        days = (datetime.date.fromisoformat(asof) - datetime.date.fromisoformat(g['d'])).days
+        if g['lo'] <= g['px'] * 0.7: g['open'] = False; g['end'] = '손절 -30%'
+        elif days >= 182: g['open'] = False; g['end'] = '6개월 끝'
+    json.dump(G[-400:], open(LOG, 'w'), ensure_ascii=False, separators=(',', ':'))
+    return G
 
 def build(frames, spy, asof, made):
     out = []
@@ -228,8 +247,8 @@ def build(frames, spy, asof, made):
         except Exception: pass
     bowl.sort(key=lambda x: (-x['n'], -x['crash']))
     out.sort(key=lambda x: -x['run'])
-    try: pb, pu, psg = penny_bowl(spy)
-    except Exception as e: pb, pu, psg = [], 0, []; print('penny failed', e)
+    try: pb, pu, psg, PX = penny_bowl(spy)
+    except Exception as e: pb, pu, psg, PX = [], 0, [], {}; print('penny failed', e)
     psg.sort(key=lambda x: -x['run'])
     top = out[:15]
     cnt = {}
@@ -241,6 +260,11 @@ def build(frames, spy, asof, made):
             for x in res.get(k) or []:
                 if N.get(x['s']): x['ko'] = N[x['s']]
     except Exception as e: print('names failed', e)
+    try:
+        import datetime
+        G = track_picks(res['bowl'], PX, asof)
+        res['log'] = dict(n=len(G), open=sum(1 for g in G if g.get('open', True)))
+    except Exception as e: print('track failed', e)
     json.dump(res, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('surge', len(out), [x['s'] for x in top], 'setup', [x['s'] for x in cands[:12]], 'rebound', [x['s'] for x in reb[:10]], 'bowl', [(x['s'], x['n']) for x in bowl[:15]])
     return res
