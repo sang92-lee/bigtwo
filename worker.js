@@ -3,6 +3,20 @@
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (url.pathname === '/api/find') {
+      const q = (url.searchParams.get('q') || '').trim().slice(0, 40);
+      if (!q) return json({items: []});
+      try {
+        const r = await fetch('https://ac.stock.naver.com/ac?q=' + encodeURIComponent(q) + '&target=stock,etf', {headers: {'user-agent': 'Mozilla/5.0'}});
+        const d = await r.json();
+        const items = (d.items || []).map(x => {
+          const kr = x.nationCode === 'KOR';
+          const s = kr ? x.code + (x.typeCode === 'KOSDAQ' ? '.KQ' : '.KS') : String(x.code || '').replace('.', '-');
+          return {s, name: x.name, mkt: x.typeName || x.typeCode || ''};
+        }).filter(x => /^[A-Z0-9.\-]{1,12}$/.test(x.s)).slice(0, 6);
+        return json({items});
+      } catch (e) { return json({items: [], error: 'find'}); }
+    }
     if (url.pathname === '/api/ver') return json({v: 'kv4', kv: !!env.TT, kis: !!(env.KIS_APPKEY && env.KIS_CODE)});
     // /api/list?k=개인코드 : 관심·내 주식 목록 저장/불러오기 (코드 = 열쇠, 코드는 해시로만 저장)
     if (url.pathname === '/api/list') {

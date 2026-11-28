@@ -206,6 +206,9 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .pen{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;align-items:center}.pen+.pen{border-top:.5px solid var(--line)}
 .pen b{font-size:16px;font-weight:600;line-height:1.3}.pen small{grid-column:1/3;font-size:13px;color:var(--muted)}.pen em{font-style:normal;font-size:16px;font-weight:600;text-align:right;white-space:nowrap}
 .pacct{font-size:13px;color:var(--muted);font-weight:600;padding:10px 0 0}
+.finds{display:grid;background:var(--soft);border-radius:10px;overflow:hidden}.finds:empty{display:none}
+.finds button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;border:0;background:none;padding:11px 14px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer}
+.finds button+button{border-top:.5px solid var(--line)}.finds b{font-size:15px;font-weight:600}.finds span{font-size:13px;color:var(--muted)}
 /* 12. 판정·설명 상자 ------------------------------------------------- */
 .verdict{display:grid;gap:4px;border-radius:var(--r-inner);padding:12px 14px}.verdict b{font-size:17px;font-weight:600}
 .verdict.ok{background:var(--ok-bg)}.verdict.bad{background:var(--bad-bg)}.verdict.info{background:var(--info-bg)}.verdict.meh{background:var(--meh-bg)}
@@ -334,7 +337,17 @@ const mk=k=>el('span',{class:'mk '+(k==='ok'?'ok':k==='bad'?'bad':k==='info'?'in
 const pct=x=>(x>=0?'+':'')+(Math.round(x*1000)/10)+'%';
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const NT=window.TrendNative;
-const KRN={'005930.KS':'삼성전자','012330.KS':'현대모비스','0173Y0.KS':'KODEX 미국AI광통신네트워크'};let KO={...KRN};fetch('names_ko.json').then(r=>r.ok?r.json():{}).then(j=>{KO={...KRN,...(j||{})}}).catch(()=>{});
+// 종목 찾기: 한글 이름을 치면 후보를 보여 주고, 고르면 티커로 바꾼다. 고른 이름은 기억해서 목록에 한글로 보인다.
+const KRN0={},NKEY='tt-names';try{Object.assign(KRN0,JSON.parse(localStorage.getItem(NKEY)||'{}'))}catch(e){}
+async function findSym(q){try{const d=await (await fetch('/api/find?q='+encodeURIComponent(q))).json();return d.items||[]}catch(e){return[]}}
+function rememberName(s,n){if(!s||!n)return;KO[s]=n;try{const m=JSON.parse(localStorage.getItem(NKEY)||'{}');m[s]=n;localStorage.setItem(NKEY,JSON.stringify(m))}catch(e){}}
+function symInput(inp){const box=el('div',{class:'finds'});let t=0;
+  inp.addEventListener('input',()=>{clearTimeout(t);const v=inp.value.trim();inp.dataset.sym='';if(!/[가-힣]/.test(v)){box.replaceChildren();return}
+    t=setTimeout(async()=>{const L=await findSym(v);if(inp.value.trim()!==v)return;box.replaceChildren(...L.map(x=>el('button',{type:'button',onclick:()=>{inp.value=x.s;inp.dataset.sym=x.s;rememberName(x.s,x.name);box.replaceChildren()}},[el('b',{text:x.name}),el('span',{text:`${x.s} · ${x.mkt}`})])))},250)});
+  return box}
+// 저장할 때: 아직 한글이면 첫 후보로 바꾼다
+async function toSym(v){v=v.trim();if(!/[가-힣]/.test(v))return(/^\d[0-9A-Z]{5}$/i.test(v)?v+'.KS':v).toUpperCase();const L=await findSym(v);if(!L.length)return null;rememberName(L[0].s,L[0].name);return L[0].s}
+const KRN={'005930.KS':'삼성전자','012330.KS':'현대모비스','0173Y0.KS':'KODEX 미국AI광통신네트워크'};let KO={...KRN,...KRN0};fetch('names_ko.json').then(r=>r.ok?r.json():{}).then(j=>{KO={...KRN,...(j||{}),...KRN0}}).catch(()=>{});
 const buzz=ok=>{try{if(NT){ok?NT.ok():NT.err()}else navigator.vibrate&&navigator.vibrate(ok?8:[12,40,12])}catch(e){}};
 // 누르는 손맛: 안드로이드 WebView는 터치 리스너가 있어야 :active(눌림 모양)가 보인다. 앱에서는 누르는 순간 폰 '틱' 진동도.
 document.addEventListener('touchstart',()=>{},{passive:true});
@@ -1615,16 +1628,16 @@ async function watch(V){
   tab='watch';setTabs();header();const M=loadW();if(Date.now()-(watch.pt||0)>120e3){watch.pt=Date.now();syncPull().then(c=>{if(c&&tab==='watch')watch(V)})}V.replaceChildren();
   {const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view'))});V.append(mb);
    loadMkt().then(M=>{const v=mktVerdict(M),b=mb.querySelector('.hv b');b.textContent=v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=v.act}).catch(()=>mb.remove())}
-  const f={s:el('input',{type:'text',placeholder:'종목 (예: ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
+  const f={s:el('input',{type:'text',placeholder:'종목 이름이나 티커 (예: 아리스타, ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
     earn:el('input',{type:'date','aria-label':'다음 실적 발표일'}),why:el('input',{type:'text',placeholder:'왜 관심 있나 (예: 매출 3년 +30%, 템플릿 6/7)','aria-label':'메모'})};
   Object.values(f).forEach(i=>i.classList.add('field'));
   const msg=el('div',{class:'sub'});
-  const det=el('details',{class:'card addbox'},[el('summary',{text:'종목 직접 넣기'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=f.s.value.trim().toUpperCase();
+  const det=el('details',{class:'card addbox'},[el('summary',{text:'종목 직접 넣기'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=await toSym(f.s.value);
       if(!s){msg.textContent='종목 코드를 넣어주세요.';return}
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
       const old=loadW().find(x=>x.s===s);const M2=loadW().filter(x=>x.s!==s);
       M2.push({s,pivot:f.pivot.value?+f.pivot.value:null,earn:f.earn.value||null,why:f.why.value.trim()||old?.why||'',added:old?.added||new Date().toISOString().slice(0,10)});saveW(M2);(LSTATE.watch||(LSTATE.watch={g:'전체',q:''})).open=s;watch(V)}},
-    [f.s,f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (비우면 자동으로 찾아요)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg])]);
+    [f.s,symInput(f.s),f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (비우면 자동으로 찾아요)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg])]);
   const LB=el('div',{cx:'st8'});V.append(grp('관심 목록',M.length,null,[LB]));
   if(!M.length)LB.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요. 아래 "오늘의 스캔"이나 "종목 직접 넣기"로 담아요.'}));
   const [TG,TB]=toolBox('종목 찾기·넣기');V.append(TG);
@@ -1691,13 +1704,13 @@ function compactList(key,items,groups){
 }
 async function mine(V){
   tab='mine';setTabs();header();const M=loadMine();if(Date.now()-(mine.pt||0)>120e3){mine.pt=Date.now();syncPull().then(c=>{if(c&&tab==='mine')mine(V)})}V.replaceChildren();
-  const f={s:el('input',{type:'text',placeholder:'종목 (예: MRVL)','aria-label':'종목'}),cost:el('input',{type:'number',step:'0.01',placeholder:'매수 가격 $','aria-label':'매수 가격'}),stop:el('input',{type:'number',step:'0.01',placeholder:'내 손절선 $ (비우면 평단 -5.5%로 자동)','aria-label':'손절선'}),date:el('input',{type:'date','aria-label':'산 날'}),qty:el('input',{type:'number',step:'1',min:'1',placeholder:'수량 (주)','aria-label':'수량'})};
+  const f={s:el('input',{type:'text',placeholder:'종목 이름이나 티커 (예: 마벨, 삼성전자, MRVL)','aria-label':'종목'}),cost:el('input',{type:'number',step:'0.01',placeholder:'매수 가격 $','aria-label':'매수 가격'}),stop:el('input',{type:'number',step:'0.01',placeholder:'내 손절선 $ (비우면 평단 -5.5%로 자동)','aria-label':'손절선'}),date:el('input',{type:'date','aria-label':'산 날'}),qty:el('input',{type:'number',step:'1',min:'1',placeholder:'수량 (주)','aria-label':'수량'})};
   Object.values(f).forEach(i=>i.classList.add('field'));
   const msg=el('div',{class:'sub'});
-  const det=el('details',{class:'card addbox'},[el('summary',{text:'첫 매수 기록하기'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const KR={'삼성전자':'005930.KS','현대모비스':'012330.KS','마벨':'MRVL','마스터카드':'MA'},s0=f.s.value.trim(),s=(KR[s0]||(/^\d[0-9A-Z]{5}$/i.test(s0)?s0+'.KS':s0)).toUpperCase(),cost=+f.cost.value,stop=f.stop.value?+f.stop.value:null;
+  const det=el('details',{class:'card addbox'},[el('summary',{text:'첫 매수 기록하기'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=await toSym(f.s.value),cost=+f.cost.value,stop=f.stop.value?+f.stop.value:null;
       if(!s||!cost||(!f.qty.value&&!loadMine().some(x=>x.s===s))){msg.textContent='종목, 매수 가격, 수량은 꼭 넣어주세요.';return}
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
-      const old=loadMine().find(x=>x.s===s),M2=loadMine().filter(x=>x.s!==s);const qn=f.qty.value?+f.qty.value:old?.qty||null,dd=f.date.value||old?.date||null;M2.push({s,cost,stop,date:dd,qty:qn,trades:old?.trades||(qn?[[dd||today(),'매수',qn,cost,'처음 넣은 보유']]:undefined),log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,el('label',{class:'sub',text:'매수 날짜'}),f.date,f.cost,f.qty,f.stop,el('button',{class:'btn',type:'submit',text:'매매일지 시작'}),msg])]);
+      const old=loadMine().find(x=>x.s===s),M2=loadMine().filter(x=>x.s!==s);const qn=f.qty.value?+f.qty.value:old?.qty||null,dd=f.date.value||old?.date||null;M2.push({s,cost,stop,date:dd,qty:qn,trades:old?.trades||(qn?[[dd||today(),'매수',qn,cost,'처음 넣은 보유']]:undefined),log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,symInput(f.s),el('label',{class:'sub',text:'매수 날짜'}),f.date,f.cost,f.qty,f.stop,el('button',{class:'btn',type:'submit',text:'매매일지 시작'}),msg])]);
   const LB=el('div',{cx:'st8'});V.append(grp('보유 종목',M.length,null,[LB]));
   {const cs=closedSection();if(cs)V.append(cs)}
   const [TG,TB]=toolBox('기록·연결');V.append(TG);
