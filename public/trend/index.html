@@ -1465,7 +1465,7 @@ function addOn(h,q,r,w){
   return null}
 function wCmds(r){const P=r.pivot?'$'+r.pivot.toFixed(2):null,B5=r.pivot?'$'+(r.pivot*1.05).toFixed(2):null,S=r.stop?'$'+r.stop.toFixed(2):null,C=[];
   const bear=MKV0&&MKV0.tone==='bad';
-  const now={'필수 다 맞음':bear?['조건은 맞지만 시장이 나빠, 0.5%만 걸어':'meh']:['지금 사','ok'],'발표 대기':['발표 끝나고 사','meh'],'돌파 뒤 경고':['새로 사지 마','bad'],'돌파 확인 필요':['아직 사지 마','meh'],'피벗 코앞':['아직 사지 마','meh'],'기다림':['아직 사지 마','meh'],'늦음':['쫓아 사지 마','bad'],'조건 깨짐':['관심에서 빼','bad']}[r.st]||['기다려','meh'];
+  const now={'필수 다 맞음':bear?['조건은 맞지만 시장이 나빠, 0.5%만 걸어','meh']:['지금 사','ok'],'발표 대기':['발표 끝나고 사','meh'],'돌파 뒤 경고':['새로 사지 마','bad'],'돌파 확인 필요':['아직 사지 마','meh'],'피벗 코앞':['아직 사지 마','meh'],'기다림':['아직 사지 마','meh'],'늦음':['쫓아 사지 마','bad'],'조건 깨짐':['관심에서 빼','bad']}[r.st]||['기다려','meh'];
   const miss=r.must.filter(m=>m[0]!=='ok').map(m=>m[1].replace(/^\d+\.\s*/,''));
   if(r.st==='돌파 확인 필요')now[0]='돌파는 했어, 아직 사지 마';
   C.push(['now','지금',now[0],now[1]]);
