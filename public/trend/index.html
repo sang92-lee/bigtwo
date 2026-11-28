@@ -291,6 +291,12 @@ h1{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.03em;padding-
 .hpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hpair .hcard .hv b{font-size:28px}
 .quote{font-size:15px;color:var(--muted);margin:8px 16px 0}
+/* 종목 목록: 카드 하나 안에 줄들(아이폰 주식 앱처럼) */
+.rows{gap:0;background:var(--card);border-radius:18px;overflow:hidden}
+.rowwrap{border-radius:0;background:transparent;position:relative}
+.rowwrap+.rowwrap::before{content:'';position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--line)}
+.rowi{padding:14px 16px;min-height:64px}.rowi .tk{font-size:17px;font-weight:700}.rowi .mini{font-size:13px}
+.addbox{border-radius:18px}
 .fbar button[aria-pressed="true"]{background:var(--brand-soft);color:#248a3d;border:0}
 .hcard.hero .fbar{margin-top:2px}
 .hcard .hh{white-space:nowrap;min-width:0}.hpair .hcard .when{font-size:0;gap:0}
@@ -1378,8 +1384,8 @@ async function watch(V){
   rtMark('watch');
   tab='watch';setTabs();header();const M=loadW();if(Date.now()-(watch.pt||0)>120e3){watch.pt=Date.now();syncPull().then(c=>{if(c&&tab==='watch')watch(V)})}V.replaceChildren();
   V.append(el('p',{class:'sub',text:'필수 7개가 다 맞아야 책 기준 타점이에요. 오늘 종가 기준 점검표예요.'}));
-  {const mb=el('button',{type:'button',class:'rowi',style:'background:var(--card);border-radius:12px',onclick:()=>market($('view'))},[el('span',{class:'tk',text:'시장'}),el('span',{class:'sub',text:'불러오는 중…'}),el('span'),el('span',{class:'mini',text:''}),el('span',{class:'car',text:'›'})]);V.append(mb);
-   loadMkt().then(M=>{const v=mktVerdict(M);mb.replaceChildren(el('b',{style:'font-size:16px;white-space:nowrap',text:'시장 날씨'}),el('span'),el('span',{class:'chip '+v.tone,text:v.word}),el('span',{class:'mini',text:v.act}),el('span',{class:'car',text:'›'}))}).catch(()=>mb.remove())}
+  {const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view'))});V.append(mb);
+   loadMkt().then(M=>{const v=mktVerdict(M),b=mb.querySelector('.hv b');b.textContent=v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=v.act}).catch(()=>mb.remove())}
   const f={s:el('input',{type:'text',placeholder:'종목 (예: ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
     earn:el('input',{type:'date','aria-label':'다음 실적 발표일'}),why:el('input',{type:'text',placeholder:'왜 관심 있나 (예: 매출 3년 +30%, 템플릿 6/7)','aria-label':'메모'})};
   Object.values(f).forEach(i=>i.setAttribute('style',inputStyle));
