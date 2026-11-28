@@ -1791,18 +1791,19 @@ async function surge(V){
   let D;try{const r=await fetch('surge.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw 0;D=await r.json()}catch(e){V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'급등주 자료가 아직 없어요'}),el('p',{class:'why',text:'평일 아침 8시쯤 스캔이 돌면 새로 만들어져요.'})]));return}
   V.replaceChildren();
   const pc=x=>(x>=0?'+':'')+Math.round(x*100)+'%',tone={'교과서형':'ok','추세 이어가기형':'meh','애매형':'meh','바닥 탈출형':'bad','갭 급등형':'bad'};
-  V.append(el('div',{class:'card',style:'display:grid;gap:8px'},[el('h2',{style:'margin:0',text:'🔥 재미로 보는 급등주 해부'}),
+  const intro=(el('div',{class:'card',style:'display:grid;gap:8px'},[el('h2',{style:'margin:0',text:'🔍 이미 터진 급등주 해부'}),
     el('p',{class:'sub',style:'margin:0',text:`최근 3개월 크게 오른 종목이 오르기 직전 어떤 모습이었는지 규칙으로 뜯어봤어요. (${D.asof.slice(5).replace('-','/')} 종가 기준)\n결과를 보고 고른 거라 추천도, "이 모양이면 오른다"는 근거도 아니에요. 똑같은 모양인데 안 오른 종목은 여기 안 나오거든요.`}),
     el('div',{class:'fbar',style:'flex-wrap:wrap'},Object.entries(D.kinds||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>el('span',{class:'chip '+(tone[k]||''),text:`${k} ${v}`}))),
     el('p',{class:'sub',style:'margin:0',text:`급등주 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 나눈 숫자예요. 교과서형이 몇 개인지가 "규칙으로 잡을 수 있던 급등"의 비율이에요.`})]));
-  if(D.setup){const sv=el('div',{class:'card',style:'display:grid;gap:10px'},[el('h2',{style:'margin:0',text:`👀 지금 출발 직전 모양 ${D.setup.length?D.setup.length+'개':''}`}),
-    el('p',{class:'sub',style:'margin:0',text:`오늘 종가로 교과서형 출발 전 모양(템플릿 6~7, 3주 넘는 바닥, 흔들림이 줄고 12% 안, 거래량 마름, 피벗 6% 아래)을 찾은 거예요. 미국 전체 중 ${D.nsetup}개.\n모양만 같다는 뜻이에요. 대부분은 안 터지고, 터져도 피벗을 거래량 실어 넘는 걸 보고 사는 게 규칙이에요. 추천 아님!`})]);
-    if(!D.setup.length)sv.append(el('p',{class:'why',style:'margin:0',text:'오늘은 이 조건에 맞는 종목이 없어요. 시장이 약할 땐 원래 잘 안 나와요.'}));
+  if(D.setup){const sv=el('div',{class:'card',style:'display:grid;gap:10px'},[el('h2',{style:'margin:0',text:`🔥 급등 냄새 나는 종목 ${D.setup.length?D.setup.length+'개':''}`}),
+    el('p',{class:'sub',style:'margin:0',text:`아직 안 터졌는데, 터지기 전 급등주들이 보이던 냄새가 나는 종목이에요. (${D.asof.slice(5).replace('-','/')} 종가 · 미국 전체 중 ${D.nsetup}개)\n기본: 오르는 추세(템플릿 6~7) + 3주 넘게 쉬면서 흔들림이 줄고 + 거래량이 마르고 + 문턱(피벗) 바로 아래.\n냄새 점수는 아래 8가지 신호 중 몇 개가 나는지예요.`}),
+    el('p',{class:'why',style:'margin:0',text:'👉 사는 타이밍은 지금이 아니라, 피벗을 거래량 실어(평소 1.4배↑) 뚫는 날이에요. 냄새가 나도 대부분은 안 터져요. 추천 아님!'})]);    if(!D.setup.length)sv.append(el('p',{class:'why',style:'margin:0',text:'오늘은 이 조건에 맞는 종목이 없어요. 시장이 약할 땐 원래 잘 안 나와요.'}));
     D.setup.forEach(x=>{const cx={...x,b:x.c.length-1};sv.append(el('div',{style:'display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px'},[
-      el('div',{style:'display:flex;justify-content:space-between;align-items:baseline;gap:8px'},[el('b',{style:'font-size:17px',text:x.s}),el('span',{class:'chip '+(x.score>=4?'ok':'meh'),text:'모양 점수 '+x.score+'/5'})]),
+      el('div',{style:'display:flex;justify-content:space-between;align-items:baseline;gap:8px'},[el('b',{style:'font-size:17px',text:x.s}),el('span',{class:'chip '+(x.score>=5?'ok':'meh'),text:'냄새 '+x.score+'/'+(x.max||5)})]),
+      x.sig?el('div',{class:'fbar',style:'flex-wrap:wrap;gap:4px'},x.sig.map(t=>el('span',{class:'chip ok',style:'font-weight:500',text:t}))):'',
       surgeChart(cx,true),
       el('p',{class:'sub',style:'margin:0',text:`피벗 $${x.piv}까지 ${Math.round(-x.dist*1000)/10}% · 바닥 ${x.weeks}주 · 조임 ${x.cons.map(v=>'-'+Math.round(v*100)+'%').join('→')} · 거래량 ${x.dry}배 · 템플릿 ${x.n7}/7${x.strong?' · 시장보다 강함':''}`}),
-      el('button',{type:'button',class:'btn ghost',style:'min-height:40px;padding:8px;font-size:14px',text:'관심 종목에 넣기 (피벗 $'+x.piv+')',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot:x.piv,earn:null,why:'[급등주 탭] 출발 직전 모양 '+x.score+'/5',added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}})]))});
+      el('button',{type:'button',class:'btn ghost',style:'min-height:40px;padding:8px;font-size:14px',text:'관심 종목에 넣기 (피벗 $'+x.piv+')',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot:x.piv,earn:null,why:'[급등 냄새] '+x.score+'/'+(x.max||5)+' · '+(x.sig||[]).join(', '),added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}})]))});
     V.append(sv)}
   if(D.rebound){const rv=el('details',{class:'card'},[el('summary',{style:'cursor:pointer;font-weight:700;font-size:17px',text:`🎢 급락 뒤 고개 드는 종목 ${D.rebound.length}개 (규칙 밖 · 재미용)`}),
     el('div',{style:'display:grid;gap:10px;margin-top:10px'},[el('p',{class:'why',style:'margin:0;color:var(--down)',text:'⚠️ 미너비니 규칙은 "떨어지는 칼날은 잡지 않는다"예요. 여긴 52주 고점에서 40% 넘게 빠졌다가 바닥에서 12% 넘게 올라온 종목이에요. 대부분은 다시 빠지거나 오래 옆으로 가요.'}),
@@ -1813,7 +1814,7 @@ async function surge(V){
         el('p',{class:'sub',style:'margin:0',text:`고점 대비 -${Math.round(x.fall*100)}% · 바닥 $${x.low}에서 +${Math.round(x.up*100)}% (${x.days}일) · ${x.m50up?'50일선 올라감':'50일선 아직 내려감'} · ${x.hl?'저점 높아짐':'저점 그대로'} · 오른 날 거래량 ${x.ud}배 · ${x.a200?'200일선 위':'200일선 아래'}`}),
         el('button',{type:'button',class:'btn ghost',style:'min-height:40px;padding:8px;font-size:14px',text:'관심에 넣고 2단계 되는지 지켜보기',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot:null,earn:null,why:'[급락 반등] 규칙 밖 · 템플릿 되는지 관찰',added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}})]))])]);
     V.append(rv)}
-  if(D.setup||D.rebound)V.append(el('div',{class:'ptitle',text:'최근 급등주 해부'}));
+  V.append(el('div',{class:'ptitle',text:'공부용: 이미 터진 급등주'}),intro);
   let score=0,tried=0;const sc=el('p',{class:'sub',style:'margin:0 4px'});
   const upd=()=>{sc.textContent=tried?`잡을 수 있었을까? ${tried}개 중 규칙과 같은 판단 ${score}개`:'차트마다 출발점(초록 점선)에서 샀을지 먼저 골라보고 공개해요.'};upd();V.append(sc);
   D.list.forEach((x,i)=>{

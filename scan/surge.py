@@ -92,10 +92,19 @@ def setup_now(s, d, spy):
     av = V[L - 50:L].mean(); dry = float(V[L - 10:L + 1].mean() / av) if av else 1.0
     if dry > 0.9: return None
     strong = bool(_rs(C) > _rs(spy['Close'].values))
-    score = (n7 == 7) + strong + (dry < 0.7) + (cons[-1] <= 0.06) + (dist >= -0.03)
+    uv = sum(V[i] for i in range(L - 49, L + 1) if C[i] > C[i - 1]); dv = sum(V[i] for i in range(L - 49, L + 1) if C[i] < C[i - 1])
+    ud = float(uv / dv) if dv else 3.0
+    tight5 = float(C[L - 4:L + 1].max() / C[L - 4:L + 1].min() - 1)
+    pocket = False
+    for i in range(L - 9, L + 1):
+        dn = [V[j] for j in range(i - 10, i) if C[j] < C[j - 1]]
+        if C[i] > C[i - 1] and dn and V[i] > max(dn) and C[i] > m50[i]: pocket = True
+    sig = [('템플릿 7/7', n7 == 7), ('시장보다 강함', strong), ('거래량 바짝 마름', dry < 0.7), ('마지막 조임 6% 안', cons[-1] <= 0.06),
+           ('피벗 3% 안', dist >= -0.03), ('매집(오른 날 거래량이 더 많음)', ud >= 1.3), ('최근 5일 조용한 마감', tight5 <= 0.03), ('포켓 피벗(조용히 큰 매수)', pocket)]
+    score = sum(1 for _, ok in sig if ok)
     st = L - 120
     return dict(s=s, n7=n7, weeks=weeks, depth=round(depth, 3), cons=cons, dry=round(dry, 2), strong=strong, piv=round(piv, 2),
-                dist=round(float(dist), 3), px=round(float(c), 2), score=int(score), c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
+                dist=round(float(dist), 3), px=round(float(c), 2), score=int(score), sig=[n for n, ok in sig if ok], ud=round(ud, 2), tight5=round(tight5, 3), c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
 
 def rebound_now(s, d, spy):
     # 규칙 밖 재미용: 52주 고점에서 40% 넘게 빠진 뒤 바닥에서 고개를 드는 종목
@@ -134,6 +143,7 @@ def build(frames, spy, asof, made):
             if r: cands.append(r)
         except Exception: pass
     cands.sort(key=lambda x: (-x['score'], -x['dist']))
+    for x in cands: x['max'] = 8
     reb = []
     for s, d in frames.items():
         try:
