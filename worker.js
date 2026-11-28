@@ -3,7 +3,30 @@
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (url.pathname === '/api/ver') return json({v: 'kv1', kv: !!env.TT});
+    if (url.pathname === '/api/ver') return json({v: 'kv2', kv: !!env.TT});
+    // /api/list?k=개인코드 : 관심·내 주식 목록 저장/불러오기 (코드 = 열쇠, 코드는 해시로만 저장)
+    if (url.pathname === '/api/list') {
+      const k = url.searchParams.get('k') || '';
+      if (!/^[A-Za-z0-9가-힣_-]{6,40}$/.test(k)) return json({error: 'code: 6~40자 (한글·영문·숫자)'}, 400);
+      const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tt:' + k)))].map(b => b.toString(16).padStart(2, '0')).join('');
+      if (req.method === 'GET') { const v = await env.TT.get('l:' + h); return new Response(v || '{}', {headers: {'content-type': 'application/json', 'cache-control': 'no-store'}}); }
+      if (req.method === 'PUT') {
+        const body = await req.text();
+        if (body.length > 60000) return json({error: 'too big'}, 413);
+        let d; try { d = JSON.parse(body); } catch (e) { return json({error: 'bad json'}, 400); }
+        const clean = {ts: Date.now(), watch: Array.isArray(d.watch) ? d.watch.slice(0, 200) : [], mine: Array.isArray(d.mine) ? d.mine.slice(0, 100) : []};
+        await env.TT.put('l:' + h, JSON.stringify(clean));
+        return json({ok: true, ts: clean.ts});
+      }
+      return json({error: 'method'}, 405);
+    }
+    // /api/track : 모든 목록에 든 종목 코드만 (매일 스캔 봇이 날짜 기록을 남길 종목)
+    if (url.pathname === '/api/track') {
+      const set = new Set(); let cur;
+      do { const r = await env.TT.list({prefix: 'l:', cursor: cur}); for (const key of r.keys) { const v = JSON.parse((await env.TT.get(key.name)) || '{}');
+          for (const x of [...(v.watch || []), ...(v.mine || [])]) if (x && /^[A-Z.\-]{1,8}$/.test(x.s || '')) set.add(x.s); } cur = r.list_complete ? null : r.cursor; } while (cur);
+      return json({tickers: [...set].sort()});
+    }
     if (url.pathname === '/api/chart') {
       const s = (url.searchParams.get('s') || '').toUpperCase();
       if (!/^[A-Z0-9.\-^=]{1,12}$/.test(s)) return json({error: 'bad symbol'}, 400);
