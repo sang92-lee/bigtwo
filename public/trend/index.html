@@ -1816,7 +1816,7 @@ async function surge(V){
   const SIG8=['템플릿 7/7','시장보다 강함','거래량 바짝 마름','마지막 조임 6% 안','피벗 3% 안','매집(오른 날 거래량이 더 많음)','최근 5일 조용한 마감','포켓 피벗(조용히 큰 매수)'];
   const addW=(x,pivot,why)=>el('button',{type:'button',class:'btn ghost',text:'관심 종목에 넣기',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot,earn:null,why,added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}});
   const checks=(list,num)=>chkList(list.map(([t,ok,v],i)=>[ok?'ok':'bad',(num?(i+1)+'. ':'')+t,v||(ok?'맞아요':'아직이에요')]));
-  const row=(x,sub,score,good,body)=>el('details',{class:'srow'},[el('summary',{},[el('span',{class:'tt'},[el('b',{text:x.s}),el('span',{class:'sub',text:sub})]),el('span',{class:'tk',style:'font-size:17px;color:'+(good?'var(--up)':'var(--muted)'),text:score}),el('span',{class:'chev','aria-hidden':'true'})]),el('div',{class:'sbody'},body)]);
+  const row=(x,sub,score,good,body)=>el('details',{class:'srow'},[el('summary',{},[el('span',{class:'tt'},[el('b',{},[tx(x.s),x.ko?el('span',{style:'font-weight:400;color:var(--muted);font-size:14px;margin-left:6px',text:x.ko}):'']),el('span',{class:'sub',text:sub})]),el('span',{class:'tk',style:'font-size:17px;color:'+(good?'var(--up)':'var(--muted)'),text:score}),el('span',{class:'chev','aria-hidden':'true'})]),el('div',{class:'sbody'},body)]);
   const how=(t,lines)=>el('details',{class:'addbox',style:'border-top:.5px solid var(--line);padding-top:12px'},[el('summary',{style:'font-size:15px',text:t}),el('p',{class:'sub',style:'margin:8px 0 0',text:lines})]);
 
   // 1) 요약 (다른 탭과 같은 첫 카드)
@@ -1868,7 +1868,7 @@ async function surge(V){
           ['출발 날 거래량',x.bvr>=1.4,x.bvr+'배'],['출발 날 갭 작음',x.gap<0.08,pc(x.gap)],['시장보다 강함',x.strong,x.strong?'강함':'약함']]))};
     info.append(el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},[
       el('button',{type:'button',class:'btn',text:'여기서 산다',onclick:()=>reveal(true)}),el('button',{type:'button',class:'btn ghost',text:'안 산다',onclick:()=>reveal(false)})]));
-    lst.append(el('div',{style:'display:grid;gap:10px;padding:14px 0;border-top:.5px solid var(--line)'},[el('div',{style:'display:flex;justify-content:space-between;align-items:baseline'},[el('b',{style:'font-size:17px;font-weight:600',text:`${i+1}. ${x.s}${x.penny?' · $3 미만':''}`}),el('span',{class:'sub',text:`출발 ${x.start.slice(5).replace('-','/')}`})]),box,info]));
+    lst.append(el('div',{style:'display:grid;gap:10px;padding:14px 0;border-top:.5px solid var(--line)'},[el('div',{style:'display:flex;justify-content:space-between;align-items:baseline'},[el('b',{style:'font-size:17px;font-weight:600',text:`${i+1}. ${x.s}${x.ko?' '+x.ko:''}${x.penny?' · $3 미만':''}`}),el('span',{class:'sub',text:`출발 ${x.start.slice(5).replace('-','/')}`})]),box,info]));
   });
   V.append(el('details',{class:'card addbox'},[el('summary',{text:`이미 터진 밥그릇 해부 ${ALL.length}`}),sc,kinds,el('p',{class:'sub',style:'margin:8px 0 0',text:`최근 3개월 크게 오른 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 유형별로 나눈 숫자예요. 교과서형이 "규칙으로 잡을 수 있던 상승"이에요. 초록 점선 = 40일 고점을 처음 넘은 날(출발).`}),lst]));
 }

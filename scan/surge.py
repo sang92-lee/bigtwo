@@ -181,6 +181,23 @@ def penny_bowl(spy):
     print('penny universe', len(U), 'bowl', [(x['s'], x['n']) for x in out[:15]])
     return out, len(U), sg
 
+NAMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names_ko.json')
+def ko_names(tickers):
+    # 네이버 증권에서 한글 종목명을 받아 scan/names_ko.json 에 모아 둔다 (한 번 받은 건 다시 안 받음)
+    import subprocess
+    try: N = json.load(open(NAMES))
+    except Exception: N = {}
+    for t in tickers:
+        if t in N: continue
+        for suf in ('.O', '.N', '.K', '.A', ''):
+            try:
+                r = subprocess.run(['curl', '-s', '-m', '8', '-A', 'Mozilla/5.0', f'https://api.stock.naver.com/stock/{t}{suf}/basic'], capture_output=True, text=True)
+                d = json.loads(r.stdout)
+                if d.get('stockName'): N[t] = d['stockName']; break
+            except Exception: pass
+    json.dump(N, open(NAMES, 'w'), ensure_ascii=False, separators=(',', ':'))
+    return N
+
 def build(frames, spy, asof, made):
     out = []
     for s, d in frames.items():
@@ -218,6 +235,12 @@ def build(frames, spy, asof, made):
     cnt = {}
     for x in out[:40]: cnt[x['kind']] = cnt.get(x['kind'], 0) + 1
     res = dict(asof=asof, made=made, n=len(out), kinds=cnt, list=top, plist=psg[:10], setup=cands[:12], nsetup=len(cands), rebound=reb[:10], nreb=len(reb), bowl=sorted(bowl + pb, key=lambda x: (-x['tot'], x['off']))[:20], nbowl=len(bowl) + len(pb), bowlN=BOWL, npenny=pu)
+    try:
+        N = ko_names(sorted({x['s'] for k in ('list', 'plist', 'setup', 'bowl') for x in res.get(k) or []}))
+        for k in ('list', 'plist', 'setup', 'bowl'):
+            for x in res.get(k) or []:
+                if N.get(x['s']): x['ko'] = N[x['s']]
+    except Exception as e: print('names failed', e)
     json.dump(res, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('surge', len(out), [x['s'] for x in top], 'setup', [x['s'] for x in cands[:12]], 'rebound', [x['s'] for x in reb[:10]], 'bowl', [(x['s'], x['n']) for x in bowl[:15]])
     return res
