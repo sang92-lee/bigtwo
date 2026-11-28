@@ -1359,11 +1359,22 @@ function coachHolding(h,q){
    else{act='보유';tone='ok';why=h.stop?`손절선 $${h.stop}만 지키며 들고 가요. 지금에서 ${pct(h.stop/c-1)}.`:'손절선부터 정해요. 정해 두면 그 아래로만 안 가면 들고 가요.'}
    if(act!=='팔기')why+=`
 팔 때: ${h.stop?'종가가 $'+h.stop+' 아래로 가거나, ':''}큰 거래량으로 50일선($${m50.toFixed(2)})을 깨는 날${run>=0.25?', 또는 급등 끝에 강할 때 일부':''}.`;
-   out.unshift([tone,'오늘 할 일: '+act+(ns?` → $${ns}`:''),why]);}
+   out.unshift([tone,'오늘 할 일: '+act+(ns?` → $${ns}`:''),why]);out.ns=ns;}
   const bad=out.filter(o=>o[0]==='bad').length,meh=out.filter(o=>o[0]==='meh').length;
   const word=bad?`위험 신호 ${bad}개가 켜져 있어요. 책 기준으로는 손절선과 파는 쪽을 먼저 생각할 자리예요. 정하는 건 해기예요.`:meh?`큰 문제는 없지만 챙길 게 ${meh}개 있어요. 책 기준으로는 들고 가며 지켜볼 자리예요.`:'책 기준으로 건강한 흐름이에요. 들고 가면서 손절선만 지켜요.';
-  return{out,g,word,stage};
+  return{out,g,word,stage,ns:out.ns};
 }
+// 손절선 자동 관리: 처음엔 평단 -5.5%, 그 뒤엔 규칙이 올리라고 할 때만 올린다(절대 내리지 않음). 바뀔 때마다 기록.
+const DSTOP=0.055;
+function saveStopOf(h){const M=loadMine(),x=M.find(y=>y.s===h.s);if(x){x.stop=h.stop;x.log=h.log;saveMine(M)}}
+function autoStop(h,q){
+  if(!h.stop){h.stop=+(h.cost*(1-DSTOP)).toFixed(2);h.log=[...(h.log||[]),[today(),null,h.stop,'처음 손절선 (평단 -5.5%)']];saveStopOf(h)}
+  let r=coachHolding(h,q);
+  if(r.ns&&r.ns>h.stop){h.log=[...(h.log||[]),[today(),h.stop,r.ns,r.out[0][2].split('\n')[0]]];h.stop=r.ns;saveStopOf(h);r=coachHolding(h,q);r.raised=true}
+  const lg=(h.log||[]).at(-1);if(lg&&lg[1]&&lg[0]===today()){const rest=r.out[0][2].split('\n').filter(t=>t.startsWith('팔 때'));r.out[0]=['meh',`오늘 할 일: 손절선 올렸어요 → $${h.stop}`,[lg[3],...rest].join('\n')]}
+  return r}
+function stopLog(h){const L=h.log||[];if(!L.length)return null;
+  return el('div',{class:'dlist'},L.slice(-4).reverse().map(([d,a,b,why])=>el('div',{class:'dsec'},[el('b',{text:`${d.slice(5).replace('-','/')} 손절선 ${a?'$'+a+' → ':''}$${b}`}),el('p',{class:'t15',text:why})])))}
 /* ================= 관심 종목: is the entry right *now*? (signals, not orders) ================= */
 const WKEY='tt-watch';
 const loadW=()=>{try{return JSON.parse(localStorage.getItem(WKEY)||'[]')}catch(e){return[]}};
@@ -1548,13 +1559,13 @@ function compactList(key,items,groups){
 }
 async function mine(V){
   tab='mine';setTabs();header();const M=loadMine();if(Date.now()-(mine.pt||0)>120e3){mine.pt=Date.now();syncPull().then(c=>{if(c&&tab==='mine')mine(V)})}V.replaceChildren();
-  const f={s:el('input',{type:'text',placeholder:'종목 (예: MRVL)','aria-label':'종목'}),cost:el('input',{type:'number',step:'0.01',placeholder:'평균 단가 $','aria-label':'평균 단가'}),stop:el('input',{type:'number',step:'0.01',placeholder:'내 손절선 $ (없으면 비워요)','aria-label':'손절선'}),date:el('input',{type:'date','aria-label':'산 날'})};
+  const f={s:el('input',{type:'text',placeholder:'종목 (예: MRVL)','aria-label':'종목'}),cost:el('input',{type:'number',step:'0.01',placeholder:'평균 단가 $','aria-label':'평균 단가'}),stop:el('input',{type:'number',step:'0.01',placeholder:'내 손절선 $ (비우면 평단 -5.5%로 자동)','aria-label':'손절선'}),date:el('input',{type:'date','aria-label':'산 날'})};
   Object.values(f).forEach(i=>i.classList.add('field'));
   const msg=el('div',{class:'sub'});
   const det=el('details',{class:'card addbox'},[el('summary',{text:'내 주식 넣기'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=f.s.value.trim().toUpperCase(),cost=+f.cost.value,stop=f.stop.value?+f.stop.value:null;
       if(!s||!cost){msg.textContent='종목과 평균 단가는 꼭 넣어주세요.';return}
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
-      const old=loadMine().find(x=>x.s===s),M2=loadMine().filter(x=>x.s!==s);M2.push({s,cost,stop,date:f.date.value||old?.date||null});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,f.cost,f.stop,el('label',{class:'sub',text:'산 날 (넣으면 산 뒤 흐름을 더 정확히 봐요)'}),f.date,el('button',{class:'btn',type:'submit',text:'점검하기'}),msg])]);
+      const old=loadMine().find(x=>x.s===s),M2=loadMine().filter(x=>x.s!==s);M2.push({s,cost,stop,date:f.date.value||old?.date||null,log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,f.cost,f.stop,el('label',{class:'sub',text:'산 날 (넣으면 산 뒤 흐름을 더 정확히 봐요)'}),f.date,el('button',{class:'btn',type:'submit',text:'점검하기'}),msg])]);
   const LB=el('div',{cx:'st8'});V.append(grp('보유 종목',M.length,null,[LB]));
   const [TG,TB]=toolBox('넣기·연결');V.append(TG);
   if(!M.length)det.open=true;
@@ -1563,12 +1574,12 @@ async function mine(V){
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 넣은 주식이 없어요. 아래 "내 주식 넣기"에서 종목과 평균 단가를 넣어요.'}));return}
   try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'내 주식 코칭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   const load=el('div',{class:'sub',text:'불러오는 중…'});LB.append(load);await loadHist();
-  const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=coachHolding(h,q),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
+  const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
       const group=bad?'위험':meh?'챙길 것':'건강';
       return{s:h.s,group,ord:bad?0:meh?1:2,chip:el('span',{class:'chip '+r.out[0][0],text:r.out[0][1].replace('오늘 할 일: ','').replace(/ → .*/,'')}),
         mid:el('span',{class:'pnl tk '+(r.g>=0?'pos':'neg'),cx:'t15',text:pct(r.g)}),
         mini:`평단 $${h.cost} · 지금 $${q.price.toFixed(2)}`+(h.stop?` · 손절 $${h.stop}`:' · 손절선 없음')+(/→/.test(r.out[0][1])?' → '+r.out[0][1].split('→ ')[1]:''),
-        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['지금','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2&&!h.stop?'down':'',text:v})]))),
+        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['지금','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2&&!h.stop?'down':'',text:v})]))),stopLog(h),
           el('div',{class:'verdict '+(bad?'bad':meh?'meh':'ok')},[el('b',{text:'코치 한마디'}),el('span',{class:'why',text:r.word})]),histBox(h.s),
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),chkList(r.out),
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'손절선 바꾸기',onclick:()=>{f.s.value=h.s;f.cost.value=h.cost;f.stop.value=h.stop||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.stop.focus()}}),
