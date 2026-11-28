@@ -1715,20 +1715,20 @@ function compactList(key,items,groups){
 }
 async function mine(V){
   tab='mine';setTabs();header();const M=loadMine();if(Date.now()-(mine.pt||0)>120e3){mine.pt=Date.now();syncPull().then(c=>{if(c&&tab==='mine')mine(V)})}V.replaceChildren();
-  const f={s:el('input',{type:'text',placeholder:'종목 이름이나 티커 (예: 마벨, 삼성전자, MRVL)','aria-label':'종목'}),cost:el('input',{type:'number',step:'0.01',placeholder:'매수 가격 $','aria-label':'매수 가격'}),stop:el('input',{type:'number',step:'0.01',placeholder:'내 손절선 $ (비우면 평단 -5.5%로 자동)','aria-label':'손절선'}),date:el('input',{type:'date','aria-label':'산 날'}),qty:el('input',{type:'number',step:'1',min:'1',placeholder:'수량 (주)','aria-label':'수량'})};
+  const f={s:el('input',{type:'text',placeholder:'종목 이름이나 티커 (예: 마벨, 삼성전자, MRVL)','aria-label':'종목'}),cost:el('input',{type:'number',step:'0.01',placeholder:'매수 가격 (미국은 달러, 한국은 원)','aria-label':'매수 가격'}),stop:el('input',{type:'number',step:'0.01',placeholder:'내 손절선 $ (비우면 평단 -5.5%로 자동)','aria-label':'손절선'}),date:el('input',{type:'date','aria-label':'산 날'}),qty:el('input',{type:'number',step:'1',min:'1',placeholder:'수량 (주)','aria-label':'수량'})};
   Object.values(f).forEach(i=>i.classList.add('field'));
   const msg=el('div',{class:'sub'});
-  const det=el('details',{class:'card addbox'},[el('summary',{text:'첫 매수 기록하기'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=await toSym(f.s.value),cost=+f.cost.value,stop=f.stop.value?+f.stop.value:null;
+  const det=el('details',{class:'card addbox'},[el('summary',{text:'＋ 종목 추가'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=await toSym(f.s.value),cost=+f.cost.value,stop=f.stop.value?+f.stop.value:null;
       if(!s||!cost||(!f.qty.value&&!loadMine().some(x=>x.s===s))){msg.textContent='종목, 매수 가격, 수량은 꼭 넣어주세요.';return}
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
       const old=loadMine().find(x=>x.s===s),M2=loadMine().filter(x=>x.s!==s);const qn=f.qty.value?+f.qty.value:old?.qty||null,dd=f.date.value||old?.date||null;M2.push({s,cost,stop,date:dd,qty:qn,trades:old?.trades||(qn?[[dd||today(),'매수',qn,cost,'처음 넣은 보유']]:undefined),log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,symInput(f.s),el('label',{class:'sub',text:'매수 날짜'}),f.date,f.cost,f.qty,f.stop,el('button',{class:'btn',type:'submit',text:'매매일지 시작'}),msg])]);
-  const LB=el('div',{cx:'st8'});V.append(grp('보유 종목',M.length,null,[LB]));
+  const LB=el('div',{cx:'st8'});V.append(grp('보유 종목',M.length,null,[det,LB]));
   {const cs=closedSection();if(cs)V.append(cs)}
   const [TG,TB]=toolBox('기록·연결');V.append(TG);
   if(!M.length)det.open=true;
-  TB.append(det);TB.append(kisCard(()=>mine(V)));TB.append(syncCard(()=>mine(V)));
+  TB.append(kisCard(()=>mine(V)));TB.append(syncCard(()=>mine(V)));
   {let st={};try{st=JSON.parse(localStorage.getItem(KKEY)||'{}')}catch(e){}if(st.at&&syncCode()&&Date.now()-st.at>3600e3&&!mine.kis){mine.kis=1;kisPull().then(()=>{mine.kis=0;if(tab==='mine')mine(V)}).catch(()=>{mine.kis=0})}}
-  if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 기록이 없어요. 아래 "첫 매수 기록하기"에서 종목·매수 날짜·가격·수량을 넣으면 매매일지가 시작돼요.'}));return}
+  if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
   try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'내 주식 코칭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   const load=el('div',{class:'sub',text:'불러오는 중…'});LB.append(load);await loadHist();
   const PF=[];const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s);PF.push({s:h.s,qty:+h.qty||0,px:q.price,cost:h.cost,cur:q.cur||(/\.KS$/.test(h.s)?'KRW':'USD')});const r=autoStop(h,q),[spy,F]=await wDeps(),w=(()=>{try{return watchCheck({s:h.s,pivot:null,earn:null},q,spy,F)}catch(e){return null}})(),addQ=addOn(h,q,r,w),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
@@ -1737,14 +1737,14 @@ async function mine(V){
         chip:el('span',{class:'val',text:h.qty?((q.cur==='KRW'||/\.K[SQ]$/.test(h.s))?Math.round(q.price*h.qty).toLocaleString()+'원':'$'+Math.round(q.price*h.qty).toLocaleString()):(/\.K[SQ]$/.test(h.s)?q.price.toLocaleString()+'원':'$'+q.price.toFixed(2))}),
         mid:el('span',{class:r.g>=0?'pos':'neg',text:pct(r.g)}),
         mini:(h.qty?`${h.qty}주`:'수량 없음')+(()=>{const a=r.out[0][1].replace('오늘 할 일: ','');return /^(보유|할 일)/.test(a)?'':' · '+a})(),
-        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),mmCmds(h,q,r,w,addQ),
-          el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),tradeForm(h,q,addQ,()=>mine(V)),
-          el('details',{class:'addbox more'},[el('summary',{text:'자세히 보기'}),el('div',{cx:'st12 mt8'},[
+        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),mmCmds(h,q,r,w,addQ),tradeForm(h,q,addQ,()=>mine(V)),
+          el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(()=>drawM())}},[el('summary',{text:'자세히 보기 (차트·이유·매매일지)'}),el('div',{cx:'st12 mt8'},[
+          el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),
           h.qty?el('p',{class:'qv',cx:'m0',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),mmWhy(h,q,r,w,addQ),histBox(h.s),chkList(r.out.slice(1)),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h)),(h.trades||[]).length>1?el('button',{class:'linkbtn',type:'button',text:'마지막 기록 지우기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){undoTrade(h.s);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}):null]):null,
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'손절선 바꾸기',onclick:()=>{f.s.value=h.s;f.cost.value=h.cost;f.stop.value=h.stop||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.stop.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveMine(loadMine().filter(x=>x.s!==h.s));mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
           null])])],
-        draw:()=>draw($(id),q,{before:160,stopPx:h.stop||null,lines:[[h.cost,'평단','--m50'],...(w&&w.pivot&&w.pivot>h.cost?[[w.pivot,'피벗','--up']]:[])]})}}
+        draw:()=>{}};function drawM(){draw($(id),q,{before:160,stopPx:h.stop||null,lines:[[h.cost,'평단','--m50'],...(w&&w.pivot&&w.pivot>h.cost?[[w.pivot,'피벗','--up']]:[])]})}}
     catch(e){let px=null;try{const d=await (await fetch('/api/chart?s='+encodeURIComponent(h.s))).json();px=d.price;PF.push({s:h.s,qty:+h.qty||0,px:d.price,cost:h.cost,cur:d.cur})}catch(_){}return{s:h.s,group:'위험',ord:3,chip:el('span',{class:'chip',text:px?'점검 불가':'못 불러옴'}),mini:px?`${h.qty?h.qty+'주 · ':''}평단 ${h.cost.toLocaleString()} · 현재가 ${px.toLocaleString()} · 상장 1년 안 돼 규칙 점검 불가`:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}}}))).sort((a,b)=>(b.v||0)-(a.v||0)||a.s.localeCompare(b.s));
   {const fix=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);for(let t;t=w.nextNode();)if(t.nodeValue.includes('$'))t.nodeValue=t.nodeValue.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v.replace(/,/g,'')).toLocaleString()+'원')};items.forEach(it=>{if(!it.krw)return;const d=it.detail;it.detail=()=>{const a=[].concat(d());a.forEach(x=>x&&x.nodeType===1&&fix(x));return a};it.mini=it.mini.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v).toLocaleString()+'원')})}
   load.replaceWith(compactList('mine',items,['전체']));
