@@ -92,7 +92,7 @@ canvas{display:block;width:100%;height:auto}
 .simbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
 .simbar .pnl{font-family:var(--num);font-size:17px;margin-left:auto;font-weight:500}
 .pos{color:var(--up)}.neg{color:var(--down)}.warn{color:#c98f00;font-weight:700}
-.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;line-height:1;margin-top:1px;color:#fff;font-family:system-ui,sans-serif}.mk.ok{background:var(--up)}.mk.meh{background:#e3a008}.mk.bad{background:var(--down)}.mk.info{background:var(--track);color:var(--muted)}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;line-height:1;margin-top:1px;color:#fff;font-family:system-ui,sans-serif}.mk.ok{background:#e3f2e9;color:#2e7d52}.mk.meh{background:#fdf1d6;color:#b7791f}.mk.bad{background:#fbe6e3;color:#c2473a}.mk.info{background:var(--track);color:var(--muted)}
 .fbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.fbar::-webkit-scrollbar{display:none}
 .fbar button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
 .fbar button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -332,7 +332,7 @@ function cloze(V,r){
   V.append(el('div',{class:'kicker',text:`${r.cat} · 복습 · 빈칸 채우기`}));
   const box=el('div',{class:'card'},[el('h2',{text:sent.replace('___','( ? )')}),el('p',{class:'look',text:'빈칸에 들어갈 말을 골라요.'})]);
   const o=el('div',{class:'opts one'},sh.map(t=>opt(t,null,t,e=>{const ok=t===right;o.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.v===right)b.classList.add('right');else if(b===e.currentTarget)b.classList.add('wrong')});
-    schedule(r.id,ok?2:0);S.n++;if(ok)S.ok++;P.tot.n++;if(ok)P.tot.ok++;save();
+    schedule(r.id,ok?2:0);S.n++;if(ok)S.ok++;logQ(1,ok?1:0);save();
     box.append(el('div',{class:'res'},[el('div',{class:'verdict '+(ok?'ok':'bad')},[el('b',{text:ok?'맞았어요 👍':'아쉬워요'})]),EASY[r.id]?pic(EASY[r.id][0]):null,
       el('div',{class:'fb'},[el('div',{class:'sec'},[el('span',{text:'정답'}),el('span',{text:sent.replace('___',right)})]),el('div',{class:'sec'},[el('span',{text:'풀이'}),el('span',{text:r.a})])]),
       el('button',{class:'btn',type:'button',text:'다음',onclick:nextStep})]))})));
@@ -490,7 +490,7 @@ function drill(V,kind,asRule){
   function answer(e,v){const ok=right(v),meh=Qd.okay&&Qd.okay(v);
     opts.querySelectorAll('button').forEach(b=>{b.disabled=true;if(right(b.dataset.v))b.classList.add(Qd.okay&&Qd.okay(b.dataset.v)?'okay':'right');else if(b===e.currentTarget)b.classList.add('wrong')});
     const rid=asRule||Qd.rule;if(asRule)schedule(asRule,ok?(meh?1:2):0,true);else{schedule('d:'+kind,ok?(meh?1:2):0,true);if(!ok&&rid&&it(rid))schedule(rid,0,true);else if(!ok&&rid)P.items[rid]={box:1,seen:0,due:today(),last:''}}
-    S.n++;if(ok)S.ok++;P.tot.n++;if(ok)P.tot.ok++;save();
+    S.n++;if(ok)S.ok++;logQ(1,ok?1:0);save();
     if(Qd.compare)Qd.compare.forEach((cq,k)=>draw($(cvId+k),cq,{pivot:cq.kind!=='no',volLabel:`오늘 거래량 ${cq.bvol}배`}));
     else if(!Qd.noChart)draw($(cvId),q,{...(Qd.draw||{}),...(Qd.after||{}),...(Qd.afterFn?Qd.afterFn(v):{})});
     const THINK={"ma": "그는 먼저 \"큰 흐름이 내 편인가?\"부터 봐요. 흐름이 아니면 더 볼 것도 없어요.", "stage": "\"싼가?\"가 아니라 \"지금 오르는 시기인가?\"를 물어요. 시기가 틀리면 좋은 회사도 안 사요.", "which": "체크리스트는 하나라도 빠지면 탈락이에요. 아쉬워도 예외를 만들지 않아요.", "vcp": "흔들림이 잦아드는 걸 \"팔 사람이 다 팔았다\"로 읽어요. 그래서 그 끝에서 위험이 가장 작아요.", "dry": "조용한 건 지루한 게 아니라 준비 중인 거예요. 거래량이 마른 뒤 터질 때를 기다려요.", "act": "사기 전에 \"틀리면 얼마 잃지?\"부터 물어요. 문턱 근처에서 사야 그 답이 작아요.", "stop": "손절선은 \"내가 틀렸다\"를 미리 정해두는 약속이에요. 정하기 전엔 사지 않아요.", "size": "얼마 벌지가 아니라 \"틀리면 계좌가 얼마 줄지\"로 수량을 정해요.", "ev": "맞히는 횟수보다 \"이길 때 크게, 질 때 작게\"가 돈을 남겨요.", "cut": "손절선에서 이유를 찾지 않아요. 작은 손실은 수업료, 큰 손실은 재앙이에요.", "compare": "둘 다 좋아 보여도 \"조건이 다 맞는 쪽\"만 골라요. 애매하면 안 사요.", "pivotpick": "문턱을 정확히 알아야 \"넘었다/실패했다\"를 바로 판단할 수 있어요.", "stopplace": "손절선은 차트 모양이 깨지는 자리에 둬요. 거기가 \"틀렸다\"는 증거니까요.", "follow": "산 뒤엔 시장이 내 판단을 채점해요. 출발이 약하면 겸손하게 손절선을 신경 써요.", "sellext": "오를 때 욕심보다 \"이익 일부 확보\"를 먼저 생각해요. 급등 끝은 위험해요.", "ma50brk": "수익 중이어도 신호가 나오면 \"번 돈 지키기\"를 먼저 해요.", "conscount": "수축을 세면 \"얼마나 조용해졌나\"가 보여요. 마지막 수축이 작을수록 손절이 가까워요.", "accum": "거래량으로 \"큰손이 사는지 파는지\"를 읽어요. 가격보다 먼저 움직여요."};
@@ -595,7 +595,7 @@ function trade(V){
     if(size())sell(1,px());
     redraw(true);const res=T.realized,after=B[B.length-1][3]/100-1;
     P.trades.push({id:q.id,score:T.score,max:T.max,res:Math.round(res*1000)/1000,date:today()});
-    S.n+=T.max;S.ok+=T.score;P.tot.n+=T.max;P.tot.ok+=T.score;save();
+    S.n+=T.max;S.ok+=T.score;logQ(T.max,T.score);save();
     box.replaceChildren(el('h2',{text:`한 판 끝 · ${T.max}번 중 ${T.score}번 규칙대로`}),
       T.endNote?el('p',{class:'sub',style:'margin:0 0 8px',text:T.endNote}):null,
       el('div',{class:'verdict '+(T.score===T.max?'ok':'info')},[el('b',{text:T.bought?`이 매매 결과 ${pct(res)} (처음 산 금액 대비)`:`안 삼 · 그 뒤 120일 ${pct(after)}`}),el('span',{class:'why',text:T.bought?`이제 120일 뒤까지 차트가 다 보여요(그날 가격은 처음 산 가격 대비 ${pct(after)}). 판 뒤에 올랐든 내렸든, 돈보다 규칙을 지켰는지가 중요해요.`:'사지 않은 뒤 어떻게 됐는지 차트에 다 보여요. 올랐어도, 규칙상 안 사는 자리였다면 잘한 거예요.'})]),
@@ -769,7 +769,7 @@ async function replay(V){
     const sc=G.log.length?Math.round(G.log.reduce((a,l)=>a+(l.ok===2?1:l.ok===1?0.5:0),0)/G.log.length*100):0;
     const bh=B[G.i][3]/B[H0-1][3]-1;
     P.replays=(P.replays||[]);P.replays.push({id:R0.id,res:Math.round(G.realized*1000)/1000,score:sc,n:G.trades.length,date:today()});
-    if(S){S.n+=1;if(sc>=70)S.ok+=1}P.tot.n++;if(sc>=70)P.tot.ok++;save();
+    if(S){S.n+=1;if(sc>=70)S.ok+=1}logQ(1,sc>=70?1:0);save();
     G.i=Math.min(G.i,B.length-1);redraw();ctl.replaceChildren();
     coach.replaceChildren(el('h2',{text:`리플레이 끝 · 규칙 점수 ${sc}점`}),
       el('div',{class:'verdict info'},[el('b',{text:`내 결과 ${pct(G.realized)} · 매매 ${G.trades.length}번`}),el('span',{class:'why',text:`같은 기간 그냥 들고 있었다면 ${pct(bh)}. 결과보다, 각 행동이 규칙에 맞았는지가 실력이에요.`})]),
@@ -1253,8 +1253,28 @@ function lib(){
   V.append(L);
 }
 function setTabs(){$('tHome').setAttribute('aria-pressed',tab==='home');$('tLib').setAttribute('aria-pressed',tab==='lib');$('tPrac').setAttribute('aria-pressed',tab==='prac');$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt')}
+const logQ=(n,ok)=>{P.tot.n+=n;P.tot.ok+=ok;P.q=P.q||{};const d=today(),x=P.q[d]||(P.q[d]={n:0,ok:0});x.n+=n;x.ok+=ok};
+// 연습량 카드: 오늘 · 이번 주 · 7일 막대 · 주간 목표 · 익힘 현황
+function practiceCard(){
+  const Q=P.q||{},d0=new Date(today()+'T00:00:00'),key=i=>{const d=new Date(d0);d.setDate(d.getDate()-i);return d.toISOString().slice(0,10)};
+  const days=[6,5,4,3,2,1,0].map(i=>({k:key(i),...(Q[key(i)]||{n:0,ok:0})})),wk=days.reduce((s,x)=>s+x.n,0),wok=days.reduce((s,x)=>s+x.ok,0),td=days[6];
+  const GOAL=P.goal||50,mx=Math.max(10,...days.map(x=>x.n)),wd=['일','월','화','수','목','금','토'];
+  const all=[...ADV,...BASIC],st=k=>{const c=it('d:'+k);return c?(c.box>=3?2:1):0},done=all.filter(k=>st(k)===2).length,ing=all.filter(k=>st(k)===1).length;
+  return el('div',{class:'card',style:'display:grid;gap:12px'},[
+    el('div',{style:'display:flex;justify-content:space-between;align-items:baseline;gap:8px'},[el('h2',{style:'margin:0',text:'연습량'}),el('span',{class:'sub',text:`전체 ${P.tot.n}문제 · 정답률 ${P.tot.n?Math.round(P.tot.ok/P.tot.n*100):0}%`})]),
+    el('div',{class:'stats'},[el('div',{},[el('b',{text:String(td.n)}),tx('오늘 푼 문제')]),el('div',{},[el('b',{text:String(wk)}),tx('최근 7일')]),el('div',{},[el('b',{text:wk?Math.round(wok/wk*100)+'%':'-'}),tx('7일 정답률')])]),
+    el('div',{style:'display:flex;gap:6px;align-items:flex-end;height:64px'},days.map((x,i)=>el('div',{style:'flex:1;display:grid;gap:3px;justify-items:center;align-content:end;height:100%'},[
+      el('span',{class:'sub',style:'font-size:10.5px',text:x.n?String(x.n):''}),
+      el('span',{style:`display:block;width:100%;max-width:28px;height:${Math.max(3,x.n/mx*40)}px;border-radius:6px 6px 3px 3px;background:${i===6?'var(--brand)':x.n?'#9fd3b8':'var(--track)'}`}),
+      el('span',{class:'sub',style:'font-size:10.5px;'+(i===6?'font-weight:700;color:var(--ink)':''),text:i===6?'오늘':wd[new Date(x.k+'T00:00:00').getDay()]})]))),
+    el('div',{style:'display:grid;gap:5px'},[el('div',{style:'display:flex;justify-content:space-between'},[el('span',{class:'sub',text:'이번 주 목표'}),el('b',{style:'font-size:13px',text:`${Math.min(wk,GOAL)} / ${GOAL}문제`})]),
+      el('span',{style:'display:block;height:8px;border-radius:4px;background:var(--track);overflow:hidden'},[el('span',{style:`display:block;height:100%;width:${Math.min(100,wk/GOAL*100)}%;background:var(--brand);border-radius:4px`})]),
+      el('div',{class:'fbar'},[25,50,100].map(g=>el('button',{type:'button','aria-pressed':String(GOAL===g),onclick:()=>{P.goal=g;save();prac()}},[tx(`주 ${g}문제`)]))) ]),
+    el('div',{class:'sub',text:`연습 ${all.length}가지 중 익힘 ${done} · 연습 중 ${ing} · 새로 ${all.length-done-ing}`+(wk>=GOAL?'\n이번 주 목표 달성! 미너비니도 매일 같은 연습을 반복했대요.':'')})]);
+}
 function prac(){
   tab='prac';setTabs();header();const V=$('view');V.replaceChildren();
+  const pcd=practiceCard();
   V.append(el('p',{class:'sub',text:'고른 연습 5문제 + 다른 연습 5문제가 번갈아 나와요. 여기서 푼 것도 복습 일정에 반영돼요.'}));
   const PICK={ma:'maorder',stage:'stages',which:'w52',vcp:'vcp',dry:'vcp',act:'pivot',stop:'stop',size:'size',ev:'rr',cut:'stop',compare:'pivot',pivotpick:'pivot',stopplace:'stop',follow:'updays',sellext:'climax',ma50brk:'ma50break',conscount:'vcp',accum:'vcp'};
   const tiles=list=>{const L=el('div',{class:'tiles'});list.forEach(k=>{const c=it('d:'+k);L.append(el('button',{type:'button',class:'tile',onclick:()=>{const others=DRILLS.filter(x=>x!==k&&!(P.skipBasic&&BASIC.includes(x)));S={list:Array.from({length:10},(_,j)=>'d:'+(j%2===0?k:rnd(others))),i:0,ok:0,n:0,retry:new Set(),free:true};step()}},
@@ -1264,8 +1284,9 @@ function prac(){
   const bd=el('details',{class:'card'},[el('summary',{style:'cursor:pointer;font-weight:600',text:`기본 읽기 연습 (${BASIC.length}가지)${P.skipBasic?' · 건너뛰는 중':''}`}),el('div',{style:'margin-top:10px;display:grid;gap:10px'},[tiles(BASIC),
     el('button',{type:'button',class:'btn ghost',text:P.skipBasic?'기본도 다시 섞어서 내주세요':'기본은 알아요, 오늘 수련에서 빼주세요',onclick:()=>{P.skipBasic=!P.skipBasic;save();prac()}})])]);
   V.append(bd);
-  V.prepend(el('button',{type:'button',class:'btn',style:'margin-bottom:8px;background:var(--ink);color:var(--card)',text:'💰 가상 계좌 · 오늘 가격으로 사고팔기',onclick:()=>{tab='paper';setTabs();paper($('view'))}}));
+  V.prepend(el('button',{type:'button',class:'btn',style:'background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand)',text:'가상 계좌 · 오늘 가격으로 사고팔기',onclick:()=>{tab='paper';setTabs();paper($('view'))}}));
   V.prepend(el('div',{class:'row',style:'margin-bottom:12px'},[el('button',{type:'button',class:'btn',text:'실전 리플레이',onclick:()=>{S={list:['replay'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}}),el('button',{type:'button',class:'btn ghost',text:'매매 한 판 (안내형)',onclick:()=>{S={list:['trade'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}})]));
+  V.prepend(pcd);
 }
 const PRAC_DESC={compare:'조건이 다 맞는 쪽 고르기',pivotpick:'A·B·C 선 중 진짜 문턱',stopplace:'수축 바닥·200일선·넉넉히 중',follow:'산 뒤 봉을 보고 출발 판단',sellext:'3주 급등, 일부 팔까 둘까',ma50brk:'수익 중 50일선 이탈',conscount:'바닥 안 흔들림 횟수',accum:'오른 날 vs 내린 날 거래량',ma:'주가와 50·150·200일선의 위치, 200일선 기울기',stage:'지금이 바닥·오름·꼭대기·내림 중 어디인지',which:'추세 템플릿 7개 중 빠진 것 찾기 (1년 차트)',vcp:'바닥 다질 때 흔들림이 점점 작아졌나',dry:'최근 거래량이 줄었나(말랐나)',act:'산다 · 기다린다 · 쫓지 않는다',stop:'돌파 날 손절선 고르기',size:'계좌 대비 얼마나 살지 계산',ev:'이길 확률과 손익으로 남을지 계산',cut:'손절선에 닿았을 때 어떻게'};
 $('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib);$('tPrac').addEventListener('click',prac);$('tMine').addEventListener('click',()=>mine($('view')));$('tWatch').addEventListener('click',()=>watch($('view')));$('tMkt').addEventListener('click',()=>market($('view')));
