@@ -1200,7 +1200,7 @@ async function syncConnect(k){
 }
 function syncCard(redraw){
   const k=syncCode(),inp=el('input',{type:'text',placeholder:'나만 아는 코드 (6자 이상, 예: haegi-minervini)','aria-label':'동기화 코드',style:inputStyle,autocomplete:'off'}),msg=el('div',{class:'sub'});
-  const d=el('details',{class:'card addbox'},[el('summary',{text:k?`📱 기기 연결됨 · ${k.slice(0,2)}${'●'.repeat(Math.max(2,k.length-2))}`:'📱 기기 연결 (앱·크롬 같은 목록)'}),el('div',{style:'display:grid;gap:8px;margin-top:10px'},k?[
+  const d=el('details',{class:'card addbox'},[el('summary',{text:k?`📱 기기 연결됨 · ${k.slice(0,2)}${'●'.repeat(4)}`:'📱 기기 연결 (앱·크롬 같은 목록)'}),el('div',{style:'display:grid;gap:8px;margin-top:10px'},k?[
       el('p',{class:'sub',style:'margin:0',text:'관심·내 주식 목록이 서버에 저장돼요. 다른 기기에서 같은 코드를 넣으면 같은 목록이 보여요.\n매일 아침 스캔이 이 목록의 종목도 날짜별로 기록해요.'+(syncMsg?`\n${syncMsg}`:'')}),
       el('button',{class:'btn ghost',type:'button',text:'연결 끊기 (이 기기만)',onclick:()=>{localStorage.removeItem(SKEY);localStorage.removeItem(STS);redraw()}})]:[
       el('p',{class:'sub',style:'margin:0',text:'코드를 정해서 넣으면 이 기기 목록이 서버에 저장돼요.\n앱과 크롬에 같은 코드를 넣으면 목록이 합쳐져요.\n코드가 열쇠라서 남이 모를 코드로 정해요. 비밀번호와 같은 걸 쓰지는 마세요.'}),inp,
