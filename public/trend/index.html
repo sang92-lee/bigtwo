@@ -950,7 +950,7 @@ function trade(V){
   const pnl=()=>T.realized+open();
   const sell=(frac,price)=>{T.lots.forEach(l=>{const n=l.n*frac;T.realized+=n*(price/l.cost-1);l.n-=n});T.lots=T.lots.filter(l=>l.n>1e-9);if(!size())T.done=true};
   function redraw(full){draw($(cvId),q,{end:full?B.length-1:L+T.d,anchor:L,before:70,pad:full?0:Math.max(0,50-T.d),entry:T.d>0||size()>0,stopPx:size()&&T.stopPx?T.stopPx:null,pivot:true,marks:T.marks});
-    const p=pnl();$('simbar').replaceChildren(el('span',{text:`산 뒤 ${T.d}일째`}),el('span',{class:'sub',text:size()?`보유 ${Math.round(size()*100)}% (처음 산 양 대비)`:(T.d?'정리함':'아직 안 삼')}),el('span',{class:'pnl '+(p>=0?'pos':'neg'),text:pct(p)}))}
+    const p=pnl();$('simbar').replaceChildren(...(!T.d&&!size()?[el('span',{text:'사기 전'}),el('span',{class:'sub',text:'오늘 살지 정해요'})]:[el('span',{text:`산 뒤 ${T.d}일째`}),el('span',{class:'sub',text:size()?`보유 ${Math.round(size()*100)}% (처음 산 양 대비)`:'정리함'}),el('span',{class:'pnl '+(p>=0?'pos':'neg'),text:pct(p)})]))}
   function ask(title,sub,ruleId,options,cb){
     const hint=ruleId&&!it(ruleId)?el('div',{class:'rule'},[el('b',{text:'아직 안 배운 규칙 · '}),tx(RULE[ruleId].text)]):null;
     box.replaceChildren(hint,el('h2',{text:title,style:hint?'margin-top:10px':null}),sub?el('p',{class:'sub',style:'margin:-2px 0 10px',text:sub}):null,
