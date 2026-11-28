@@ -197,6 +197,8 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .cmd{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0}.cmd+.cmd{border-top:.5px solid var(--line)}
 .cmd span{font-size:15px;color:var(--ink2);line-height:1.35}.cmd b{font-size:19px;font-weight:700;white-space:nowrap;text-align:right}
 .cmd b.ok{color:var(--ok-ink)}.cmd b.meh{color:var(--ink)}.cmd b.bad{color:var(--bad-ink)}.cmd b.info{color:var(--blue)}
+.diag{margin:4px 0 0;padding-top:12px;border-top:.5px solid var(--line);font-size:13px;color:var(--muted);line-height:1.5}
+.say{display:grid;gap:6px;padding:10px 0 12px}.say p{margin:0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
 .cmd.now{grid-template-columns:1fr;gap:2px;padding-top:6px}.cmd.now span{font-size:13px;color:var(--muted)}.cmd.now b{font-size:21px;text-align:left;white-space:normal}
 .mm .why{font-size:13px;color:var(--muted);padding:0 0 10px}
 .pf{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}.pf svg{width:132px;height:132px;display:block}
@@ -1421,7 +1423,9 @@ function coachHolding(h,q){
   // 오늘 할 일 한 줄: 팔기 / 손절선 올리기 / 보유 (책 규칙으로 정리한 결론)
   {const low10=Math.min(...B.slice(L-9,L+1).map(b=>b[2])),cur=h.stop||h.cost*0.92,brk50=c<m50&&out.some(o=>o[1]==='50일선'&&o[0]==='bad'),warn=out.find(o=>o[1]==='경고 신호');
    let act,tone,why,ns=null;
-   if(h.stop&&c<=h.stop){act='팔기';tone='bad';why=`종가 $${c.toFixed(2)}가 손절선 $${h.stop} 아래예요. 다음 장에 전량 정리해요. 이유는 나중에 봐요.`}
+   const m200=ma[2][L],hiN=q.hi52[1],off=c/hiN-1,broken=n<=4&&c<m50&&c<m200;
+   if(broken&&!(h.stop&&c<=h.stop)){act='팔기';tone='bad';why=`추세가 무너졌어요. 고점 $${hiN.toFixed(2)}에서 ${pct(off)}, 50·200일선 모두 아래, 추세 템플릿 ${n}/7.\n오늘 새로 산다면 절대 안 살 자리예요. 반등이 나올 때 정리해요.`}
+   else if(h.stop&&c<=h.stop){act='팔기';tone='bad';why=`종가 $${c.toFixed(2)}가 손절선 $${h.stop} 아래예요. 다음 장에 전량 정리해요. 이유는 나중에 봐요.`}
    else if(brk50&&g>0){act='팔기';tone='bad';why=`큰 거래량으로 50일선($${m50.toFixed(2)})을 깼어요. 수익 ${pct(g)}가 남아 있을 때 전량 정리해요.`}
    else if(warn&&warn[0]==='bad'&&g<0.1){act='절반 팔기';tone='bad';why=`산 뒤 ${warn[2].replace(/^.*기준 /,'').replace(/\n책은.*$/,'')}\n절반을 팔고, 나머지는 손절선 $${h.stop||(h.cost*0.945).toFixed(2)}까지만 들고 가요.`}
    else if(g>=2*risk&&cur<h.cost){act='손절선 올리기';tone='meh';ns=h.cost;why=`수익이 손절폭의 2배를 넘었어요. 본전($${h.cost})으로 올려 지는 거래를 없애요.`}
@@ -1507,14 +1511,29 @@ async function penSection(V){const L=loadPen(),body=el('div',{class:'card',cx:'s
   body.append(el('p',{class:'sub',cx:'m0',text:'펀드·현금은 직접 넣은 금액이라 바뀌면 다시 넣어 주세요. ETF는 매일 현재가로 계산해요.'}),
     el('button',{class:'linkbtn',type:'button',text:'연금 내용 지우고 다시 넣기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){savePen([]);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}));
   return sec}
+let MKV0=null;
+function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean).length,m50=q.ma[0][L],m200=q.ma[2][L],hi=q.hi52[1],off=c/hi-1;
+  const stage=n===7?'2단계 상승':c<m200&&m200<=q.ma[2][L-22]?'4단계 하락':'옆으로·애매';
+  const T=trades0(h),first=T[0]&&T[0][0],old=!T.length||!first||(Date.now()-new Date(first))/864e5>180;
+  const diag=`${stage} · 템플릿 ${n}/7 · 고점 대비 ${pct(off)} · 50일선 ${c>m50?'위':'아래'} · 200일선 ${c>m200?'위':'아래'}`+(MKV0?` · 시장 ${MKV0.word}`:'');
+  const say=[];
+  if(/팔기/.test(a)&&/무너졌/.test(r.out[0][2]))say.push('희망은 전략이 아니야. 무너진 종목에 미련 두지 마.');
+  else if(a==='팔기')say.push('손절은 보험이야. 작게 잃어야 다음 기회에 크게 벌어.');
+  else if(/절반/.test(a))say.push('산 뒤 경고가 겹치면 내가 틀렸을 수 있어. 일부 덜어서 위험부터 줄여.');
+  else if(/추매|더 사기/.test(a)||(r.ns===undefined&&false))say.push('맞을 때 더 싣고, 틀린 종목엔 절대 물타지 마.');
+  else if(/손절선/.test(a))say.push('난 수익을 손실로 바꾸지 않아. 손절선은 올리기만 해.');
+  else say.push(n===7?'이기는 종목은 오래 들고 가. 할 일은 손절선 지키는 것뿐이야.':'추세가 애매해. 새로 사지 말고 손절선 안쪽에서만 지켜봐.');
+  if(old)say.push('예전에 산 값은 잊어. "오늘 이 가격에 새로 사겠냐"로만 판단해.');
+  if(MKV0&&MKV0.tone==='bad'&&!/팔기/.test(a))say.push('시장이 나빠. 추매는 절반만, 손절은 더 짧게.');
+  return [el('p',{class:'diag',text:diag}),el('div',{class:'say'},say.map(t=>el('p',{text:'“'+t+'”'})))]}
 function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ',''),t=r.out[0][0],m50=q.ma[0][q.look],C=[];
-  const now=a.startsWith('손절선 올렸')?`손절선 $${h.stop}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?'전량 매도해':a==='절반 팔기'?'절반 매도해':a;
+  const now=a.startsWith('손절선 올렸')?`손절선 $${h.stop}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?(/무너졌/.test(r.out[0][2])?'정리해 (반등 때 매도)':'전량 매도해'):a==='절반 팔기'?'절반 매도해':a;
   C.push(['now','지금',now,t==='bad'?'bad':t==='ok'?'ok':'meh']);
   if(w&&w.pivot&&addQ&&!a.startsWith('더 사기')&&t!=='bad')C.push(['',`새 피벗 $${w.pivot.toFixed(2)} 생겼어. 거래량 평소 1.4배↑로 넘기면`,`${addQ}주 추매해`,'ok']);
   if(w&&w.pivot&&a.startsWith('더 사기'))C.push(['',`$${(w.pivot*1.05).toFixed(2)} 넘어가면`,'쫓아 사지 마','meh']);
   if(h.stop&&a!=='팔기')C.push(['',`종가가 $${h.stop} 아래로 떨어지면`,'전량 매도해','bad']);
   if(m50&&a!=='팔기'&&(!h.stop||m50>h.stop))C.push(['',`큰 거래량으로 50일선 $${m50.toFixed(2)} 깨면`,'매도해','bad']);
-  return el('div',{class:'mm'},[el('span',{class:'t13 w6',text:'마크 미너비니 한마디'}),...C.map(([c,k,v,tn])=>el('div',{class:'cmd '+c},[el('span',{text:k}),el('b',{class:tn,text:v})]))])}
+  return el('div',{class:'mm'},[el('span',{class:'t13 w6',text:'마크 미너비니 한마디'}),...C.map(([c,k,v,tn])=>el('div',{class:'cmd '+c},[el('span',{text:k}),el('b',{class:tn,text:v})])),...mmTalk(h,q,r,a)])}
 function mmWhy(h,q,r,w,addQ){const L=r.out[0][2].split('\n'),why=L.filter(t=>!t.startsWith('팔 때')&&!t.startsWith('더 사기')),m50=q.ma[0][q.look],S=[];
   S.push(['왜 지금 이렇게',why.join('\n')]);
   if(w&&w.pivot&&addQ)S.push(['새 피벗 (추매 자리)',`평단 $${h.cost} 위에 새 박스가 생겼어요. 박스 고점이 새 피벗 $${w.pivot.toFixed(2)}예요.\n이걸 거래량 평소 1.4배 이상으로 넘는 날 ${addQ}주(첫 매수의 절반)를 더 사요. $${(w.pivot*1.05).toFixed(2)}를 넘어가면 늦었으니 쫓아 사지 않아요.`+(w.stop?`\n추가분 손절은 새 박스 바닥 $${w.stop.toFixed(2)}예요.`:'')]);
@@ -1731,7 +1750,7 @@ async function mine(V){
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
   try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'내 주식 코칭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   const load=el('div',{class:'sub',text:'불러오는 중…'});LB.append(load);await loadHist();
-  const PF=[];const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s);PF.push({s:h.s,qty:+h.qty||0,px:q.price,cost:h.cost,cur:q.cur||(/\.KS$/.test(h.s)?'KRW':'USD')});const r=autoStop(h,q),[spy,F]=await wDeps(),w=(()=>{try{return watchCheck({s:h.s,pivot:null,earn:null},q,spy,F)}catch(e){return null}})(),addQ=addOn(h,q,r,w),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
+  MKV0=await loadMkt().then(mktVerdict).catch(()=>null);const PF=[];const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s);PF.push({s:h.s,qty:+h.qty||0,px:q.price,cost:h.cost,cur:q.cur||(/\.KS$/.test(h.s)?'KRW':'USD')});const r=autoStop(h,q),[spy,F]=await wDeps(),w=(()=>{try{return watchCheck({s:h.s,pivot:null,earn:null},q,spy,F)}catch(e){return null}})(),addQ=addOn(h,q,r,w),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
       const group=bad?'위험':meh?'챙길 것':'건강';
       return{krw:q.cur==='KRW'||/\.K[SQ]$/.test(h.s),s:h.s,title:KO[h.s]||h.s,v:(+h.qty||0)*q.price*(/\.K[SQ]$/.test(h.s)?1:1350),group,ord:bad?0:meh?1:2,
         chip:el('span',{class:'val',text:h.qty?((q.cur==='KRW'||/\.K[SQ]$/.test(h.s))?Math.round(q.price*h.qty).toLocaleString()+'원':'$'+Math.round(q.price*h.qty).toLocaleString()):(/\.K[SQ]$/.test(h.s)?q.price.toLocaleString()+'원':'$'+q.price.toFixed(2))}),
@@ -1991,7 +2010,8 @@ const sRow=(x,sub,score,good,body)=>el('details',{class:'srow'},[el('summary',{}
 const sHow=(t,lines)=>el('details',{class:'addbox',cx:'divtop'},[el('summary',{cx:'t15',text:t}),el('p',{class:'sub',cx:'mt8',text:lines})]);
 const TOSS={CRDF:'US20200508001',SHMD:'US20211213014',RGC:'US20210715014',OGI:'US20190521002',ORGO:'US20181217001',NAGE:'US20160425001'};fetch('toss_codes.json').then(r=>r.ok?r.json():{}).then(j=>Object.assign(TOSS,j)).catch(()=>{});
 const tossDeep=path=>'https://toss.onelink.me/3563614660?pid=referral&af_force_deeplink=true&af_dp='+encodeURIComponent('supertoss://securities?url='+encodeURIComponent('https://service.tossinvest.com/'+(path?'?nextLandingUrl='+encodeURIComponent(path):''))+'&clearHistory=true')+'&af_web_dp='+encodeURIComponent('https://www.tossinvest.com/');
-const tossBtn=x=>el('a',{class:'btn ghost',href:TOSS[x.s]?tossDeep('/stocks/'+TOSS[x.s]):tossDeep(''),target:'_blank',rel:'noopener',cx:'btnlink',onclick:()=>{if(!TOSS[x.s])try{navigator.clipboard.writeText(x.s)}catch(e){}}},[tx(TOSS[x.s]?'토스 앱에서 종목 보기':`토스 앱 열기 (티커 ${x.s} 복사됨 → 검색에 붙여넣기)`)]);
+const tcode=s=>TOSS[s]||(/^(\d{6})\.K[SQ]$/.test(s)?'A'+s.slice(0,6):null);
+const tossBtn=x=>el('a',{class:'btn ghost',href:tcode(x.s)?tossDeep('/stocks/'+tcode(x.s)):tossDeep(''),target:'_blank',rel:'noopener',cx:'btnlink',onclick:()=>{if(!tcode(x.s))try{navigator.clipboard.writeText(x.s)}catch(e){}}},[tx(tcode(x.s)?'토스 앱에서 종목 보기':`토스 앱에서 ${x.s} 찾기 (티커 복사됨)`)]);
 const tossLink=t=>'https://toss.onelink.me/3563614660?pid=referral&af_force_deeplink=true&af_dp='+encodeURIComponent('supertoss://securities?url='+encodeURIComponent('https://service.tossinvest.com/?nextLandingUrl='+encodeURIComponent('/stocks/'+t))+'&clearHistory=true')+'&af_web_dp='+encodeURIComponent('https://www.tossinvest.com/stocks/'+t);
 const BKEY='tt-bowl',loadBowl=()=>{try{return JSON.parse(localStorage.getItem(BKEY)||'[]')}catch(e){return[]}},saveBowl=L=>{try{localStorage.setItem(BKEY,JSON.stringify(L))}catch(e){}try{syncPush()}catch(e){}};
 function myBowlCard(){
