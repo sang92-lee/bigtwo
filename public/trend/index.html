@@ -226,6 +226,20 @@ h1{font-size:30px;font-weight:700}
 .addbox summary{font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:28px}.addbox summary::after{content:'';width:8px;height:8px;border-right:2px solid #c4c4c7;border-bottom:2px solid #c4c4c7;transform:rotate(45deg) translateY(-3px);transition:transform .2s}.addbox[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
 input::placeholder{color:#a1a1a6}
 .rowi .car{font-size:22px;font-weight:300;color:#c4c4c7;line-height:1}
+/* apple-design: 누르는 순간 반응, 크기별 자간, 투명도 줄이기 존중 */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,summary,.tile,.rowi,.rli{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{overscroll-behavior-y:none}
+.btn{transition:transform 100ms ease-out,filter 100ms ease-out}.btn:active{transform:scale(.97);filter:brightness(.94)}
+.tile{transition:transform 100ms ease-out}.tile:active{transform:scale(.97)}
+.rli,.rowi,.opts button,.lib summary{transition:background-color 120ms ease-out}
+.rli:active,.rowi:active,.lib details>summary:active{background:rgba(0,0,0,.05)}
+.opts button:active:not(:disabled){background:rgba(0,0,0,.07)}
+.tabs button:active svg{transform:scale(.9)}.tabs svg{transition:transform 100ms ease-out}
+h1{letter-spacing:-.025em;line-height:1.15}.card h2,.ptitle{letter-spacing:-.02em;line-height:1.3}
+.sub,.kicker,.legend{letter-spacing:-.005em}.tabs button{letter-spacing:.01em}
+@media (prefers-reduced-transparency: reduce){.tabs{background:#f9f9f9;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion: reduce){.btn:active,.tile:active{transform:none}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -250,6 +264,7 @@ const addDays=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);retu
 const mk=k=>el('span',{class:'mk '+(k==='ok'?'ok':k==='bad'?'bad':k==='info'?'info':'meh'),'aria-label':k==='ok'?'맞음':k==='bad'?'안 맞음':k==='info'?'직접 판단':'주의',text:k==='ok'?'✓':k==='bad'?'✕':k==='info'?'?':'!'});
 const pct=x=>(x>=0?'+':'')+(Math.round(x*1000)/10)+'%';
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const buzz=ok=>{try{navigator.vibrate&&navigator.vibrate(ok?8:[12,40,12])}catch(e){}};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ================= RULES (book points in my own words) ================= */
@@ -600,7 +615,7 @@ function tapPivot(V,asRule){
   requestAnimationFrame(()=>{redraw();cv().style.cursor='crosshair';cv().addEventListener('click',e=>{if(done)return;const m=cv()._m,r=cv().getBoundingClientRect(),py=e.clientY-r.top;if(!m||py<m.top||py>m.ph)return;
     pick=Math.round((m.hi-(py-m.top)/(m.ph-m.top)*(m.hi-m.lo))*100)/100;redraw();msg.textContent=`찍은 높이: ${pick.toFixed(2)} (오늘 종가 = 100)`;
     ctl.replaceChildren(el('button',{class:'btn ghost',type:'button',text:'다시 찍기',onclick:()=>{pick=null;redraw();msg.textContent='다시 눌러서 찍어요.';ctl.replaceChildren()}}),el('button',{class:'btn',type:'button',text:'이 높이로 할게요',onclick:grade}))})});
-  function grade(){done=true;ctl.remove();const err=Math.abs(pick/q.pivot-1),ok=err<=0.03,meh=!ok&&err<=0.06;
+  function grade(){done=true;ctl.remove();const err=Math.abs(pick/q.pivot-1),ok=err<=0.03,meh=!ok&&err<=0.06;buzz(ok||meh);
     schedule(asRule||'d:'+kind,ok?(hs.hint?1:2):meh?1:0,true);hx(kind,ok||meh,hs.hint);if(!ok&&!meh){if(it('R12'))schedule('R12',0,true)}
     S.n++;if(ok||meh)S.ok++;logQ(1,ok||meh?1:0);(S.log||(S.log=[])).push({kind,rule:'R12',ok:ok||meh,meh});if(!(ok||meh)){P.wrong=(P.wrong||[]).filter(w=>w.kind!==kind);P.wrong.push({kind,rule:'R12',d:today()})}save();
     const after={...base,pivot:true,consMarks:true,lines:[[pick,'내 선택','--c4']],lineLabels:true};draw(cv(),{...q},after);
@@ -697,7 +712,7 @@ function drill(V,kind,asRule){
   const opts=el('div',{class:'opts '+(Qd.cls||'')},Qd.opts.map(([a,b,v])=>opt(a,b,v,e=>answer(e,String(v)))));box.append(opts);V.append(box);
   if(Qd.compare)requestAnimationFrame(()=>Qd.compare.forEach((cq,k)=>draw($(cvId+k),cq,{pivot:cq.kind!=='no'})));
   else if(!Qd.noChart)requestAnimationFrame(()=>draw($(cvId),q,Qd.draw||{}));
-  function answer(e,v){const ok=right(v),meh=Qd.okay&&Qd.okay(v);
+  function answer(e,v){const ok=right(v),meh=Qd.okay&&Qd.okay(v);buzz(ok);
     opts.querySelectorAll('button').forEach(b=>{b.disabled=true;if(right(b.dataset.v))b.classList.add(Qd.okay&&Qd.okay(b.dataset.v)?'okay':'right');else if(b===e.currentTarget)b.classList.add('wrong')});
     const rid=asRule||Qd.rule,g=ok?(meh||hs.hint?1:2):0;hx(kind,ok,hs.hint);if(asRule)schedule(asRule,g,true);else{schedule('d:'+kind,g,true);if(!ok&&rid&&it(rid))schedule(rid,0,true);else if(!ok&&rid)P.items[rid]={box:1,seen:0,due:today(),last:''}}
     S.n++;if(ok)S.ok++;logQ(1,ok?1:0);(S.log||(S.log=[])).push({kind,rule:rid,ok,meh});if(!ok){P.wrong=(P.wrong||[]).filter(w=>w.kind!==kind);P.wrong.push({kind,rule:rid,d:today()});P.wrong=P.wrong.slice(-40)}else if(P.wrong)P.wrong=P.wrong.filter(w=>w.kind!==kind||w.d===today());save();
@@ -745,7 +760,7 @@ function fullChart(V,asRule){
   function ask(){const t=steps[k];paint(t.draw);
     const o=el('div',{class:'opts '+(t.opts.length>2?'three':'')},t.opts.map(([a,v,sm])=>opt(a,sm||null,v,e=>pick(e,v)))),row=el('div',{class:'fstep'},[el('div',{class:'q',text:t.q}),o]);list.append(row);
     if(k)requestAnimationFrame(()=>$(cvId).closest('.card').scrollIntoView({behavior:'smooth',block:'start'}));
-    function pick(e,v){const ok=v===t.ans,mine=(t.opts.find(x=>x[1]===v)||[''])[0];
+    function pick(e,v){buzz(v===t.ans);const ok=v===t.ans,mine=(t.opts.find(x=>x[1]===v)||[''])[0];
       res.push({t,ok});hx(t.tag,ok,false);
       // 답한 단계는 한 줄로 접어서, 다음 질문이 차트 바로 아래에 오게 한다
       row.replaceChildren(el('div',{class:'fbk'},[mk(ok?'ok':'bad'),el('span',{},[el('b',{style:'color:var(--ink);font-weight:600',text:`${t.sh} · ${t.lab}`}),el('br'),tx((ok?'':`내 답은 "${mine}"였어요. `)+t.see)])]));
