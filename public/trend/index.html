@@ -191,7 +191,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 
 .kv{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:var(--r-inner);padding:12px 4px}
 .kv>div{display:grid;gap:2px;justify-items:center;text-align:center}.kv>div+div{box-shadow:inset .5px 0 0 var(--line)}
-.kv span{font-size:13px;color:var(--muted)}.kv b.avg{color:var(--m50)}.kv b.down{color:var(--bad-ink)}.kv b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.kv span{font-size:13px;color:var(--muted)}.kv b.avg{color:var(--m50)}.kv b.down{color:var(--bad-ink)}.qv{font-size:15px;color:var(--ink2);font-weight:600}.kv b{font-size:17px;font-weight:600;letter-spacing:-.02em}
 .mm{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:var(--r-card);padding:14px 16px 6px;display:grid}
 .mm>.t13{color:var(--muted)}
 .cmd{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0}.cmd+.cmd{border-top:.5px solid var(--line)}
@@ -1675,7 +1675,7 @@ async function mine(V){
       return{krw:q.cur==='KRW',s:h.s,group,ord:bad?0:meh?1:2,chip:el('span',{class:'chip '+r.out[0][0],text:r.out[0][1].replace('오늘 할 일: ','').replace(/ → .*/,'')}),
         mid:el('span',{class:'pnl tk '+(r.g>=0?'pos':'neg'),cx:'t15',text:pct(r.g)}),
         mini:(h.qty?`${h.qty}주 · `:'')+`평단 $${h.cost} · 현재가 $${q.price.toFixed(2)}`+(h.stop?` · 손절 $${h.stop}`:' · 손절선 없음')+(/→/.test(r.out[0][1])?' → '+r.out[0][1].split('→ ')[1]:''),
-        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),h.qty?el('p',{class:'sub',cx:'m0 tc',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':''}$${Math.round((q.price-h.cost)*h.qty).toLocaleString()}`}):null,stopLog(h),
+        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),h.qty?el('p',{class:'qv',cx:'m0 tc',text:`${h.qty}주 · 평가금액 $${Math.round(q.price*h.qty).toLocaleString()} · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),
           mmCmds(h,q,r,w,addQ),mmWhy(h,q,r,w,addQ),histBox(h.s),
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),chkList(r.out.slice(1)),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h)),(h.trades||[]).length>1?el('button',{class:'linkbtn',type:'button',text:'마지막 기록 지우기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){undoTrade(h.s);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}):null]):null,tradeForm(h,q,addQ,()=>mine(V)),
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'손절선 바꾸기',onclick:()=>{f.s.value=h.s;f.cost.value=h.cost;f.stop.value=h.stop||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.stop.focus()}}),
