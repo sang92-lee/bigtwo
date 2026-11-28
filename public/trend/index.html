@@ -291,6 +291,11 @@ h1{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.03em;padding-
 .hpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hpair .hcard .hv b{font-size:28px}
 .quote{font-size:15px;color:var(--muted);margin:8px 16px 0}
+.spark{display:grid;justify-items:center;gap:0;margin-left:auto;min-width:64px}.spark small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.ili .spark+div{min-width:74px}
+.dlist{display:grid;background:var(--soft);border-radius:14px;overflow:hidden}
+.dsec{display:grid;gap:3px;padding:12px 14px}.dsec+.dsec{border-top:.5px solid var(--line)}
+.dsec b{font-size:13px;font-weight:600;color:var(--muted)}.dsec p{margin:0;font-size:16px;line-height:1.55;color:var(--ink)}
+.dsec.warn b{color:#c93400}
 /* 종목 목록: 카드 하나 안에 줄들(아이폰 주식 앱처럼) */
 .rows{gap:0;background:var(--card);border-radius:18px;overflow:hidden}
 .rowwrap{border-radius:0;background:transparent;position:relative}
@@ -326,7 +331,12 @@ const addDays=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);retu
 const mk=k=>el('span',{class:'mk '+(k==='ok'?'ok':k==='bad'?'bad':k==='info'?'info':'meh'),'aria-label':k==='ok'?'맞음':k==='bad'?'안 맞음':k==='info'?'직접 판단':'주의',text:k==='ok'?'✓':k==='bad'?'✕':k==='info'?'?':'!'});
 const pct=x=>(x>=0?'+':'')+(Math.round(x*1000)/10)+'%';
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const buzz=ok=>{try{navigator.vibrate&&navigator.vibrate(ok?8:[12,40,12])}catch(e){}};
+const NT=window.TrendNative;
+const buzz=ok=>{try{if(NT){ok?NT.ok():NT.err()}else navigator.vibrate&&navigator.vibrate(ok?8:[12,40,12])}catch(e){}};
+// 누르는 손맛: 안드로이드 WebView는 터치 리스너가 있어야 :active(눌림 모양)가 보인다. 앱에서는 누르는 순간 폰 '틱' 진동도.
+document.addEventListener('touchstart',()=>{},{passive:true});
+// 틱 진동은 손을 뗄 때(실제로 눌렸을 때)만. 스크롤하다 스친 건 안 울린다.
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,summary,.hcard,.tile,.rowi,.rli');if(b&&NT&&!b.disabled){try{NT.tap()}catch(_){}}},true);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ================= RULES (book points in my own words) ================= */
@@ -1079,9 +1089,56 @@ function pic(kind){
   else {g=t(160,60,'결과보다 규칙','--ink','middle',18)+t(160,95,'규칙대로 → 잘한 매매','--up','middle',13)+t(160,120,'운으로 번 돈 → 잘한 게 아님','--muted','middle',12)}
   const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-hidden="true" style="display:block;max-width:420px;margin:0 auto">${g}</svg>`;return d.firstChild;
 }
+// 새 규칙 카드의 자세한 설명: 숫자로 예를 들면 / 차트에서 보는 법 / 왜 중요해 / 자주 하는 실수
+const DEEP={
+R1:{ex:'바닥에서 1년 옆으로 기던 주식이 신고가를 내며 오르기 시작하면 2단계예요. 오를 만큼 오른 뒤 꼭대기에서 흔들리면 3단계예요.',see:'1년치 차트에서 200일선(회색)이 위로 기울고, 가격이 그 위에 있으면 2단계예요.',why:'큰 수익은 거의 다 2단계에서 나와요. 다른 단계에서는 이겨도 작고, 지면 커요.',miss:'"많이 빠져서 싸다"며 4단계(내리는 중) 주식을 사는 것. 싼 데는 이유가 있어요.'},
+R2:{ex:'주가 100, 150일선 90, 200일선 85면 통과예요. 주가 80이면 둘 다 아래라 탈락이에요.',see:'맨 오른쪽 봉(오늘)이 주황(150일)과 회색(200일) 선보다 위에 떠 있는지 봐요.',why:'몇 달 평균보다 비싸게 거래된다는 건, 사람들이 계속 더 비싸게 사주고 있다는 뜻이에요.',miss:'하루만 잠깐 위로 올라온 걸 보고 통과로 치는 것. 며칠 버티는지도 봐요.'},
+R3:{ex:'150일선 92, 200일선 88이면 통과예요. 150일선이 86이면 아직 장기 흐름이 더 강해서 탈락이에요.',see:'오른쪽 끝에서 주황(150일) 선이 회색(200일) 선보다 위에 있는지 봐요.',why:'중기 흐름이 장기 흐름을 넘어섰다는 건, 추세가 막 바뀐 게 아니라 자리를 잡았다는 뜻이에요.',miss:'두 선이 막 엇갈린 첫날을 확정으로 보는 것. 벌어지기 시작해야 믿을 만해요.'},
+R4:{ex:'200일선이 한 달 전 84에서 오늘 88이면 오르는 중이라 통과예요. 몇 달째 오르고 있으면 더 좋아요.',see:'회색(200일) 선의 한 달 전 높이와 오늘 높이를 비교해요. 오른쪽이 높으면 통과예요.',why:'200일선은 가장 큰 흐름이에요. 이 선이 내려가는 중이면 아직 큰 하락 추세 안에 있는 거예요.',miss:'200일선이 평평한데 통과로 치는 것. 분명히 위로 기울어야 해요.'},
+R5:{ex:'50일선 96, 150일선 90, 200일선 86이면 통과예요. 위에서부터 50 → 150 → 200 순서가 정답이에요.',see:'오른쪽 끝의 선 이름표를 위에서부터 읽어요. 보라 → 주황 → 회색이면 통과예요.',why:'짧은 평균이 긴 평균 위에 있다는 건, 최근일수록 더 강하다는 뜻이에요.',miss:'선 세 개 중 두 개만 보고 판단하는 것. 셋의 순서를 다 확인해요.'},
+R6:{ex:'주가 100, 50일선 96이면 통과예요. 주가 94면 50일선 아래라 탈락이에요.',see:'오늘 봉이 보라(50일) 선 위에 있는지 봐요.',why:'50일선은 최근 두세 달의 평균이에요. 그 아래면 요즘 힘이 빠지고 있는 거예요.',miss:'50일선을 살짝 깼다고 바로 끝났다고 보는 것. 큰 거래량으로 깼는지가 더 중요해요(R26).'},
+R7:{ex:'1년 최저가 60이면 주가가 78 이상이어야 해요(60 × 1.3 = 78). 120이면 두 배라 아주 좋아요.',see:'1년치 차트에서 빨간 점(1년 최저가)과 오늘 가격의 거리를 봐요.',why:'바닥에서 한참 올라왔다는 건 이미 강한 매수세가 들어왔다는 증거예요.',miss:'바닥에서 막 반등한 주식을 2단계로 착각하는 것. 30%는 최소 기준이에요.'},
+R8:{ex:'1년 최고가 100이면 주가가 75 이상이어야 해요(100 × 0.75). 95면 아주 좋고, 70이면 탈락이에요.',see:'1년치 차트에서 초록 점(1년 최고가)과 오늘 가격의 거리를 봐요.',why:'신고가 근처는 위에서 물려서 팔려는 사람이 적어요. 그래서 뚫고 올라가기 쉬워요.',miss:'"최고가에서 40% 빠져서 싸다"며 사는 것. 미너비니는 비싸 보이는 강한 주식을 사요.'},
+R9:{ex:'RS 85는 전체 종목 중 상위 15% 안에 들 만큼 강하다는 뜻이에요. 70 이상이 기준이에요.',see:'관심 탭의 "RS 순위"를 봐요. 시장이 빠질 때 덜 빠지고, 오를 때 더 오르는 주식이에요.',why:'대장주는 시장보다 먼저, 더 많이 올라요. 약한 주식은 시장이 좋아도 잘 안 올라요.',miss:'혼자 많이 오른 것만 보는 것. 시장 전체와 비교해서 강한지가 기준이에요.'},
+R10:{ex:'조정이 -25% → -12% → -6%처럼 점점 작아지면 좋은 VCP예요. -10% → -20%로 커지면 나빠요.',see:'바닥 구간(보라 상자) 안에서 꼭대기→바닥으로 빠진 폭을 왼쪽부터 비교해요.',why:'흔들림이 작아진다는 건 팔 사람이 다 팔고 사라졌다는 뜻이에요. 그 끝에서 위험이 가장 작아요.',miss:'흔들림이 한 번뿐인데 VCP라고 보는 것. 보통 2~6번 작아져야 해요.'},
+R11:{ex:'평소 거래량이 100만 주인데, 바닥 끝 열흘은 40~60만 주로 줄었다면 말라 있는 거예요.',see:'아래 거래량 막대가 검은 선(50일 평균)보다 대체로 짧은지 봐요.',why:'조용하다는 건 팔고 싶은 사람이 거의 없다는 뜻이에요. 그래서 조금만 사도 가격이 뛰어요.',miss:'거래량이 큰 날 하루만 보고 "안 말랐다"고 보는 것. 열흘 정도의 흐름을 봐요.'},
+R12:{ex:'바닥에서 105 → 98 → 103 → 100 → 102로 좁아졌다면, 마지막 좁은 구간의 꼭대기 103이 피벗이에요.',see:'흔들림이 가장 작아진 마지막 구간의 꼭대기에 선을 그어요. 왼쪽의 큰 꼭대기가 아니에요.',why:'피벗을 알아야 "언제 사는지"와 "손절선을 어디 둘지"가 정해져요.',miss:'1년 최고가를 피벗으로 잡는 것. 그러면 너무 늦게 사게 돼요.'},
+R13:{ex:'평소 거래량 100만 주, 돌파한 날 180만 주면 1.8배라 좋은 돌파예요. 80만 주면 힘이 부족해요.',see:'노란 피벗선을 넘은 날, 거래량 막대가 검은 선보다 훨씬 긴지 봐요(최소 1.4배 정도).',why:'큰 거래량은 큰돈이 들어왔다는 증거예요. 거래량 없는 돌파는 자주 다시 떨어져요.',miss:'장중에 잠깐 넘은 걸 돌파로 보는 것. 종가가 피벗 위에서 끝나야 해요.'},
+R14:{ex:'피벗 100이면 105까지가 살 수 있는 자리예요. 110이면 이미 10% 벌어져서 쫓는 거예요.',see:'오늘 가격이 노란 피벗선에서 얼마나 떨어져 있는지 봐요.',why:'멀리서 사면 손절선도 멀어져요. 같은 -7% 손절이어도 피벗 아래로 깊이 들어가 버려요.',miss:'"놓치면 안 돼" 하는 마음에 쫓아 사는 것. 다음 바닥과 다음 피벗을 기다려요.'},
+R15:{ex:'100에 사기 전에 "93이 되면 판다"를 먼저 적어두고 사요.',see:'마지막 수축의 바닥, 또는 피벗 바로 아래에 손절선을 미리 그어요.',why:'사고 나면 마음이 흔들려요. 미리 정해야 감정 없이 지킬 수 있어요.',miss:'사고 나서 "좀 더 보자"며 손절선을 정하지 않는 것.'},
+R16:{ex:'100에 사면 최대 90 아래로는 안 가게 해요. 보통은 93~95쯤에서 끊어요.',see:'손절선과 산 가격 사이의 거리를 %로 계산해 봐요.',why:'-50%가 되면 본전까지 +100%가 필요해요. 작게 잃어야 계속 게임을 할 수 있어요.',miss:'"좋은 회사니까"라며 -20%, -30%까지 버티는 것.'},
+R17:{ex:'손절선 93에 닿으면, 뉴스가 좋아도 93에서 팔아요. 92에서 더 사서 평단을 낮추지 않아요.',see:'봉의 아래 꼬리가 빨간 손절선에 닿았는지 봐요. 닿으면 끝이에요.',why:'이유를 찾기 시작하면 작은 손실이 큰 손실이 돼요. 물타기는 틀린 판단에 돈을 더 거는 거예요.',miss:'"내일 오를 것 같아서" 하루만 더 기다리는 것.'},
+R18:{ex:'+20% 이익과 -7% 손실이면 10번 중 4번만 이겨도 남아요(4×20 − 6×7 = +38).',see:'산 가격에서 목표까지 거리와 손절선까지 거리를 비교해요. 2배 이상이면 좋아요.',why:'아무리 잘해도 절반은 틀려요. 이길 때 크게, 질 때 작게가 돈을 남겨요.',miss:'작은 이익에 서둘러 팔고, 손실은 오래 들고 있는 것. 정반대로 해야 해요.'},
+R19:{ex:'계좌 1,000만 원, 한 번에 1.5%(15만 원)만 잃기로 했어요. 손절 -7.5%면 200만 원어치를 사요.',see:'잃어도 되는 돈 ÷ 손절폭 = 살 금액이에요.',why:'한 번 틀려도 계좌가 조금만 줄어요. 연달아 틀려도 버틸 수 있어요.',miss:'"확실해 보여서" 계좌의 절반을 한 종목에 넣는 것.'},
+R20:{ex:'돌파 뒤 8일 중 6일이 전날보다 오르면 건강해요. 8일 중 2일만 오르면 경고예요.',see:'산 날(세모) 오른쪽 봉들을 세요. 전날보다 높게 끝난 날이 몇 개인지 봐요.',why:'진짜 돌파면 사려는 사람이 계속 들어와요. 출발이 약하면 돌파가 실패할 가능성이 커요.',miss:'하루 크게 오른 것만 보고 안심하는 것. 날 수를 세요.'},
+R21:{ex:'이틀 동안 -4% 밀렸다가 사흘째 +5%로 바로 되돌리면 테니스공처럼 튀어 오른 거예요.',see:'밀린 뒤 다시 위로 꺾이는 데 며칠 걸렸는지 봐요. 빠를수록 좋아요.',why:'밀릴 때마다 누군가 바로 사준다는 뜻이에요. 받쳐주는 힘이 강해요.',miss:'한 번 밀렸다고 바로 겁먹고 파는 것. 얼마나 빨리 돌아오는지 봐요.'},
+R22:{ex:'피벗 100에 샀는데 97 아래로 마감하면, 돌파가 실패했을 가능성이 커요.',see:'산 뒤 봉이 노란 피벗선 아래로 깊이 내려와서 끝났는지 봐요.',why:'다시 바닥 안으로 들어갔다는 건 돌파가 가짜였다는 뜻일 수 있어요.',miss:'피벗 아래로 왔는데 "다시 오르겠지" 하고 손절선까지 그냥 두는 것.'},
+R23:{ex:'손절 -7%로 샀는데 +15~20%가 되면, 손절선을 100(본전)으로 올려요.',see:'수익이 손절폭의 2~3배가 됐는지 계산해요.',why:'좋았던 매매를 손실로 끝내면 마음이 크게 흔들려요. 최소한 본전은 지켜요.',miss:'+20%였던 주식을 -7%까지 그대로 두는 것.'},
+R24:{ex:'100에 사서 108이 된 뒤 새 피벗을 넘으면 더 살 수 있어요. 95로 떨어졌을 때 더 사는 건 안 돼요.',see:'처음 산 가격보다 지금 가격이 위에 있을 때만 추가 매수를 생각해요.',why:'맞았을 때 키우고, 틀렸을 때는 키우지 않아야 큰 손실을 피해요.',miss:'떨어질 때 "싸졌다"며 더 사는 것(물타기).'},
+R25:{ex:'2주 만에 100 → 135로 +35% 급등했다면, 강할 때 절반쯤 팔아 이익을 챙겨요.',see:'오른쪽 끝이 거의 수직으로 올라가고, 50일선과 크게 벌어졌는지 봐요.',why:'이렇게 급한 상승 끝은 꼭대기일 때가 많아요. 일부라도 챙겨두면 마음이 편해요.',miss:'"더 오를 것 같아서" 하나도 안 팔다가 다 돌려주는 것.'},
+R26:{ex:'+20% 수익 중인데 평소 1.5배 거래량으로 50일선 아래에서 끝났다면, 파는 쪽을 생각해요.',see:'봉이 보라(50일) 선 아래에서 끝났고, 그날 거래량 막대가 긴지 봐요.',why:'큰돈이 나가는 신호일 수 있어요. 번 돈을 지키는 게 먼저예요.',miss:'"싸졌다"며 오히려 더 사는 것.'},
+R27:{ex:'몇 달 오른 끝에 하루 +12%, 1년 중 가장 큰 거래량이 나왔다면 꼭대기 신호일 수 있어요.',see:'오래 오른 뒤 가장 긴 양봉과 가장 긴 거래량 막대가 같은 날 나왔는지 봐요.',why:'마지막에 모두가 흥분해서 살 때가 꼭대기인 경우가 많아요.',miss:'가장 강해 보일 때 새로 사는 것.'},
+R28:{ex:'규칙대로 사서 -6%에 손절했다면 잘한 매매예요. 규칙을 어기고 +10%가 났다면 운이 좋았던 거예요.',see:'매매가 끝나면 "규칙을 지켰나?"를 먼저 체크해요. 수익은 그다음이에요.',why:'결과는 운이 섞여요. 규칙을 지키는 습관만이 오래 남아요.',miss:'손절당했다고 규칙을 탓하고 바꿔버리는 것.'},
+R29:{ex:'최근 다섯 번 중 네 번 손절됐다면, 다음엔 평소의 절반만 사거나 잠깐 쉬어요.',see:'시장 탭의 날씨와 내 최근 매매 결과를 같이 봐요.',why:'내 매매가 연달아 틀린다는 건 시장이 나와 안 맞는다는 신호예요.',miss:'잃은 걸 빨리 되찾으려고 더 크게 사는 것.'},
+R30:{ex:'처음엔 계획의 1/4만 사고, 수익이 나면 늘려요. 연달아 지면 다시 줄여요.',see:'최근 매매 결과에 따라 한 번에 사는 크기를 바꿔요.',why:'맞을 때 크게, 틀릴 때 작게 가는 가장 쉬운 방법이에요.',miss:'처음부터 가장 크게 들어가는 것.'},
+R31:{ex:'1,000만 원이면 4~6종목에 나눠요. 20종목이면 한 종목에 50만 원이라 관리가 안 돼요.',see:'내 주식 탭의 종목 수를 세요.',why:'종목이 많으면 손절선 관리도, 공부도 제대로 못 해요.',miss:'좋아 보이는 걸 다 조금씩 사는 것.'},
+R32:{ex:'이익이 분기마다 +20% → +35% → +60%로 빨라지는 회사가 좋아요.',see:'관심 탭에서 종목을 펼치면 EPS·매출 가속을 볼 수 있어요.',why:'큰 상승의 연료는 실적이에요. 차트만 좋은 주식은 오래 못 가요.',miss:'차트만 보고 실적은 안 보는 것.'},
+R33:{ex:'실적 발표가 사흘 뒤면 새로 사지 않아요. 이미 +15% 쿠션이 있으면 들고 가도 돼요.',see:'관심 탭의 "실적 발표" 날짜를 확인해요.',why:'발표 다음 날 -15%, +15%가 흔해요. 손절선이 의미 없어질 수 있어요.',miss:'발표 직전에 "좋을 것 같아서" 사는 것.'},
+R34:{ex:'바닥에서 오르기 시작한 뒤 첫 번째 베이스는 좋아요. 1년 넘게 오른 뒤 네 번째 베이스는 위험해요.',see:'긴 차트에서 지금 바닥이 상승 시작 후 몇 번째 쉼인지 세요.',why:'늦은 베이스는 꼭대기 근처일 때가 많아서 실패하기 쉬워요.',miss:'몇 번째 베이스인지 안 세고, 모양만 보는 것.'},
+R35:{ex:'바닥에서 오른 날 거래량이 평균 150만 주, 내린 날은 80만 주면 매집이에요.',see:'오른 날(빨강) 거래량 막대와 내린 날(파랑) 막대 중 어느 쪽이 대체로 긴지 봐요.',why:'큰돈은 오를 때 사 모으고, 내릴 때는 안 팔아요. 그래서 거래량에 흔적이 남아요.',miss:'가격만 보고 거래량은 안 보는 것.'},
+R36:{ex:'+30%가 됐으면 손절선을 본전(100)에서 +15% 근처(115)로 올려요.',see:'수익이 커질수록 손절선을 최근 바닥 아래로 따라 올려요.',why:'벌어둔 수익의 일부라도 꼭 지키기 위해서예요.',miss:'본전으로 올린 뒤 그대로 두는 것.'},
+R37:{ex:'-7%로 손절한 주식이 3주 뒤 새 바닥을 만들고 큰 거래량으로 피벗을 넘으면 다시 살 수 있어요.',see:'손절한 뒤에도 그 종목을 관심 목록에 두고 새 피벗을 봐요.',why:'손절은 "이번엔 틀렸다"는 뜻이지, 그 회사가 나쁘다는 뜻이 아니에요.',miss:'한 번 잃은 종목은 다시 안 보는 것.'},
+R38:{ex:'돌파 뒤 저점이 98 → 96 → 94 → 92로 네 번 연달아 낮아지면 경고예요.',see:'산 날 오른쪽 봉들의 아래 끝(저점)이 계단처럼 내려가는지 봐요.',why:'밀릴 때 받쳐주는 사람이 없다는 뜻이에요. 돌파가 실패하고 있을 수 있어요.',miss:'종가만 보고 저점이 내려가는 건 놓치는 것.'},
+R39:{ex:'하루 범위가 95~100인데 95.5에 끝나면 나쁜 종가, 99.5에 끝나면 좋은 종가예요.',see:'봉 하나하나가 그날 위쪽에서 끝났는지 아래쪽에서 끝났는지 봐요.',why:'장 마감 때 아래에서 끝난다는 건 마지막에 파는 쪽이 이겼다는 뜻이에요.',miss:'오른 날만 세고, 어디서 끝났는지는 안 보는 것.'},
+R40:{ex:'돌파 뒤 2주 만에 20일선(약 한 달 평균) 아래로 마감하면 첫 경고예요.',see:'약 한 달 평균선(20일선) 아래에서 끝난 날이 있는지 봐요.',why:'강한 주식은 대개 20일선 위를 타고 올라가요. 그 아래면 힘이 빠지는 첫 신호예요.',miss:'50일선만 보고 더 빠른 경고인 20일선은 놓치는 것.'},
+R41:{ex:'돌파 날 거래량은 평소의 0.9배인데, 이틀 뒤 밀린 날 1.8배면 경고예요.',see:'돌파한 날 거래량 막대와, 그 뒤 밀린 날 막대 길이를 비교해요.',why:'사는 힘보다 파는 힘이 세다는 뜻이에요. 큰돈이 나가는 중일 수 있어요.',miss:'돌파했다는 사실만 보고 거래량은 확인하지 않는 것.'}
+};
 function learn(V,r){
   const e=EASY[r.id]||['mind',r.a,null];
-  const box=el('div',{class:'card',style:'display:grid;gap:12px'},[el('div',{class:'kicker',text:`${r.cat} · 새로 배우기`}),el('h2',{text:r.text}),pic(e[0]),el('p',{class:'why',style:'margin:0',text:e[1]}),e[2]?el('div',{class:'rule'},[tx(' '+e[2])]):null,
+  const d=DEEP[r.id]||{},sec=(t,v,cls)=>v?el('div',{class:'dsec'+(cls?' '+cls:'')},[el('b',{text:t}),el('p',{text:v})]):null;
+  const box=el('div',{class:'card',style:'display:grid;gap:14px'},[el('div',{class:'kicker',style:'padding:0',text:`${r.cat} · 새로 배우기`}),el('h2',{style:'font-size:22px;font-weight:700;line-height:1.35',text:r.text}),pic(e[0]),
+    el('div',{class:'dlist'},[sec('쉽게 말하면',e[1]),sec('숫자로 예를 들면',d.ex),sec('차트에서 보는 법',d.see),sec('왜 중요해',d.why||e[2]),sec('자주 하는 실수',d.miss,'warn')]),
+    LINK[r.id]?el('button',{class:'btn ghost',type:'button',text:'실제 차트로 바로 해보기',onclick:()=>{P.items[r.id]={box:0,seen:1,due:addDays(today(),1),last:today()};save();const V2=$('view');V2.replaceChildren();V2.append(el('div',{class:'top'},[el('button',{class:'linkbtn',type:'button',text:'그만하기',onclick:()=>S&&S.free?prac():home()})]));drill(V2,LINK[r.id]);window.scrollTo({top:0})}}):null,
     el('p',{class:'sub',style:'margin:0',text:'오늘은 읽기만 해요. 내일 퀴즈로 한 번 더 나와요.'}),
     el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'잘 모르겠어요',onclick:()=>{P.items[r.id]={box:0,seen:1,due:today(),last:today()};requeue(r.id);save();nextStep()}}),
       el('button',{class:'btn',type:'button',text:'이해했어요',onclick:()=>{P.items[r.id]={box:0,seen:1,due:addDays(today(),1),last:today()};save();nextStep()}})])]);
@@ -1575,10 +1632,16 @@ async function market(V){
       el('div',{class:'sub',text:`${made} 만듦`})]});
   hv.querySelector('.hv b').style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';V.append(hv);
   // 2) 지수 (주식 앱처럼 줄마다 이름 + 오른쪽 색 숫자)
-  V.append(el('div',{class:'card'},[el('h2',{text:'지수'}),el('div',{class:'ilist',style:'margin:0'},Object.values(M.idx).map(x=>el('div',{class:'ili',style:'align-items:center'},[
+  V.append(el('div',{class:'card'},[el('h2',{text:'지수'}),el('div',{class:'ilist',style:'margin:0'},Object.entries(M.idx).map(([sym,x])=>el('div',{class:'ili',style:'align-items:center'},[
     el('div',{style:'display:grid;gap:2px'},[el('b',{style:'font-weight:600;color:var(--ink)',text:x.name}),el('span',{class:'sub',style:'font-size:13px',text:[x.a50?'50일선 위':'50일선 아래',x.a200?'200일선 위':'200일선 아래',x.up50?'50일선 오름':'50일선 내림',`분산일 ${x.dd}`].join(' · ')})]),
+    el('span',{class:'spark','data-s':sym}),
     el('div',{style:'display:grid;gap:2px;text-align:right'},[el('b',{style:`font-family:var(--round);font-size:20px;font-weight:700;white-space:nowrap;color:${x.r20>=0?'var(--rise)':'var(--fall)'}`,text:pc(x.r20)}),el('span',{class:'sub',style:'font-size:13px',text:'20일'})])]))),
     el('p',{class:'sub',style:'margin:8px 0 0;font-size:13px',text:'분산일: 0.2% 넘게 내리며 거래량이 전날보다 많았던 날(최근 25일). 5일 넘으면 조심.'})]));
+  // 지수마다 최근 1주일 작은 선 그래프 (아이폰 주식 앱처럼). 시작보다 높으면 빨강, 낮으면 파랑.
+  V.querySelectorAll('.spark').forEach(async sp=>{try{const q=await quote(sp.dataset.s),c=q.bars.slice(-6).map(b=>b[3]),lo=Math.min(...c),hi=Math.max(...c),w=64,h=30,pad=3,
+    X=i=>pad+i*(w-2*pad)/(c.length-1),Y=v=>pad+(hi-v)/((hi-lo)||1)*(h-2*pad),col=c[c.length-1]>=c[0]?'var(--rise)':'var(--fall)';
+    sp.innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><line x1="${pad}" x2="${w-pad}" y1="${Y(c[0])}" y2="${Y(c[0])}" stroke="#c7c7cc" stroke-width="1" stroke-dasharray="2 2"/><polyline points="${c.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(c.length-1)}" cy="${Y(c[c.length-1])}" r="2.3" fill="${col}"/></svg>`;
+    sp.title='최근 1주일';sp.insertAdjacentHTML('beforeend',`<small>1주 ${pc(c[c.length-1]/c[0]-1)}</small>`)}catch(e){sp.remove()}});
   // 3) 시장 체력
   const b=M.breadth,tot=Math.max(1,b.nh+b.nl),PB=(M.bh||[]).filter(x=>x.asof<M.asof).slice(-1)[0]||null;
   V.append(el('div',{class:'card',style:'display:grid;gap:10px'},[el('h2',{style:'margin:0',text:`시장 체력 · 미국 ${b.n.toLocaleString()}종목`}),
