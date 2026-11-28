@@ -1388,7 +1388,7 @@ function coachHolding(h,q){
    let act,tone,why,ns=null;
    if(h.stop&&c<=h.stop){act='팔기';tone='bad';why=`종가 $${c.toFixed(2)}가 손절선 $${h.stop} 아래예요. 다음 장에 전량 정리해요. 이유는 나중에 봐요.`}
    else if(brk50&&g>0){act='팔기';tone='bad';why=`큰 거래량으로 50일선($${m50.toFixed(2)})을 깼어요. 수익 ${pct(g)}가 남아 있을 때 전량 정리해요.`}
-   else if(warn&&warn[0]==='bad'&&g<0.1){act='절반 팔기';tone='bad';why=`산 뒤 ${warn[2].replace(/^.*기준 /,'')}\n절반을 팔고, 나머지는 손절선 $${h.stop||(h.cost*0.945).toFixed(2)}까지만 들고 가요.`}
+   else if(warn&&warn[0]==='bad'&&g<0.1){act='절반 팔기';tone='bad';why=`산 뒤 ${warn[2].replace(/^.*기준 /,'').replace(/\n책은.*$/,'')}\n절반을 팔고, 나머지는 손절선 $${h.stop||(h.cost*0.945).toFixed(2)}까지만 들고 가요.`}
    else if(g>=2*risk&&cur<h.cost){act='손절선 올리기';tone='meh';ns=h.cost;why=`수익이 손절폭의 2배를 넘었어요. 본전($${h.cost})으로 올려 지는 거래를 없애요.`}
    else if(g>=0.1&&low10*0.99>cur){act='손절선 올리기';tone='meh';ns=+(low10*0.99).toFixed(2);why=`최근 10일 저점($${low10.toFixed(2)}) 바로 아래로 올려 수익을 지켜요.`}
    else{act='보유';tone='ok';why=h.stop?`할 일 없어요. 손절선 $${h.stop}(현재가에서 ${pct(h.stop/c-1)})만 지키며 들고 가요.`:'손절선부터 정해요. 정해 두면 그 아래로만 안 가면 들고 가요.'}
