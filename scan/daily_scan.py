@@ -229,6 +229,11 @@ mk['bh'] = ([b for b in prev if b.get('asof') != mk['asof']] + [today_b])[-60:]
 json.dump(mk, open(MK, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('market', mk['breadth'], [x['name'] for x in sect[:3]])
 
+# 5-1) 재미로 보는 급등주 해부 (trend/surge.json)
+try:
+    sys.path.insert(0, HERE); import surge; surge.build(frames, spy, out['asof'], out['made'])
+except Exception as e: print('surge failed', e)
+
 # 6) 스캔 종목 실적 자료를 fund2.json 에 채워 넣기 (관심 탭 가산점: 실적 가속·매출·이익률)
 FP = os.path.join(HERE, '..', 'public', 'trend', 'fund2.json')
 try: F2 = json.load(open(FP))
