@@ -321,6 +321,8 @@ h1{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.03em;padding-
 </div>
 
 <script>
+// 화면에 빈 값(null·false)이 'null' 글자로 찍히지 않게: 넣을 때 빈 값은 건너뛴다
+['append','prepend','replaceChildren','before','after'].forEach(m=>{for(const P of [Element.prototype]){const o=P[m];if(o)P[m]=function(...a){return o.apply(this,a.filter(x=>x!=null&&x!==false))}}});
 const $=id=>document.getElementById(id);
 const brk=t=>t.length>40?t.replace(/([.!?])\s+(?=\S)/g,'$1\n'):t;
 const el=(t,p={},k=[])=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a==='text'){const b=typeof v==='string'&&!['button','option','h2','summary'].includes(t)?brk(v):v;e.textContent=b;if(b!==v)e.style.whiteSpace='pre-line'}else if(a==='class')e.className=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}for(const c of[].concat(k))if(c!=null&&c!==false)e.append(c);if(!e.children.length&&t!=='button'&&/중…$/.test(e.textContent))e.classList.add('loading');return e};
