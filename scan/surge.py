@@ -148,6 +148,29 @@ def bowl_now(s, d):
     return dict(s=s, n=n, ok=[bool(x) for x in ok], crash=round(float(crash), 3), days=int(base_days), off=round(float(off), 3), rng=round(float(rng), 3),
                 px=round(float(C[t]), 2), low=round(lo, 2), hi=round(hi_before, 2), b=max(0, lo_i - st), c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
 
+def penny_bowl(spy):
+    # 3달러 미만 종목(시총 5천만$ 이상, 하루 거래대금 50만$ 이상)에 밥그릇 7개를 돌린다. 메인 스캔은 $10 이상만 봐서 따로 받는다.
+    import subprocess, re, yfinance as yf
+    r = subprocess.run(['curl', '-s', '-m', '60', '-A', 'Mozilla/5.0', 'https://api.nasdaq.com/api/screener/stocks?tableonly=true&download=true'], capture_output=True, text=True)
+    num = lambda x: float(str(x).replace('$', '').replace(',', '') or 0)
+    rows = json.loads(r.stdout)['data']['rows']
+    U = sorted({x['symbol'].strip() for x in rows if 0.5 <= num(x['lastsale']) < 3 and num(x['marketCap']) >= 5e7 and re.fullmatch(r'[A-Z]{1,5}', x['symbol'].strip())})
+    out = []
+    for i in range(0, len(U), 300):
+        part = U[i:i + 300]
+        try: raw = yf.download(part, period='2y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
+        except Exception: continue
+        for s in part:
+            try:
+                d = raw[s].dropna()
+                if len(d) < 260 or (d['Close'].values[-20:] * d['Volume'].values[-20:]).mean() < 5e5: continue
+                b = bowl_now(s, d)
+                if b: out.append(b)
+            except Exception: pass
+    out.sort(key=lambda x: (-x['n'], -x['crash']))
+    print('penny universe', len(U), 'bowl', [(x['s'], x['n']) for x in out[:15]])
+    return out, len(U)
+
 def build(frames, spy, asof, made):
     out = []
     for s, d in frames.items():
@@ -178,10 +201,12 @@ def build(frames, spy, asof, made):
         except Exception: pass
     bowl.sort(key=lambda x: (-x['n'], -x['crash']))
     out.sort(key=lambda x: -x['run'])
+    try: pb, pu = penny_bowl(spy)
+    except Exception as e: pb, pu = [], 0; print('penny failed', e)
     top = out[:15]
     cnt = {}
     for x in out[:40]: cnt[x['kind']] = cnt.get(x['kind'], 0) + 1
-    res = dict(asof=asof, made=made, n=len(out), kinds=cnt, list=top, setup=cands[:12], nsetup=len(cands), rebound=reb[:10], nreb=len(reb), bowl=bowl[:15], nbowl=len(bowl), bowlN=BOWL)
+    res = dict(asof=asof, made=made, n=len(out), kinds=cnt, list=top, setup=cands[:12], nsetup=len(cands), rebound=reb[:10], nreb=len(reb), bowl=bowl[:15], nbowl=len(bowl), bowlN=BOWL, pbowl=pb[:12], npbowl=len(pb), npenny=pu)
     json.dump(res, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('surge', len(out), [x['s'] for x in top], 'setup', [x['s'] for x in cands[:12]], 'rebound', [x['s'] for x in reb[:10]], 'bowl', [(x['s'], x['n']) for x in bowl[:15]])
     return res

@@ -1816,7 +1816,8 @@ async function surge(V){
   V.append(sv);
 
   // 3) 급등 밥그릇
-  if(D.bowl){const bv=el('div',{class:'card'},[el('h2',{text:'급등 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`크게 폭락한 뒤 바닥을 다지고 올라오는 종목 · 7개 중 6개 이상 ${D.nbowl}개`})]);
+  let bv=null;
+  if(D.bowl){bv=el('div',{class:'card'},[el('h2',{text:'급등 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`크게 폭락한 뒤 바닥을 다지고 올라오는 종목 · 7개 중 6개 이상 ${D.nbowl}개`})]);
     if(!BW.length)bv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
     BW.forEach(x=>bv.append(row(x,`고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.n}/7`,x.n===7,[
       surgeChart(x,true),
@@ -1826,6 +1827,16 @@ async function surge(V){
     bv.append(how('7가지 조건과 과거 성적',`미국 5년치에서 "6개월 안 2배"가 가장 자주 나온 조합이에요.\n${D.bowlN.map((t,i)=>(i+1)+'. '+t).join('\n')}\n\n아무 날 2배 확률 4% · 6/7(폭락 70% 포함) 25% · 7/7 43%(3배 12%).\n7/7은 5년간 83번뿐이라 운이 섞였을 수 있고, 살아남은 종목만 센 거라 실제보다 좋게 나와요. 2배가 안 되는 쪽은 크게 빠질 수도 있어요.`));
     sv.before(bv)}
 
+  // 3-1) 3달러 미만 밥그릇
+  if(D.pbowl){const PB=D.pbowl,pv=el('div',{class:'card'},[el('h2',{text:'3달러 미만 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`$3 미만 동전주 ${D.npenny}개에 같은 7가지 조건 · 6개 이상 ${D.npbowl}개`})]);
+    if(!PB.length)pv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
+    PB.forEach(x=>pv.append(row(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}%`,`${x.n}/7`,x.n===7,[
+      surgeChart(x,true),
+      el('b',{text:'밥그릇 조건 (7개 다 맞으면 7/7)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`${x.days}일째`,`바닥 +${Math.round(x.off*100)}%`,'','',`20일 폭 ${Math.round(x.rng*100)}%`,''][i]||undefined]),true),
+      el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px}`}),
+      addW(x,null,'[동전주 밥그릇] '+x.n+'/7 · $'+x.px)])));
+    pv.append(how('동전주는 더 조심',`과거 5년 분석에서 $5 미만은 6개월 안 2배 확률이 42%로 가장 높았어요. 그런데 그만큼 반토막, 유상증자(주식 수 늘려 값 희석), 상장폐지도 흔해요.\n시총 5천만$ 이상, 하루 거래대금 50만$ 이상만 골랐어요. 미너비니 규칙에는 없는 영역이라 순수 재미용이에요.`));
+    bv?bv.after(pv):sv.before(pv)}
   // 4) 급락 뒤 고개 드는 종목 (접힘)
   if(D.rebound){const rv=el('div',{style:'display:grid;gap:0;margin-top:10px'},[el('p',{class:'sub',style:'margin:0',text:`52주 고점에서 40% 넘게 빠졌다가 바닥에서 12% 넘게 올라온 종목 · ${D.nreb}개 중 ${RB.length}개. 미너비니 규칙 밖이에요("떨어지는 칼날은 잡지 않는다"). 템플릿 7/7까지 올라오는지 지켜보는 연습용.`})]);
     RB.forEach(x=>rv.append(row(x,`고점 대비 -${Math.round(x.fall*100)}% · 바닥 +${Math.round(x.up*100)}% (${x.days}일)`,`${x.score}/5`,x.score>=4,[
