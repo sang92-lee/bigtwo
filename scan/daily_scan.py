@@ -190,3 +190,29 @@ mk = dict(asof=out['asof'], made=out['made'], idx=idx, sect=sect,
           scan=[dict(asof=h['asof'], p=len(h.get('pass_list', [])), n=len(h.get('near', []))) for h in hist[-10:]])
 json.dump(mk, open(MK, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('market', mk['breadth'], [x['name'] for x in sect[:3]])
+
+# 6) 스캔 종목 실적 자료를 fund2.json 에 채워 넣기 (관심 탭 가산점: 실적 가속·매출·이익률)
+FP = os.path.join(HERE, '..', 'public', 'trend', 'fund2.json')
+def fund_info(s):
+    t = yf.Ticker(s)
+    ed = t.get_earnings_dates(limit=16).sort_index(); past = ed[ed['Reported EPS'].notna()]
+    e = list(past['Reported EPS'].values.astype(float))
+    yoy = [None if e[k - 4] <= 0 or np.isnan(e[k - 4]) or np.isnan(e[k]) else round(e[k] / e[k - 4] - 1, 3) for k in range(max(4, len(e) - 4), len(e))]
+    row = lambda df, n: [float(x) for x in df.loc[n].values] if n in df.index else []
+    q = t.quarterly_income_stmt; rev = row(q, 'Total Revenue'); op = row(q, 'Operating Income')
+    ry = [round(rev[i] / rev[i + 4] - 1, 3) for i in range(len(rev) - 4) if rev[i + 4] and not np.isnan(rev[i]) and not np.isnan(rev[i + 4])][::-1]
+    qm = [round(o / r, 3) for r, o in zip(rev[:4], op[:4]) if r and not np.isnan(r) and not np.isnan(o)][::-1]
+    a = t.income_stmt; ar = row(a, 'Total Revenue'); ao = row(a, 'Operating Income')
+    am = [round(o / r, 3) for r, o in zip(ar, ao) if r and not np.isnan(r) and not np.isnan(o)][:4][::-1]
+    ag = [round(ar[i] / ar[i + 1] - 1, 3) for i in range(min(3, len(ar) - 1)) if ar[i + 1] and not np.isnan(ar[i]) and not np.isnan(ar[i + 1])][::-1]
+    info = t.info or {}
+    return dict(eps=yoy, rev=ry, qm=qm, am=am, ag=ag, ind=info.get('industry', ''), sec=info.get('sector', ''))
+try: F2 = json.load(open(FP))
+except Exception: F2 = dict(asof='', d={})
+for it in P + N:
+    try: F2['d'][it['s']] = fund_info(it['s'])
+    except Exception as e: print('fund', it['s'], e)
+F2['asof'] = out['asof']
+clean = lambda x: None if isinstance(x, float) and (np.isnan(x) or np.isinf(x)) else [clean(v) for v in x] if isinstance(x, list) else {k: clean(v) for k, v in x.items()} if isinstance(x, dict) else x
+json.dump(clean(F2), open(FP, 'w'), ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+print('fund2', len(F2['d']))
