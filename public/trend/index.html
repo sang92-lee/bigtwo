@@ -242,6 +242,9 @@ h1{letter-spacing:-.025em;line-height:1.15}.card h2,.ptitle{letter-spacing:-.02e
 .sub,.kicker,.legend{letter-spacing:-.005em}.tabs button{letter-spacing:.01em}
 @media (prefers-reduced-transparency: reduce){.tabs{background:#f9f9f9;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion: reduce){.btn:active,.tile:active{transform:none}}
+.opts.multi button[aria-pressed="true"]{font-weight:600;color:var(--brand)}.opts.multi button[aria-pressed="true"]::after{content:"✓";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--brand)}
+.opts button.quiet{color:var(--muted)}.opts.multi button.right[aria-pressed="false"]{color:var(--ink)}
+.quote{margin:8px 16px 0;font-size:15px;color:var(--muted);line-height:1.5;text-wrap:pretty}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -307,7 +310,11 @@ const RULES=[
  ['베이스·VCP','R34','상승 초반의 베이스(1·2번째)가 늦은 베이스(3·4번째)보다 좋다.','오래 오른 뒤 4번째 베이스와, 상승 초반 첫 베이스. 어느 쪽이 나을까?','초반 베이스. 늦은 베이스는 꼭대기에 가까울 수 있어요.'],
  ['베이스·VCP','R35','좋은 주식은 오르는 날 거래량이 많고, 내리는 날 거래량이 적다(매집).','오르는 날 거래량↑, 내리는 날 거래량↓. 무슨 뜻?','큰손이 사 모으는(매집) 신호로 봐요. 반대면 팔고 있는 거예요.'],
  ['산 뒤','R36','수익이 쌓이면 손절선을 따라 올린다(본전 → 그 위로).','본전 손절 뒤 +30%까지 갔어. 손절선은?','더 따라 올려요. 벌어둔 수익의 일부라도 지키게.'],
- ['마음','R37','손절당했어도 다시 좋은 자리가 오면 다시 살 수 있다.','손절당한 종목이 다시 피벗을 거래량과 함께 뚫었어. 또 사도 될까?','돼요. 손절은 틀렸다는 인정이지, 그 종목을 영영 버리는 게 아니에요.']
+ ['마음','R37','손절당했어도 다시 좋은 자리가 오면 다시 살 수 있다.','손절당한 종목이 다시 피벗을 거래량과 함께 뚫었어. 또 사도 될까?','돼요. 손절은 틀렸다는 인정이지, 그 종목을 영영 버리는 게 아니에요.'],
+ ['산 뒤','R38','돌파 뒤 받쳐주는 곳 없이 저점이 3~4번 연달아 낮아지면 경고.','산 뒤 저점이 계단처럼 네 번 연달아 낮아졌어. 무슨 신호?','경고예요. 받쳐주는 사람이 없다는 뜻이라, 돌파가 실패했을 수 있어요.'],
+ ['산 뒤','R39','하루 범위 아래쪽에서 끝나는 날(나쁜 종가)이 위쪽에서 끝나는 날보다 많으면 경고.','산 뒤 열흘 중 일곱 번이 그날 최저가 근처에서 끝났어. 무슨 뜻?','경고예요. 장 마감 때마다 파는 쪽이 이기고 있다는 뜻이에요.'],
+ ['산 뒤','R40','돌파 뒤 20일선 아래로 종가가 내려오면 첫 경고.','돌파 뒤 2주 만에 20일선 아래로 마감했어. 어떻게 볼까?','첫 경고로 봐요. 강한 주식은 대개 20일선 위를 타고 올라가요.'],
+ ['산 뒤','R41','돌파할 땐 거래량이 적고, 밀릴 땐 거래량이 많으면 경고.','돌파한 날은 거래량이 평소보다 적었고, 이틀 뒤 밀릴 땐 거래량이 터졌어. 무슨 신호?','경고예요. 사는 힘보다 파는 힘이 세다는 뜻이에요.']
 ].map(([cat,id,text,q,a])=>({cat,id,text,q,a}));
 const RQ={"R1": {"q": "이 방법에서 주식을 사는 건 네 시기 중 언제일까요?", "a": "② 쭉 오르는 시기(2단계)에서만 사요. ① 바닥에서 옆으로 기는 때, ③ 꼭대기에서 흔들리는 때, ④ 내리는 때는 아무리 싸 보여도 피해요."}, "R2": {"q": "사는 조건: 지금 주가는 150일선·200일선(몇 달 치 평균)보다 어디에 있어야 할까요?", "a": "둘 다보다 위예요. 차트 오른쪽 끝 봉이 주황·회색 선 위에 떠 있으면 통과예요. 사람들이 몇 달 평균보다 비싸게 사주고 있다는 뜻이에요."}, "R3": {"q": "150일선(주황)과 200일선(회색), 어느 쪽이 위에 있어야 할까요?", "a": "150일선(주황)이 위예요. 최근 몇 달 평균이 1년 평균보다 높다 = 요즘이 그 전보다 좋다는 뜻이에요."}, "R4": {"q": "200일선(회색, 1년 평균)은 어떤 모양이어야 할까요?", "a": "최소 한 달 넘게 오른쪽 위로 기울어 있어야 해요. 몇 달째 오르면 더 좋아요. 큰 흐름이 위로 돌아섰다는 신호예요."}, "R5": {"q": "50일선(파랑, 두 달 평균)은 다른 두 선보다 어디에 있어야 할까요?", "a": "150일선·200일선 둘 다보다 위예요. 그래서 위에서부터 파랑→주황→회색 순서로 쌓여요."}, "R6": {"q": "지금 주가는 50일선(파랑)보다 위여야 할까요, 아래여야 할까요?", "a": "위예요. 마지막 봉이 파란 선 위에 있으면 최근 두 달 흐름도 좋다는 뜻이에요."}, "R7": {"q": "1년 중 가장 쌌던 가격(52주 최저가)보다 얼마나 위여야 할까요?", "a": "최소 30% 위예요. 높을수록 좋아요. 이미 바닥에서 한참 올라온, 힘이 붙은 주식만 본다는 뜻이에요."}, "R8": {"q": "1년 중 가장 비쌌던 가격(52주 최고가)과는 얼마나 가까워야 할까요?", "a": "최고가에서 25% 안쪽이에요. 가까울수록 좋아요. 많이 빠져 싸 보이는 주식보다, 신고가 근처의 강한 주식을 사요."}, "R9": {"q": "사는 조건 8개 중, 이 연습장이 채점하지 않는 하나는 뭘까요?", "a": "상대강도예요. 시장 전체보다 얼마나 더 올랐나를 보는 건데, 이 연습장엔 시장 데이터가 없어서 나머지 7개만 채점해요."}, "R10": {"q": "VCP(쉬는 구간에서 흔들림이 줄어드는 모양)에서 흔들림은 어떻게 변해야 할까요?", "a": "점점 작아져요. 예를 들어 -20% → -10% → -5%처럼, 대략 앞의 절반쯤씩 얕아져요. 팔 사람이 줄고 있다는 뜻이에요."}, "R11": {"q": "베이스(오르다 쉬는 구간) 오른쪽 끝으로 갈수록 거래량은 어떻게 될까요?", "a": "줄어들어요(거래량이 마른다고 해요). 차트 아래 막대가 검은 평균선보다 짧아져요. 팔 사람이 거의 안 남았다는 신호예요."}, "R12": {"q": "피벗(사는 기준이 되는 문턱 가격)은 차트에서 어디일까요?", "a": "마지막으로 가장 좁아진 구간의 꼭대기예요. 이 문턱을 뚫고 올라가는 순간을 노려요."}, "R13": {"q": "피벗(문턱)을 뚫는 날, 거래량은 어때야 살 신호일까요?", "a": "평소(최근 50일 평균)보다 확실히 많아야 해요. 이 연습장은 1.4~1.5배 이상으로 봐요. 큰손이 사고 있다는 증거예요."}, "R14": {"q": "문턱(피벗)을 놓쳤고 이미 9% 위로 올라갔어요. 어떻게 할까요?", "a": "쫓아 사지 않아요. 지금 사면 손절선이 너무 멀어져요. 다음 베이스(다음 쉬는 구간)를 기다려요."}, "R15": {"q": "손절선(이만큼 떨어지면 파는 가격)은 언제 정할까요?", "a": "사기 전에 정해요. 사고 나면 미련이 생겨서 제대로 못 정해요."}, "R16": {"q": "한 번 사서 잃는 건 최대 얼마까지로 막을까요?", "a": "최대 10% 안쪽이에요. 실제로는 대부분 한 자릿수로 더 작게 묶어요. -50%가 되면 본전까지 +100%가 필요해서요."}, "R17": {"q": "손절선에 닿았는데 회사 뉴스는 좋아요. 어떻게 할까요?", "a": "팔아요. 이유는 판 뒤에 찾아봐요. 더 사서 평균 단가를 낮추는 것(물타기)은 하지 않아요."}, "R18": {"q": "10번 중 4번만 이겨도 돈이 남으려면 어떻게 해야 할까요?", "a": "이길 때 크게, 질 때 작게요. 예: +20%로 4번, -7%로 6번이면 +80% − 42% = +38%로 남아요."}, "R19": {"q": "계좌 1,000만 원, 한 번에 15만 원(1.5%)까지만 잃고 싶어요. -7.5%에서 손절하면 얼마어치 살까요?", "a": "200만 원어치예요. 잃어도 되는 돈 15만 원 ÷ 손절폭 7.5% = 200만 원. 손절폭이 넓으면 그만큼 덜 사요."}, "R20": {"q": "산 뒤 8일 중 2일만 전날보다 올라 끝났어요. 어떻게 볼까요?", "a": "경고 신호예요. 건강한 출발이면 처음 1~2주는 오른 날이 더 많아요(4일 중 3일, 8일 중 6일쯤)."}, "R21": {"q": "산 뒤 이틀 밀렸다가 바로 다시 튀어 올랐어요. 좋은 신호일까요?", "a": "좋은 신호예요. 힘 있는 주식은 테니스공처럼 밀려도 금방 회복해요. 밀린 뒤 계속 처지면 경고예요."}, "R22": {"q": "샀는데 문턱(피벗)보다 3% 넘게 다시 내려왔어요. 무슨 뜻일까요?", "a": "돌파가 실패할 수 있다는 경고예요. 손절선은 꼭 지키고, 미리 일부 줄이는 것도 방법이에요."}, "R23": {"q": "-7%에 손절선을 두고 샀는데 +15%가 됐어요. 손절선은 어떻게 할까요?", "a": "산 가격(본전)으로 올려요. 수익이 손절폭의 2배를 넘었으니, 이제 최악이어도 잃지 않게 해요."}, "R24": {"q": "더 사도(추가 매수) 되는 때는 언제일까요?", "a": "처음 산 게 수익이 나고 있을 때만, 처음보다 작게요. 떨어질 때 더 사는 건 물타기라 안 해요."}, "R25": {"q": "산 뒤 2주 만에 +35% 급하게 올랐어요. 어떻게 할까요?", "a": "강할 때 일부를 팔아 이익을 챙겨요. 너무 빨리 오르면 꼭대기 근처일 때가 많아요. 남은 건 계속 들고 가요."}, "R26": {"q": "수익 중인데 큰 거래량과 함께 50일선(파랑) 아래로 떨어졌어요. 어떻게 할까요?", "a": "팔아요(약해질 때 팔기). 큰손이 팔고 나가면서 큰 흐름이 꺾이는 신호일 수 있어요."}, "R27": {"q": "오래 오른 끝에 가장 크게 오른 하루와 가장 많은 거래량이 같이 나왔어요. 무슨 신호일까요?", "a": "꼭대기 신호(클라이맥스)일 수 있어요. 다들 몰려와 산 날이라 그 뒤엔 살 사람이 줄어요. 일부라도 팔 준비를 해요."}, "R28": {"q": "규칙대로 샀는데 손절당했어요. 잘한 걸까요?", "a": "잘한 거예요. 규칙대로 작게 잃은 건 좋은 매매예요. 잘했는지는 돈이 아니라 규칙을 지켰는지로 봐요."}, "R29": {"q": "요즘 산 게 연달아 손절됐어요. 다음 매매는 어떻게 할까요?", "a": "작게 사거나 잠깐 쉬어요. 연달아 손절된다는 건 지금 시장이 어렵다는 신호일 수 있어요."}, "R30": {"q": "새 매매를 시작할 때, 처음부터 크게 살까요?", "a": "처음엔 작게 사 보고, 맞으면 늘려요. 연달아 틀리면 오히려 줄여요."}, "R31": {"q": "좋아 보이는 걸 20종목 조금씩 사면 어떨까요?", "a": "하나하나 지켜보기 어려워요. 보통 4~6개쯤에 집중하고, 그 종목들을 잘 지켜봐요."}, "R32": {"q": "차트 모양 말고, 회사 쪽에서는 무엇을 볼까요?", "a": "이익과 매출이 점점 빨리 늘고, 예상보다 잘 나오는 회사예요. 잘나가는 업종이면 더 좋아요. 차트는 사람들이 사고 있나를, 실적은 왜 사나를 보여줘요."}, "R33": {"q": "실적 발표가 사흘 뒤예요. 지금 새로 살까요?", "a": "발표 직전엔 새로 사지 않아요. 발표 날엔 크게 뛰거나 크게 빠질 수 있어서요. 들고 있는데 수익이 적으면 발표 전에 줄여요."}, "R34": {"q": "상승 초반의 첫 베이스(쉬는 구간)와, 오래 오른 뒤의 4번째 베이스. 어느 쪽이 나을까요?", "a": "초반 베이스예요. 오래 오른 뒤 생긴 늦은 베이스는 꼭대기에 가까울 수 있어요."}, "R35": {"q": "오르는 날엔 거래량이 많고, 내리는 날엔 적어요. 무슨 뜻일까요?", "a": "큰손이 사 모으고 있다는(매집) 신호로 봐요. 반대로 내리는 날 거래량이 많으면 팔고 있는 거예요."}, "R36": {"q": "손절선을 본전으로 올린 뒤 +30%까지 갔어요. 손절선은 어떻게 할까요?", "a": "본전보다 더 위로 따라 올려요. 벌어둔 수익의 일부라도 지키려고요."}, "R37": {"q": "손절당한 종목이 다시 거래량과 함께 문턱(피벗)을 뚫었어요. 또 사도 될까요?", "a": "돼요. 손절은 이번엔 틀렸다는 인정이지, 그 종목을 영영 버리는 게 아니에요."}};
 RULES.forEach(r=>{if(RQ[r.id]){r.q=RQ[r.id].q;r.a=RQ[r.id].a}});
@@ -327,9 +334,9 @@ function schedule(id,grade,lapse){ // grade: 0 again, 1 hard, 2 good. lapse: wro
 function requeue(id){if(!S||!S.list||S.retry.has(id))return;S.retry.add(id);const t=S.list.indexOf('trade');if(t>=0&&S.i<t)S.list.splice(t,0,id);else S.list.push(id)}
 const isDue=id=>{const c=it(id);return c&&c.due<=today()};
 const BASIC=['ma','stage','which','vcp','dry','act','stop','size','ev','cut'];
-const DRILLS=[...BASIC,'compare','pivotpick','tappivot','stopplace','follow','sellext','ma50brk','conscount','accum','full'];
+const DRILLS=[...BASIC,'compare','pivotpick','tappivot','stopplace','follow','sellext','ma50brk','conscount','accum','full','warn'];
 const DRILL_RULE={ma:'R5',stage:'R1',which:'R8',vcp:'R10',dry:'R11',act:'R13',stop:'R16',size:'R19',ev:'R18',cut:'R17'};
-const DRILL_NAME={full:'차트 한 장 통째로',compare:'두 차트 중 더 좋은 자리',pivotpick:'문턱(피벗) 찾기',stopplace:'손절선 자리 고르기',follow:'산 뒤 6일, 건강한 출발?',sellext:'급등했을 때 팔까',ma50brk:'50일선이 깨졌을 때',conscount:'수축 횟수 세기',tappivot:'피벗 직접 찍기',accum:'매집일까 분산일까',ma:'이동평균선 읽기',stage:'지금 어느 시기?',which:'오르는 시기 7가지 체크',vcp:'흔들림이 작아졌나 (VCP)',dry:'거래량이 말랐나',act:'살까 · 기다릴까 · 쫓지 말까',stop:'손절선 정하기',size:'얼마나 살까',ev:'이익과 손실 계산',cut:'손절선에 닿았을 때'};
+const DRILL_NAME={full:'차트 한 장 통째로',warn:'산 뒤 경고 신호 찾기',compare:'두 차트 중 더 좋은 자리',pivotpick:'문턱(피벗) 찾기',stopplace:'손절선 자리 고르기',follow:'산 뒤 6일, 건강한 출발?',sellext:'급등했을 때 팔까',ma50brk:'50일선이 깨졌을 때',conscount:'수축 횟수 세기',tappivot:'피벗 직접 찍기',accum:'매집일까 분산일까',ma:'이동평균선 읽기',stage:'지금 어느 시기?',which:'오르는 시기 7가지 체크',vcp:'흔들림이 작아졌나 (VCP)',dry:'거래량이 말랐나',act:'살까 · 기다릴까 · 쫓지 말까',stop:'손절선 정하기',size:'얼마나 살까',ev:'이익과 손실 계산',cut:'손절선에 닿았을 때'};
 function buildSession(){
   const due=[...RULES.map(r=>r.id),...DRILLS.map(d=>'d:'+d)].filter(isDue).sort((a,b)=>it(a).box-it(b).box);
   const nNew=due.length>8?1:due.length>4?2:3;
@@ -411,12 +418,12 @@ async function save(){try{localStorage.setItem('tt3',JSON.stringify(P))}catch(e)
 // 오늘의 루틴: 시장 날씨 → 관심·스캔 점검 → 수련 → 가상 계좌 (탭을 열면 체크)
 const RTK='tt-rt';const rtGet=()=>{try{const o=JSON.parse(localStorage.getItem(RTK)||'{}');return o[today()]||{}}catch(e){return{}}};
 const rtMark=k=>{try{const o=JSON.parse(localStorage.getItem(RTK)||'{}'),d=today();o[d]={...(o[d]||{}),[k]:1};Object.keys(o).sort().slice(0,-14).forEach(x=>delete o[x]);localStorage.setItem(RTK,JSON.stringify(o))}catch(e){}};
-function routineCard(){
-  const r=rtGet(),steps=[['mkt','시장 날씨','오늘 사도 되는 장인지',()=>market($('view'))],['watch','관심·스캔','필수 통과 종목 점검',()=>watch($('view'))],['train','수련 10분','규칙·판단 연습',start],['paper','가상 계좌','조건 맞을 때만 사기',()=>{tab='paper';setTabs();paper($('view'))}]];
+function routineCard(trainSub,startBtn){
+  const r=rtGet(),steps=[['mkt','시장 날씨','오늘 사도 되는 장인지',()=>market($('view'))],['watch','관심·스캔','필수 통과 종목 점검',()=>watch($('view'))],['train','수련 10분',trainSub||'규칙·판단 연습',start],['paper','가상 계좌','조건 맞을 때만 사기',()=>{tab='paper';setTabs();paper($('view'))}]];
   if(P.days[today()])r.train=1;
   const done=steps.filter(s=>r[s[0]]).length,next=steps.find(s=>!r[s[0]]);
-  const box=el('div',{class:'card routine'},[el('div',{style:'display:flex;justify-content:space-between;align-items:baseline;gap:8px'},[el('h2',{style:'margin:0',text:'오늘의 루틴'}),el('span',{class:'chip '+(done===4?'ok':''),text:done===4?'오늘 끝!':`${done} / 4`})]),
-    el('div',{class:'rlist'},steps.map(([k,t,d,go],i)=>el('button',{type:'button',class:'rli'+(r[k]?' on':'')+(next&&next[0]===k?' nx':''),onclick:go},[el('span',{class:'num',text:r[k]?'✓':String(i+1)}),el('span',{class:'tt'},[el('b',{text:t}),el('span',{class:'sub',text:d})]),el('span',{class:'chev','aria-hidden':'true'})])))]);
+  const box=el('div',{class:'card routine'},[el('div',{style:'display:flex;justify-content:space-between;align-items:baseline;gap:8px'},[el('h2',{style:'margin:0',text:'오늘 할 일'}),el('span',{class:'chip '+(done===4?'ok':''),text:done===4?'다 했어요':`${done} / 4`})]),
+    el('div',{class:'rlist'},steps.map(([k,t,d,go],i)=>el('button',{type:'button',class:'rli'+(r[k]?' on':'')+(next&&next[0]===k?' nx':''),onclick:go},[el('span',{class:'num',text:r[k]?'✓':String(i+1)}),el('span',{class:'tt'},[el('b',{text:t}),el('span',{class:'sub',text:d})]),el('span',{class:'chev','aria-hidden':'true'})]))),startBtn||null]);
   // 시장·관심 요약 한 줄씩 (있을 때만)
   loadMkt().then(M=>{const v=mktVerdict(M),c=box.querySelector('.rli .sub');if(c)c.replaceChildren(el('span',{class:'chip '+v.tone,style:'font-size:11px;padding:1px 7px',text:v.word}))}).catch(()=>{});
   try{const S2=loadSum(),W=loadW(),n=W.filter(h=>{const s=S2[h.s+'|'+(h.pivot||'')+'|'+(h.earn||'')];return s&&s.st==='필수 다 맞음'}).length,c=box.querySelectorAll('.rli .sub')[1];if(c&&W.length)c.textContent=n?`필수 다 맞음 ${n}개`:`관심 ${W.length}종목`}catch(e){}
@@ -434,20 +441,13 @@ function home(){
   const PRIN=['사기 전에 "틀리면 얼마 잃지?"부터 묻는다.','결과가 아니라 규칙을 지켰는지로 나를 평가한다.','작은 손실은 수업료, 큰 손실은 재앙이다.','싼 주식이 아니라 강한 주식을 산다.','조건이 하나라도 안 맞으면 기다린다. 기다리는 것도 매매다.','맞을 때 키우고, 틀릴 때는 키우지 않는다.','번 돈을 다시 잃지 않게 손절선을 따라 올린다.','연달아 틀리면 덜 사고 쉰다. 내 결과가 시장을 알려준다.','예측하지 않고 대응한다. 가격과 거래량이 말해줄 때 움직인다.','매매가 끝나면 기록하고, 왜 그랬는지 돌아본다.'];
   const dn=Math.floor(Date.now()/864e5);
   const rate=P.tot.n?Math.round(P.tot.ok/P.tot.n*100)+'%':'–';
-  V.append(el('div',{class:'card today'},[
-    el('h2',{text:doneToday?'오늘 수련 끝, 내일 또 만나요':'오늘 수련'}),
-    el('p',{class:'sub',style:'margin:0',text:doneToday?'더 하고 싶으면 한 번 더 해도 돼요.':'하루 10분이면 돼요.'}),
-    el('div',{class:'ilist'},[
-      el('div',{class:'ili'},[el('span',{text:'복습할 것'}),el('b',{text:dueN+'개'})]),
-      el('div',{class:'ili'},[el('span',{text:'새로 배울 것'}),el('b',{text:newN+'개'})]),
-      el('div',{class:'ili'},[el('span',{text:(P.trades.length+(P.replays||[]).length)%2?'실전 리플레이':'매매 한 판'}),el('b',{text:'1판'})])]),
-    el('button',{class:'btn',type:'button',text:doneToday?'한 번 더 하기':'시작하기',onclick:start})]));
-  V.append(el('div',{class:'card thought'},[el('p',{text:PRIN[dn%PRIN.length]}),el('span',{class:'sub',text:'오늘 마음에 둘 한 줄'})]));
-  V.append(routineCard());
+  const trades=(P.trades.length+(P.replays||[]).length)%2?'실전 리플레이':'매매 한 판';
+  V.append(routineCard(doneToday?'오늘 수련 끝, 한 번 더 해도 돼요':`복습 ${dueN} · 새로 ${newN} · ${trades}`,el('button',{class:'btn',type:'button',style:'margin-top:12px',text:doneToday?'수련 한 번 더':'수련 시작하기',onclick:start})));
   V.append(el('div',{class:'card'},[el('h2',{text:'지금까지'}),el('div',{class:'ilist'},[
       el('div',{class:'ili'},[el('span',{text:'익힌 규칙'}),el('b',{text:`${learned} / ${RULES.length}`})]),
       el('div',{class:'ili'},[el('span',{text:'규칙대로 한 비율'}),el('b',{text:rate})]),
       el('div',{class:'ili'},[el('span',{text:'실전 매매'}),el('b',{text:P.trades.length+'판'+(P.trades.length?` · 최근 ${P.trades.slice(-3).map(t=>t.score+'/'+t.max).join(', ')}`:'')})])])]));
+  V.append(el('p',{class:'quote',text:'“'+PRIN[dn%PRIN.length]+'”'}));
   V.append(el('p',{class:'sub',text:'규칙은 미너비니 책 요점을 제 말로 옮긴 거예요. 숫자는 책·상황마다 다를 수 있어요. 차트는 2005~2025년 실제 주가(오늘 종가 = 100으로 가림)이고, 연습용이에요. 어떤 종목을 사라는 뜻이 아니에요.'}));
 }
 function start(){S={list:buildSession(),i:0,ok:0,n:0,retry:new Set()};step()}
@@ -487,7 +487,7 @@ function flash(V,r){
 }
 
 /* ---- review variety: the same rule comes back as a recall card, a fresh chart, or a fill-in ---- */
-const LINK={R1:'stage',R2:'which',R3:'which',R4:'ma',R5:'ma',R6:'which',R7:'which',R8:'which',R10:'conscount',R11:'dry',R12:'pivotpick',R13:'act',R14:'compare',R16:'stopplace',R17:'cut',R18:'ev',R19:'size',R20:'follow',R22:'follow',R25:'sellext',R26:'ma50brk',R35:'accum'};
+const LINK={R38:'warn',R39:'warn',R40:'warn',R41:'warn',R1:'stage',R2:'which',R3:'which',R4:'ma',R5:'ma',R6:'which',R7:'which',R8:'which',R10:'conscount',R11:'dry',R12:'pivotpick',R13:'act',R14:'compare',R16:'stopplace',R17:'cut',R18:'ev',R19:'size',R20:'follow',R22:'follow',R25:'sellext',R26:'ma50brk',R35:'accum'};
 const CLOZE={R1:['사는 건 4단계 중 ___에서만',['② 오르는 단계','① 바닥 단계','④ 내리는 단계']],R2:['가격이 150일선과 200일선 ___에 있다',['위','아래','사이']],R3:['___이 200일선 위에 있다',['150일선','52주 최저가','오늘 거래량']],
  R4:['200일선이 최소 ___ 넘게 오르는 중이어야 한다',['한 달','하루','일주일']],R5:['50일선이 150·200일선보다 ___',['위에 있다','아래에 있다','상관없다']],R7:['52주 최저가보다 최소 ___ 위',['30%','5%','100%']],R8:['52주 최고가에서 ___ 안쪽',['25%','50%','75%']],
  R9:['상대강도가 ___ 이상 (시장보다 강함)',['70','30','10']],R10:['VCP에서 조정은 갈수록 ___',['작아진다','커진다','똑같다']],R11:['베이스 오른쪽 끝으로 갈수록 거래량이 ___',['줄어든다','폭발한다','상관없다']],
@@ -516,9 +516,9 @@ function reviewRule(V,id){
 }
 
 /* ---- judgment drills: several signals at once, decide like a practitioner ---- */
-const ADV=['full','compare','pivotpick','tappivot','stopplace','follow','sellext','ma50brk','conscount','accum'];
+const ADV=['full','warn','compare','pivotpick','tappivot','stopplace','follow','sellext','ma50brk','conscount','accum'];
 // 실력 묶음: 문제 종류를 실제 매매 순서대로 묶어 "어디가 늘었나"를 본다
-const SKILLS=[['추세 읽기',['ma','stage','which']],['바닥 모양',['vcp','dry','conscount','accum']],['문턱 찾기',['pivotpick','tappivot']],['사는 자리',['act','compare']],['위험 관리',['stop','stopplace','size','ev','cut']],['산 뒤·팔기',['follow','sellext','ma50brk']],['차트 통째로',['full']]];
+const SKILLS=[['추세 읽기',['ma','stage','which']],['바닥 모양',['vcp','dry','conscount','accum']],['문턱 찾기',['pivotpick','tappivot']],['사는 자리',['act','compare']],['위험 관리',['stop','stopplace','size','ev','cut']],['산 뒤·팔기',['follow','warn','sellext','ma50brk']],['차트 통째로',['full']]];
 // 답 기록: [날짜, 종류, 맞음 1/0, 보는 법 봄 1/0]
 function hx(kind,ok,hint){const H=P.hx||(P.hx=[]);H.push([today(),kind,ok?1:0,hint?1:0]);if(H.length>1500)H.splice(0,H.length-1500)}
 function skillStat(kinds){const e=(P.hx||[]).filter(h=>kinds.includes(h[1])),r=e.slice(-10),pv=e.slice(-20,-10),acc=a=>a.length?a.reduce((s,h)=>s+h[2],0)/a.length:null;
@@ -635,6 +635,7 @@ function tapPivot(V,asRule){
 function drill(V,kind,asRule){
   if(kind==='tappivot')return tapPivot(V,asRule);
   if(kind==='full')return fullChart(V,asRule);
+  if(kind==='warn')return warnDrill(V,asRule);
   const hs={hint:false};
   const fresh=!it('d:'+kind);let q=null,Qd;const pool=f=>Q.filter(f);
   if(kind==='ma'){q=pickFresh(Q);const v=rnd([0,1,2]);
@@ -736,6 +737,56 @@ function drill(V,kind,asRule){
       Qd.compare?el('div',{class:'sub'},[tx(`A: ${Qd.compare[0].t} ${Qd.compare[0].date} · B: ${Qd.compare[1].t} ${Qd.compare[1].date}`)]):q&&!Qd.noChart?el('div',{class:'sub'},[tx('실제 종목: '),el('span',{class:'tk',text:q.t}),tx(` · ${q.date}`)]):null,
       el('button',{class:'btn',type:'button',text:'다음',onclick:nextStep})]));
     box.querySelector('.res').scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+
+/* ---- 산 뒤 경고 신호 찾기: 돌파 뒤 열흘을 보고, 책의 경고 신호 중 보이는 걸 모두 고른다 ---- */
+function warnSignals(q,D){const B=q.bars,L=q.look,m20=sma(B,20),m50=q.ma[0],c0=B[L][3];
+  let up=0,dn=0,good=0,bad=0,streak=0,best=0,below20=false,brk50=false,heavyDown=false,maxG=0;
+  for(let i=L+1;i<=L+D;i++){const b=B[i],p=B[i-1],rg=b[1]-b[2]||1e-9,pos=(b[3]-b[2])/rg,va=avgVol(q,i);
+    if(b[3]>p[3])up++;else if(b[3]<p[3])dn++;
+    if(pos>=0.6)good++;else if(pos<=0.4)bad++;
+    streak=b[2]<p[2]?streak+1:0;best=Math.max(best,streak);
+    if(m20[i]&&b[3]<m20[i])below20=true;
+    if(m50[i]&&b[3]<m50[i]&&b[4]>1.3*va)brk50=true;
+    if(b[3]<p[3]&&b[4]>1.3*va)heavyDown=true;
+    maxG=Math.max(maxG,b[1]/c0-1)}
+  const last=B[L+D][3]/c0-1;
+  return[
+   {k:'vol',rule:'R41',t:'돌파 땐 거래량이 적고, 밀릴 땐 많다',on:q.bvol<1.2&&heavyDown,see:`돌파한 날 거래량은 평소의 ${q.bvol}배, 밀린 날 중 거래량이 1.3배 넘은 날이 ${heavyDown?'있어요':'없어요'}.`},
+   {k:'ll',rule:'R38',t:'저점이 3번 이상 연달아 낮아진다',on:best>=3,see:`저점이 연달아 낮아진 건 최대 ${best}번이에요.`},
+   {k:'dn',rule:'R20',t:'오른 날보다 내린 날이 많다',on:dn>up,see:`오른 날 ${up}일, 내린 날 ${dn}일이에요.`},
+   {k:'cl',rule:'R39',t:'좋은 종가보다 나쁜 종가가 많다',on:bad>good,see:`범위 위쪽 마감 ${good}일, 아래쪽 마감 ${bad}일이에요.`},
+   {k:'m20',rule:'R40',t:'20일선 아래에서 끝난 날이 있다',on:below20,see:below20?'약 한 달 평균(20일선)보다 낮게 마감한 날이 있어요.':'열흘 내내 20일선 위에서 마감했어요.'},
+   {k:'m50',rule:'R26',t:'큰 거래량으로 50일선 아래에서 끝났다',on:brk50,see:brk50?'거래량이 터지며 50일선 아래로 마감한 날이 있어요.':'그런 날은 없어요.'},
+   {k:'give',rule:'R23',t:'꽤 벌었던 걸 다 돌려줬다',on:maxG>=0.08&&last<=0.005,see:`가장 높을 땐 ${pct(maxG)}, 지금은 ${pct(last)}예요.`}]}
+function warnDrill(V,asRule){
+  const kind='warn',fresh=!it('d:'+kind),D=10;let q,sig;
+  for(let t=0;t<12;t++){q=pickFresh(BUYS.filter(x=>x.bars.length>x.look+D+2));sig=warnSignals(q,D);const n=sig.filter(x=>x.on).length;if(n>=1&&n<=4||t>8)break}
+  const cvId='cv'+Math.random().toString(36).slice(2,7),m20=sma(q.bars,20),base={end:q.look+D,anchor:q.look,before:50,pad:4,entry:true,pivot:true};
+  const paint=()=>requestAnimationFrame(()=>{draw($(cvId),q,base);const cv=$(cvId),m=cv&&cv._m;if(!m||!m.x)return});
+  V.append(el('div',{class:'kicker',text:`${DRILL_NAME[kind]} · ${fresh?'처음':'복습'}`}));
+  V.append(chartCard(cvId,'세모가 산 날, 노란 점선이 문턱이에요'));
+  const pick=new Set(),hs={hint:false};
+  const opts=el('div',{class:'opts multi'},[...sig.map(g=>el('button',{type:'button','aria-pressed':'false','data-k':g.k,onclick:e=>{const b=e.currentTarget;if(done)return;none.setAttribute('aria-pressed','false');pick.delete('none');b.getAttribute('aria-pressed')==='true'?(pick.delete(g.k),b.setAttribute('aria-pressed','false')):(pick.add(g.k),b.setAttribute('aria-pressed','true'))}},[tx(g.t)]))]);
+  const none=el('button',{type:'button','aria-pressed':'false',onclick:()=>{if(done)return;pick.clear();opts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));none.setAttribute('aria-pressed','true');pick.add('none')}},[tx('하나도 안 보여요')]);opts.append(none);
+  let done=false;
+  const box=el('div',{class:'card'},[el('h2',{text:'산 뒤 열흘이 지났어요. 보이는 경고를 모두 골라요.'}),lookEl('산 날(세모) 오른쪽 10개 봉만 봐요. 저점이 계속 낮아지는지, 봉이 그날 아래쪽에서 끝나는지, 거래량이 밀릴 때 큰지 봐요.','d:'+kind,hs),opts,
+    el('button',{class:'btn',type:'button',style:'margin-top:14px',text:'다 골랐어요',onclick:grade})]);
+  V.append(box);paint();
+  function grade(e){if(done)return;if(!pick.size){e.currentTarget.textContent='하나 이상 골라요 (없으면 "하나도 안 보여요")';return}done=true;e.currentTarget.remove();
+    const on=sig.filter(g=>g.on),miss=sig.filter(g=>g.on!==pick.has(g.k)),ok=!miss.length,meh=miss.length===1;buzz(ok||meh);
+    opts.querySelectorAll('button[data-k]').forEach(b=>{const g=sig.find(x=>x.k===b.dataset.k);b.disabled=true;b.classList.add(g.on?'right':pick.has(g.k)?'wrong':'quiet')});none.disabled=true;if(!on.length)none.classList.add('right');else if(pick.has('none'))none.classList.add('wrong');
+    schedule(asRule||'d:'+kind,ok?(hs.hint?1:2):meh?1:0,true);miss.forEach(g=>{if(it(g.rule))schedule(g.rule,0,true)});
+    S.n++;if(ok||meh)S.ok++;logQ(1,ok||meh?1:0);hx(kind,ok||meh,hs.hint);(S.log||(S.log=[])).push({kind,rule:'R38',ok:ok||meh,meh});
+    if(!(ok||meh)){P.wrong=(P.wrong||[]).filter(w=>w.kind!==kind);P.wrong.push({kind,rule:'R38',d:today()});P.wrong=P.wrong.slice(-40)}save();
+    const n=on.length;
+    box.append(el('div',{class:'res'},[el('div',{class:'verdict '+(ok?'ok':meh?'meh':'bad')},[el('b',{text:ok?'다 맞혔어요':meh?'하나만 달라요, 거의 맞았어요':`${miss.length}개가 달라요, 같이 볼게요`})]),
+      el('div',{class:'fb'},sig.map(g=>el('div',{class:'sec'},[el('span',{text:g.on?'보임':'안 보임'}),el('span',{style:g.on!==pick.has(g.k)?'font-weight:600':'',text:g.t+'. '+g.see})]))),
+      el('div',{class:'rule'},[el('b',{text:'책에서 · '}),tx(n>=3?`경고가 ${n}개나 겹쳤어요. 책은 이럴 때 실수를 의심하고 작게 끊으라고 해요.`:n?`경고 ${n}개예요. 하나둘은 흔해요. 여러 개가 겹칠 때 실수를 의심해요.`:'경고가 없어요. 건강한 출발이에요.')]),
+      revealFuture(cvId,q,{...base,end:q.look+D}),
+      el('div',{class:'sub'},[tx('실제 종목: '),el('span',{class:'tk',text:q.t}),tx(` · ${q.date}`)]),
+      el('button',{class:'btn',type:'button',text:'다음',onclick:nextStep})]));
+    box.querySelector('.res').scrollIntoView({behavior:'smooth',block:'nearest'})}
 }
 
 /* ---- 차트 한 장 통째로: 보는 법 없이 실전 순서대로 판단 (시기 → 7가지 → 흔들림 → 오늘 → 손절) ---- */
@@ -1589,7 +1640,7 @@ function prac(){
   const pcd=practiceCard();
   const WR=(P.wrong||[]).filter(w=>DRILLS.includes(w.kind));const wrongBtn=WR.length?el('button',{type:'button',class:'btn ghost',text:`오답노트 ${WR.length}개 다시 풀기`,onclick:()=>{S={list:WR.slice(-10).map(w=>'d:'+w.kind),i:0,ok:0,n:0,retry:new Set(),free:true};step()}}):null;
 
-  const PICK={full:'stages',ma:'maorder',stage:'stages',which:'w52',vcp:'vcp',dry:'vcp',act:'pivot',stop:'stop',size:'size',ev:'rr',cut:'stop',compare:'pivot',pivotpick:'pivot',stopplace:'stop',follow:'updays',sellext:'climax',ma50brk:'ma50break',conscount:'vcp',tappivot:'pivot',accum:'vcp'};
+  const PICK={full:'stages',warn:'updays',ma:'maorder',stage:'stages',which:'w52',vcp:'vcp',dry:'vcp',act:'pivot',stop:'stop',size:'size',ev:'rr',cut:'stop',compare:'pivot',pivotpick:'pivot',stopplace:'stop',follow:'updays',sellext:'climax',ma50brk:'ma50break',conscount:'vcp',tappivot:'pivot',accum:'vcp'};
   const tiles=list=>{const L=el('div',{class:'tiles'});list.forEach(k=>{const c=it('d:'+k);L.append(el('button',{type:'button',class:'tile',onclick:()=>{const others=DRILLS.filter(x=>x!==k&&!(P.skipBasic&&BASIC.includes(x)));S={list:Array.from({length:10},(_,j)=>'d:'+(j%2===0?k:rnd(others))),i:0,ok:0,n:0,retry:new Set(),free:true};step()}},
     [pic(PICK[k]),el('span',{class:'st',text:c?(c.box>=3?'익힘 ✓':'연습 중'):'새로'}),el('b',{text:DRILL_NAME[k]}),el('span',{class:'sub',text:PRAC_DESC[k]})]))});return L};
   V.append(el('div',{class:'ptitle',text:'판단 연습'}),el('p',{class:'sub',style:'margin:-6px 4px 0',text:'하나를 고르면 그 연습과 다른 연습이 번갈아 10문제 나와요.'}),tiles(ADV));
@@ -1605,7 +1656,7 @@ function prac(){
     go('가상 계좌','게임머니로 오늘 가격에 사고팔아요',()=>{tab='paper';setTabs();paper($('view'))})])]);
   V.prepend(pcd);pcd.after(skillCard());pcd.nextSibling.after(quick);
 }
-const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',compare:'조건이 다 맞는 쪽 고르기',pivotpick:'A·B·C 선 중 진짜 문턱',stopplace:'수축 바닥·200일선·넉넉히 중',follow:'산 뒤 봉을 보고 출발 판단',sellext:'3주 급등, 일부 팔까 둘까',ma50brk:'수익 중 50일선 이탈',conscount:'바닥 안 흔들림 횟수',tappivot:'차트를 눌러 문턱 높이 찍기',accum:'오른 날 vs 내린 날 거래량',ma:'주가와 50·150·200일선의 위치, 200일선 기울기',stage:'지금이 바닥·오름·꼭대기·내림 중 어디인지',which:'추세 템플릿 7개 중 빠진 것 찾기 (1년 차트)',vcp:'바닥 다질 때 흔들림이 점점 작아졌나',dry:'최근 거래량이 줄었나(말랐나)',act:'산다 · 기다린다 · 쫓지 않는다',stop:'돌파 날 손절선 고르기',size:'계좌 대비 얼마나 살지 계산',ev:'이길 확률과 손익으로 남을지 계산',cut:'손절선에 닿았을 때 어떻게'};
+const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',warn:'돌파 뒤 열흘, 보이는 경고를 모두 고르기',compare:'조건이 다 맞는 쪽 고르기',pivotpick:'A·B·C 선 중 진짜 문턱',stopplace:'수축 바닥·200일선·넉넉히 중',follow:'산 뒤 봉을 보고 출발 판단',sellext:'3주 급등, 일부 팔까 둘까',ma50brk:'수익 중 50일선 이탈',conscount:'바닥 안 흔들림 횟수',tappivot:'차트를 눌러 문턱 높이 찍기',accum:'오른 날 vs 내린 날 거래량',ma:'주가와 50·150·200일선의 위치, 200일선 기울기',stage:'지금이 바닥·오름·꼭대기·내림 중 어디인지',which:'추세 템플릿 7개 중 빠진 것 찾기 (1년 차트)',vcp:'바닥 다질 때 흔들림이 점점 작아졌나',dry:'최근 거래량이 줄었나(말랐나)',act:'산다 · 기다린다 · 쫓지 않는다',stop:'돌파 날 손절선 고르기',size:'계좌 대비 얼마나 살지 계산',ev:'이길 확률과 손익으로 남을지 계산',cut:'손절선에 닿았을 때 어떻게'};
 $('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib);$('tPrac').addEventListener('click',prac);$('tMine').addEventListener('click',()=>mine($('view')));$('tWatch').addEventListener('click',()=>watch($('view')));$('tMkt').addEventListener('click',()=>market($('view')));
 // 옆으로 밀어서 탭 넘기기: 드래그하는 동안 화면이 손가락을 따라오고, 놓으면 넘어가거나 제자리로 돌아온다
 (()=>{const ORDER=['home','prac','mkt','watch','mine','lib'],GO={home:()=>home(),prac:()=>prac(),mkt:()=>market($('view')),watch:()=>watch($('view')),mine:()=>mine($('view')),lib:()=>lib()};
