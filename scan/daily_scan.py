@@ -234,3 +234,58 @@ F2['asof'] = out['asof']
 clean = lambda x: None if isinstance(x, float) and (np.isnan(x) or np.isinf(x)) else [clean(v) for v in x] if isinstance(x, list) else {k: clean(v) for k, v in x.items()} if isinstance(x, dict) else x
 json.dump(clean(F2), open(FP, 'w'), ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 print('fund2', len(F2['d']))
+
+# 7) 종목별 날짜 기록 (trend/hist.json): 스캔 후보 + 해기 목록(관심·내 주식) 종목의 하루 상태
+HP = os.path.join(HERE, '..', 'public', 'trend', 'hist.json')
+def chart_eval(s, d):
+    H, Lw, C, V = d['High'].values, d['Low'].values, d['Close'].values, d['Volume'].values
+    L = len(C) - 1; c = C[L]; cs = pd.Series(C)
+    m50, m150, m200 = [cs.rolling(n).mean().values for n in (50, 150, 200)]
+    tp = [c > m150[L] and c > m200[L], m150[L] > m200[L], m200[L] > m200[L - 22], m50[L] > m150[L] and m50[L] > m200[L],
+          c > m50[L], c >= 1.3 * Lw[L - 251:].min(), c >= 0.75 * H[L - 251:].max()]
+    n = int(sum(map(bool, tp)))
+    a0 = max(0, L - 250)
+    for i in range(a0, L - 2):
+        if H[i] > H[a0]: a0 = i
+    cons = []; lp = None
+    for t, i, p in zig(H, Lw, a0, L):
+        if t == 'P': lp = (i, p)
+        elif lp: cons.append((lp[0], i, 1 - p / lp[1])); lp = None
+    last = cons[-1] if cons else None
+    pivot = H[last[0]] if last else H[a0]; dist = c / pivot - 1
+    cross = -1
+    for i in range(L, max(a0, L - 25), -1):
+        if C[i] > pivot and C[i - 1] <= pivot: cross = i; break
+    bvr = 0.0 if cross < 0 else float(V[cross] / V[max(0, cross - 50):cross].mean())
+    stop = Lw[last[1]] if last else Lw[a0:].min(); risk = 1 - stop / max(c, pivot); rsr = RSR.get(s, 0)
+    if n < 5: st = '조건 깨짐'
+    elif dist > 0.05: st = '늦음'
+    elif n < 7: st = '기다림'
+    elif dist >= 0: st = '돌파' if (cross >= 0 and bvr >= 1.4 and rsr >= 70 and risk <= 0.10) else '돌파 확인 필요'
+    elif dist >= -0.03 and last and last[2] <= 0.12: st = '피벗 코앞'
+    else: st = '기다림'
+    return dict(d=str(d.index[-1].date()), st=st, n=n, rs=rsr, piv=round(float(pivot), 2), dist=round(float(dist), 3), px=round(float(c), 2),
+                vol=round(bvr, 2) if cross >= 0 else None)
+try: track = get('https://bigtwo.dltkdrndl92.workers.dev/api/track').get('tickers', [])
+except Exception as e: track = []; print('track fetch failed', e)
+want = sorted(set(track) | {p['s'] for p in P + N})
+miss_px = [s for s in want if s not in frames]
+if miss_px:
+    extra = dl(miss_px)
+    for s in miss_px:
+        try:
+            d = extra[s].dropna() if isinstance(extra.columns, pd.MultiIndex) else extra.dropna()
+            if len(d) >= 260: frames[s] = d
+        except Exception: pass
+try: HI = json.load(open(HP))
+except Exception: HI = {}
+for s in want:
+    if s not in frames: continue
+    try:
+        e = chart_eval(s, frames[s])
+        e['scan'] = 'pass' if any(p['s'] == s for p in P) else 'near' if any(p['s'] == s for p in N) else None
+        rows = [r for r in HI.get(s, []) if r['d'] != e['d']] + [e]
+        HI[s] = rows[-30:]
+    except Exception as ex: print('hist', s, ex)
+json.dump(HI, open(HP, 'w'), ensure_ascii=False, separators=(',', ':'))
+print('hist', len(HI), 'tracked', len(track))
