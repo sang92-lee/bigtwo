@@ -1522,15 +1522,18 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
   const stage=n===7?'2단계 상승':c<m200&&m200<=q.ma[2][L-22]?'4단계 하락':'옆으로·애매';
   const old=!h.trades||!h.trades.length||(Date.now()-new Date(h.trades[0][0]))/864e5>180;
   const diag=`${stage} · 템플릿 ${n}/7 · 고점 대비 ${pct(off)} · 50일선 ${c>m50?'위':'아래'} · 200일선 ${c>m200?'위':'아래'}`+(MKV0?` · 시장 ${MKV0.word}`:'')+(indOf(h.s)?` · ${indOf(h.s).txt}`:'');
-  const say=[];
-  if(/팔기/.test(a)&&/무너졌/.test(r.out[0][2]))say.push('희망은 전략이 아니야. 무너진 종목에 미련 두지 마.');
-  else if(a==='팔기')say.push('손절은 보험이야. 작게 잃어야 다음 기회에 크게 벌어.');
-  else if(/절반/.test(a))say.push('산 뒤 경고가 겹치면 내가 틀렸을 수 있어. 일부 덜어서 위험부터 줄여.');
-  else if(/추매|더 사기/.test(a)||(r.ns===undefined&&false))say.push('맞을 때 더 싣고, 틀린 종목엔 절대 물타지 마.');
-  else if(/손절선/.test(a))say.push('난 수익을 손실로 바꾸지 않아. 손절선은 올리기만 해.');
-  else say.push(n===7?'이기는 종목은 오래 들고 가. 할 일은 손절선 지키는 것뿐이야.':'추세가 애매해. 새로 사지 말고 손절선 안쪽에서만 지켜봐.');
-  if(old)say.push('예전에 산 값은 잊어. "오늘 이 가격에 새로 사겠냐"로만 판단해.');
-  if(MKV0&&MKV0.tone==='bad'&&!/팔기/.test(a))say.push('시장이 나빠. 추매는 절반만, 손절은 더 짧게.');
+  // 종목마다 그 종목 숫자로 말한다 (같은 격언 반복 금지)
+  const say=[],$=v=>(/\.K[SQ]$/.test(h.s)?Math.round(v).toLocaleString()+'원':'$'+(+v).toFixed(2)),g=c/h.cost-1,st=h.stop,keep=st?st/h.cost-1:null,I=indOf(h.s);
+  if(/무너졌/.test(r.out[0][2]))say.push(`고점 ${$(hi)}에서 ${pct(off)}, 템플릿 ${n}/7이야. 반등해서 50일선 ${$(m50)} 근처까지 오면 거기서 정리해.`);
+  else if(a==='팔기')say.push(`손절선 ${$(st)} 아래로 마감했어. 지금 손실 ${pct(g)}에서 끊으면 다음 종목으로 되찾을 수 있어.`);
+  else if(/절반/.test(a))say.push(`산 지 얼마 안 돼서 경고가 겹쳤어. 절반 팔면 손절에 걸려도 잃는 돈이 반으로 줄어.`);
+  else if(/추매|더 사기/.test(a))say.push(`첫 매수가 ${pct(g)} 수익 중이라 더 실을 자격이 있어. 추가분은 새 박스 바닥 아래에서 바로 끊어.`);
+  else if(/손절선/.test(a)&&keep!=null)say.push(keep>=0?`수익 ${pct(g)} 중 ${pct(keep)}는 이제 확보야. ${$(st)} 아래로 마감하는 날 끝내.`:`손절선을 ${$(st)}로 올려서 최대 손실이 ${pct(keep)}로 줄었어.`);
+  else if(n===7)say.push(`고점까지 ${pct(off)}. 신고가를 넘고 다시 쉬면서 새 박스가 생길 때가 다음 할 일이야.`);
+  else say.push(`템플릿 ${n}/7로 추세가 덜 갖춰졌어. ${st?`${$(st)} 위에 있는 동안만`:'손절선을 정하고 그 위에서만'} 들고 있어.`);
+  if(old)say.push(`평단 ${$(h.cost)}는 잊어. 오늘 ${$(c)}에 새로 산다면? `+(n===7?'템플릿 7/7이니 들고 있어도 돼.':`템플릿 ${n}/7이면 새로 안 사. 그럼 들고 있을 이유도 약해.`));
+  if(I&&!I.top)say.push(`업종(${I.i})이 ${I.gn}개 중 ${I.gr}위라 약해. 큰 상승은 주도 업종에서 나와.`);
+  if(MKV0&&MKV0.tone==='bad'&&/추매|더 사기|들고/.test(a+say.join('')))say.push(`시장 날씨가 나쁨이라 추매하더라도 평소 절반만.`);
   return [el('p',{class:'diag',text:diag}),el('div',{class:'say'},say.map(t=>el('p',{text:'“'+t+'”'})))]}
 function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ',''),t=r.out[0][0],m50=q.ma[0][q.look],C=[];
   const now=a.startsWith('손절선 올렸')?`손절선 $${h.stop}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?(/무너졌/.test(r.out[0][2])?'정리해 (반등 때 매도)':'전량 매도해'):a==='절반 팔기'?'절반 매도해':a;
