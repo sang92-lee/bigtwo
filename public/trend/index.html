@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f4f6"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"></head><body><title>추세 감별사</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#f2f2f7"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"></head><body><title>추세 감별사</title>
 <script>document.documentElement.setAttribute('data-theme','light')</script>
 <meta name="color-scheme" content="only light">
 <style>:root,:root[data-theme="light"]{color-scheme:only light}</style>
@@ -58,7 +58,7 @@ canvas{display:block;width:100%;height:auto}
 .opts.one button{text-align:left;padding-left:44px}
 .opts.one button::before{counter-increment:o;content:counter(o,upper-alpha);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:7px;background:var(--chip);font-size:12px;display:grid;place-items:center;font-family:var(--num);color:var(--muted)}
 .opts button small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
-.opts button:hover:not(:disabled){border-color:var(--ink)}
+
 .opts button:disabled{cursor:default}
 .opts button.right{border-color:var(--up);background:var(--ok-bg)}.opts button.wrong{border-color:var(--down);background:var(--bad-bg)}.opts button.okay{border-color:var(--hl);background:var(--meh-bg)}
 .opts button.right::after,.opts button.wrong::after{content:"✓";position:absolute;right:-7px;top:-7px;width:20px;height:20px;border-radius:50%;background:var(--up);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
@@ -167,7 +167,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.025em;margin:0 0 4px}
 .opts button+button{box-shadow:inset 0 .5px 0 var(--line)}
 .opts.one button::before{display:none}
 .opts button small{display:inline;margin:0 0 0 6px;font-size:13px}
-.opts button:hover:not(:disabled){background:rgba(0,0,0,.03)}.opts button:active:not(:disabled){background:rgba(0,0,0,.06)}
+.opts button:active:not(:disabled){background:rgba(0,0,0,.06)}
 .opts button.right,.opts button.wrong,.opts button.okay{border:0;font-weight:600}
 .opts button.right{background:var(--ok-bg)}.opts button.wrong{background:var(--bad-bg)}.opts button.okay{background:var(--meh-bg)}
 .opts button.right::after,.opts button.wrong::after{right:16px;top:50%;transform:translateY(-50%);width:auto;height:auto;background:none!important;font-size:17px;font-weight:600;color:var(--up)}
@@ -229,7 +229,9 @@ input::placeholder{color:#a1a1a6}
 /* apple-design: 누르는 순간 반응, 크기별 자간, 투명도 줄이기 존중 */
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button,summary,.tile,.rowi,.rli{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-body{overscroll-behavior-y:none}
+html,body{overscroll-behavior-y:none}
+@media (hover:hover) and (pointer:fine){.opts button:hover:not(:disabled){background:rgba(0,0,0,.03)}.rli:hover,.rowi:hover{background:rgba(0,0,0,.025)}}
+input,textarea,select{font-size:max(16px,1em)}
 .btn{transition:transform 100ms ease-out,filter 100ms ease-out}.btn:active{transform:scale(.97);filter:brightness(.94)}
 .tile{transition:transform 100ms ease-out}.tile:active{transform:scale(.97)}
 .rli,.rowi,.opts button,.lib summary{transition:background-color 120ms ease-out}
