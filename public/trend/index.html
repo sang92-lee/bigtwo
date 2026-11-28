@@ -914,8 +914,9 @@ function watchCheck(h,q,spy,F){
   const rsd=spy?rsScore(q)-rsScore(spy):null;
   const pv=`피벗 $${pivot.toFixed(2)}`+(h.pivot?' (내가 정한 값)':' (마지막 조임의 고점)');
   // ---- 필수: one ✗ and the book says no ----
-  must.push([n===7&&(rsd==null||rsd>0)?'ok':n>=5?'meh':'bad','1. 추세 템플릿 + 상대강도',`템플릿 ${n}/7`+(n<7?` · 빠진 것: ${q.tp.map((v,k)=>v?null:TPn[k]).filter(Boolean).slice(0,3).join(', ')}`:'')+
-    (rsd==null?'':`\n1년 가중 수익률이 S&P500보다 ${rsd>=0?'+':''}${Math.round(rsd*1000)/10}%p `+(rsd>0?'(시장보다 강함)':'(시장보다 약함)'))]);
+  const RR=F&&F.rs?F.rs[q.s]??(F.rs&&Object.keys(F.rs).length?0:null):null,rsOk=RR!=null?RR>=70:(rsd==null||rsd>0);
+  must.push([n===7&&rsOk?'ok':n>=5?'meh':'bad','1. 추세 템플릿 + 상대강도(RS 70↑)',`템플릿 ${n}/7`+(n<7?` · 빠진 것: ${q.tp.map((v,k)=>v?null:TPn[k]).filter(Boolean).slice(0,3).join(', ')}`:'')+
+    (RR!=null?`\nRS 순위 ${RR<50?'50 미만':RR} (미국 약 2,800종목 중, 책 기준 70 이상)`:rsd==null?'':`\n1년 가중 수익률이 S&P500보다 ${rsd>=0?'+':''}${Math.round(rsd*1000)/10}%p `+(rsd>0?'(시장보다 강함)':'(시장보다 약함)')+' · RS 순위는 다음 스캔 뒤에 나와요')]);
   must.push([dist>=0?'ok':'meh','2. 피벗을 실제로 넘었나',dist>=0?`${pv} 위에 있어요.`+(since!=null?` (${since}일 전 돌파)`:''):`아직 ${pv} 아래, ${pp(-dist)} 남았어요.\n넘을 것 같아서 미리 사는 게 아니라, 넘는 걸 보고 사요.`]);
   must.push([since!=null&&bvr>=1.4?'ok':since!=null?'bad':'meh','3. 넘는 날 거래량',since!=null?`돌파한 날 거래량이 평소(50일 평균)의 ${Math.round(bvr*100)}%`+(bvr>=1.4?'. 큰돈이 들어온 흔적이에요.':'. 책 기준(1.4~1.5배)보다 약해요.'):'아직 돌파 전이에요. 넘는 날 평소의 1.4배 이상인지 봐요.']);
   must.push([dist<0?'meh':dist<=0.05?'ok':'bad','4. 피벗에서 5% 안',dist<0?'돌파 전이라 아직 해당 없어요.':dist<=0.05?`피벗 위 ${pp(dist)}, 5% 안이에요.`:`피벗에서 이미 ${pp(dist)} 벌어졌어요. 책은 쫓지 않아요.`]);

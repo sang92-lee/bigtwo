@@ -70,6 +70,12 @@ def zig(H, Lw, s, e, th=0.05):
     if mode == 'down': pts.append(('T', ei, ep))
     return pts
 
+# 상대강도 순위(RS 1~99): 전체 종목 안에서 가중 수익률 순위 (책: 70 이상)
+RSS = {}
+for s_, d_ in frames.items():
+    try: RSS[s_] = rs(d_['Close'].values)
+    except Exception: pass
+_ord = sorted(RSS, key=lambda k: RSS[k]); RSR = {k: int(round(i / max(1, len(_ord) - 1) * 98 + 1)) for i, k in enumerate(_ord)}
 # 3) 필수 1~5 (차트) — 관심 탭 watchCheck 와 같은 규칙
 res = []
 BR = dict(n=0, a50=0, a200=0, t7=0, nh=0, nl=0)
@@ -84,7 +90,7 @@ for s, d in frames.items():
         BR['n'] += 1; BR['a50'] += int(c > m50[L]); BR['a200'] += int(c > m200[L]); BR['t7'] += int(n == 7)
         BR['nh'] += int(H[L] >= H[L - 251:L].max()); BR['nl'] += int(Lw[L] <= Lw[L - 251:L].min())
         if n < 7: continue
-        rsd = rs(C) - SRS
+        rsd = rs(C) - SRS; rsr = RSR.get(s, 0)
         a0 = max(0, L - 250)
         for i in range(a0, L - 2):
             if H[i] > H[a0]: a0 = i
@@ -101,9 +107,9 @@ for s, d in frames.items():
             if C[i] > pivot and C[i - 1] <= pivot: cross = i; break
         since = None if cross < 0 else L - cross; bvr = 0.0 if cross < 0 else float(V[cross] / av(cross))
         stop = Lw[last[1]]; risk = 1 - stop / max(c, pivot)
-        m = [rsd > 0, dist >= 0, since is not None and bvr >= 1.4, 0 <= dist <= 0.05, risk <= 0.10]
+        m = [rsr >= 70, dist >= 0, since is not None and bvr >= 1.4, 0 <= dist <= 0.05, risk <= 0.10]
         if sum(m) < 4: continue
-        res.append(dict(s=s, ok=int(sum(m)), m=[bool(x) for x in m], rsd=round(float(rsd), 3), dist=round(float(dist), 3), since=since, bvr=round(bvr, 2),
+        res.append(dict(s=s, ok=int(sum(m)), m=[bool(x) for x in m], rsd=round(float(rsd), 3), rsr=rsr, dist=round(float(dist), 3), since=since, bvr=round(bvr, 2),
                         risk=round(float(risk), 3), pivot=round(float(pivot), 2), stop=round(float(stop), 2), cons=[round(float(x[2]), 3) for x in cons],
                         price=round(float(c), 2), asof=str(d.index[-1].date())))
     except Exception as e:
@@ -148,14 +154,14 @@ def eps_note(s):
     except Exception: return '', False
 
 res.sort(key=lambda x: (-x['ok'], x['risk']))
-names = ['템플릿·상대강도', '피벗 돌파', '돌파 거래량', '피벗 5% 안', '손절 10% 안']
+names = ['템플릿·RS 70↑', '피벗 돌파', '돌파 거래량', '피벗 5% 안', '손절 10% 안']
 today = datetime.date.fromisoformat(res[0]['asof']) if res else datetime.date.today()
 P, N = [], []
 FI = {}
 for x in res[:60]:
     ed, est = earn_date(x['s'])
     soon = ed is not None and 0 <= (datetime.date.fromisoformat(ed) - today).days <= 14
-    try: FI[x['s']] = f = fund_info(x['s'])
+    try: FI[x['s']] = f = fund_info(x['s']); f['rs'] = x['rsr']
     except Exception: f = None
     ys = [v for v in (f or {}).get('eps', []) if v is not None]; e7 = ys[-1] if ys else None
     rv = (f or {}).get('rev', []); r7 = rv[-1] if rv else None
@@ -165,7 +171,7 @@ for x in res[:60]:
     miss = [n for n, v in zip(names, x['m']) if not v] + (['실적 발표 코앞'] if soon else []) + (['실적 발표일 확인 필요'] if ed is None else []) \
         + ([] if fund_ok else ['실적(EPS +20%·매출 +10%)'])
     why = (f"[{today.strftime('%m/%d')} 스캔] " + ('필수 7개 통과' if not miss else '빠진 것: ' + ', '.join(miss)) +
-           f". 피벗 ${x['pivot']}, 손절 {x['risk'] * 100:.1f}%" + (f", 거래량 {x['bvr']}배" if x['since'] is not None else '') +
+           f". RS {x['rsr']}, 피벗 ${x['pivot']}, 손절 {x['risk'] * 100:.1f}%" + (f", 거래량 {x['bvr']}배" if x['since'] is not None else '') +
            (f". EPS {eps}" + (' (가속)' if acc else '') if eps else '') + (f", 매출 {r7 * 100:+.0f}%" if r7 is not None else ''))
     item = dict(s=x['s'], why=why, acc=bool(acc), earn=ed, earnEst=bool(est), fund=bool(fund_ok))
     if not miss: P.append(item)
@@ -223,6 +229,7 @@ FP = os.path.join(HERE, '..', 'public', 'trend', 'fund2.json')
 try: F2 = json.load(open(FP))
 except Exception: F2 = dict(asof='', d={})
 for k, v in FI.items(): F2['d'][k] = v
+F2['rs'] = {k: v for k, v in RSR.items() if v >= 50}
 F2['asof'] = out['asof']
 clean = lambda x: None if isinstance(x, float) and (np.isnan(x) or np.isinf(x)) else [clean(v) for v in x] if isinstance(x, list) else {k: clean(v) for k, v in x.items()} if isinstance(x, dict) else x
 json.dump(clean(F2), open(FP, 'w'), ensure_ascii=False, separators=(',', ':'), allow_nan=False)
