@@ -966,7 +966,7 @@ const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 �
 async function watch(V){
   tab='watch';setTabs();header();V.replaceChildren(el('div',{class:'sub',text:'불러오는 중…'}));await syncPull();const M=loadW();V.replaceChildren();
   V.append(el('div',{class:'kicker',text:'관심 종목 · 지금 타점인지 점검'}));
-  V.append(el('p',{class:'sub',text:'필수 7개(차트 6 + 실적 1)가 다 ✓여야 책 기준 타점이에요. 줄을 누르면 차트와 체크리스트가 열려요.\n오늘 종가 기준 점검표이고, 매매 지시가 아니에요. 기록은 이 기기에만 저장돼요.'}));
+  V.append(el('p',{class:'sub',text:'필수 7개(차트 6 + 실적 1)가 다 ✓여야 책 기준 타점이에요. 줄을 누르면 차트와 체크리스트가 열려요.\n오늘 종가 기준 점검표이고, 매매 지시가 아니에요. 기기 연결을 하면 목록이 서버에도 저장돼요.'}));
   {const mb=el('button',{type:'button',class:'rowi',style:'background:var(--card);border:1px solid var(--line);border-radius:14px',onclick:()=>market($('view'))},[el('span',{class:'tk',text:'시장'}),el('span',{class:'sub',text:'불러오는 중…'}),el('span'),el('span',{class:'mini',text:''}),el('span',{class:'car',text:'›'})]);V.append(mb);
    loadMkt().then(M=>{const v=mktVerdict(M);mb.replaceChildren(el('b',{style:'font-size:16px;white-space:nowrap',text:'시장 날씨'}),el('span'),el('span',{class:'chip '+v.tone,text:v.word}),el('span',{class:'mini',text:v.act}),el('span',{class:'car',text:'›'}))}).catch(()=>mb.remove())}
   const f={s:el('input',{type:'text',placeholder:'종목 (예: ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
@@ -1040,7 +1040,7 @@ const inputStyle='font:inherit;padding:10px;border:1px solid var(--line);border-
 async function mine(V){
   tab='mine';setTabs();header();V.replaceChildren(el('div',{class:'sub',text:'불러오는 중…'}));await syncPull();const M=loadMine();V.replaceChildren();
   V.append(el('div',{class:'kicker',text:'내 주식 코칭 · 미너비니 규칙으로 점검'}));
-  V.append(el('p',{class:'sub',text:'실제로 가진 주식을 책 규칙에 비춰 봐요. 줄을 누르면 차트와 점검표가 열려요.\n매매 지시가 아니라 점검표이고, 기록은 이 기기에만 저장돼요.'}));
+  V.append(el('p',{class:'sub',text:'실제로 가진 주식을 책 규칙에 비춰 봐요. 줄을 누르면 차트와 점검표가 열려요.\n매매 지시가 아니라 점검표예요. 기기 연결을 하면 목록이 서버에도 저장돼요.'}));
   const f={s:el('input',{type:'text',placeholder:'종목 (예: MRVL)','aria-label':'종목'}),cost:el('input',{type:'number',step:'0.01',placeholder:'평균 단가 $','aria-label':'평균 단가'}),stop:el('input',{type:'number',step:'0.01',placeholder:'내 손절선 $ (없으면 비워요)','aria-label':'손절선'})};
   Object.values(f).forEach(i=>i.setAttribute('style',inputStyle));
   const msg=el('div',{class:'sub'});
@@ -1200,7 +1200,7 @@ async function syncConnect(k){
 }
 function syncCard(redraw){
   const k=syncCode(),inp=el('input',{type:'text',placeholder:'나만 아는 코드 (6자 이상, 예: haegi-minervini)','aria-label':'동기화 코드',style:inputStyle,autocomplete:'off'}),msg=el('div',{class:'sub'});
-  const d=el('details',{class:'card addbox'},[el('summary',{text:k?`📱 기기 연결됨 · ${k.slice(0,2)}${'●'.repeat(4)}`:'📱 기기 연결 (앱·크롬 같은 목록)'}),el('div',{style:'display:grid;gap:8px;margin-top:10px'},k?[
+  const d=el('details',{class:'card addbox'},[el('summary',{text:k?`기기 연결됨 · ${k.slice(0,2)}${'●'.repeat(4)}`:'기기 연결 (앱·크롬 같은 목록)'}),el('div',{style:'display:grid;gap:8px;margin-top:10px'},k?[
       el('p',{class:'sub',style:'margin:0',text:'관심·내 주식 목록이 서버에 저장돼요. 다른 기기에서 같은 코드를 넣으면 같은 목록이 보여요.\n매일 아침 스캔이 이 목록의 종목도 날짜별로 기록해요.'+(syncMsg?`\n${syncMsg}`:'')}),
       el('button',{class:'btn ghost',type:'button',text:'연결 끊기 (이 기기만)',onclick:()=>{localStorage.removeItem(SKEY);localStorage.removeItem(STS);redraw()}})]:[
       el('p',{class:'sub',style:'margin:0',text:'코드를 정해서 넣으면 이 기기 목록이 서버에 저장돼요.\n앱과 크롬에 같은 코드를 넣으면 목록이 합쳐져요.\n코드가 열쇠라서 남이 모를 코드로 정해요. 비밀번호와 같은 걸 쓰지는 마세요.'}),inp,
