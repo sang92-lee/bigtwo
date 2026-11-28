@@ -106,7 +106,22 @@ for s, d in frames.items():
         pass
 print('candidates', len(res))
 
-# 4) 필수 6 (실적 발표일) + 실적 가속은 후보만 확인
+def fund_info(s):
+    t = yf.Ticker(s)
+    ed = t.get_earnings_dates(limit=16).sort_index(); past = ed[ed['Reported EPS'].notna()]
+    e = list(past['Reported EPS'].values.astype(float))
+    yoy = [None if e[k - 4] <= 0 or np.isnan(e[k - 4]) or np.isnan(e[k]) else round(e[k] / e[k - 4] - 1, 3) for k in range(max(4, len(e) - 4), len(e))]
+    row = lambda df, n: [float(x) for x in df.loc[n].values] if n in df.index else []
+    q = t.quarterly_income_stmt; rev = row(q, 'Total Revenue'); op = row(q, 'Operating Income')
+    ry = [round(rev[i] / rev[i + 4] - 1, 3) for i in range(len(rev) - 4) if rev[i + 4] and not np.isnan(rev[i]) and not np.isnan(rev[i + 4])][::-1]
+    qm = [round(o / r, 3) for r, o in zip(rev[:4], op[:4]) if r and not np.isnan(r) and not np.isnan(o)][::-1]
+    a = t.income_stmt; ar = row(a, 'Total Revenue'); ao = row(a, 'Operating Income')
+    am = [round(o / r, 3) for r, o in zip(ar, ao) if r and not np.isnan(r) and not np.isnan(o)][:4][::-1]
+    ag = [round(ar[i] / ar[i + 1] - 1, 3) for i in range(min(3, len(ar) - 1)) if ar[i + 1] and not np.isnan(ar[i]) and not np.isnan(ar[i + 1])][::-1]
+    info = t.info or {}
+    return dict(eps=yoy, rev=ry, qm=qm, am=am, ag=ag, ind=info.get('industry', ''), sec=info.get('sector', ''))
+
+# 4) 필수 6 (실적 발표일) + 필수 7 (이익·매출 증가) 은 후보만 확인
 def earn_date(s):
     try:
         t = get(f'https://api.nasdaq.com/api/analyst/{s}/earnings-date')['data']['reportText'] or ''
@@ -132,17 +147,25 @@ res.sort(key=lambda x: (-x['ok'], x['risk']))
 names = ['템플릿·상대강도', '피벗 돌파', '돌파 거래량', '피벗 5% 안', '손절 10% 안']
 today = datetime.date.fromisoformat(res[0]['asof']) if res else datetime.date.today()
 P, N = [], []
-for x in res[:40]:
+FI = {}
+for x in res[:60]:
     ed, est = earn_date(x['s'])
     soon = ed is not None and 0 <= (datetime.date.fromisoformat(ed) - today).days <= 14
-    eps, acc = eps_note(x['s']) if (x['ok'] == 5 or len(N) < 12) else ('', False)
-    miss = [n for n, v in zip(names, x['m']) if not v] + (['실적 발표 코앞'] if soon else []) + (['실적 발표일 확인 필요'] if ed is None else [])
-    why = (f"[{today.strftime('%m/%d')} 스캔] " + ('필수 6개 통과' if not miss else '빠진 것: ' + ', '.join(miss)) +
+    try: FI[x['s']] = f = fund_info(x['s'])
+    except Exception: f = None
+    ys = [v for v in (f or {}).get('eps', []) if v is not None]; e7 = ys[-1] if ys else None
+    rv = (f or {}).get('rev', []); r7 = rv[-1] if rv else None
+    fund_ok = e7 is not None and r7 is not None and e7 >= 0.2 and r7 >= 0.1
+    acc = len(ys) >= 2 and ys[-1] >= 0.25 and ys[-1] > ys[-2]
+    eps = ' → '.join('적자기준' if v is None else f'{v * 100:+.0f}%' for v in (f or {}).get('eps', []))
+    miss = [n for n, v in zip(names, x['m']) if not v] + (['실적 발표 코앞'] if soon else []) + (['실적 발표일 확인 필요'] if ed is None else []) \
+        + ([] if fund_ok else ['실적(EPS +20%·매출 +10%)'])
+    why = (f"[{today.strftime('%m/%d')} 스캔] " + ('필수 7개 통과' if not miss else '빠진 것: ' + ', '.join(miss)) +
            f". 피벗 ${x['pivot']}, 손절 {x['risk'] * 100:.1f}%" + (f", 거래량 {x['bvr']}배" if x['since'] is not None else '') +
-           (f". EPS {eps}" + (' (가속)' if acc else '') if eps else ''))
-    item = dict(s=x['s'], why=why, acc=acc, earn=ed, earnEst=est)
+           (f". EPS {eps}" + (' (가속)' if acc else '') if eps else '') + (f", 매출 {r7 * 100:+.0f}%" if r7 is not None else ''))
+    item = dict(s=x['s'], why=why, acc=acc, earn=ed, earnEst=est, fund=fund_ok)
     if not miss: P.append(item)
-    elif len(N) < 12: N.append(item)
+    elif len(miss) == 1 and len(N) < 12: N.append(item)
     time.sleep(0.3)
 
 out = dict(asof=today.isoformat(), n=len(frames), pass_=P, near=N, made=datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC'))
@@ -193,25 +216,9 @@ print('market', mk['breadth'], [x['name'] for x in sect[:3]])
 
 # 6) 스캔 종목 실적 자료를 fund2.json 에 채워 넣기 (관심 탭 가산점: 실적 가속·매출·이익률)
 FP = os.path.join(HERE, '..', 'public', 'trend', 'fund2.json')
-def fund_info(s):
-    t = yf.Ticker(s)
-    ed = t.get_earnings_dates(limit=16).sort_index(); past = ed[ed['Reported EPS'].notna()]
-    e = list(past['Reported EPS'].values.astype(float))
-    yoy = [None if e[k - 4] <= 0 or np.isnan(e[k - 4]) or np.isnan(e[k]) else round(e[k] / e[k - 4] - 1, 3) for k in range(max(4, len(e) - 4), len(e))]
-    row = lambda df, n: [float(x) for x in df.loc[n].values] if n in df.index else []
-    q = t.quarterly_income_stmt; rev = row(q, 'Total Revenue'); op = row(q, 'Operating Income')
-    ry = [round(rev[i] / rev[i + 4] - 1, 3) for i in range(len(rev) - 4) if rev[i + 4] and not np.isnan(rev[i]) and not np.isnan(rev[i + 4])][::-1]
-    qm = [round(o / r, 3) for r, o in zip(rev[:4], op[:4]) if r and not np.isnan(r) and not np.isnan(o)][::-1]
-    a = t.income_stmt; ar = row(a, 'Total Revenue'); ao = row(a, 'Operating Income')
-    am = [round(o / r, 3) for r, o in zip(ar, ao) if r and not np.isnan(r) and not np.isnan(o)][:4][::-1]
-    ag = [round(ar[i] / ar[i + 1] - 1, 3) for i in range(min(3, len(ar) - 1)) if ar[i + 1] and not np.isnan(ar[i]) and not np.isnan(ar[i + 1])][::-1]
-    info = t.info or {}
-    return dict(eps=yoy, rev=ry, qm=qm, am=am, ag=ag, ind=info.get('industry', ''), sec=info.get('sector', ''))
 try: F2 = json.load(open(FP))
 except Exception: F2 = dict(asof='', d={})
-for it in P + N:
-    try: F2['d'][it['s']] = fund_info(it['s'])
-    except Exception as e: print('fund', it['s'], e)
+for k, v in FI.items(): F2['d'][k] = v
 F2['asof'] = out['asof']
 clean = lambda x: None if isinstance(x, float) and (np.isnan(x) or np.isinf(x)) else [clean(v) for v in x] if isinstance(x, list) else {k: clean(v) for k, v in x.items()} if isinstance(x, dict) else x
 json.dump(clean(F2), open(FP, 'w'), ensure_ascii=False, separators=(',', ':'), allow_nan=False)

@@ -83,7 +83,7 @@ canvas{display:block;width:100%;height:auto}
 .lib summary .st{margin-left:auto;font-size:12px;color:var(--muted);font-weight:400;white-space:nowrap}
 .lib .cat{font-size:12px;font-weight:700;color:var(--brand);margin:12px 0 2px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tiles+.btn{margin-top:14px}.btn+details.card,.btn+.btn{margin-top:10px}details>summary::marker{color:var(--muted)}.kicker+.tiles{margin-top:6px}
+.tiles+.btn{margin-top:14px}.btn+details.card,.btn+.btn{margin-top:10px}.row>.btn+.btn{margin-top:0}details>summary::marker{color:var(--muted)}.kicker+.tiles{margin-top:6px}
 .tile{display:grid;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;box-shadow:var(--shadow)}
 .tile svg{background:var(--bg);border-radius:10px;height:74px}
 .tile b{font-size:14px;line-height:1.35}
@@ -921,6 +921,8 @@ function watchCheck(h,q,spy,F){
   must.push([dist<0?'meh':dist<=0.05?'ok':'bad','4. 피벗에서 5% 안',dist<0?'돌파 전이라 아직 해당 없어요.':dist<=0.05?`피벗 위 ${pp(dist)}, 5% 안이에요.`:`피벗에서 이미 ${pp(dist)} 벌어졌어요. 책은 쫓지 않아요.`]);
   must.push([risk<=0.08?'ok':risk<=0.1?'meh':'bad','5. 손절선 10% 안',`손절 후보 $${stop.toFixed(2)} (마지막 흔들림의 저점)\n피벗에서 사면 -${pp(risk)}`+(risk<=0.08?', 책이 좋아하는 7~8% 안이에요.':risk<=0.1?', 10% 안이지만 넓은 편이에요.':'. 박스가 더 조여지길 기다리는 게 책 방식이에요.')]);
   must.push([ed==null?'meh':ed>=0&&ed<=14?'bad':'ok','6. 실적 발표가 코앞이 아님',ed==null?'다음 발표일을 못 찾았어요. 회사 공지에서 확인해 넣어두세요.':ed<0?`최근 발표(${ER}) 뒤예요.`:ed<=14?`${ed}일 뒤(${ER}${etag}) 발표예요. 책은 발표 직전엔 새로 사지 않아요.`:`${ed}일 뒤(${ER}${etag})라 여유가 있어요.`]);
+  {const f7=F&&F.d&&F.d[q.s],e7=f7?(f7.eps||[]).filter(x=>x!=null).slice(-1)[0]:null,r7=f7?(f7.rev||[]).slice(-1)[0]:null,fm=x=>(x>=0?'+':'')+Math.round(x*100)+'%',ok7=e7!=null&&r7!=null&&e7>=0.2&&r7>=0.1;
+   must.push([e7==null||r7==null?'meh':ok7?'ok':'bad','7. 이익·매출이 늘고 있나',e7==null||r7==null?'아직 실적 자료가 없어요. 회사 실적 발표에서 EPS·매출 증가율을 직접 확인해요.':`최근 분기 EPS ${fm(e7)}, 매출 ${fm(r7)}`+(ok7?' · 책 기준(EPS +20%↑, 매출 +10%↑)을 넘어요.':'\n책 기준(EPS +20%↑, 매출 +10%↑)에 못 미쳐요. SEPA는 차트만 좋은 종목은 거르고, 실적이 받쳐주는 종목만 남겨요.')])}
   // ---- 가산점: the more, the better ----
   if(!C.length)bonus.push(['meh','박스','최근 고점에서 5% 넘게 흔들린 적이 없어요. 쉬어가는 박스가 생길 때까지 기다리는 자리예요.']);
   else{
@@ -947,14 +949,14 @@ function watchCheck(h,q,spy,F){
   const okM=must.filter(x=>x[0]==='ok').length,cntB=bonus.filter(x=>x[0]!=='info'),okB=cntB.filter(x=>x[0]==='ok').length;
   let st,tone;
   if(n<5){st='조건 깨짐';tone='bad'}
-  else if(okM===6){st='필수 다 맞음';tone='ok'}
+  else if(okM===7){st='필수 다 맞음';tone='ok'}
   else if(dist>0.05){st='늦음';tone='bad'}
   else if(n<7){st='기다림';tone='meh'}
   else if(dist>=0){st='돌파 확인 필요';tone='meh'}
   else if(dist>=-0.03&&last&&last[2]<=0.12){st='피벗 코앞';tone='meh'}
   else{st='기다림';tone='meh'}
   if(st==='필수 다 맞음'&&ed!=null&&ed>=0&&ed<=14){st='발표 대기';tone='meh'}
-  const word={'필수 다 맞음':'책의 필수 조건이 다 맞는 자리예요. 가산점을 보고, 사고팔지는 해기가 정해요.','돌파 확인 필요':'피벗은 넘었는데, 필수 조건 중 아직 안 맞는 게 있어요.','피벗 코앞':'피벗 바로 아래예요. 넘는 날 거래량을 지켜봐요.','기다림':(n<7?'추세 템플릿이 아직 7/7이 아니에요. 템플릿부터 다 맞길 기다려요.':last&&last[2]>0.12?'박스가 아직 덜 조여졌어요. 흔들림이 10% 안쪽으로 작아지길 기다리는 중이에요.':'아직 피벗 아래예요. 넘는 걸 보고 판단해요.'),'늦음':'첫 타점은 지났어요. 다음 박스(새 피벗)를 기다리는 자리예요.','조건 깨짐':'추세 조건이 많이 빠졌어요. 목록에서 뺄지 다시 봐요.','발표 대기':'조건은 맞지만 실적 발표가 코앞이에요.'}[st];
+  const word={'필수 다 맞음':'책의 필수 조건이 다 맞는 자리예요. 가산점을 보고, 사고팔지는 해기가 정해요.','돌파 확인 필요':'피벗은 넘었는데, 필수 조건(거래량·실적 등) 중 아직 안 맞는 게 있어요.','피벗 코앞':'피벗 바로 아래예요. 넘는 날 거래량을 지켜봐요.','기다림':(n<7?'추세 템플릿이 아직 7/7이 아니에요. 템플릿부터 다 맞길 기다려요.':last&&last[2]>0.12?'박스가 아직 덜 조여졌어요. 흔들림이 10% 안쪽으로 작아지길 기다리는 중이에요.':'아직 피벗 아래예요. 넘는 걸 보고 판단해요.'),'늦음':'첫 타점은 지났어요. 다음 박스(새 피벗)를 기다리는 자리예요.','조건 깨짐':'추세 조건이 많이 빠졌어요. 목록에서 뺄지 다시 봐요.','발표 대기':'조건은 맞지만 실적 발표가 코앞이에요.'}[st];
   return{must,bonus,okM,okB,nB:cntB.length,st,tone,word,pivot,stop,cons:C,dist}
 }
 const WORDER={'필수 다 맞음':0,'발표 대기':1,'돌파 확인 필요':2,'피벗 코앞':3,'기다림':4,'늦음':5,'조건 깨짐':6};
@@ -963,7 +965,7 @@ const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 �
 async function watch(V){
   tab='watch';setTabs();header();const M=loadW();V.replaceChildren();
   V.append(el('div',{class:'kicker',text:'관심 종목 · 지금 타점인지 점검'}));
-  V.append(el('p',{class:'sub',text:'필수 6개가 다 ✓여야 책 기준 타점이에요. 줄을 누르면 차트와 체크리스트가 열려요.\n오늘 종가 기준 점검표이고, 매매 지시가 아니에요. 기록은 이 기기에만 저장돼요.'}));
+  V.append(el('p',{class:'sub',text:'필수 7개(차트 6 + 실적 1)가 다 ✓여야 책 기준 타점이에요. 줄을 누르면 차트와 체크리스트가 열려요.\n오늘 종가 기준 점검표이고, 매매 지시가 아니에요. 기록은 이 기기에만 저장돼요.'}));
   {const mb=el('button',{type:'button',class:'rowi',style:'background:var(--card);border:1px solid var(--line);border-radius:14px',onclick:()=>market($('view'))},[el('span',{class:'tk',text:'시장'}),el('span',{class:'sub',text:'불러오는 중…'}),el('span'),el('span',{class:'mini',text:''}),el('span',{class:'car',text:'›'})]);V.append(mb);
    loadMkt().then(M=>{const v=mktVerdict(M);mb.replaceChildren(el('span',{class:'tk',text:'시장 날씨'}),el('span'),el('span',{class:'chip '+v.tone,text:v.word}),el('span',{class:'mini',text:v.act}),el('span',{class:'car',text:'›'}))}).catch(()=>mb.remove())}
   const f={s:el('input',{type:'text',placeholder:'종목 (예: ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
@@ -988,7 +990,7 @@ async function watch(V){
   try{const SC=await (await fetch('scan.json')).json(),add=L=>{const t=new Date().toISOString().slice(0,10),cur=new Set(loadW().map(x=>x.s));saveW(loadW().concat(L.filter(x=>!cur.has(x.s)).map(x=>({s:x.s,pivot:null,earn:null,why:x.why,added:t}))));watch(V)};
     const np=SC.pass.filter(x=>!have.has(x.s)),nn=SC.near.filter(x=>!have.has(x.s));
     if(np.length||nn.length){const d=el('details',{class:'card addbox'},[el('summary',{text:`${SC.asof.slice(5).replace('-','/')} 스캔: 필수 통과 ${SC.pass.length}개 · 아깝게 빠진 ${SC.near.length}개`}),el('div',{style:'display:grid;gap:8px;margin-top:10px'},[
-      el('p',{class:'sub',style:'margin:0',text:`신고가 근처 미국 종목 ${SC.n}개에 필수 6개 규칙을 돌린 결과예요.\n통과: ${SC.pass.map(x=>x.s).join(', ')}\n아깝게 빠짐: ${SC.near.map(x=>x.s).join(', ')}\n규칙 결과표이고, 추천이 아니에요.`}),
+      el('p',{class:'sub',style:'margin:0',text:`신고가 근처 미국 종목 ${SC.n}개에 필수 7개(차트 6 + 실적) 규칙을 돌린 결과예요.\n통과: ${SC.pass.map(x=>x.s).join(', ')}\n아깝게 빠짐: ${SC.near.map(x=>x.s).join(', ')}\n규칙 결과표이고, 추천이 아니에요.`}),
       np.length?el('button',{class:'btn',type:'button',text:`필수 통과 ${np.length}개 넣기`,onclick:()=>add(np)}):'',
       nn.length?el('button',{class:'btn ghost',type:'button',text:`아깝게 빠진 ${nn.length}개도 넣기`,onclick:()=>add(nn)}):''])]);
       if(!M.length)d.open=true;V.append(d)}}catch(e){}
@@ -999,7 +1001,7 @@ async function watch(V){
   const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F),id='cvW'+h.s.replace(/[^A-Z0-9]/g,''),w={...q,cons:r.cons,pivot:r.pivot};
       const dtx=r.dist<0?`피벗까지 ${pp(-r.dist)}`:`피벗 위 ${pp(r.dist)}`;
       return{s:h.s,group:WGROUP[r.st],ord:WORDER[r.st],chip:el('span',{class:'chip '+r.tone,text:r.st}),
-        mid:el('span',{class:'chip '+(r.okM===6?'ok':r.okM>=4?'meh':'bad'),style:'justify-self:start',text:`필수 ${r.okM}/6`}),
+        mid:el('span',{class:'chip '+(r.okM===7?'ok':r.okM>=5?'meh':'bad'),style:'justify-self:start',text:`필수 ${r.okM}/7`}),
         mini:`${dtx} · 가산점 ${r.okB}/${r.nB} · $${q.price.toFixed(2)}`,
         detail:()=>[el('div',{class:'sub',text:`${q.name} · ${q.date} 종가 · ${h.added}부터 관심`}),h.why?el('div',{class:'sub',text:'메모: '+h.why}):'',
           el('div',{class:'verdict '+r.tone},[el('b',{text:'한마디'}),el('span',{class:'why',text:r.word})]),
@@ -1117,7 +1119,7 @@ async function marketCard(){
     const line=(nm,x)=>`${nm} ${x.ok?'✓ 50·200일선 위, 50일선 오름':x.mid?'⚠ 200일선 위, 50일선 쪽 약함':'✗ 200일선 아래'} · 20일 ${x.r20>=0?'+':''}${pp(x.r20)} · 분산일 ${x.dd}일`;
     box.replaceChildren(el('div',{style:'display:flex;justify-content:space-between;align-items:center;gap:8px'},[el('b',{text:'오늘 시장 날씨'}),el('span',{class:'chip '+tone,text:word.split(' · ')[0]})]),
       el('div',{class:'why',style:'white-space:pre-line',text:word.split(' · ')[1]+'\n'+line('S&P500',S)+'\n'+line('나스닥100',Q)}),
-      SC?el('div',{class:'sub',text:`${SC.asof.slice(5).replace('-','/')} 스캔: 신고가 근처 ${SC.n}종목 중 필수 6개 통과 ${SC.pass.length}개. 통과 종목이 적을수록 약한 장이에요.`}):'',
+      SC?el('div',{class:'sub',text:`${SC.asof.slice(5).replace('-','/')} 스캔: 신고가 근처 ${SC.n}종목 중 필수 7개 통과 ${SC.pass.length}개. 통과 종목이 적을수록 약한 장이에요.`}):'',
       el('p',{class:'sub',style:'margin:0',text:'분산일: 지수가 내리면서 거래량이 전날보다 많았던 날(최근 25일). 5일 넘게 쌓이면 큰돈이 팔고 있다는 신호로 봐요.'}))}
   catch(e){box.replaceChildren(el('div',{class:'sub',text:'시장 상태를 못 불러왔어요.'}))}})();
   return box;
@@ -1174,7 +1176,7 @@ async function market(V){
       el('span',{class:'tk '+(x.r20>=0?'pos':'neg'),style:'text-align:right;font-size:12.5px',text:pc(x.r20)}),el('span',{class:'tk '+(x.r63>=0?'pos':'neg'),style:'text-align:right;font-size:12.5px',text:pc(x.r63)})]))]));
   // 6) 스캔 추이
   const S=M.scan||[];
-  if(S.length)V.append(el('div',{class:'card',style:'display:grid;gap:8px'},[el('h2',{style:'margin:0',text:'필수 6개 통과 종목 수'}),
+  if(S.length)V.append(el('div',{class:'card',style:'display:grid;gap:8px'},[el('h2',{style:'margin:0',text:'필수 7개 통과 종목 수'}),
     el('div',{style:'display:flex;gap:6px;align-items:flex-end;height:70px'},S.map(x=>el('div',{style:'flex:1;display:grid;gap:2px;justify-items:center;align-content:end;height:100%'},[el('span',{class:'sub',style:'font-size:11px',text:String(x.p)}),el('span',{style:`display:block;width:100%;max-width:26px;height:${Math.max(3,x.p*10)}px;background:var(--brand);border-radius:4px 4px 0 0`}),el('span',{class:'sub',style:'font-size:10px',text:x.asof.slice(5).replace('-','/')})]))),
     el('button',{type:'button',class:'btn ghost',text:'오늘 통과 종목 보러 가기 (관심 탭)',onclick:()=>watch($('view'))})]));
   V.append(el('p',{class:'sub',text:'규칙으로 계산한 현황이고, 매매 지시가 아니에요. CNN 공포·탐욕 지수는 자동 수집이 막혀 있어서 VIX로 대신했어요.'}));
