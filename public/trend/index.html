@@ -1775,7 +1775,7 @@ function kisCard(redraw){
 
 /* ================= rule library ================= */
 /* ================= 급등주 해부 (재미용 · 사후 분석 · 추천 아님) ================= */
-function surgeChart(x,open){
+function surgeChart(x,open,leg){
   const W=340,H=170,VH=34,AX=40,c=open?x.c:x.c.slice(0,x.b+1),all=x.c,lo=Math.min(...c),hi=Math.max(...c),n=all.length,pad=4;
   const X=i=>pad+i*(W-2*pad-AX)/(n-1),Y=v=>pad+6+(hi-v)/((hi-lo)||1)*(H-VH-2*pad-14);
   const vmax=Math.max(...x.v.slice(0,open?n:x.b+1))||1,bw=Math.max(1,(W-2*pad-AX)/n-0.6);
@@ -1787,7 +1787,11 @@ function surgeChart(x,open){
     g+=seg(x.b,pk,'--rise')+seg(pk,c.length-1,'--fall');if(pk<c.length-1)g+=`<circle cx="${X(pk)}" cy="${Y(c[pk])}" r="3" style="fill:var(--rise)"/>`}
   if(!open)g+=`<rect x="${X(x.b)+2}" y="0" width="${Math.max(0,W-AX-X(x.b)-4)}" height="${H}" rx="8" style="fill:var(--track)"/><text x="${(X(x.b)+W-AX)/2}" y="${H/2}" text-anchor="middle" style="fill:var(--muted);font-size:26px;font-weight:700">?</text>`;
   g+=`<line x1="${X(x.b)}" x2="${X(x.b)}" y1="0" y2="${H}" style="stroke:var(--up);stroke-width:1" stroke-dasharray="3 3"/><circle cx="${X(x.b)}" cy="${Y(all[x.b])}" r="3.5" style="fill:var(--up)"/>`;
-  const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${x.s} 차트" style="display:block">${g}</svg>`;return d.firstChild;
+  const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${x.s} 차트" style="display:block">${g}</svg>`;if(!leg)return d.firstChild;
+  const LG={bottom:'초록 점선 = 바닥 찍은 날 · 빨강 = 바닥 뒤 꼭대기까지 오른 길 · 파랑 = 꼭대기 뒤 내려온 길 · 아래 막대 = 거래량',
+    start:'초록 점선 = 출발(40일 고점을 처음 넘은 날) · 빨강 = 꼭대기까지 오른 길 · 파랑 = 꼭대기 뒤 내려온 길 · 아래 막대 = 거래량',
+    today:'최근 6개월 · 초록 점 = 오늘 · 오른쪽 숫자 = 가격 · 아래 막대 = 거래량'};
+  return el('div',{style:'display:grid;gap:4px'},[d.firstChild,el('span',{class:'sub',style:'font-size:12px',text:LG[leg]})]);
 }
 async function surge(V){
   tab='surge';setTabs();header();V.replaceChildren(el('div',{class:'sub',text:'불러오는 중…'}));
@@ -1806,10 +1810,10 @@ async function surge(V){
     note:`급등 냄새 ${SU.length} · 급등 밥그릇 ${BW.length}. 아직 안 터진 종목을 규칙으로 골랐어요. 재미용이고 추천은 아니에요.`}));
 
   // 2) 급등 냄새
-  const sv=el('div',{class:'card'},[el('h2',{text:'급등 냄새'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
+  const sv=el('details',{class:'card addbox'},[el('summary',{text:'급등 냄새'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
   if(!SU.length)sv.append(el('p',{class:'why',text:'오늘은 조건에 맞는 종목이 없어요. 시장이 약할 땐 원래 잘 안 나와요.'}));
   SU.forEach(x=>sv.append(row(x,`피벗 $${x.piv}까지 ${Math.round(-x.dist*1000)/10}% · 바닥 ${x.weeks}주`,`${x.score}/${x.max||8}`,x.score>=5,[
-    surgeChart({...x,b:x.c.length-1},true),
+    surgeChart({...x,b:x.c.length-1},true,'today'),
     el('b',{text:'급등 냄새 신호 (많을수록 좋음)'}),checks(SIG8.map(t=>[t,(x.sig||[]).includes(t)]),true),
     el('p',{class:'sub',style:'margin:0',text:`조임 ${x.cons.map(v=>'-'+Math.round(v*100)+'%').join(' → ')} · 거래량 평소의 ${x.dry}배 · 템플릿 ${x.n7}/7`}),
     addW(x,x.piv,'[급등 냄새] '+x.score+'/'+(x.max||8)+' · '+(x.sig||[]).join(', '))])));
@@ -1818,21 +1822,21 @@ async function surge(V){
 
   // 3) 급등 밥그릇
   let bv=null;
-  if(D.bowl){bv=el('div',{class:'card'},[el('h2',{text:'급등 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`크게 폭락한 뒤 바닥을 다지고 올라오는 종목 · 7개 중 6개 이상 ${D.nbowl}개`})]);
+  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'급등 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`크게 폭락한 뒤 바닥을 다지고 올라오는 종목 · 7개 중 6개 이상 ${D.nbowl}개`})]);
     if(!BW.length)bv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
     BW.forEach(x=>bv.append(row(x,`고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.n}/7`,x.n===7,[
-      surgeChart(x,true),
+      surgeChart(x,true,'bottom'),
       el('b',{text:'밥그릇 조건 (7개 다 맞으면 7/7)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`${x.days}일째`,`바닥 +${Math.round(x.off*100)}%`,'','',`20일 폭 ${Math.round(x.rng*100)}%`,''][i]||undefined]),true),
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px} · 20일 폭 ${Math.round(x.rng*100)}%`}),
       addW(x,null,'[급등 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
     bv.append(how('7가지 조건과 과거 성적',`미국 5년치에서 "6개월 안 2배"가 가장 자주 나온 조합이에요.\n${D.bowlN.map((t,i)=>(i+1)+'. '+t).join('\n')}\n\n아무 날 2배 확률 4% · 6/7(폭락 70% 포함) 25% · 7/7 43%(3배 12%).\n7/7은 5년간 83번뿐이라 운이 섞였을 수 있고, 살아남은 종목만 센 거라 실제보다 좋게 나와요. 2배가 안 되는 쪽은 크게 빠질 수도 있어요.`));
     sv.before(bv)}
 
-  // 3-1) 3달러 미만 밥그릇
-  if(D.pbowl){const PB=D.pbowl,pv=el('div',{class:'card'},[el('h2',{text:'3달러 미만 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`$3 미만 동전주 ${D.npenny}개에 같은 7가지 조건 · 6개 이상 ${D.npbowl}개`})]);
+  // 3-1) 5달러 미만 밥그릇
+  if(D.pbowl){const PB=D.pbowl,pv=el('details',{class:'card addbox'},[el('summary',{text:'5달러 미만 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`$5 미만 동전주 ${D.npenny}개에 같은 7가지 조건 · 6개 이상 ${D.npbowl}개`})]);
     if(!PB.length)pv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
     PB.forEach(x=>pv.append(row(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}%`,`${x.n}/7`,x.n===7,[
-      surgeChart(x,true),
+      surgeChart(x,true,'bottom'),
       el('b',{text:'밥그릇 조건 (7개 다 맞으면 7/7)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`${x.days}일째`,`바닥 +${Math.round(x.off*100)}%`,'','',`20일 폭 ${Math.round(x.rng*100)}%`,''][i]||undefined]),true),
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px}`}),
       addW(x,null,'[동전주 밥그릇] '+x.n+'/7 · $'+x.px)])));
@@ -1841,7 +1845,7 @@ async function surge(V){
   // 4) 급락 뒤 고개 드는 종목 (접힘)
   if(D.rebound){const rv=el('div',{style:'display:grid;gap:0;margin-top:10px'},[el('p',{class:'sub',style:'margin:0',text:`52주 고점에서 40% 넘게 빠졌다가 바닥에서 12% 넘게 올라온 종목 · ${D.nreb}개 중 ${RB.length}개. 미너비니 규칙 밖이에요("떨어지는 칼날은 잡지 않는다"). 템플릿 7/7까지 올라오는지 지켜보는 연습용.`})]);
     RB.forEach(x=>rv.append(row(x,`고점 대비 -${Math.round(x.fall*100)}% · 바닥 +${Math.round(x.up*100)}% (${x.days}일)`,`${x.score}/5`,x.score>=4,[
-      surgeChart(x,true),
+      surgeChart(x,true,'bottom'),
       checks([['50일선 올라감',x.m50up],['저점 높아짐',x.hl],['오른 날 거래량이 더 많음',x.ud>=1.3,x.ud+'배'],['200일선 위',x.a200],['바닥에서 50% 안',x.up<=0.5,pc(x.up)]]),
       addW(x,null,'[급락 반등] 규칙 밖 · 템플릿 되는지 관찰')])));
     V.append(el('details',{class:'card addbox'},[el('summary',{text:`급락 뒤 고개 드는 종목 ${RB.length}`}),rv]))}
@@ -1854,7 +1858,7 @@ async function surge(V){
   D.list.forEach((x,i)=>{
     const box=el('div',{}),info=el('div',{style:'display:grid;gap:8px'});box.append(surgeChart(x,false));
     const ruleBuy=x.kind==='교과서형',drop=(1+x.now)/(1+x.run)-1;
-    const reveal=mine=>{box.replaceChildren(surgeChart(x,true));if(mine!=null){tried++;if(mine===ruleBuy)score++;upd();buzz(mine===ruleBuy)}
+    const reveal=mine=>{box.replaceChildren(surgeChart(x,true,'start'));if(mine!=null){tried++;if(mine===ruleBuy)score++;upd();buzz(mine===ruleBuy)}
       info.replaceChildren(
         el('div',{style:'display:flex;gap:8px;align-items:center;flex-wrap:wrap'},[el('span',{class:'chip '+(tone[x.kind]||''),text:x.kind}),el('b',{class:'tk pos',text:`최고 ${pc(x.run)}`}),el('span',{class:'sub',text:`${x.days?x.days+'일 만':'터진 날'} · 지금 ${pc(x.now)} · 꼭대기 대비 ${pc(drop)}`})]),
         x.days<=2&&drop<=-0.1?el('p',{class:'why',style:'margin:0;color:var(--down)',text:`터진 날${x.days?' 바로 뒤':''}가 꼭대기였어요. 그날 쫓아 샀으면 지금 ${pc(drop)}예요. 그래서 "피벗 5% 넘게 오른 건 쫓지 않는다"가 규칙이에요.`}):'',

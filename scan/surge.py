@@ -139,6 +139,7 @@ def bowl_now(s, d):
     hi_before = float(H[t - 252:lo_i + 1].max()); crash = 1 - lo / hi_before
     if crash < 0.7: return None
     base_days = t - lo_i; off = C[t] / lo - 1
+    if off >= 1.5: return None  # 바닥에서 이미 150% 넘게 오른 건 발사 끝난 것으로 보고 뺀다
     m50 = C[t - 49:t + 1].mean(); m50p = C[t - 59:t - 9].mean(); m200 = C[t - 199:t + 1].mean()
     rng = C[t - 19:t + 1].max() / C[t - 19:t + 1].min() - 1
     ok = [True, base_days >= 60, 0.2 <= off < 1.5, C[t] > m50, m50 > m50p, rng >= 0.2, C[t] > m200]
@@ -149,12 +150,12 @@ def bowl_now(s, d):
                 px=round(float(C[t]), 2), low=round(lo, 2), hi=round(hi_before, 2), b=max(0, lo_i - st), c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
 
 def penny_bowl(spy):
-    # 3달러 미만 종목(시총 5천만$ 이상, 하루 거래대금 50만$ 이상)에 밥그릇 7개를 돌린다. 메인 스캔은 $10 이상만 봐서 따로 받는다.
+    # 5달러 미만 종목(시총 5천만$ 이상, 하루 거래대금 50만$ 이상)에 밥그릇 7개를 돌린다. 메인 스캔은 $10 이상만 봐서 따로 받는다.
     import subprocess, re, yfinance as yf
     r = subprocess.run(['curl', '-s', '-m', '60', '-A', 'Mozilla/5.0', 'https://api.nasdaq.com/api/screener/stocks?tableonly=true&download=true'], capture_output=True, text=True)
     num = lambda x: float(str(x).replace('$', '').replace(',', '') or 0)
     rows = json.loads(r.stdout)['data']['rows']
-    U = sorted({x['symbol'].strip() for x in rows if 0.5 <= num(x['lastsale']) < 3 and num(x['marketCap']) >= 5e7 and re.fullmatch(r'[A-Z]{1,5}', x['symbol'].strip())})
+    U = sorted({x['symbol'].strip() for x in rows if 0.5 <= num(x['lastsale']) < 5 and num(x['marketCap']) >= 5e7 and re.fullmatch(r'[A-Z]{1,5}', x['symbol'].strip())})
     out = []
     for i in range(0, len(U), 300):
         part = U[i:i + 300]
