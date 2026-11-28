@@ -63,7 +63,7 @@ def analyze(s, d, spy):
     else: kind, note = '애매형', '조건이 반쯤 맞던 상태에서 출발했어요. 사후에 보면 쉬워 보여도 그때는 판단이 어려웠을 거예요.'
     st = b - 120
     rnd = lambda a: [round(float(x), 2) for x in a]
-    return dict(s=s, kind=kind, note=note, run=round(float(run), 3), now=round(float(C[L] / base - 1), 3), start=str(d.index[b].date()),
+    return dict(s=s, d0=str(d.index[st].date()), d1=str(d.index[-1].date()), kind=kind, note=note, run=round(float(run), 3), now=round(float(C[L] / base - 1), 3), start=str(d.index[b].date()),
                 days=int(peak - b), n7=n7, weeks=weeks, depth=round(depth, 3), cons=cons, tight=bool(tight), bvr=round(bvr, 2), dry=round(dry, 2),
                 gap=round(gap, 3), strong=strong, b=b - st, c=rnd(C[st:]), v=[int(x) for x in V[st:] / 1000])
 
@@ -103,7 +103,7 @@ def setup_now(s, d, spy):
            ('피벗 3% 안', dist >= -0.03), ('매집(오른 날 거래량이 더 많음)', ud >= 1.3), ('최근 5일 조용한 마감', tight5 <= 0.03), ('포켓 피벗(조용히 큰 매수)', pocket)]
     score = sum(1 for _, ok in sig if ok)
     st = L - 120
-    return dict(s=s, n7=n7, weeks=weeks, depth=round(depth, 3), cons=cons, dry=round(dry, 2), strong=strong, piv=round(piv, 2),
+    return dict(s=s, d0=str(d.index[st].date()), d1=str(d.index[-1].date()), n7=n7, weeks=weeks, depth=round(depth, 3), cons=cons, dry=round(dry, 2), strong=strong, piv=round(piv, 2),
                 dist=round(float(dist), 3), px=round(float(c), 2), score=int(score), sig=[n for n, ok in sig if ok], ud=round(ud, 2), tight5=round(tight5, 3), c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
 
 def rebound_now(s, d, spy):
@@ -151,7 +151,7 @@ def bowl_now(s, d):
     if tot < 4 or C[t] >= 5: return None
     n = int(sum(map(bool, ok)))
     st = t - 250
-    return dict(s=s, n=n, ok=[bool(x) for x in ok], crash=round(float(crash), 3), days=int(base_days), off=round(float(off), 3), rng=round(float(rng), 3),
+    return dict(s=s, d0=str(d.index[st].date()), d1=str(d.index[-1].date()), n=n, ok=[bool(x) for x in ok], crash=round(float(crash), 3), days=int(base_days), off=round(float(off), 3), rng=round(float(rng), 3),
                 dry=round(dry, 2), ud=round(ud, 2), dvol=round(dvol), tot=tot, bonus=[bool(x) for x in bonus], px=round(float(C[t]), 2), low=round(lo, 2), hi=round(hi_before, 2), b=max(0, lo_i - st),
                 c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
 

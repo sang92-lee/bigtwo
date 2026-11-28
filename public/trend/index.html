@@ -1777,6 +1777,7 @@ function kisCard(redraw){
 
 /* ================= rule library ================= */
 /* ================= 밥그릇 해부 (재미용 · 사후 분석 · 추천 아님) ================= */
+const per=x=>{if(!x.d0)return'';const a=new Date(x.d0),b=new Date(x.d1),m=Math.round((b-a)/2.63e9);return `기간 ${x.d0.slice(2,7).replace('-','.')} ~ ${x.d1.slice(2,10).replace(/-/g,'.')} (약 ${m}개월) · `};
 function surgeChart(x,open,leg){
   const W=340,H=170,VH=34,AX=40,c=open?x.c:x.c.slice(0,x.b+1),all=x.c,lo=Math.min(...c),hi=Math.max(...c),n=all.length,pad=4;
   const X=i=>pad+i*(W-2*pad-AX)/(n-1),Y=v=>pad+6+(hi-v)/((hi-lo)||1)*(H-VH-2*pad-14);
@@ -1793,7 +1794,7 @@ function surgeChart(x,open,leg){
   const LG={bottom:'초록 점선 = 바닥 찍은 날 · 빨강 = 바닥 뒤 꼭대기까지 오른 길 · 파랑 = 꼭대기 뒤 내려온 길 · 아래 막대 = 거래량',
     start:'초록 점선 = 출발(40일 고점을 처음 넘은 날) · 빨강 = 꼭대기까지 오른 길 · 파랑 = 꼭대기 뒤 내려온 길 · 아래 막대 = 거래량',
     today:'최근 6개월 · 초록 점 = 오늘 · 오른쪽 숫자 = 가격 · 아래 막대 = 거래량'};
-  return el('div',{style:'display:grid;gap:4px'},[d.firstChild,el('span',{class:'sub',style:'font-size:12px',text:LG[leg]})]);
+  return el('div',{style:'display:grid;gap:4px'},[d.firstChild,el('span',{class:'sub',style:'font-size:12px',text:per(x)+LG[leg]})]);
 }
 function bowlChart(x){
   const W=340,H=170,VH=30,AX=44,c=x.c,n=c.length,pad=4,lim=x.low*1.5,hiP=Math.max(...c),lo=Math.min(x.low,c[c.length-1]*0.7,...c),hi=Math.max(hiP,lim);
@@ -1808,7 +1809,7 @@ function bowlChart(x){
   g+=`<polyline points="${c.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" style="stroke:var(--ink);stroke-width:1.8" stroke-linejoin="round"/>`;
   g+=`<circle cx="${X(x.b)}" cy="${Y(x.low)}" r="3.5" style="fill:var(--up)"/><circle cx="${X(n-1)}" cy="${Y(c[n-1])}" r="4" style="fill:var(--brand);stroke:var(--card);stroke-width:1.5"/>`;
   const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${x.s} 밥그릇 차트" style="display:block">${g}</svg>`;
-  return el('div',{style:'display:grid;gap:4px'},[d.firstChild,el('span',{class:'sub',style:'font-size:12px',text:'약 1년(250거래일) · 초록 선 = 바닥 · 빨간 실선 = 오늘 사면 손절선(-30%) · 빨간 점선 = 바닥 +50% (이 아래면 아직 안 오름) · 색칠 = 바닥 다지는 중 · 파란 점 = 오늘 · 맨 위 점선 = 1년 최고가'})]);
+  return el('div',{style:'display:grid;gap:4px'},[d.firstChild,el('span',{class:'sub',style:'font-size:12px',text:per(x)+'초록 선 = 바닥 · 빨간 실선 = 오늘 사면 손절선(-30%) · 빨간 점선 = 바닥 +50% (이 아래면 아직 안 오름) · 색칠 = 바닥 다지는 중 · 파란 점 = 오늘 · 맨 위 점선 = 1년 최고가'})]);
 }
 const SIG8=['템플릿 7/7','시장보다 강함','거래량 바짝 마름','마지막 조임 6% 안','피벗 3% 안','매집(오른 날 거래량이 더 많음)','최근 5일 조용한 마감','포켓 피벗(조용히 큰 매수)'];
 const sAddW=(x,pivot,why)=>el('button',{type:'button',class:'btn ghost',text:'관심 종목에 넣기',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot,earn:null,why,added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}});
@@ -1853,7 +1854,7 @@ async function surge(V){
       x.bonus?el('b',{text:`전문가 가산점 (1점씩) · 합계 ${x.tot}/${x.bonus.length+5}점`}):'',x.bonus?sChecks(['바닥 120일 넘게 다짐 (와인스타인 1단계)','소외주: 하루 거래대금 200만$ 미만','와이코프 매집: 오른 날 거래량 1.5배 넘음','주가 $2 미만','최근 20일 안에 거래량 2배 터진 날','아직 50일선 아래 (첫 반등 전)'].map((t,i)=>[t,x.bonus[i],i===1?'$'+Math.round((x.dvol||0)/1e4)/100+'M':i===2?x.ud+'배':undefined])):'',
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px} · 20일 폭 ${Math.round(x.rng*100)}%`}),
       el('p',{class:'sub',style:'margin:0',text:`오늘 $${x.px}에 산다면 손절 $${(x.px*0.7).toFixed(2)} (-30%) · 6개월 보유`}),
-      el('a',{class:'btn ghost',href:'https://www.tossinvest.com/search?query='+x.s,target:'_blank',rel:'noopener',style:'display:grid;place-items:center;text-decoration:none'},[tx('토스에서 보기 (종목토론)')]),
+      el('a',{class:'btn ghost',href:'https://www.tossinvest.com/search?query='+x.s,target:'_blank',rel:'noopener',style:'display:grid;place-items:center;text-decoration:none'},[tx('토스에서 종목 찾기')]),
       sAddW(x,null,'[동전주 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
     bv.append(sHow('전문가 규칙, 데이터로 점검',`폭락 70%↑ + 바닥에서 10~50%(기본 2배 확률 30%)에 유명한 규칙을 하나씩 더해 봤어요. 5년치 미국 종목 기준이에요.\n\n도움 됨 ✓\n· 주가 $2 미만 69% · $5 미만 59%\n· 소외주(거래대금 200만$ 미만) 43%: 아무도 안 볼 때가 바닥이에요\n· 바닥 120일 넘게 다짐(와인스타인 1단계) 39%\n· 거래량 바짝 마름(와이코프: 팔 사람이 다 팖) 39%\n· 거래량 2배 터진 날(와이코프 신호) 37%\n· 오른 날 거래량 1.5배(와이코프 매집) 36%\n\n안 맞음 ✗\n· 40일 고점 돌파 뒤 매수(오닐·와인스타인 돌파) 0%(10번): 폭락주는 돌파 때 이미 늦거나 실패했어요\n· 50일선 위 21% · 200일선 위 17%: 추세 확인을 기다리면 바닥 반등을 놓쳐요\n· 거래대금 큰 종목 18%\n\n표본이 수십~수백 번이라 참고만 해요.`));
     bv.append(sHow('산 뒤 규칙 (손절·추가·지켜보기)',`5년치 동전주 밥그릇 ${'207'}번을 6개월 동안 따라가며 시험한 결과예요.\n\n손절: 산 가격 -30%에서 판다\n· -15% 손절은 오히려 손해예요. 동전주는 원래 크게 흔들려서, 나중에 2배 갈 종목도 먼저 털려요(2배 성공 44% → 27%).\n· -30%가 돈을 지키면서 2배 기회를 가장 많이 남겼어요(30%↓ 큰 손실 10% → 0%에 가깝게).\n\n파는 때: 6개월 들고 간다\n· +100%에 절반 팔기, 고점 대비 -25%에 팔기, 50일선 깨면 팔기 모두 평균 수익을 줄였어요. 큰 상승을 중간에 끊어서예요.\n\n지켜보기: 산 뒤 20일이 신호예요\n· 20일 뒤 +10% 넘게 올랐으면 이후 2배 확률 68%\n· 20일 뒤 -10% 아래면 35% (팔지는 말고 손절선만 지켜요. 미리 팔아도 성적이 안 좋아졌어요)\n\n더 사기: +20% 넘고 50일선 위일 때만 처음 금액만큼\n· 추가분은 손절 -15%. 평균은 +42%지만 이길 확률이 35%라 작게만 해요.\n\n⚠️ 지금 살아남은 종목으로만 시험해서 평균 수익(+100%대)은 크게 부풀려져 있어요. 규칙끼리 비교하는 용도로만 봐요.`));
@@ -1867,7 +1868,7 @@ async function surge(V){
   const lst=el('div',{style:'display:grid;margin-top:6px'});
   const ALL=[...D.list,...(D.plist||[])];
   ALL.forEach((x,i)=>{
-    const box=el('div',{}),info=el('div',{style:'display:grid;gap:8px'});box.append(surgeChart(x,false));
+    const box=el('div',{}),info=el('div',{style:'display:grid;gap:8px'});box.append(surgeChart(x,false),el('span',{class:'sub',style:'font-size:12px',text:per(x)+'출발 전 6개월 + 출발 뒤'}));
     const ruleBuy=x.kind==='교과서형',drop=(1+x.now)/(1+x.run)-1;
     const reveal=mine=>{box.replaceChildren(surgeChart(x,true,'start'));if(mine!=null){tried++;if(mine===ruleBuy)score++;upd();buzz(mine===ruleBuy)}
       info.replaceChildren(
