@@ -346,6 +346,9 @@ const pct=x=>(x>=0?'+':'')+(Math.round(x*1000)/10)+'%';
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const NT=window.TrendNative;
 // 종목 찾기: 한글 이름을 치면 후보를 보여 주고, 고르면 티커로 바꾼다. 고른 이름은 기억해서 목록에 한글로 보인다.
+let INDD=null;fetch('ind.json?d='+new Date().toISOString().slice(0,10)).then(r=>r.ok?r.json():null).then(j=>{INDD=j}).catch(()=>{});
+// 업종 판정: [업종, 업종 순위, 업종 수, 업종 안 순위, 업종 안 종목 수]
+const indOf=s=>{const x=INDD&&INDD.s&&INDD.s[s];if(!x)return null;const[i,gr,gn,r,n]=x,top=gr<=Math.ceil(gn*0.2),lead=r<=2;return{i,gr,gn,r,n,top,lead,tone:top&&lead?'ok':top||lead?'meh':'bad',txt:`${i} · 업종 ${gr}위/${gn} · 업종 안 ${r}등/${n}`}};
 const KRN0={},NKEY='tt-names';try{Object.assign(KRN0,JSON.parse(localStorage.getItem(NKEY)||'{}'))}catch(e){}
 async function findSym(q){try{const d=await (await fetch('/api/find?q='+encodeURIComponent(q))).json();return d.items||[]}catch(e){return[]}}
 function rememberName(s,n){if(!s||!n)return;KO[s]=n;try{const m=JSON.parse(localStorage.getItem(NKEY)||'{}');m[s]=n;localStorage.setItem(NKEY,JSON.stringify(m))}catch(e){}}
@@ -1518,7 +1521,7 @@ let MKV0=null;
 function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean).length,m50=q.ma[0][L],m200=q.ma[2][L],hi=q.hi52[1],off=c/hi-1;
   const stage=n===7?'2단계 상승':c<m200&&m200<=q.ma[2][L-22]?'4단계 하락':'옆으로·애매';
   const old=!h.trades||!h.trades.length||(Date.now()-new Date(h.trades[0][0]))/864e5>180;
-  const diag=`${stage} · 템플릿 ${n}/7 · 고점 대비 ${pct(off)} · 50일선 ${c>m50?'위':'아래'} · 200일선 ${c>m200?'위':'아래'}`+(MKV0?` · 시장 ${MKV0.word}`:'');
+  const diag=`${stage} · 템플릿 ${n}/7 · 고점 대비 ${pct(off)} · 50일선 ${c>m50?'위':'아래'} · 200일선 ${c>m200?'위':'아래'}`+(MKV0?` · 시장 ${MKV0.word}`:'')+(indOf(h.s)?` · ${indOf(h.s).txt}`:'');
   const say=[];
   if(/팔기/.test(a)&&/무너졌/.test(r.out[0][2]))say.push('희망은 전략이 아니야. 무너진 종목에 미련 두지 마.');
   else if(a==='팔기')say.push('손절은 보험이야. 작게 잃어야 다음 기회에 크게 벌어.');
@@ -1624,7 +1627,7 @@ function watchCheck(h,q,spy,F){
    // 늦은 베이스일 수 있나 (R34, 어림): 1년 최저가에서 이미 몇 배 올랐나
    {const lo52=Math.min(...B.slice(Math.max(0,L-251),L+1).map(b=>b[2])),run=c/lo52-1;bonus.push([run<=1?'ok':run<=2?'meh':'bad','늦은 베이스 아닌가 (R34, 어림)',`1년 최저가에서 ${pp(run)} 올라와 있어요`+(run<=1?' · 아직 초반 쪽이에요.':run<=2?' · 꽤 올라왔어요. 몇 번째 베이스인지 차트로 세어봐요.':' · 많이 올라왔어요. 3·4번째 늦은 베이스일 수 있어요.')])}
   }
-  bonus.push(['info','업종 1~2등인가',(f&&f.ind?`업종: ${f.ind}\n`:'')+'같은 업종에서 대장인지는 해기가 판단해요. 일지의 "업종 1~2등" 칸이에요.']);
+  {const I=indOf(h.s);bonus.push(I?[I.tone,'주도 업종의 1~2등인가',I.txt+(I.top&&I.lead?'\n강한 업종의 대장이에요. 미너비니가 찾는 종목이에요.':I.top?'\n업종은 강한데 이 종목은 대장이 아니에요. 업종 1~2등을 먼저 봐요.':I.lead?'\n업종 안 대장이지만 업종 자체가 약해요.':'\n약한 업종의 후발주예요.')]:['info','주도 업종의 1~2등인가',(f&&f.ind?`업종: ${f.ind}\n`:'')+'업종 순위 자료가 아직 없어요(내일 아침 스캔부터).'])}
   // ---- status ----
   const okM=must.filter(x=>x[0]==='ok').length,cntB=bonus.filter(x=>x[0]!=='info'),okB=cntB.filter(x=>x[0]==='ok').length;
   let st,tone;

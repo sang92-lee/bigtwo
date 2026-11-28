@@ -245,6 +245,26 @@ clean = lambda x: None if isinstance(x, float) and (np.isnan(x) or np.isinf(x)) 
 json.dump(clean(F2), open(FP, 'w'), ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 print('fund2', len(F2['d']))
 
+# 6-2) 업종 순위 (trend/ind.json): 미너비니 "주도 업종의 1~2등"
+try:
+    from collections import defaultdict
+    INDM = {r['symbol'].strip(): (r.get('industry') or '').strip() for r in rows}
+    G = defaultdict(list)
+    for k_, v_ in RSR.items():
+        if INDM.get(k_): G[INDM[k_]].append((v_, k_))
+    grp = sorted([(i, float(np.median([v for v, _ in L])), len(L)) for i, L in G.items() if len(L) >= 3], key=lambda x: -x[1])
+    rank = {g[0]: n + 1 for n, g in enumerate(grp)}
+    SI = {}
+    for i, L in G.items():
+        if i not in rank: continue
+        L.sort(reverse=True)
+        for n, (v, k_) in enumerate(L): SI[k_] = [i, rank[i], len(grp), n + 1, len(L)]
+    json.dump(dict(asof=out['asof'], groups=[[i, round(m), n] for i, m, n in grp], s=SI),
+              open(os.path.join(HERE, '..', 'public', 'trend', 'ind.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('industries', len(grp))
+except Exception as e:
+    print('industry rank failed:', e)
+
 # 7) 종목별 날짜 기록 (trend/hist.json): 스캔 후보 + 해기 목록(관심·내 주식) 종목의 하루 상태
 HP = os.path.join(HERE, '..', 'public', 'trend', 'hist.json')
 def chart_eval(s, d):
