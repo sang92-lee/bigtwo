@@ -1824,7 +1824,7 @@ async function surge(V){
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px} · 20일 폭 ${Math.round(x.rng*100)}%`}),
       addW(x,null,'[급등 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
     bv.append(how('7가지 조건과 과거 성적',`미국 5년치에서 "6개월 안 2배"가 가장 자주 나온 조합이에요.\n${D.bowlN.map((t,i)=>(i+1)+'. '+t).join('\n')}\n\n아무 날 2배 확률 4% · 6/7(폭락 70% 포함) 25% · 7/7 43%(3배 12%).\n7/7은 5년간 83번뿐이라 운이 섞였을 수 있고, 살아남은 종목만 센 거라 실제보다 좋게 나와요. 2배가 안 되는 쪽은 크게 빠질 수도 있어요.`));
-    V.append(bv)}
+    sv.before(bv)}
 
   // 4) 급락 뒤 고개 드는 종목 (접힘)
   if(D.rebound){const rv=el('div',{style:'display:grid;gap:0;margin-top:10px'},[el('p',{class:'sub',style:'margin:0',text:`52주 고점에서 40% 넘게 빠졌다가 바닥에서 12% 넘게 올라온 종목 · ${D.nreb}개 중 ${RB.length}개. 미너비니 규칙 밖이에요("떨어지는 칼날은 잡지 않는다"). 템플릿 7/7까지 올라오는지 지켜보는 연습용.`})]);
