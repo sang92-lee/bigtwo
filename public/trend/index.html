@@ -293,9 +293,9 @@ function routineCard(){
   try{const S2=loadSum(),W=loadW(),n=W.filter(h=>{const s=S2[h.s+'|'+(h.pivot||'')+'|'+(h.earn||'')];return s&&s.st==='필수 다 맞음'}).length,c=box.querySelectorAll('.stp .sub')[1];if(c&&W.length)c.textContent=n?`필수 다 맞음 ${n}개`:`관심 ${W.length}종목`}catch(e){}
   return box;
 }
-const ring=(v,max,lbl)=>{const f=max?v/max:0,R=26,C=2*Math.PI*R;const d=document.createElement('div');d.className='ringbox';
+const ring=(v,max,lbl,frac,sub2)=>{const f=frac!=null?frac:max?v/max:0,R=26,C=2*Math.PI*R;const d=document.createElement('div');d.className='ringbox';
   d.innerHTML=`<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--track)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="${f?'round':'butt'}" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/></svg>`;
-  d.firstChild.insertAdjacentElement('afterend',el('b',{class:'rn',text:`${v}/${max}`}));d.append(el('span',{class:'rl',text:lbl}));return d};
+  d.firstChild.insertAdjacentElement('afterend',el('b',{class:'rn',text:`${v}/${max}`}));d.append(el('span',{class:'rl',text:lbl}));if(sub2)d.append(el('span',{class:'rl',style:'color:var(--brand);font-weight:700',text:sub2}));return d};
 function home(){
   tab='home';setTabs();header();const V=$('view');V.replaceChildren();
   if(!P.tot.n&&!Object.keys(P.items).length)V.append(el('div',{class:'card',style:'display:grid;gap:6px'},[el('h2',{text:'처음 왔다면 👋'}),el('p',{class:'why',style:'margin:0',text:'미너비니 책의 규칙 37개를 하루 3개씩 배워요. 처음엔 그림과 쉬운 설명으로 읽기만 하고, 다음 날 퀴즈로 다시 나와요. 잊을 때쯤 또 나와서 자연스럽게 외워져요.'}),el('p',{class:'why',style:'margin:0',text:'마지막엔 실제 과거 차트로 "매매 한 판"을 해요. 산 뒤 120일이 하루씩 지나가고, 떨어질 때·오를 때마다 어떻게 할지 골라요. 모르는 규칙이 나오면 힌트가 떠요.'})]));
@@ -311,7 +311,7 @@ function home(){
     el('p',{class:'sub',style:'margin:0',text:'잊을 때쯤 다시 나와요. 틀린 건 그 자리에서 한 번 더, 맞힌 건 1일·3일·1주·2주 뒤에. 매일 10분이면 돼요.'}),
     el('ul',{class:'plan'},[el('li',{},[el('span',{class:'pi'},[el('span',{class:'ico',style:'background:#fdf1d6;color:#b7791f',text:'↻'}),tx('복습할 것')]),el('b',{text:dueN+'개'})]),el('li',{},[el('span',{class:'pi'},[el('span',{class:'ico',style:'background:#e3f2e9;color:#2e7d52',text:'✦'}),tx('새로 배울 것')]),el('b',{text:newN+'개'})]),el('li',{},[el('span',{class:'pi'},[el('span',{class:'ico',style:'background:#e6eefc;color:#3b6fd8',text:'↗'}),tx((P.trades.length+(P.replays||[]).length)%2?'실전 리플레이 (실제 주가, 하루씩)':'매매 한 판 (산 뒤 120일)')]),el('b',{text:'1판'})])]),
     el('button',{class:'btn',type:'button',text:doneToday?'한 번 더 하기':'시작하기',onclick:start})]));
-  V.append(el('div',{class:'card'},[el('div',{class:'stats'},[ring(learned,RULES.length,'익힌 규칙'),el('div',{},[el('b',{text:P.trades.length}),tx('실전 매매')]),el('div',{},[el('b',{text:P.tot.n?Math.round(P.tot.ok/P.tot.n*100)+'%':'–'}),tx('규칙대로 한 비율')])]),
+  V.append(el('div',{class:'card'},[el('div',{class:'stats'},[(()=>{const bx=RULES.map(r=>it(r.id)?Math.min(3,it(r.id).box||0):0),ing=RULES.filter(r=>it(r.id)&&(it(r.id).box||0)<3).length;return ring(learned,RULES.length,'익힌 규칙',bx.reduce((s,x)=>s+x,0)/(RULES.length*3),ing?`배우는 중 ${ing}`:'')})(),el('div',{},[el('b',{text:P.trades.length}),tx('실전 매매')]),el('div',{},[el('b',{text:P.tot.n?Math.round(P.tot.ok/P.tot.n*100)+'%':'–'}),tx('규칙대로 한 비율')])]),
     P.trades.length?el('p',{class:'sub',style:'margin:10px 0 0',text:`최근 실전: `+P.trades.slice(-5).map(t=>`${t.score}/${t.max}`).join(' · ')}):null]));
   V.append(el('p',{class:'sub',text:'규칙은 미너비니 책 요점을 제 말로 옮긴 거예요. 숫자는 책·상황마다 다를 수 있어요. 차트는 2005~2025년 실제 주가(오늘 종가 = 100으로 가림)이고, 연습용이에요. 어떤 종목을 사라는 뜻이 아니에요.'}));
 }
