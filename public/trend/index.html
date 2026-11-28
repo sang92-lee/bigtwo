@@ -1700,13 +1700,14 @@ async function watch(V){
     mini:`${sm.dist<0?'피벗까지 '+pp(-sm.dist):'피벗 위 '+pp(sm.dist)} · $${sm.price.toFixed(2)}`,
     detail:()=>{const box=el('div',{cx:'st10'},[el('div',{class:'sub',text:'차트 불러오는 중…'})]);
       (async()=>{try{const [spy,F]=await wDeps();const q=await quote(h.s),r=watchCheck(h,q,spy,F),id='cvW'+h.s.replace(/[^A-Z0-9]/g,''),w={...q,cons:r.cons,pivot:r.pivot};
-        box.replaceChildren(...[h.why?el('div',{class:'sub',text:'메모: '+h.why}):'',
-          wCmds(r),histBox(h.s),
+        const drawW=()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop,...(r.cons.length?{pivotFrom:r.cons[r.cons.length-1][0]}:{})});
+        box.replaceChildren(...[wCmds(r),
+          el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(drawW)}},[el('summary',{text:'자세히 보기 (차트·체크·금액 계산)'}),el('div',{cx:'st12 mt8'},[
+          h.why?el('div',{class:'sub',text:'메모: '+h.why}):null,histBox(h.s),
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트, 피벗과 손절 후보 표시'}),
           el('b',{text:'필수 (하나라도 ✗면 책 기준 아님)'}),chkList(r.must),el('b',{text:'가산점 (많을수록 좋음)'}),chkList(r.bonus),sizeCalc(r.dist>=0?q.price:r.pivot,r.stop),
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'피벗·발표일 수정',onclick:()=>{f.s.value=h.s;f.pivot.value=h.pivot||'';f.earn.value=h.earn||'';f.why.value=h.why||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.pivot.focus()}}),
-            el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveW(loadW().filter(x=>x.s!==h.s));watch(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
-          null].filter(x=>x!==''));requestAnimationFrame(()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop,...(r.cons.length?{pivotFrom:r.cons[r.cons.length-1][0]}:{})}))}catch(e){box.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요'}))}})();
+            el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveW(loadW().filter(x=>x.s!==h.s));watch(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})])])])])}catch(e){box.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요'}))}})();
       return[box]},draw:()=>{}});
   const render=()=>{const S2=loadSum();return compactList('watch',M.map(h=>S2[key(h)]?mkItem(h,S2[key(h)]):{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s)),['전체','필수 다 맞음','돌파·코앞','기다림','늦음·깨짐'])};
   const refresh=async()=>{const [spy,F]=await wDeps(),S2=loadSum();await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F);S2[key(h)]={t:Date.now(),st:r.st,tone:r.tone,okM:r.okM,okB:r.okB,nB:r.nB,dist:r.dist,price:q.price,date:q.date}}catch(e){}}));saveSum(S2)};
