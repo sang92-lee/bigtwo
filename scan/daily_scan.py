@@ -221,6 +221,11 @@ mk = dict(asof=out['asof'], made=out['made'], idx=idx, sect=sect,
           breadth=dict(n=BR['n'], a50=round(BR['a50'] / max(1, BR['n']), 3), a200=round(BR['a200'] / max(1, BR['n']), 3),
                        t7=BR['t7'], nh=BR['nh'], nl=BR['nl']),
           scan=[dict(asof=h['asof'], p=len(h.get('pass_list', [])), n=len(h.get('near', []))) for h in hist[-10:]])
+try: prev = json.load(open(MK)).get('bh', [])
+except Exception: prev = []
+today_b = dict(asof=mk['asof'], a50=mk['breadth']['a50'], a200=mk['breadth']['a200'], t7=mk['breadth']['t7'], nh=mk['breadth']['nh'], nl=mk['breadth']['nl'],
+               vix=(mk['vix'] or {}).get('last'), tnx=(mk['tnx'] or {}).get('last'))
+mk['bh'] = ([b for b in prev if b.get('asof') != mk['asof']] + [today_b])[-60:]
 json.dump(mk, open(MK, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('market', mk['breadth'], [x['name'] for x in sect[:3]])
 

@@ -94,6 +94,7 @@ canvas{display:block;width:100%;height:auto}
 .pos{color:var(--up)}.neg{color:var(--down)}.warn{color:#c98f00;font-weight:700}
 .loading{display:flex;align-items:center;gap:8px}.loading::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--track);border-top-color:var(--brand);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.loading::before{animation-duration:2.4s}}
+.stats .arw{display:block;font-size:12px;font-weight:700;margin-top:3px;font-family:var(--num)}
 .mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;line-height:1;margin-top:1px;color:#fff;font-family:system-ui,sans-serif}.mk.ok{background:#e3f2e9;color:#2e7d52}.mk.meh{background:#fdf1d6;color:#b7791f}.mk.bad{background:#fbe6e3;color:#c2473a}.mk.info{background:var(--track);color:var(--muted)}
 .fbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.fbar::-webkit-scrollbar{display:none}
 .fbar button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
@@ -1152,6 +1153,7 @@ function mktVerdict(M){
   return{sc,tone,word,act,why}
 }
 const bar=(v,max)=>{const w=Math.min(50,Math.abs(v)/max*50);return el('span',{style:'position:relative;display:block;height:10px;border-radius:5px;background:var(--track)'},[el('span',{style:'position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)'}),el('span',{style:`position:absolute;top:0;bottom:0;border-radius:5px;${v>=0?`left:50%;width:${w}%;background:var(--up)`:`right:50%;width:${w}%;background:var(--down)`}`})])};
+const arw=(v,goodUp,fmt)=>{if(v==null||!isFinite(v))return'';const z=Math.abs(v)<1e-9,up=v>0,c=z?'var(--muted)':(up===goodUp?'var(--up)':'var(--down)');return el('span',{class:'arw',style:'color:'+c},[tx((z?'– ':up?'▲ ':'▼ ')+fmt(Math.abs(v)))])};
 async function market(V){
   tab='mkt';setTabs();header();V.replaceChildren(el('div',{class:'kicker',text:'시장 현황판 · 오늘 사도 되는 장인가'}),el('div',{class:'sub',text:'불러오는 중…'}));
   let M;try{M=await loadMkt()}catch(e){V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'시장 자료를 못 불러왔어요'}),el('p',{class:'why',text:'사이트 주소(앱)에서 열어주세요. 자료는 평일 아침 8시쯤 새로 만들어져요.'})]));return}
@@ -1168,22 +1170,23 @@ async function market(V){
     el('div',{class:'sub',text:`${x.a50?'✓':'✗'} 50일선 위 · ${x.a200?'✓':'✗'} 200일선 위 · 50일선 ${x.up50?'오름':'내림'} · 분산일 ${x.dd}일`})])),
     el('p',{class:'sub',style:'margin:0',text:'분산일: 지수가 0.2% 넘게 내리면서 거래량이 전날보다 많았던 날(최근 25일). 5일 넘게 쌓이면 조심.'})]));
   // 3) 시장 체력
-  const b=M.breadth,tot=Math.max(1,b.nh+b.nl);
+  const b=M.breadth,tot=Math.max(1,b.nh+b.nl),PB=(M.bh||[]).filter(x=>x.asof<M.asof).slice(-1)[0]||null;
   V.append(el('div',{class:'card',style:'display:grid;gap:10px'},[el('h2',{style:'margin:0',text:`시장 체력 · 미국 ${b.n.toLocaleString()}종목`}),
     el('div',{style:'display:grid;gap:4px'},[el('div',{style:'display:flex;justify-content:space-between'},[el('span',{class:'pos',text:`신고가 ${b.nh}`}),el('span',{class:'neg',text:`신저가 ${b.nl}`})]),
       el('span',{style:'display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--track)'},[el('span',{style:`width:${b.nh/tot*100}%;background:var(--up)`}),el('span',{style:`width:${b.nl/tot*100}%;background:var(--down)`})])]),
-    el('div',{class:'stats'},[el('div',{},[el('b',{text:pp(b.a50)}),tx('50일선 위')]),el('div',{},[el('b',{text:pp(b.a200)}),tx('200일선 위')]),el('div',{},[el('b',{text:String(b.t7)}),tx('템플릿 7/7')])]),
+    el('div',{class:'stats'},[el('div',{},[el('b',{text:pp(b.a50)}),tx('50일선 위'),PB?arw(b.a50-PB.a50,true,x=>Math.round(x*1000)/10+'%p'):'']),el('div',{},[el('b',{text:pp(b.a200)}),tx('200일선 위'),PB?arw(b.a200-PB.a200,true,x=>Math.round(x*1000)/10+'%p'):'']),el('div',{},[el('b',{text:String(b.t7)}),tx('템플릿 7/7'),PB?arw(b.t7-PB.t7,true,x=>x+'개'):''])]),
+    PB?el('p',{class:'sub',style:'margin:0',text:`화살표는 전날(${PB.asof.slice(5).replace('-','/')}) 대비예요. 신고가 ${b.nh-PB.nh>=0?'+':''}${b.nh-PB.nh} · 신저가 ${b.nl-PB.nl>=0?'+':''}${b.nl-PB.nl}`}):el('p',{class:'sub',style:'margin:0',text:'전날 대비 화살표는 내일 아침 스캔부터 나와요.'}),
     el('p',{class:'sub',style:'margin:0',text:'신고가 종목이 많고 200일선 위 종목이 절반을 넘으면 건강한 장이에요. 템플릿 7/7 종목이 늘수록 후보가 많아져요.'})]));
   // 4) VIX·금리
   V.append(el('div',{class:'card',style:'display:grid;gap:8px'},[el('h2',{style:'margin:0',text:'공포와 금리'}),
-    el('div',{class:'stats',style:'grid-template-columns:1fr 1fr'},[M.vix?el('div',{},[el('b',{class:M.vix.last>=30?'neg':M.vix.last>=20?'':'pos',text:String(M.vix.last)}),tx(`VIX (20일 ${M.vix.chg20>=0?'+':''}${M.vix.chg20})`)]):'',
-      M.tnx?el('div',{},[el('b',{text:M.tnx.last+'%'}),tx(`미국 10년 금리 (20일 ${M.tnx.chg20>=0?'+':''}${M.tnx.chg20})`)]):'']),
+    el('div',{class:'stats',style:'grid-template-columns:1fr 1fr'},[M.vix?el('div',{},[el('b',{class:M.vix.last>=30?'neg':M.vix.last>=20?'':'pos',text:String(M.vix.last)}),tx('VIX 변동성'),arw(M.vix.chg20,false,x=>x.toFixed(2)+' (20일)')]):'',
+      M.tnx?el('div',{},[el('b',{text:M.tnx.last+'%'}),tx('미국 10년 금리'),arw(M.tnx.chg20,false,x=>x.toFixed(2)+'%p (20일)')]):'']),
     el('p',{class:'sub',style:'margin:0',text:'VIX는 시장이 느끼는 불안이에요. 20 넘으면 불안, 30 넘으면 공포. 공포 때는 돌파가 잘 실패해요.'})]));
   // 5) 업종 날씨
   const mx=Math.max(...M.sect.map(x=>Math.abs(x.r63)),0.05);
   V.append(el('div',{class:'card',style:'display:grid;gap:8px'},[el('h2',{style:'margin:0',text:'업종 날씨 · 돈이 가는 곳'}),
     el('p',{class:'sub',style:'margin:0',text:'한 달 + 3개월 수익률 순서예요. 위쪽 업종에서 대장주가 나올 때가 많아요.'}),
-    el('div',{style:'display:grid;grid-template-columns:96px 1fr 52px 52px;gap:8px;font-size:11.5px;color:var(--muted)'},[el('span'),el('span',{style:'text-align:center',text:'3개월 (가운데 = 0)'}),el('span',{style:'text-align:right',text:'1달'}),el('span',{style:'text-align:right',text:'3달'})]),
+    el('div',{style:'display:grid;grid-template-columns:96px 1fr 52px 52px;gap:8px;font-size:11.5px;color:var(--muted)'},[el('span'),el('span',{style:'text-align:center',text:'3개월'}),el('span',{style:'text-align:right',text:'1달'}),el('span',{style:'text-align:right',text:'3달'})]),
     ...M.sect.map((x,i)=>el('div',{style:'display:grid;grid-template-columns:96px 1fr 52px 52px;gap:8px;align-items:center'},[
       el('span',{style:'font-size:14px;white-space:nowrap;font-weight:'+(i<3?700:400),text:(i<3?'▲ ':i>=M.sect.length-3?'▼ ':'')+x.name}),bar(x.r63,mx),
       el('span',{class:'tk '+(x.r20>=0?'pos':'neg'),style:'text-align:right;font-size:12.5px',text:pc(x.r20)}),el('span',{class:'tk '+(x.r63>=0?'pos':'neg'),style:'text-align:right;font-size:12.5px',text:pc(x.r63)})]))]));
