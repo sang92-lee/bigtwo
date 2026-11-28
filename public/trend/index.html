@@ -1733,7 +1733,7 @@ async function mine(V){
   const load=el('div',{class:'sub',text:'불러오는 중…'});LB.append(load);await loadHist();
   const PF=[];const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s);PF.push({s:h.s,qty:+h.qty||0,px:q.price,cost:h.cost,cur:q.cur||(/\.KS$/.test(h.s)?'KRW':'USD')});const r=autoStop(h,q),[spy,F]=await wDeps(),w=(()=>{try{return watchCheck({s:h.s,pivot:null,earn:null},q,spy,F)}catch(e){return null}})(),addQ=addOn(h,q,r,w),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
       const group=bad?'위험':meh?'챙길 것':'건강';
-      return{krw:q.cur==='KRW'||/\.K[SQ]$/.test(h.s),s:h.s,title:KO[h.s]||h.s,group,ord:bad?0:meh?1:2,
+      return{krw:q.cur==='KRW'||/\.K[SQ]$/.test(h.s),s:h.s,title:KO[h.s]||h.s,v:(+h.qty||0)*q.price*(/\.K[SQ]$/.test(h.s)?1:1350),group,ord:bad?0:meh?1:2,
         chip:el('span',{class:'val',text:h.qty?((q.cur==='KRW'||/\.K[SQ]$/.test(h.s))?Math.round(q.price*h.qty).toLocaleString()+'원':'$'+Math.round(q.price*h.qty).toLocaleString()):(/\.K[SQ]$/.test(h.s)?q.price.toLocaleString()+'원':'$'+q.price.toFixed(2))}),
         mid:el('span',{class:r.g>=0?'pos':'neg',text:pct(r.g)}),
         mini:(h.qty?`${h.qty}주`:'수량 없음')+(()=>{const a=r.out[0][1].replace('오늘 할 일: ','');return /^(보유|할 일)/.test(a)?'':' · '+a})(),
@@ -1745,7 +1745,7 @@ async function mine(V){
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveMine(loadMine().filter(x=>x.s!==h.s));mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
           null])])],
         draw:()=>draw($(id),q,{before:160,stopPx:h.stop||null,lines:[[h.cost,'평단','--m50'],...(w&&w.pivot&&w.pivot>h.cost?[[w.pivot,'피벗','--up']]:[])]})}}
-    catch(e){let px=null;try{const d=await (await fetch('/api/chart?s='+encodeURIComponent(h.s))).json();px=d.price;PF.push({s:h.s,qty:+h.qty||0,px:d.price,cost:h.cost,cur:d.cur})}catch(_){}return{s:h.s,group:'위험',ord:3,chip:el('span',{class:'chip',text:px?'점검 불가':'못 불러옴'}),mini:px?`${h.qty?h.qty+'주 · ':''}평단 ${h.cost.toLocaleString()} · 현재가 ${px.toLocaleString()} · 상장 1년 안 돼 규칙 점검 불가`:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}}}))).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s));
+    catch(e){let px=null;try{const d=await (await fetch('/api/chart?s='+encodeURIComponent(h.s))).json();px=d.price;PF.push({s:h.s,qty:+h.qty||0,px:d.price,cost:h.cost,cur:d.cur})}catch(_){}return{s:h.s,group:'위험',ord:3,chip:el('span',{class:'chip',text:px?'점검 불가':'못 불러옴'}),mini:px?`${h.qty?h.qty+'주 · ':''}평단 ${h.cost.toLocaleString()} · 현재가 ${px.toLocaleString()} · 상장 1년 안 돼 규칙 점검 불가`:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}}}))).sort((a,b)=>(b.v||0)-(a.v||0)||a.s.localeCompare(b.s));
   {const fix=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);for(let t;t=w.nextNode();)if(t.nodeValue.includes('$'))t.nodeValue=t.nodeValue.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v.replace(/,/g,'')).toLocaleString()+'원')};items.forEach(it=>{if(!it.krw)return;const d=it.detail;it.detail=()=>{const a=[].concat(d());a.forEach(x=>x&&x.nodeType===1&&fix(x));return a};it.mini=it.mini.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v).toLocaleString()+'원')})}
   load.replaceWith(compactList('mine',items,['전체']));
   {const pc=await pfCard(PF).catch(()=>null);if(pc&&tab==='mine'){const g0=LB.closest('.grp');g0.parentNode.insertBefore(pc,g0)}}
