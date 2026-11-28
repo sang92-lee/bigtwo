@@ -968,7 +968,7 @@ async function watch(V){
   V.append(el('div',{class:'kicker',text:'관심 종목 · 지금 타점인지 점검'}));
   V.append(el('p',{class:'sub',text:'필수 7개(차트 6 + 실적 1)가 다 ✓여야 책 기준 타점이에요. 줄을 누르면 차트와 체크리스트가 열려요.\n오늘 종가 기준 점검표이고, 매매 지시가 아니에요. 기록은 이 기기에만 저장돼요.'}));
   {const mb=el('button',{type:'button',class:'rowi',style:'background:var(--card);border:1px solid var(--line);border-radius:14px',onclick:()=>market($('view'))},[el('span',{class:'tk',text:'시장'}),el('span',{class:'sub',text:'불러오는 중…'}),el('span'),el('span',{class:'mini',text:''}),el('span',{class:'car',text:'›'})]);V.append(mb);
-   loadMkt().then(M=>{const v=mktVerdict(M);mb.replaceChildren(el('span',{class:'tk',text:'시장 날씨'}),el('span'),el('span',{class:'chip '+v.tone,text:v.word}),el('span',{class:'mini',text:v.act}),el('span',{class:'car',text:'›'}))}).catch(()=>mb.remove())}
+   loadMkt().then(M=>{const v=mktVerdict(M);mb.replaceChildren(el('b',{style:'font-size:16px;white-space:nowrap',text:'시장 날씨'}),el('span'),el('span',{class:'chip '+v.tone,text:v.word}),el('span',{class:'mini',text:v.act}),el('span',{class:'car',text:'›'}))}).catch(()=>mb.remove())}
   const f={s:el('input',{type:'text',placeholder:'종목 (예: ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
     earn:el('input',{type:'date','aria-label':'다음 실적 발표일'}),why:el('input',{type:'text',placeholder:'왜 관심 있나 (예: 매출 3년 +30%, 템플릿 6/7)','aria-label':'메모'})};
   Object.values(f).forEach(i=>i.setAttribute('style',inputStyle));
@@ -994,7 +994,7 @@ async function watch(V){
       el('p',{class:'sub',style:'margin:0',text:`신고가 근처 미국 종목 ${SC.n}개에 필수 7개(차트 6 + 실적) 규칙을 돌린 결과예요.\n통과: ${SC.pass.map(x=>x.s).join(', ')}\n아깝게 빠짐: ${SC.near.map(x=>x.s).join(', ')}\n규칙 결과표이고, 추천이 아니에요.`}),
       np.length?el('button',{class:'btn',type:'button',text:`필수 통과 ${np.length}개 넣기`,onclick:()=>add(np)}):'',
       nn.length?el('button',{class:'btn ghost',type:'button',text:`아깝게 빠진 ${nn.length}개도 넣기`,onclick:()=>add(nn)}):''])]);
-      if(!M.length)d.open=true;V.append(d)}}catch(e){}
+      if(!M.length||np.length)d.open=true;V.insertBefore(d,det)}}catch(e){}
   if(!M.length)return;
   try{await quote(M[0].s)}catch(e){V.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'관심 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   const load=el('div',{class:'sub',text:`${M.length}종목 점검하는 중…`});V.append(load);
@@ -1011,7 +1011,7 @@ async function watch(V){
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'피벗·발표일 수정',onclick:()=>{f.s.value=h.s;f.pivot.value=h.pivot||'';f.earn.value=h.earn||'';f.why.value=h.why||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.pivot.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveW(loadW().filter(x=>x.s!==h.s));watch(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
           el('p',{class:'sub',style:'margin:0',text:'규칙 신호를 보여주는 점검표예요. 사고팔지는 해기가 정해요.'})],
-        draw:()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop,...(r.cons.length?{pivotFrom:r.cons[r.cons.length-1][0],marks:[[r.cons[r.cons.length-1][0],'마지막 조임 고점']]}:{})})}}
+        draw:()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop,...(r.cons.length?{pivotFrom:r.cons[r.cons.length-1][0]}:{})})}}
     catch(e){return{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}}}))).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s));
   load.replaceWith(compactList('watch',items,['전체','필수 다 맞음','돌파·코앞','기다림','늦음·깨짐']));
 }
@@ -1149,7 +1149,7 @@ async function market(V){
   V.append(el('div',{class:'card',style:'display:grid;gap:8px'},[el('div',{style:'display:flex;justify-content:space-between;align-items:center;gap:8px'},[el('h2',{style:'margin:0',text:'오늘 시장 날씨'}),el('span',{class:'chip '+v.tone,style:'font-size:14px',text:v.word})]),
     el('div',{class:'verdict '+v.tone},[el('span',{class:'why',text:v.act})]),
     v.why.length?el('ul',{class:'chain'},v.why.map(w=>el('li',{},[el('span',{text:'⚠'}),el('span',{text:w})]))):el('p',{class:'sub',style:'margin:0',text:'지수·체력·분산일 모두 괜찮아요.'}),
-    el('p',{class:'sub',style:'margin:0',text:`${M.asof.slice(5).replace('-','/')} 미국 종가 기준 · ${new Date(M.made.replace(' UTC','Z').replace(' ','T')).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 만듦 (한국 시간)`})]));
+    el('p',{class:'sub',style:'margin:0',text:`${M.asof.slice(5).replace('-','/')} 미국 종가 기준 · ${(k=>`${k.getMonth()+1}/${k.getDate()} ${String(k.getHours()).padStart(2,'0')}:${String(k.getMinutes()).padStart(2,'0')}`)(new Date(M.made.replace(' UTC','Z').replace(' ','T')))} 만듦`})]));
   // 2) 지수
   V.append(el('div',{class:'card',style:'display:grid;gap:10px'},[el('h2',{style:'margin:0',text:'지수 추세'}),...Object.values(M.idx).map(x=>el('div',{style:'display:grid;gap:4px'},[
     el('div',{style:'display:flex;justify-content:space-between;gap:8px'},[el('b',{text:x.name}),el('span',{class:'tk '+(x.r20>=0?'pos':'neg'),text:'20일 '+pc(x.r20)})]),
