@@ -226,7 +226,7 @@ function draw(cv,q,o={}){
   const R=Math.max(58,Math.round(W*0.16)),top=10,ph=Math.round(H*0.70),vt=ph+12,vh=H-vt-14,cw=(W-R)/N,x=i=>(i-s)*cw+cw/2;
   let hi=-1e9,lo=1e9;for(let i=s;i<=end;i++){hi=Math.max(hi,q.bars[i][1]);lo=Math.min(lo,q.bars[i][2]);for(const m of q.ma)if(m[i]!=null){hi=Math.max(hi,m[i]);lo=Math.min(lo,m[i])}}
   if(o.stopPx)lo=Math.min(lo,o.stopPx);(o.lines||[]).forEach(([v])=>{lo=Math.min(lo,v);hi=Math.max(hi,v)});if(o.w52){hi=Math.max(hi,q.hi52[1]);lo=Math.min(lo,q.lo52[1])}
-  const pr=(hi-lo)*0.07;hi+=pr*(o.consMarks?2.6:1);lo-=pr*(o.consMarks?1.6:1);const y=v=>top+(hi-v)/(hi-lo)*(ph-top);
+  const pr=(hi-lo)*0.07;hi+=pr*(o.consMarks?2.6:1);lo-=pr*(o.consMarks?1.2:1);const y=v=>top+(hi-v)/(hi-lo)*(ph-top);
   c.font='11px IBM Plex Mono, monospace';c.lineWidth=1;
   const st0=Math.pow(10,Math.floor(Math.log10((hi-lo)/4))),stp=[1,2,5,10].map(k=>k*st0).find(k=>(hi-lo)/k<=5);
   const ticks=[],tags=[];for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp){c.strokeStyle=css('--grid');c.beginPath();c.moveTo(0,y(v));c.lineTo(W-R,y(v));c.stroke();ticks.push(v)}
@@ -243,7 +243,7 @@ function draw(cv,q,o={}){
   if(o.consMarks&&q.cons.length){q.cons.forEach(([a,b,d],k)=>{if(a<s)return;const xa=x(a),ya=y(q.bars[a][1]),xb=x(b),yb=y(q.bars[b][2]);
     c.strokeStyle='#e5484d';c.lineWidth=1.8;c.setLineDash([5,3]);c.beginPath();c.moveTo(xa,ya);c.lineTo(xb,yb);c.stroke();c.setLineDash([]);
     c.fillStyle='#191f28';c.beginPath();c.arc(xa,ya-12,9,0,7);c.fill();c.fillStyle='#fff';c.font='bold 11px Pretendard, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(String(k+1),xa,ya-11.5);
-    const t='-'+Math.round(d*100)+'%';c.font='bold 11px Pretendard, sans-serif';const tw=c.measureText(t).width+10;c.fillStyle='#fbe6e3';c.beginPath();c.roundRect?c.roundRect(xb-tw/2,yb+6,tw,17,8):c.rect(xb-tw/2,yb+6,tw,17);c.fill();c.fillStyle='#c2473a';c.fillText(t,xb,yb+15);c.textAlign='left';c.textBaseline='alphabetic'})}
+    const t='-'+Math.round(d*100)+'%';c.font='bold 11px Pretendard, sans-serif';const tw=c.measureText(t).width+10,xm=(xa+xb)/2+tw/2+4,ym=(ya+yb)/2;c.fillStyle='#fbe6e3';c.beginPath();c.roundRect?c.roundRect(xm-tw/2,ym-8.5,tw,17,8):c.rect(xm-tw/2,ym-8.5,tw,17);c.fill();c.fillStyle='#c2473a';c.fillText(t,xm,ym+.5);c.textAlign='left';c.textBaseline='alphabetic'})}
   if(o.consLabels){c.fillStyle=css('--ink');c.font='bold 11px IBM Plex Mono, monospace';q.cons.forEach(([a,b,d])=>c.fillText('-'+Math.round(d*100)+'%',x(b)-12,y(q.bars[b][2])+14))}
   const p0=Math.max(s,o.pivotFrom??(q.cons[0]||[L-60])[0]);
   if(o.pivot){c.strokeStyle=css('--hl');c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x(p0),y(q.pivot));c.lineTo(x(end)+cw,y(q.pivot));c.stroke();c.setLineDash([]);tags.push({v:q.pivot,t:'피벗',col:'--hl',dark:true})}
