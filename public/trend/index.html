@@ -1514,7 +1514,7 @@ async function penSection(V){const L=loadPen(),body=el('div',{class:'card',cx:'s
 let MKV0=null;
 function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean).length,m50=q.ma[0][L],m200=q.ma[2][L],hi=q.hi52[1],off=c/hi-1;
   const stage=n===7?'2단계 상승':c<m200&&m200<=q.ma[2][L-22]?'4단계 하락':'옆으로·애매';
-  const T=trades0(h),first=T[0]&&T[0][0],old=!T.length||!first||(Date.now()-new Date(first))/864e5>180;
+  const old=!h.trades||!h.trades.length||(Date.now()-new Date(h.trades[0][0]))/864e5>180;
   const diag=`${stage} · 템플릿 ${n}/7 · 고점 대비 ${pct(off)} · 50일선 ${c>m50?'위':'아래'} · 200일선 ${c>m200?'위':'아래'}`+(MKV0?` · 시장 ${MKV0.word}`:'');
   const say=[];
   if(/팔기/.test(a)&&/무너졌/.test(r.out[0][2]))say.push('희망은 전략이 아니야. 무너진 종목에 미련 두지 마.');
