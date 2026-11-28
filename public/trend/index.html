@@ -1818,7 +1818,7 @@ async function surge(V){
       el('div',{class:'fbar',style:'flex-wrap:wrap;gap:4px'},D.bowlN.map((t,i)=>el('span',{class:'chip '+(x.ok[i]?'ok':''),style:'font-weight:500'+(x.ok[i]?'':';opacity:.55'),text:(x.ok[i]?'✓ ':'✗ ')+t}))),
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} (-${Math.round(x.crash*100)}%) → 지금 $${x.px} (바닥 +${Math.round(x.off*100)}%, ${x.days}일째) · 20일 폭 ${Math.round(x.rng*100)}%`}),
       el('button',{type:'button',class:'btn ghost',style:'min-height:40px;padding:8px;font-size:14px',text:'관심에 넣고 지켜보기',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot:null,earn:null,why:'[급등 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%',added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}})])));
-    V.append(bv)}
+    V.prepend(bv)}
   if(D.rebound){const rv=el('details',{class:'card'},[el('summary',{style:'cursor:pointer;font-weight:700;font-size:17px',text:`🎢 급락 뒤 고개 드는 종목 ${D.rebound.length}개 (규칙 밖 · 재미용)`}),
     el('div',{style:'display:grid;gap:10px;margin-top:10px'},[el('p',{class:'why',style:'margin:0;color:var(--down)',text:'⚠️ 미너비니 규칙은 "떨어지는 칼날은 잡지 않는다"예요. 여긴 52주 고점에서 40% 넘게 빠졌다가 바닥에서 12% 넘게 올라온 종목이에요. 대부분은 다시 빠지거나 오래 옆으로 가요.'}),
       el('p',{class:'sub',style:'margin:0',text:`미국 전체 중 ${D.nreb}개. 공부 포인트: 이 중 나중에 템플릿(7/7)까지 올라오는 게 진짜 "바닥 탈출형"이에요. 관심에 넣고 2단계가 되는지 지켜보는 연습용으로 써요.`}),
