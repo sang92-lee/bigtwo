@@ -103,6 +103,9 @@ canvas{display:block;width:100%;height:auto}
 .ringbox{position:relative;display:grid;justify-items:center;align-content:center;gap:2px}.ringbox svg{display:block}.ringbox .rn{position:absolute;top:0;left:0;right:0;height:64px;display:grid;place-items:center;font-size:14px;font-family:var(--num)}.ringbox .rl{font-size:12px;color:var(--muted)}
 .future{display:grid;gap:10px;margin-top:4px}.fhead{display:flex;justify-content:space-between;align-items:baseline}.fhead .pnl{font-size:20px;font-weight:700}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fgrid div{background:var(--soft);border-radius:12px;padding:8px 10px;display:grid;gap:2px}.fgrid span{font-size:12px;color:var(--muted)}.fgrid b{font-size:15px}
+#view.swl{animation:swl .24s ease-out}#view.swr{animation:swr .24s ease-out}
+@keyframes swl{from{opacity:.4;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:.4;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#view.swl,#view.swr{animation:none}}
 .mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;line-height:1;margin-top:1px;color:#fff;font-family:system-ui,sans-serif}.mk.ok{background:#e3f2e9;color:#2e7d52}.mk.meh{background:#fdf1d6;color:#b7791f}.mk.bad{background:#fbe6e3;color:#c2473a}.mk.info{background:var(--track);color:var(--muted)}
 .fbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.fbar::-webkit-scrollbar{display:none}
 .fbar button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
@@ -1407,6 +1410,15 @@ function prac(){
 }
 const PRAC_DESC={compare:'조건이 다 맞는 쪽 고르기',pivotpick:'A·B·C 선 중 진짜 문턱',stopplace:'수축 바닥·200일선·넉넉히 중',follow:'산 뒤 봉을 보고 출발 판단',sellext:'3주 급등, 일부 팔까 둘까',ma50brk:'수익 중 50일선 이탈',conscount:'바닥 안 흔들림 횟수',tappivot:'차트를 눌러 문턱 높이 찍기',accum:'오른 날 vs 내린 날 거래량',ma:'주가와 50·150·200일선의 위치, 200일선 기울기',stage:'지금이 바닥·오름·꼭대기·내림 중 어디인지',which:'추세 템플릿 7개 중 빠진 것 찾기 (1년 차트)',vcp:'바닥 다질 때 흔들림이 점점 작아졌나',dry:'최근 거래량이 줄었나(말랐나)',act:'산다 · 기다린다 · 쫓지 않는다',stop:'돌파 날 손절선 고르기',size:'계좌 대비 얼마나 살지 계산',ev:'이길 확률과 손익으로 남을지 계산',cut:'손절선에 닿았을 때 어떻게'};
 $('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib);$('tPrac').addEventListener('click',prac);$('tMine').addEventListener('click',()=>mine($('view')));$('tWatch').addEventListener('click',()=>watch($('view')));$('tMkt').addEventListener('click',()=>market($('view')));
+// 옆으로 밀어서 탭 넘기기 (문제 푸는 중·차트·가로 스크롤 줄·입력칸에서는 안 넘어감)
+(()=>{const ORDER=['home','prac','mkt','watch','mine','lib'],GO={home:()=>home(),prac:()=>prac(),mkt:()=>market($('view')),watch:()=>watch($('view')),mine:()=>mine($('view')),lib:()=>lib()};
+  let sx=0,sy=0,st=0,ok=false;const V=$('view');
+  V.addEventListener('touchstart',e=>{const t=e.touches[0],el_=e.target;ok=e.touches.length===1&&!el_.closest('canvas,input,textarea,select,.fbar,.steps,.opts')&&!document.querySelector('#view .top');sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+  V.addEventListener('touchend',e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6)return;
+    const i=ORDER.indexOf(tab==='paper'?'prac':tab);if(i<0)return;const j=i+(dx<0?1:-1);if(j<0||j>=ORDER.length)return;
+    V.classList.remove('swl','swr');void V.offsetWidth;V.classList.add(dx<0?'swl':'swr');GO[ORDER[j]]();window.scrollTo({top:0});setTimeout(()=>V.classList.remove('swl','swr'),260)},{passive:true});
+})();
+
 
 (async()=>{
   try{const l=localStorage.getItem('tt3');P=l?JSON.parse(l):blank()}catch(e){P=blank()}
