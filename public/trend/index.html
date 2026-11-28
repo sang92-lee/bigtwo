@@ -1373,7 +1373,7 @@ function autoStop(h,q){
   if(r.ns&&r.ns>h.stop){h.log=[...(h.log||[]),[today(),h.stop,r.ns,r.out[0][2].split('\n')[0]]];h.stop=r.ns;saveStopOf(h);r=coachHolding(h,q);r.raised=true}
   const lg=(h.log||[]).at(-1);if(lg&&lg[1]&&lg[0]===today()){const rest=r.out[0][2].split('\n').filter(t=>t.startsWith('팔 때'));r.out[0]=['meh',`오늘 할 일: 손절선 올렸어요 → $${h.stop}`,[lg[3],...rest].join('\n')]}
   return r}
-function stopLog(h){const L=h.log||[];if(!L.length)return null;
+function stopLog(h){const L=(h.log||[]).filter(x=>x[0]!==today());if(!L.length)return null;
   return el('div',{class:'dlist'},L.slice(-4).reverse().map(([d,a,b,why])=>el('div',{class:'dsec'},[el('b',{text:`${d.slice(5).replace('-','/')} 손절선 ${a?'$'+a+' → ':''}$${b}`}),el('p',{class:'t15',text:why})])))}
 /* ================= 관심 종목: is the entry right *now*? (signals, not orders) ================= */
 const WKEY='tt-watch';
