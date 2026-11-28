@@ -797,6 +797,7 @@ async function paper(V){
   const head=el('div',{class:'card'});V.append(head);
   const watch=el('div',{class:'card',style:'display:grid;gap:8px'});V.append(watch);
   const posBox=el('div',{class:'card',style:'display:grid;gap:8px'});V.append(posBox);
+  const numBox=el('div');V.append(numBox);
   const histBox=el('details',{class:'card'});V.append(histBox);
   V.append(el('p',{class:'sub',text:'가격은 야후 파이낸스의 최근 종가예요(개인 연습용, 실제 돈 아님). 연습 종목 5개는 추세 템플릿 점수가 높은 순으로 고른 관찰용이고, 사라는 뜻이 아니에요.'}));
   // probe the price route
@@ -818,6 +819,7 @@ async function paper(V){
     for(const p of PP.pos){const q=await quote(p.s).catch(()=>null);if(!q)continue;const g=q.price/p.cost-1;
       posBox.append(el('div',{class:'verdict '+(g>=0?'ok':'bad')},[el('b',{text:`${p.s} ${pct(g)} · ${p.sh}주`}),el('span',{class:'sub',text:`산 값 $${p.cost.toFixed(2)} · 지금 $${q.price.toFixed(2)} · 손절 $${p.stop.toFixed(2)} (${pct(p.stop/p.cost-1)})`}),
         el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'손절선 올리기',onclick:()=>raiseP(p,q)}),el('button',{class:'btn',type:'button',text:'판다',onclick:()=>sellP(p,q)})])]))}
+    numBox.replaceChildren(myNumbers(PP.hist));
     histBox.replaceChildren(el('summary',{style:'cursor:pointer;font-weight:600',text:`지난 매매 ${PP.hist.length}건`}),...PP.hist.slice().reverse().map(h=>el('div',{class:'why',style:'margin-top:8px'},[el('b',{class:h.res>=0?'pos':'neg',text:`${h.s} ${pct(h.res)} `}),tx(`${h.buy}→${h.sell} · ${h.why}`)])),
       el('button',{class:'linkbtn',type:'button',text:'계좌 처음부터 다시',onclick:()=>{if(confirmReset.hidden){confirmReset.hidden=false}else{localStorage.removeItem(PKEY);paper(V)}}}),confirmReset=el('span',{class:'sub',hidden:true,text:' 한 번 더 누르면 지워져요'}));
   }
@@ -960,6 +962,7 @@ async function watch(V){
   tab='watch';setTabs();header();const M=loadW();V.replaceChildren();
   V.append(el('div',{class:'kicker',text:'관심 종목 · 지금 타점인지 점검'}));
   V.append(el('p',{class:'sub',text:'필수 6개가 다 ✓여야 책 기준 타점이에요. 줄을 누르면 차트와 체크리스트가 열려요.\n오늘 종가 기준 점검표이고, 매매 지시가 아니에요. 기록은 이 기기에만 저장돼요.'}));
+  V.append(await marketCard());
   const f={s:el('input',{type:'text',placeholder:'종목 (예: ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
     earn:el('input',{type:'date','aria-label':'다음 실적 발표일'}),why:el('input',{type:'text',placeholder:'왜 관심 있나 (예: 매출 3년 +30%, 템플릿 6/7)','aria-label':'메모'})};
   Object.values(f).forEach(i=>i.setAttribute('style',inputStyle));
@@ -998,7 +1001,7 @@ async function watch(V){
         detail:()=>[el('div',{class:'sub',text:`${q.name} · ${q.date} 종가 · ${h.added}부터 관심`}),h.why?el('div',{class:'sub',text:'메모: '+h.why}):'',
           el('div',{class:'verdict '+r.tone},[el('b',{text:'한마디'}),el('span',{class:'why',text:r.word})]),
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트, 피벗과 손절 후보 표시'}),
-          el('b',{text:'필수 (하나라도 ✗면 책 기준 아님)'}),chkList(r.must),el('b',{text:'가산점 (많을수록 좋음)'}),chkList(r.bonus),
+          el('b',{text:'필수 (하나라도 ✗면 책 기준 아님)'}),chkList(r.must),el('b',{text:'가산점 (많을수록 좋음)'}),chkList(r.bonus),sizeCalc(r.dist>=0?q.price:r.pivot,r.stop),
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'피벗·발표일 바꾸기',onclick:()=>{f.s.value=h.s;f.pivot.value=h.pivot||'';f.earn.value=h.earn||'';f.why.value=h.why||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.pivot.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveW(loadW().filter(x=>x.s!==h.s));watch(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
           el('p',{class:'sub',style:'margin:0',text:'규칙 신호를 보여주는 점검표예요. 사고팔지는 해기가 정해요.'})],
@@ -1058,6 +1061,63 @@ async function mine(V){
         draw:()=>draw($(id),q,{before:160,stopPx:h.stop||null,lines:[[h.cost,'평단','--m50']]})}}
     catch(e){return{s:h.s,group:'위험',ord:3,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}}}))).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s));
   load.replaceWith(compactList('mine',items,['전체','위험','챙길 것','건강']));
+}
+
+/* ================= Minervini tools: position size, my numbers, market health ================= */
+const AKEY='tt-acct';
+const loadAcct=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'null')||{eq:10000,risk:0.0125}}catch(e){return{eq:10000,risk:0.0125}}};
+const saveAcct=a=>{try{localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}};
+// 포지션 크기: 손절에 걸려도 계좌의 1.25~2.5%만 잃게
+function sizeCalc(entry,stop){
+  const A=loadAcct(),box=el('div',{class:'card',style:'display:grid;gap:8px;background:var(--bg)'});
+  const eq=el('input',{type:'number',step:'100',value:String(A.eq),'aria-label':'계좌 금액 달러',style:inputStyle});
+  const en=el('input',{type:'number',step:'0.01',value:entry.toFixed(2),'aria-label':'살 가격',style:inputStyle});
+  const st=el('input',{type:'number',step:'0.01',value:stop.toFixed(2),'aria-label':'손절 가격',style:inputStyle});
+  const rk=el('div',{class:'fbar',role:'group','aria-label':'한 번에 잃어도 되는 비율'});const res=el('div',{class:'why',style:'white-space:pre-line'});
+  const calc=()=>{const E=+eq.value,P=+en.value,S=+st.value,R=A.risk;saveAcct({eq:E,risk:R});
+    rk.replaceChildren(...[0.0125,0.02,0.025].map(v=>el('button',{type:'button','aria-pressed':String(R===v),onclick:()=>{A.risk=v;calc()}},[tx(`계좌의 ${v*100}%`)])));
+    if(!(E>0&&P>0&&S>0&&S<P)){res.textContent='계좌 금액, 살 가격, 손절 가격(살 가격보다 낮게)을 넣어주세요.';return}
+    const per=P-S,lose=E*R,sh=Math.floor(lose/per),cap=Math.floor(E*0.25/P),use=Math.min(sh,cap),w=use*P/E;
+    res.textContent=`손절폭 ${pp(per/P)} · 틀리면 잃는 돈 최대 $${Math.round(lose).toLocaleString()} (계좌의 ${R*100}%)\n→ ${sh}주까지 살 수 있어요.`+
+      (sh>cap?`\n다만 한 종목에 계좌의 25%를 넘기지 않는 게 책 방식이라 ${cap}주(약 $${Math.round(cap*P).toLocaleString()})가 상한이에요.`:`\n금액은 약 $${Math.round(sh*P).toLocaleString()}, 계좌의 ${pp(sh*P/E)}예요.`)+
+      (per/P>0.1?'\n⚠ 손절폭이 10%를 넘어요. 박스가 더 조여지길 기다리는 게 책 방식이에요.':'')+(use<1?'\n⚠ 계좌에 비해 손절폭이 넓어 1주도 못 사요.':'')};
+  [eq,en,st].forEach(i=>i.addEventListener('input',calc));
+  box.append(el('b',{text:'몇 주 살까 · 포지션 크기 계산기'}),el('p',{class:'sub',style:'margin:0',text:'미너비니는 한 번 틀려도 계좌의 1.25~2.5%만 잃게 주식 수를 정해요. 처음엔 작게(1.25%), 잘 될 때만 키워요.'}),
+    el('label',{class:'sub',text:'내 계좌 금액 ($)'}),eq,el('div',{class:'row',style:'gap:8px'},[el('label',{class:'sub',style:'flex:1;display:grid;gap:4px'},[tx('살 가격 ($)'),en]),el('label',{class:'sub',style:'flex:1;display:grid;gap:4px'},[tx('손절 가격 ($)'),st])]),rk,res);
+  calc();return box;
+}
+// 내 숫자: 승률·손익비·기대값, 그리고 점진적 노출(비중을 늘릴 때인가 줄일 때인가)
+function myNumbers(hist){
+  const H=hist.slice(-20),n=H.length,box=el('div',{class:'card',style:'display:grid;gap:8px'});
+  box.append(el('h2',{text:'내 숫자 · 최근 '+n+'번 매매'}));
+  if(n<3){box.append(el('p',{class:'sub',text:'매매가 3번 이상 쌓이면 승률·손익비가 나와요.\n미너비니는 이 숫자로 비중을 늘릴지 줄일지 정해요.'}));return box}
+  const W=H.filter(h=>h.res>0),Lo=H.filter(h=>h.res<=0),avg=a=>a.length?a.reduce((s,h)=>s+h.res,0)/a.length:0;
+  const wr=W.length/n,aw=avg(W),al=avg(Lo),pr=al?aw/Math.abs(al):Infinity,ex=wr*aw+(1-wr)*al,last3=H.slice(-3),l3=last3.filter(h=>h.res<=0).length;
+  box.append(el('div',{class:'stats'},[el('div',{},[el('b',{text:pp(wr)}),tx('승률')]),el('div',{},[el('b',{text:pr===Infinity?'∞':pr.toFixed(1)+' : 1'}),tx('손익비')]),el('div',{},[el('b',{class:ex>=0?'pos':'neg',text:(ex>=0?'+':'')+pp(ex)}),tx('한 번 평균')])]));
+  box.append(el('div',{class:'sub',text:`벌 때 평균 +${pp(aw)} · 잃을 때 평균 ${al<0?'-':''}${pp(Math.abs(al))}`}));
+  const [tone,msg]=l3>=2?['bad','최근 3번 중 '+l3+'번 손절이에요.\n책 방식이면 비중을 줄이고(1.25%), 조건이 더 확실한 자리만 기다릴 때예요.']
+    :ex>0&&last3.every(h=>h.res>0)?['ok','최근 3번 모두 수익이고 기대값이 플러스예요.\n책 방식이면 다음 매매 비중을 조금 키워볼 수 있는 때예요(2%까지).']
+    :ex>0?['meh','기대값은 플러스예요. 지금 비중을 유지하면서 손실을 작게 지키는 게 먼저예요.']
+    :['bad','기대값이 마이너스예요. 손절이 너무 늦거나, 수익을 너무 일찍 판 건 아닌지 지난 매매를 봐요.'];
+  box.append(el('div',{class:'verdict '+tone},[el('b',{text:'점진적 노출'}),el('span',{class:'why',text:msg})]));
+  if(al<-0.1)box.append(el('p',{class:'sub',style:'margin:0',text:`⚠ 잃을 때 평균이 ${pp(Math.abs(al))}예요. 책 기준(최대 10%, 보통 7~8%)보다 커요.`}));
+  return box;
+}
+// 시장 상태: 지수 추세 + 분산일(내리면서 거래량 늘어난 날) + 돌파 종목 수
+function distDays(q){const B=q.bars,L=q.look;let n=0;for(let i=L-24;i<=L;i++){if(B[i][3]<B[i-1][3]*0.998&&B[i][4]>B[i-1][4])n++}return n}
+async function marketCard(){
+  const box=el('div',{class:'card',style:'display:grid;gap:8px'},[el('div',{class:'sub',text:'시장 상태 불러오는 중…'})]);
+  (async()=>{try{const [spy,qqq]=await Promise.all([quote('SPY'),quote('QQQ')]);let SC=null;try{SC=await (await fetch('scan.json')).json()}catch(e){}
+    const st=q=>{const L=q.look,c=q.price,m50=q.ma[0][L],m200=q.ma[2][L],up=m50>q.ma[0][L-10];return{ok:c>m50&&c>m200&&up,mid:c>m200,c,m50,m200,dd:distDays(q),r20:c/q.bars[L-20][3]-1}};
+    const S=st(spy),Q=st(qqq),score=(S.ok?2:S.mid?1:0)+(Q.ok?2:Q.mid?1:0)-(Math.max(S.dd,Q.dd)>=5?1:0);
+    const [tone,word]=score>=4?['ok','좋음 · 돌파가 잘 먹히는 편이에요.']:score>=2?['meh','조심 · 돌파가 자주 실패할 수 있어요. 비중은 작게, 확실한 자리만요.']:['bad','나쁨 · 책 방식이면 현금 비중을 늘리고 기다리는 때예요.'];
+    const line=(nm,x)=>`${nm} ${x.ok?'✓ 50·200일선 위, 50일선 오름':x.mid?'⚠ 200일선 위, 50일선 쪽 약함':'✗ 200일선 아래'} · 20일 ${x.r20>=0?'+':''}${pp(x.r20)} · 분산일 ${x.dd}일`;
+    box.replaceChildren(el('div',{style:'display:flex;justify-content:space-between;align-items:center;gap:8px'},[el('b',{text:'오늘 시장 날씨'}),el('span',{class:'chip '+tone,text:word.split(' · ')[0]})]),
+      el('div',{class:'why',style:'white-space:pre-line',text:word.split(' · ')[1]+'\n'+line('S&P500',S)+'\n'+line('나스닥100',Q)}),
+      SC?el('div',{class:'sub',text:`${SC.asof.slice(5).replace('-','/')} 스캔: 신고가 근처 ${SC.n}종목 중 필수 6개 통과 ${SC.pass.length}개. 통과 종목이 적을수록 약한 장이에요.`}):'',
+      el('p',{class:'sub',style:'margin:0',text:'분산일: 지수가 내리면서 거래량이 전날보다 많았던 날(최근 25일). 5일 넘게 쌓이면 큰돈이 팔고 있다는 신호로 봐요.'}))}
+  catch(e){box.replaceChildren(el('div',{class:'sub',text:'시장 상태를 못 불러왔어요.'}))}})();
+  return box;
 }
 
 /* ================= rule library ================= */
