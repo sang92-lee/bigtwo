@@ -188,15 +188,19 @@ def ko_names(tickers):
     import subprocess
     try: N = json.load(open(NAMES))
     except Exception: N = {}
+    CP = NAMES.replace('names_ko', 'codes_nv')
+    try: CD = json.load(open(CP))
+    except Exception: CD = {}
     for t in tickers:
-        if t in N: continue
+        if t in N and t in CD: continue
         for suf in ('.O', '.N', '.K', '.A', ''):
             try:
                 r = subprocess.run(['curl', '-s', '-m', '8', '-A', 'Mozilla/5.0', f'https://api.stock.naver.com/stock/{t}{suf}/basic'], capture_output=True, text=True)
                 d = json.loads(r.stdout)
-                if d.get('stockName'): N[t] = d['stockName']; break
+                if d.get('stockName'): N[t] = d['stockName']; CD[t] = d.get('reutersCode') or (t + suf); break
             except Exception: pass
     json.dump(N, open(NAMES, 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(CD, open(CP, 'w'), ensure_ascii=False, separators=(',', ':'))
     return N
 
 LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'trend', 'bowl_log.json')
@@ -259,6 +263,8 @@ def build(frames, spy, asof, made):
         for k in ('list', 'plist', 'setup', 'bowl'):
             for x in res.get(k) or []:
                 if N.get(x['s']): x['ko'] = N[x['s']]
+                try: x['nv'] = json.load(open(NAMES.replace('names_ko', 'codes_nv'))).get(x['s'])
+                except Exception: pass
     except Exception as e: print('names failed', e)
     try:
         import datetime
