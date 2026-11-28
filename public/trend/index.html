@@ -1776,15 +1776,16 @@ function kisCard(redraw){
 /* ================= rule library ================= */
 /* ================= 급등주 해부 (재미용 · 사후 분석 · 추천 아님) ================= */
 function surgeChart(x,open){
-  const W=340,H=170,VH=34,c=open?x.c:x.c.slice(0,x.b+1),all=x.c,lo=Math.min(...all),hi=Math.max(...all),n=all.length,pad=4;
-  const X=i=>pad+i*(W-2*pad)/(n-1),Y=v=>pad+(hi-v)/((hi-lo)||1)*(H-VH-2*pad-6);
-  const vmax=Math.max(...x.v.slice(0,open?n:x.b+1))||1,bw=Math.max(1,(W-2*pad)/n-0.6);
-  let g=x.v.slice(0,c.length).map((v,i)=>`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(H-v/vmax*VH).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v/vmax*VH).toFixed(1)}" style="fill:var(${i===x.b?'--up':'--muted'});opacity:${i===x.b?.9:.35}"/>`).join('');
+  const W=340,H=170,VH=34,AX=40,c=open?x.c:x.c.slice(0,x.b+1),all=x.c,lo=Math.min(...c),hi=Math.max(...c),n=all.length,pad=4;
+  const X=i=>pad+i*(W-2*pad-AX)/(n-1),Y=v=>pad+6+(hi-v)/((hi-lo)||1)*(H-VH-2*pad-14);
+  const vmax=Math.max(...x.v.slice(0,open?n:x.b+1))||1,bw=Math.max(1,(W-2*pad-AX)/n-0.6);
+  const fp=v=>'$'+(v>=100?Math.round(v):v>=10?v.toFixed(1):v.toFixed(2));
+  let g=[hi,(hi+lo)/2,lo].map(v=>`<line x1="${pad}" x2="${W-AX}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--line);stroke-width:1" stroke-dasharray="2 3"/><text x="${W-AX+4}" y="${(Y(v)+3.5).toFixed(1)}" style="fill:var(--muted);font-size:10.5px;font-family:var(--num)">${fp(v)}</text>`).join('')+x.v.slice(0,c.length).map((v,i)=>`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(H-v/vmax*VH).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v/vmax*VH).toFixed(1)}" style="fill:var(${i===x.b?'--up':'--muted'});opacity:${i===x.b?.9:.35}"/>`).join('');
   const pre=c.slice(0,x.b+1).map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
   g+=`<polyline points="${pre}" fill="none" style="stroke:var(--ink);stroke-width:1.8" stroke-linejoin="round"/>`;
   if(open&&c.length>x.b+1){const pk=x.b+c.slice(x.b).indexOf(Math.max(...c.slice(x.b))),seg=(a,z,col)=>z>a?`<polyline points="${c.slice(a,z+1).map((v,i)=>X(i+a).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" style="stroke:var(${col});stroke-width:2.2" stroke-linejoin="round"/>`:'';
     g+=seg(x.b,pk,'--rise')+seg(pk,c.length-1,'--fall');if(pk<c.length-1)g+=`<circle cx="${X(pk)}" cy="${Y(c[pk])}" r="3" style="fill:var(--rise)"/>`}
-  if(!open)g+=`<rect x="${X(x.b)+2}" y="0" width="${W-X(x.b)-2}" height="${H}" rx="8" style="fill:var(--track)"/><text x="${(X(x.b)+W)/2}" y="${H/2}" text-anchor="middle" style="fill:var(--muted);font-size:26px;font-weight:700">?</text>`;
+  if(!open)g+=`<rect x="${X(x.b)+2}" y="0" width="${Math.max(0,W-AX-X(x.b)-4)}" height="${H}" rx="8" style="fill:var(--track)"/><text x="${(X(x.b)+W-AX)/2}" y="${H/2}" text-anchor="middle" style="fill:var(--muted);font-size:26px;font-weight:700">?</text>`;
   g+=`<line x1="${X(x.b)}" x2="${X(x.b)}" y1="0" y2="${H}" style="stroke:var(--up);stroke-width:1" stroke-dasharray="3 3"/><circle cx="${X(x.b)}" cy="${Y(all[x.b])}" r="3.5" style="fill:var(--up)"/>`;
   const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${x.s} 차트" style="display:block">${g}</svg>`;return d.firstChild;
 }
