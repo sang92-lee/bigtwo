@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#f2f2f7"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.srow{border-top:.5px solid var(--line)}.srow:first-of-type{border-top:0}.srow summary{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;list-style:none}.srow summary::-webkit-details-marker{display:none}.srow .tt{display:grid;gap:2px;min-width:0;flex:1}.srow .tt b{font-size:17px;font-weight:600}.srow[open] .chev{transform:rotate(135deg)}.srow .chev{transition:transform 150ms ease-out}.sbody{display:grid;gap:12px;padding:2px 0 16px}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#f2f2f7"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.srow{border-top:.5px solid var(--line)}.srow:first-of-type{border-top:0}.srow summary{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;list-style:none}.srow summary::-webkit-details-marker{display:none}.srow .tt{display:grid;gap:2px;min-width:0;flex:1}.srow .tt b{font-size:17px;font-weight:600}.srow[open] .chev{transform:rotate(135deg)}.srow .chev{transition:transform 150ms ease-out}.addbox .srow summary::after{display:none}.sbody{display:grid;gap:12px;padding:2px 0 16px}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"></head><body><title>추세 감별사</title>
 <script>document.documentElement.setAttribute('data-theme','light')</script>
 <meta name="color-scheme" content="only light">
@@ -1807,7 +1807,7 @@ async function surge(V){
 
   // 1) 요약 (다른 탭과 같은 첫 카드)
   V.append(hcard({tag:'div',ic:'flame',col:'var(--orange)',name:'오늘 급등 후보',when:`${asof} 종가`,val:`${SU.length+BW.length}종목`,
-    note:`급등 냄새 ${SU.length} · 급등 밥그릇 ${BW.length}. 아직 안 터진 종목을 규칙으로 골랐어요. 재미용이고 추천은 아니에요.`}));
+    note:`급등 밥그릇 ${BW.length} · 급등 냄새 ${SU.length}. 아직 안 터진 종목을 규칙으로 골랐어요. 재미용이고 추천은 아니에요.`}));
 
   // 2) 급등 냄새
   const sv=el('details',{class:'card addbox'},[el('summary',{text:'급등 냄새'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
@@ -1822,40 +1822,23 @@ async function surge(V){
 
   // 3) 급등 밥그릇
   let bv=null;
-  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'급등 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`크게 폭락한 뒤 바닥을 다지고 올라오는 종목 · 7개 중 6개 이상 ${D.nbowl}개`})]);
+  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'급등 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 종목 · 조건 7개 중 5개 이상 ${D.nbowl}개 ($5 미만 동전주 포함)`})]);
     if(!BW.length)bv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
-    BW.forEach(x=>bv.append(row(x,`고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.n}/7`,x.n===7,[
+    BW.forEach(x=>bv.append(row(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.n}/7`,x.n>=6,[
       surgeChart(x,true,'bottom'),
-      el('b',{text:'밥그릇 조건 (7개 다 맞으면 7/7)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`${x.days}일째`,`바닥 +${Math.round(x.off*100)}%`,'','',`20일 폭 ${Math.round(x.rng*100)}%`,''][i]||undefined]),true),
+      el('b',{text:'밥그릇 조건 (1·2는 필수, 많을수록 좋음)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`바닥 +${Math.round(x.off*100)}%`,`${x.days}일째`,`평소의 ${x.dry}배`,`${x.ud}배`,`20일 폭 ${Math.round(x.rng*100)}%`,`$${x.px}`][i]]),true),
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px} · 20일 폭 ${Math.round(x.rng*100)}%`}),
       addW(x,null,'[급등 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
-    bv.append(how('7가지 조건과 과거 성적',`미국 5년치에서 "6개월 안 2배"가 가장 자주 나온 조합이에요.\n${D.bowlN.map((t,i)=>(i+1)+'. '+t).join('\n')}\n\n아무 날 2배 확률 4% · 6/7(폭락 70% 포함) 25% · 7/7 43%(3배 12%).\n7/7은 5년간 83번뿐이라 운이 섞였을 수 있고, 살아남은 종목만 센 거라 실제보다 좋게 나와요. 2배가 안 되는 쪽은 크게 빠질 수도 있어요.`));
+    bv.append(how('7가지 조건과 과거 성적',`미국 5년치에서 고른 조건이에요.\n${D.bowlN.map((t,i)=>(i+1)+'. '+t).join('\n')}\n\n6개월 안 2배 확률: 아무 날 4% · 필수 2개만 30% · 5개 45% · 6개 56%.\n표본이 작고(5개 이상 133번), 살아남은 종목만 센 거라 실제보다 좋게 나와요. 동전주는 반토막·증자·상장폐지도 흔해요. 재미용이에요.`));
     sv.before(bv)}
-
-  // 3-1) 5달러 미만 밥그릇
-  if(D.pbowl){const PB=D.pbowl,pv=el('details',{class:'card addbox'},[el('summary',{text:'5달러 미만 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`$5 미만 동전주 ${D.npenny}개에 같은 7가지 조건 · 6개 이상 ${D.npbowl}개`})]);
-    if(!PB.length)pv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
-    PB.forEach(x=>pv.append(row(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}%`,`${x.n}/7`,x.n===7,[
-      surgeChart(x,true,'bottom'),
-      el('b',{text:'밥그릇 조건 (7개 다 맞으면 7/7)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`${x.days}일째`,`바닥 +${Math.round(x.off*100)}%`,'','',`20일 폭 ${Math.round(x.rng*100)}%`,''][i]||undefined]),true),
-      el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px}`}),
-      addW(x,null,'[동전주 밥그릇] '+x.n+'/7 · $'+x.px)])));
-    pv.append(how('동전주는 더 조심',`과거 5년 분석에서 $5 미만은 6개월 안 2배 확률이 42%로 가장 높았어요. 그런데 그만큼 반토막, 유상증자(주식 수 늘려 값 희석), 상장폐지도 흔해요.\n시총 5천만$ 이상, 하루 거래대금 50만$ 이상만 골랐어요. 미너비니 규칙에는 없는 영역이라 순수 재미용이에요.`));
-    bv?bv.after(pv):sv.before(pv)}
-  // 4) 급락 뒤 고개 드는 종목 (접힘)
-  if(D.rebound){const rv=el('div',{style:'display:grid;gap:0;margin-top:10px'},[el('p',{class:'sub',style:'margin:0',text:`52주 고점에서 40% 넘게 빠졌다가 바닥에서 12% 넘게 올라온 종목 · ${D.nreb}개 중 ${RB.length}개. 미너비니 규칙 밖이에요("떨어지는 칼날은 잡지 않는다"). 템플릿 7/7까지 올라오는지 지켜보는 연습용.`})]);
-    RB.forEach(x=>rv.append(row(x,`고점 대비 -${Math.round(x.fall*100)}% · 바닥 +${Math.round(x.up*100)}% (${x.days}일)`,`${x.score}/5`,x.score>=4,[
-      surgeChart(x,true,'bottom'),
-      checks([['50일선 올라감',x.m50up],['저점 높아짐',x.hl],['오른 날 거래량이 더 많음',x.ud>=1.3,x.ud+'배'],['200일선 위',x.a200],['바닥에서 50% 안',x.up<=0.5,pc(x.up)]]),
-      addW(x,null,'[급락 반등] 규칙 밖 · 템플릿 되는지 관찰')])));
-    V.append(el('details',{class:'card addbox'},[el('summary',{text:`급락 뒤 고개 드는 종목 ${RB.length}`}),rv]))}
 
   // 5) 이미 터진 급등주 해부 (접힘 · 퀴즈)
   let score=0,tried=0;const sc=el('p',{class:'sub',style:'margin:10px 0 0'});
   const upd=()=>{sc.textContent=tried?`${tried}개 중 규칙과 같은 판단 ${score}개`:'출발점(초록 점선)에서 샀을지 먼저 고르고 결과를 봐요. 결과를 보고 고른 종목이라 공부용이에요.'};upd();
   const kinds=el('div',{class:'fbar',style:'flex-wrap:wrap;margin-top:10px'},Object.entries(D.kinds||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>el('span',{class:'chip '+(tone[k]||''),text:`${k} ${v}`})));
   const lst=el('div',{style:'display:grid;margin-top:6px'});
-  D.list.forEach((x,i)=>{
+  const ALL=[...D.list,...(D.plist||[])];
+  ALL.forEach((x,i)=>{
     const box=el('div',{}),info=el('div',{style:'display:grid;gap:8px'});box.append(surgeChart(x,false));
     const ruleBuy=x.kind==='교과서형',drop=(1+x.now)/(1+x.run)-1;
     const reveal=mine=>{box.replaceChildren(surgeChart(x,true,'start'));if(mine!=null){tried++;if(mine===ruleBuy)score++;upd();buzz(mine===ruleBuy)}
@@ -1869,9 +1852,9 @@ async function surge(V){
           ['출발 날 거래량',x.bvr>=1.4,x.bvr+'배'],['출발 날 갭 작음',x.gap<0.08,pc(x.gap)],['시장보다 강함',x.strong,x.strong?'강함':'약함']]))};
     info.append(el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},[
       el('button',{type:'button',class:'btn',text:'여기서 산다',onclick:()=>reveal(true)}),el('button',{type:'button',class:'btn ghost',text:'안 산다',onclick:()=>reveal(false)})]));
-    lst.append(el('div',{style:'display:grid;gap:10px;padding:14px 0;border-top:.5px solid var(--line)'},[el('div',{style:'display:flex;justify-content:space-between;align-items:baseline'},[el('b',{style:'font-size:17px;font-weight:600',text:`${i+1}. ${x.s}`}),el('span',{class:'sub',text:`출발 ${x.start.slice(5).replace('-','/')}`})]),box,info]));
+    lst.append(el('div',{style:'display:grid;gap:10px;padding:14px 0;border-top:.5px solid var(--line)'},[el('div',{style:'display:flex;justify-content:space-between;align-items:baseline'},[el('b',{style:'font-size:17px;font-weight:600',text:`${i+1}. ${x.s}${x.penny?' · $3 미만':''}`}),el('span',{class:'sub',text:`출발 ${x.start.slice(5).replace('-','/')}`})]),box,info]));
   });
-  V.append(el('details',{class:'card addbox'},[el('summary',{text:`이미 터진 급등주 해부 ${D.list.length}`}),sc,kinds,el('p',{class:'sub',style:'margin:8px 0 0',text:`최근 3개월 급등 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 유형별로 나눈 숫자예요. 교과서형이 "규칙으로 잡을 수 있던 급등"이에요. 초록 점선 = 40일 고점을 처음 넘은 날(출발).`}),lst]));
+  V.append(el('details',{class:'card addbox'},[el('summary',{text:`이미 터진 급등주 해부 ${ALL.length}`}),sc,kinds,el('p',{class:'sub',style:'margin:8px 0 0',text:`최근 3개월 급등 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 유형별로 나눈 숫자예요. 교과서형이 "규칙으로 잡을 수 있던 급등"이에요. 초록 점선 = 40일 고점을 처음 넘은 날(출발).`}),lst]));
 }
 
 function lib(){

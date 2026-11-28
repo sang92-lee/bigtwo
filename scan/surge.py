@@ -129,25 +129,28 @@ def rebound_now(s, d, spy):
                 ud=round(ud, 2), a200=a200, score=int(score), px=round(float(c), 2), low=round(low, 2), b=lo_i - st,
                 c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
 
-BOWL = ['고점 대비 70% 넘게 폭락', '바닥 찍고 60일 넘게 다짐', '바닥에서 20~150% 올라옴', '50일선 위', '50일선 상승 전환', '최근 20일 20% 넘게 출렁임', '200일선 위']
+BOWL = ['고점 대비 70% 넘게 폭락 (필수)', '바닥에서 아직 50% 안 오름 (필수)', '바닥 찍고 60일 넘게 다짐', '최근 거래량 바짝 마름', '매집(오른 날 거래량이 더 많음)', '최근 20일 20% 넘게 출렁임', '주가 $5 미만']
 def bowl_now(s, d):
-    # 급등 밥그릇 7개: 5년치 미국 종목에서 6개월 안 2배 확률이 가장 높던 조합 (7/7 43%, 기본 4%)
+    # 급등 밥그릇: 5년치 미국 종목에서 '폭락 70%↑ + 바닥에서 10~50%'일 때 6개월 안 2배 30%, 7개 중 5개↑ 47%, 6개 56% (기본 4%)
     H, Lw, C, V = (d[k].values for k in ('High', 'Low', 'Close', 'Volume'))
     t = len(C) - 1
     if t < 260: return None
     lo_i = t - 252 + int(np.argmin(Lw[t - 252:t + 1])); lo = float(Lw[lo_i])
     hi_before = float(H[t - 252:lo_i + 1].max()); crash = 1 - lo / hi_before
-    if crash < 0.7: return None
     base_days = t - lo_i; off = C[t] / lo - 1
-    if off >= 1.5: return None  # 바닥에서 이미 150% 넘게 오른 건 발사 끝난 것으로 보고 뺀다
-    m50 = C[t - 49:t + 1].mean(); m50p = C[t - 59:t - 9].mean(); m200 = C[t - 199:t + 1].mean()
+    if crash < 0.7 or not (0.1 <= off < 0.5): return None
+    if H[lo_i:t + 1].max() / lo - 1 >= 0.6: return None  # 바닥 뒤 이미 60% 넘게 튀었던 건(발사 후 식은 것) 뺀다
+    av = V[t - 50:t].mean(); dry = float(V[t - 9:t + 1].mean() / av) if av else 1.0
+    uv = sum(V[i] for i in range(t - 49, t + 1) if C[i] > C[i - 1]); dv = sum(V[i] for i in range(t - 49, t + 1) if C[i] < C[i - 1])
+    ud = float(uv / dv) if dv else 3.0
     rng = C[t - 19:t + 1].max() / C[t - 19:t + 1].min() - 1
-    ok = [True, base_days >= 60, 0.2 <= off < 1.5, C[t] > m50, m50 > m50p, rng >= 0.2, C[t] > m200]
+    ok = [True, True, base_days >= 60, dry < 0.7, ud >= 1.2, rng >= 0.2, C[t] < 5]
     n = int(sum(map(bool, ok)))
-    if n < 6: return None
+    if n < 5: return None
     st = t - 250
     return dict(s=s, n=n, ok=[bool(x) for x in ok], crash=round(float(crash), 3), days=int(base_days), off=round(float(off), 3), rng=round(float(rng), 3),
-                px=round(float(C[t]), 2), low=round(lo, 2), hi=round(hi_before, 2), b=max(0, lo_i - st), c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
+                dry=round(dry, 2), ud=round(ud, 2), px=round(float(C[t]), 2), low=round(lo, 2), hi=round(hi_before, 2), b=max(0, lo_i - st),
+                c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
 
 def penny_bowl(spy):
     # 5달러 미만 종목(시총 5천만$ 이상, 하루 거래대금 50만$ 이상)에 밥그릇 7개를 돌린다. 메인 스캔은 $10 이상만 봐서 따로 받는다.
@@ -156,7 +159,7 @@ def penny_bowl(spy):
     num = lambda x: float(str(x).replace('$', '').replace(',', '') or 0)
     rows = json.loads(r.stdout)['data']['rows']
     U = sorted({x['symbol'].strip() for x in rows if 0.5 <= num(x['lastsale']) < 5 and num(x['marketCap']) >= 5e7 and re.fullmatch(r'[A-Z]{1,5}', x['symbol'].strip())})
-    out = []
+    out = []; sg = []
     for i in range(0, len(U), 300):
         part = U[i:i + 300]
         try: raw = yf.download(part, period='2y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
@@ -167,10 +170,13 @@ def penny_bowl(spy):
                 if len(d) < 260 or (d['Close'].values[-20:] * d['Volume'].values[-20:]).mean() < 5e5: continue
                 b = bowl_now(s, d)
                 if b: out.append(b)
+                if d['Close'].values[-1] < 3:
+                    a = analyze(s, d, spy)
+                    if a: a['penny'] = True; sg.append(a)
             except Exception: pass
     out.sort(key=lambda x: (-x['n'], -x['crash']))
     print('penny universe', len(U), 'bowl', [(x['s'], x['n']) for x in out[:15]])
-    return out, len(U)
+    return out, len(U), sg
 
 def build(frames, spy, asof, made):
     out = []
@@ -202,12 +208,13 @@ def build(frames, spy, asof, made):
         except Exception: pass
     bowl.sort(key=lambda x: (-x['n'], -x['crash']))
     out.sort(key=lambda x: -x['run'])
-    try: pb, pu = penny_bowl(spy)
-    except Exception as e: pb, pu = [], 0; print('penny failed', e)
+    try: pb, pu, psg = penny_bowl(spy)
+    except Exception as e: pb, pu, psg = [], 0, []; print('penny failed', e)
+    psg.sort(key=lambda x: -x['run'])
     top = out[:15]
     cnt = {}
     for x in out[:40]: cnt[x['kind']] = cnt.get(x['kind'], 0) + 1
-    res = dict(asof=asof, made=made, n=len(out), kinds=cnt, list=top, setup=cands[:12], nsetup=len(cands), rebound=reb[:10], nreb=len(reb), bowl=bowl[:15], nbowl=len(bowl), bowlN=BOWL, pbowl=pb[:12], npbowl=len(pb), npenny=pu)
+    res = dict(asof=asof, made=made, n=len(out), kinds=cnt, list=top, plist=psg[:10], setup=cands[:12], nsetup=len(cands), rebound=reb[:10], nreb=len(reb), bowl=sorted(bowl + pb, key=lambda x: (-x['n'], x['off']))[:20], nbowl=len(bowl) + len(pb), bowlN=BOWL, npenny=pu)
     json.dump(res, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('surge', len(out), [x['s'] for x in top], 'setup', [x['s'] for x in cands[:12]], 'rebound', [x['s'] for x in reb[:10]], 'bowl', [(x['s'], x['n']) for x in bowl[:15]])
     return res
