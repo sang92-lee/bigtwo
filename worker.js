@@ -3,7 +3,7 @@
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (url.pathname === '/api/ver') return json({v: 'kv3', kv: !!env.TT});
+    if (url.pathname === '/api/ver') return json({v: 'kv4', kv: !!env.TT, kis: !!(env.KIS_APPKEY && env.KIS_CODE)});
     // /api/list?k=개인코드 : 관심·내 주식 목록 저장/불러오기 (코드 = 열쇠, 코드는 해시로만 저장)
     if (url.pathname === '/api/list') {
       const k = url.searchParams.get('k') || '';
@@ -21,6 +21,36 @@ export default {
         return json({ok: true, ts: clean.ts});
       }
       return json({error: 'method'}, 405);
+    }
+    // /api/kis/holdings?k=코드 : 한국투자증권 해외주식 잔고 (조회 전용, 주문 없음)
+    // 키는 클라우드플레어 비밀값(KIS_APPKEY·KIS_APPSECRET·KIS_CANO·KIS_ACNT·KIS_CODE, 모의투자면 KIS_MOCK=1)에만 둔다.
+    if (url.pathname === '/api/kis/holdings') {
+      if (!env.KIS_APPKEY || !env.KIS_APPSECRET || !env.KIS_CANO || !env.KIS_CODE) return json({error: 'setup', need: ['KIS_APPKEY', 'KIS_APPSECRET', 'KIS_CANO', 'KIS_ACNT', 'KIS_CODE'].filter(k => !env[k])}, 400);
+      if ((url.searchParams.get('k') || '') !== env.KIS_CODE) return json({error: 'code'}, 403);
+      const mock = env.KIS_MOCK === '1', base = mock ? 'https://openapivts.koreainvestment.com:29443' : 'https://openapi.koreainvestment.com:9443';
+      // 접근 토큰: 하루짜리라 KV에 저장해두고 다시 쓴다 (자주 새로 받으면 막힘)
+      let tok = null; try { tok = JSON.parse((await env.TT.get('kis:tok')) || 'null'); } catch (e) {}
+      if (!tok || tok.exp < Date.now() + 600000) {
+        const r = await fetch(base + '/oauth2/tokenP', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({grant_type: 'client_credentials', appkey: env.KIS_APPKEY, appsecret: env.KIS_APPSECRET})});
+        const d = await r.json().catch(() => ({}));
+        if (!d.access_token) return json({error: 'token', msg: d.error_description || d.msg1 || ('http ' + r.status)}, 502);
+        tok = {t: d.access_token, exp: Date.now() + ((+d.expires_in || 86400) * 1000)};
+        await env.TT.put('kis:tok', JSON.stringify(tok), {expirationTtl: Math.max(60, Math.floor((+d.expires_in || 86400) - 60))});
+      }
+      const exch = mock ? ['NASD', 'NYSE', 'AMEX'] : ['NASD'];  // 실전은 NASD = 미국 전체
+      const seen = new Map(), num = x => +String(x ?? '').replace(/,/g, '') || 0;
+      for (const ex of exch) {
+        const q = new URLSearchParams({CANO: env.KIS_CANO, ACNT_PRDT_CD: env.KIS_ACNT || '01', OVRS_EXCG_CD: ex, TR_CRCY_CD: 'USD', CTX_AREA_FK200: '', CTX_AREA_NK200: ''});
+        const r = await fetch(base + '/uapi/overseas-stock/v1/trading/inquire-balance?' + q, {headers: {'content-type': 'application/json; charset=utf-8', authorization: 'Bearer ' + tok.t, appkey: env.KIS_APPKEY, appsecret: env.KIS_APPSECRET, tr_id: mock ? 'VTTS3012R' : 'TTTS3012R', custtype: 'P'}});
+        const d = await r.json().catch(() => ({}));
+        if (d.rt_cd && d.rt_cd !== '0') return json({error: 'balance', msg: d.msg1 || d.msg_cd}, 502);
+        for (const o of (d.output1 || [])) {
+          const sym = String(o.ovrs_pdno || o.pdno || '').trim().toUpperCase(), qty = num(o.ovrs_cblc_qty ?? o.cblc_qty13 ?? o.ord_psbl_qty);
+          if (!sym || qty <= 0) continue;
+          seen.set(sym, {s: sym, name: o.ovrs_item_name || o.prdt_name || sym, qty, cost: num(o.pchs_avg_pric ?? o.avg_unpr3), price: num(o.now_pric2 ?? o.ovrs_now_pric1), pnl: num(o.evlu_pfls_rt) / 100});
+        }
+      }
+      return new Response(JSON.stringify({ok: true, mock, at: new Date().toISOString(), holdings: [...seen.values()]}), {headers: {'content-type': 'application/json', 'cache-control': 'no-store'}});
     }
     // /api/track : 모든 목록에 든 종목 코드만 (매일 스캔 봇이 날짜 기록을 남길 종목)
     if (url.pathname === '/api/track') {

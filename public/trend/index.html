@@ -1088,7 +1088,8 @@ async function mine(V){
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
       const M2=loadMine().filter(x=>x.s!==s);M2.push({s,cost,stop});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,f.cost,f.stop,el('button',{class:'btn',type:'submit',text:'점검하기'}),msg])]);
   if(!M.length)det.open=true;
-  V.append(det);V.append(syncCard(()=>mine(V)));
+  V.append(det);V.append(syncCard(()=>mine(V)));V.append(kisCard(()=>mine(V)));
+  {let st={};try{st=JSON.parse(localStorage.getItem(KKEY)||'{}')}catch(e){}if(st.at&&syncCode()&&Date.now()-st.at>3600e3&&!mine.kis){mine.kis=1;kisPull().then(()=>{mine.kis=0;if(tab==='mine')mine(V)}).catch(()=>{mine.kis=0})}}
   if(!M.length){V.append(el('div',{class:'card sub',text:'아직 넣은 주식이 없어요. 위에서 종목과 평균 단가를 넣어보세요.'}));return}
   try{await quote(M[0].s)}catch(e){V.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'내 주식 코칭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   const load=el('div',{class:'sub',text:'불러오는 중…'});V.append(load);await loadHist();
@@ -1096,7 +1097,7 @@ async function mine(V){
       const group=bad?'위험':meh?'챙길 것':'건강';
       return{s:h.s,group,ord:bad?0:meh?1:2,chip:el('span',{class:'chip '+(bad?'bad':meh?'meh':'ok'),text:bad?`위험 ${bad}`:meh?`챙길 것 ${meh}`:'건강'}),
         mid:el('span',{class:'pnl tk '+(r.g>=0?'pos':'neg'),style:'font-size:15px',text:pct(r.g)}),
-        mini:`평단 $${h.cost} · 지금 $${q.price.toFixed(2)}`+(h.stop?` · 손절 $${h.stop}`:' · 손절선 없음'),
+        mini:(h.qty?`${h.qty}주 · `:'')+`평단 $${h.cost} · 지금 $${q.price.toFixed(2)}`+(h.stop?` · 손절 $${h.stop}`:' · 손절선 없음'),
         detail:()=>[el('div',{class:'sub',text:`${q.name} · ${q.date} 종가`}),
           el('div',{class:'verdict '+(bad?'bad':meh?'meh':'ok')},[el('b',{text:'코치 한마디'}),el('span',{class:'why',text:r.word})]),histBox(h.s),
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),chkList(r.out),
@@ -1272,6 +1273,28 @@ function histBox(s){
   const a=rows[rows.length-1],b=rows.length>1?rows[rows.length-2]:null;
   box.append(el('p',{class:'sub',style:'margin:0',text:b&&b.st!==a.st?md(b.d)+' "'+b.st+'" → '+md(a.d)+' "'+a.st+'"로 바뀌었어요.':rows.length+'일째 기록 중 · RS '+(a.rs||'-')+' · 피벗 $'+a.piv}));
   return box;
+}
+
+/* ================= 한국투자증권 계좌 불러오기 (조회 전용) ================= */
+const KKEY='tt-kis';
+async function kisPull(){const k=syncCode();if(!k)throw new Error('nocode');const r=await fetch('/api/kis/holdings?k='+encodeURIComponent(k),{cache:'no-store'});const d=await r.json().catch(()=>({}));if(!d.ok){const e=new Error(d.error||'fail');e.d=d;throw e}
+  const cur=loadMine(),by=new Map(cur.map(x=>[x.s,x])),got=new Set();
+  const next=d.holdings.map(x=>{got.add(x.s);const o=by.get(x.s)||{};return{...o,s:x.s,cost:Math.round(x.cost*100)/100,qty:x.qty,stop:o.stop??null,src:'kis'}});
+  cur.forEach(x=>{if(!got.has(x.s)&&x.src!=='kis')next.push(x)}); // 손으로 넣은 건 유지, 계좌에서 판 종목은 빠짐
+  saveMine(next);try{localStorage.setItem(KKEY,JSON.stringify({at:Date.now(),n:d.holdings.length,mock:d.mock}))}catch(e){}return d}
+function kisCard(redraw){
+  let st={};try{st=JSON.parse(localStorage.getItem(KKEY)||'{}')}catch(e){}
+  const msg=el('div',{class:'sub'}),hm=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+  const guide=el('ol',{class:'sub',style:'margin:0;padding-left:18px;display:grid;gap:4px'},[
+    el('li',{text:'한국투자증권 KIS Developers(apiportal.koreainvestment.com)에서 오픈API를 신청하고 앱 키·앱 시크릿을 발급받아요.'}),
+    el('li',{text:'클라우드플레어 → Workers & Pages → bigtwo → Settings → Variables and Secrets에서 "Secret"으로 넣어요: KIS_APPKEY, KIS_APPSECRET, KIS_CANO(계좌번호 앞 8자리), KIS_ACNT(뒤 2자리, 보통 01), KIS_CODE(이 앱의 기기 연결 코드와 같게). 모의투자 계좌면 KIS_MOCK=1도 넣어요.'}),
+    el('li',{text:'여기서 "계좌에서 불러오기"를 눌러요. 주문은 하지 않고 잔고만 읽어요. 키는 앱·GitHub 어디에도 저장되지 않아요.'})]);
+  const btn=el('button',{class:'btn',type:'button',text:'계좌에서 불러오기',onclick:async()=>{btn.disabled=true;msg.textContent='계좌 불러오는 중…';msg.classList.add('loading');
+    try{const d=await kisPull();msg.classList.remove('loading');msg.textContent=`${d.holdings.length}종목 불러왔어요${d.mock?' (모의투자)':''}.`;setTimeout(redraw,700)}
+    catch(e){msg.classList.remove('loading');btn.disabled=false;const d=e.d||{};msg.textContent=e.message==='nocode'?'먼저 위의 "기기 연결"에 코드를 넣어주세요.':d.error==='setup'?'아직 키가 설정되지 않았어요. 아래 순서대로 넣어주세요. (빠진 것: '+(d.need||[]).join(', ')+')':d.error==='code'?'기기 연결 코드와 클라우드플레어의 KIS_CODE가 달라요.':d.error==='token'?'접근 토큰을 못 받았어요: '+(d.msg||'')+' (키를 다시 확인해주세요. 토큰은 1분에 한 번만 받을 수 있어요)':d.error==='balance'?'잔고 조회 실패: '+(d.msg||''):'불러오지 못했어요. 인터넷을 확인해주세요.';if(d.error==='setup')g.open=true}}});
+  const g=el('details',{},[el('summary',{class:'sub',style:'cursor:pointer',text:'처음 설정하는 방법'}),el('div',{style:'margin-top:8px'},[guide])]);
+  return el('details',{class:'card addbox'},[el('summary',{text:st.at?`한국투자 계좌 연결됨 · ${hm(st.at)} 불러옴`:'한국투자 계좌 불러오기 (조회 전용)'}),el('div',{style:'display:grid;gap:10px;margin-top:10px'},[
+    el('p',{class:'sub',style:'margin:0',text:'실제 계좌의 해외주식 보유 종목·평단·수량을 내 주식에 채워요. 손절선은 해기가 정한 값을 그대로 둬요. 주문 기능은 없어요.'}),btn,msg,g])]);
 }
 
 /* ================= rule library ================= */
