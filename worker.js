@@ -3,7 +3,7 @@
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (url.pathname === '/api/ver') return json({v: 'kv2', kv: !!env.TT});
+    if (url.pathname === '/api/ver') return json({v: 'kv3', kv: !!env.TT});
     // /api/list?k=개인코드 : 관심·내 주식 목록 저장/불러오기 (코드 = 열쇠, 코드는 해시로만 저장)
     if (url.pathname === '/api/list') {
       const k = url.searchParams.get('k') || '';
@@ -12,9 +12,11 @@ export default {
       if (req.method === 'GET') { const v = await env.TT.get('l:' + h); return new Response(v || '{}', {headers: {'content-type': 'application/json', 'cache-control': 'no-store'}}); }
       if (req.method === 'PUT') {
         const body = await req.text();
-        if (body.length > 60000) return json({error: 'too big'}, 413);
+        if (body.length > 400000) return json({error: 'too big'}, 413);
         let d; try { d = JSON.parse(body); } catch (e) { return json({error: 'bad json'}, 400); }
-        const clean = {ts: Date.now(), watch: Array.isArray(d.watch) ? d.watch.slice(0, 200) : [], mine: Array.isArray(d.mine) ? d.mine.slice(0, 100) : []};
+        const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : null;
+        const clean = {ts: Date.now(), watch: Array.isArray(d.watch) ? d.watch.slice(0, 200) : [], mine: Array.isArray(d.mine) ? d.mine.slice(0, 100) : [],
+          prog: obj(d.prog), paper: obj(d.paper), acct: obj(d.acct)};
         await env.TT.put('l:' + h, JSON.stringify(clean));
         return json({ok: true, ts: clean.ts});
       }
