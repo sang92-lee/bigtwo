@@ -1665,7 +1665,7 @@ async function watch(V){
     earn:el('input',{type:'date','aria-label':'다음 실적 발표일'}),why:el('input',{type:'text',placeholder:'왜 관심 있나 (예: 매출 3년 +30%, 템플릿 6/7)','aria-label':'메모'})};
   Object.values(f).forEach(i=>i.classList.add('field'));
   const msg=el('div',{class:'sub'});
-  const det=el('details',{class:'card addbox'},[el('summary',{text:'종목 직접 넣기'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=await toSym(f.s.value);
+  const det=el('details',{class:'card addbox'},[el('summary',{text:'종목 직접 넣기'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=await toSym(f.s.value);findToss(s);
       if(!s){msg.textContent='종목 코드를 넣어주세요.';return}
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
       const old=loadW().find(x=>x.s===s);const M2=loadW().filter(x=>x.s!==s);
@@ -1741,7 +1741,7 @@ async function mine(V){
   const f={s:el('input',{type:'text',placeholder:'종목 이름이나 티커 (예: 마벨, 삼성전자, MRVL)','aria-label':'종목'}),cost:el('input',{type:'number',step:'0.01',placeholder:'매수 가격 (미국은 달러, 한국은 원)','aria-label':'매수 가격'}),stop:el('input',{type:'number',step:'0.01',placeholder:'내 손절선 $ (비우면 평단 -5.5%로 자동)','aria-label':'손절선'}),date:el('input',{type:'date','aria-label':'산 날'}),qty:el('input',{type:'number',step:'1',min:'1',placeholder:'수량 (주)','aria-label':'수량'})};
   Object.values(f).forEach(i=>i.classList.add('field'));
   const msg=el('div',{class:'sub'});
-  const det=el('details',{class:'card addbox'},[el('summary',{text:'＋ 종목 추가'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=await toSym(f.s.value),cost=+f.cost.value,stop=f.stop.value?+f.stop.value:null;
+  const det=el('details',{class:'card addbox'},[el('summary',{text:'＋ 종목 추가'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=await toSym(f.s.value),cost=+f.cost.value;findToss(s),stop=f.stop.value?+f.stop.value:null;
       if(!s||!cost||(!f.qty.value&&!loadMine().some(x=>x.s===s))){msg.textContent='종목, 매수 가격, 수량은 꼭 넣어주세요.';return}
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
       const old=loadMine().find(x=>x.s===s),M2=loadMine().filter(x=>x.s!==s);const qn=f.qty.value?+f.qty.value:old?.qty||null,dd=f.date.value||old?.date||null;M2.push({s,cost,stop,date:dd,qty:qn,trades:old?.trades||(qn?[[dd||today(),'매수',qn,cost,'처음 넣은 보유']]:undefined),log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,symInput(f.s),el('label',{class:'sub',text:'매수 날짜'}),f.date,f.cost,f.qty,f.stop,el('button',{class:'btn',type:'submit',text:'매매일지 시작'}),msg])]);
@@ -1754,7 +1754,7 @@ async function mine(V){
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
   try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'내 주식 코칭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   const load=el('div',{class:'sub',text:'불러오는 중…'});LB.append(load);await loadHist();
-  MKV0=await loadMkt().then(mktVerdict).catch(()=>null);const PF=[];const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s);PF.push({s:h.s,qty:+h.qty||0,px:q.price,cost:h.cost,cur:q.cur||(/\.KS$/.test(h.s)?'KRW':'USD')});const r=autoStop(h,q),[spy,F]=await wDeps(),w=(()=>{try{return watchCheck({s:h.s,pivot:null,earn:null},q,spy,F)}catch(e){return null}})(),addQ=addOn(h,q,r,w),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
+  M.forEach(h=>findToss(h.s));MKV0=await loadMkt().then(mktVerdict).catch(()=>null);const PF=[];const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s);PF.push({s:h.s,qty:+h.qty||0,px:q.price,cost:h.cost,cur:q.cur||(/\.KS$/.test(h.s)?'KRW':'USD')});const r=autoStop(h,q),[spy,F]=await wDeps(),w=(()=>{try{return watchCheck({s:h.s,pivot:null,earn:null},q,spy,F)}catch(e){return null}})(),addQ=addOn(h,q,r,w),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
       const group=bad?'위험':meh?'챙길 것':'건강';
       return{krw:q.cur==='KRW'||/\.K[SQ]$/.test(h.s),s:h.s,title:KO[h.s]||h.s,v:(+h.qty||0)*q.price*(/\.K[SQ]$/.test(h.s)?1:1350),group,ord:bad?0:meh?1:2,
         chip:el('span',{class:'val',text:h.qty?((q.cur==='KRW'||/\.K[SQ]$/.test(h.s))?Math.round(q.price*h.qty).toLocaleString()+'원':'$'+Math.round(q.price*h.qty).toLocaleString()):(/\.K[SQ]$/.test(h.s)?q.price.toLocaleString()+'원':'$'+q.price.toFixed(2))}),
@@ -2014,8 +2014,11 @@ const sRow=(x,sub,score,good,body)=>el('details',{class:'srow'},[el('summary',{}
 const sHow=(t,lines)=>el('details',{class:'addbox',cx:'divtop'},[el('summary',{cx:'t15',text:t}),el('p',{class:'sub',cx:'mt8',text:lines})]);
 const TOSS={CRDF:'US20200508001',SHMD:'US20211213014',RGC:'US20210715014',OGI:'US20190521002',ORGO:'US20181217001',NAGE:'US20160425001'};fetch('toss_codes.json').then(r=>r.ok?r.json():{}).then(j=>Object.assign(TOSS,j)).catch(()=>{});
 const tossDeep=path=>'https://toss.onelink.me/3563614660?pid=referral&af_force_deeplink=true&af_dp='+encodeURIComponent('supertoss://securities?url='+encodeURIComponent('https://service.tossinvest.com/'+(path?'?nextLandingUrl='+encodeURIComponent(path):''))+'&clearHistory=true')+'&af_web_dp='+encodeURIComponent('https://www.tossinvest.com/');
+try{Object.assign(TOSS,JSON.parse(localStorage.getItem('tt-tossc')||'{}'))}catch(e){}
+window.onTossCode=(t,c)=>{TOSS[t]=c;try{const m=JSON.parse(localStorage.getItem('tt-tossc')||'{}');m[t]=c;localStorage.setItem('tt-tossc',JSON.stringify(m))}catch(e){}document.querySelectorAll('a[data-toss="'+t+'"]').forEach(a=>{a.href=tossDeep('/stocks/'+c);a.textContent='토스 앱에서 종목 보기'})};
+const askToss=new Set(),findToss=s=>{if(!s||askToss.has(s)||TOSS[s]||/\.K[SQ]$/.test(s)||!(NT&&NT.tossCode))return;askToss.add(s);try{NT.tossCode(s)}catch(e){}};
 const tcode=s=>TOSS[s]||(/^(\d{6})\.K[SQ]$/.test(s)?'A'+s.slice(0,6):null);
-const tossBtn=x=>el('a',{class:'btn ghost',href:tcode(x.s)?tossDeep('/stocks/'+tcode(x.s)):tossDeep(''),target:'_blank',rel:'noopener',cx:'btnlink',onclick:()=>{if(!tcode(x.s))try{navigator.clipboard.writeText(x.s)}catch(e){}}},[tx(tcode(x.s)?'토스 앱에서 종목 보기':`토스 앱에서 ${x.s} 찾기 (티커 복사됨)`)]);
+const tossBtn=x=>(findToss(x.s),el('a',{'data-toss':x.s,class:'btn ghost',href:tcode(x.s)?tossDeep('/stocks/'+tcode(x.s)):tossDeep(''),target:'_blank',rel:'noopener',cx:'btnlink',onclick:()=>{if(!tcode(x.s))try{navigator.clipboard.writeText(x.s)}catch(e){}}},[tx(tcode(x.s)?'토스 앱에서 종목 보기':`토스 앱에서 ${x.s} 찾기 (티커 복사됨)`)]));
 const tossLink=t=>'https://toss.onelink.me/3563614660?pid=referral&af_force_deeplink=true&af_dp='+encodeURIComponent('supertoss://securities?url='+encodeURIComponent('https://service.tossinvest.com/?nextLandingUrl='+encodeURIComponent('/stocks/'+t))+'&clearHistory=true')+'&af_web_dp='+encodeURIComponent('https://www.tossinvest.com/stocks/'+t);
 const BKEY='tt-bowl',loadBowl=()=>{try{return JSON.parse(localStorage.getItem(BKEY)||'[]')}catch(e){return[]}},saveBowl=L=>{try{localStorage.setItem(BKEY,JSON.stringify(L))}catch(e){}try{syncPush()}catch(e){}};
 function myBowlCard(){
