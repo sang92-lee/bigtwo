@@ -3,6 +3,7 @@
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (url.pathname === '/api/ver') return json({v: 'kv1', kv: !!env.TT});
     if (url.pathname === '/api/chart') {
       const s = (url.searchParams.get('s') || '').toUpperCase();
       if (!/^[A-Z0-9.\-^=]{1,12}$/.test(s)) return json({error: 'bad symbol'}, 400);

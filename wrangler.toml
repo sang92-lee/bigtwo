@@ -6,3 +6,7 @@ main = "worker.js"
 [assets]
 directory = "./public"
 binding = "ASSETS"
+
+# 추세 감별사 목록 동기화 (관심·내 주식). id 없이 두면 배포 때 자동으로 만들어진다.
+[[kv_namespaces]]
+binding = "TT"
