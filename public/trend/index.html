@@ -1955,18 +1955,24 @@ $('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib
   // 안쪽에 옆으로 스크롤되는 칸이 있으면 그 칸이 손가락을 가져간다(탭 넘기기 안 함)
   const hscroll=n=>{for(;n&&n!==V;n=n.parentElement){const o=getComputedStyle(n).overflowX;if((o==='auto'||o==='scroll')&&n.scrollWidth>n.clientWidth+1)return true}return false};
   const set=(x,anim)=>{V.style.transition=anim?'transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s':'none';V.style.transform=x?`translateX(${x}px)`:'';V.style.opacity=x?String(Math.max(.35,1-Math.abs(x)/innerWidth*.9)):''};
-  V.addEventListener('touchstart',e=>{const t=e.touches[0],tg=e.target;ok=e.touches.length===1&&idx()>=0&&!tg.closest('canvas,input,textarea,select,.fbar,.steps,.opts')&&!document.querySelector('#view .top')&&!hscroll(tg);sx=t.clientX;sy=t.clientY;st=Date.now();drag=false;dx=0},{passive:true});
-  V.addEventListener('touchmove',e=>{if(!ok)return;const t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
-    if(!drag){if(Math.abs(mx)<10&&Math.abs(my)<10)return;if(Math.abs(my)>Math.abs(mx)){ok=false;return}drag=true}
+  // 손가락 하나(포인터)만 따라간다. 시작할 때마다 이전 상태를 지워서, 한 번 넘긴 뒤에도 다음 넘기기가 막히지 않게 한다
+  let pid=null,busy=0,tm=0,noclick=0;
+  V.addEventListener('click',e=>{if(Date.now()<noclick){e.stopPropagation();e.preventDefault()}},true);
+  const clean=()=>{clearTimeout(tm);V.style.transition='';V.style.transform='';V.style.opacity=''};
+  V.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(Date.now()<busy)return;const tg=e.target;
+    pid=null;drag=false;dx=0;clean();
+    if(idx()<0||tg.closest('canvas,input,textarea,select,.fbar,.steps,.opts')||document.querySelector('#view .top')||hscroll(tg))return;
+    pid=e.pointerId;sx=e.clientX;sy=e.clientY;st=Date.now()},{passive:true});
+  V.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const mx=e.clientX-sx,my=e.clientY-sy;
+    if(!drag){if(Math.abs(mx)<10&&Math.abs(my)<10)return;if(Math.abs(my)>Math.abs(mx)){pid=null;return}drag=true}
     const i=idx(),edge=(mx>0&&i===0)||(mx<0&&i===ORDER.length-1);dx=edge?mx*.25:mx;set(dx,false)},{passive:true});
-  const end=()=>{if(!ok||!drag){ok=false;return}ok=false;const i=idx(),j=i+(dx<0?1:-1),fast=Date.now()-st<300&&Math.abs(dx)>40;
-    if((Math.abs(dx)>innerWidth*.28||fast)&&j>=0&&j<ORDER.length){const w=innerWidth*(dx<0?-1:1);set(w,true);
-      setTimeout(()=>{GO[ORDER[j]]();window.scrollTo({top:0});set(-w*.6,false);requestAnimationFrame(()=>requestAnimationFrame(()=>set(0,true)));setTimeout(()=>{V.style.transition='';V.style.transform='';V.style.opacity=''},260)},200)}
-    else{set(0,true);setTimeout(()=>{V.style.transition=''},240)}};
-  // 브라우저가 스크롤을 가져가면(touchcancel) 넘기지 않고 제자리로만 돌린다
-  const cancel=()=>{const was=drag;ok=false;drag=false;dx=0;if(was){set(0,true);setTimeout(()=>{V.style.transition=''},240)}else if(V.style.transform){V.style.transition='';V.style.transform='';V.style.opacity=''}};
-  V.addEventListener('touchend',end,{passive:true});V.addEventListener('touchcancel',cancel,{passive:true});
-  window.addEventListener('pageshow',cancel);
+  const end=e=>{if(e.pointerId!==pid)return;pid=null;if(!drag)return;drag=false;noclick=Date.now()+350;const i=idx(),j=i+(dx<0?1:-1),fast=Date.now()-st<300&&Math.abs(dx)>40;
+    if((Math.abs(dx)>innerWidth*.28||fast)&&j>=0&&j<ORDER.length){const w=innerWidth*(dx<0?-1:1);busy=Date.now()+420;set(w,true);
+      tm=setTimeout(()=>{GO[ORDER[j]]();window.scrollTo({top:0});set(-w*.6,false);requestAnimationFrame(()=>requestAnimationFrame(()=>set(0,true)));tm=setTimeout(clean,260)},200)}
+    else{set(0,true);tm=setTimeout(clean,240)}};
+  const cancel=e=>{if(e&&e.pointerId!==undefined&&e.pointerId!==pid)return;const was=drag;pid=null;drag=false;dx=0;if(was){set(0,true);tm=setTimeout(clean,240)}else clean()};
+  V.addEventListener('pointerup',end,{passive:true});V.addEventListener('pointercancel',cancel,{passive:true});
+  window.addEventListener('pageshow',()=>cancel());
 })();
 
 
