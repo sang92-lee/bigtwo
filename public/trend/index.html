@@ -225,7 +225,7 @@ h1{font-size:30px;font-weight:700}
 .lib summary{font-size:17px;font-weight:400;line-height:1.4}
 .addbox summary{font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:28px}.addbox summary::after{content:'';width:8px;height:8px;border-right:2px solid #c4c4c7;border-bottom:2px solid #c4c4c7;transform:rotate(45deg) translateY(-3px);transition:transform .2s}.addbox[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
 input::placeholder{color:#a1a1a6}
-.rowi .car{font-size:22px;font-weight:300;color:#c4c4c7;line-height:1}
+.rowi .car{font-size:22px;font-weight:300;color:#c4c4c7;line-height:1;transition:transform .2s ease-out}.rowi .car.on{transform:rotate(90deg)}
 /* apple-design: 누르는 순간 반응, 크기별 자간, 투명도 줄이기 존중 */
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button,summary,.tile,.rowi,.rli{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1328,7 +1328,7 @@ function compactList(key,items,groups){
     const vis=items.filter(it=>(S.g==='전체'||it.group===S.g)&&(!S.q||it.s.includes(S.q)));
     box.replaceChildren(...(vis.length?vis.map(it=>{const on=S.open===it.s;
       const row=el('button',{type:'button',class:'rowi','aria-expanded':on?'true':'false',onclick:()=>{S.open=on?null:it.s;render();if(!on)requestAnimationFrame(()=>box.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest',behavior:'smooth'}))}},
-        [el('span',{class:'tk',text:it.s}),it.mid||el('span'),it.chip,el('span',{class:'mini',text:it.mini}),el('span',{class:'car',text:on?'▲':'▼','aria-hidden':'true'})]);
+        [el('span',{class:'tk',text:it.s}),it.mid||el('span'),it.chip,el('span',{class:'mini',text:it.mini}),el('span',{class:'car'+(on?' on':''),text:'›','aria-hidden':'true'})]);
       const w=el('div',{class:'rowwrap'},[row]);if(on){w.append(el('div',{class:'rowd'},it.detail()));requestAnimationFrame(it.draw)}return w})
       :[el('div',{class:'card sub',text:'이 조건에 맞는 종목이 없어요.'})]));
   }
@@ -1337,11 +1337,11 @@ function compactList(key,items,groups){
 const inputStyle='font:inherit;font-size:17px;padding:11px 14px;min-height:44px;border:0;border-radius:10px;background:var(--track);color:var(--ink);min-width:0;width:100%';
 async function mine(V){
   tab='mine';setTabs();header();const M=loadMine();if(Date.now()-(mine.pt||0)>120e3){mine.pt=Date.now();syncPull().then(c=>{if(c&&tab==='mine')mine(V)})}V.replaceChildren();
-  V.append(el('p',{class:'sub',text:'실제로 가진 주식을 책 규칙에 비춰 봐요. 줄을 누르면 차트와 점검표가 열려요.\n매매 지시가 아니라 점검표예요. 기기 연결을 하면 목록이 서버에도 저장돼요.'}));
+  V.append(el('p',{class:'sub',text:'가진 주식을 책 규칙에 비춰 보는 점검표예요.'}));
   const f={s:el('input',{type:'text',placeholder:'종목 (예: MRVL)','aria-label':'종목'}),cost:el('input',{type:'number',step:'0.01',placeholder:'평균 단가 $','aria-label':'평균 단가'}),stop:el('input',{type:'number',step:'0.01',placeholder:'내 손절선 $ (없으면 비워요)','aria-label':'손절선'})};
   Object.values(f).forEach(i=>i.setAttribute('style',inputStyle));
   const msg=el('div',{class:'sub'});
-  const det=el('details',{class:'card addbox'},[el('summary',{text:'+ 내 주식 넣기 · 고치기'}),el('form',{style:'display:grid;gap:8px;margin-top:10px',onsubmit:async e=>{e.preventDefault();const s=f.s.value.trim().toUpperCase(),cost=+f.cost.value,stop=f.stop.value?+f.stop.value:null;
+  const det=el('details',{class:'card addbox'},[el('summary',{text:'내 주식 넣기'}),el('form',{style:'display:grid;gap:8px;margin-top:10px',onsubmit:async e=>{e.preventDefault();const s=f.s.value.trim().toUpperCase(),cost=+f.cost.value,stop=f.stop.value?+f.stop.value:null;
       if(!s||!cost){msg.textContent='종목과 평균 단가는 꼭 넣어주세요.';return}
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
       const M2=loadMine().filter(x=>x.s!==s);M2.push({s,cost,stop});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,f.cost,f.stop,el('button',{class:'btn',type:'submit',text:'점검하기'}),msg])]);
