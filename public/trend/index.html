@@ -1422,8 +1422,8 @@ function watchCheck(h,q,spy,F){
   if(spy){const S=spy.bars,SL=spy.look;let h1=SL-40;for(let i=SL-40;i<=SL;i++)if(S[i][3]>S[h1][3])h1=i;let l1=h1;for(let i=h1;i<=SL;i++)if(S[i][3]<S[l1][3])l1=i;
     const sd=S[l1][3]/S[h1][3]-1,ix=t=>q.T.indexOf(t),qi=ix(spy.T[h1]),ql=ix(spy.T[l1]),dd=d=>new Date(spy.T[d]*1000).toISOString().slice(5,10).replace('-','/');
     if(sd>-0.03||qi<0||ql<0||l1===SL)bonus.push(['info','테니스공 움직임 (R21)','최근 두 달 안에 시장(S&P500)이 3% 넘게 빠진 구간이 없거나 아직 바닥 중이라, 이번엔 판단을 미뤄요.']);
-    else{const xd=B[ql][3]/B[qi][3]-1,xr=c/B[ql][3]-1,sr=S[SL][3]/S[l1][3]-1,good=c>=B[qi][3]||xr>=1.5*sr;
-      bonus.push([good?'ok':'meh','테니스공 움직임 (R21)',`시장이 ${dd(h1)}~${dd(l1)} ${pp(-sd)} 빠질 때 이 종목은 ${xd>=0?'+':'-'}${pp(Math.abs(xd))}.\n그 뒤 시장 ${sr>=0?'+':''}${pp(sr)}, 이 종목 ${xr>=0?'+':''}${pp(xr)}`+(good?' · 시장보다 빨리 튀어 올랐어요.':' · 아직 시장보다 빨리 튀진 않았어요.')])}}
+    else{const xd=B[ql][3]/B[qi][3]-1,xr=c/B[ql][3]-1,sr=S[SL][3]/S[l1][3]-1,good=xd>=sd&&(c>=B[qi][3]||xr>=1.5*sr);
+      bonus.push([good?'ok':'meh','테니스공 움직임 (R21)',`시장이 ${dd(h1)}~${dd(l1)} ${pp(-sd)} 빠질 때 이 종목은 ${xd>=0?'+':'-'}${pp(Math.abs(xd))}.\n그 뒤 시장 ${sr>=0?'+':''}${pp(sr)}, 이 종목 ${xr>=0?'+':''}${pp(xr)}`+(good?' · 덜 빠지고 시장보다 빨리 튀어 올랐어요.':xd<sd?' · 시장보다 더 많이 빠졌어요.':' · 아직 시장보다 빨리 튀진 않았어요.')])}}
   // ---- 책의 매수 조건 더 꼼꼼히 ----
   {// 돌파 날 마감 위치: 하루 범위 위쪽에서 끝났나
    if(cross>=0){const b=B[cross],pos=(b[3]-b[2])/((b[1]-b[2])||1e-9);bonus.push([pos>=0.6?'ok':pos>=0.4?'meh':'bad','돌파 날 힘 있게 마감',`돌파한 날 하루 범위의 ${Math.round(pos*100)}% 위치에서 끝났어요`+(pos>=0.6?' · 위쪽 마감이라 사는 힘이 셌어요.':pos>=0.4?' · 중간쯤이에요.':' · 아래쪽 마감이라 힘이 약했어요.')])}
