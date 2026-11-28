@@ -1807,7 +1807,7 @@ async function surge(V){
 
   // 1) 요약 (다른 탭과 같은 첫 카드)
   V.append(hcard({tag:'div',ic:'flame',col:'var(--orange)',name:'오늘 급등 후보',when:`${asof} 종가`,val:`${SU.length+BW.length}종목`,
-    note:`급등 밥그릇 ${BW.length} · 급등 냄새 ${SU.length}. 아직 안 터진 종목을 규칙으로 골랐어요. 재미용이고 추천은 아니에요.`}));
+    note:`동전주 밥그릇 ${BW.length} · 급등 냄새 ${SU.length}. 아직 안 터진 종목을 규칙으로 골랐어요. 재미용이고 추천은 아니에요.`}));
 
   // 2) 급등 냄새
   const sv=el('details',{class:'card addbox'},[el('summary',{text:'급등 냄새'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
@@ -1820,15 +1820,15 @@ async function surge(V){
   sv.append(how('읽는 법','사는 날은 지금이 아니라 피벗을 거래량 실어(평소 1.4배 넘게) 뚫는 날이에요.\n냄새가 나도 대부분은 안 터져요. 지켜볼 종목을 고르는 용도예요.'));
   V.append(sv);
 
-  // 3) 급등 밥그릇
+  // 3) 동전주 밥그릇
   let bv=null;
-  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'급등 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 종목 · 조건 7개 중 5개 이상 ${D.nbowl}개 ($5 미만 동전주 포함)`})]);
+  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'동전주 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 종목 · $5 미만 동전주 중 조건 7개 중 5개 이상 ${D.nbowl}개`})]);
     if(!BW.length)bv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
     BW.forEach(x=>bv.append(row(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.n}/7`,x.n>=6,[
       surgeChart(x,true,'bottom'),
       el('b',{text:'밥그릇 조건 (1·2는 필수, 많을수록 좋음)'}),checks(D.bowlN.map((t,i)=>[t,x.ok[i],[`-${Math.round(x.crash*100)}%`,`바닥 +${Math.round(x.off*100)}%`,`${x.days}일째`,`평소의 ${x.dry}배`,`${x.ud}배`,`20일 폭 ${Math.round(x.rng*100)}%`,`$${x.px}`][i]]),true),
       el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} → 지금 $${x.px} · 20일 폭 ${Math.round(x.rng*100)}%`}),
-      addW(x,null,'[급등 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
+      addW(x,null,'[동전주 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%')])));
     bv.append(how('7가지 조건과 과거 성적',`미국 5년치에서 고른 조건이에요.\n${D.bowlN.map((t,i)=>(i+1)+'. '+t).join('\n')}\n\n6개월 안 2배 확률: 아무 날 4% · 필수 2개만 30% · 5개 45% · 6개 56%.\n표본이 작고(5개 이상 133번), 살아남은 종목만 센 거라 실제보다 좋게 나와요. 동전주는 반토막·증자·상장폐지도 흔해요. 재미용이에요.`));
     sv.before(bv)}
 

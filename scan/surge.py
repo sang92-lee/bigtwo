@@ -129,7 +129,7 @@ def rebound_now(s, d, spy):
                 ud=round(ud, 2), a200=a200, score=int(score), px=round(float(c), 2), low=round(low, 2), b=lo_i - st,
                 c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
 
-BOWL = ['고점 대비 70% 넘게 폭락 (필수)', '바닥에서 아직 50% 안 오름 (필수)', '바닥 찍고 60일 넘게 다짐', '최근 거래량 바짝 마름', '매집(오른 날 거래량이 더 많음)', '최근 20일 20% 넘게 출렁임', '주가 $5 미만']
+BOWL = ['고점 대비 70% 넘게 폭락 (필수)', '바닥에서 아직 50% 안 오름 (필수)', '바닥 찍고 60일 넘게 다짐', '최근 거래량 바짝 마름', '매집(오른 날 거래량이 더 많음)', '최근 20일 20% 넘게 출렁임', '주가 $5 미만 (동전주)']
 def bowl_now(s, d):
     # 급등 밥그릇: 5년치 미국 종목에서 '폭락 70%↑ + 바닥에서 10~50%'일 때 6개월 안 2배 30%, 7개 중 5개↑ 47%, 6개 56% (기본 4%)
     H, Lw, C, V = (d[k].values for k in ('High', 'Low', 'Close', 'Volume'))
@@ -146,7 +146,7 @@ def bowl_now(s, d):
     rng = C[t - 19:t + 1].max() / C[t - 19:t + 1].min() - 1
     ok = [True, True, base_days >= 60, dry < 0.7, ud >= 1.2, rng >= 0.2, C[t] < 5]
     n = int(sum(map(bool, ok)))
-    if n < 5: return None
+    if n < 5 or C[t] >= 5: return None
     st = t - 250
     return dict(s=s, n=n, ok=[bool(x) for x in ok], crash=round(float(crash), 3), days=int(base_days), off=round(float(off), 3), rng=round(float(rng), 3),
                 dry=round(dry, 2), ud=round(ud, 2), px=round(float(C[t]), 2), low=round(lo, 2), hi=round(hi_before, 2), b=max(0, lo_i - st),
