@@ -1783,7 +1783,7 @@ function surgeChart(x,open){
   g+=`<polyline points="${pre}" fill="none" style="stroke:var(--ink);stroke-width:1.8" stroke-linejoin="round"/>`;
   if(open&&c.length>x.b+1){const pk=x.b+c.slice(x.b).indexOf(Math.max(...c.slice(x.b))),seg=(a,z,col)=>z>a?`<polyline points="${c.slice(a,z+1).map((v,i)=>X(i+a).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" style="stroke:var(${col});stroke-width:2.2" stroke-linejoin="round"/>`:'';
     g+=seg(x.b,pk,'--rise')+seg(pk,c.length-1,'--fall');if(pk<c.length-1)g+=`<circle cx="${X(pk)}" cy="${Y(c[pk])}" r="3" style="fill:var(--rise)"/>`}
-  else g+=`<rect x="${X(x.b)+2}" y="0" width="${W-X(x.b)-2}" height="${H}" rx="8" style="fill:var(--track)"/><text x="${(X(x.b)+W)/2}" y="${H/2}" text-anchor="middle" style="fill:var(--muted);font-size:26px;font-weight:700">?</text>`;
+  if(!open)g+=`<rect x="${X(x.b)+2}" y="0" width="${W-X(x.b)-2}" height="${H}" rx="8" style="fill:var(--track)"/><text x="${(X(x.b)+W)/2}" y="${H/2}" text-anchor="middle" style="fill:var(--muted);font-size:26px;font-weight:700">?</text>`;
   g+=`<line x1="${X(x.b)}" x2="${X(x.b)}" y1="0" y2="${H}" style="stroke:var(--up);stroke-width:1" stroke-dasharray="3 3"/><circle cx="${X(x.b)}" cy="${Y(all[x.b])}" r="3.5" style="fill:var(--up)"/>`;
   const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${x.s} 차트" style="display:block">${g}</svg>`;return d.firstChild;
 }
@@ -1806,6 +1806,19 @@ async function surge(V){
       el('p',{class:'sub',style:'margin:0',text:`피벗 $${x.piv}까지 ${Math.round(-x.dist*1000)/10}% · 바닥 ${x.weeks}주 · 조임 ${x.cons.map(v=>'-'+Math.round(v*100)+'%').join('→')} · 거래량 ${x.dry}배 · 템플릿 ${x.n7}/7${x.strong?' · 시장보다 강함':''}`}),
       el('button',{type:'button',class:'btn ghost',style:'min-height:40px;padding:8px;font-size:14px',text:'관심 종목에 넣기 (피벗 $'+x.piv+')',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot:x.piv,earn:null,why:'[급등 냄새] '+x.score+'/'+(x.max||5)+' · '+(x.sig||[]).join(', '),added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}})]))});
     V.append(sv)}
+  if(D.bowl){const bv=el('div',{class:'card',style:'display:grid;gap:10px'},[el('h2',{style:'margin:0',text:`🍚 급등 밥그릇 ${D.bowl.length?D.bowl.length+'개':''}`}),
+    el('p',{class:'sub',style:'margin:0',text:`크게 폭락한 뒤 바닥을 다지고 밥그릇처럼 올라오는 종목이에요. 미국 5년치에서 "6개월 안 2배"가 가장 자주 나온 7가지 조건으로 찾았어요. (미국 전체 중 6개 이상 ${D.nbowl}개)`}),
+    el('div',{class:'ilist',style:'margin:0'},D.bowlN.map((t,i)=>el('div',{class:'ili',style:'font-size:14px;min-height:0;padding:6px 0'},[el('span',{text:(i+1)+'. '+t})]))),
+    el('p',{class:'sub',style:'margin:0',text:'과거 성적 (아무 날 기준 6개월 안 2배 확률): 기본 4% · 6/7이면서 폭락 70%↑ 25% · 7/7 43% (3배는 12%).'}),
+    el('p',{class:'why',style:'margin:0;color:var(--down)',text:'⚠️ 7/7은 5년 동안 83번밖에 없던 드문 경우라 운이 섞였을 수 있어요. 또 지금 살아남은 종목만으로 센 거라(망한 종목은 빠짐) 실제보다 좋게 나와요. 2배가 안 되는 57%는 크게 빠질 수도 있어요. 재미용·추천 아님!'})]);
+    if(!D.bowl.length)bv.append(el('p',{class:'why',style:'margin:0',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
+    D.bowl.forEach(x=>bv.append(el('div',{style:'display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px'},[
+      el('div',{style:'display:flex;justify-content:space-between;align-items:baseline;gap:8px'},[el('b',{style:'font-size:17px',text:x.s}),el('span',{class:'chip '+(x.n===7?'ok':'meh'),text:'밥그릇 '+x.n+'/7'})]),
+      surgeChart(x,true),
+      el('div',{class:'fbar',style:'flex-wrap:wrap;gap:4px'},D.bowlN.map((t,i)=>el('span',{class:'chip '+(x.ok[i]?'ok':''),style:'font-weight:500'+(x.ok[i]?'':';opacity:.55'),text:(x.ok[i]?'✓ ':'✗ ')+t}))),
+      el('p',{class:'sub',style:'margin:0',text:`$${x.hi} → 바닥 $${x.low} (-${Math.round(x.crash*100)}%) → 지금 $${x.px} (바닥 +${Math.round(x.off*100)}%, ${x.days}일째) · 20일 폭 ${Math.round(x.rng*100)}%`}),
+      el('button',{type:'button',class:'btn ghost',style:'min-height:40px;padding:8px;font-size:14px',text:'관심에 넣고 지켜보기',onclick:e=>{const cur=new Set(loadW().map(w=>w.s));if(!cur.has(x.s))saveW(loadW().concat([{s:x.s,pivot:null,earn:null,why:'[급등 밥그릇] '+x.n+'/7 · 폭락 -'+Math.round(x.crash*100)+'%',added:new Date().toISOString().slice(0,10)}]));e.target.textContent='넣었어요 ✓';e.target.disabled=true}})])));
+    V.append(bv)}
   if(D.rebound){const rv=el('details',{class:'card'},[el('summary',{style:'cursor:pointer;font-weight:700;font-size:17px',text:`🎢 급락 뒤 고개 드는 종목 ${D.rebound.length}개 (규칙 밖 · 재미용)`}),
     el('div',{style:'display:grid;gap:10px;margin-top:10px'},[el('p',{class:'why',style:'margin:0;color:var(--down)',text:'⚠️ 미너비니 규칙은 "떨어지는 칼날은 잡지 않는다"예요. 여긴 52주 고점에서 40% 넘게 빠졌다가 바닥에서 12% 넘게 올라온 종목이에요. 대부분은 다시 빠지거나 오래 옆으로 가요.'}),
       el('p',{class:'sub',style:'margin:0',text:`미국 전체 중 ${D.nreb}개. 공부 포인트: 이 중 나중에 템플릿(7/7)까지 올라오는 게 진짜 "바닥 탈출형"이에요. 관심에 넣고 2단계가 되는지 지켜보는 연습용으로 써요.`}),

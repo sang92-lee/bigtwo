@@ -129,6 +129,25 @@ def rebound_now(s, d, spy):
                 ud=round(ud, 2), a200=a200, score=int(score), px=round(float(c), 2), low=round(low, 2), b=lo_i - st,
                 c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
 
+BOWL = ['고점 대비 70% 넘게 폭락', '바닥 찍고 60일 넘게 다짐', '바닥에서 20~150% 올라옴', '50일선 위', '50일선 상승 전환', '최근 20일 20% 넘게 출렁임', '200일선 위']
+def bowl_now(s, d):
+    # 급등 밥그릇 7개: 5년치 미국 종목에서 6개월 안 2배 확률이 가장 높던 조합 (7/7 43%, 기본 4%)
+    H, Lw, C, V = (d[k].values for k in ('High', 'Low', 'Close', 'Volume'))
+    t = len(C) - 1
+    if t < 260: return None
+    lo_i = t - 252 + int(np.argmin(Lw[t - 252:t + 1])); lo = float(Lw[lo_i])
+    hi_before = float(H[t - 252:lo_i + 1].max()); crash = 1 - lo / hi_before
+    if crash < 0.7: return None
+    base_days = t - lo_i; off = C[t] / lo - 1
+    m50 = C[t - 49:t + 1].mean(); m50p = C[t - 59:t - 9].mean(); m200 = C[t - 199:t + 1].mean()
+    rng = C[t - 19:t + 1].max() / C[t - 19:t + 1].min() - 1
+    ok = [True, base_days >= 60, 0.2 <= off < 1.5, C[t] > m50, m50 > m50p, rng >= 0.2, C[t] > m200]
+    n = int(sum(map(bool, ok)))
+    if n < 6: return None
+    st = t - 250
+    return dict(s=s, n=n, ok=[bool(x) for x in ok], crash=round(float(crash), 3), days=int(base_days), off=round(float(off), 3), rng=round(float(rng), 3),
+                px=round(float(C[t]), 2), low=round(lo, 2), hi=round(hi_before, 2), b=max(0, lo_i - st), c=[round(float(x), 2) for x in C[st:]], v=[int(x) for x in V[st:] / 1000])
+
 def build(frames, spy, asof, made):
     out = []
     for s, d in frames.items():
@@ -151,13 +170,20 @@ def build(frames, spy, asof, made):
             if r: reb.append(r)
         except Exception: pass
     reb.sort(key=lambda x: (-x['score'], -x['ud']))
+    bowl = []
+    for s, d in frames.items():
+        try:
+            r = bowl_now(s, d)
+            if r: bowl.append(r)
+        except Exception: pass
+    bowl.sort(key=lambda x: (-x['n'], -x['crash']))
     out.sort(key=lambda x: -x['run'])
     top = out[:15]
     cnt = {}
     for x in out[:40]: cnt[x['kind']] = cnt.get(x['kind'], 0) + 1
-    res = dict(asof=asof, made=made, n=len(out), kinds=cnt, list=top, setup=cands[:12], nsetup=len(cands), rebound=reb[:10], nreb=len(reb))
+    res = dict(asof=asof, made=made, n=len(out), kinds=cnt, list=top, setup=cands[:12], nsetup=len(cands), rebound=reb[:10], nreb=len(reb), bowl=bowl[:15], nbowl=len(bowl), bowlN=BOWL)
     json.dump(res, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
-    print('surge', len(out), [x['s'] for x in top], 'setup', [x['s'] for x in cands[:12]], 'rebound', [x['s'] for x in reb[:10]])
+    print('surge', len(out), [x['s'] for x in top], 'setup', [x['s'] for x in cands[:12]], 'rebound', [x['s'] for x in reb[:10]], 'bowl', [(x['s'], x['n']) for x in bowl[:15]])
     return res
 
 if __name__ == '__main__':
