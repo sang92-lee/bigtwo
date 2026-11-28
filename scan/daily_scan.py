@@ -2,6 +2,10 @@
 # 규칙 결과표일 뿐, 매매 추천이 아니다. GitHub Actions(scan.yml)가 평일 아침마다 실행한다.
 import json, os, re, sys, time, datetime, warnings, urllib.request
 import numpy as np, pandas as pd, yfinance as yf
+_jd = json.dump
+def _np(o):
+    return o.item() if hasattr(o, 'item') else str(o)
+json.dump = lambda *a, **k: _jd(*a, default=_np, **k)
 warnings.filterwarnings('ignore')
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'public', 'trend', 'scan.json')
@@ -163,7 +167,7 @@ for x in res[:60]:
     why = (f"[{today.strftime('%m/%d')} 스캔] " + ('필수 7개 통과' if not miss else '빠진 것: ' + ', '.join(miss)) +
            f". 피벗 ${x['pivot']}, 손절 {x['risk'] * 100:.1f}%" + (f", 거래량 {x['bvr']}배" if x['since'] is not None else '') +
            (f". EPS {eps}" + (' (가속)' if acc else '') if eps else '') + (f", 매출 {r7 * 100:+.0f}%" if r7 is not None else ''))
-    item = dict(s=x['s'], why=why, acc=acc, earn=ed, earnEst=est, fund=fund_ok)
+    item = dict(s=x['s'], why=why, acc=bool(acc), earn=ed, earnEst=bool(est), fund=bool(fund_ok))
     if not miss: P.append(item)
     elif len(miss) == 1 and len(N) < 12: N.append(item)
     time.sleep(0.3)
