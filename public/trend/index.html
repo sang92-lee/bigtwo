@@ -317,7 +317,7 @@ h1{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.03em;padding-
     <button type="button" id="inst" class="chip ok" hidden style="border:0;cursor:pointer;min-height:32px;padding:4px 12px;font-size:12.5px">앱으로 설치</button>
     <div class="prog" id="prog"></div>
   </header>
-  <nav class="tabs" aria-label="화면"><button type="button" id="tHome" aria-pressed="true">수련</button><button type="button" id="tPrac" aria-pressed="false">연습</button><button type="button" id="tMkt" aria-pressed="false">시장</button><button type="button" id="tSurge" aria-pressed="false">급등주</button><button type="button" id="tWatch" aria-pressed="false">관심</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tLib" aria-pressed="false">규칙</button></nav>
+  <nav class="tabs" aria-label="화면"><button type="button" id="tHome" aria-pressed="true">수련</button><button type="button" id="tPrac" aria-pressed="false">연습</button><button type="button" id="tMkt" aria-pressed="false">시장</button><button type="button" id="tSurge" aria-pressed="false">밥그릇</button><button type="button" id="tWatch" aria-pressed="false">관심</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tLib" aria-pressed="false">규칙</button></nav>
   <main id="view" aria-live="polite"><p class="sub loading">불러오는 중…</p></main>
 </div>
 
@@ -1774,7 +1774,7 @@ function kisCard(redraw){
 }
 
 /* ================= rule library ================= */
-/* ================= 급등주 해부 (재미용 · 사후 분석 · 추천 아님) ================= */
+/* ================= 밥그릇 해부 (재미용 · 사후 분석 · 추천 아님) ================= */
 function surgeChart(x,open,leg){
   const W=340,H=170,VH=34,AX=40,c=open?x.c:x.c.slice(0,x.b+1),all=x.c,lo=Math.min(...c),hi=Math.max(...c),n=all.length,pad=4;
   const X=i=>pad+i*(W-2*pad-AX)/(n-1),Y=v=>pad+6+(hi-v)/((hi-lo)||1)*(H-VH-2*pad-14);
@@ -1809,7 +1809,7 @@ function bowlChart(x){
 }
 async function surge(V){
   tab='surge';setTabs();header();V.replaceChildren(el('div',{class:'sub',text:'불러오는 중…'}));
-  let D;try{const r=await fetch('surge.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw 0;D=await r.json()}catch(e){V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'급등주 자료가 아직 없어요'}),el('p',{class:'why',text:'평일 아침 8시쯤 스캔이 돌면 새로 만들어져요.'})]));return}
+  let D;try{const r=await fetch('surge.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw 0;D=await r.json()}catch(e){V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'밥그릇 자료가 아직 없어요'}),el('p',{class:'why',text:'평일 아침 8시쯤 스캔이 돌면 새로 만들어져요.'})]));return}
   V.replaceChildren();
   const pc=x=>(x>=0?'+':'')+Math.round(x*100)+'%',asof=D.asof.slice(5).replace('-','/'),SU=D.setup||[],BW=D.bowl||[],RB=D.rebound||[];
   const tone={'교과서형':'ok','추세 이어가기형':'meh','애매형':'meh','바닥 탈출형':'bad','갭 급등형':'bad'};
@@ -1846,7 +1846,7 @@ async function surge(V){
     bv.append(how('7가지 조건과 과거 성적',`미국 5년치에서 고른 조건이에요.\n${D.bowlN.map((t,i)=>(i+1)+'. '+t).join('\n')}\n\n6개월 안 2배 확률: 아무 날 4% · 필수 2개만 30% · 5개 45% · 6개 56%.\n표본이 작고(5개 이상 133번), 살아남은 종목만 센 거라 실제보다 좋게 나와요. 동전주는 반토막·증자·상장폐지도 흔해요. 재미용이에요.`));
     sv.before(bv)}
 
-  // 5) 이미 터진 급등주 해부 (접힘 · 퀴즈)
+  // 5) 이미 터진 밥그릇 해부 (접힘 · 퀴즈)
   let score=0,tried=0;const sc=el('p',{class:'sub',style:'margin:10px 0 0'});
   const upd=()=>{sc.textContent=tried?`${tried}개 중 규칙과 같은 판단 ${score}개`:'출발점(초록 점선)에서 샀을지 먼저 고르고 결과를 봐요. 결과를 보고 고른 종목이라 공부용이에요.'};upd();
   const kinds=el('div',{class:'fbar',style:'flex-wrap:wrap;margin-top:10px'},Object.entries(D.kinds||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>el('span',{class:'chip '+(tone[k]||''),text:`${k} ${v}`})));
@@ -1868,7 +1868,7 @@ async function surge(V){
       el('button',{type:'button',class:'btn',text:'여기서 산다',onclick:()=>reveal(true)}),el('button',{type:'button',class:'btn ghost',text:'안 산다',onclick:()=>reveal(false)})]));
     lst.append(el('div',{style:'display:grid;gap:10px;padding:14px 0;border-top:.5px solid var(--line)'},[el('div',{style:'display:flex;justify-content:space-between;align-items:baseline'},[el('b',{style:'font-size:17px;font-weight:600',text:`${i+1}. ${x.s}${x.penny?' · $3 미만':''}`}),el('span',{class:'sub',text:`출발 ${x.start.slice(5).replace('-','/')}`})]),box,info]));
   });
-  V.append(el('details',{class:'card addbox'},[el('summary',{text:`이미 터진 급등주 해부 ${ALL.length}`}),sc,kinds,el('p',{class:'sub',style:'margin:8px 0 0',text:`최근 3개월 급등 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 유형별로 나눈 숫자예요. 교과서형이 "규칙으로 잡을 수 있던 급등"이에요. 초록 점선 = 40일 고점을 처음 넘은 날(출발).`}),lst]));
+  V.append(el('details',{class:'card addbox'},[el('summary',{text:`이미 터진 밥그릇 해부 ${ALL.length}`}),sc,kinds,el('p',{class:'sub',style:'margin:8px 0 0',text:`최근 3개월 급등 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 유형별로 나눈 숫자예요. 교과서형이 "규칙으로 잡을 수 있던 급등"이에요. 초록 점선 = 40일 고점을 처음 넘은 날(출발).`}),lst]));
 }
 
 function lib(){
@@ -1880,7 +1880,7 @@ function lib(){
     L.append(el('details',{},[el('summary',{},[tx(r.text),el('span',{class:'st',text:st})]),el('p',{class:'why',style:'margin:8px 0 0',text:r.a})]))});
   V.append(L);
 }
-function setTabs(){$('tHome').setAttribute('aria-pressed',tab==='home');$('tLib').setAttribute('aria-pressed',tab==='lib');$('tPrac').setAttribute('aria-pressed',tab==='prac');$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt');$('tSurge').setAttribute('aria-pressed',tab==='surge');const T={home:'수련',prac:'연습',mkt:'시장',watch:'관심 종목',mine:'내 주식',lib:'규칙',paper:'가상 계좌',surge:'급등주 해부'};const h=document.querySelector('h1');if(h)h.textContent=T[tab]||'추세 감별사'}
+function setTabs(){$('tHome').setAttribute('aria-pressed',tab==='home');$('tLib').setAttribute('aria-pressed',tab==='lib');$('tPrac').setAttribute('aria-pressed',tab==='prac');$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt');$('tSurge').setAttribute('aria-pressed',tab==='surge');const T={home:'수련',prac:'연습',mkt:'시장',watch:'관심 종목',mine:'내 주식',lib:'규칙',paper:'가상 계좌',surge:'밥그릇 해부'};const h=document.querySelector('h1');if(h)h.textContent=T[tab]||'추세 감별사'}
 const logQ=(n,ok)=>{P.tot.n+=n;P.tot.ok+=ok;P.q=P.q||{};const d=today(),x=P.q[d]||(P.q[d]={n:0,ok:0});x.n+=n;x.ok+=ok};
 // 연습량 카드: 오늘 · 이번 주 · 7일 막대 · 주간 목표 · 익힘 현황
 function practiceCard(){
