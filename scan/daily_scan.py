@@ -1,0 +1,152 @@
+# 추세 감별사 매일 스캔: 미국 종목 전체에 미너비니 '필수 6개'를 돌려 public/trend/scan.json 을 만든다.
+# 규칙 결과표일 뿐, 매매 추천이 아니다. GitHub Actions(scan.yml)가 평일 아침마다 실행한다.
+import json, os, re, sys, time, datetime, warnings, urllib.request
+import numpy as np, pandas as pd, yfinance as yf
+warnings.filterwarnings('ignore')
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, '..', 'public', 'trend', 'scan.json')
+HIST = os.path.join(HERE, '..', 'public', 'trend', 'scan_hist.json')
+UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept': 'application/json, text/plain, */*', 'Accept-Language': 'en-US,en;q=0.9'}
+
+def get(url, timeout=30):
+    # 나스닥은 파이썬 기본 요청을 막아서 curl 로 받는다
+    import subprocess
+    r = subprocess.run(['curl', '-s', '-m', str(timeout), '-A', 'Mozilla/5.0', url], capture_output=True, text=True)
+    return json.loads(r.stdout)
+
+def num(x):
+    try: return float(str(x).replace('$', '').replace(',', ''))
+    except Exception: return 0.0
+
+# 1) 종목 목록: 나스닥 전체 목록 → 시총 3억$·주가 $10 이상. 실패하면 지난 목록을 쓴다.
+UFILE = os.path.join(HERE, 'universe.txt')
+try:
+    rows = get('https://api.nasdaq.com/api/screener/stocks?tableonly=true&download=true', 60)['data']['rows']
+    U = sorted({r['symbol'].strip() for r in rows if num(r['marketCap']) >= 3e8 and num(r['lastsale']) >= 10
+                and re.fullmatch(r'[A-Z]{1,5}', r['symbol'].strip())})
+    if len(U) > 1000: open(UFILE, 'w').write(' '.join(U))
+except Exception as e:
+    print('universe fetch failed:', e)
+    U = open(UFILE).read().split()
+print('universe', len(U))
+
+# 2) 가격 2년치 (나눠서 받기)
+def dl(tickers):
+    for k in range(3):
+        try: return yf.download(tickers, period='2y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
+        except Exception as e: print('download retry', e); time.sleep(5)
+    return None
+frames = {}
+for i in range(0, len(U), 300):
+    part = U[i:i + 300]; raw = dl(part)
+    if raw is None: continue
+    for s in part:
+        try:
+            d = raw[s].dropna()
+            if len(d) >= 260: frames[s] = d
+        except Exception: pass
+spy = dl(['SPY'])
+spy = spy['SPY'].dropna() if isinstance(spy.columns, pd.MultiIndex) else spy.dropna()
+print('priced', len(frames))
+
+def rs(c):
+    r = lambda k: c[-1] / c[max(0, len(c) - 1 - k)] - 1
+    return 0.4 * r(63) + 0.2 * r(126) + 0.2 * r(189) + 0.2 * r(252)
+SRS = rs(spy['Close'].values)
+
+def zig(H, Lw, s, e, th=0.05):
+    pts = []; mode = None; ei = s; ep = H[s]
+    for i in range(s + 1, e + 1):
+        if mode != 'down':
+            if H[i] >= ep: ep, ei = H[i], i
+            elif Lw[i] <= ep * (1 - th): pts.append(('P', ei, ep)); mode = 'down'; ep, ei = Lw[i], i
+        else:
+            if Lw[i] <= ep: ep, ei = Lw[i], i
+            elif H[i] >= ep * (1 + th): pts.append(('T', ei, ep)); mode = 'up'; ep, ei = H[i], i
+    if mode == 'down': pts.append(('T', ei, ep))
+    return pts
+
+# 3) 필수 1~5 (차트) — 관심 탭 watchCheck 와 같은 규칙
+res = []
+for s, d in frames.items():
+    try:
+        H, Lw, C, V = d['High'].values, d['Low'].values, d['Close'].values, d['Volume'].values
+        L = len(C) - 1; c = C[L]; cs = pd.Series(C)
+        m50, m150, m200 = [cs.rolling(n).mean().values for n in (50, 150, 200)]
+        tp = [c > m150[L] and c > m200[L], m150[L] > m200[L], m200[L] > m200[L - 22], m50[L] > m150[L] and m50[L] > m200[L],
+              c > m50[L], c >= 1.3 * Lw[L - 251:].min(), c >= 0.75 * H[L - 251:].max()]
+        n = int(sum(map(bool, tp)))
+        if n < 7: continue
+        rsd = rs(C) - SRS
+        a0 = max(0, L - 250)
+        for i in range(a0, L - 2):
+            if H[i] > H[a0]: a0 = i
+        cons = []; lp = None
+        for t, i, p in zig(H, Lw, a0, L):
+            if t == 'P': lp = (i, p)
+            elif lp: cons.append((lp[0], i, 1 - p / lp[1])); lp = None
+        cons = cons[-6:]
+        if not cons: continue
+        last = cons[-1]; pivot = H[last[0]]; dist = c / pivot - 1
+        av = lambda i: V[max(0, i - 50):i].mean()
+        cross = -1
+        for i in range(L, max(a0, L - 25), -1):
+            if C[i] > pivot and C[i - 1] <= pivot: cross = i; break
+        since = None if cross < 0 else L - cross; bvr = 0.0 if cross < 0 else float(V[cross] / av(cross))
+        stop = Lw[last[1]]; risk = 1 - stop / max(c, pivot)
+        m = [rsd > 0, dist >= 0, since is not None and bvr >= 1.4, 0 <= dist <= 0.05, risk <= 0.10]
+        if sum(m) < 4: continue
+        res.append(dict(s=s, ok=int(sum(m)), m=[bool(x) for x in m], rsd=round(float(rsd), 3), dist=round(float(dist), 3), since=since, bvr=round(bvr, 2),
+                        risk=round(float(risk), 3), pivot=round(float(pivot), 2), stop=round(float(stop), 2), cons=[round(float(x[2]), 3) for x in cons],
+                        price=round(float(c), 2), asof=str(d.index[-1].date())))
+    except Exception as e:
+        pass
+print('candidates', len(res))
+
+# 4) 필수 6 (실적 발표일) + 실적 가속은 후보만 확인
+def earn_date(s):
+    try:
+        t = get(f'https://api.nasdaq.com/api/analyst/{s}/earnings-date')['data']['reportText'] or ''
+        m = re.search(r'(\d{2})/(\d{2})/(\d{4})', t)
+        if m: return f'{m[3]}-{m[1]}-{m[2]}', False
+        row = get(f'https://api.nasdaq.com/api/company/{s}/earnings-surprise')['data']['earningsSurpriseTable']['rows'][0]
+        m = re.search(r'(\d{2})/(\d{2})/(\d{4})', row['dateReported'])
+        if m: return (datetime.date(int(m[3]), int(m[1]), int(m[2])) + datetime.timedelta(days=91)).isoformat(), True
+    except Exception: pass
+    return None, False
+
+def eps_note(s):
+    try:
+        ed = yf.Ticker(s).get_earnings_dates(limit=12).sort_index(); p = ed[ed['Reported EPS'].notna()]
+        e = list(p['Reported EPS'].astype(float))
+        y = [None if e[k - 4] <= 0 else round(e[k] / e[k - 4] - 1, 2) for k in range(max(4, len(e) - 4), len(e))]
+        txt = ' → '.join('적자기준' if v is None else f'{v * 100:+.0f}%' for v in y)
+        acc = len(y) >= 2 and y[-1] is not None and y[-1] >= 0.25 and (y[-2] is None or y[-1] > y[-2])
+        return txt, acc
+    except Exception: return '', False
+
+res.sort(key=lambda x: (-x['ok'], x['risk']))
+names = ['템플릿·상대강도', '피벗 돌파', '돌파 거래량', '피벗 5% 안', '손절 10% 안']
+today = datetime.date.fromisoformat(res[0]['asof']) if res else datetime.date.today()
+P, N = [], []
+for x in res[:40]:
+    ed, est = earn_date(x['s'])
+    soon = ed is not None and 0 <= (datetime.date.fromisoformat(ed) - today).days <= 14
+    eps, acc = eps_note(x['s']) if (x['ok'] == 5 or len(N) < 12) else ('', False)
+    miss = [n for n, v in zip(names, x['m']) if not v] + (['실적 발표 코앞'] if soon else []) + (['실적 발표일 확인 필요'] if ed is None else [])
+    why = (f"[{today.strftime('%m/%d')} 스캔] " + ('필수 6개 통과' if not miss else '빠진 것: ' + ', '.join(miss)) +
+           f". 피벗 ${x['pivot']}, 손절 {x['risk'] * 100:.1f}%" + (f", 거래량 {x['bvr']}배" if x['since'] is not None else '') +
+           (f". EPS {eps}" + (' (가속)' if acc else '') if eps else ''))
+    item = dict(s=x['s'], why=why, acc=acc, earn=ed, earnEst=est)
+    if not miss: P.append(item)
+    elif len(N) < 12: N.append(item)
+    time.sleep(0.3)
+
+out = dict(asof=today.isoformat(), n=len(frames), pass_=P, near=N, made=datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC'))
+out['pass'] = out.pop('pass_')
+json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+try: hist = json.load(open(HIST))
+except Exception: hist = []
+hist = [h for h in hist if h.get('asof') != out['asof']] + [dict(asof=out['asof'], n=out['n'], pass_list=[p['s'] for p in P], near=[p['s'] for p in N])]
+json.dump(hist[-120:], open(HIST, 'w'), ensure_ascii=False, separators=(',', ':'))
+print('pass', [p['s'] for p in P], 'near', [p['s'] for p in N])

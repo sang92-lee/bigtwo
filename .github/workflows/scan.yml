@@ -1,0 +1,25 @@
+name: trend-scan
+# 추세 감별사 매일 스캔: 평일 미국 장 마감 뒤(한국 아침 8시쯤) 필수 6개 통과 종목을 새로 뽑는다
+on:
+  schedule:
+    - cron: "0 23 * * 1-5"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet yfinance pandas numpy lxml
+      - run: python scan/daily_scan.py
+      - name: commit results
+        run: |
+          git config user.name "trend-scan-bot"
+          git config user.email "trend-scan-bot@users.noreply.github.com"
+          git add public/trend/scan.json public/trend/scan_hist.json scan/universe.txt
+          git diff --cached --quiet || (git commit -m "추세 감별사: 매일 스캔 $(date -u +%Y-%m-%d)" && git pull --rebase && git push)
