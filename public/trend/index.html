@@ -100,7 +100,7 @@ canvas{display:block;width:100%;height:auto}
 .stp b{font-size:12.5px;white-space:nowrap}.stp .sub{font-size:10.5px;line-height:1.3}.stp .num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--track);color:var(--muted);font-weight:800;font-size:13px}
 .stp.on{background:#f1f8f4;border-color:#cfe6d9}.stp.on .num{background:var(--brand);color:#fff}.stp.nx{border-color:var(--brand);box-shadow:0 0 0 3px #e3f2e9}.stp.nx .num{background:#e3f2e9;color:var(--brand)}
 .pi{display:inline-flex;align-items:center;gap:10px}.ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font-weight:800;font-size:14px}
-.ringbox{display:flex;align-items:center;gap:8px;justify-content:center}.ringbox>div{display:grid;text-align:left}.ringbox b{font-size:17px}
+.ringbox{position:relative;display:grid;justify-items:center;align-content:center;gap:2px}.ringbox svg{display:block}.ringbox .rn{position:absolute;top:0;left:0;right:0;height:64px;display:grid;place-items:center;font-size:14px;font-family:var(--num)}.ringbox .rl{font-size:12px;color:var(--muted)}
 .mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;line-height:1;margin-top:1px;color:#fff;font-family:system-ui,sans-serif}.mk.ok{background:#e3f2e9;color:#2e7d52}.mk.meh{background:#fdf1d6;color:#b7791f}.mk.bad{background:#fbe6e3;color:#c2473a}.mk.info{background:var(--track);color:var(--muted)}
 .fbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.fbar::-webkit-scrollbar{display:none}
 .fbar button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
@@ -295,7 +295,7 @@ function routineCard(){
 }
 const ring=(v,max,lbl)=>{const f=max?v/max:0,R=26,C=2*Math.PI*R;const d=document.createElement('div');d.className='ringbox';
   d.innerHTML=`<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--track)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/></svg>`;
-  d.append(el('div',{},[el('b',{text:`${v}/${max}`}),el('span',{class:'sub',text:lbl})]));return d};
+  d.firstChild.insertAdjacentElement('afterend',el('b',{class:'rn',text:`${v}/${max}`}));d.append(el('span',{class:'rl',text:lbl}));return d};
 function home(){
   tab='home';setTabs();header();const V=$('view');V.replaceChildren();
   if(!P.tot.n&&!Object.keys(P.items).length)V.append(el('div',{class:'card',style:'display:grid;gap:6px'},[el('h2',{text:'처음 왔다면 👋'}),el('p',{class:'why',style:'margin:0',text:'미너비니 책의 규칙 37개를 하루 3개씩 배워요. 처음엔 그림과 쉬운 설명으로 읽기만 하고, 다음 날 퀴즈로 다시 나와요. 잊을 때쯤 또 나와서 자연스럽게 외워져요.'}),el('p',{class:'why',style:'margin:0',text:'마지막엔 실제 과거 차트로 "매매 한 판"을 해요. 산 뒤 120일이 하루씩 지나가고, 떨어질 때·오를 때마다 어떻게 할지 골라요. 모르는 규칙이 나오면 힌트가 떠요.'})]));
