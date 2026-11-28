@@ -229,7 +229,7 @@ input::placeholder{color:#a1a1a6}
 /* apple-design: 누르는 순간 반응, 크기별 자간, 투명도 줄이기 존중 */
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button,summary,.tile,.rowi,.rli{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{overscroll-behavior-y:none}
+html,body{overscroll-behavior-y:none;overflow-x:clip}
 @media (hover:hover) and (pointer:fine){.opts button:hover:not(:disabled){background:rgba(0,0,0,.03)}.rli:hover,.rowi:hover{background:rgba(0,0,0,.025)}}
 input,textarea,select{font-size:max(16px,1em)}
 .btn{transition:transform 100ms ease-out,filter 100ms ease-out}.btn:active{transform:scale(.97);filter:brightness(.94)}
@@ -1611,8 +1611,10 @@ $('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib
 (()=>{const ORDER=['home','prac','mkt','watch','mine','lib'],GO={home:()=>home(),prac:()=>prac(),mkt:()=>market($('view')),watch:()=>watch($('view')),mine:()=>mine($('view')),lib:()=>lib()};
   const V=$('view');let sx=0,sy=0,st=0,ok=false,drag=false,dx=0;
   const idx=()=>ORDER.indexOf(tab==='paper'?'prac':tab);
+  // 안쪽에 옆으로 스크롤되는 칸이 있으면 그 칸이 손가락을 가져간다(탭 넘기기 안 함)
+  const hscroll=n=>{for(;n&&n!==V;n=n.parentElement){const o=getComputedStyle(n).overflowX;if((o==='auto'||o==='scroll')&&n.scrollWidth>n.clientWidth+1)return true}return false};
   const set=(x,anim)=>{V.style.transition=anim?'transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s':'none';V.style.transform=x?`translateX(${x}px)`:'';V.style.opacity=x?String(Math.max(.35,1-Math.abs(x)/innerWidth*.9)):''};
-  V.addEventListener('touchstart',e=>{const t=e.touches[0],tg=e.target;ok=e.touches.length===1&&idx()>=0&&!tg.closest('canvas,input,textarea,select,.fbar,.steps,.opts')&&!document.querySelector('#view .top');sx=t.clientX;sy=t.clientY;st=Date.now();drag=false;dx=0},{passive:true});
+  V.addEventListener('touchstart',e=>{const t=e.touches[0],tg=e.target;ok=e.touches.length===1&&idx()>=0&&!tg.closest('canvas,input,textarea,select,.fbar,.steps,.opts')&&!document.querySelector('#view .top')&&!hscroll(tg);sx=t.clientX;sy=t.clientY;st=Date.now();drag=false;dx=0},{passive:true});
   V.addEventListener('touchmove',e=>{if(!ok)return;const t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
     if(!drag){if(Math.abs(mx)<10&&Math.abs(my)<10)return;if(Math.abs(my)>Math.abs(mx)){ok=false;return}drag=true}
     const i=idx(),edge=(mx>0&&i===0)||(mx<0&&i===ORDER.length-1);dx=edge?mx*.25:mx;set(dx,false)},{passive:true});
@@ -1620,7 +1622,10 @@ $('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib
     if((Math.abs(dx)>innerWidth*.28||fast)&&j>=0&&j<ORDER.length){const w=innerWidth*(dx<0?-1:1);set(w,true);
       setTimeout(()=>{GO[ORDER[j]]();window.scrollTo({top:0});set(-w*.6,false);requestAnimationFrame(()=>requestAnimationFrame(()=>set(0,true)));setTimeout(()=>{V.style.transition='';V.style.transform='';V.style.opacity=''},260)},200)}
     else{set(0,true);setTimeout(()=>{V.style.transition=''},240)}};
-  V.addEventListener('touchend',end,{passive:true});V.addEventListener('touchcancel',end,{passive:true});
+  // 브라우저가 스크롤을 가져가면(touchcancel) 넘기지 않고 제자리로만 돌린다
+  const cancel=()=>{const was=drag;ok=false;drag=false;dx=0;if(was){set(0,true);setTimeout(()=>{V.style.transition=''},240)}else if(V.style.transform){V.style.transition='';V.style.transform='';V.style.opacity=''}};
+  V.addEventListener('touchend',end,{passive:true});V.addEventListener('touchcancel',cancel,{passive:true});
+  window.addEventListener('pageshow',cancel);
 })();
 
 
