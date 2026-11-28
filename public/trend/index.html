@@ -3,7 +3,6 @@
 <meta name="color-scheme" content="only light">
 <style>:root,:root[data-theme="light"]{color-scheme:only light}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* layout: a calm training notebook — one column, one task per screen, the chart is the hero and the feedback points back at it */
@@ -13,7 +12,7 @@
   --up:#13a06a; --down:#e5484d; --rise:#f04452; --fall:#3182f6; --m50:#8b5cf6; --m150:#f59f00; --m200:#8b95a1; --hl:#ffc21a; --base:#8b5cf6;
   --c1:#e5484d; --c2:#6b7684; --c3:#191f28; --c4:#f08c00; --ok-bg:#e4f4ec; --bad-bg:#fbe8e3; --info-bg:#eaf1fa; --chip:#eef1f4; --meh-bg:#fbf3d4;
   --shadow:0 1px 2px rgba(0,25,60,.03),0 6px 20px rgba(0,25,60,.04);
-  --font:'SUIT Variable',SUIT,'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif; --num:var(--font);
+  --font:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif; --num:var(--font);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11161b;--card:#1a2128;--ink:#e8edf1;--muted:#9aa6b0;--line:#2a333c;--grid:#212931;--track:#242c34;--brand:#5fcf98;--brand-ink:#0f1a14;--brand-soft:#1c3328;--up:#6fcf9b;--down:#f09a82;--m50:#8db8ef;--m150:#e8b25a;--m200:#8b949c;--hl:#e9cd3c;--base:#8db8ef;--ok-bg:#1b3127;--bad-bg:#3a241f;--info-bg:#1d2a3a;--chip:#232b33;--meh-bg:#383220;--shadow:none;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#11161b;--card:#1a2128;--ink:#e8edf1;--muted:#9aa6b0;--line:#2a333c;--grid:#212931;--track:#242c34;--brand:#5fcf98;--brand-ink:#0f1a14;--brand-soft:#1c3328;--up:#6fcf9b;--down:#f09a82;--m50:#8db8ef;--m150:#e8b25a;--m200:#8b949c;--hl:#e9cd3c;--base:#8db8ef;--ok-bg:#1b3127;--bad-bg:#3a241f;--info-bg:#1d2a3a;--chip:#232b33;--meh-bg:#383220;--shadow:none;color-scheme:dark}
@@ -255,7 +254,7 @@ h1{letter-spacing:-.025em;line-height:1.15}.card h2,.ptitle{letter-spacing:-.02e
   --c1:#ff3b30;--c2:#8e8e93;--c3:#3a3a3c;--c4:#ff9500;
   --ok-bg:rgba(52,199,89,.12);--bad-bg:rgba(255,59,48,.09);--meh-bg:rgba(255,204,0,.16);--info-bg:rgba(0,122,255,.08);--chip:rgba(120,120,128,.12);
   --orange:#ff9500;--yellow:#ffcc00;--blue:#007aff;--purple:#af52de;--teal:#30b0c7;--pink:#ff2d55;--indigo:#5856d6;
-  --round:'SUIT Variable',SUIT,'Pretendard Variable',Pretendard,sans-serif;
+  --round:'Pretendard Variable',Pretendard,sans-serif;
 }
 body{font-size:17px;line-height:1.42;letter-spacing:-.02em}
 .wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom));gap:12px}
@@ -411,7 +410,7 @@ function draw(cv,q,o={}){
   let hi=-1e9,lo=1e9;for(let i=s;i<=end;i++){hi=Math.max(hi,q.bars[i][1]);lo=Math.min(lo,q.bars[i][2]);for(const m of q.ma)if(m[i]!=null){hi=Math.max(hi,m[i]);lo=Math.min(lo,m[i])}}
   if(o.stopPx)lo=Math.min(lo,o.stopPx);(o.lines||[]).forEach(([v])=>{lo=Math.min(lo,v);hi=Math.max(hi,v)});if(o.w52){hi=Math.max(hi,q.hi52[1]);lo=Math.min(lo,q.lo52[1])}
   const pr=(hi-lo)*0.07;hi+=pr*(o.consMarks?2.6:1);lo-=pr*(o.consMarks?1.2:1);const y=v=>top+(hi-v)/(hi-lo)*(ph-top);
-  c.font='500 11px "SUIT Variable","Pretendard Variable",Pretendard,-apple-system,sans-serif';c.lineWidth=1;
+  c.font='500 11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';c.lineWidth=1;
   const st0=Math.pow(10,Math.floor(Math.log10((hi-lo)/4))),stp=[1,2,5,10].map(k=>k*st0).find(k=>(hi-lo)/k<=5);
   const ticks=[],tags=[];for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp){c.strokeStyle=css('--grid');c.beginPath();c.moveTo(0,y(v));c.lineTo(W-R,y(v));c.stroke();ticks.push(v)}
   c.save();c.beginPath();c.rect(0,top-2,W-R,ph-top+4);c.clip();
@@ -426,15 +425,15 @@ function draw(cv,q,o={}){
   if(o.mark22){c.strokeStyle=css('--ink');c.lineWidth=2;[L-22,L].forEach(i=>{c.beginPath();c.arc(x(i),y(q.ma[2][i]),6,0,7);c.stroke()})}
   if(o.consMarks&&q.cons.length){q.cons.forEach(([a,b,d],k)=>{if(a<s)return;const xa=x(a),ya=y(q.bars[a][1]),xb=x(b),yb=y(q.bars[b][2]);
     c.strokeStyle='#e5484d';c.lineWidth=1.8;c.setLineDash([5,3]);c.beginPath();c.moveTo(xa,ya);c.lineTo(xb,yb);c.stroke();c.setLineDash([]);
-    c.fillStyle='#3a3a3c';c.beginPath();c.arc(xa,ya-12,9,0,7);c.fill();c.fillStyle='#fff';c.font='bold 11px "SUIT Variable",Pretendard, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(String(k+1),xa,ya-11.5);
-    const t='-'+Math.round(d*100)+'%';c.font='bold 11px "SUIT Variable",Pretendard, sans-serif';const tw=c.measureText(t).width+10,xm=Math.min((xa+xb)/2+tw/2+4,W-R-tw/2-3),ym=(ya+yb)/2;c.fillStyle='#fbe6e3';c.beginPath();c.roundRect?c.roundRect(xm-tw/2,ym-8.5,tw,17,8):c.rect(xm-tw/2,ym-8.5,tw,17);c.fill();c.fillStyle='#c2473a';c.fillText(t,xm,ym+.5);c.textAlign='left';c.textBaseline='alphabetic'})}
-  if(o.consLabels){c.fillStyle=css('--ink');c.font='700 11px "SUIT Variable","Pretendard Variable",Pretendard,-apple-system,sans-serif';q.cons.forEach(([a,b,d])=>c.fillText('-'+Math.round(d*100)+'%',x(b)-12,y(q.bars[b][2])+14))}
+    c.fillStyle='#3a3a3c';c.beginPath();c.arc(xa,ya-12,9,0,7);c.fill();c.fillStyle='#fff';c.font='bold 11px Pretendard, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(String(k+1),xa,ya-11.5);
+    const t='-'+Math.round(d*100)+'%';c.font='bold 11px Pretendard, sans-serif';const tw=c.measureText(t).width+10,xm=Math.min((xa+xb)/2+tw/2+4,W-R-tw/2-3),ym=(ya+yb)/2;c.fillStyle='#fbe6e3';c.beginPath();c.roundRect?c.roundRect(xm-tw/2,ym-8.5,tw,17,8):c.rect(xm-tw/2,ym-8.5,tw,17);c.fill();c.fillStyle='#c2473a';c.fillText(t,xm,ym+.5);c.textAlign='left';c.textBaseline='alphabetic'})}
+  if(o.consLabels){c.fillStyle=css('--ink');c.font='700 11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';q.cons.forEach(([a,b,d])=>c.fillText('-'+Math.round(d*100)+'%',x(b)-12,y(q.bars[b][2])+14))}
   const p0=Math.max(s,o.pivotFrom??(q.cons[0]||[L-60])[0]);
   if(o.pivot){c.strokeStyle=css('--hl');c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x(p0),y(q.pivot));c.lineTo(x(end)+cw,y(q.pivot));c.stroke();c.setLineDash([]);tags.push({v:q.pivot,t:'피벗',col:'--hl',dark:true})}
-  if(o.entry){c.fillStyle=css('--ink');c.beginPath();c.moveTo(x(L),y(q.bars[L][2])+6);c.lineTo(x(L)-5,y(q.bars[L][2])+14);c.lineTo(x(L)+5,y(q.bars[L][2])+14);c.fill();c.font='11px "SUIT Variable","Pretendard Variable",Pretendard,-apple-system,sans-serif';c.fillText('산 날',x(L)-14,y(q.bars[L][2])+26)}
-  (o.lines||[]).forEach(([v,t,col])=>{const yy=y(v),x0=x(Math.max(s,L-90));c.strokeStyle=css(col);c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x0,yy);c.lineTo(x(end)+cw,yy);c.stroke();c.setLineDash([]);if(o.lineLabels){c.font='bold 11px "SUIT Variable",Pretendard, sans-serif';const tw=c.measureText(t).width+10;let lx=x0;const P=(o._lbl=o._lbl||[]);while(P.some(r=>lx<r[0]+r[2]+4&&lx+tw>r[0]-4&&Math.abs(yy-r[1])<17))lx+=Math.max(...P.filter(r=>Math.abs(yy-r[1])<17).map(r=>r[0]+r[2]+6-lx),1);P.push([lx,yy,tw]);c.fillStyle=css(col);c.beginPath();c.roundRect?c.roundRect(lx,yy-8,tw,16,8):c.rect(lx,yy-8,tw,16);c.fill();c.fillStyle='#fff';c.textBaseline='middle';c.fillText(t,lx+5,yy+.5);c.textBaseline='alphabetic'}else tags.push({v,t,col})});
+  if(o.entry){c.fillStyle=css('--ink');c.beginPath();c.moveTo(x(L),y(q.bars[L][2])+6);c.lineTo(x(L)-5,y(q.bars[L][2])+14);c.lineTo(x(L)+5,y(q.bars[L][2])+14);c.fill();c.font='11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';c.fillText('산 날',x(L)-14,y(q.bars[L][2])+26)}
+  (o.lines||[]).forEach(([v,t,col])=>{const yy=y(v),x0=x(Math.max(s,L-90));c.strokeStyle=css(col);c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x0,yy);c.lineTo(x(end)+cw,yy);c.stroke();c.setLineDash([]);if(o.lineLabels){c.font='bold 11px Pretendard, sans-serif';const tw=c.measureText(t).width+10;let lx=x0;const P=(o._lbl=o._lbl||[]);while(P.some(r=>lx<r[0]+r[2]+4&&lx+tw>r[0]-4&&Math.abs(yy-r[1])<17))lx+=Math.max(...P.filter(r=>Math.abs(yy-r[1])<17).map(r=>r[0]+r[2]+6-lx),1);P.push([lx,yy,tw]);c.fillStyle=css(col);c.beginPath();c.roundRect?c.roundRect(lx,yy-8,tw,16,8):c.rect(lx,yy-8,tw,16);c.fill();c.fillStyle='#fff';c.textBaseline='middle';c.fillText(t,lx+5,yy+.5);c.textBaseline='alphabetic'}else tags.push({v,t,col})});
   if(o.stopPx){const ys=y(o.stopPx);c.strokeStyle=stopC;c.lineWidth=1.5;c.setLineDash([4,3]);c.beginPath();c.moveTo(x(L),ys);c.lineTo(W-R,ys);c.stroke();c.setLineDash([]);tags.push({v:o.stopPx,t:o.stopPx===100?'본전':'손절',col:'--down'})}
-  (o.marks||[]).forEach(([i,t])=>{if(i>end)return;const yy=Math.max(top+22,y(q.bars[i][1])-6);c.fillStyle=css('--ink');c.beginPath();c.arc(x(i),yy,3,0,7);c.fill();c.font='11px "SUIT Variable","Pretendard Variable",Pretendard,sans-serif';c.fillText(t,Math.min(x(i)-6,W-R-40),yy-6)});
+  (o.marks||[]).forEach(([i,t])=>{if(i>end)return;const yy=Math.max(top+22,y(q.bars[i][1])-6);c.fillStyle=css('--ink');c.beginPath();c.arc(x(i),yy,3,0,7);c.fill();c.font='11px "Pretendard Variable",Pretendard,sans-serif';c.fillText(t,Math.min(x(i)-6,W-R-40),yy-6)});
   c.restore();
   if(!o.noMa)[['50일',0,'--m50'],['150일',1,'--m150'],['200일',2,'--m200']].forEach(([t,k,col])=>{const v=q.ma[k][end];if(v!=null)tags.push({v,t,col})});
   { // gutter: every label lives right of the chart so nothing covers a candle
@@ -442,8 +441,8 @@ function draw(cv,q,o={}){
     tags.forEach(a=>a.y=Math.min(ph-6,Math.max(top+6,y(a.v))));tags.sort((a,b)=>a.y-b.y);
     for(let k=1;k<tags.length;k++)if(tags[k].y-tags[k-1].y<15)tags[k].y=tags[k-1].y+15;
     if(tags.length&&tags[tags.length-1].y>ph+4)tags[tags.length-1].y=ph+4;for(let k=tags.length-2;k>=0;k--)if(tags[k+1].y-tags[k].y<15)tags[k].y=tags[k+1].y-15;
-    c.font='500 11px "SUIT Variable","Pretendard Variable",Pretendard,-apple-system,sans-serif';c.fillStyle=css('--muted');ticks.forEach(v=>{const yy=y(v);if(!tags.some(a=>Math.abs(a.y-yy)<12))c.fillText(+v.toFixed(1),W-R+6,yy+4)});
-    c.font='600 11px "SUIT Variable","Pretendard Variable",Pretendard,-apple-system,sans-serif';tags.forEach(a=>{const col=css(a.col),gx=W-R+4,gw=R-6;c.strokeStyle=col;c.globalAlpha=.5;c.lineWidth=1;c.beginPath();c.moveTo(W-R-2,y(a.v));c.lineTo(gx,a.y);c.stroke();c.globalAlpha=1;
+    c.font='500 11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';c.fillStyle=css('--muted');ticks.forEach(v=>{const yy=y(v);if(!tags.some(a=>Math.abs(a.y-yy)<12))c.fillText(+v.toFixed(1),W-R+6,yy+4)});
+    c.font='600 11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';tags.forEach(a=>{const col=css(a.col),gx=W-R+4,gw=R-6;c.strokeStyle=col;c.globalAlpha=.5;c.lineWidth=1;c.beginPath();c.moveTo(W-R-2,y(a.v));c.lineTo(gx,a.y);c.stroke();c.globalAlpha=1;
       c.fillStyle=col+'26';c.beginPath();c.roundRect?c.roundRect(gx,a.y-8,gw,16,8):c.rect(gx,a.y-8,gw,16);c.fill();c.fillStyle=a.dark?'#8a6d00':col;let t=a.t;while(c.measureText(t).width>gw-12&&t.length>1)t=t.slice(0,-1);c.fillText(t,gx+6,a.y+4)});
   }
   if(o.w52){[[q.hi52,'1년최고','--up'],[q.lo52,'1년최저','--down']].forEach(([[i,v],t,col])=>{if(i<s)return;c.fillStyle=css(col);c.beginPath();c.arc(x(i),y(v),4,0,7);c.fill();c.strokeStyle=css(col);c.setLineDash([2,3]);c.beginPath();c.moveTo(x(i),y(v));c.lineTo(W-R,y(v));c.stroke();c.setLineDash([])})}
@@ -451,10 +450,10 @@ function draw(cv,q,o={}){
   if(o.volZone){c.fillStyle=css('--base')+'22';c.fillRect(x(L-10)-cw/2,vt,cw*10,vh)}
   for(let i=s;i<=end;i++){const b=q.bars[i];c.fillStyle=(b[3]>=b[0]?up:dn)+(i===end?'':'55');const h=Math.min(b[4],cap)/cap*vh;c.fillRect(x(i)-Math.max(1,cw*0.7)/2,vt+vh-h,Math.max(1,cw*0.7),h)}
   c.strokeStyle=css('--muted');c.lineWidth=1;c.beginPath();for(let i=s;i<=end;i++){const v=avgVol(q,i)/cap*vh;i===s?c.moveTo(x(i),vt+vh-v):c.lineTo(x(i),vt+vh-v)}c.stroke();
-  c.fillStyle=css('--muted');c.font='11px "SUIT Variable","Pretendard Variable",Pretendard,-apple-system,sans-serif';c.fillText('거래량 · 선 = 50일 평균',2,vt+10);
-  if(o.volLabel){c.save();c.font='600 11px "SUIT Variable","Pretendard Variable",Pretendard,sans-serif';const t=o.volLabel,tw=c.measureText(t).width,tx2=Math.max(140,x(end)-10-tw);c.fillStyle=css('--card');c.fillRect(tx2-4,vt,tw+8,14);c.fillStyle=css('--ink');c.textAlign='left';c.fillText(t,tx2,vt+10);c.restore()}
+  c.fillStyle=css('--muted');c.font='11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';c.fillText('거래량 · 선 = 50일 평균',2,vt+10);
+  if(o.volLabel){c.save();c.font='600 11px "Pretendard Variable",Pretendard,sans-serif';const t=o.volLabel,tw=c.measureText(t).width,tx2=Math.max(140,x(end)-10-tw);c.fillStyle=css('--card');c.fillRect(tx2-4,vt,tw+8,14);c.fillStyle=css('--ink');c.textAlign='left';c.fillText(t,tx2,vt+10);c.restore()}
   const xd=x(L);c.strokeStyle=css('--muted');c.globalAlpha=.6;c.setLineDash([2,3]);c.beginPath();c.moveTo(xd,top);c.lineTo(xd,H-14);c.stroke();c.setLineDash([]);c.globalAlpha=1;
-  if(!o.entry||o.end>L){const lbl=o.end>L?'산 날':'오늘',tw=c.measureText(lbl).width+10,xx=Math.max(2,Math.min(xd-tw/2,W-R-tw));c.fillStyle=css('--track');c.beginPath();c.roundRect?c.roundRect(xx,H-14,tw,14,7):c.rect(xx,H-14,tw,14);c.fill();c.fillStyle=css('--ink');c.font='bold 11px "SUIT Variable","Pretendard Variable",Pretendard,sans-serif';c.fillText(lbl,xx+5,H-3)}
+  if(!o.entry||o.end>L){const lbl=o.end>L?'산 날':'오늘',tw=c.measureText(lbl).width+10,xx=Math.max(2,Math.min(xd-tw/2,W-R-tw));c.fillStyle=css('--track');c.beginPath();c.roundRect?c.roundRect(xx,H-14,tw,14,7):c.rect(xx,H-14,tw,14);c.fill();c.fillStyle=css('--ink');c.font='bold 11px "Pretendard Variable",Pretendard,sans-serif';c.fillText(lbl,xx+5,H-3)}
   cv._m={hi,lo,top,ph,W,R};
 }
 function chartCard(id,legendExtra){return el('div',{class:'card'},[el('canvas',{id,width:640,height:410,role:'img','aria-label':'주가 차트'}),
