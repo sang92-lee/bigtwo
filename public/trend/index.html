@@ -1353,7 +1353,7 @@ function coachHolding(h,q){
    let act,tone,why,ns=null;
    if(h.stop&&c<=h.stop){act='팔기';tone='bad';why=`손절선 $${h.stop} 아래예요. 이유는 나중에, 먼저 정리해요.`}
    else if(brk50&&g>0){act='팔기 고려';tone='bad';why='큰 거래량으로 50일선을 깼어요. 수익이 남아 있을 때 지키는 쪽이에요.'}
-   else if(warn&&warn[0]==='bad'){act='줄이기 고려';tone='bad';why='산 뒤 경고가 여러 개 겹쳤어요. 책은 작게 끊는 쪽이에요.'}
+   else if(warn&&warn[0]==='bad'&&g<0.1){act='줄이기 고려';tone='bad';why='산 뒤 경고가 여러 개 겹쳤어요. 책은 작게 끊는 쪽이에요.'}
    else if(g>=2*risk&&cur<h.cost){act='손절선 올리기';tone='meh';ns=h.cost;why=`수익이 손절폭의 2배를 넘었어요. 본전($${h.cost})으로 올려 지는 거래를 없애요.`}
    else if(g>=0.1&&low10*0.99>cur){act='손절선 올리기';tone='meh';ns=+(low10*0.99).toFixed(2);why=`최근 10일 저점($${low10.toFixed(2)}) 바로 아래로 올려 수익을 지켜요.`}
    else{act='보유';tone='ok';why=h.stop?`손절선 $${h.stop}만 지키며 들고 가요. 지금에서 ${pct(h.stop/c-1)}.`:'손절선부터 정해요. 정해 두면 그 아래로만 안 가면 들고 가요.'}
