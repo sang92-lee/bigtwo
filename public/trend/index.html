@@ -1,4 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#f2f2f7"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.srow{border-top:.5px solid var(--line)}.srow:first-of-type{border-top:0}.srow summary{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;list-style:none}.srow summary::-webkit-details-marker{display:none}.srow .tt{display:grid;gap:2px;min-width:0;flex:1}.srow .tt b{font-size:17px;font-weight:600}.srow[open] .chev{transform:rotate(135deg)}.srow .chev{transition:transform 150ms ease-out}.addbox .srow summary::after{display:none}.sbody{display:grid;gap:12px;padding:2px 0 16px}
+.addbox>summary.sec{font-size:21px;font-weight:700;letter-spacing:-.02em;gap:8px;justify-content:flex-start;min-height:34px}.addbox>summary.sec::after{margin-left:auto}.sec .cnt{font-size:15px;font-weight:600;color:var(--muted);background:var(--track);border-radius:999px;padding:1px 9px;letter-spacing:0}.srow .tt b{font-size:16px;font-weight:600;letter-spacing:-.01em}.srow .tt b span{font-size:13px!important}.srow summary{padding:11px 0}.srow+.srow{border-top:.5px solid var(--line)}.srow .tk{font-size:16px!important}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"></head><body><title>추세 감별사</title>
 <script>document.documentElement.setAttribute('data-theme','light')</script>
 <meta name="color-scheme" content="only light">
@@ -1542,7 +1543,7 @@ function compactList(key,items,groups){
     box.replaceChildren(...(vis.length?vis.map(it=>{const on=S.open===it.s;
       const row=el('button',{type:'button',class:'rowi','aria-expanded':on?'true':'false',onclick:()=>{S.open=on?null:it.s;render();if(!on)requestAnimationFrame(()=>box.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest',behavior:'smooth'}))}},
         [el('span',{class:'tk'},[tx(it.s),KO[it.s]?el('span',{style:'font-weight:400;font-size:13px;color:var(--muted);margin-left:6px',text:KO[it.s]}):'']),it.mid||el('span'),it.chip,el('span',{class:'mini',text:it.mini}),el('span',{class:'car'+(on?' on':''),text:'›','aria-hidden':'true'})]);
-      const w=el('div',{class:'rowwrap'},[row]);if(on){w.append(el('div',{class:'rowd'},it.detail()));requestAnimationFrame(it.draw)}return w})
+      const w=el('div',{class:'rowwrap'},[row]);if(on){w.append(el('div',{class:'rowd'},[].concat(it.detail(),[tossBtn({s:it.s})])));requestAnimationFrame(it.draw)}return w})
       :[el('div',{class:'card sub',text:'이 조건에 맞는 종목이 없어요.'})]));
   }
   render();return wrap;
@@ -1824,7 +1825,7 @@ const tossLink=t=>'https://toss.onelink.me/3563614660?pid=referral&af_force_deep
 const BKEY='tt-bowl',loadBowl=()=>{try{return JSON.parse(localStorage.getItem(BKEY)||'[]')}catch(e){return[]}},saveBowl=L=>{try{localStorage.setItem(BKEY,JSON.stringify(L))}catch(e){}try{syncPush()}catch(e){}};
 function myBowlCard(){
   const L=loadBowl(),pc=v=>(v>=0?'+':'')+Math.round(v*100)+'%';
-  const card=el('details',{class:'card addbox'},[el('summary',{text:`내 밥그릇 ${L.length}`}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:L.length?'등록한 날 가격으로 샀다고 치고 따라가요. 산 뒤 규칙(손절 -30%, 20일 신호, 더 사기, 6개월)으로 지금 할 일을 알려 줘요.':'아래 동전주 밥그릇에서 종목을 펼쳐 "내 밥그릇에 등록"을 누르면 여기서 따라가요.'})]);
+  const card=el('details',{class:'card addbox'},[el('summary',{class:'sec'},[el('span',{text:'내 밥그릇'}),el('span',{class:'cnt',text:String(L.length)})]),el('p',{class:'sub',style:'margin:-4px 0 6px',text:L.length?'등록한 날 가격으로 샀다고 치고 따라가요. 산 뒤 규칙(손절 -30%, 20일 신호, 더 사기, 6개월)으로 지금 할 일을 알려 줘요.':'아래 동전주 밥그릇에서 종목을 펼쳐 "내 밥그릇에 등록"을 누르면 여기서 따라가요.'})]);
   if(L.length)card.open=true;
   L.forEach(b=>{const box=el('div',{class:'sub',text:'불러오는 중…'});
     card.append(el('div',{style:'display:grid;gap:6px;padding:12px 0;border-top:.5px solid var(--line)'},[
@@ -1847,12 +1848,13 @@ function myBowlCard(){
 }
 function smellCard(D){
   const SU=D.setup||[];
-  const sv=el('details',{class:'card addbox'},[el('summary',{text:'추세 냄새'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
+  const sv=el('details',{class:'card addbox'},[el('summary',{class:'sec'},[el('span',{text:'추세 냄새'}),el('span',{class:'cnt',text:String(SU.length)})]),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`오르는 추세에서 쉬다가 문턱(피벗) 바로 아래 온 종목 · 미국 전체 ${D.nsetup}개 중 상위 ${SU.length}개 · 점수는 신호 8개 중 몇 개`})]);
   if(!SU.length)sv.append(el('p',{class:'why',text:'오늘은 조건에 맞는 종목이 없어요. 시장이 약할 땐 원래 잘 안 나와요.'}));
   SU.forEach(x=>sv.append(sRow(x,`피벗 $${x.piv}까지 ${Math.round(-x.dist*1000)/10}% · 바닥 ${x.weeks}주`,`${x.score}/${x.max||8}`,x.score>=5,[
     surgeChart({...x,b:x.c.length-1},true,'today'),
     el('b',{text:'추세 냄새 신호 (많을수록 좋음)'}),sChecks(SIG8.map(t=>[t,(x.sig||[]).includes(t)]),true),
     el('p',{class:'sub',style:'margin:0',text:`조임 ${x.cons.map(v=>'-'+Math.round(v*100)+'%').join(' → ')} · 거래량 평소의 ${x.dry}배 · 템플릿 ${x.n7}/7`}),
+    tossBtn(x),
     sAddW(x,x.piv,'[추세 냄새] '+x.score+'/'+(x.max||8)+' · '+(x.sig||[]).join(', '))])));
   sv.append(sHow('읽는 법','사는 날은 지금이 아니라 피벗을 거래량 실어(평소 1.4배 넘게) 뚫는 날이에요.\n냄새가 나도 대부분은 안 터져요. 지켜볼 종목을 고르는 용도예요.'));
   return sv;
@@ -1872,7 +1874,7 @@ async function surge(V){
   // 3) 동전주 밥그릇
   V.append(myBowlCard());
   let bv=null;
-  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{text:'동전주 밥그릇'}),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 $5 미만 동전주 · 점수 11점 중 4점 이상 ${D.nbowl}개 · 점수 순`})]);
+  if(D.bowl){bv=el('details',{class:'card addbox'},[el('summary',{class:'sec'},[el('span',{text:'동전주 밥그릇'}),el('span',{class:'cnt',text:String(BW.length)})]),el('p',{class:'sub',style:'margin:-4px 0 6px',text:`70% 넘게 폭락한 뒤 바닥에서 아직 50% 안 오른 $5 미만 동전주 · 점수 11점 중 4점 이상 ${D.nbowl}개 · 점수 순`})]);
     if(!BW.length)bv.append(el('p',{class:'why',text:'오늘은 6개 이상 맞는 종목이 없어요.'}));
     BW.forEach(x=>bv.append(sRow(x,`$${x.px} · 고점 대비 -${Math.round(x.crash*100)}% · 바닥 +${Math.round(x.off*100)}% · ${x.days}일째`,`${x.tot??x.n}/${x.bonus?x.bonus.length+5:10}`,(x.tot??0)>=5,[
       bowlChart(x),
@@ -1910,7 +1912,7 @@ async function surge(V){
       el('button',{type:'button',class:'btn',text:'여기서 산다',onclick:()=>reveal(true)}),el('button',{type:'button',class:'btn ghost',text:'안 산다',onclick:()=>reveal(false)})]));
     lst.append(el('div',{style:'display:grid;gap:10px;padding:14px 0;border-top:.5px solid var(--line)'},[el('div',{style:'display:flex;justify-content:space-between;align-items:baseline'},[el('b',{style:'font-size:17px;font-weight:600',text:`${i+1}. ${x.s}${x.ko?' '+x.ko:''}${x.penny?' · $3 미만':''}`}),el('span',{class:'sub',text:`출발 ${x.start.slice(5).replace('-','/')}`})]),box,info]));
   });
-  V.append(el('details',{class:'card addbox'},[el('summary',{text:`이미 터진 밥그릇 해부 ${ALL.length}`}),sc,kinds,el('p',{class:'sub',style:'margin:8px 0 0',text:`최근 3개월 크게 오른 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 유형별로 나눈 숫자예요. 교과서형이 "규칙으로 잡을 수 있던 상승"이에요. 초록 점선 = 40일 고점을 처음 넘은 날(출발).`}),lst]));
+  V.append(el('details',{class:'card addbox'},[el('summary',{class:'sec'},[el('span',{text:'이미 터진 밥그릇 해부'}),el('span',{class:'cnt',text:String(ALL.length)})]),sc,kinds,el('p',{class:'sub',style:'margin:8px 0 0',text:`최근 3개월 크게 오른 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 유형별로 나눈 숫자예요. 교과서형이 "규칙으로 잡을 수 있던 상승"이에요. 초록 점선 = 40일 고점을 처음 넘은 날(출발).`}),lst]));
 }
 
 function lib(){
