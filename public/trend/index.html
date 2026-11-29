@@ -1492,9 +1492,10 @@ function wCmds(r){const P=r.pivot?'$'+r.pivot.toFixed(2):null,B5=r.pivot?'$'+(r.
   {const pv=PPX?PPX.piv:r.pivot,sp=PPX?PPX.stop:r.stop;
   if(GD.g!=='C'&&pv&&sp&&pv>sp&&(PPX||!['조건 깨짐','늦음'].includes(r.st))){const A=loadAcct(),big=!!(PPX&&MKV0&&MKV0.tone==='ok'),rk=big?0.035:((MKV0&&MKV0.rk)||0.02)*GD.k,mw=big?0.5:0.25,sh=Math.min(Math.floor(A.eq*rk/(pv-sp)),Math.floor(A.eq*mw/pv));
     if(PPX)C.push(['','파워 플레이 손절선',`$${sp}`,'bad']);
+    if(sh>0&&C[0][3]==='ok'&&/지금 사/.test(C[0][2]))C[0][2]=`${sh}주 사 · $${Math.round(sh*pv).toLocaleString()}${FXV?' (약 '+wonOf(sh*pv)+')':''}`;
     if(sh>0)C.push(['',`살 수량 (계좌 $${Math.round(A.eq).toLocaleString()}의 ${(rk*100).toFixed(2).replace(/\.?0+$/,'')}% 위험${big?' · 파워 플레이라 크게':''} · 최대 ${mw*100}%)`,`${sh}주 ($${Math.round(sh*pv).toLocaleString()})`,'info'])}}
   return el('div',{class:'mm'},[el('span',{class:'t13 w6',text:'마크 미너비니 한마디'}),...C.map(([c,k,v,tn])=>el('div',{class:'cmd '+c},[el('span',{text:k}),el('b',{class:tn,text:v})])),el('p',{class:'why m0',text:r.word})])}
-async function pfCard(PF){const fx=await quote('KRW=X').then(q=>q.price).catch(()=>1350),COL=['#3182f6','#20c4b0','#ffb331','#8b6cf6','#f2698a','#5cc2ff','#9ec94a','#b0b8c1'];
+async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).catch(()=>1350),COL=['#3182f6','#20c4b0','#ffb331','#8b6cf6','#f2698a','#5cc2ff','#9ec94a','#b0b8c1'];
   const L=PF.filter(x=>x.qty>0).map(x=>{const k=x.cur==='KRW'||/\.KS$|\.KQ$/.test(x.s)?1:fx;return{...x,krw:x.qty*x.px*k,tc:x.qty*x.cost*k}}).sort((a,b)=>b.krw-a.krw),T=L.reduce((a,x)=>a+x.krw,0),TC=L.reduce((a,x)=>a+x.tc,0);if(!T&&!PF.length)return null;
   const won=v=>v>=1e8?(v/1e8).toFixed(2)+'억':Math.round(v/1e4).toLocaleString()+'만';
   let a0=-Math.PI/2;const R=56,c=66,arcs=L.map((x,i)=>{const a1=a0+2*Math.PI*x.krw/T,big=a1-a0>Math.PI?1:0,p=`M${c+R*Math.cos(a0)} ${c+R*Math.sin(a0)}A${R} ${R} 0 ${big} 1 ${c+R*Math.cos(a1-0.0001)} ${c+R*Math.sin(a1-0.0001)}`;a0=a1;return`<path d="${p}" fill="none" stroke="${COL[i%COL.length]}" stroke-width="20"/>`}).join('');
@@ -1565,6 +1566,10 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
 function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ',''),t=r.out[0][0],m50=q.ma[0][q.look],C=[];
   const now=a.startsWith('손절선 올렸')?`손절선 $${h.stop}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?(/무너졌/.test(r.out[0][2])?'정리해':'전량 매도해'):a==='절반 팔기'?'절반 매도해':a==='일부 이익 실현'?(h.qty?Math.max(1,Math.round(h.qty/3))+'주 이익 실현해':'3분의 1 이익 실현해'):a==='시간 손절 고려'?'돈 묶어 두지 마, 교체 고려':a;
   C.push(['now','지금',now,t==='bad'?'bad':t==='ok'?'ok':'meh']);
+  {const c=q.price,kr=/\.KS$|\.KQ$/.test(h.s)||h.cur==='KRW';if(!kr&&h.stop&&+h.qty>0&&c>h.stop&&c<=h.cost*1.05&&t!=='bad'&&a!=='팔기'){const A=loadAcct(),rk=(MKV0&&MKV0.rk)||0.02,tg=Math.min(Math.floor(A.eq*rk/(c-h.stop)),Math.floor(A.eq*0.25/c)),more=tg-(+h.qty);
+    if(more>=1){const amt=`$${Math.round(more*c).toLocaleString()}${FXV?' (약 '+wonOf(more*c)+')':''}`;if(C[0][2]==='들고 가'){C[0][2]=`${more}주 더 사 · ${amt}`;C[0][3]='ok'}
+      C.push(['',`엔진 크기(계좌의 ${(rk*100).toFixed(1).replace(/\.0$/,'')}% 위험 · 손절 $${h.stop})까지 ${tg}주. 지금 ${h.qty}주`,`${more}주 더 사`,'ok']);
+      C.push(['',`$${(h.cost*1.05).toFixed(2)} 넘어가면`,'더 사지 마','meh'])}}}
   if(w&&w.pivot&&addQ&&!a.startsWith('더 사기')&&t!=='bad')C.push(['',`새 피벗 $${w.pivot.toFixed(2)} 생겼어. 거래량 평소 1.4배↑로 넘기면`,`${addQ}주 추매해`,'ok']);
   if(w&&w.pivot&&a.startsWith('더 사기'))C.push(['',`$${(w.pivot*1.05).toFixed(2)} 넘어가면`,'쫓아 사지 마','meh']);
   if(h.stop&&a!=='팔기')C.push(['',`종가가 $${h.stop} 아래로 떨어지면`,'전량 매도해','bad']);
@@ -1889,9 +1894,10 @@ async function marketCard(){
 
 /* ================= 시장 탭: 오늘 사도 되는 장인가 (매일 아침 GitHub가 만든 mkt.json) ================= */
 let MKT=null;
+let FXV=null;const wonOf=d=>FXV?(d*FXV>=1e8?(d*FXV/1e8).toFixed(2)+'억':Math.round(d*FXV/1e4).toLocaleString()+'만')+'원':'';
 let AGP=null;const loadAG=()=>AGP||(AGP=fetch('agrade.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null));
 const ppOf=s=>{const D=MKT&&MKT.ag;if(!D)return null;const b=(D.ppb||[]).find(x=>x.s===s);if(b)return{...b,kind:'brk'};const n=(D.ppn||[]).find(x=>x.s===s);return n?{...n,kind:'near'}:null};
-async function loadMkt(){if(MKT)return MKT;const r=await fetch('mkt.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw new Error('no');const M=await r.json();M.ag=await loadAG();MKT=M;return MKT}
+async function loadMkt(){if(MKT)return MKT;const r=await fetch('mkt.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw new Error('no');const M=await r.json();quote('KRW=X').then(q=>{FXV=q.price}).catch(()=>{});M.ag=await loadAG();MKT=M;return MKT}
 function mktVerdict(M){
   let sc=0;const why=[];
   for(const t of ['SPY','QQQ']){const x=M.idx[t];if(!x)continue;if(x.a50&&x.a200&&x.up50){sc+=2}else if(x.a200){sc+=1;why.push(`${x.name}는 200일선 위지만 50일선 쪽이 약해요`)}else why.push(`${x.name}가 200일선 아래예요`)}
