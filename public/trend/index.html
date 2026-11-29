@@ -1593,6 +1593,20 @@ function stopLog(h){const L=(h.log||[]).filter(x=>x[0]!==today());if(!L.length)r
 const WKEY='tt-watch';
 const loadW=()=>{try{return JSON.parse(localStorage.getItem(WKEY)||'[]')}catch(e){return[]}};
 const saveW=m=>{try{localStorage.setItem(WKEY,JSON.stringify(m))}catch(e){}syncPush()};
+const WOUT='tt-wout',loadWout=()=>{try{return JSON.parse(localStorage.getItem(WOUT)||'[]')}catch(e){return[]}},saveWout=L=>{try{localStorage.setItem(WOUT,JSON.stringify(L.slice(-30)))}catch(e){}};
+const PRUNE={broken:[14,'조건 깨짐'],late:[30,'늦음(피벗 +5% 넘음)'],C:[30,'C등급']};
+function pruneW(S2,key){const W=loadW(),held=new Set(loadMine().filter(x=>+x.qty>0||!x.qty).map(x=>x.s)),out=[],keep=[],td=today();
+  for(const h of W){const x=S2[key(h)];if(!x){keep.push(h);continue}
+    const k=x.st==='조건 깨짐'?'broken':x.st==='늦음'?'late':x.g==='C'?'C':null;
+    if(!k){delete h.bad;keep.push(h);continue}
+    if(!h.bad||h.bad.k!==k)h.bad={k,since:td};
+    const days=(new Date(td)-new Date(h.bad.since))/864e5,reW=h.re&&(Date.now()-new Date(h.re.d))/864e5<=60;
+    if(days>=PRUNE[k][0]&&!held.has(h.s)&&!reW){out.push({s:h.s,why:`${PRUNE[k][1]} ${Math.round(days)}일`,d:td,item:{...h,bad:undefined}})}else keep.push(h)}
+  saveW(keep);if(out.length)saveWout(loadWout().filter(o=>!out.some(n=>n.s===o.s)).concat(out));return out}
+function woutBox(){const L=loadWout();if(!L.length)return null;
+  return el('details',{class:'card addbox'},[el('summary',{},[el('span',{text:'자동으로 뺀 종목'}),el('span',{class:'cnt',text:String(L.length)})]),el('div',{cx:'st8 mt10'},[
+    el('p',{class:'sub',cx:'m0',text:'조건 깨짐 14일, 늦음·C등급 30일이 넘으면 엔진이 관심에서 빼요. 들고 있는 종목과 손절 뒤 60일 안 재진입 대기는 빼지 않아요.'}),
+    ...L.slice().reverse().map(o=>el('div',{class:'pen'},[el('b',{text:(KO[o.s]?KO[o.s]+' ':'')+o.s}),el('button',{class:'linkbtn',type:'button',text:'다시 넣기',onclick:e=>{const W=loadW();if(!W.some(y=>y.s===o.s))saveW(W.concat([{...o.item,added:today()}]));saveWout(loadWout().filter(y=>y.s!==o.s));e.currentTarget.replaceWith(el('em',{class:'sub',text:'넣었어요'}))}}),el('small',{text:`${o.d.slice(5).replace('-','/')} 뺌 · ${o.why}`})]))])])}
 let FUND2=null;
 async function loadFund2(){if(FUND2)return FUND2;try{const r=await fetch('fund2.json');FUND2=r.ok?await r.json():{d:{}}}catch(e){FUND2={d:{}}}return FUND2}
 function zig(B,s,e,th){const pts=[];let mode=null,ei=s,ep=B[s][1];
@@ -1778,10 +1792,12 @@ async function watch(V){
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveW(loadW().filter(x=>x.s!==h.s));watch(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})])])])])}catch(e){box.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요'}))}})();
       return[box]},draw:()=>{}});
   const render=()=>{const S2=loadSum();return compactList('watch',M.map(h=>S2[key(h)]?mkItem(h,S2[key(h)]):{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s)),['전체','A등급','B등급','C등급'])};
-  const refresh=async()=>{const [spy,F]=await wDeps(),S2=loadSum();await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F);const G=mmGrade(r);S2[key(h)]={t:Date.now(),g:G.g,gt:G.txt,st:r.st,tone:r.tone,okM:r.okM,okB:r.okB,nB:r.nB,dist:r.dist,price:q.price,date:q.date}}catch(e){}}));saveSum(S2)};
+  const refresh=async()=>{const [spy,F]=await wDeps(),S2=loadSum();await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F);const G=mmGrade(r);S2[key(h)]={t:Date.now(),g:G.g,gt:G.txt,st:r.st,tone:r.tone,okM:r.okM,okB:r.okB,nB:r.nB,dist:r.dist,price:q.price,date:q.date}}catch(e){}}));saveSum(S2);
+    {const out=pruneW(S2,key);if(out.length){const keepS=new Set(loadW().map(x=>x.s));for(let i=M.length-1;i>=0;i--)if(!keepS.has(M[i].s))M.splice(i,1)}}};
   if(haveSum){let listEl=render();LB.append(listEl);
     if(!fresh){const note=el('div',{class:'sub',text:'새 가격으로 다시 점검하는 중…'});LB.insertBefore(note,listEl);refresh().then(()=>{note.remove();if(tab==='watch'&&listEl.isConnected){const n2=render();listEl.replaceWith(n2)}})}}
   else{const load=el('div',{class:'sub',text:`${M.length}종목 처음 점검하는 중…`});LB.append(load);await refresh();load.replaceWith(render())}
+  {const ob=woutBox();if(ob)LB.after(ob)}
 }
 
 /* ================= compact list: one line per stock, tap to open details ================= */
