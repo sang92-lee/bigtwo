@@ -1492,8 +1492,9 @@ function wCmds(r){const P=r.pivot?'$'+r.pivot.toFixed(2):null,B5=r.pivot?'$'+(r.
   if(!['조건 깨짐','늦음'].includes(r.st))C.push(['',`미너비니 등급|${String(GD.txt).replace(/^[ABC]등급( 후보)? · /,'')}`,GD.g+'등급',GD.g==='A'?'ok':GD.g==='B'?'info':'meh']);
   if(r.st==='돌파 확인 필요'){C.push(['',`피벗 ${P}는 이미 넘었어 (${r.dist>=0?'+':''}${pp(r.dist)})`,'돌파 ✓','ok']);C.push(['',`빠진 것: ${miss.join(', ')}`,'그래서 대기','meh']);C.push(['','다시 박스를 만들고 거래량 실려 넘는 날','사','ok'])}
   else if(P&&!['필수 다 맞음','늦음','조건 깨짐','돌파 뒤 경고'].includes(r.st)&&!(r.dist>=0))C.push(['',`${P} 돌파 (거래량 평소 1.4배↑)`,'사','ok']);
-  if(B5&&r.st!=='조건 깨짐')C.push(['',`${B5} 넘어가면`,'쫓아 사지 마','meh']);
-  if(S&&r.st!=='조건 깨짐')C.push(['','사면 손절선',S,'bad']);
+  const waitUp=r.st==='기다림'&&r.dist>=0;
+  if(B5&&r.st!=='조건 깨짐'&&!waitUp)C.push(['',`${B5} 넘어가면`,'쫓아 사지 마','meh']);
+  if(S&&r.st!=='조건 깨짐'&&!waitUp)C.push(['','사면 손절선',S,'bad']);
   {const pv=PPX?PPX.piv:r.pivot,sp=PPX?PPX.stop:r.stop;
   if(GD.g!=='C'&&pv&&sp&&pv>sp&&(PPX||!['조건 깨짐','늦음'].includes(r.st))&&!(r.st==='기다림'&&r.dist>=0)){const A=loadAcct(),big=!!((PPX||GD.pp)&&MKV0&&MKV0.tone==='ok'),rk=big?0.035:((MKV0&&MKV0.rk)||0.02)*GD.k,mw=big?0.5:0.25,sh=Math.min(Math.floor(A.eq*rk/(pv-sp)),Math.floor(A.eq*mw/pv));
     if(PPX)C.push(['','파워 플레이 손절선',`$${sp}`,'bad']);
