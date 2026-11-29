@@ -97,7 +97,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .hintrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-size:15px;color:var(--muted)}
 
 /* 7. 알약·표시 -------------------------------------------------------- */
-.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--track);color:var(--ink);white-space:nowrap}
+.chip{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--track);color:var(--ink);white-space:nowrap}
 .chip.ok{background:var(--ok-bg);color:var(--ok-ink)}.chip.meh{background:var(--meh-bg);color:var(--meh-ink)}.chip.bad{background:var(--bad-bg);color:var(--bad-ink)}
 .mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;line-height:1;margin-top:1px;font-family:system-ui,sans-serif}
 .mk.ok{background:var(--ok-bg);color:var(--ok-ink)}.mk.meh{background:var(--meh-bg);color:var(--meh-ink)}.mk.bad{background:var(--bad-bg);color:var(--bad-ink)}.mk.info{background:var(--track);color:var(--muted)}
@@ -128,7 +128,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .rowi .mini{font-size:14px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rowi .r{display:grid;justify-items:end;gap:3px}
 .rowi .r .chip{border-radius:7px}
-.rowi .r .chip+.chip{background:none;padding:0;font-size:12px;font-weight:500;color:var(--muted)}
+.rowi .r .chip+.chip{background:none;padding:0;font-size:14px;font-weight:500;color:var(--muted)}
 .rowi .r .chip.add{color:var(--blue)}.rowi .more{font-size:15px;color:var(--blue)}
 .rowd{display:grid;gap:10px;border-top:.5px solid var(--line);padding:14px 16px 16px}
 /* 밥그릇·해부 펼침 줄 */
@@ -1967,7 +1967,7 @@ function sizeCalc(entry,stop){
   const st=el('input',{type:'number',step:'0.01',value:stop.toFixed(2),'aria-label':'손절 가격',class:'field'});
   const rk=el('div',{class:'fbar',role:'group','aria-label':'한 번에 잃어도 되는 비율'});const res=el('div',{class:'why',cx:'pre'});
   const calc=()=>{const E=+eq.value,P=+en.value,S=+st.value,R=A.risk;saveAcct({eq:E,risk:R,manual:A.manual||0});
-    rk.replaceChildren(...[[0.0125,'나쁜 장'],[0.025,'보통'],[0.03125,'좋은 장'],[0.035,'크게 사는 자리']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(R===v),onclick:()=>{A.risk=v;calc()}},[tx(`${t} ${+(v*100).toFixed(2)}%`)])));
+    rk.replaceChildren(...[[0.0125,'나쁨'],[0.025,'보통'],[0.03125,'좋음'],[0.035,'크게']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(R===v),onclick:()=>{A.risk=v;calc()}},[tx(`${t} ${+(v*100).toFixed(2)}%`)])));
     if(!(E>0&&P>0&&S>0&&S<P)){res.textContent='계좌 금액, 살 가격, 손절 가격(살 가격보다 낮게)을 넣어주세요.';return}
     const per=P-S,lose=E*R,sh=Math.floor(lose/per),cap=Math.floor(E*0.25/P),use=Math.min(sh,cap),w=use*P/E;
     res.textContent=`손절폭 ${pp(per/P)} · 틀리면 잃는 돈 최대 $${Math.round(lose).toLocaleString()} (계좌의 ${R*100}%)\n→ ${sh}주까지 살 수 있어요.`+
