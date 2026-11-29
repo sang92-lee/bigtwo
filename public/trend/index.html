@@ -1372,7 +1372,9 @@ function applyTrade(s,kind,qty,px,d,note){
   if(h.qty>0){saveMine(M);return}
   const B=h.trades.filter(t=>t[1]==='매수'),S=h.trades.filter(t=>t[1]==='매도'),bA=B.reduce((a,t)=>a+t[2]*t[3],0),sA=S.reduce((a,t)=>a+t[2]*t[3],0);
   const C=loadClosed();C.unshift({s,trades:h.trades,log:h.log||[],start:B[0]?.[0]||h.date,end:d||today(),pnl:+(sA-bA).toFixed(2),ret:bA?sA/bA-1:0,lastStop:h.stop});
-  saveClosed(C.slice(0,300));saveMine(M.filter(x=>x!==h))}
+  saveClosed(C.slice(0,300));saveMine(M.filter(x=>x!==h));
+  // 다 팔면 관심 목록으로: 미너비니는 판 종목도 새 박스를 만들고 피벗을 다시 넘으면 또 산다
+  try{const W=loadW();if(!W.some(x=>x.s===s))saveW(W.concat([{s,pivot:null,earn:null,re:{d:d||today(),ret:C[0].ret},why:`[재진입 대기] ${md(d||today())} 다 팔았어요 (${pct(C[0].ret)}). 새 박스를 만들고 피벗을 거래량과 함께 다시 넘으면 그때 다시 봐요.`,added:today()}]))}catch(e){}}
 function rebuild(h){let q=0,c=0;for(const[,k,n,px]of h.trades){if(k==='매수'){c=(c*q+px*n)/(q+n);q+=n}else q=Math.max(0,q-n)}h.qty=q;if(q)h.cost=+c.toFixed(2)}
 function undoTrade(s){const M=loadMine(),h=M.find(x=>x.s===s);if(!h||!h.trades||h.trades.length<2)return;h.trades.pop();rebuild(h);saveMine(M)}
 function tradeList(T){return el('div',{class:'dlist'},T.map(([d,k,q,px,n])=>el('div',{class:'dsec'},[el('b',{text:`${md(d)} ${k}`}),el('p',{class:'t15',text:`${q}주 × $${(+px).toFixed(2)} = $${Math.round(q*px).toLocaleString()}`+(n?` · ${n}`:'')})])))}
@@ -1383,7 +1385,7 @@ function tradeForm(h,q,sug,redraw){
       el('b',{text:kind==='매수'?'추가 매수 기록':'매도 기록'}),
       el('div',{class:'cols2 g8'},[el('label',{class:'sub',text:'수량 (주)'}),el('label',{class:'sub',text:'가격 ($)'}),f.q,f.px]),f.d,
       el('div',{class:'row'},[el('button',{class:'btn',type:'submit',text:kind==='매수'?'매수 저장':'매도 저장'}),el('button',{class:'btn ghost',type:'button',text:'취소',onclick:()=>box.replaceChildren(bar)})]),
-      kind==='매도'&&h.qty?el('p',{class:'sub',cx:'m0',text:`수량을 ${h.qty}주(전부)로 두면 다 판 거예요. 지난 매매로 옮겨 복기 기록이 남아요.`}):null]))};
+      kind==='매도'&&h.qty?el('p',{class:'sub',cx:'m0',text:`수량을 ${h.qty}주(전부)로 두면 다 판 거예요. 지난 매매로 옮기고, 관심 목록에 '재진입 대기'로 넣어 새 피벗 재돌파를 지켜봐요.`}):null]))};
   bar.append(el('button',{class:'btn ghost',type:'button',text:'추가 매수',onclick:()=>open('매수')}),el('button',{class:'btn ghost',type:'button',text:'매도',onclick:()=>open('매도')}));
   box.append(bar);return box}
 // 지난 매매: 결과 요약 + 종목별 타임라인 (자동 복기)
@@ -1457,7 +1459,7 @@ function autoStop(h,q){
   return r}
 // 더 사기(피라미딩): 수익 중 + 평단 위에 새 피벗 + 미너비니 필수 조건. 첫 매수의 절반, 추가분 손절은 새 박스 바닥.
 function addOn(h,q,r,w){
-  if(!w||mmGrade(w).g!=='A'||!w.pivot||r.out[0][0]==='bad'||r.g<0.02||w.pivot<h.cost*1.02)return null;
+  if(true||!w||mmGrade(w).g!=='A'||!w.pivot||r.out[0][0]==='bad'||r.g<0.02||w.pivot<h.cost*1.02)return null;
   const T=trades0(h),first=(T.find(t=>t[1]==='매수')||[])[2]||h.qty||0,n=first?Math.max(1,Math.round(first/2)):null,P=w.pivot.toFixed(2),B5=(w.pivot*1.05).toFixed(2),S=w.stop?w.stop.toFixed(2):null;
   const sell=r.out[0][2].split('\n').filter(t=>t.startsWith('팔 때'));
   if(w.st==='필수 다 맞음'){r.out[0]=['ok',`오늘 할 일: 더 사기 → ${n?n+'주':'첫 매수의 절반'}`,`새 피벗 $${P}를 거래량과 함께 넘었어요. $${P}~$${B5} 안에서 ${n?n+'주(첫 매수의 절반)':'첫 매수의 절반'} 더 사요.${S?` 추가분 손절은 새 박스 바닥 $${S}.`:''}`+(sell.length?'\n'+sell.join('\n'):'')];return n}
@@ -1668,6 +1670,9 @@ function watchCheck(h,q,spy,F){
 // A: RS 90 + VCP(거래당 +5.6%) 또는 주도 업종 상위 20% 안 1~2등(+5.0%) · B: RS 90 또는 주도 업종(+3.8~4.3%) · C: 기본 조건만(+3.3%)
 function mmGrade(r){const I=indOf(r.s),rs9=r.rr!=null&&r.rr>=90;
   if(r.must&&r.must[0][0]!=='ok')return{g:'C',k:0.5,txt:'추세 템플릿부터',bt:'-'};
+  {const re=(loadW().find(x=>x.s===r.s)||{}).re;if(re){const dd=(Date.now()-new Date(re.d))/864e5;
+    if(re.ret<=0&&dd<=60)return{g:'A',k:1,txt:'손절 뒤 60일 안 재돌파',bt:'+7.4%'};
+    if(re.ret>0)return{g:'C',k:0.5,txt:'이익 내고 판 뒤 재매수',bt:'+1.0%'}}}
   if((rs9&&r.vcp)||(I&&I.top&&I.lead))return{g:'A',k:1,txt:rs9&&r.vcp?'RS 90↑ + VCP':'주도 업종 1~2등',bt:rs9&&r.vcp?'+5.6%':'+5.0%'};
   if(rs9||(I&&I.top)||r.vcp)return{g:'B',k:0.66,txt:rs9?'RS 90↑':I&&I.top?'주도 업종':'VCP',bt:rs9?'+4.3%':I&&I.top?'+3.8%':'+3.8%'};
   return{g:'C',k:0.5,txt:'기본 조건만',bt:'+3.3%'}}
