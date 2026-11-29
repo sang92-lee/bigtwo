@@ -467,5 +467,8 @@ for s in want:
     except Exception as ex: print('hist', s, ex)
 json.dump(HI, open(HP, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('hist', len(HI), 'tracked', len(track))
-try: surge.ko_names(sorted(set(want)))
+try:
+    try: want = list(want) + [x['s'] for x in json.load(open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'))).get('brk', []) + json.load(open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'))).get('near', [])]
+    except Exception: pass
+    surge.ko_names(sorted(set(want)))
 except Exception as e: print('names failed', e)
