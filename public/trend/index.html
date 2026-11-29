@@ -198,7 +198,8 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .cmd{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0}.cmd+.cmd{border-top:.5px solid var(--line)}
 .cmd span{font-size:15px;color:var(--ink2);line-height:1.35}.cmd b{font-size:19px;font-weight:700;white-space:nowrap;text-align:right}
 .cmd b.ok{color:var(--ok-ink)}.cmd b.meh{color:var(--ink)}.cmd b.bad{color:var(--bad-ink)}.cmd b.info{color:var(--blue)}
-.diag{margin:4px 0 0;padding-top:12px;border-top:.5px solid var(--line);font-size:13px;color:var(--muted);line-height:1.5}
+.diag{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.stg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;padding-top:12px;border-top:.5px solid var(--line)}.stg span{font-size:13px;text-align:center;padding:6px 0;border-radius:8px;background:var(--track);color:var(--muted)}.stg .on{font-weight:700;color:#fff}.stg .s1{background:#8e8e93}.stg .s2{background:var(--up)}.stg .s3{background:#c98f00}.stg .s4{background:var(--down)}
 .say{display:grid;gap:6px;padding:10px 0 12px}.say p{margin:0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
 .cmd.now{grid-template-columns:1fr;gap:2px;padding-top:6px}.cmd.now span{font-size:14px;color:var(--muted)}.cmd.now b{font-size:21px;text-align:left;white-space:normal}
 .cmd span small{display:block;font-size:14px;color:var(--muted);margin-top:2px}.cmd .cmdsub{grid-column:1/-1;font-style:normal;font-size:15px;color:var(--ink2);line-height:1.4;background:var(--track);border-radius:10px;padding:8px 12px;margin-top:6px}
@@ -1585,7 +1586,9 @@ let MKV0=null;
 function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean).length,m50=q.ma[0][L],m200=q.ma[2][L],hi=q.hi52[1],off=c/hi-1;
   const stage=n===7?'2단계 상승':(c<m200&&m200<=q.ma[2][L-22])||(n<=4&&c<m50&&c<m200)?'4단계 하락':'옆으로·애매';
   const old=!h.trades||!h.trades.length||(Date.now()-new Date(h.trades[0][0]))/864e5>180;
-  const diag=`${stage} · 템플릿 ${n}/7 · 고점 대비 ${pct(off)} · 50일선 ${c>m50?'위':'아래'} · 200일선 ${c>m200?'위':'아래'}`+(MKV0?` · 시장 ${MKV0.word}`:'')+(indOf(h.s)?` · ${indOf(h.s).txt}`:'');
+  const sn=stage==='2단계 상승'?2:stage==='4단계 하락'?4:(off>-0.25?3:1);
+  const stg=el('div',{class:'stg'},['① 바닥','② 상승','③ 꼭대기','④ 하락'].map((t,i)=>el('span',{class:i+1===sn?'on s'+sn:'',text:t})));
+  const diag=`템플릿 ${n}/7 · 고점 대비 ${pct(off)} · 50일선 ${c>m50?'위':'아래'} · 200일선 ${c>m200?'위':'아래'}`+(MKV0?` · 시장 ${MKV0.word}`:'')+(indOf(h.s)?` · ${indOf(h.s).txt}`:'');
   // 종목마다 그 종목 숫자로 말한다 (같은 격언 반복 금지)
   const say=[],$=v=>(/\.K[SQ]$/.test(h.s)?Math.round(v).toLocaleString()+'원':'$'+(+v).toFixed(2)),g=c/h.cost-1,st=h.stop,keep=st?st/h.cost-1:null,I=indOf(h.s);
   // 격언 말고 숫자로: 왜 → 지금 할 일 → 다음에 바뀌는 가격
@@ -1600,12 +1603,12 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
     else if(g<0.2)say.push(`다음: ${$(h.cost*1.2)}(+20%) 넘으면 손절선을 산 뒤 최고가 -20%로 따라 올림`)}
 
   if(!/팔기|절반/.test(a)){
-    if(stage==='4단계 하락')say.push('판단이 필요해: 4단계 하락이에요. v2 규칙은 손절선까지 보유. 책은 4단계 종목은 들고 있지 않아요.');
+    if(stage==='4단계 하락')say.push('판단이 필요해: ④ 하락 단계예요. 미너비니는 이 단계에선 새로 사지 않고, 들고 있지도 않아요. 위의 "들고 가"는 손절선만 보는 v2 규칙이라서예요. 정리할지는 네가 정해.');
     if(c<m50&&n>=5&&n<7)say.push(`판단이 필요해: 50일선 아래 · 템플릿 ${n}/7. 규칙은 보유. 더 강한 자리가 나오면 먼저 바꿀 후보예요.`);
     if(c/m50-1>=0.25)say.push(`판단이 필요해: 50일선보다 ${pct(c/m50-1)} 위. 규칙은 보유. 일부 챙길지는 선택이에요.`);
     if(g>=0.2&&st&&st<h.cost)say.push(`판단이 필요해: 수익 ${pct(g)}인데 손절선이 본전 아래예요.`);
     if(MKV0&&MKV0.tone==='bad'&&g<0.05&&g>-0.05)say.push('판단이 필요해: 나쁜 장에 제자리. 규칙은 보유, 현금을 늘릴지는 선택이에요.')}
-  return [el('p',{class:'diag',text:diag}),el('div',{class:'say'},say.map(t=>el('p',t.startsWith('판단이 필요해')?{cx:'w6',text:t}:{text:t})))]}
+  return [stg,el('p',{class:'diag',text:diag}),el('div',{class:'say'},say.map(t=>el('p',t.startsWith('판단이 필요해')?{cx:'w6',text:t}:{text:t})))]}
 function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ',''),t=r.out[0][0],m50=q.ma[0][q.look],C=[];
   const now=a.startsWith('손절선 올렸')?`손절선 $${h.stop}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?'지금 전량 팔아':a==='절반 팔기'?'절반 매도해':a==='일부 이익 실현'?(h.qty?Math.max(1,Math.round(h.qty/3))+'주 이익 실현해':'3분의 1 이익 실현해'):a==='시간 손절 고려'?'돈 묶어 두지 마, 교체 고려':a;
   C.push(['now','지금',now,t==='bad'?'bad':t==='ok'?'ok':'meh']);
