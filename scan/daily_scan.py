@@ -289,7 +289,7 @@ try:
             r1, r2, r3 = rg(40, 60), rg(20, 40), rg(1, 20)
             vcp = r3 < r2 < r1 and r3 <= 0.15
             si = SI.get(s_); top = bool(si and si[1] <= max(1, round(si[2] * 0.2))); lead = bool(si and si[3] <= 2)
-            if not ((rr >= 90 and vcp) or (top and lead)): continue
+            if not (rr >= 90 and vcp): continue   # 15년 검증: 업종 1~2등은 A가 아니라 B
             stop = max(Lw[L - 9:L + 1].min() * 0.99, c * 0.92)
             row = dict(s=s_, rs=int(rr), px=round(float(c), 2), piv=round(float(piv), 2), stop=round(float(stop), 2),
                        why=('RS ' + str(int(rr)) + ' + VCP') if (rr >= 90 and vcp) else '주도 업종 1~2등', ind=si[0] if si else '')
