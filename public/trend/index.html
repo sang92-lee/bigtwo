@@ -368,9 +368,12 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ================= RULES (book points in my own words) ================= */
 const RULES=[
- ['엔진 검증','E1','15년(2010~2026) 엔진: 연 15.9%, 최대 하락 -26%. S&P는 연 13.8%, -34%.','15년 검증에서 엔진과 S&P, 무엇이 달랐나?','엔진이 수익은 조금 더, 하락은 훨씬 덜했어요. 2013·2017·2024처럼 새 주도주가 많은 해에 크게 벌고, 2016·2019·2020엔 S&P에 졌어요. 지는 해가 있어도 규칙을 지켜야 이기는 해를 가져가요.'],
+ ['엔진 검증','E1','15년(2010~2026) 엔진: 연 20%, 최대 하락 -33%. S&P는 연 13.8%, -34%.','15년 검증에서 엔진과 S&P, 무엇이 달랐나?','파워 플레이와 대장주 돌파로 읽는 시장까지 넣은 엔진이 연 20%예요. 2020년 같은 주도주 장엔 +100%를 넘고, 2022년 하락장은 -1%로 버텼어요. 앞 7년·뒤 7년 모두 S&P보다 좋았어요. 실전은 체결·세금·망한 종목 때문에 이보다 낮아요.'],
  ['엔진 검증','E2','3번 중 2번은 진다. 이길 때 평균 +45%, 질 때 -7%.','엔진의 승률과 손익은?','승률은 31%예요. 그래도 이기면 평균 +45%, 지면 -7%라 한 번 거래의 기대값이 +9%쯤이에요. 연속 손절은 고장이 아니라 정상이에요.'],
- ['엔진 검증','E3','한 번에 잃는 돈은 계좌의 1.75%. 좋은 장 2.2%, 나쁜 장 0.9%.','엔진이 정한 한 번 위험 크기는?','1.75%예요. 1.5%·1.75%·2%가 앞 7년·뒤 7년 모두 고르게 좋았고, 2.5%는 오히려 나빠졌어요. 가운데 값을 골랐어요.'],
+ ['엔진 검증','E3','한 번에 잃는 돈은 내 돈의 2%. 좋은 장 2.5%, 나쁜 장 1%.','엔진이 정한 한 번 위험 크기는?','2%예요. 내 돈 1억이면 200만 원. 사는 금액은 200만 ÷ 손절폭(8%면 2,500만 원)이에요. 빌린 돈까지 넣어 계산하면 2배 위험해져요.'],
+ ['엔진 검증','E8','파워 플레이: 8주에 거의 2배 오른 뒤 25% 안에서 3주 쉬다가 깃발 고점을 거래량과 넘으면 크게 산다.','엔진이 가장 크게 사는 자리는?','파워 플레이예요. 좋은 장이면 위험 3.5%, 한 종목 최대 50%까지. 이걸 넣고 15년 연 16% → 20%, 2020년 +5% → +100%가 됐어요.'],
+ ['엔진 검증','E9','시장은 지수만 보지 않는다. 대장주 돌파가 많으면 좋은 장.','지수는 애매한데 대장주들이 줄줄이 돌파하면?','좋은 장으로 봐요. 미너비니처럼 대장주가 먼저 말해요. 지수가 나쁘고 대장주 돌파도 적을 때만 나쁜 장이에요.'],
+ ['엔진 검증','E10','확실해 보여도 약한 종목 팔고 몰빵하지 않는다. 확신은 기록으로 증명한 뒤에.','좋아 보이는 종목에 다 몰까?','아니요. 15년 검증에서 차트·실적으로 고른 확신 몰빵은 연 3~14%로 오히려 나빴어요. 확신이 맞는지는 매매일지로 증명된 뒤에 써요.'],
  ['엔진 검증','E4','잘 될 때 늘리고 안 될 때 줄이지 않는다. 크기는 늘 엔진대로.','연속으로 이기거나 지면 비중을 바꿀까?','바꾸지 않아요. 15년 검증에서 성적 따라 크기를 바꾸면 연 13% → 9%로 나빠졌어요. 연속 손절 뒤에 오는 큰 수익을 작게 받게 되거든요.'],
  ['엔진 검증','E5','+25%·+30%에서 일찍 다 팔지 않는다. 고점 -20%로 따라 판다.','오르면 언제 팔까?','+20% 넘으면 최고 종가에서 -20%로 손절선을 따라 올려요. 일찍 다 파는 규칙은 값마다 결과가 들쭉날쭉해서(연 8~15%) 믿을 수 없었어요.'],
  ['엔진 검증','E6','경고 신호로 미리 팔지 않는다. 손절선만 지킨다.','산 뒤 약한 신호가 보이면?','참고만 해요. 21가지 미리 팔기 규칙 모두 큰 종목을 일찍 잘라서 성적이 나빴어요.'],
@@ -1477,15 +1480,19 @@ function wCmds(r){const P=r.pivot?'$'+r.pivot.toFixed(2):null,B5=r.pivot?'$'+(r.
   const now={'필수 다 맞음':bear?['조건은 맞지만 시장이 나빠, 0.5%만 걸어','meh']:['지금 사','ok'],'발표 대기':['발표 끝나고 사','meh'],'돌파 뒤 경고':['새로 사지 마','bad'],'돌파 확인 필요':['아직 사지 마','meh'],'피벗 코앞':['아직 사지 마','meh'],'기다림':['아직 사지 마','meh'],'늦음':['쫓아 사지 마','bad'],'조건 깨짐':['관심에서 빼','bad']}[r.st]||['기다려','meh'];
   const miss=r.must.filter(m=>m[0]!=='ok').map(m=>m[1].replace(/^\d+\.\s*/,''));
   if(r.st==='돌파 확인 필요')now[0]='돌파는 했어, 아직 사지 마';
+  const PPX=ppOf(r.s);if(PPX){if(PPX.kind==='brk'){now[0]='파워 플레이 돌파, 지금 사';now[1]='ok'}else{now[0]=`깃발 고점 $${PPX.piv} 돌파 때 사`;now[1]='meh'}}
   const GD=mmGrade(r);if(GD.g==='C'&&['필수 다 맞음','발표 대기'].includes(r.st)){now[0]='C등급이라 사지 마';now[1]='meh'}
-  const nHeld=loadMine().filter(x=>+x.qty>0||!x.qty).length;if(GD.g!=='C'&&r.st==='필수 다 맞음'&&nHeld>=6){now[0]='자리 없음 (6종목 꽉 참)';now[1]='meh'}
+  const nHeld=loadMine().filter(x=>+x.qty>0||!x.qty).length;if(GD.g!=='C'&&(r.st==='필수 다 맞음'||(PPX&&PPX.kind==='brk'))&&nHeld>=6){now[0]='자리 없음 (6종목 꽉 참)';now[1]='meh'}
   C.push(['now','지금',now[0],now[1]]);
   if(!['조건 깨짐','늦음'].includes(r.st))C.push(['',`엔진 등급 (${GD.txt} · 과거 거래당 ${GD.bt})`,GD.g+'등급',GD.g==='A'?'ok':GD.g==='B'?'info':'meh']);
   if(r.st==='돌파 확인 필요'){C.push(['',`피벗 ${P}는 이미 넘었어 (${r.dist>=0?'+':''}${pp(r.dist)})`,'돌파 ✓','ok']);C.push(['',`빠진 것: ${miss.join(', ')}`,'그래서 대기','meh']);C.push(['','다시 박스를 만들고 거래량 실려 넘는 날','사','ok'])}
   else if(P&&!['필수 다 맞음','늦음','조건 깨짐','돌파 뒤 경고'].includes(r.st))C.push(['',`${P} 돌파 (거래량 평소 1.4배↑)`,'사','ok']);
   if(B5&&r.st!=='조건 깨짐')C.push(['',`${B5} 넘어가면`,'쫓아 사지 마','meh']);
   if(S&&r.st!=='조건 깨짐')C.push(['','사면 손절선',S,'bad']);
-  if(GD.g!=='C'&&r.pivot&&r.stop&&r.pivot>r.stop&&!['조건 깨짐','늦음'].includes(r.st)){const A=loadAcct(),rk=((MKV0&&MKV0.rk)||0.0125)*GD.k,buy=Math.max(r.pivot,0),sh=Math.floor(A.eq*rk/(buy-r.stop));if(sh>0)C.push(['',`살 수량 (계좌 $${Math.round(A.eq).toLocaleString()}의 ${(rk*100).toFixed(2).replace(/\.?0+$/,'')}% 위험)`,`${sh}주`,'info'])}
+  {const pv=PPX?PPX.piv:r.pivot,sp=PPX?PPX.stop:r.stop;
+  if(GD.g!=='C'&&pv&&sp&&pv>sp&&(PPX||!['조건 깨짐','늦음'].includes(r.st))){const A=loadAcct(),big=!!(PPX&&MKV0&&MKV0.tone==='ok'),rk=big?0.035:((MKV0&&MKV0.rk)||0.02)*GD.k,mw=big?0.5:0.25,sh=Math.min(Math.floor(A.eq*rk/(pv-sp)),Math.floor(A.eq*mw/pv));
+    if(PPX)C.push(['','파워 플레이 손절선',`$${sp}`,'bad']);
+    if(sh>0)C.push(['',`살 수량 (계좌 $${Math.round(A.eq).toLocaleString()}의 ${(rk*100).toFixed(2).replace(/\.?0+$/,'')}% 위험${big?' · 파워 플레이라 크게':''} · 최대 ${mw*100}%)`,`${sh}주 ($${Math.round(sh*pv).toLocaleString()})`,'info'])}}
   return el('div',{class:'mm'},[el('span',{class:'t13 w6',text:'마크 미너비니 한마디'}),...C.map(([c,k,v,tn])=>el('div',{class:'cmd '+c},[el('span',{text:k}),el('b',{class:tn,text:v})])),el('p',{class:'why m0',text:r.word})])}
 async function pfCard(PF){const fx=await quote('KRW=X').then(q=>q.price).catch(()=>1350),COL=['#3182f6','#20c4b0','#ffb331','#8b6cf6','#f2698a','#5cc2ff','#9ec94a','#b0b8c1'];
   const L=PF.filter(x=>x.qty>0).map(x=>{const k=x.cur==='KRW'||/\.KS$|\.KQ$/.test(x.s)?1:fx;return{...x,krw:x.qty*x.px*k,tc:x.qty*x.cost*k}}).sort((a,b)=>b.krw-a.krw),T=L.reduce((a,x)=>a+x.krw,0),TC=L.reduce((a,x)=>a+x.tc,0);if(!T&&!PF.length)return null;
@@ -1678,6 +1685,7 @@ function watchCheck(h,q,spy,F){
 // 미너비니 엔진 등급 (2021~2026 미국 2,700종목 검증, 2010~2026 15년 계좌로 다시 확인, 매도는 엔진 2 규칙)
 // A: RS 90 + VCP(거래당 +5.6%) 또는 주도 업종 상위 20% 안 1~2등(+5.0%) · B: RS 90 또는 주도 업종(+3.8~4.3%) · C: 기본 조건만(+3.3%)
 function mmGrade(r){const I=indOf(r.s),rs9=r.rr!=null&&r.rr>=90;
+  if(ppOf(r.s))return{g:'A',k:1,txt:'파워 플레이 (8주 2배 뒤 좁은 깃발)',bt:'15년 엔진의 핵심',pp:1};
   if(r.must&&r.must[0][0]!=='ok')return{g:'C',k:0.5,txt:'추세 템플릿부터',bt:'-'};
   {const re=(loadW().find(x=>x.s===r.s)||{}).re;if(re){const dd=(Date.now()-new Date(re.d))/864e5;
     if(re.ret<=0&&dd<=60)return{g:'A',k:1,txt:'손절 뒤 60일 안 재돌파',bt:'+7.4%'};
@@ -1692,12 +1700,14 @@ const loadSum=()=>{try{return JSON.parse(localStorage.getItem(WSUM)||'{}')}catch
 const saveSum=o=>{try{localStorage.setItem(WSUM,JSON.stringify(o))}catch(e){}};
 let WDEP=null;const wDeps=()=>WDEP||(WDEP=Promise.all([quote('SPY').catch(()=>null),loadFund2(),loadHist()]));
 const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 다 맞음','돌파 뒤 경고':'늦음·깨짐','돌파 확인 필요':'돌파·코앞','피벗 코앞':'돌파·코앞','기다림':'기다림','늦음':'늦음·깨짐','조건 깨짐':'늦음·깨짐'};
-async function agradeCard(V){let D;try{D=await (await fetch('agrade.json?d='+new Date().toISOString().slice(0,13))).json()}catch(e){return null}
-  if(!D||(!D.brk.length&&!D.near.length))return grp('오늘의 A등급',0,null,[el('div',{class:'card sub',text:'오늘은 미국 전체에서 A등급 자리가 없어요. 엔진은 기다리라고 해요.'})]);
+async function agradeCard(V){const D=await loadAG();if(!D)return null;D.ppb=D.ppb||[];D.ppn=D.ppn||[];
+  if(!D.brk.length&&!D.near.length&&!D.ppb.length&&!D.ppn.length)return grp('오늘의 A등급',0,null,[el('div',{class:'card sub',text:'오늘은 미국 전체에서 A등급 자리가 없어요. 엔진은 기다리라고 해요.'})]);
   const have=new Set(loadW().map(x=>x.s)),row=(x,kind)=>el('div',{class:'pen'},[el('b',{text:(KO[x.s]?KO[x.s]+' ':'')+x.s}),
     have.has(x.s)?el('em',{class:'sub',text:'관심에 있음'}):el('button',{class:'linkbtn',type:'button',text:'＋ 관심',onclick:e=>{const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[오늘의 A등급 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));e.currentTarget.replaceWith(el('em',{class:'sub',text:'넣었어요'}))}}),
     el('small',{text:`${x.why} · ${kind==='brk'?`돌파 거래량 ${x.vol}배`:`피벗 $${x.piv}까지 ${pp(-x.dist)}`} · 손절 $${x.stop}`+(x.ind?` · ${x.ind}`:'')})]);
-  return grp('오늘의 A등급',D.brk.length+D.near.length,`${D.asof.slice(5).replace('-','/')} 종가 · 미국 약 2,800종목 중 엔진 A등급 조건`,[el('div',{class:'card',cx:'st8'},[
+  return grp('오늘의 A등급',D.brk.length+D.near.length+D.ppb.length+D.ppn.length,`${D.asof.slice(5).replace('-','/')} 종가 · 미국 약 2,800종목 중 엔진 A등급 조건`,[el('div',{class:'card',cx:'st8'},[
+    D.ppb.length?el('div',{class:'pacct',text:`파워 플레이 돌파 (크게 사는 자리) ${D.ppb.length}`}):null,...D.ppb.map(x=>row(x,'brk')),
+    D.ppn.length?el('div',{class:'pacct',text:`파워 플레이 깃발 (돌파 대기) ${D.ppn.length}`}):null,...D.ppn.map(x=>row(x,'near')),
     D.brk.length?el('div',{class:'pacct',text:`오늘 돌파 (사는 자리) ${D.brk.length}`}):null,...D.brk.map(x=>row(x,'brk')),
     D.near.length?el('div',{class:'pacct',text:`피벗 코앞 (미리 관심에) ${D.near.length}`}):null,...D.near.slice(0,10).map(x=>row(x,'near'))])])}
 async function watch(V){
@@ -1822,7 +1832,7 @@ async function mine(V){
 
 /* ================= Minervini tools: position size, my numbers, market health ================= */
 const AKEY='tt-acct';
-const loadAcct=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'null')||{eq:10000,risk:0.0175}}catch(e){return{eq:10000,risk:0.0175}}};
+const loadAcct=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'null')||{eq:10000,risk:0.02}}catch(e){return{eq:10000,risk:0.02}}};
 const saveAcct=a=>{try{localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}};
 // 포지션 크기: 손절에 걸려도 계좌의 1.25~2.5%만 잃게
 function sizeCalc(entry,stop){
@@ -1832,14 +1842,14 @@ function sizeCalc(entry,stop){
   const st=el('input',{type:'number',step:'0.01',value:stop.toFixed(2),'aria-label':'손절 가격',class:'field'});
   const rk=el('div',{class:'fbar',role:'group','aria-label':'한 번에 잃어도 되는 비율'});const res=el('div',{class:'why',cx:'pre'});
   const calc=()=>{const E=+eq.value,P=+en.value,S=+st.value,R=A.risk;saveAcct({eq:E,risk:R});
-    rk.replaceChildren(...[[0.009,'나쁜 장'],[0.0175,'보통'],[0.022,'좋은 장']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(R===v),onclick:()=>{A.risk=v;calc()}},[tx(`${t} ${v*100}%`)])));
+    rk.replaceChildren(...[[0.01,'나쁜 장'],[0.02,'보통'],[0.025,'좋은 장'],[0.035,'파워 플레이']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(R===v),onclick:()=>{A.risk=v;calc()}},[tx(`${t} ${v*100}%`)])));
     if(!(E>0&&P>0&&S>0&&S<P)){res.textContent='계좌 금액, 살 가격, 손절 가격(살 가격보다 낮게)을 넣어주세요.';return}
     const per=P-S,lose=E*R,sh=Math.floor(lose/per),cap=Math.floor(E*0.25/P),use=Math.min(sh,cap),w=use*P/E;
     res.textContent=`손절폭 ${pp(per/P)} · 틀리면 잃는 돈 최대 $${Math.round(lose).toLocaleString()} (계좌의 ${R*100}%)\n→ ${sh}주까지 살 수 있어요.`+
       (sh>cap?`\n다만 한 종목에 계좌의 25%를 넘기지 않는 게 책 방식이라 ${cap}주(약 $${Math.round(cap*P).toLocaleString()})가 상한이에요.`:`\n금액은 약 $${Math.round(sh*P).toLocaleString()}, 계좌의 ${pp(sh*P/E)}예요.`)+
       (per/P>0.1?'\n⚠ 손절폭이 10%를 넘어요. 박스가 더 조여지길 기다리는 게 책 방식이에요.':'')+(use<1?'\n⚠ 계좌에 비해 손절폭이 넓어 1주도 못 사요.':'')};
   [eq,en,st].forEach(i=>i.addEventListener('input',calc));
-  box.append(el('b',{text:'몇 주 살까 · 포지션 크기 계산기'}),el('p',{class:'sub',cx:'m0',text:'한 번 틀려도 계좌의 1.75%만 잃게 주식 수를 정해요. 시장이 좋으면 2.2%, 나쁘면 0.9%. 15년 검증에서 이 크기가 가장 고르게 좋았어요.'}),
+  box.append(el('b',{text:'몇 주 살까 · 포지션 크기 계산기'}),el('p',{class:'sub',cx:'m0',text:'한 번 틀려도 계좌의 2%만 잃게 주식 수를 정해요. 시장이 좋으면 2.5%, 나쁘면 1%. 좋은 장의 파워 플레이만 3.5%(한 종목 최대 50%). 내 돈 기준으로 넣어요(빌린 돈 빼고).'}),
     el('label',{class:'sub',text:'내 계좌 금액 ($)'}),eq,el('div',{class:'row',cx:'g8'},[el('label',{class:'sub',cx:'st4 f1'},[tx('살 가격 ($)'),en]),el('label',{class:'sub',cx:'st4 f1'},[tx('손절 가격 ($)'),st])]),rk,res);
   calc();return box;
 }
@@ -1879,7 +1889,9 @@ async function marketCard(){
 
 /* ================= 시장 탭: 오늘 사도 되는 장인가 (매일 아침 GitHub가 만든 mkt.json) ================= */
 let MKT=null;
-async function loadMkt(){if(MKT)return MKT;const r=await fetch('mkt.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw new Error('no');MKT=await r.json();return MKT}
+let AGP=null;const loadAG=()=>AGP||(AGP=fetch('agrade.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null));
+const ppOf=s=>{const D=MKT&&MKT.ag;if(!D)return null;const b=(D.ppb||[]).find(x=>x.s===s);if(b)return{...b,kind:'brk'};const n=(D.ppn||[]).find(x=>x.s===s);return n?{...n,kind:'near'}:null};
+async function loadMkt(){if(MKT)return MKT;const r=await fetch('mkt.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw new Error('no');const M=await r.json();M.ag=await loadAG();MKT=M;return MKT}
 function mktVerdict(M){
   let sc=0;const why=[];
   for(const t of ['SPY','QQQ']){const x=M.idx[t];if(!x)continue;if(x.a50&&x.a200&&x.up50){sc+=2}else if(x.a200){sc+=1;why.push(`${x.name}는 200일선 위지만 50일선 쪽이 약해요`)}else why.push(`${x.name}가 200일선 아래예요`)}
@@ -1887,9 +1899,11 @@ function mktVerdict(M){
   const b=M.breadth;if(b.nh>b.nl)sc+=1;else why.push(`신저가(${b.nl}) 종목이 신고가(${b.nh})보다 많아요`);
   if(b.a200>=0.5)sc+=1;else why.push(`200일선 위 종목이 ${pp(b.a200)}뿐이에요`);
   if(M.vix&&M.vix.last>=30){sc-=1;why.push(`VIX ${M.vix.last}로 공포 구간이에요`)}
-  const [tone,word,act]=sc>=5?['ok','좋음','돌파가 잘 먹히는 편이에요. 조건 맞는 자리에 정상 비중.']:sc>=2?['meh','조심','돌파가 자주 실패할 수 있어요. 비중은 보통(1.75%), 가장 확실한 자리만.']:['bad','나쁨','책 방식이면 현금을 늘리고 기다리는 때예요. 다음 대장주를 관심 목록에 모아둬요.'];
+  const B=M.ag&&M.ag.brd,bOK=!!(B&&B.good),bBAD=B?!!B.bad:true;
+  if(B)why.push(`대장주 돌파 최근 10일 ${B.n}번 (많음 기준 ${Math.round(B.q60)} · 적음 기준 ${Math.round(B.q20)})`);
+  const [tone,word,act]=(sc>=5||bOK)?['ok','좋음','돌파가 잘 먹히는 편이에요. 조건 맞는 자리에 정상 비중.']:sc>=2?['meh','조심','돌파가 자주 실패할 수 있어요. 비중은 보통(2%), 가장 확실한 자리만.']:!bBAD?['meh','조심','지수는 약하지만 대장주 돌파가 아주 적진 않아요. 보통 비중(2%).']:['bad','나쁨','책 방식이면 현금을 늘리고 기다리는 때예요. 다음 대장주를 관심 목록에 모아둬요.'];
   // 미너비니 엔진 ① 시장 국면: 좋을 땐 크게, 나쁠 땐 현금. 비중과 1회 위험을 국면에 맞춘다.
-  const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=tone==='ok'?0.022:tone==='meh'?0.0175:0.009; // 15년 계좌 시뮬레이션: 기본 1.75% × 시장(좋음 1.25 · 나쁨 0.5)
+  const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=tone==='ok'?0.025:tone==='meh'?0.02:0.01; // 15년 계좌 시뮬레이션(연 20%): 기본 2% × 시장(좋음 1.25 · 나쁨 0.5), 파워 플레이는 좋은 장에 3.5%
   return{sc,tone,word,act,why,exp,rk}
 }
 const bar=(v,max)=>{const w=Math.min(50,Math.abs(v)/max*50);return el('span',{cx:'meter'},[el('span',{cx:'meter-mid'}),el('span',{style:`position:absolute;top:0;bottom:0;border-radius:5px;${v>=0?`left:50%;width:${w}%;background:var(--rise)`:`right:50%;width:${w}%;background:var(--fall)`}`})])};

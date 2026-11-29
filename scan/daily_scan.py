@@ -300,7 +300,39 @@ try:
         except Exception:
             pass
     AB.sort(key=lambda x: -x['rs']); AN.sort(key=lambda x: x['dist'], reverse=True)
-    json.dump(dict(asof=out['asof'], brk=AB[:20], near=AN[:30]), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    # 파워 플레이 (15년 검증: 좋은 장에 위험 3.5%·한 종목 최대 50%로 몰면 연 20%대)
+    PB, PN = [], []
+    for s_, d_ in frames.items():
+        try:
+            H, Lw, C, V = d_['High'].values, d_['Low'].values, d_['Close'].values, d_['Volume'].values
+            L = len(C) - 1; c = C[L]
+            if H[L - 55:L - 15].max() / Lw[L - 75:L - 15].min() < 1.9: continue
+            fh = H[L - 15:L].max(); fl = Lw[L - 15:L].min()
+            if 1 - fl / fh > 0.25 or c <= pd.Series(C).rolling(50).mean().values[L]: continue
+            v50 = V[L - 50:L].mean(); stop = max(fl * 0.99, c * 0.92)
+            row = dict(s=s_, rs=int(RSR.get(s_, 0)), px=round(float(c), 2), piv=round(float(fh), 2), stop=round(float(stop), 2), why='파워 플레이', ind='')
+            if c > fh and C[L - 1] <= fh and V[L] >= 1.4 * v50: row['vol'] = round(float(V[L] / v50), 2); PB.append(row)
+            elif fh * 0.97 <= c <= fh: row['dist'] = round(float(c / fh - 1), 3); PN.append(row)
+        except Exception:
+            pass
+    # 대장주 돌파 수 (10일 합) — 15년 검증: 지수가 애매해도 이게 많으면 '좋은 장'
+    BRD = None
+    try:
+        CC = pd.DataFrame({k: v['Close'] for k, v in frames.items()}); HH = pd.DataFrame({k: v['High'] for k, v in frames.items()})
+        LL = pd.DataFrame({k: v['Low'] for k, v in frames.items()}); VV = pd.DataFrame({k: v['Volume'] for k, v in frames.items()})
+        r_ = 0.4*CC.pct_change(63)+0.2*CC.pct_change(126)+0.2*CC.pct_change(189)+0.2*CC.pct_change(252); RR = r_.rank(axis=1, pct=True)*100
+        a50, a150, a200 = CC.rolling(50).mean(), CC.rolling(150).mean(), CC.rolling(200).mean()
+        tt_ = (CC>a150)&(CC>a200)&(a150>a200)&(a200>a200.shift(21))&(a50>a150)&(a50>a200)&(CC>a50)&(CC>=LL.rolling(252).min()*1.3)&(CC>=HH.rolling(252).max()*0.75)
+        pv = HH.rolling(30).max().shift(1); v5 = VV.rolling(50).mean()
+        bk = (CC>pv)&(CC.shift(1)<=pv.shift(1))&(VV>=1.4*v5)&(CC<=pv*1.05)
+        dp = 1-LL.rolling(60).min()/HH.rolling(60).max(); tg = 1-LL.rolling(10).min().shift(1)/HH.rolling(10).max().shift(1)
+        n10 = (tt_&bk&(RR>=70)&(dp<=0.35)&(tg<=0.12)).sum(axis=1).rolling(10).sum().dropna()
+        n10 = n10.iloc[252:] if len(n10) > 300 else n10
+        BRD = dict(n=int(n10.iloc[-1]), q60=float(n10.quantile(0.6)), q20=float(n10.quantile(0.2)))
+        BRD['good'] = BRD['n'] >= BRD['q60']; BRD['bad'] = BRD['n'] <= BRD['q20']
+    except Exception as e:
+        print('breadth failed:', e)
+    json.dump(dict(asof=out['asof'], brk=AB[:20], near=AN[:30], ppb=PB[:15], ppn=PN[:15], brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('A-grade', len(AB), len(AN))
 except Exception as e:
     print('A-grade failed:', e)
