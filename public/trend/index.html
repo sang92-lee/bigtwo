@@ -1504,6 +1504,15 @@ function wCmds(r){const P=r.pivot?'$'+r.pivot.toFixed(2):null,B5=r.pivot?'$'+(r.
     if(sh>0&&C[0][3]==='ok'&&/지금 사/.test(C[0][2]))C[0][2]=`${sh}주 사 · $${Math.round(sh*pv).toLocaleString()}${FXV?' (약 '+wonOf(sh*pv)+')':''}`;
     if(sh>0)C.push(['',`살 수량 (계좌 $${Math.round(A.eq).toLocaleString()}의 ${(rk*100).toFixed(2).replace(/\.?0+$/,'')}% 위험${big?' · 크게 사는 자리':''} · 최대 ${mw*100}%)`,`${sh}주 ($${Math.round(sh*pv).toLocaleString()})`,'info'])}}
   return el('div',{class:'mm'},[el('span',{class:'t13 w6',text:'마크 미너비니 한마디'}),...C.map(([c,k,v,tn])=>el('div',{class:'cmd '+c},[el('span',{text:k}),el('b',{class:tn,text:v})])),el('p',{class:'why m0',text:r.word})])}
+// 갈아타기 판단 (시험 중인 규칙): 8자리가 찼는데 미너비니 A등급 자리가 나오면, 수익 +5% 이하로 가장 부진한 종목(산 지 2주↑)을 팔고 갈아탐
+function rotCmd(L){const D=MKT&&MKT.ag&&MKT.ag.model?MKT.ag:null;if(!D||!L.length)return null;
+  const have=new Set(L.map(x=>x.s)),A=D.brk.filter(x=>x.g==='A'&&!have.has(x.s)),nm=s=>KO[s]?`${KO[s]}(${s})`:s,row=(k,v,t)=>el('div',{class:'cmd'},[el('span',{text:k}),el('b',{class:t,text:v})]);
+  if(!A.length)return row('갈아타기','오늘은 없음','info');
+  const X=A[0];if(L.length<8)return row(`자리 ${8-L.length}개 남음 · 오늘 A등급 ${nm(X.s)}`,'갈아타지 말고 그냥 사','ok');
+  const old=x=>!x.d||(Date.now()-new Date(x.d))/864e5>=14;
+  const W=L.filter(old).map(x=>({s:x.s,g:x.px/x.cost-1})).sort((a,b)=>a.g-b.g)[0];
+  if(W&&W.g<=0.05)return row(`${nm(W.s)}(${pct(W.g)}) 팔고 → ${nm(X.s)} (A등급, 손절 $${X.stop})`,'갈아타','meh');
+  return row(`가장 약한 종목도 ${W?pct(W.g):'산 지 2주 안'}`,'갈아타지 마, 들고 가','info')}
 async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).catch(()=>1350),COL=['#3182f6','#20c4b0','#ffb331','#8b6cf6','#f2698a','#5cc2ff','#9ec94a','#b0b8c1'];
   const L=PF.filter(x=>x.qty>0).map(x=>{const k=x.cur==='KRW'||/\.KS$|\.KQ$/.test(x.s)?1:fx;return{...x,krw:x.qty*x.px*k,tc:x.qty*x.cost*k}}).sort((a,b)=>b.krw-a.krw),T=L.reduce((a,x)=>a+x.krw,0),TC=L.reduce((a,x)=>a+x.tc,0);if(!T&&!PF.length)return null;
   const won=v=>v>=1e8?(v/1e8).toFixed(2)+'억':Math.round(v/1e4).toLocaleString()+'만';
@@ -1521,7 +1530,7 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).c
     el('span',{class:'chg '+(d>=0?'pos':'neg'),text:`${d>=0?'+':'-'}${Math.round(Math.abs(d)).toLocaleString()}원 (${pct(g)})`}),
     L.length?el('div',{class:'sbar'},L.map((x,i)=>el('i',{style:`width:${x.krw/T*100}%;background:${COL[i%COL.length]}`}))):null,
     L.length?el('div',{class:'sleg'},L.map((x,i)=>el('span',{},[el('i',{style:`background:${COL[i%COL.length]}`}),tx(`${KO[x.s]||x.s} ${Math.round(x.krw/T*100)}%`)]))):null,
-    MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 미너비니 기준 주식 비중`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:MKV0.exp})]),el('div',{class:'cmd'},[el('span',{text:'보유 종목 (미너비니 기준 최대 8종목)'}),el('b',{class:PF.filter(x=>x.qty>0).length>8?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / 8`})]),el('p',{class:'why m0',text:MKV0.act})]):null,
+    MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 미너비니 기준 주식 비중`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:MKV0.exp})]),el('div',{class:'cmd'},[el('span',{text:'보유 종목 (미너비니 기준 최대 8종목)'}),el('b',{class:PF.filter(x=>x.qty>0).length>8?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / 8`})]),rotCmd(L),el('p',{class:'why m0',text:MKV0.act})]):null,
     L.length?ownBox:null,
     el('span',{class:'sub',cx:'mt8',text:`달러 종목은 환율 ${Math.round(fx).toLocaleString()}원으로 계산했어요.`}),
     ...PF.filter(x=>!(x.qty>0)).map(x=>{const inp=el('input',{type:'number',min:'1',step:'1',class:'field',placeholder:'보유 수량 (주)','aria-label':x.s+' 수량'});
@@ -1861,7 +1870,7 @@ async function mine(V){
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
   try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'내 주식 코칭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   const load=el('div',{class:'sub',text:'불러오는 중…'});LB.append(load);await loadHist();
-  M.forEach(h=>findToss(h.s));MKV0=await loadMkt().then(mktVerdict).catch(()=>null);const PF=[];const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s);PF.push({s:h.s,qty:+h.qty||0,px:q.price,cost:h.cost,cur:q.cur||(/\.KS$/.test(h.s)?'KRW':'USD')});const r=autoStop(h,q),[spy,F]=await wDeps(),w=(()=>{try{return watchCheck({s:h.s,pivot:null,earn:null},q,spy,F)}catch(e){return null}})(),addQ=addOn(h,q,r,w),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
+  M.forEach(h=>findToss(h.s));MKV0=await loadMkt().then(mktVerdict).catch(()=>null);const PF=[];const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s);PF.push({s:h.s,d:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,qty:+h.qty||0,px:q.price,cost:h.cost,cur:q.cur||(/\.KS$/.test(h.s)?'KRW':'USD')});const r=autoStop(h,q),[spy,F]=await wDeps(),w=(()=>{try{return watchCheck({s:h.s,pivot:null,earn:null},q,spy,F)}catch(e){return null}})(),addQ=addOn(h,q,r,w),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
       const group=bad?'위험':meh?'챙길 것':'건강';
       return{krw:q.cur==='KRW'||/\.K[SQ]$/.test(h.s),s:h.s,title:KO[h.s]||h.s,v:(+h.qty||0)*q.price*(/\.K[SQ]$/.test(h.s)?1:1350),group,ord:bad?0:meh?1:2,
         chip:el('span',{class:'val',text:h.qty?((q.cur==='KRW'||/\.K[SQ]$/.test(h.s))?Math.round(q.price*h.qty).toLocaleString()+'원':'$'+Math.round(q.price*h.qty).toLocaleString()):(/\.K[SQ]$/.test(h.s)?q.price.toLocaleString()+'원':'$'+q.price.toFixed(2))}),
