@@ -2030,9 +2030,9 @@ function miCard(M){const m=M&&M.ag&&M.ag.mi;if(!m||!m.s)return null;
   const path=a=>a.map((v,i)=>v==null?null:`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(' ');
   const sv=el('div',{class:'mich'});sv.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="미너비니 지수 1년 추이"><rect x="0" y="${Y(100)}" width="${W}" height="${Y(70)-Y(100)}" fill="var(--ok-bg)"/><rect x="0" y="${Y(40)}" width="${W}" height="${Y(0)-Y(40)}" fill="var(--bad-bg)"/><polyline points="${path(m.a)}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/><polyline points="${path(m.s)}" fill="none" stroke="var(--brand)" stroke-width="2"/></svg>`;
   const d=m.now-m.prev,word=m.now>=70?'좋음':m.now>=40?'보통':'나쁨';
-  return el('div',{class:'card micard'},[el('div',{class:'mitop'},[el('div',{},[el('span',{class:'lab',text:'미너비니 지수'}),el('div',{class:'minum'},[el('b',{style:`color:${col(m.now)}`,text:String(m.now)}),el('span',{text:' / 100 · '+word})])]),
+  return el('div',{class:'card micard'},[el('div',{class:'mitop'},[el('div',{},[el('span',{class:'lab',text:'미너비니 지수 · 참고용 온도계'}),el('div',{class:'minum'},[el('b',{style:`color:${col(m.now)}`,text:String(m.now)}),el('span',{text:' / 100 · '+word})])]),
       el('div',{class:'miside'},[el('span',{class:'lab',text:'3달 평균'}),el('b',{style:`color:${col(m.avg)}`,text:String(m.avg)}),el('span',{class:'sub',text:`1주 전보다 ${d>=0?'+':''}${d}`})])]),
-    sv,el('div',{class:'sub',cx:'t13',text:`${m.d[0].slice(2).replace(/-/g,'.')} ~ ${m.d[n-1].slice(5).replace('-','/')} · 실선 오늘 점수, 점선 3달 평균 · 위 초록 70↑ 좋음, 아래 빨강 40↓ 나쁨`})])}
+    sv,el('div',{class:'sub',cx:'t13',text:`${m.d[0].slice(2).replace(/-/g,'.')} ~ ${m.d[n-1].slice(5).replace('-','/')} · 실선 오늘 점수, 점선 3달 평균 · 사고팔기는 위 시장 날씨(모델)가 정해요`})])}
 async function market(V){
   rtMark('mkt');
   tab='mkt';setTabs();header();V.replaceChildren(el('div',{class:'sub',text:'불러오는 중…'}));
@@ -2044,7 +2044,7 @@ async function market(V){
   const hv=hcard({tag:'div',ic:'mkt',col:'var(--orange)',name:'오늘 시장 날씨',when:`${M.asof.slice(5).replace('-','/')} 종가`,val:v.word,note:v.act,
     kids:[v.why.length?el('details',{class:'addbox more mt2'},[el('summary',{text:`이유 ${v.why.length}개 보기`}),el('div',{class:'ilist'},v.why.map(w=>el('div',{class:'ili',cx:'linkbtn-s'},[el('span',{text:w})])))]):el('div',{class:'hn',text:'지수·체력·분산일 모두 괜찮아요.'}),
       null]});
-  hv.querySelector('.hv b').style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';V.append(hv);
+  hv.querySelector('.hv b').style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';V.append(hv);{const mc=miCard(M);if(mc)V.append(mc)}
   // 2) 지수 (주식 앱처럼 줄마다 이름 + 오른쪽 색 숫자)
   V.append(el('div',{class:'card'},[el('h2',{text:'지수'}),el('div',{class:'ilist',cx:'m0'},Object.entries(M.idx).map(([sym,x])=>el('div',{class:'ili',cx:'ac'},[
     el('div',{cx:'st2'},[el('b',{cx:'w6 ink',text:x.name}),el('span',{class:'sub',cx:'t13',text:[x.a50?'50일선 위':'50일선 아래',x.a200?'200일선 위':'200일선 아래',x.up50?'50일선 오름':'50일선 내림',`분산일 ${x.dd}`].join(' · ')})]),
