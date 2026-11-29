@@ -1,6 +1,6 @@
 # 재미로 보는 급등주 해부: 최근 3개월 크게 오른 종목의 '오르기 직전' 모습을 규칙으로 뜯어본다.
 # 결과를 보고 고른 사후 분석이라 추천도 근거도 아니다. daily_scan.py 가 frames·spy 를 넘겨 부른다.
-import json, os
+import json, os, datetime
 import numpy as np, pandas as pd
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'trend', 'surge.json')

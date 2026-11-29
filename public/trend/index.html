@@ -1752,6 +1752,7 @@ function mmGrade(r){const I=indOf(r.s),rs9=r.rr!=null&&r.rr>=90,MDL=MKT&&MKT.ag&
 const WORDER={'필수 다 맞음':0,'발표 대기':1,'돌파 뒤 경고':2,'돌파 확인 필요':2,'피벗 코앞':3,'기다림':4,'늦음':5,'조건 깨짐':6};
 const chkList=L=>el('ul',{class:'chain'},L.map(([k,t,d])=>el('li',{},[mk(k),el('span',{cx:'pre'},[el('b',{text:t+' · '}),tx(d)])])));
 const stLab=st=>MKT&&MKT.ag&&MKT.ag.model?({'필수 다 맞음':'사는 자리'}[st]||st):st;
+const nmBig=s=>/\.K[SQ]$/.test(s)&&KO[s]?KO[s]:s.replace(/\.K[SQ]$/,''),nmSmall=s=>/\.K[SQ]$/.test(s)?(KO[s]?s.replace(/\.K[SQ]$/,''):''):(KO[s]||'');
 const WSUM='tt-wsum';
 const loadSum=()=>{try{return JSON.parse(localStorage.getItem(WSUM)||'{}')}catch(e){return{}}};
 const saveSum=o=>{try{localStorage.setItem(WSUM,JSON.stringify(o))}catch(e){}};
@@ -1792,7 +1793,7 @@ async function todayTab(){
   if(tab!=='today')return;
   const act=R.filter(x=>x.a!=='보유').sort((a,b)=>(a.t==='bad'?0:1)-(b.t==='bad'?0:1));
   const hrow=x=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{(LSTATE.mine||(LSTATE.mine={g:'전체',q:''})).open=x.s;mine($('view'))}},
-    [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:KO[x.s]}):'']),el('span',{class:'mini',text:x.why})]),
+    [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(x.s)}),nmSmall(x.s)?el('span',{class:'ko',text:nmSmall(x.s)}):'']),el('span',{class:'mini',text:x.why})]),
      el('span',{class:'r'},[el('span',{class:'chip '+(x.t==='bad'?'bad':x.t==='ok'?'ok':'meh'),text:x.a}),el('span',{class:'chip',text:pct(x.g)})])])]);
   todo.replaceChildren(...(!H.length?[el('div',{class:'card sub',text:'내 주식 탭에 종목을 넣으면 여기에 오늘 할 일이 떠요.'})]:act.length?act.map(hrow):[el('div',{class:'card sub',text:`보유 ${R.length}종목 · 오늘 할 일 없음`})]));
   G1.querySelector('.gh').append(el('span',{class:'cnt',text:String(act.length)}));
@@ -1888,7 +1889,7 @@ function compactList(key,items,groups){
     const vis=items.filter(it=>(S.g==='전체'||it.group===S.g)&&(!S.q||it.s.includes(S.q)));
     box.replaceChildren(...(vis.length?vis.map(it=>{const on=S.open===it.s;
       const row=el('button',{type:'button',class:'rowi','aria-expanded':on?'true':'false',onclick:()=>{S.open=on?null:it.s;render();if(!on)requestAnimationFrame(()=>box.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest',behavior:'smooth'}))}},
-        [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:it.title||it.s}),it.title?(it.title!==it.s?el('span',{class:'ko',text:it.s}):''):KO[it.s]?el('span',{class:'ko',text:KO[it.s]}):'']),el('span',{class:'mini',text:it.mini})]),el('span',{class:'r'},[it.chip,it.mid||''])]);
+        [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(it.s)}),nmSmall(it.s)?el('span',{class:'ko',text:nmSmall(it.s)}):'']),el('span',{class:'mini',text:it.mini})]),el('span',{class:'r'},[it.chip,it.mid||''])]);
       const w=el('div',{class:'rowwrap'},[row]);if(on){w.append(el('div',{class:'rowd'},[].concat(it.detail(),[tossBtn({s:it.s})])));requestAnimationFrame(it.draw)}return w})
       :[el('div',{class:'card sub',text:'이 조건에 맞는 종목이 없어요.'})]));
   }
