@@ -1489,7 +1489,7 @@ function coachHolding(h,q){
   const hi=q.hi52[1];out.push([c>=0.75*hi?'ok':'meh','1년 최고가와 거리',`최고가 $${hi.toFixed(2)}에서 ${pct(c/hi-1)}.`]);
   // 오늘 할 일 한 줄: 팔기 / 손절선 올리기 / 보유 (책 규칙으로 정리한 결론)
   {const peak=(()=>{const f=(h.trades||[])[0];let k0=L-60;if(f&&q.T){const t=q.T.findIndex(x=>new Date(x*(x<1e11?1000:1)).toISOString().slice(0,10)>=f[0]);if(t>0)k0=t}return Math.max(...B.slice(Math.max(0,k0),L+1).map(b=>b[3]))})(),nN=MKV0&&MKV0.tone==='bad'?5:10,lowN=Math.min(...B.slice(L-nN+1,L+1).map(b=>b[2])),low10=lowN,first=(h.trades||[])[0],held=first?Math.round((Date.now()-new Date(first[0]))/864e5):null,cur=h.stop||h.cost*0.92,brk50=c<m50&&out.some(o=>o[1]==='50일선'&&o[0]==='bad'),warn=out.find(o=>o[1]==='경고 신호');
-   let act,tone,why,ns=null;
+   let act,tone,why,ns=null;const V3H=!!(MKV0&&MKV0.v3);
    const m200=ma[2][L],hiN=q.hi52[1],off=c/hiN-1,broken=n<=4&&c<m50&&c<m200;
    const k0b=(()=>{if(!first||!q.T)return -1;return q.T.findIndex(x=>new Date(x*(x<1e11?1000:1)).toISOString().slice(0,10)>=first[0])})(),age=k0b>0?L-k0b:null;
    let av50=0;for(let k=L-50;k<L;k++)av50+=B[k][4];av50/=50;
@@ -1501,6 +1501,8 @@ function coachHolding(h,q){
    else if(false&&brk50&&g>0){act='팔기';tone='bad';why=`큰 거래량으로 50일선($${m50.toFixed(2)})을 깼어요. 수익 ${pct(g)}가 남아 있을 때 전량 정리해요.`}
    else if(false){act='일부 이익 실현';tone='meh';const k=h.qty?Math.max(1,Math.round(h.qty/3)):null;why=(run>=0.25?`최근 3주 만에 ${pct(run)} 올랐어요. `:'')+`50일선보다 ${pct(c/m50-1)} 위로 벌어졌어요.\n강할 때 ${k?k+'주(3분의 1)':'3분의 1'}를 팔아 이익을 챙기고, 나머지는 손절선을 올려서 들고 가요.`}
    else if(false&&warn&&warn[0]==='bad'&&g<0.1){act='절반 팔기';tone='bad';why=`산 뒤 ${warn[2].replace(/^.*기준 /,'').replace(/\n책은.*$/,'')}\n절반을 팔고, 나머지는 손절선 $${h.stop||(h.cost*0.945).toFixed(2)}까지만 들고 가요.`}
+   else if(V3H&&g>=2*risk&&!(h.trades||[]).some(t=>t[1]==='sell')){act='절반 팔기';tone='meh';ns=cur<h.cost?h.cost:null;const k=h.qty?Math.max(1,Math.round(h.qty/2)):null;why=`수익이 손절폭의 2배(${pct(2*risk)})를 넘었어요. ${k?k+'주(절반)':'절반'} 팔고, 나머지는 손절선을 본전 ${$m(h.cost)}로 올려 들고 가요.`}
+   else if(V3H&&MKV0.tone==='bad'&&c*0.95>cur&&cur<c*0.92){act='손절선 올리기';tone='meh';ns=+(c*0.95).toFixed(2);why=`조정장이에요. 미너비니는 시장이 꺾이면 손절선을 바짝 올려요. 손절선을 현재가의 -5%인 ${$m(c*0.95)}로.`}
    else if(g>=3*risk&&cur<h.cost){act='손절선 올리기';tone='meh';ns=h.cost;why=`수익이 손절폭의 3배를 넘었어요. 손절선을 본전 ${$m(h.cost)}로.`}
    else if(g>=0.2&&peak*0.8>cur){act='손절선 올리기';tone='meh';ns=+(peak*0.8).toFixed(2);why=`수익 +20%를 넘었어요. 손절선을 최고 종가 ${$m(peak)}의 -20%로.`}
    else if(false&&g>=0.1&&lowN*0.99>cur){act='손절선 올리기';tone='meh';ns=+(lowN*0.99).toFixed(2);why=`최근 ${nN}일 저점($${lowN.toFixed(2)}) 바로 아래로 올려 수익을 지켜요.`+(nN===5?' 시장이 나빠서 평소(10일)보다 바짝 붙였어요.':'')}
@@ -1534,22 +1536,24 @@ function addOn(h,q,r,w){
   if(w.st==='피벗 코앞'||w.st==='돌파 확인 필요'){r.out.splice(1,0,['info','새 피벗',`평단 위에 새 박스가 생겼어요. $${P}를 거래량 평소 1.4배 이상으로 넘는 날 ${n?n+'주':'첫 매수의 절반'} 더 사요.${S?` 추가분 손절 $${S}.`:''}`]);r.out[0]=[r.out[0][0],r.out[0][1],r.out[0][2]+`\n더 사기: $${P} 돌파 때 ${n?n+'주':'첫 매수의 절반'}.`];return n}
   return null}
 function wCmds(r){const P=r.pivot?'$'+r.pivot.toFixed(2):null,B5=r.pivot?'$'+(r.pivot*1.05).toFixed(2):null,S=r.stop?'$'+r.stop.toFixed(2):null,C=[];
-  const bear=MKV0&&MKV0.tone==='bad';
+  const bear=MKV0&&MKV0.tone==='bad',V3=!!(MKV0&&MKV0.v3),MAXP=(MKV0&&MKV0.maxpos)||8;let FULLROT=false,SUBOV=null;
   const now={'필수 다 맞음':['지금 사','ok'],'발표 대기':['발표 끝나고 사','meh'],'돌파 뒤 경고':['새로 사지 마','bad'],'돌파 확인 필요':['아직 사지 마','meh'],'피벗 코앞':['아직 사지 마','meh'],'기다림':['아직 사지 마','meh'],'늦음':['쫓아 사지 마','bad'],'조건 깨짐':['관심에서 빼','bad']}[r.st]||['기다려','meh'];
   const miss=r.must.filter(m=>m[0]!=='ok').map(m=>m[1].replace(/^\d+\.\s*/,''));
   if(r.st==='돌파 확인 필요')now[0]='돌파는 했어, 아직 사지 마';
   const PPX=ppOf(r.s);if(PPX){if(PPX.kind==='brk'){now[0]='파워 플레이 돌파, 지금 사';now[1]='ok'}else{now[0]=`깃발 고점 $${PPX.piv} 돌파 때 사`;now[1]='meh'}}
   const GD=mmGrade(r);if(GD.g==='C'&&['필수 다 맞음','발표 대기'].includes(r.st)){now[0]='C등급이라 사지 마';now[1]='meh'}
-  const nHeld=loadMine().filter(x=>+x.qty>0||!x.qty).length;if(GD.g!=='C'&&(r.st==='필수 다 맞음'||(PPX&&PPX.kind==='brk'))&&nHeld>=8){now[0]='자리 없음 (8종목 꽉 참)';now[1]='meh'}
-  C.push(['now','지금',now[0],now[1],String(r.word||'').replace(/^(사요|아직 안 사요|안 사요|쫓아 사지 않아요|관심에서 빼요)\.\s*/,'')]);
+  const nHeld=loadMine().filter(x=>+x.qty>0||!x.qty).length;if(GD.g!=='C'&&(r.st==='필수 다 맞음'||(PPX&&PPX.kind==='brk'))&&nHeld>=MAXP){now[0]=`자리 없음 (${MAXP}종목 꽉 참)`;now[1]='meh';if(V3&&GD.g==='A'&&MKV0&&MKV0.tone!=='ok')FULLROT=true}
+  if(V3&&bear&&GD.g!=='C'&&(r.st==='필수 다 맞음'||(PPX&&PPX.kind==='brk'))&&!FULLROT&&now[1]==='ok'){now[0]='조정장이라 새로 사지 마';now[1]='meh';SUBOV='조정장엔 새로 사지 않아요. 다음 팔로스루 데이를 기다려요.'}
+  C.push(['now','지금',now[0],now[1],SUBOV||String(r.word||'').replace(/^(사요|아직 안 사요|안 사요|쫓아 사지 않아요|관심에서 빼요)\.\s*/,'')]);
   if(!['조건 깨짐','늦음'].includes(r.st))C.push(['',`미너비니 등급|${String(GD.txt).replace(/^[ABC]등급( 후보)? · /,'')}`,GD.g+'등급',GD.g==='A'?'ok':GD.g==='B'?'info':'meh']);
+  if(FULLROT)C.push(['','들고 있는 것 중 가장 부진한 종목이 +5% 이하면','팔고 갈아타','info']);
   if(r.st==='돌파 확인 필요'){C.push(['',`피벗 ${P}는 이미 넘었어 (${r.dist>=0?'+':''}${pp(r.dist)})`,'돌파 ✓','ok']);C.push(['',`빠진 것: ${miss.join(', ')}`,'그래서 대기','meh']);C.push(['','다시 박스를 만들고 거래량 실려 넘는 날','사','ok'])}
   else if(P&&!['필수 다 맞음','늦음','조건 깨짐','돌파 뒤 경고'].includes(r.st)&&!(r.dist>=0))C.push(['',`${P} 돌파 (거래량 평소 1.4배↑)`,'사','ok']);
   const waitUp=r.st==='기다림'&&r.dist>=0;
   if(B5&&r.st!=='조건 깨짐'&&!waitUp)C.push(['',`${B5} 넘어가면`,'쫓아 사지 마','meh']);
   if(S&&r.st!=='조건 깨짐'&&!waitUp)C.push(['','사면 손절선',S,'bad']);
   {const pv=PPX?PPX.piv:r.pivot,sp=PPX?PPX.stop:r.stop;
-  if(GD.g!=='C'&&pv&&sp&&pv>sp&&(PPX||!['조건 깨짐','늦음'].includes(r.st))&&!(r.st==='기다림'&&r.dist>=0)){const A=loadAcct(),big=!!((PPX||GD.pp)&&MKV0&&MKV0.tone==='ok'),rk=big?0.035:((MKV0&&MKV0.rk)||0.02)*GD.k,mw=big?0.5:0.25,sh=Math.min(Math.floor(A.eq*rk/(pv-sp)),Math.floor(A.eq*mw/pv));
+  if(GD.g!=='C'&&pv&&sp&&pv>sp&&(PPX||!['조건 깨짐','늦음'].includes(r.st))&&!(r.st==='기다림'&&r.dist>=0)){const A=loadAcct(),big=!!((PPX||GD.pp)&&MKV0&&MKV0.tone==='ok'),rk=big?0.035:(MKV0&&MKV0.rk!=null?MKV0.rk:0.02)*GD.k,mw=big?0.5:0.25,sh=Math.min(Math.floor(A.eq*rk/(pv-sp)),Math.floor(A.eq*mw/pv));
     if(PPX)C.push(['','파워 플레이 손절선',`$${sp}`,'bad']);
     if(sh>0&&C[0][3]==='ok'&&/지금 사/.test(C[0][2]))C[0][2]=`${sh}주 사 · $${Math.round(sh*pv).toLocaleString()}${FXV?' (약 '+wonOf(sh*pv)+')':''}`+(bear?' · 나쁜 장이라 작게':'');
     if(sh>0)C.push(['',`살 수량|손절되면 $${Math.round(A.eq*rk).toLocaleString()} 잃는 크기${big?' · 크게 사는 자리':''}`,`${sh}주 · $${Math.round(sh*pv).toLocaleString()}`,'info'])}}
@@ -2071,14 +2075,14 @@ function mktVerdict(M){
   if(B&&B.ftd)why.push(`팔로스루 데이 ${String(B.ftd_d||'').slice(5).replace('-','/')} 나왔어요. 반등 저점을 깨기 전까지 새 상승장 초입으로 봐요`);
   else if(B&&B.dn)why.push('S&P가 고점에서 10% 넘게 빠진 뒤 아직 팔로스루 데이가 없어요');
   if(B)why.push(`대장주 돌파 최근 10일 ${B.n}번 (많음 기준 ${Math.round(B.q60)} · 적음 기준 ${Math.round(B.q20)})`);
-  const MD=M.ag&&M.ag.model&&M.ag.mk;
-  if(MD&&MD.sit)why.unshift('지금 상황: '+MD.sit+({'조정장':'. 15년 기록에서 이때 산 자리는 성적이 약했어요. 다음 팔로스루 데이를 기다려요','상승 초입':`(${MD.since}일째). 15년 기록에서 돌파가 가장 잘 먹힌 때예요. 치트·새내기주처럼 먼저 튀어나오는 대장주를 봐요`,'상승 중반':`(${MD.since}일째). 실적이 가속하는 종목 위주로 봐요`,'끝물':`(${MD.since}일째, 15달 넘은 상승장). 돌파 실패가 늘어나는 때예요. 손절선을 더 엄격히 지켜요`,'혼조':'. 방향이 없어요'}[MD.sit]||''));
+  const MD=M.ag&&M.ag.model&&M.ag.mk,V3=!!(MD&&String(M.ag.ver||'')>='v3');
+  if(MD&&MD.sit)why.unshift('지금 상황: '+MD.sit+({'조정장':'. 15년 기록에서 이때 산 자리는 성적이 약했어요. 다음 팔로스루 데이를 기다려요','상승 초입':`(${MD.since}일째). 15년 기록에서 돌파가 가장 잘 먹힌 때예요. 치트·새내기주처럼 먼저 튀어나오는 대장주를 봐요${V3?'. 조정장 직후엔 절반 크기로 시작하고, 산 종목이 +10% 가거나 이익으로 끝나면 정상 크기로 사요':''}`,'상승 중반':`(${MD.since}일째). 실적이 가속하는 종목 위주로 봐요`,'끝물':`(${MD.since}일째, 15달 넘은 상승장). 돌파 실패가 늘어나는 때예요. 손절선을 더 엄격히 지켜요`,'혼조':'. 방향이 없어요'}[MD.sit]||''));
   if(MD)why.unshift(MD.ok?'미너비니 판단: 지수 추세와 대장주 돌파가 좋아요':MD.bad?'미너비니 판단: 지수 추세와 대장주 돌파가 둘 다 나빠요':'미너비니 판단: 좋지도 나쁘지도 않아요');
   const lossTxt=k=>{let e=0;try{e=loadAcct().eq||0}catch(_){}const sk=STRK(),r=(M.ag.risk||0.025)*k*sk,pc=+(r*100).toFixed(2);return (e?`한 종목이 손절돼도 $${Math.round(e*r).toLocaleString()}(계좌의 ${pc}%)만 잃게 수량을 정해요`:`한 종목이 손절돼도 계좌의 ${pc}%만 잃게 수량을 정해요`)+(sk>1?' (최근 2번 연속 이겨서 1.15배)':sk<1?' (최근 2번 연속 져서 0.8배)':'')};
-  const [tone,word,act]=MD?(MD.ok?['ok','좋음',`미너비니라면 크게 사는 때예요. ${lossTxt(1.25)}.`]:MD.bad?['bad','나쁨',`미너비니라면 작게 사는 때예요. ${lossTxt(0.5)}. 평소의 절반 크기예요.`]:['meh','보통',`미너비니라면 보통으로 사는 때예요. ${lossTxt(1)}.`]):((sc>=5||bOK)&&!(B&&B.fail))?['ok','좋음','돌파가 잘 먹히는 편이에요. 조건 맞는 자리에 정상 비중.']:sc>=2?['meh','조심','돌파가 자주 실패할 수 있어요. 비중은 보통(2%), 가장 확실한 자리만.']:!bBAD?['meh','조심','지수는 약하지만 대장주 돌파가 아주 적진 않아요. 보통 비중(2%).']:['bad','나쁨','책 방식이면 현금을 늘리고 기다리는 때예요. 다음 대장주를 관심 목록에 모아둬요.'];
+  const [tone,word,act]=MD?(MD.ok?['ok','좋음',`미너비니라면 크게 사는 때예요. ${lossTxt(1.25)}.`]:MD.bad?(V3?['bad','나쁨','미너비니라면 새로 사지 않는 때예요. 들고 있는 종목은 손절선을 현재가 -5%로 올리고, 다음 팔로스루 데이를 기다려요.']:['bad','나쁨',`미너비니라면 작게 사는 때예요. ${lossTxt(0.5)}. 평소의 절반 크기예요.`]):['meh','보통',`미너비니라면 보통으로 사는 때예요. ${lossTxt(1)}.`]):((sc>=5||bOK)&&!(B&&B.fail))?['ok','좋음','돌파가 잘 먹히는 편이에요. 조건 맞는 자리에 정상 비중.']:sc>=2?['meh','조심','돌파가 자주 실패할 수 있어요. 비중은 보통(2%), 가장 확실한 자리만.']:!bBAD?['meh','조심','지수는 약하지만 대장주 돌파가 아주 적진 않아요. 보통 비중(2%).']:['bad','나쁨','책 방식이면 현금을 늘리고 기다리는 때예요. 다음 대장주를 관심 목록에 모아둬요.'];
   // 미너비니 엔진 ① 시장 국면: 좋을 땐 크게, 나쁠 땐 현금. 비중과 1회 위험을 국면에 맞춘다.
-  const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=MD?(M.ag.risk||0.025)*(MD.ok?1.25:MD.bad?0.5:1)*STRK():tone==='ok'?0.025:tone==='meh'?0.02:0.01; // 15년 계좌 시뮬레이션(8번 평균 연 20%): 기본 2% × 시장(좋음 1.25 · 나쁨 0.5), 파워 플레이는 좋은 장에 3.5%
-  return{sc,tone,word,act,why,exp,rk}
+  const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=MD?(M.ag.risk||0.025)*(MD.ok?1.25:MD.bad?(V3?0:0.5):1)*STRK():tone==='ok'?0.025:tone==='meh'?0.02:0.01; // 15년 계좌 시뮬레이션(8번 평균 연 20%): 기본 2% × 시장(좋음 1.25 · 나쁨 0.5), 파워 플레이는 좋은 장에 3.5%
+  return{sc,tone,word,act,why,exp,rk,v3:V3,maxpos:(M.ag&&M.ag.maxpos)||8}
 }
 const bar=(v,max)=>{const w=Math.min(50,Math.abs(v)/max*50);return el('span',{cx:'meter'},[el('span',{cx:'meter-mid'}),el('span',{style:`position:absolute;top:0;bottom:0;border-radius:5px;${v>=0?`left:50%;width:${w}%;background:var(--rise)`:`right:50%;width:${w}%;background:var(--fall)`}`})])};
 const arw=(v,goodUp,fmt)=>{if(v==null||!isFinite(v))return'';const z=Math.abs(v)<1e-9,up=v>0,good=up===goodUp,st=z?'color:var(--muted);background:var(--track)':good?'color:#2e7d52;background:#e3f2e9':'color:#c2473a;background:#fbe6e3';return el('span',{class:'arw',style:st},[tx((z?'–':up?'▲':'▼')+' '+fmt(Math.abs(v)))])};
