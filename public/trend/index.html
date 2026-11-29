@@ -1417,7 +1417,7 @@ function coachHolding(h,q){
       if(m20[i]&&b[3]<m20[i])b20++;if(b[3]<p[3]&&b[4]>1.3*avgVol(q,i))heavy++;if(b[3]<h.cost*0.97)under=true}
     if(k0>0&&days<=15)out.push([up>dn?'ok':up===dn?'meh':'bad','산 뒤 출발 (R20)',`${lbl}: 오른 날 ${up}일, 내린 날 ${dn}일`+(up>dn?' · 건강한 출발이에요.':' · 출발이 약해요. 책은 처음 1~2주에 오른 날이 더 많기를 기대해요.')]);
     const W=[under&&'산 값보다 3% 넘게 아래에서 마감(R22)',best>=3&&`저점이 ${best}번 연달아 낮아짐(R38)`,badc>good&&`나쁜 종가 ${badc}일 > 좋은 종가 ${good}일(R39)`,b20&&`20일선 아래 마감 ${b20}일(R40)`,heavy>=2&&`밀린 날 큰 거래량 ${heavy}일(R41)`].filter(Boolean);
-    out.push([W.length>=2?'bad':W.length?'meh':'ok','경고 신호',`${lbl} 기준 `+(W.length?`${W.length}개: ${W.join(', ')}`+(W.length>=2?'\n책은 경고가 여러 개 겹치면 실수를 의심하고 작게 끊는 쪽이에요.':''):'없어요.')])}}
+    out.push([W.length>=2?'bad':W.length?'meh':'ok','경고 신호',`${lbl} 기준 `+(W.length?`${W.length}개: ${W.join(', ')}`+(W.length>=2?'\n참고만 해요. 5년 검증에서 이 경고로 미리 팔면 손실은 줄어도 나중에 크게 오를 종목까지 잘라서 성적이 나빠졌어요(+3.3% → +2.2%). 손절선만 지켜요.':''):'없어요.')])}}
   if(g>0.05&&c>m50)out.push(['info','더 살 때 (R24)','수익 중일 때만 더 사요. 새 바닥과 새 피벗이 생기고, 그걸 거래량과 함께 넘을 때예요.']);
   const c15=B[L-15][3],run=c/c15-1;if(run>=0.25)out.push(['meh','급등',`최근 3주 만에 ${pct(run)}.\n책은 이런 급등 끝에 "강할 때 일부 팔기"를 생각해요.`]);
   const lastUp=Math.max(...B.slice(L-60,L).map((b,k,a)=>k?b[3]/a[k-1][3]-1:0)),todayUp=c/B[L-1][3]-1,maxV=Math.max(...B.slice(L-60,L).map(b=>b[4]));
@@ -1431,7 +1431,7 @@ function coachHolding(h,q){
    else if(h.stop&&c<=h.stop){act='팔기';tone='bad';why=`종가 $${c.toFixed(2)}가 손절선 $${h.stop} 아래예요. 다음 장에 전량 정리해요. 이유는 나중에 봐요.`}
    else if(false&&brk50&&g>0){act='팔기';tone='bad';why=`큰 거래량으로 50일선($${m50.toFixed(2)})을 깼어요. 수익 ${pct(g)}가 남아 있을 때 전량 정리해요.`}
    else if(false){act='일부 이익 실현';tone='meh';const k=h.qty?Math.max(1,Math.round(h.qty/3)):null;why=(run>=0.25?`최근 3주 만에 ${pct(run)} 올랐어요. `:'')+`50일선보다 ${pct(c/m50-1)} 위로 벌어졌어요.\n강할 때 ${k?k+'주(3분의 1)':'3분의 1'}를 팔아 이익을 챙기고, 나머지는 손절선을 올려서 들고 가요.`}
-   else if(warn&&warn[0]==='bad'&&g<0.1){act='절반 팔기';tone='bad';why=`산 뒤 ${warn[2].replace(/^.*기준 /,'').replace(/\n책은.*$/,'')}\n절반을 팔고, 나머지는 손절선 $${h.stop||(h.cost*0.945).toFixed(2)}까지만 들고 가요.`}
+   else if(false&&warn&&warn[0]==='bad'&&g<0.1){act='절반 팔기';tone='bad';why=`산 뒤 ${warn[2].replace(/^.*기준 /,'').replace(/\n책은.*$/,'')}\n절반을 팔고, 나머지는 손절선 $${h.stop||(h.cost*0.945).toFixed(2)}까지만 들고 가요.`}
    else if(g>=3*risk&&cur<h.cost){act='손절선 올리기';tone='meh';ns=h.cost;why=`수익이 손절폭의 3배를 넘었어요. 본전($${h.cost})으로 올려 지는 거래를 없애요.`}
    else if(g>=0.2&&peak*0.8>cur){act='손절선 올리기';tone='meh';ns=+(peak*0.8).toFixed(2);why=`수익 +20%를 넘었어요. 산 뒤 최고 종가 $${peak.toFixed(2)}에서 20% 빠지면 파는 자리로 올려요. 이기는 종목은 이 선 위에서 길게 들고 가요.`}
    else if(false&&g>=0.1&&lowN*0.99>cur){act='손절선 올리기';tone='meh';ns=+(lowN*0.99).toFixed(2);why=`최근 ${nN}일 저점($${lowN.toFixed(2)}) 바로 아래로 올려 수익을 지켜요.`+(nN===5?' 시장이 나빠서 평소(10일)보다 바짝 붙였어요.':'')}
