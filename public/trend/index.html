@@ -1847,7 +1847,7 @@ async function watch(V){
   if(!M.length)LB.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요. 위 "오늘 미너비니가 고른 종목"에서 ＋ 관심을 누르거나, 아래 "종목 직접 넣기"로 담아요.'}));
   const [TG,TB]=toolBox('종목 찾기·넣기');V.append(TG);
   if(!M.length)det.open=true;
-  TB.append(det);TB.append(syncCard(()=>watch(V)));
+  TB.append(det);
   const STUDY=[['RS','SEPA 결과표: 이익 3분기 가속(+37→+42→+120%), 매출 +43%'],['EXPD','SEPA 결과표: 이익 3분기 가속, 매출 +42%'],['SN','SEPA 결과표: 이익 가속. 단, 이번 분기 이익률엔 관세 환급(일회성)이 섞임'],['CNK','SEPA 결과표: 이익 가속. 단, 연 매출은 제자리'],['ZIM','SEPA 결과표: 이익 급증. 단, 해운은 운임 따라 오르내림'],['U','이익 가속, 새 박스 만드는 중'],
     ['ANET','질적 성장: 매출 3년 +20~34%, 영업이익률 35→43%'],['META','질적 성장: 영업이익률 25→41%'],['HALO','질적 성장: 영업이익률 41→57%'],['FTNT','질적 성장: 영업이익률 22→31%'],['PLTR','질적 성장: 매출 가속(+17→+29→+56%), 이익률 -8→32%'],['SHOP','질적 성장: 매출 3년 +26~30%'],['HEI','질적 성장: 매출 3년 +16~34%'],['WT','질적 성장: 영업이익률 26→36%'],['ARGX','적자→흑자 전환, 매출 +52%']];
   const have=new Set(M.map(x=>x.s)),miss=STUDY.filter(([s])=>!have.has(s));
@@ -1923,10 +1923,7 @@ async function mine(V){
   const LB=el('div',{cx:'st8'});V.append(grp('보유 종목',M.length,null,[det,LB]));
   {const cs=closedSection();if(cs)V.append(cs)}
   {const rs=reviewSection();if(rs)V.append(rs)}
-  const [TG,TB]=toolBox('기록·연결');V.append(TG);
   if(!M.length)det.open=true;
-  TB.append(kisCard(()=>mine(V)));TB.append(syncCard(()=>mine(V)));
-  {let st={};try{st=JSON.parse(localStorage.getItem(KKEY)||'{}')}catch(e){}if(st.at&&syncCode()&&Date.now()-st.at>3600e3&&!mine.kis){mine.kis=1;kisPull().then(()=>{mine.kis=0;if(tab==='mine')mine(V)}).catch(()=>{mine.kis=0})}}
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
   try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'내 주식 코칭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   const load=el('div',{class:'sub',text:'불러오는 중…'});LB.append(load);await loadHist();
