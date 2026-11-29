@@ -1,4 +1,38 @@
-MODEL_VERSION = 'v2'   # 버전 기록: scan/MODEL.md
+MODEL_VERSION = 'v3'   # 버전 기록: scan/MODEL.md
+# ---- v3: 산 뒤 판단 훅의 기본값 (연구실 exp36에서 구움. 꺼진 값은 시험만 하고 안 쓰는 것) ----
+import numpy as np
+PYR = 0; PYR_G = 0.05; PYR_K = 0.5; PYR_W = 0.25; PYR_BE = 1; PYR_OK = 0; ROT = 0; ROT_MAX = 0.0; ROT_AGE = 10; NADD = []; NROT = []
+X_DEF = 0; X_MPBAD = 0; X_MSBAD = 0; X_DD = 0; X_ROTBAD = 0; PK = [1.0]
+X_PROG = 0; X_HALT = 0; X_CUSH = 0; X_BQ = 0; PRB = [0, 0]
+X_CSURE = 0; CU_ = [0.0]; X_RAD = 0; X_ROK = 0.05; X_RBAD = 0.05; X_RBEH = 0
+X_TS = 0; X_TSOK = 0; X_RQ = 0
+TC_ = 0.0
+X_SWN = 3; X_CLGOK = 0; X_BEMID = 0; X_MPOK = 0; X_MPMID = 0; X_SWIN = 0; X_CLOK = 0; X_FH = 0; X_MSMID = 0; X_BF = 0; X_BFP = 0.03; X_BFOK = 0; X_REB = 0; X_EXP = 0; STOPD = {}
+REBV = None
+X_ENB = 0; DTE = None; X_EON = 0; X_ERN = 0.10; X_ERNH = 0; X_ERNOK = 0; NERN = []; EARNM = None
+X_TRM = 0; M20V_ = None
+X_NOBAD = 0; X_BADW = 0
+X_MSADP = 0; X_BD = 0; X_BDG = 0.2; X_VIO = 0; X_STG = 0
+X_PE = 0; PEM = None; EPX = None; X_HALF = 0
+X_ESZ = 0; X_ECU = 0.10; X_VIOH = 0; X_BW = 0; NESZ = []
+def MPK_(k, mp):
+    if X_MPOK and OKm[k]: return X_MPOK
+    if X_MPMID and not OKm[k] and not BADm[k]: return X_MPMID
+    return mp
+REBV = None
+def REB_(k):
+    global REBV
+    if REBV is None or len(REBV) != CV.shape[1]: REBV = np.zeros(CV.shape[1], bool)
+    REBV[:] = False
+    if not X_REB: return REBV
+    for j, (k0, e0) in list(STOPD.items()):
+        if k <= k0 or k-k0 > X_REB: 
+            if k-k0 > X_REB: del STOPD[j]
+            continue
+        c, c1 = CV[k, j], CV[k-1, j]
+        if not np.isnan(c) and not np.isnan(c1) and c > e0 and c1 <= e0 and VV_[k, j] >= 1.4*V50[k-1, j] and not BADm[k]: REBV[j] = True; del STOPD[j]
+    return REBV
+STOPD = {}
 import io, contextlib
 _g = io.StringIO()
 with contextlib.redirect_stdout(_g):
@@ -116,10 +150,10 @@ with contextlib.redirect_stdout(_g):
                 # 1) 보유 종목 정리 (엔진 2 규칙)
                 for j in list(pos):
                     p = pos[j]; c, l, o = CV[k, j], LV[k, j], OV[k, j]
-                    if np.isnan(c): cash += p['sh'] * CV[k - 1, j]; trades.append(CV[k - 1, j] / p['e'] - 1); del pos[j]; continue
+                    if np.isnan(c): cash += (1-TC_)*p['sh'] * CV[k - 1, j]; trades.append(CV[k - 1, j] / p['e'] - 1); del pos[j]; continue
                     if l <= p['stop']:
                         px = min(o, p['stop']) if not np.isnan(o) else p['stop']
-                        cash += p['sh'] * px; trades.append(px / p['e'] - 1); del pos[j]; continue
+                        cash += (1-TC_)*p['sh'] * px; trades.append(px / p['e'] - 1); del pos[j]; continue
                     g = c / p['e'] - 1; p['peak'] = max(p['peak'], c)
                     if g >= 3 * p['r0']: p['stop'] = max(p['stop'], p['e'])
                     if g >= 0.2: p['stop'] = max(p['stop'], p['peak'] * 0.8)
@@ -162,52 +196,126 @@ with contextlib.redirect_stdout(_g):
             for k in range(START, NT):
                 for j in list(pos):
                     p = pos[j]; c, l, o = CV[k, j], LV[k, j], OV[k, j]
-                    if np.isnan(c): cash += p['sh']*CV[k-1, j]; tr.append(CV[k-1, j]/p['e']-1); del pos[j]; continue
+                    if np.isnan(c): cash += (1-TC_)*p['sh']*CV[k-1, j]; tr.append(CV[k-1, j]/p['e']-1); del pos[j]; continue
+                    if X_STG and not p.get('sg') and p['stop'] < p['e']:
+                        lv_ = p['e']*(1-0.5*p['r0'])
+                        if l <= lv_ and lv_ > p['stop']:
+                            px_ = min(o, lv_) if not np.isnan(o) else lv_
+                            cash += (1-TC_)*p['sh']*px_*0.5; p['sh'] *= 0.5; p['sg'] = 1; tr.append(px_/p['e']-1)
                     if l <= p['stop']:
                         px = min(o, p['stop']) if not np.isnan(o) else p['stop']
-                        cash += p['sh']*px; tr.append(px/p['e']-1); streak.append(px > p['e']); del pos[j]; continue
+                        if X_REB and px < p['e']: STOPD[j] = (k, p['e'])
+                        cash += (1-TC_)*p['sh']*px; tr.append(px/p['e']-1); streak.append(px > p['e']); del pos[j]; continue
                     g = c/p['e']-1; p['peak'] = max(p['peak'], c); p['age'] += 1
                     dchg = c/CV[k-1, j]-1 if not np.isnan(CV[k-1, j]) else 0
-                    if CLIMAX and g >= CL_G and p['age'] >= CL_AGE and c/CV[k-15, j]-1 >= 0.25 and (dchg >= p.get('maxd', 0) or (o > CV[k-1, j]*1.03)) and dchg > 0:
+                    if X_ESZ and EARNM[k, j] and g < X_ECU:
+                        mx_ = X_ESZ*(EQ[-1] if EQ else 1.0)
+                        if p['sh']*c > mx_:
+                            fr_ = 1-mx_/(p['sh']*c); cash += (1-TC_)*p['sh']*c*fr_; p['sh'] *= (1-fr_); NESZ.append(k)
+                    if X_EON and EARNM[k, j] and g < X_ERN and not (X_ERNOK and OKm[k]):
+                        if X_ERNH:
+                            if not p.get('eh'): cash += (1-TC_)*p['sh']*c*0.5; p['sh'] *= 0.5; p['eh'] = 1; tr.append(g); streak.append(g > 0); NERN.append(k)
+                        else:
+                            cash += (1-TC_)*p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; NERN.append(k); continue
+                    if X_BF and p['age'] <= X_BF and g <= -X_BFP and not (X_BFOK and OKm[k]):
+                        cash += (1-TC_)*p['sh']*c; tr.append(g); streak.append(False); del pos[j]; continue
+                    if CLIMAX and not (X_CLOK == 1 and not OKm[k]) and not (X_CLOK == 2 and OKm[k]) and X_CLOK != 3 and g >= (X_CLGOK if (X_CLGOK and OKm[k]) else CL_G) and p['age'] >= CL_AGE and c/CV[k-15, j]-1 >= 0.25 and (dchg >= p.get('maxd', 0) or (o > CV[k-1, j]*1.03)) and dchg > 0:
                         if CL_HALF and not p.get('clh'):
-                            cash += p['sh']*c*0.5; p['sh'] *= 0.5; p['clh'] = 1; tr.append(g); streak.append(True)
+                            cash += (1-TC_)*p['sh']*c*0.5; p['sh'] *= 0.5; p['clh'] = 1; tr.append(g); streak.append(True)
                         elif not CL_HALF:
-                            cash += p['sh']*c; tr.append(g); streak.append(True); del pos[j]; continue
+                            cash += (1-TC_)*p['sh']*c; tr.append(g); streak.append(True); del pos[j]; continue
                     p['maxd'] = max(p.get('maxd', 0), dchg)
+                    if X_BD:
+                        if dchg < p.get('mind', 0) and g >= X_BDG and p['age'] >= 10 and dchg <= -0.04 and VV_[k, j] >= 1.5*V50[k-1, j]:
+                            cash += (1-TC_)*p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; continue
+                        p['mind'] = min(p.get('mind', 0), dchg)
+                    if X_BW and p['age'] >= 5 and not np.isnan(CV[k-5, j]):
+                        wch_ = c/CV[k-5, j]-1
+                        if wch_ < p.get('minw', 0) and g >= 0.2 and wch_ <= -0.10 and p['age'] >= 15:
+                            cash += (1-TC_)*p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; continue
+                        p['minw'] = min(p.get('minw', 0), wch_)
+                    if X_VIO and p['age'] <= X_VIO and g < 0.05:
+                        nv = int(c < M20V_[k, j]) + int(LV[k, j] < LV[k-1, j] < LV[k-2, j] < LV[k-3, j]) + int(dchg < 0 and VV_[k, j] >= 1.5*V50[k-1, j])
+                        if nv >= 2 and X_VIOH:
+                            if not p.get('vh'): cash += (1-TC_)*p['sh']*c*0.5; p['sh'] *= 0.5; p['vh'] = 1
+                        elif nv >= 2:
+                            cash += (1-TC_)*p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; continue
                     if S50 and g >= S50G and p['age'] >= 5 and c < M50V[k, j] and VV_[k, j] >= 1.5*V50[k, j]:
-                        cash += p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; continue
-                    if fast_hold and g >= 0.2 and p['age'] <= 15: p['hold'] = k + 40
-                    if TSTOP and p['age'] >= TSTOP and g < 0.05:
-                        cash += p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; continue
+                        cash += (1-TC_)*p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; continue
+                    if (fast_hold or X_FH) and g >= 0.2 and p['age'] <= 15: p['hold'] = k + 40
+                    if (TSTOP and p['age'] >= TSTOP and g < 0.05) or (X_TS and p['age'] >= X_TS and g < 0.05 and not (X_TSOK and OKm[k])):
+                        cash += (1-TC_)*p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; continue
                     if HALF_R and not p.get('half') and g >= HALF_R*p['r0']:
-                        cash += p['sh']*c*0.5; p['sh'] *= 0.5; p['half'] = 1; tr.append(g); streak.append(True); p['stop'] = max(p['stop'], p['e'])
-                    if g >= BE_R*p['r0']: p['stop'] = max(p['stop'], p['e'])
+                        cash += (1-TC_)*p['sh']*c*0.5; p['sh'] *= 0.5; p['half'] = 1; tr.append(g); streak.append(True); p['stop'] = max(p['stop'], p['e'])
+                    if g >= (X_BEMID if (X_BEMID and not OKm[k]) else BE_R)*p['r0']: p['stop'] = max(p['stop'], p['e'])
                     if ATRK and g >= 0.2: p['stop'] = max(p['stop'], p['peak']*(1-p['tr']))
+                    if X_TRM and (g >= 0.2 or p.get('big')):
+                        if not p.get('big'): p['big'] = 1; p['fast'] = p['age'] <= 15
+                        mv = M50V[k, j] if (X_TRM in (1, 3) or (X_TRM == 4 and not p['fast'])) else M20V_[k, j]
+                        if p['age'] >= 3 and c < mv: cash += (1-TC_)*p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; continue
                     if LEADX and (g >= LEAD_G or p.get('lead')):
                         p['lead'] = 1
                         if c < M50V[k, j]*0.98:
-                            cash += p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; continue
+                            cash += (1-TC_)*p['sh']*c; tr.append(g); streak.append(g > 0); del pos[j]; continue
                         p['stop'] = max(p['stop'], p['e'])
-                    elif g >= 0.2 and k >= p.get('hold', 0): p['stop'] = max(p['stop'], p['peak']*0.8)
+                    elif g >= 0.2 and k >= p.get('hold', 0) and X_TRM in (0, 3): p['stop'] = max(p['stop'], p['peak']*0.8)
                 if cash < 0: cash *= 1 + RATE/252
                 eq = cash + sum(p['sh']*(CV[k, j] if not np.isnan(CV[k, j]) else p['e']) for j, p in pos.items()); EQ.append(eq)
-                if len(pos) >= maxpos and not (ROOM and SURE is not None and (SURE[k] & SIGV[k]).any() and OKm[k]): continue
+                if PYR:
+                    rkp = risk*(1.25 if OKm[k] else 0.5 if BADm[k] else 1.0)
+                    for j in list(pos):
+                        p = pos[j]; c_ = CV[k, j]
+                        if SG[k, j] and p.get('adds', 0) < PYR and p['age'] >= 5 and c_ >= p['e']*(1+PYR_G) and not (PYR_OK and not OKm[k]):
+                            val = min(eq*rkp*PYR_K/max(p['r0'], 0.04), eq*PYR_W - p['sh']*c_, cash)
+                            if val > eq*0.01:
+                                e0 = p['e']; p['e'] = (p['sh']*p['e'] + val)/(p['sh'] + val/c_); p['sh'] += val/c_; cash -= val; p['adds'] = p.get('adds', 0)+1; NADD.append(k)
+                                if PYR_BE: p['stop'] = max(p['stop'], e0)
+                if ROT and not (X_ROTBAD and BADm[k]) and (len(pos) >= maxpos if not (X_MPOK or X_MPMID) else len(pos) == MPK_(k, maxpos)) and any(GA[k, j] and j not in pos for j in np.where(SG[k])[0]):
+                    jj = min(pos, key=lambda x: (CV[k, x]/pos[x]['e'] if not np.isnan(CV[k, x]) else 9))
+                    q_ = pos[jj]; g_ = CV[k, jj]/q_['e']-1
+                    rmx = (X_ROK if OKm[k] else X_RBAD if BADm[k] else ROT_MAX) if X_RAD else ROT_MAX
+                    if X_RBEH:
+                        wk = [x for x in pos if not np.isnan(CV[k, x]) and (CV[k, x] < M50V[k, x] or RSv[k, x] < 70) and (X_RBEH == 1 or CV[k, x]/pos[x]['e']-1 <= 0.10)]
+                        if wk: jj = min(wk, key=lambda x: CV[k, x]/pos[x]['e']); q_ = pos[jj]; g_ = CV[k, jj]/q_['e']-1; rmx = 9
+                        else: rmx = -9
+                    if X_RQ:
+                        brs = max((RSv[k, j2] for j2 in np.where(SG[k])[0] if GA[k, j2] and j2 not in pos), default=0)
+                        if not (brs >= RSv[k, jj] + X_RQ): rmx = -9
+                    if g_ <= rmx and q_['age'] >= ROT_AGE:
+                        cash += (1-TC_)*q_['sh']*CV[k, jj]; tr.append(g_); streak.append(g_ > 0); del pos[jj]; NROT.append(k)
+                mpk = X_MPBAD if (X_MPBAD and BADm[k]) else MPK_(k, maxpos)
+                if len(pos) >= mpk and not (ROOM and SURE is not None and (SURE[k] & SIGV[k]).any() and OKm[k]): continue
                 if DEF and BADm[k] and not BADm[k-1]:
                     for jj in list(pos):
                         q_ = pos[jj]; c_ = CV[k, jj]
                         if np.isnan(c_): continue
                         if DEF == 1: q_['stop'] = max(q_['stop'], c_*0.95)
-                        elif DEF == 2 and c_ < q_['e']: cash += q_['sh']*c_; tr.append(c_/q_['e']-1); streak.append(False); del pos[jj]
+                        elif DEF == 2 and c_ < q_['e']: cash += (1-TC_)*q_['sh']*c_; tr.append(c_/q_['e']-1); streak.append(False); del pos[jj]
                 rk = risk*(1.25 if OKm[k] else 0.5 if BADm[k] else 1.0)
+                if X_EXP and len(tr) >= 10 and np.mean(tr[-10:]) < 0 and not OKm[k]: rk *= 0.5
+                if X_PROG:
+                    if BADm[k]: PRB[0] = 1; PRB[1] = len(streak)
+                    elif PRB[0] and (any(CV[k, jj]/pp['e']-1 >= 0.10 for jj, pp in pos.items() if not np.isnan(CV[k, jj])) or any(streak[PRB[1]:])): PRB[0] = 0
+                    if PRB[0] and not BADm[k]: rk *= 0.5
+                if X_NOBAD and BADm[k]: rk = 0.0
+                if X_BADW and BADm[k]: rk *= X_BADW/0.5
+                if X_HALT and len(streak) >= 5 and sum(streak[-5:]) <= 1 and not OKm[k]: rk = 0.0
+                if X_CUSH:
+                    cu = sum(pp['sh']*(CV[k, jj]-pp['e']) for jj, pp in pos.items() if not np.isnan(CV[k, jj]))/max(eq, 1e-9)
+                    if cu < X_CUSH: rk *= 0.5
+                    CU_[0] = cu
+                if X_DD:
+                    PK[0] = max(PK[0], eq)
+                    if eq < PK[0]*(1-X_DD): rk *= 0.5
                 if prog:   # 최근 4번 중 이긴 수로 크기 조절 (미너비니: 잘 될 때 늘리고 안 될 때 줄임)
                     w = sum(streak[-4:]); rk *= {0: 0.5, 1: 0.75, 2: 1.0, 3: 1.5, 4: 2.0}[w] if len(streak) >= 4 else 1.0
                 if RMUL is not None: rk *= RMUL[k]
                 if PROG2 and len(streak) >= 2: rk *= PUP if all(streak[-2:]) else PDN if not any(streak[-2:]) else 1.0
-                cand = sorted(((0 if GA[k, j] else 1), (0 if (not RANK2 or RANKM[k, j]) else 1), -RSv[k, j] + JIT*JR.normal(), j) for j in np.where(SG[k])[0] if j not in pos and (GA[k, j] or GB[k, j]))
+                cand = sorted(((0 if GA[k, j] else 1), (0 if (not RANK2 or RANKM[k, j]) else 1), -RSv[k, j] + JIT*JR.normal(), j) for j in np.where(SG[k] | REB_(k))[0] if j not in pos and not (X_EON and EARNM[k, j]) and not (X_ENB and 1 <= DTE[k, j] <= X_ENB) and (GA[k, j] or GB[k, j] or REBV[j]))
                 for gi, _r2, _, j in cand:
-                    if len(pos) >= maxpos and not (ROOM and SURE is not None and SURE[k, j] and OKm[k]): break
-                    e = max(PIV[k, j], OV[k, j]) if pivot_entry else CV[k, j]
-                    stop = max(np.nanmin(LV[k-9:k+1, j])*0.99, e*(1-MAXSTOP)) if not pivot_entry else max(np.nanmin(LV[k-9:k, j])*0.99, e*0.93)
+                    if len(pos) >= mpk and not (ROOM and SURE is not None and SURE[k, j] and OKm[k]): break
+                    e = EPX[k, j] if (X_PE and PEM[k, j]) else CV[k, j]
+                    stop = max(np.nanmin(LV[k-9:k+1, j])*0.99, e*(1-(X_MSBAD if (X_MSBAD and BADm[k]) else X_MSMID if (X_MSMID and not OKm[k]) else (min(MAXSTOP, max(0.05, 0.5*float(np.mean([x for x in tr[-10:] if x > 0] or [0])))) if (X_MSADP and len(tr) >= 10) else MAXSTOP)))) if not (X_PE and PEM[k, j]) else max(np.nanmin(LV[k-9:k, j])*0.99, e*(1-MAXSTOP))
                     if ATRM: stop = max(np.nanmin(LV[k-9:k+1, j])*0.99, e*(1-min(max(ATRM*ATRP[k, j], 0.04), 0.12))) if np.isfinite(ATRP[k, j]) else stop
                     if stop >= e: stop = e*0.93
                     r0 = 1-stop/e; sure = SURE is not None and SURE[k, j] and OKm[k]
@@ -217,10 +325,19 @@ with contextlib.redirect_stdout(_g):
                             if cash >= want or jj == j: break
                             q = pos[jj]; g_ = CV[k, jj]/q['e']-1
                             if g_ > ROOM_MAX: break
-                            cash += q['sh']*CV[k, jj]; tr.append(g_); streak.append(g_ > 0); del pos[jj]
-                    val = min(eq*(SR_RISK if sure else rk*(1.0 if gi == 0 else 0.66))/r0, eq*(SR_W if sure else maxw), cash + (LEV-1)*eq*(1 if (LMODE=='always' or (LMODE=='ok' and OKm[k]) or (LMODE=='okwin' and OKm[k] and len(streak)>=3 and sum(streak[-3:])>=2)) else 0))
+                            cash += (1-TC_)*q['sh']*CV[k, jj]; tr.append(g_); streak.append(g_ > 0); del pos[jj]
+                    qf = 1.0
+                    if X_BQ:
+                        rg_ = HV[k, j]-LV[k, j]
+                        okc = rg_ > 0 and (CV[k, j]-LV[k, j])/rg_ >= 0.75; okv = VV_[k, j] >= 1.5*V50[k-1, j]
+                        qf = 1.0 if ((okc and okv) if X_BQ == 1 else okv if X_BQ == 2 else okc) else 0.5
+                    if rk <= 0: continue
+                    val = min(eq*(SR_RISK if (sure and not (X_CSURE and CU_[0] < X_CSURE) and not (X_SWIN and len(streak) >= X_SWN and sum(streak[-X_SWN:]) < X_SWIN)) else rk*qf*(1.0 if gi == 0 else 0.66))/r0, eq*(SR_W if sure else maxw), cash + (LEV-1)*eq*(1 if (LMODE=='always' or (LMODE=='ok' and OKm[k]) or (LMODE=='okwin' and OKm[k] and len(streak)>=3 and sum(streak[-3:])>=2)) else 0))
                     if val < eq*0.02: continue
-                    pos[j] = dict(e=e, sh=val/e, stop=stop, r0=r0, peak=max(e, CV[k, j]), age=0, tr=(min(max(ATRK*ATRP[k, j], 0.10), 0.30) if ATRK and np.isfinite(ATRP[k, j]) else TR)); cash -= val
+                    if X_ESZ and 1 <= DTE[k, j] <= 3: val = min(val, eq*X_ESZ)
+                    pos[j] = dict(e=e, sh=val*(1-TC_)/e, stop=stop, r0=r0, peak=max(e, CV[k, j]), age=0, tr=(min(max(ATRK*ATRP[k, j], 0.10), 0.30) if ATRK and np.isfinite(ATRP[k, j]) else TR)); cash -= val
+                    if X_PE and PEM[k, j] and j in pos and CV[k, j] <= stop:
+                        qq_ = pos.pop(j); cash += (1-TC_)*qq_['sh']*CV[k, j]; tr.append(CV[k, j]/e-1); streak.append(False)
                     if pivot_entry: pass  # 오늘 종가 평가는 다음 날부터
             EQ = np.array(EQ); yrs = len(EQ)/252; r = np.array(tr)
             YR.clear(); YR.extend(EQ.tolist()); return dict(cagr=round((EQ[-1]**(1/yrs)-1)*100, 1), mdd=round((EQ/np.maximum.accumulate(EQ)-1).min()*100, 1), n=len(r), peryr=round(len(r)/yrs, 1),
@@ -349,7 +466,7 @@ with contextlib.redirect_stdout(_g):
         print('매집(상승/하락 거래량 1.25↑) 비율', round(float((ACC & S0).sum() / max(1, S0.sum())) * 100), '% of 신호', flush=True)
         def g6(t, ipo=False, ipo_sure=False, acc=None, **kw):
             global SIGV, GA, GB, BE_R, MAXSTOP, DEF, TRL
-            BE_R, MAXSTOP, DEF, TRL = BE0, MS0, 0, (0.99 if ATRK else 0.2)
+            BE_R, MAXSTOP, DEF, TRL = BE0, MS0, X_DEF, (0.99 if ATRK else 0.2)
             s_, a_, b_ = S0.copy(), GA0.copy(), GB0.copy()
             if ipo: s_ |= IPOv; a_ |= IPOv; b_ |= IPOv
             if acc == 'A': a_ = a_ | (b_ & ACC)            # 매집이면 B→A로 올림
@@ -881,3 +998,35 @@ def eng(sure=None, sr=0.035, sw=0.5, drop=None):
     finally: globals()['g6'] = og6
 # v2: 상승 초입(조정장 끝난 뒤 125거래일)의 치트·새내기주도 크게 사는 자리 (v1은 파워 플레이만)
 V2_SURE = PPv | (((since <= 125) & ~BADc)[:, None] & (CHEAT2 | IPOv))
+
+# ===== v3 (2026-12-01): 미너비니 원문대로 산 뒤 판단 =====
+# 최대 6종목 · 보통 장에서 자리가 꽉 차면 +5% 이하 부진한 종목 팔고 A등급으로 · 조정장엔 새로 안 삼, 들어서는 날 손절선을 현재가 -5%로
+# · 조정장 뒤엔 절반 크기 시험 매수(산 종목이 +10% 가거나 이익으로 끝나면 정상) · 실적 발표 전 쿠션(+10%) 없으면 비중 20% 이하 · 2R에서 절반 팔고 본전
+import os as _os, pickle as _pk
+EARNM = np.zeros((NI, n), bool); DTE = np.full((NI, n), 9999, np.int32)
+if _os.path.exists('surp.pkl'):
+    _SU = _pk.load(open('surp.pkl', 'rb')); _ix = np.array(idx, dtype='datetime64[ns]')
+    for _j, _c in enumerate(C.columns):
+        for _d in _SU.get(_c, []):
+            _p = np.searchsorted(_ix, np.datetime64(_d[0]))
+            if 1 <= _p < len(idx): EARNM[_p-1, _j] = True
+    for _j in range(n):
+        _nx = 9999
+        for _k in range(NI-1, -1, -1):
+            if EARNM[_k, _j]: _nx = _k+1
+            DTE[_k, _j] = _nx-_k if _nx < 9999 else 9999
+B3 = dict(B3, mp=6)
+ROT, ROT_MAX, X_RAD, X_ROK, X_RBAD = 1, 0.05, 1, -9, 0.05
+X_NOBAD = 1; X_PROG = 1; X_DEF = 1; X_ESZ = 0.20; V3_HALF = 2
+def eng(sure=None, sr=0.035, sw=0.5, drop=None):
+    global S0
+    def g6w(*a, **k):
+        global S0
+        if drop is not None: S0 = S0 & ~drop
+        if sure is not None: k.update(sure=sure, sr=sr, sw=sw)
+        k.update(half=V3_HALF)
+        return og6(*a, **k)
+    STOPD.clear(); PK[0] = 1.0; PRB[0] = 0; PRB[1] = 0; CU_[0] = 0.0
+    globals()['g6'] = g6w
+    try: full(True, **B3)
+    finally: globals()['g6'] = og6
