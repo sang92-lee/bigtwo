@@ -46,4 +46,5 @@ def run(D, spy, raw, Q, log=None):
         picks.append(dict(s=cols[j], grade='A' if LAST['GA'][j] else 'B', px=round(e, 2), stop=round(stop, 2), sure=sure,
                           rs=int(round(float(np.nan_to_num(g['RSR'].values[k, j])))), pr=[nm for nm, M in PR.items() if M[k, j]]))
     picks.sort(key=lambda x: (x['grade'], -x['rs']))
-    return dict(ver=g.get('MODEL_VERSION', '?'), asof=str(g['idx'][-1].date()), ok=LAST['OK'], bad=LAST['BAD'], risk=g['B3']['risk'], maxpos=g['B3']['mp'], picks=picks), g
+    sn = int(g['since'][-1]); sit = '조정장' if bool(g['BADc'][-1]) else '상승 초입' if sn <= 125 else '상승 중반' if sn < 320 else '끝물' if sn < 9999 else '혼조'
+    return dict(sit=sit, since=sn if sn < 9999 else None, ver=g.get('MODEL_VERSION', '?'), asof=str(g['idx'][-1].date()), ok=LAST['OK'], bad=LAST['BAD'], risk=g['B3']['risk'], maxpos=g['B3']['mp'], picks=picks), g
