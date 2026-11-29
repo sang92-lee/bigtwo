@@ -1723,7 +1723,7 @@ function watchCheck(h,q,spy,F){
   if((st==='필수 다 맞음'||st==='돌파 확인 필요')&&warnN>=2){st='돌파 뒤 경고';tone='bad'}
   // 미너비니(15년 백테스트 규칙) 판단이 있으면 그걸 따름: 사는 날은 거래량 터진 돌파 날 하루뿐
   let mw=null,ms=null,mp=null,mdl=false;{const D=MKT&&MKT.ag&&MKT.ag.model?MKT.ag:null;if(D){mdl=true;const b=D.brk.find(x=>x.s===h.s),nr=D.near.find(x=>x.s===h.s);if(b||nr){ms=(b||nr).stop;mp=(b||nr).piv}
-    if(b){st='필수 다 맞음';tone='ok';mw=`사요. 미너비니가 사는 자리예요 (${b.why}). 손절은 $${b.stop}.`}
+    if(b){st='필수 다 맞음';tone='ok';mw=`사요. 오늘이 사는 날이에요. 피벗 $${b.piv}에서 5% 넘게 오르기 전에만 사요.`}
     else if(nr){st='피벗 코앞';tone='meh';mw=`아직 안 사요. 피벗 $${nr.piv}를 거래량 평소 1.4배 이상으로 넘는 날 사요. 손절은 $${nr.stop}.`}
     else if((D.watch||[]).includes(h.s)){if(dist>0.05){st='늦음';tone='bad'}else{st='기다림';tone='meh';mw=dist>=0?'안 사요. 피벗은 넘었지만 거래량이 터진 돌파 날이 아니었어요. 다음 박스를 기다려요.':'안 사요. 박스가 더 조여지고 피벗에 가까워질 때까지 기다려요.'}}
     else{st='조건 깨짐';tone='bad';mw='관심에서 빼요. 미너비니 후보(추세 템플릿 + RS 70 + 박스 35% 안)에서 벗어났어요.'}}}
