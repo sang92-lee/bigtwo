@@ -30,7 +30,7 @@ export default {
         let d; try { d = JSON.parse(body); } catch (e) { return json({error: 'bad json'}, 400); }
         const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : null;
         const clean = {ts: Date.now(), watch: Array.isArray(d.watch) ? d.watch.slice(0, 200) : [], mine: Array.isArray(d.mine) ? d.mine.slice(0, 100) : [],
-          prog: obj(d.prog), paper: obj(d.paper), acct: obj(d.acct), bowl: Array.isArray(d.bowl) ? d.bowl.slice(0, 100) : [], closed: Array.isArray(d.closed) ? d.closed.slice(0, 300) : [], review: Array.isArray(d.review) ? d.review.slice(0, 100) : [], pension: Array.isArray(d.pension) ? d.pension.slice(0, 50) : []};
+          prog: obj(d.prog), paper: obj(d.paper), acct: obj(d.acct), bowl: Array.isArray(d.bowl) ? d.bowl.slice(0, 100) : [], closed: Array.isArray(d.closed) ? d.closed.slice(0, 300) : [], review: Array.isArray(d.review) ? d.review.slice(0, 100) : [], start: obj(d.start), pension: Array.isArray(d.pension) ? d.pension.slice(0, 50) : []};
         await env.TT.put('l:' + h, JSON.stringify(clean));
         return json({ok: true, ts: clean.ts});
       }

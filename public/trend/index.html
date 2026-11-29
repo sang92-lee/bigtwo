@@ -1437,18 +1437,22 @@ function realCard(PF){const C=loadClosed(),fx=FXV||1350,usd=x=>/\.K[SQ]$/.test(x
   const real=C.reduce((x,c)=>x+(c.pnl||0)*usd(c),0),open=(PF||[]).filter(x=>x.qty>0).reduce((x,h)=>x+(h.px-h.cost)*h.qty*usd(h),0);
   const kept=C.filter(c=>c.ret<=0),keptOk=kept.filter(c=>c.ret>-0.105).length;
   const start=(()=>{const d=[...C.map(c=>c.start),...loadMine().map(h=>(h.trades&&h.trades[0]&&h.trades[0][0])||h.date)].filter(Boolean).sort()[0];return d?d.slice(5).replace('-','/'):null})();
-  const A=loadAcct(),base=A.eq||0,tot=real+open;
+  const A=loadAcct(),tot=real+open;let ST={};try{ST=JSON.parse(localStorage.getItem('tt-start')||'{}')}catch(e){}
+  if(!ST.eq&&A.eq){ST={eq:Math.round(A.eq-tot),d:today()};try{localStorage.setItem('tt-start',JSON.stringify(ST))}catch(e){}}
+  const base=ST.eq||0,fin=base+tot;
   const row=(k,me,bt,good)=>el('div',{class:'cmd'},[el('span',{},[tx(k),el('small',{text:'백테스트 '+bt})]),el('b',{class:me==null?'':good?'ok':'bad',text:me==null?'–':me})]);
   const usd$=v=>(v>=0?'+$':'-$')+Math.round(Math.abs(v)).toLocaleString();
-  const top=el('div',{class:'mitop'},[el('div',{},[el('span',{class:'lab',text:'실전 손익 (실현 + 평가)'}),el('div',{class:'minum'},[el('b',{class:tot>=0?'pos':'neg',text:usd$(tot)}),base?el('span',{text:' · 계좌의 '+pct(tot/base)}):null])]),
+  const stIn=el('input',{type:'number',step:'100',class:'field','aria-label':'시작 금액 달러',value:base?String(base):''});stIn.addEventListener('change',()=>{const v=+stIn.value;if(v>0){try{localStorage.setItem('tt-start',JSON.stringify({eq:v,d:ST.d||today()}))}catch(e){}mine($('view'))}});
+  const top=el('div',{class:'mitop'},[el('div',{},[el('span',{class:'lab',text:'지금 금액 (최종)'}),el('div',{class:'minum'},[el('b',{class:fin>=base?'pos':'neg',text:'$'+Math.round(fin).toLocaleString()}),base?el('span',{text:' '+pct(tot/base)}):null]),el('span',{class:'sub'},ck(`시작 $${Math.round(base).toLocaleString()}${ST.d?' ('+ST.d.slice(5).replace('-','/')+')':''} · 손익 ${usd$(tot)}`))]),
     el('div',{class:'miside'},[el('span',{class:'lab',text:'다 판 매매'}),el('b',{text:C.length+'번'}),el('span',{class:'sub',text:start?start+'부터':''})])]);
+  const stBox=el('details',{class:'addbox more'},[el('summary',{text:'시작 금액 바꾸기'}),stIn]);
   return grp('실전 성적표',null,C.length?null:'아직 다 판 매매가 없어요. 팔면 매도로 기록해야 여기에 쌓여요.',[el('div',{class:'card micard'},[top,el('div',{class:'mm'},[
     row('승률',win==null?null:pct(win).replace('+',''),'35%',win!=null&&win>=0.3),
     row('이긴 거래 평균',aw==null?null:pct(aw),'+42%',aw!=null&&aw>=0.2),
     row('진 거래 평균',al==null?null:pct(al),'-9%',al!=null&&al>=-0.1),
     row('1회 평균',ex==null?null:pct(ex),'+9%',ex!=null&&ex>0),
     row('손절 지킴 (손실 -10% 안)',kept.length?`${keptOk}/${kept.length}`:null,'전부',kept.length&&keptOk===kept.length),
-    el('div',{class:'cmd'},[el('span',{},[tx('실현 손익'),el('small',{text:'평가 손익 '+usd$(open)})]),el('b',{class:real>=0?'pos':'neg',text:usd$(real)})])])])])}
+    el('div',{class:'cmd'},[el('span',{},[tx('실현 손익'),el('small',{text:'평가 손익 '+usd$(open)})]),el('b',{class:real>=0?'pos':'neg',text:usd$(real)})])]),stBox])])}
 // 지난 매매: 결과 요약 + 종목별 타임라인 (자동 복기)
 function closedSection(){const C=loadClosed();if(!C.length)return null;
   const W=C.filter(c=>c.ret>0),Ls=C.filter(c=>c.ret<=0),avg=a=>a.length?a.reduce((x,c)=>x+c.ret,0)/a.length:0;
@@ -2141,11 +2145,12 @@ async function market(V){
 const SKEY='tt-sync',STS='tt-sync-ts';
 const syncCode=()=>{try{return localStorage.getItem(SKEY)||''}catch(e){return''}};
 let syncTimer=null,syncMsg='';
-function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),pension:loadPen()}}
+function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
 // 서버 쪽이 더 많이 진행됐으면 가져온다 (수련: 푼 문제 수, 가상 계좌: 매매 수)
 function syncTake(d){
   if(Array.isArray(d.pension)&&d.pension.length>=loadPen().length){try{localStorage.setItem(PNKEY,JSON.stringify(d.pension))}catch(e){}}
   if(Array.isArray(d.closed)&&d.closed.length>=loadClosed().length){try{localStorage.setItem(CKEY,JSON.stringify(d.closed))}catch(e){}}
+  if(d.start&&d.start.eq&&!localStorage.getItem('tt-start')){try{localStorage.setItem('tt-start',JSON.stringify(d.start))}catch(e){}}
   if(Array.isArray(d.review)&&d.review.length>=loadRev().length){try{localStorage.setItem(RVKEY,JSON.stringify(d.review))}catch(e){}}
   if(Array.isArray(d.bowl)&&d.bowl.length>=loadBowl().length){try{localStorage.setItem('tt-bowl',JSON.stringify(d.bowl))}catch(e){}}
   if(d.prog&&((d.prog.tot&&d.prog.tot.n)||0)>((P&&P.tot&&P.tot.n)||0)){P={...blank(),...d.prog};try{localStorage.setItem('tt3',JSON.stringify(P))}catch(e){}}
