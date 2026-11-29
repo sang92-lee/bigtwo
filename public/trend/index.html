@@ -1419,8 +1419,6 @@ function coachHolding(h,q){
     if(w>0.1)out.push(['meh','손절폭',`산 값 대비 손절폭이 ${pct(-w)}예요.\n책 기준(최대 10%)보다 넓어요.`])}
   else out.push(['meh','내 손절선','정해둔 손절선이 없어요.\n미너비니는 사기 전에 "틀리면 어디서 판다"를 정해요.\n책 기준(최대 10% 안)이면 산 값 기준 $'+(h.cost*0.92).toFixed(2)+'~$'+(h.cost*0.9).toFixed(2)+' 부근이에요.']);
   const risk=h.stop?1-h.stop/h.cost:0.08;
-  if(g>=2*risk&&(!h.stop||h.stop<h.cost))out.push(['meh','본전 손절',`수익 ${pct(g)}, 손절폭의 2배를 넘었어요.\n책 규칙으로는 손절선을 산 값($${h.cost})으로 올릴 때예요.`]);
-  else if(g>=0.25&&h.stop&&h.stop>=h.cost)out.push(['ok','손절선 따라 올리기',`수익 ${pct(g)}. 수익의 일부를 지키는 자리로 손절선을 더 올려볼 수 있어요.`]);
   const m50=ma[0][L],m200=ma[2][L];let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];const va=sm/50;
   const brk=[0,1,2,3,4].map(k=>L-k).find(i=>ma[0][i]&&B[i][3]<ma[0][i]&&B[i-1][3]>=ma[0][i-1]&&B[i][4]>1.3*va);
   out.push([c>m50?'ok':brk!=null?'bad':'meh','50일선',c>m50?`50일선($${m50.toFixed(2)}) 위에 있어요.`:brk!=null?`최근 큰 거래량으로 50일선을 깼어요.\n책은 이걸 "약할 때 팔기" 신호로 봐요.`:`50일선($${m50.toFixed(2)}) 아래에 있어요.`]);
@@ -1433,8 +1431,7 @@ function coachHolding(h,q){
     if(k0>0&&days<=15)out.push([up>dn?'ok':up===dn?'meh':'bad','산 뒤 출발 (R20)',`${lbl}: 오른 날 ${up}일, 내린 날 ${dn}일`+(up>dn?' · 건강한 출발이에요.':' · 출발이 약해요. 책은 처음 1~2주에 오른 날이 더 많기를 기대해요.')]);
     const W=[under&&'산 값보다 3% 넘게 아래에서 마감(R22)',best>=3&&`저점이 ${best}번 연달아 낮아짐(R38)`,badc>good&&`나쁜 종가 ${badc}일 > 좋은 종가 ${good}일(R39)`,b20&&`20일선 아래 마감 ${b20}일(R40)`,heavy>=2&&`밀린 날 큰 거래량 ${heavy}일(R41)`].filter(Boolean);
     out.push([W.length>=2?'bad':W.length?'meh':'ok','경고 신호',`${lbl} 기준 `+(W.length?`${W.length}개: ${W.join(', ')}`+(W.length>=2?'\n참고만 해요. 5년 검증에서 이 경고로 미리 팔면 손실은 줄어도 나중에 크게 오를 종목까지 잘라서 성적이 나빠졌어요(+3.3% → +2.2%). 손절선만 지켜요.':''):'없어요.')])}}
-  if(g>0.05&&c>m50)out.push(['info','더 살 때 (R24)','수익 중일 때만 더 사요. 새 바닥과 새 피벗이 생기고, 그걸 거래량과 함께 넘을 때예요.']);
-  const c15=B[L-15][3],run=c/c15-1;if(run>=0.25)out.push(['meh','급등',`최근 3주 만에 ${pct(run)}.\n책은 이런 급등 끝에 "강할 때 일부 팔기"를 생각해요.`]);
+  const c15=B[L-15][3],run=c/c15-1;if(run>=0.25)out.push(['info','급등',`최근 3주 만에 ${pct(run)}.\n미너비니 규칙은 수익 +50%·산 지 20일↑에서 가장 큰 상승이 나올 때만 절반을 팔아요. 아직은 들고 가요.`]);
   const lastUp=Math.max(...B.slice(L-60,L).map((b,k,a)=>k?b[3]/a[k-1][3]-1:0)),todayUp=c/B[L-1][3]-1,maxV=Math.max(...B.slice(L-60,L).map(b=>b[4]));
   if(run>0.15&&todayUp>lastUp&&B[L][4]>maxV)out.push(['meh','꼭대기 신호?','최근 60일 중 가장 큰 하루 상승과 가장 큰 거래량이 같이 나왔어요.\n오랜 상승 끝이라면 클라이맥스일 수 있어요.']);
   const hi=q.hi52[1];out.push([c>=0.75*hi?'ok':'meh','1년 최고가와 거리',`최고가 $${hi.toFixed(2)}에서 ${pct(c/hi-1)}.`]);
@@ -1532,7 +1529,7 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).c
     el('span',{class:'chg '+(d>=0?'pos':'neg'),text:`${d>=0?'+':'-'}${Math.round(Math.abs(d)).toLocaleString()}원 (${pct(g)})`}),
     L.length?el('div',{class:'sbar'},L.map((x,i)=>el('i',{style:`width:${x.krw/T*100}%;background:${COL[i%COL.length]}`}))):null,
     L.length?el('div',{class:'sleg'},L.map((x,i)=>el('span',{},[el('i',{style:`background:${COL[i%COL.length]}`}),tx(`${KO[x.s]||x.s} ${Math.round(x.krw/T*100)}%`)]))):null,
-    MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 미너비니 기준 주식 비중`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:MKV0.exp})]),el('div',{class:'cmd'},[el('span',{text:'보유 종목 (미너비니 기준 최대 8종목)'}),el('b',{class:PF.filter(x=>x.qty>0).length>8?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / 8`})]),rotCmd(L),el('p',{class:'why m0',text:MKV0.act})]):null,
+    MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 새로 살 때 1회 위험`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:(MKV0.rk*100).toFixed(2).replace(/\.?0+$/,'')+'%'})]),el('div',{class:'cmd'},[el('span',{text:'보유 종목 (미너비니 기준 최대 8종목)'}),el('b',{class:PF.filter(x=>x.qty>0).length>8?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / 8`})]),rotCmd(L),el('p',{class:'why m0',text:MKV0.act})]):null,
     L.length?ownBox:null,
     el('span',{class:'sub',cx:'mt8',text:`달러 종목은 환율 ${Math.round(fx).toLocaleString()}원으로 계산했어요.`}),
     ...PF.filter(x=>!(x.qty>0)).map(x=>{const inp=el('input',{type:'number',min:'1',step:'1',class:'field',placeholder:'보유 수량 (주)','aria-label':x.s+' 수량'});
@@ -1599,7 +1596,7 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
 function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ',''),t=r.out[0][0],m50=q.ma[0][q.look],C=[];
   const now=a.startsWith('손절선 올렸')?`손절선 $${h.stop}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?'지금 전량 팔아':a==='절반 팔기'?'절반 매도해':a==='일부 이익 실현'?(h.qty?Math.max(1,Math.round(h.qty/3))+'주 이익 실현해':'3분의 1 이익 실현해'):a==='시간 손절 고려'?'돈 묶어 두지 마, 교체 고려':a;
   C.push(['now','지금',now,t==='bad'?'bad':t==='ok'?'ok':'meh']);
-  {const c=q.price,kr=/\.KS$|\.KQ$/.test(h.s)||h.cur==='KRW';if(!kr&&h.stop&&+h.qty>0&&c>h.stop&&c<=h.cost*1.05&&t!=='bad'&&a!=='팔기'){const A=loadAcct(),rk=(MKV0&&MKV0.rk)||0.02,tg=Math.min(Math.floor(A.eq*rk/(c-h.stop)),Math.floor(A.eq*0.25/c)),more=tg-(+h.qty);
+  {const c=q.price,kr=/\.KS$|\.KQ$/.test(h.s)||h.cur==='KRW';if(false&&!kr&&h.stop&&+h.qty>0&&c>h.stop&&c<=h.cost*1.05&&t!=='bad'&&a!=='팔기'){const A=loadAcct(),rk=(MKV0&&MKV0.rk)||0.02,tg=Math.min(Math.floor(A.eq*rk/(c-h.stop)),Math.floor(A.eq*0.25/c)),more=tg-(+h.qty);
     if(more>=1){const amt=`$${Math.round(more*c).toLocaleString()}${FXV?' (약 '+wonOf(more*c)+')':''}`;if(C[0][2]==='들고 가'){C[0][2]=`${more}주 더 사 · ${amt}`;C[0][3]='ok'}
       C.push(['',`엔진 크기(계좌의 ${(rk*100).toFixed(1).replace(/\.0$/,'')}% 위험 · 손절 $${h.stop})까지 ${tg}주. 지금 ${h.qty}주`,`${more}주 더 사`,'ok']);
       C.push(['',`$${(h.cost*1.05).toFixed(2)} 넘어가면`,'더 사지 마','meh'])}}}
@@ -1818,6 +1815,7 @@ async function watch(V){
   if(!M.length)return;
   if(!M.every(h=>loadSum()[h.s+'|'+(h.pivot||'')+'|'+(h.earn||'')]))try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'관심 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   // 지난 점검 결과(요약)를 저장해두고 바로 보여준다. 30분 지났을 때만 뒤에서 새로 점검.
+  {const MV=MKT&&MKT.ag&&MKT.ag.model?MKT.ag.ver+MKT.ag.asof:'';try{if(MV&&localStorage.getItem('tt-wsum-v')!==MV){saveSum({});localStorage.setItem('tt-wsum-v',MV)}}catch(e){}}
   const SUM0=loadSum(),key=h=>h.s+'|'+(h.pivot||'')+'|'+(h.earn||''),now=Date.now();
   const haveSum=M.every(h=>SUM0[key(h)]&&SUM0[key(h)].g),fresh=haveSum&&M.every(h=>now-SUM0[key(h)].t<30*60e3);
   const mkItem=(h,sm)=>({s:h.s,group:(sm.g||'C')+'등급',ord:(['조건 깨짐','늦음'].includes(sm.st)?100:0)+'ABC'.indexOf(sm.g||'C')*10+(WORDER[sm.st]??9),chip:el('span',{class:'chip '+(sm.g==='A'?'ok':sm.g==='B'?'':'meh'),text:(sm.g||'C')+'등급'}),
@@ -1828,7 +1826,7 @@ async function watch(V){
         const drawW=()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop,...(r.cons.length?{pivotFrom:r.cons[r.cons.length-1][0]}:{})});
         box.replaceChildren(...[wCmds(r),
           el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(drawW)}},[el('summary',{text:'자세히 보기 (차트·체크·금액 계산)'}),el('div',{cx:'st12 mt8'},[
-          h.why?el('div',{class:'sub',text:'메모: '+h.why}):null,histBox(h.s),
+          h.why?el('div',{class:'sub',text:'메모: '+h.why}):null,r.mdl?null:histBox(h.s),
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트, 피벗과 손절 후보 표시'}),
           el('b',{text:r.mdl?'옛 필수 7개 점검 (참고용. 판정은 위의 미너비니 규칙으로 해요)':'필수 (하나라도 ✗면 책 기준 아님)'}),chkList(r.must),el('b',{text:'가산점 (많을수록 좋음)'}),chkList(r.bonus),sizeCalc(r.dist>=0?q.price:r.pivot,r.stop),
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'피벗·발표일 수정',onclick:()=>{f.s.value=h.s;f.pivot.value=h.pivot||'';f.earn.value=h.earn||'';f.why.value=h.why||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.pivot.focus()}}),
@@ -1916,7 +1914,7 @@ function sizeCalc(entry,stop){
   const st=el('input',{type:'number',step:'0.01',value:stop.toFixed(2),'aria-label':'손절 가격',class:'field'});
   const rk=el('div',{class:'fbar',role:'group','aria-label':'한 번에 잃어도 되는 비율'});const res=el('div',{class:'why',cx:'pre'});
   const calc=()=>{const E=+eq.value,P=+en.value,S=+st.value,R=A.risk;saveAcct({eq:E,risk:R,manual:A.manual||0});
-    rk.replaceChildren(...[[0.01,'나쁜 장'],[0.02,'보통'],[0.025,'좋은 장'],[0.035,'파워 플레이']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(R===v),onclick:()=>{A.risk=v;calc()}},[tx(`${t} ${v*100}%`)])));
+    rk.replaceChildren(...[[0.0125,'나쁜 장'],[0.025,'보통'],[0.03125,'좋은 장'],[0.035,'크게 사는 자리']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(R===v),onclick:()=>{A.risk=v;calc()}},[tx(`${t} ${+(v*100).toFixed(2)}%`)])));
     if(!(E>0&&P>0&&S>0&&S<P)){res.textContent='계좌 금액, 살 가격, 손절 가격(살 가격보다 낮게)을 넣어주세요.';return}
     const per=P-S,lose=E*R,sh=Math.floor(lose/per),cap=Math.floor(E*0.25/P),use=Math.min(sh,cap),w=use*P/E;
     res.textContent=`손절폭 ${pp(per/P)} · 틀리면 잃는 돈 최대 $${Math.round(lose).toLocaleString()} (계좌의 ${R*100}%)\n→ ${sh}주까지 살 수 있어요.`+
@@ -1926,7 +1924,7 @@ function sizeCalc(entry,stop){
   const autoB=el('button',{type:'button',class:'linkbtn',text:'내 주식 잔고로',onclick:()=>{A.manual=0;saveAcct({eq:A.eq,risk:A.risk,manual:0});const n=loadAcct();A.eq=n.eq;A.auto=n.auto;eq.value=String(n.eq);lab.replaceChildren(tx(n.auto?'내 돈 ($) · 내 주식 잔고에서 자동':'내 계좌 금액 ($)'));calc()}});
   const lab=el('label',{class:'sub'},A.auto?[tx('내 돈 ($) · 내 주식 잔고에서 자동')]:A.manual?[tx('내 계좌 금액 ($) · 직접 넣음 '),autoB]:[tx('내 계좌 금액 ($)')]);
   [eq,en,st].forEach(i=>i.addEventListener('input',calc));
-  box.append(el('b',{text:'몇 주 살까 · 포지션 크기 계산기'}),el('p',{class:'sub',cx:'m0',text:'한 번 틀려도 계좌의 2%만 잃게 주식 수를 정해요. 시장이 좋으면 2.5%, 나쁘면 1%. 좋은 장의 파워 플레이만 3.5%(한 종목 최대 50%). 내 돈 기준으로 넣어요(빌린 돈 빼고).'}),
+  box.append(el('b',{text:'몇 주 살까 · 포지션 크기 계산기'}),el('p',{class:'sub',cx:'m0',text:'한 번 틀려도 계좌의 2.5%만 잃게 주식 수를 정해요. 시장이 좋으면 3.1%, 나쁘면 1.25%, B등급은 그 66%. 좋은 장의 크게 사는 자리(파워 플레이, 상승 초입의 치트·새내기주)만 3.5%(한 종목 최대 50%). 내 돈 기준으로 넣어요(빌린 돈 빼고).'}),
     lab,eq,el('div',{class:'row',cx:'g8'},[el('label',{class:'sub',cx:'st4 f1'},[tx('살 가격 ($)'),en]),el('label',{class:'sub',cx:'st4 f1'},[tx('손절 가격 ($)'),st])]),rk,res);
   calc();return box;
 }
