@@ -1,8 +1,8 @@
 name: trend-scan
-# 추세 감별사 매일 스캔: 평일 미국 장 마감 뒤(한국 아침 8시쯤) 필수 6개 통과 종목을 새로 뽑는다
+# 추세 감별사 매일 스캔: 평일 미국 장 마감 뒤(한국 아침 7시쯤, 8시 알림 전에 끝나게) 필수 6개 통과 종목을 새로 뽑는다
 on:
   schedule:
-    - cron: "0 23 * * 1-5"
+    - cron: "0 22 * * 1-5"
   workflow_dispatch: {}
 permissions:
   contents: write
