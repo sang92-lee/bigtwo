@@ -368,6 +368,13 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ================= RULES (book points in my own words) ================= */
 const RULES=[
+ ['엔진 검증','E1','15년(2010~2026) 엔진: 연 15.9%, 최대 하락 -26%. S&P는 연 13.8%, -34%.','15년 검증에서 엔진과 S&P, 무엇이 달랐나?','엔진이 수익은 조금 더, 하락은 훨씬 덜했어요. 2013·2017·2024처럼 새 주도주가 많은 해에 크게 벌고, 2016·2019·2020엔 S&P에 졌어요. 지는 해가 있어도 규칙을 지켜야 이기는 해를 가져가요.'],
+ ['엔진 검증','E2','3번 중 2번은 진다. 이길 때 평균 +45%, 질 때 -7%.','엔진의 승률과 손익은?','승률은 31%예요. 그래도 이기면 평균 +45%, 지면 -7%라 한 번 거래의 기대값이 +9%쯤이에요. 연속 손절은 고장이 아니라 정상이에요.'],
+ ['엔진 검증','E3','한 번에 잃는 돈은 계좌의 1.75%. 좋은 장 2.2%, 나쁜 장 0.9%.','엔진이 정한 한 번 위험 크기는?','1.75%예요. 1.5%·1.75%·2%가 앞 7년·뒤 7년 모두 고르게 좋았고, 2.5%는 오히려 나빠졌어요. 가운데 값을 골랐어요.'],
+ ['엔진 검증','E4','잘 될 때 늘리고 안 될 때 줄이지 않는다. 크기는 늘 엔진대로.','연속으로 이기거나 지면 비중을 바꿀까?','바꾸지 않아요. 15년 검증에서 성적 따라 크기를 바꾸면 연 13% → 9%로 나빠졌어요. 연속 손절 뒤에 오는 큰 수익을 작게 받게 되거든요.'],
+ ['엔진 검증','E5','+25%·+30%에서 일찍 다 팔지 않는다. 고점 -20%로 따라 판다.','오르면 언제 팔까?','+20% 넘으면 최고 종가에서 -20%로 손절선을 따라 올려요. 일찍 다 파는 규칙은 값마다 결과가 들쭉날쭉해서(연 8~15%) 믿을 수 없었어요.'],
+ ['엔진 검증','E6','경고 신호로 미리 팔지 않는다. 손절선만 지킨다.','산 뒤 약한 신호가 보이면?','참고만 해요. 21가지 미리 팔기 규칙 모두 큰 종목을 일찍 잘라서 성적이 나빴어요.'],
+ ['엔진 검증','E7','손절당한 주도주가 60일 안에 다시 피벗을 넘으면 A등급.','손절된 종목이 다시 돌파하면?','다시 사요. 손절 뒤 60일 안 재돌파는 거래당 +7.4%로 첫 매수보다 좋았어요. 반대로 이익 내고 판 뒤 다시 사는 건 +1%로 약해요.'],
  ['단계','R1','사는 건 4단계 중 "2단계(오르는 단계)"에서만.','미너비니가 사는 건 4단계 중 몇 단계?','2단계, 오르는 단계에서만 사요. 1단계(바닥 횡보)·3단계(꼭대기 횡보)·4단계(내림)는 피해요.'],
  ['추세 템플릿','R2','주가가 150일선과 200일선 위에 있다.','템플릿 1번: 주가와 150·200일선의 위치는?','주가가 150일선, 200일선 둘 다 위에 있어야 해요.'],
  ['추세 템플릿','R3','150일선이 200일선 위에 있다.','150일선과 200일선, 어느 쪽이 위여야 할까?','150일선이 200일선 위. 중기 흐름이 장기보다 강해요.'],
@@ -1668,7 +1675,7 @@ function watchCheck(h,q,spy,F){
     '발표 대기':`발표(${ed}일 뒤)가 지나고 사요. 지금 사면 발표 하루에 손절선이 뚫릴 수 있어요.`}[st];
   return{must,bonus,okM,okB,nB:cntB.length,st,tone,word,pivot,stop,cons:C,dist,rr:RR,vcp:C.length>=2&&shrink&&!!last&&last[2]<=0.15,s:h.s}
 }
-// 미너비니 엔진 등급 (2021~2026 미국 2,700종목 검증, 매도는 엔진 2 규칙)
+// 미너비니 엔진 등급 (2021~2026 미국 2,700종목 검증, 2010~2026 15년 계좌로 다시 확인, 매도는 엔진 2 규칙)
 // A: RS 90 + VCP(거래당 +5.6%) 또는 주도 업종 상위 20% 안 1~2등(+5.0%) · B: RS 90 또는 주도 업종(+3.8~4.3%) · C: 기본 조건만(+3.3%)
 function mmGrade(r){const I=indOf(r.s),rs9=r.rr!=null&&r.rr>=90;
   if(r.must&&r.must[0][0]!=='ok')return{g:'C',k:0.5,txt:'추세 템플릿부터',bt:'-'};
@@ -1815,7 +1822,7 @@ async function mine(V){
 
 /* ================= Minervini tools: position size, my numbers, market health ================= */
 const AKEY='tt-acct';
-const loadAcct=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'null')||{eq:10000,risk:0.0125}}catch(e){return{eq:10000,risk:0.0125}}};
+const loadAcct=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'null')||{eq:10000,risk:0.0175}}catch(e){return{eq:10000,risk:0.0175}}};
 const saveAcct=a=>{try{localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}};
 // 포지션 크기: 손절에 걸려도 계좌의 1.25~2.5%만 잃게
 function sizeCalc(entry,stop){
@@ -1825,14 +1832,14 @@ function sizeCalc(entry,stop){
   const st=el('input',{type:'number',step:'0.01',value:stop.toFixed(2),'aria-label':'손절 가격',class:'field'});
   const rk=el('div',{class:'fbar',role:'group','aria-label':'한 번에 잃어도 되는 비율'});const res=el('div',{class:'why',cx:'pre'});
   const calc=()=>{const E=+eq.value,P=+en.value,S=+st.value,R=A.risk;saveAcct({eq:E,risk:R});
-    rk.replaceChildren(...[0.0125,0.02,0.025].map(v=>el('button',{type:'button','aria-pressed':String(R===v),onclick:()=>{A.risk=v;calc()}},[tx(`계좌의 ${v*100}%`)])));
+    rk.replaceChildren(...[[0.009,'나쁜 장'],[0.0175,'보통'],[0.022,'좋은 장']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(R===v),onclick:()=>{A.risk=v;calc()}},[tx(`${t} ${v*100}%`)])));
     if(!(E>0&&P>0&&S>0&&S<P)){res.textContent='계좌 금액, 살 가격, 손절 가격(살 가격보다 낮게)을 넣어주세요.';return}
     const per=P-S,lose=E*R,sh=Math.floor(lose/per),cap=Math.floor(E*0.25/P),use=Math.min(sh,cap),w=use*P/E;
     res.textContent=`손절폭 ${pp(per/P)} · 틀리면 잃는 돈 최대 $${Math.round(lose).toLocaleString()} (계좌의 ${R*100}%)\n→ ${sh}주까지 살 수 있어요.`+
       (sh>cap?`\n다만 한 종목에 계좌의 25%를 넘기지 않는 게 책 방식이라 ${cap}주(약 $${Math.round(cap*P).toLocaleString()})가 상한이에요.`:`\n금액은 약 $${Math.round(sh*P).toLocaleString()}, 계좌의 ${pp(sh*P/E)}예요.`)+
       (per/P>0.1?'\n⚠ 손절폭이 10%를 넘어요. 박스가 더 조여지길 기다리는 게 책 방식이에요.':'')+(use<1?'\n⚠ 계좌에 비해 손절폭이 넓어 1주도 못 사요.':'')};
   [eq,en,st].forEach(i=>i.addEventListener('input',calc));
-  box.append(el('b',{text:'몇 주 살까 · 포지션 크기 계산기'}),el('p',{class:'sub',cx:'m0',text:'미너비니는 한 번 틀려도 계좌의 1.25~2.5%만 잃게 주식 수를 정해요. 처음엔 작게(1.25%), 잘 될 때만 키워요.'}),
+  box.append(el('b',{text:'몇 주 살까 · 포지션 크기 계산기'}),el('p',{class:'sub',cx:'m0',text:'한 번 틀려도 계좌의 1.75%만 잃게 주식 수를 정해요. 시장이 좋으면 2.2%, 나쁘면 0.9%. 15년 검증에서 이 크기가 가장 고르게 좋았어요.'}),
     el('label',{class:'sub',text:'내 계좌 금액 ($)'}),eq,el('div',{class:'row',cx:'g8'},[el('label',{class:'sub',cx:'st4 f1'},[tx('살 가격 ($)'),en]),el('label',{class:'sub',cx:'st4 f1'},[tx('손절 가격 ($)'),st])]),rk,res);
   calc();return box;
 }
@@ -1845,8 +1852,8 @@ function myNumbers(hist){
   const wr=W.length/n,aw=avg(W),al=avg(Lo),pr=al?aw/Math.abs(al):Infinity,ex=wr*aw+(1-wr)*al,last3=H.slice(-3),l3=last3.filter(h=>h.res<=0).length;
   box.append(el('div',{class:'stats'},[el('div',{},[el('b',{text:pp(wr)}),tx('승률')]),el('div',{},[el('b',{text:pr===Infinity?'∞':pr.toFixed(1)+' : 1'}),tx('손익비')]),el('div',{},[el('b',{class:ex>=0?'pos':'neg',text:(ex>=0?'+':'')+pp(ex)}),tx('한 번 평균')])]));
   box.append(el('div',{class:'sub',text:`벌 때 평균 +${pp(aw)} · 잃을 때 평균 ${al<0?'-':''}${pp(Math.abs(al))}`}));
-  const [tone,msg]=l3>=2?['bad','최근 3번 중 '+l3+'번 손절이에요.\n책 방식이면 비중을 줄이고(1.25%), 조건이 더 확실한 자리만 기다릴 때예요.']
-    :ex>0&&last3.every(h=>h.res>0)?['ok','최근 3번 모두 수익이고 기대값이 플러스예요.\n책 방식이면 다음 매매 비중을 조금 키워볼 수 있는 때예요(2%까지).']
+  const [tone,msg]=l3>=2?['bad','최근 3번 중 '+l3+'번 손절이에요.\n3번 중 2번 지는 건 엔진에서도 정상이에요(15년 승률 31%). 비중은 줄이지 말고 엔진 크기 그대로, 손절만 지켜요.']
+    :ex>0&&last3.every(h=>h.res>0)?['ok','최근 3번 모두 수익이고 기대값이 플러스예요.\n그래도 비중은 엔진 크기 그대로예요. 15년 검증에서 잘 될 때 늘리고 안 될 때 줄이면 연 13% → 9%로 나빠졌어요.']
     :ex>0?['meh','기대값은 플러스예요. 지금 비중을 유지하면서 손실을 작게 지키는 게 먼저예요.']
     :['bad','기대값이 마이너스예요. 손절이 너무 늦거나, 수익을 너무 일찍 판 건 아닌지 지난 매매를 봐요.'];
   box.append(el('div',{class:'verdict '+tone},[el('b',{text:'점진적 노출'}),el('span',{class:'why',text:msg})]));
@@ -1880,9 +1887,9 @@ function mktVerdict(M){
   const b=M.breadth;if(b.nh>b.nl)sc+=1;else why.push(`신저가(${b.nl}) 종목이 신고가(${b.nh})보다 많아요`);
   if(b.a200>=0.5)sc+=1;else why.push(`200일선 위 종목이 ${pp(b.a200)}뿐이에요`);
   if(M.vix&&M.vix.last>=30){sc-=1;why.push(`VIX ${M.vix.last}로 공포 구간이에요`)}
-  const [tone,word,act]=sc>=5?['ok','좋음','돌파가 잘 먹히는 편이에요. 조건 맞는 자리에 정상 비중.']:sc>=2?['meh','조심','돌파가 자주 실패할 수 있어요. 비중은 작게(1.25%), 가장 확실한 자리만.']:['bad','나쁨','책 방식이면 현금을 늘리고 기다리는 때예요. 다음 대장주를 관심 목록에 모아둬요.'];
+  const [tone,word,act]=sc>=5?['ok','좋음','돌파가 잘 먹히는 편이에요. 조건 맞는 자리에 정상 비중.']:sc>=2?['meh','조심','돌파가 자주 실패할 수 있어요. 비중은 보통(1.75%), 가장 확실한 자리만.']:['bad','나쁨','책 방식이면 현금을 늘리고 기다리는 때예요. 다음 대장주를 관심 목록에 모아둬요.'];
   // 미너비니 엔진 ① 시장 국면: 좋을 땐 크게, 나쁠 땐 현금. 비중과 1회 위험을 국면에 맞춘다.
-  const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=tone==='ok'?0.0156:tone==='meh'?0.0125:0.0063; // 계좌 시뮬레이션으로 정함
+  const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=tone==='ok'?0.022:tone==='meh'?0.0175:0.009; // 15년 계좌 시뮬레이션: 기본 1.75% × 시장(좋음 1.25 · 나쁨 0.5)
   return{sc,tone,word,act,why,exp,rk}
 }
 const bar=(v,max)=>{const w=Math.min(50,Math.abs(v)/max*50);return el('span',{cx:'meter'},[el('span',{cx:'meter-mid'}),el('span',{style:`position:absolute;top:0;bottom:0;border-radius:5px;${v>=0?`left:50%;width:${w}%;background:var(--rise)`:`right:50%;width:${w}%;background:var(--fall)`}`})])};
@@ -2155,7 +2162,7 @@ async function surge(V){
 
 function lib(){
   tab='lib';setTabs();header();const V=$('view');V.replaceChildren();
-  V.append(el('p',{class:'sub',text:'미너비니 책 요점을 제 말로 옮긴 거예요. 책을 읽다가 다르면 책이 맞아요.'}));
+  V.append(el('p',{class:'sub',text:'미너비니 책 요점을 제 말로 옮긴 거예요. 책을 읽다가 다르면 책이 맞아요. 엔진 검증 칸은 과거 자료로 직접 돌려 본 결과예요.'}));
   const L=el('div',{class:'lib'});let cat='';
   RULES.forEach(r=>{if(r.cat!==cat){cat=r.cat;L.append(el('div',{class:'cat',text:cat}))}
     const c=it(r.id),st=!c?'아직':c.box>=3?'익힘 ✓':`다음 복습 ${c.due.slice(5).replace('-','/')}`;
