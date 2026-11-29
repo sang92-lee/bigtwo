@@ -129,6 +129,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .rowi .r{display:grid;justify-items:end;gap:3px}
 .rowi .r .chip{border-radius:7px}
 .rowi .r .chip+.chip{background:none;padding:0;font-size:12px;font-weight:500;color:var(--muted)}
+.rowi .r .chip.add{color:var(--blue)}.rowi .more{font-size:15px;color:var(--blue)}
 .rowd{display:grid;gap:10px;border-top:.5px solid var(--line);padding:14px 16px 16px}
 /* 밥그릇·해부 펼침 줄 */
 .srow+.srow{border-top:.5px solid var(--line)}
@@ -207,7 +208,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 @media (max-width:360px){.pf{grid-template-columns:1fr;justify-items:center}}
 .pen{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;align-items:center}.pen+.pen{border-top:.5px solid var(--line)}
 .pen b{font-size:16px;font-weight:600;line-height:1.3}.pen small{grid-column:1/3;font-size:13px;color:var(--muted)}.pen em{font-style:normal;font-size:16px;font-weight:600;text-align:right;white-space:nowrap}
-.pacct{font-size:13px;color:var(--muted);font-weight:600;padding:10px 0 0}
+.pacct{font-size:13px;color:var(--muted);font-weight:600;padding:10px 0 0}.grp>.pacct{padding:6px 16px 0}
 .finds{display:grid;background:var(--soft);border-radius:10px;overflow:hidden}.finds:empty{display:none}
 .finds button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;border:0;background:none;padding:11px 14px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer}
 .finds button+button{border-top:.5px solid var(--line)}.finds b{font-size:15px;font-weight:600}.finds span{font-size:13px;color:var(--muted)}
@@ -1763,16 +1764,20 @@ const loadSum=()=>{try{return JSON.parse(localStorage.getItem(WSUM)||'{}')}catch
 const saveSum=o=>{try{localStorage.setItem(WSUM,JSON.stringify(o))}catch(e){}};
 let WDEP=null;const wDeps=()=>WDEP||(WDEP=Promise.all([quote('SPY').catch(()=>null),loadFund2(),loadHist()]));
 const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 다 맞음','돌파 뒤 경고':'늦음·깨짐','돌파 확인 필요':'돌파·코앞','피벗 코앞':'돌파·코앞','기다림':'기다림','늦음':'늦음·깨짐','조건 깨짐':'늦음·깨짐'};
-async function agradeCard(V){const D=await loadAG();if(!D)return null;D.ppb=D.ppb||[];D.ppn=D.ppn||[];
-  if(!D.brk.length&&!D.near.length&&!D.ppb.length&&!D.ppn.length)return grp(D.model?'오늘 미너비니가 고른 종목':'오늘의 A등급',0,null,[el('div',{class:'card sub',text:D.model?'오늘은 미너비니가 사는 자리가 없어요. 기다려요.':'오늘은 미국 전체에서 A등급 자리가 없어요. 엔진은 기다리라고 해요.'})]);
-  const have=new Set(loadW().map(x=>x.s)),row=(x,kind)=>el('div',{class:'pen'},[el('b',{text:(KO[x.s]?KO[x.s]+' ':'')+x.s}),
-    have.has(x.s)?el('em',{class:'sub',text:'관심에 있음'}):el('button',{class:'linkbtn',type:'button',text:'＋ 관심',onclick:e=>{const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[오늘의 A등급 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));e.currentTarget.replaceWith(el('em',{class:'sub',text:'넣었어요'}))}}),
-    el('small',{text:`${x.why} · ${kind==='brk'?`돌파 거래량 ${x.vol}배`:`피벗 $${x.piv}까지 ${pp(-x.dist)}`} · 손절 $${x.stop}`+(x.ind?` · ${x.ind}`:'')})]);
-  return grp(D.model?'오늘 미너비니가 고른 종목':'오늘의 A등급',D.brk.length+D.near.length+D.ppb.length+D.ppn.length,`${D.asof.slice(5).replace('-','/')} 종가 · ${D.model?`15년 백테스트한 미너비니 규칙 ${D.ver||'v1'}`:'미국 약 2,800종목 중 엔진 A등급 조건'}`,[el('div',{class:'card',cx:'st8'},[
-    D.ppb.length?el('div',{class:'pacct',text:`파워 플레이 돌파 (크게 사는 자리) ${D.ppb.length}`}):null,...D.ppb.map(x=>row(x,'brk')),
-    D.ppn.length?el('div',{class:'pacct',text:`파워 플레이 깃발 (돌파 대기) ${D.ppn.length}`}):null,...D.ppn.map(x=>row(x,'near')),
-    D.brk.length?el('div',{class:'pacct',text:`${D.model?'미너비니가 사는 자리':'오늘 돌파 (사는 자리)'} ${D.brk.length}`}):null,...D.brk.map(x=>row(x,'brk')),
-    D.near.length?el('div',{class:'pacct',text:`피벗 코앞 (미리 관심에) ${D.near.length}`}):null,...D.near.slice(0,10).map(x=>row(x,'near'))])])}
+async function agradeCard(V){const D=await loadAG();if(!D)return null;
+  const T='오늘 미너비니가 고른 종목',sub=`${D.asof.slice(5).replace('-','/')} 종가 · 미너비니 규칙 ${D.ver||''}`,N=D.near||[];
+  if(!D.brk.length&&!N.length)return grp(T,0,sub,[el('div',{class:'card sub',text:'오늘은 미너비니가 사는 자리가 없어요. 기다려요.'})]);
+  const have=new Set(loadW().map(x=>x.s));
+  const row=(x,kind)=>{const add=el('span',{class:'chip'+(have.has(x.s)?'':' add'),text:have.has(x.s)?'관심에 있음':'＋ 관심'});
+    return el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi','aria-label':x.s+' 관심에 넣기',onclick:()=>{if(have.has(x.s))return;const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[미너비니 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));have.add(x.s);add.textContent='넣었어요';add.classList.remove('add')}},
+      [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:KO[x.s]}):'']),
+        el('span',{class:'mini',text:kind==='brk'?`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`:`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`})]),
+       el('span',{class:'r'},[el('span',{class:'chip'+(x.g==='A'?' ok':''),text:(x.sure?'크게 · ':'')+x.g+'등급'}),add])])])};
+  const nearBox=el('div',{class:'rows'},N.slice(0,5).map(x=>row(x,'near')));
+  if(N.length>5){const m=el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{m.replaceWith(...N.slice(5).map(x=>row(x,'near')))}},[el('span',{class:'more',text:`나머지 ${N.length-5}개 보기`}),el('span')])]);nearBox.append(m)}
+  return grp(T,D.brk.length+N.length,sub,[
+    el('div',{class:'pacct',text:D.brk.length?`사는 자리 ${D.brk.length}`:'사는 자리 없음 · 오늘은 기다려요'}),D.brk.length?el('div',{class:'rows'},D.brk.map(x=>row(x,'brk'))):null,
+    N.length?el('div',{class:'pacct',text:`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,N.length?nearBox:null])}
 async function watch(V){
   if(!MKV0)loadMkt().then(M=>{MKV0=mktVerdict(M)}).catch(()=>{});
   rtMark('watch');
@@ -1792,7 +1797,7 @@ async function watch(V){
   {const ph=el('div');V.append(ph);agradeCard(V).then(c=>c?ph.replaceWith(c):ph.remove()).catch(()=>ph.remove())}
   const LB=el('div',{cx:'st8'});let PRN=null;try{PRN=JSON.parse(localStorage.getItem('tt-pruned')||'null')}catch(e){}
   V.append(grp('관심 목록',M.length,PRN&&PRN.s.length&&(Date.now()-new Date(PRN.d))/864e5<=4?`미너비니 기준 밖이라 뺐어요: ${PRN.s.join(', ')}`:null,[LB]));
-  if(!M.length)LB.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요. 아래 "오늘의 스캔"이나 "종목 직접 넣기"로 담아요.'}));
+  if(!M.length)LB.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요. 위 "오늘 미너비니가 고른 종목"에서 ＋ 관심을 누르거나, 아래 "종목 직접 넣기"로 담아요.'}));
   const [TG,TB]=toolBox('종목 찾기·넣기');V.append(TG);
   if(!M.length)det.open=true;
   TB.append(det);TB.append(syncCard(()=>watch(V)));
@@ -1805,7 +1810,7 @@ async function watch(V){
     TB.append(sd)}
   try{const SC=await (await fetch('scan.json')).json(),add=L=>{const t=new Date().toISOString().slice(0,10),cur=new Set(loadW().map(x=>x.s));saveW(loadW().concat(L.filter(x=>!cur.has(x.s)).map(x=>({s:x.s,pivot:null,earn:null,why:x.why,added:t}))));watch(V)};
     const np=SC.pass.filter(x=>!have.has(x.s)),nn=SC.near.filter(x=>!have.has(x.s));
-    if(np.length||nn.length){const d=el('details',{class:'card addbox'},[el('summary',{},[el('span',{text:`오늘의 스캔 · ${SC.asof.slice(5).replace('-','/')}`}),el('span',{class:'cnt',text:String(np.length)})]),el('div',{cx:'st8 mt10'},[
+    if(!(MKT&&MKT.ag&&MKT.ag.model)&&(np.length||nn.length)){const d=el('details',{class:'card addbox'},[el('summary',{},[el('span',{text:`오늘의 스캔 · ${SC.asof.slice(5).replace('-','/')}`}),el('span',{class:'cnt',text:String(np.length)})]),el('div',{cx:'st8 mt10'},[
       el('p',{class:'sub',cx:'m0',text:`미국 ${SC.n.toLocaleString()}종목에 필수 7개를 돌린 결과예요. 추천이 아니에요.\n통과 ${SC.pass.length}개: ${SC.pass.map(x=>x.s).join(', ')||'없음'}\n아깝게 빠짐 ${SC.near.length}개: ${SC.near.map(x=>x.s).join(', ')||'없음'}`}),
       np.length?el('button',{class:'btn',type:'button',text:`필수 통과 ${np.length}개 넣기`,onclick:()=>add(np)}):'',
       nn.length?el('button',{class:'btn ghost',type:'button',text:`아깝게 빠진 ${nn.length}개도 넣기`,onclick:()=>add(nn)}):''])]);
