@@ -13,7 +13,7 @@
   --ink:#000; --ink2:#3a3a3c; --muted:#8a8a8e; --faint:#c4c4c7;
   /* 시스템 색 */
   --green:#34c759; --red:#ff3b30; --blue:#007aff; --orange:#ff9500; --yellow:#ffcc00; --purple:#af52de; --teal:#30b0c7; --pink:#ff2d55; --indigo:#5856d6;
-  --brand:var(--green); --brand-ink:#fff; --brand-soft:rgba(52,199,89,.14);
+  --brand:#f0501a; --brand-ink:#fff; --brand-soft:rgba(240,80,26,.14);
   /* 뜻 색 (좋음·주의·나쁨·정보) */
   --up:var(--green); --down:var(--red);
   --ok-bg:rgba(52,199,89,.12);  --ok-ink:#248a3d;
@@ -326,7 +326,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
     <button type="button" id="inst" class="chip ok" hidden style="border:0;cursor:pointer;min-height:32px;padding:4px 12px;font-size:12.5px">앱으로 설치</button>
     <div class="prog" id="prog"></div>
   </header>
-  <nav class="tabs" aria-label="화면"><button type="button" id="tToday" aria-pressed="true">오늘</button><button type="button" id="tWatch" aria-pressed="false">관심</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tMkt" aria-pressed="false">시장</button><button type="button" id="tHome" aria-pressed="false">공부</button><button type="button" id="tPrac" hidden>연습</button><button type="button" id="tSurge" hidden>밥그릇</button><button type="button" id="tLib" hidden>규칙</button></nav>
+  <nav class="tabs" aria-label="화면"><button type="button" id="tToday" aria-pressed="true">오늘</button><button type="button" id="tWatch" aria-pressed="false">관심</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tMkt" aria-pressed="false">시장</button><button type="button" id="tHome" aria-pressed="false">단련장</button><button type="button" id="tPrac" hidden>연습</button><button type="button" id="tSurge" hidden>밥그릇</button><button type="button" id="tLib" hidden>규칙</button></nav>
   <main id="view" aria-live="polite"><p class="sub loading">불러오는 중…</p></main>
 </div>
 
@@ -1777,7 +1777,7 @@ async function todayTab(){
   const todo=el('div',{class:'rows'},[el('div',{class:'card sub',text:'불러오는 중…'})]),G1=grp('내 종목 할 일',null,null,[todo]);V.append(G1);
   const buy=el('div',{cx:'st8'});V.append(buy);
   const lrow=(t,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'more',text:t}),el('span')])]);
-  V.append(grp('더 보기',null,null,[el('div',{class:'rows'},[lrow('공부 (수련·연습·규칙)',home),lrow('밥그릇 (폭락 동전주 · 미너비니 규칙 아님)',()=>surge($('view')))])]));
+  V.append(grp('더 보기',null,null,[el('div',{class:'rows'},[lrow('단련장 (수련·연습·규칙)',home)])]));
   let M=null;try{M=await loadMkt()}catch(e){}
   if(tab!=='today')return;
   if(M){const v=MKV0=mktVerdict(M),b=mb.querySelector('.hv b'),sit=M.ag&&M.ag.mk&&M.ag.mk.sit;b.textContent=v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=(sit?`지금 상황: ${sit}. `:'')+v.act}else mb.remove();
@@ -2297,7 +2297,7 @@ function lib(){
     L.append(el('details',{},[el('summary',{},[tx(r.text),el('span',{class:'st',text:st})]),el('p',{class:'why',cx:'mt8',text:r.a})]))});
   V.append(L);
 }
-function setTabs(){$('tToday').setAttribute('aria-pressed',tab==='today'||tab==='surge');$('tHome').setAttribute('aria-pressed',['home','prac','lib','paper'].includes(tab));$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt');const T={today:'오늘',home:'공부',prac:'연습',mkt:'시장',watch:'관심',mine:'내 주식',lib:'규칙',paper:'가상 계좌',surge:'밥그릇'};const h=document.querySelector('h1');if(h)h.textContent=T[tab]||'불기둥 챔피언'}
+function setTabs(){$('tToday').setAttribute('aria-pressed',tab==='today');$('tHome').setAttribute('aria-pressed',['home','prac','lib','paper'].includes(tab));$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt');const T={today:'오늘',home:'단련장',prac:'연습',mkt:'시장',watch:'관심',mine:'내 주식',lib:'규칙',paper:'가상 계좌',surge:'밥그릇'};const h=document.querySelector('h1');if(h)h.textContent=T[tab]||'불기둥 챔피언'}
 const logQ=(n,ok)=>{P.tot.n+=n;P.tot.ok+=ok;P.q=P.q||{};const d=today(),x=P.q[d]||(P.q[d]={n:0,ok:0});x.n+=n;x.ok+=ok};
 // 연습량 카드: 오늘 · 이번 주 · 7일 막대 · 주간 목표 · 익힘 현황
 function practiceCard(){
