@@ -1530,7 +1530,7 @@ async function penSection(V){const L=loadPen(),body=el('div',{class:'card',cx:'s
   return sec}
 let MKV0=null;
 function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean).length,m50=q.ma[0][L],m200=q.ma[2][L],hi=q.hi52[1],off=c/hi-1;
-  const stage=n===7?'2단계 상승':c<m200&&m200<=q.ma[2][L-22]?'4단계 하락':'옆으로·애매';
+  const stage=n===7?'2단계 상승':(c<m200&&m200<=q.ma[2][L-22])||(n<=4&&c<m50&&c<m200)?'4단계 하락':'옆으로·애매';
   const old=!h.trades||!h.trades.length||(Date.now()-new Date(h.trades[0][0]))/864e5>180;
   const diag=`${stage} · 템플릿 ${n}/7 · 고점 대비 ${pct(off)} · 50일선 ${c>m50?'위':'아래'} · 200일선 ${c>m200?'위':'아래'}`+(MKV0?` · 시장 ${MKV0.word}`:'')+(indOf(h.s)?` · ${indOf(h.s).txt}`:'');
   // 종목마다 그 종목 숫자로 말한다 (같은 격언 반복 금지)
@@ -1547,7 +1547,7 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
   if(MKV0&&MKV0.tone==='bad'&&!/팔기|정리/.test(a)&&!/무너졌/.test(r.out[0][2]))say.push(`시장 날씨가 나쁨이라 추매하더라도 평소 절반만.`);
   return [el('p',{class:'diag',text:diag}),el('div',{class:'say'},say.map(t=>el('p',{text:'“'+t+'”'})))]}
 function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ',''),t=r.out[0][0],m50=q.ma[0][q.look],C=[];
-  const now=a.startsWith('손절선 올렸')?`손절선 $${h.stop}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?(/무너졌/.test(r.out[0][2])?'정리해 (반등 때 매도)':'전량 매도해'):a==='절반 팔기'?'절반 매도해':a==='일부 이익 실현'?(h.qty?Math.max(1,Math.round(h.qty/3))+'주 이익 실현해':'3분의 1 이익 실현해'):a==='시간 손절 고려'?'돈 묶어 두지 마, 교체 고려':a;
+  const now=a.startsWith('손절선 올렸')?`손절선 $${h.stop}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?(/무너졌/.test(r.out[0][2])?'정리해':'전량 매도해'):a==='절반 팔기'?'절반 매도해':a==='일부 이익 실현'?(h.qty?Math.max(1,Math.round(h.qty/3))+'주 이익 실현해':'3분의 1 이익 실현해'):a==='시간 손절 고려'?'돈 묶어 두지 마, 교체 고려':a;
   C.push(['now','지금',now,t==='bad'?'bad':t==='ok'?'ok':'meh']);
   if(w&&w.pivot&&addQ&&!a.startsWith('더 사기')&&t!=='bad')C.push(['',`새 피벗 $${w.pivot.toFixed(2)} 생겼어. 거래량 평소 1.4배↑로 넘기면`,`${addQ}주 추매해`,'ok']);
   if(w&&w.pivot&&a.startsWith('더 사기'))C.push(['',`$${(w.pivot*1.05).toFixed(2)} 넘어가면`,'쫓아 사지 마','meh']);
