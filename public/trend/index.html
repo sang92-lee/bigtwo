@@ -202,7 +202,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .stg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;padding-top:12px;border-top:.5px solid var(--line)}.stg span{font-size:14px;text-align:center;padding:6px 0;border-radius:8px;background:var(--track);color:var(--muted)}.stg .on{font-weight:700;color:#fff}.stg .s1{background:#8e8e93}.stg .s2{background:var(--up)}.stg .s3{background:#c98f00}.stg .s4{background:var(--down)}
 .say{display:grid;gap:6px;padding:10px 0 12px}.say p{margin:0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
 .cmd.now{grid-template-columns:1fr;gap:2px;padding-top:6px}.cmd.now span{font-size:14px;color:var(--muted)}.cmd.now b{font-size:21px;text-align:left;white-space:normal}
-.cmd span small{display:block;font-size:14px;color:var(--muted);margin-top:2px}.ck,.cmd .ck,.cmd.now b .ck,.cmd b .ck,.cmd small .ck{display:inline-block;white-space:nowrap;font-size:inherit;color:inherit;font-weight:inherit;line-height:inherit}.cmd .nowsub{grid-column:1/-1;font-size:15px;color:var(--ink2);font-weight:600}.cmd .cmdsub{grid-column:1/-1;font-style:normal;font-size:15px;color:var(--ink2);line-height:1.4;background:var(--track);border-radius:10px;padding:8px 12px;margin-top:6px}
+.cmd span small{display:block;font-size:14px;color:var(--muted);margin-top:2px}.lt{font-size:19px;font-weight:600;line-height:1.45;letter-spacing:-.015em;margin:0}.ck,.cmd .ck,.cmd.now b .ck,.cmd b .ck,.cmd small .ck{display:inline-block;white-space:nowrap;font-size:inherit;color:inherit;font-weight:inherit;line-height:inherit}.cmd .nowsub{grid-column:1/-1;font-size:15px;color:var(--ink2);font-weight:600}.cmd .cmdsub{grid-column:1/-1;font-style:normal;font-size:15px;color:var(--ink2);line-height:1.4;background:var(--track);border-radius:10px;padding:8px 12px;margin-top:6px}
 .mm .why{font-size:14px;color:var(--muted);padding:0 0 10px}
 .pf{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}.pf svg{width:132px;height:132px;display:block}
 .pfl{display:grid;gap:8px}.pfl>div{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center}.pfl i{width:10px;height:10px;border-radius:3px}
@@ -372,15 +372,15 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ================= RULES (book points in my own words) ================= */
 const RULES=[
- ['엔진 검증','E1','15년(2010~2026) 엔진: 평균 연 20%(운에 따라 16~25%), 최대 하락 -34% 안팎. S&P는 연 13.8%, -34%.','15년 검증에서 엔진과 S&P, 무엇이 달랐나?','같은 날 무엇을 먼저 사느냐를 바꿔 8번 돌린 평균이 연 20%예요. 운 좋은 순서면 25%, 나쁘면 16%까지 나와요. 2020년 같은 주도주 장엔 +100%를 넘고, 2022년 하락장은 -1%로 버텼어요. 앞 7년·뒤 7년 모두 S&P보다 좋았어요. 실전은 체결·세금·망한 종목 때문에 이보다 낮아요.'],
- ['엔진 검증','E2','3번 중 2번은 진다. 이길 때 평균 +45%, 질 때 -7%.','엔진의 승률과 손익은?','승률은 31%예요. 그래도 이기면 평균 +45%, 지면 -7%라 한 번 거래의 기대값이 +9%쯤이에요. 연속 손절은 고장이 아니라 정상이에요.'],
- ['엔진 검증','E3','한 번에 잃는 돈은 내 돈의 2%. 좋은 장 2.5%, 나쁜 장 1%.','엔진이 정한 한 번 위험 크기는?','2%예요. 내 돈 1억이면 200만 원. 사는 금액은 200만 ÷ 손절폭(8%면 2,500만 원)이에요. 빌린 돈까지 넣어 계산하면 2배 위험해져요.'],
+ ['엔진 검증','E1','15년(2010~2026) v2: 연 23%, 최대 하락 -29%. 안 본 1999~2009엔 연 12%.','15년 검증에서 엔진과 S&P, 무엇이 달랐나?','같은 날 무엇을 먼저 사느냐를 바꿔 8번 돌린 평균이 연 23%(19~30%)예요. S&P는 같은 기간 연 14% 안팎. 지수가 제자리였던 1999~2009에도 연 12%였어요. 실전은 체결·세금·망한 종목 때문에 이보다 낮아요.'],
+ ['엔진 검증','E2','3번 중 2번은 진다. 이길 때 평균 +42%, 질 때 -9%.','엔진의 승률과 손익은?','승률은 35%예요. 이기면 평균 +42%, 지면 -9%라 한 번 거래의 기대값이 +9%쯤이에요. 연속 손절은 정상이에요.'],
+ ['엔진 검증','E3','손절되면 잃는 돈은 내 돈의 2.5%. 좋은 장 3.1%, 나쁜 장 1.25%.','엔진이 정한 한 번 위험 크기는?','2.5%예요. 내 돈 1억이면 250만 원. 사는 금액은 250만 ÷ 손절폭(10%면 2,500만 원)이에요. B등급은 그 66%만 사요.'],
  ['엔진 검증','E8','파워 플레이: 8주에 거의 2배 오른 뒤 25% 안에서 3주 쉬다가 깃발 고점을 거래량과 넘으면 크게 산다.','엔진이 가장 크게 사는 자리는?','파워 플레이예요. 좋은 장이면 위험 3.5%, 한 종목 최대 50%까지. 2020년 같은 주도주 장에서 +5%였던 해가 +100% 가까이로 바뀌었어요.'],
  ['엔진 검증','E9','시장은 지수만 보지 않는다. 대장주 돌파가 많으면 좋은 장.','지수는 애매한데 대장주들이 줄줄이 돌파하면?','좋은 장으로 봐요. 미너비니처럼 대장주가 먼저 말해요. 지수가 나쁘고 대장주 돌파도 적을 때만 나쁜 장이에요.'],
  ['엔진 검증','E11','업종 1~2등이라고 A등급을 주지 않는다. A등급은 RS 90 + VCP.','업종 1~2등 종목은 A등급일까?','B등급이에요. 15년을 8번씩 돌려 보니 업종 1~2등을 A에서 빼면 평균 연 16.6% → 20.2%, 최대 하락 -37% → -34%로 좋아졌어요. 지금 업종 자료가 오늘 기준이라 과거 대장주를 잘못 짚는 탓으로 보여요. 자료를 고치면 다시 검증해요.'],
  ['엔진 검증','E12','하락장 뒤 팔로스루 데이가 나오면 다시 좋은 장으로 본다.','시장이 10% 넘게 빠졌다가 반등 4일째 S&P가 거래량 늘며 +1.25% 올랐어. 어떻게 볼까?','팔로스루 데이예요. 반등 저점을 깨기 전까지 새 상승장 초입으로 보고 다시 사기 시작해요. 15년을 16번씩 돌려 수익이 그대로(평균 연 20.2% → 19.7%, 운의 범위 안)인 걸 확인하고, 미너비니 원칙에 더 가까워져서 넣었어요.'],
  ['엔진 검증','E10','확실해 보여도 약한 종목 팔고 몰빵하지 않는다. 확신은 기록으로 증명한 뒤에.','좋아 보이는 종목에 다 몰까?','아니요. 15년 검증에서 차트·실적으로 고른 확신 몰빵은 연 3~14%로 오히려 나빴어요. 확신이 맞는지는 매매일지로 증명된 뒤에 써요.'],
- ['엔진 검증','E4','잘 될 때 늘리고 안 될 때 줄이지 않는다. 크기는 늘 엔진대로.','연속으로 이기거나 지면 비중을 바꿀까?','바꾸지 않아요. 15년 검증에서 성적 따라 크기를 바꾸면 연 13% → 9%로 나빠졌어요. 연속 손절 뒤에 오는 큰 수익을 작게 받게 되거든요.'],
+ ['엔진 검증','E4','두 번 연속 이기면 1.15배, 두 번 연속 지면 0.8배로만 조절한다.','연속으로 이기거나 지면 비중을 바꿀까?','조금만 바꿔요. 1.15배·0.8배가 15년 검증에서 가장 나았고, 1.5배·0.5배처럼 크게 바꾸면 성적이 나빠졌어요.'],
  ['엔진 검증','E5','+25%·+30%에서 일찍 다 팔지 않는다. 고점 -20%로 따라 판다.','오르면 언제 팔까?','+20% 넘으면 최고 종가에서 -20%로 손절선을 따라 올려요. 일찍 다 파는 규칙은 값마다 결과가 들쭉날쭉해서(연 8~15%) 믿을 수 없었어요.'],
  ['엔진 검증','E6','경고 신호로 미리 팔지 않는다. 손절선만 지킨다.','산 뒤 약한 신호가 보이면?','참고만 해요. 21가지 미리 팔기 규칙 모두 큰 종목을 일찍 잘라서 성적이 나빴어요.'],
  ['엔진 검증','E7','손절당한 주도주가 60일 안에 다시 피벗을 넘으면 A등급.','손절된 종목이 다시 돌파하면?','다시 사요. 손절 뒤 60일 안 재돌파는 거래당 +7.4%로 첫 매수보다 좋았어요. 반대로 이익 내고 판 뒤 다시 사는 건 +1%로 약해요.'],
@@ -1178,7 +1178,7 @@ R41:{ex:'돌파 날 거래량은 평소의 0.9배인데, 이틀 뒤 밀린 날 1
 function learn(V,r){
   const e=EASY[r.id]||['mind',r.a,null];
   const d=DEEP[r.id]||{},sec=(t,v,cls)=>v?el('div',{class:'dsec'+(cls?' '+cls:'')},[el('b',{text:t}),el('p',{text:v})]):null;
-  const box=el('div',{class:'card',cx:'st14'},[el('div',{class:'kicker',cx:'p0',text:`${r.cat} · 새로 배우기`}),el('h2',{cx:'t22',text:r.text}),pic(e[0]),
+  const box=el('div',{class:'card',cx:'st14'},[el('div',{class:'kicker',cx:'p0',text:`${r.cat} · 새로 배우기`}),el('h2',{cx:r.text.length>24?'lt':'t22',text:r.text}),pic(e[0]),
     el('div',{class:'dlist'},[sec('쉽게 말하면',e[1]),sec('숫자로 예를 들면',d.ex),sec('차트에서 보는 법',d.see),sec('왜 중요해',d.why||e[2]),sec('자주 하는 실수',d.miss,'warn')]),
     LINK[r.id]?el('button',{class:'btn ghost',type:'button',text:'실제 차트로 바로 해보기',onclick:()=>{P.items[r.id]={box:0,seen:1,due:addDays(today(),1),last:today()};save();const V2=$('view');V2.replaceChildren();V2.append(el('div',{class:'top'},[el('button',{class:'linkbtn',type:'button',text:'그만하기',onclick:()=>S&&S.free?prac():home()})]));drill(V2,LINK[r.id]);window.scrollTo({top:0})}}):null,
     el('p',{class:'sub',cx:'m0',text:'오늘은 읽기만 해요. 내일 퀴즈로 한 번 더 나와요.'}),
