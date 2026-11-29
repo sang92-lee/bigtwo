@@ -2310,7 +2310,8 @@ function lib(){
     L.append(el('details',{},[el('summary',{},[tx(r.text),el('span',{class:'st',text:st})]),el('p',{class:'why',cx:'mt8',text:r.a})]))});
   V.append(L);
 }
-function setTabs(){try{window.scrollTo({top:0})}catch(e){}$('tToday').setAttribute('aria-pressed',tab==='today');$('tHome').setAttribute('aria-pressed',['home','prac','lib','paper'].includes(tab));$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt');const T={today:'오늘',home:'단련장',prac:'연습',mkt:'시장',watch:'관심',mine:'내 주식',lib:'규칙',paper:'가상 계좌',surge:'밥그릇'};const h=document.querySelector('h1');if(h)h.textContent=T[tab]||'불기둥 챔피언'}
+const toTop=()=>{try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}};
+function setTabs(){toTop();$('tToday').setAttribute('aria-pressed',tab==='today');$('tHome').setAttribute('aria-pressed',['home','prac','lib','paper'].includes(tab));$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt');const T={today:'오늘',home:'단련장',prac:'연습',mkt:'시장',watch:'관심',mine:'내 주식',lib:'규칙',paper:'가상 계좌',surge:'밥그릇'};const h=document.querySelector('h1');if(h)h.textContent=T[tab]||'불기둥 챔피언'}
 const logQ=(n,ok)=>{P.tot.n+=n;P.tot.ok+=ok;P.q=P.q||{};const d=today(),x=P.q[d]||(P.q[d]={n:0,ok:0});x.n+=n;x.ok+=ok};
 // 연습량 카드: 오늘 · 이번 주 · 7일 막대 · 주간 목표 · 익힘 현황
 function practiceCard(){
@@ -2350,7 +2351,7 @@ function prac(){
   V.prepend(pcd);pcd.after(skillCard());pcd.nextSibling.after(quick);
 }
 const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',warn:'돌파 뒤 열흘, 보이는 경고를 모두 고르기',compare:'조건이 다 맞는 쪽 고르기',pivotpick:'A·B·C 선 중 진짜 문턱',stopplace:'수축 바닥·200일선·넉넉히 중',follow:'산 뒤 봉을 보고 출발 판단',sellext:'3주 급등, 일부 팔까 둘까',ma50brk:'수익 중 50일선 이탈',conscount:'바닥 안 흔들림 횟수',tappivot:'차트를 눌러 문턱 높이 찍기',accum:'오른 날 vs 내린 날 거래량',ma:'주가와 50·150·200일선의 위치, 200일선 기울기',stage:'지금이 바닥·오름·꼭대기·내림 중 어디인지',which:'추세 템플릿 7개 중 빠진 것 찾기 (1년 차트)',vcp:'바닥 다질 때 흔들림이 점점 작아졌나',dry:'최근 거래량이 줄었나(말랐나)',act:'산다 · 기다린다 · 쫓지 않는다',stop:'돌파 날 손절선 고르기',size:'계좌 대비 얼마나 살지 계산',ev:'이길 확률과 손익으로 남을지 계산',cut:'손절선에 닿았을 때 어떻게'};
-$('tToday').addEventListener('click',todayTab);$('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib);$('tPrac').addEventListener('click',prac);$('tMine').addEventListener('click',()=>mine($('view')));$('tWatch').addEventListener('click',()=>watch($('view')));$('tMkt').addEventListener('click',()=>market($('view')));$('tSurge').addEventListener('click',()=>surge($('view')));
+document.querySelector('.tabs').addEventListener('click',()=>{toTop();requestAnimationFrame(toTop);setTimeout(toTop,250);setTimeout(toTop,700)});$('tToday').addEventListener('click',todayTab);$('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib);$('tPrac').addEventListener('click',prac);$('tMine').addEventListener('click',()=>mine($('view')));$('tWatch').addEventListener('click',()=>watch($('view')));$('tMkt').addEventListener('click',()=>market($('view')));$('tSurge').addEventListener('click',()=>surge($('view')));
 // 옆으로 밀어서 탭 넘기기: 드래그하는 동안 화면이 손가락을 따라오고, 놓으면 넘어가거나 제자리로 돌아온다
 (()=>{const ORDER=['home','prac','mkt','surge','watch','mine','lib'],GO={surge:()=>surge($('view')),home:()=>home(),prac:()=>prac(),mkt:()=>market($('view')),watch:()=>watch($('view')),mine:()=>mine($('view')),lib:()=>lib()};
   const V=$('view');let sx=0,sy=0,st=0,ok=false,drag=false,dx=0;
