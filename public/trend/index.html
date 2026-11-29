@@ -1441,8 +1441,7 @@ function coachHolding(h,q){
    let av50=0;for(let k=L-50;k<L;k++)av50+=B[k][4];av50/=50;
    let maxUp=0;if(k0b>0)for(let k=Math.max(k0b+1,1);k<L;k++)maxUp=Math.max(maxUp,B[k][3]/B[k-1][3]-1);
    const dUp=c/B[L-1][3]-1,gapUp=B[L][0]>B[L-1][3]*1.03,clx=g>=0.5&&age!=null&&age>=20&&c/B[L-15][3]-1>=0.25&&dUp>0&&(dUp>=maxUp||gapUp)&&!h.clh;
-   if(broken&&!(h.stop&&B[L][2]<=h.stop)){act='팔기';tone='bad';why=`4단계 하락 (고점 대비 ${pct(off)}, 50·200일선 아래). 다음 장에 전량 팔아요.`}
-   else if(h.stop&&B[L][2]<=h.stop){act='팔기';tone='bad';why=`장중 저가 ${$m(B[L][2])}가 손절선 ${$m(h.stop)}에 닿았어요. 지금 전량 팔아요.`}
+   if(h.stop&&B[L][2]<=h.stop){act='팔기';tone='bad';why=`장중 저가 ${$m(B[L][2])}가 손절선 ${$m(h.stop)}에 닿았어요. 지금 전량 팔아요.`}
    else if(g>=0.2&&age!=null&&age>=5&&c<m50&&B[L][4]>=1.5*av50){act='팔기';tone='bad';why=`큰 거래량(평소 ${(B[L][4]/av50).toFixed(1)}배)으로 50일선 이탈. 수익 ${pct(g)}에서 전량 팔아요.`}
    else if(clx){act='절반 팔기';tone='meh';const k=h.qty?Math.max(1,Math.round(h.qty/2)):null;why=`클라이맥스 (수익 ${pct(g)}, 3주 ${pct(c/B[L-15][3]-1)}${gapUp?', 갭 상승':''}). ${k?k+'주(절반)':'절반'} 팔고 나머지는 들고 가요.`}
    else if(false&&brk50&&g>0){act='팔기';tone='bad';why=`큰 거래량으로 50일선($${m50.toFixed(2)})을 깼어요. 수익 ${pct(g)}가 남아 있을 때 전량 정리해요.`}
@@ -1587,6 +1586,7 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
     else if(g<0.2)say.push(`다음: ${$(h.cost*1.2)}(+20%) 넘으면 손절선을 산 뒤 최고가 -20%로 따라 올림`)}
   if(MKV0&&MKV0.tone==='bad'&&/더 사기|보유/.test(a))say.push('시장 나쁨: 더 살 땐 평소 절반 크기');
   if(!/팔기|절반/.test(a)){
+    if(stage==='4단계 하락')say.push('판단이 필요해: 4단계 하락이에요. v2 규칙은 손절선까지 보유. 책은 4단계 종목은 들고 있지 않아요.');
     if(c<m50&&n>=5&&n<7)say.push(`판단이 필요해: 50일선 아래 · 템플릿 ${n}/7. 규칙은 보유. 더 강한 자리가 나오면 먼저 바꿀 후보예요.`);
     if(c/m50-1>=0.25)say.push(`판단이 필요해: 50일선보다 ${pct(c/m50-1)} 위. 규칙은 보유. 일부 챙길지는 선택이에요.`);
     if(g>=0.2&&st&&st<h.cost)say.push(`판단이 필요해: 수익 ${pct(g)}인데 손절선이 본전 아래예요.`);
@@ -2004,6 +2004,7 @@ let FXV=null;const wonOf=d=>FXV?(d*FXV>=1e8?(d*FXV/1e8).toFixed(2)+'억':Math.ro
 let AGP=null;const loadAG=()=>AGP||(AGP=fetch('agrade.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null));
 const ppOf=s=>{const D=MKT&&MKT.ag;if(!D)return null;const b=(D.ppb||[]).find(x=>x.s===s);if(b)return{...b,kind:'brk'};const n=(D.ppn||[]).find(x=>x.s===s);return n?{...n,kind:'near'}:null};
 async function loadMkt(){if(MKT)return MKT;const r=await fetch('mkt.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw new Error('no');const M=await r.json();quote('KRW=X').then(q=>{FXV=q.price}).catch(()=>{});M.ag=await loadAG();MKT=M;return MKT}
+const STRK=()=>{try{const C=loadClosed().slice(0,2);if(C.length<2)return 1;return C.every(c=>c.ret>0)?1.15:C.every(c=>c.ret<=0)?0.8:1}catch(e){return 1}};
 function mktVerdict(M){
   let sc=0;const why=[];
   for(const t of ['SPY','QQQ']){const x=M.idx[t];if(!x)continue;if(x.a50&&x.a200&&x.up50){sc+=2}else if(x.a200){sc+=1;why.push(`${x.name}는 200일선 위지만 50일선 쪽이 약해요`)}else why.push(`${x.name}가 200일선 아래예요`)}
@@ -2019,10 +2020,10 @@ function mktVerdict(M){
   const MD=M.ag&&M.ag.model&&M.ag.mk;
   if(MD&&MD.sit)why.unshift('지금 상황: '+MD.sit+({'조정장':'. 15년 기록에서 이때 산 자리는 성적이 약했어요. 다음 팔로스루 데이를 기다려요','상승 초입':`(${MD.since}일째). 15년 기록에서 돌파가 가장 잘 먹힌 때예요. 치트·새내기주처럼 먼저 튀어나오는 대장주를 봐요`,'상승 중반':`(${MD.since}일째). 실적이 가속하는 종목 위주로 봐요`,'끝물':`(${MD.since}일째, 15달 넘은 상승장). 돌파 실패가 늘어나는 때예요. 손절선을 더 엄격히 지켜요`,'혼조':'. 방향이 없어요'}[MD.sit]||''));
   if(MD)why.unshift(MD.ok?'미너비니 판단: 지수 추세와 대장주 돌파가 좋아요':MD.bad?'미너비니 판단: 지수 추세와 대장주 돌파가 둘 다 나빠요':'미너비니 판단: 좋지도 나쁘지도 않아요');
-  const lossTxt=k=>{let e=0;try{e=loadAcct().eq||0}catch(_){}const r=(M.ag.risk||0.025)*k,pc=+(r*100).toFixed(2);return e?`한 종목이 손절돼도 $${Math.round(e*r).toLocaleString()}(계좌의 ${pc}%)만 잃게 수량을 정해요`:`한 종목이 손절돼도 계좌의 ${pc}%만 잃게 수량을 정해요`};
+  const lossTxt=k=>{let e=0;try{e=loadAcct().eq||0}catch(_){}const sk=STRK(),r=(M.ag.risk||0.025)*k*sk,pc=+(r*100).toFixed(2);return (e?`한 종목이 손절돼도 $${Math.round(e*r).toLocaleString()}(계좌의 ${pc}%)만 잃게 수량을 정해요`:`한 종목이 손절돼도 계좌의 ${pc}%만 잃게 수량을 정해요`)+(sk>1?' (최근 2번 연속 이겨서 1.15배)':sk<1?' (최근 2번 연속 져서 0.8배)':'')};
   const [tone,word,act]=MD?(MD.ok?['ok','좋음',`미너비니라면 크게 사는 때예요. ${lossTxt(1.25)}.`]:MD.bad?['bad','나쁨',`미너비니라면 작게 사는 때예요. ${lossTxt(0.5)}. 평소의 절반 크기예요.`]:['meh','보통',`미너비니라면 보통으로 사는 때예요. ${lossTxt(1)}.`]):((sc>=5||bOK)&&!(B&&B.fail))?['ok','좋음','돌파가 잘 먹히는 편이에요. 조건 맞는 자리에 정상 비중.']:sc>=2?['meh','조심','돌파가 자주 실패할 수 있어요. 비중은 보통(2%), 가장 확실한 자리만.']:!bBAD?['meh','조심','지수는 약하지만 대장주 돌파가 아주 적진 않아요. 보통 비중(2%).']:['bad','나쁨','책 방식이면 현금을 늘리고 기다리는 때예요. 다음 대장주를 관심 목록에 모아둬요.'];
   // 미너비니 엔진 ① 시장 국면: 좋을 땐 크게, 나쁠 땐 현금. 비중과 1회 위험을 국면에 맞춘다.
-  const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=MD?(M.ag.risk||0.025)*(MD.ok?1.25:MD.bad?0.5:1):tone==='ok'?0.025:tone==='meh'?0.02:0.01; // 15년 계좌 시뮬레이션(8번 평균 연 20%): 기본 2% × 시장(좋음 1.25 · 나쁨 0.5), 파워 플레이는 좋은 장에 3.5%
+  const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=MD?(M.ag.risk||0.025)*(MD.ok?1.25:MD.bad?0.5:1)*STRK():tone==='ok'?0.025:tone==='meh'?0.02:0.01; // 15년 계좌 시뮬레이션(8번 평균 연 20%): 기본 2% × 시장(좋음 1.25 · 나쁨 0.5), 파워 플레이는 좋은 장에 3.5%
   return{sc,tone,word,act,why,exp,rk}
 }
 const bar=(v,max)=>{const w=Math.min(50,Math.abs(v)/max*50);return el('span',{cx:'meter'},[el('span',{cx:'meter-mid'}),el('span',{style:`position:absolute;top:0;bottom:0;border-radius:5px;${v>=0?`left:50%;width:${w}%;background:var(--rise)`:`right:50%;width:${w}%;background:var(--fall)`}`})])};
