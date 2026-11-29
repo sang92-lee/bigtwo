@@ -556,10 +556,11 @@ function home(){
   const PRIN=['사기 전에 "틀리면 얼마 잃지?"부터 묻는다.','결과가 아니라 규칙을 지켰는지로 나를 평가한다.','작은 손실은 수업료, 큰 손실은 재앙이다.','싼 주식이 아니라 강한 주식을 산다.','조건이 하나라도 안 맞으면 기다린다. 기다리는 것도 매매다.','맞을 때 키우고, 틀릴 때는 키우지 않는다.','번 돈을 다시 잃지 않게 손절선을 따라 올린다.','연달아 틀리면 덜 사고 쉰다. 내 결과가 시장을 알려준다.','예측하지 않고 대응한다. 가격과 거래량이 말해줄 때 움직인다.','매매가 끝나면 기록하고, 왜 그랬는지 돌아본다.'];
   const dn=Math.floor(Date.now()/864e5),rate=P.tot.n?Math.round(P.tot.ok/P.tot.n*100):null,trades=(P.trades.length+(P.replays||[]).length)%2?'실전 리플레이':'매매 한 판';
   const seen=k=>r[k]?'봤어요':'';
+  {const go=(t,d,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:t})]),el('span',{class:'mini',text:d})]),el('span',{class:'chev','aria-hidden':'true'})])]);
+   V.append(el('div',{class:'rows'},[go('연습','차트 읽기·판단 연습을 골라서 풀어요',prac),go('규칙','미너비니 규칙 53개 · 익힌 것 표시',lib),go('가상 계좌','조건이 맞을 때만 사는 연습',()=>{tab='paper';setTabs();paper($('view'))})]))}
   V.append(el('h2',{class:'sechead',text:'오늘'}));
   V.append(hcard({tag:'div',ic:'train',col:'var(--brand)',name:'수련',when:doneToday?'했어요':'10분',val:String(dueN+newN),unit:'문제',note:doneToday?'오늘 수련 끝이에요. 더 해도 돼요.':`복습 ${dueN} · 새로 ${newN} · 끝에 ${trades}`,
     kids:[el('button',{class:'btn',type:'button',text:doneToday?'한 번 더 하기':'수련 시작하기',onclick:start})]}));
-  const PPd=loadPP();V.append(hcard({ic:'paper',col:'var(--blue)',name:'가상 계좌',when:seen('paper'),val:String(PPd.pos.length),unit:'종목 보유',note:'조건이 다 맞을 때만 사는 연습이에요',go:()=>{tab='paper';setTabs();paper($('view'))}}));
   V.append(el('h2',{class:'sechead',text:'지금까지'}));
   V.append(el('div',{class:'hpair'},[
     hcard({ic:'rule',col:'var(--teal)',name:'익힌 규칙',val:String(learned),unit:`/ ${RULES.length}`,go:lib}),
@@ -2079,7 +2080,7 @@ async function market(V){
       el('span',{class:'tk '+(x.r20>=0?'pos':'neg'),cx:'tr t12',text:pc(x.r20)}),el('span',{class:'tk '+(x.r63>=0?'pos':'neg'),cx:'tr t12',text:pc(x.r63)})]))]));
   // 6) 스캔 추이
   const S=M.scan||[];
-  if(S.length)V.append(el('div',{class:'card',cx:'st8'},[el('h2',{cx:'m0',text:'필수 7개 통과 종목 수'}),
+  if(S.length&&!(M.ag&&M.ag.model))V.append(el('div',{class:'card',cx:'st8'},[el('h2',{cx:'m0',text:'필수 7개 통과 종목 수'}),
     el('div',{cx:'bars'},S.map(x=>el('div',{cx:'barcol'},[el('span',{class:'sub',cx:'t11',text:String(x.p)}),el('span',{style:`display:block;width:100%;max-width:26px;height:${Math.max(3,x.p*10)}px;background:var(--brand);border-radius:4px 4px 0 0`}),el('span',{class:'sub',cx:'t11',text:x.asof.slice(5).replace('-','/')})]))),
     el('button',{type:'button',class:'btn ghost',text:'오늘 통과 종목 보러 가기 (관심 탭)',onclick:()=>watch($('view'))})]));
 }
@@ -2300,7 +2301,7 @@ async function surge(V){
 }
 
 function lib(){
-  tab='lib';setTabs();header();const V=$('view');V.replaceChildren();
+  tab='lib';setTabs();header();const V=$('view');V.replaceChildren(backStudy());
   V.append(el('p',{class:'sub',text:'미너비니 책 요점을 제 말로 옮긴 거예요. 책을 읽다가 다르면 책이 맞아요. 엔진 검증 칸은 과거 자료로 직접 돌려 본 결과예요.'}));
   const L=el('div',{class:'lib'});let cat='';
   RULES.forEach(r=>{if(r.cat!==cat){cat=r.cat;L.append(el('div',{class:'cat',text:cat}))}
@@ -2325,8 +2326,9 @@ function practiceCard(){
     hcard({tag:'div',ic:'flame',col:'var(--orange)',name:'7일 목표',when:wk>=GOAL?'달성':'',val:String(Math.min(wk,GOAL)),unit:`/ ${GOAL}문제`,kids:[gbar,
       el('div',{class:'fbar'},[25,50,100].map(g=>el('button',{type:'button','aria-pressed':String(GOAL===g),onclick:()=>{P.goal=g;save();prac()}},[tx(`주 ${g}문제`)])))]})]);
 }
+const backStudy=()=>el('button',{type:'button',class:'linkbtn',text:'‹ 단련장',onclick:home});
 function prac(){
-  tab='prac';setTabs();header();const V=$('view');V.replaceChildren();
+  tab='prac';setTabs();header();const V=$('view');V.replaceChildren(backStudy());
   const pcd=practiceCard();
   const WR=(P.wrong||[]).filter(w=>DRILLS.includes(w.kind));const wrongBtn=WR.length?el('button',{type:'button',class:'btn ghost',text:`오답노트 ${WR.length}개 다시 풀기`,onclick:()=>{S={list:WR.slice(-10).map(w=>'d:'+w.kind),i:0,ok:0,n:0,retry:new Set(),free:true};step()}}):null;
 
