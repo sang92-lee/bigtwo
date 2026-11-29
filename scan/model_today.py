@@ -46,5 +46,13 @@ def run(D, spy, raw, Q, log=None):
         picks.append(dict(s=cols[j], grade='A' if LAST['GA'][j] else 'B', px=round(e, 2), stop=round(stop, 2), sure=sure,
                           rs=int(round(float(np.nan_to_num(g['RSR'].values[k, j])))), pr=[nm for nm, M in PR.items() if M[k, j]]))
     picks.sort(key=lambda x: (x['grade'], -x['rs']))
+    # 미너비니 지수(0~100): 모델이 쓰는 시장 재료를 한 점수로. 지수 추세 45 + 대장주 돌파 수 25 + 돌파가 버티는 비율 20 + 팔로스루 데이 10
+    pd = g['pd']; idx = g['idx']; S = g['spy']['Close'].reindex(idx).ffill(); m50 = S.rolling(50).mean(); m200 = S.rolling(200).mean()
+    MI = ((S > m200).astype(float)*20 + (S > m50).astype(float)*15 + (m50 > m50.shift(10)).astype(float)*10
+          + g['brd'].rolling(500, min_periods=120).rank(pct=True).fillna(0.5)*25
+          + (1-np.minimum(pd.Series(g['FAILR'], index=idx)/0.6, 1))*20 + pd.Series(g['FTD'], index=idx).astype(float)*10).round(0)
+    A63 = MI.rolling(63).mean(); n_ = min(250, len(MI)-1)
+    mi = dict(now=int(MI.iloc[-1]), avg=int(round(float(A63.iloc[-1]))), prev=int(MI.iloc[-6]), d=[str(x.date()) for x in idx[-n_:]], s=[int(x) for x in MI.iloc[-n_:]],
+              a=[None if x != x else int(round(float(x))) for x in A63.iloc[-n_:]], spy=[round(float(x), 2) for x in S.iloc[-n_:]])
     sn = int(g['since'][-1]); sit = '조정장' if bool(g['BADc'][-1]) else '상승 초입' if sn <= 125 else '상승 중반' if sn < 320 else '끝물' if sn < 9999 else '혼조'
-    return dict(sit=sit, since=sn if sn < 9999 else None, ver=g.get('MODEL_VERSION', '?'), asof=str(g['idx'][-1].date()), ok=LAST['OK'], bad=LAST['BAD'], risk=g['B3']['risk'], maxpos=g['B3']['mp'], picks=picks), g
+    return dict(mi=mi, sit=sit, since=sn if sn < 9999 else None, ver=g.get('MODEL_VERSION', '?'), asof=str(g['idx'][-1].date()), ok=LAST['OK'], bad=LAST['BAD'], risk=g['B3']['risk'], maxpos=g['B3']['mp'], picks=picks), g
