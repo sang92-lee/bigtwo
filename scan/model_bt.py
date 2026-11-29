@@ -1,4 +1,4 @@
-MODEL_VERSION = 'v1'   # 버전 기록: scan/MODEL.md
+MODEL_VERSION = 'v2'   # 버전 기록: scan/MODEL.md
 import io, contextlib
 _g = io.StringIO()
 with contextlib.redirect_stdout(_g):
@@ -879,3 +879,5 @@ def eng(sure=None, sr=0.035, sw=0.5, drop=None):
     globals()['g6'] = g6w
     try: full(True, **B3)
     finally: globals()['g6'] = og6
+# v2: 상승 초입(조정장 끝난 뒤 125거래일)의 치트·새내기주도 크게 사는 자리 (v1은 파워 플레이만)
+V2_SURE = PPv | (((since <= 125) & ~BADc)[:, None] & (CHEAT2 | IPOv))

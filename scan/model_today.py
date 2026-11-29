@@ -34,7 +34,7 @@ def run(D, spy, raw, Q, log=None):
             return sim(risk=kw.pop('risk', 0.0175), **kw)
         g['go'] = go
         g['JIT'] = 0
-        g['eng'](drop=(g['SCORE'] == 0))
+        g['eng'](drop=(g['SCORE'] == 0), sure=g['V2_SURE'])
     if log: open(log, 'w').write(buf.getvalue())
     k = g['NI'] - 1; cols = g['cols']; CV, LV = g['CV'], g['LV']
     PR, SCORE = g['PR'], g['SCORE']; PPv = g['PPv']; MS = g['B3']['ms']
@@ -42,7 +42,7 @@ def run(D, spy, raw, Q, log=None):
     for j in np.where(LAST['SG'] & (LAST['GA'] | LAST['GB']))[0]:
         e = float(CV[k, j]); stop = max(float(np.nanmin(LV[k-9:k+1, j]))*0.99, e*(1-MS))
         if stop >= e: stop = e*0.93
-        sure = bool(PPv[k, j]) and LAST['OK']
+        sure = bool(g['V2_SURE'][k, j]) and LAST['OK']
         picks.append(dict(s=cols[j], grade='A' if LAST['GA'][j] else 'B', px=round(e, 2), stop=round(stop, 2), sure=sure,
                           rs=int(round(float(np.nan_to_num(g['RSR'].values[k, j])))), pr=[nm for nm, M in PR.items() if M[k, j]]))
     picks.sort(key=lambda x: (x['grade'], -x['rs']))
