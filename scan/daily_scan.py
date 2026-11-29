@@ -271,6 +271,27 @@ try:
     try: SI
     except NameError: SI = {}
     gn = max([v[2] for v in SI.values()] or [1])
+    def prin(d_, H, Lw, C, V, L, rr, pp=False):
+        # 숙련도 검증을 통과한 미너비니 원칙 중 이 자리에 맞는 것
+        out = ['파워 플레이'] if pp else []
+        if rr >= 95: out.append('RS 95')
+        try:
+            m200 = pd.Series(C).rolling(200).mean().values; v5 = pd.Series(V).rolling(50).mean().values
+            hp = pd.Series(H).rolling(30).max().shift(1).values; nb = 0
+            for k in range(max(1, L - 500), L + 1):
+                if not C[k] > m200[k]: nb = 0
+                elif C[k] > hp[k] and C[k - 1] <= hp[k - 1] and V[k] >= 1.4 * v5[k - 1]: nb += 1
+            if nb <= 2: out.append('첫 박스(%d번째)' % max(1, nb))
+        except Exception: pass
+        v50 = V[L - 50:L].mean()
+        r5 = H[L - 5:L].max() / Lw[L - 5:L].min() - 1; r10 = H[L - 10:L].max() / Lw[L - 10:L].min() - 1
+        dep = 1 - Lw[L - 59:L + 1].min() / H[L - 59:L + 1].max()
+        if r5 <= 0.05 and r10 <= 0.10 and dep <= 0.35 and V[L - 10:L].min() <= 0.6 * v50: out.append('좁은 VCP')
+        try:
+            w = d_['Close'].resample('W-FRI').last().dropna().values[-4:-1]
+            if len(w) == 3 and w.max() / w.min() - 1 <= 0.015 and rr >= 97 and C[L] >= 0.9 * H[L - 251:].max(): out.append('대장주 3주 타이트')
+        except Exception: pass
+        return out
     AB, AN = [], []
     for s_, d_ in frames.items():
         try:
@@ -291,8 +312,12 @@ try:
             si = SI.get(s_); top = bool(si and si[1] <= max(1, round(si[2] * 0.2))); lead = bool(si and si[3] <= 2)
             if not (rr >= 90 and vcp): continue   # 15년 검증: 업종 1~2등은 A가 아니라 B
             stop = max(Lw[L - 9:L + 1].min() * 0.99, c * 0.92)
+            pr = prin(d_, H, Lw, C, V, L, rr)
+            fi = FI.get(s_) or {}; ey = [v for v in fi.get('eps', []) if v is not None]; ry = fi.get('rev', [])
+            if len(ey) >= 2 and ey[-1] >= 0.25 and ey[-1] > ey[-2] and ry and ry[-1] >= 0.2: pr.append('실적 가속')
+            if not pr: continue   # 15년 검증: 검증된 원칙이 하나도 안 겹치는 돌파는 안 삼
             row = dict(s=s_, rs=int(rr), px=round(float(c), 2), piv=round(float(piv), 2), stop=round(float(stop), 2),
-                       why=('RS ' + str(int(rr)) + ' + VCP') if (rr >= 90 and vcp) else '주도 업종 1~2등', ind=si[0] if si else '')
+                       why='RS ' + str(int(rr)) + ' + VCP · ' + ', '.join(pr), pr=pr, ind=si[0] if si else '')
             if c > piv and C[L - 1] <= piv and V[L] >= 1.4 * v50 and c <= piv * 1.05:
                 row['vol'] = round(float(V[L] / v50), 2); AB.append(row)
             elif piv * 0.97 <= c <= piv:
@@ -310,7 +335,8 @@ try:
             fh = H[L - 15:L].max(); fl = Lw[L - 15:L].min()
             if 1 - fl / fh > 0.25 or c <= pd.Series(C).rolling(50).mean().values[L]: continue
             v50 = V[L - 50:L].mean(); stop = max(fl * 0.99, c * 0.92)
-            row = dict(s=s_, rs=int(RSR.get(s_, 0)), px=round(float(c), 2), piv=round(float(fh), 2), stop=round(float(stop), 2), why='파워 플레이', ind='')
+            pr = prin(d_, H, Lw, C, V, L, RSR.get(s_, 0), True)
+            row = dict(s=s_, rs=int(RSR.get(s_, 0)), px=round(float(c), 2), piv=round(float(fh), 2), stop=round(float(stop), 2), why=', '.join(pr), pr=pr, ind='')
             if c > fh and C[L - 1] <= fh and V[L] >= 1.4 * v50: row['vol'] = round(float(V[L] / v50), 2); PB.append(row)
             elif fh * 0.97 <= c <= fh: row['dist'] = round(float(c / fh - 1), 3); PN.append(row)
         except Exception:
@@ -330,6 +356,13 @@ try:
         n10 = n10.iloc[252:] if len(n10) > 300 else n10
         BRD = dict(n=int(n10.iloc[-1]), q60=float(n10.quantile(0.6)), q20=float(n10.quantile(0.2)))
         BRD['good'] = BRD['n'] >= BRD['q60']; BRD['bad'] = BRD['n'] <= BRD['q20']
+        sg = (tt_&bk&(RR>=70)&(dp<=0.35)&(tg<=0.12)).iloc[-21:-1]; last = CC.iloc[-1]; tot = fl = 0
+        for dt, r in sg.iterrows():
+            for j in r.index[r.values]:
+                if pd.notna(last[j]) and pd.notna(CC.at[dt, j]): tot += 1; fl += last[j] < CC.at[dt, j] * 0.95
+        sc0 = spy['Close'].values; near = sc0[-1] >= sc0[-252:].max() * 0.95
+        BRD['fail_n'], BRD['fail_r'] = tot, round(fl / tot, 2) if tot else 0
+        BRD['fail'] = bool(tot >= 10 and fl / tot >= 0.6 and near)
     except Exception as e:
         print('breadth failed:', e)
 

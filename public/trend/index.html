@@ -1936,11 +1936,12 @@ function mktVerdict(M){
   const b=M.breadth;if(b.nh>b.nl)sc+=1;else why.push(`신저가(${b.nl}) 종목이 신고가(${b.nh})보다 많아요`);
   if(b.a200>=0.5)sc+=1;else why.push(`200일선 위 종목이 ${pp(b.a200)}뿐이에요`);
   if(M.vix&&M.vix.last>=30){sc-=1;why.push(`VIX ${M.vix.last}로 공포 구간이에요`)}
-  const B=M.ag&&M.ag.brd,bOK=!!(B&&(B.good||B.ftd)),bBAD=B?!!B.bad&&!B.ftd:true;
+  const B=M.ag&&M.ag.brd,bOK=!!(B&&(B.good||B.ftd)&&!B.fail),bBAD=B?(!!B.bad&&!B.ftd)||!!B.fail:true;
+  if(B&&B.fail)why.push(`지수는 고점 근처인데 최근 대장주 돌파 ${Math.round(B.fail_r*100)}%가 다시 깨졌어요. 책에서 말하는 대장주 실패 경고예요`);
   if(B&&B.ftd)why.push(`팔로스루 데이 ${String(B.ftd_d||'').slice(5).replace('-','/')} 나왔어요. 반등 저점을 깨기 전까지 새 상승장 초입으로 봐요`);
   else if(B&&B.dn)why.push('S&P가 고점에서 10% 넘게 빠진 뒤 아직 팔로스루 데이가 없어요');
   if(B)why.push(`대장주 돌파 최근 10일 ${B.n}번 (많음 기준 ${Math.round(B.q60)} · 적음 기준 ${Math.round(B.q20)})`);
-  const [tone,word,act]=(sc>=5||bOK)?['ok','좋음','돌파가 잘 먹히는 편이에요. 조건 맞는 자리에 정상 비중.']:sc>=2?['meh','조심','돌파가 자주 실패할 수 있어요. 비중은 보통(2%), 가장 확실한 자리만.']:!bBAD?['meh','조심','지수는 약하지만 대장주 돌파가 아주 적진 않아요. 보통 비중(2%).']:['bad','나쁨','책 방식이면 현금을 늘리고 기다리는 때예요. 다음 대장주를 관심 목록에 모아둬요.'];
+  const [tone,word,act]=((sc>=5||bOK)&&!(B&&B.fail))?['ok','좋음','돌파가 잘 먹히는 편이에요. 조건 맞는 자리에 정상 비중.']:sc>=2?['meh','조심','돌파가 자주 실패할 수 있어요. 비중은 보통(2%), 가장 확실한 자리만.']:!bBAD?['meh','조심','지수는 약하지만 대장주 돌파가 아주 적진 않아요. 보통 비중(2%).']:['bad','나쁨','책 방식이면 현금을 늘리고 기다리는 때예요. 다음 대장주를 관심 목록에 모아둬요.'];
   // 미너비니 엔진 ① 시장 국면: 좋을 땐 크게, 나쁠 땐 현금. 비중과 1회 위험을 국면에 맞춘다.
   const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=tone==='ok'?0.025:tone==='meh'?0.02:0.01; // 15년 계좌 시뮬레이션(8번 평균 연 20%): 기본 2% × 시장(좋음 1.25 · 나쁨 0.5), 파워 플레이는 좋은 장에 3.5%
   return{sc,tone,word,act,why,exp,rk}
