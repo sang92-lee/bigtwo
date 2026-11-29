@@ -1504,9 +1504,9 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).c
   const BL=loadBal();BL.won=T;BL.fx=fx;saveBal(BL);
   const cashI=el('input',{type:'number',step:'10000',class:'field',placeholder:'현금 (원)','aria-label':'현금 원',value:BL.cash?String(BL.cash):''}),loanI=el('input',{type:'number',step:'10000',class:'field',placeholder:'빌린 돈 (원)','aria-label':'빌린 돈 원',value:BL.loan?String(BL.loan):''});
   const own=el('b',{class:'info'}),showOwn=()=>{const b=loadBal(),o=ownWon(b);own.textContent=`${won(o)}원 ($${Math.round(o/fx).toLocaleString()})`};showOwn();
-  const ownBox=el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:'엔진이 쓰는 내 돈 (평가 + 현금 − 빌린 돈)'}),own]),
+  const ownBox=el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:'엔진이 쓰는 내 돈'}),own]),
     el('form',{class:'cols2 g8',onsubmit:e=>{e.preventDefault();const b=loadBal();b.cash=+cashI.value||0;b.loan=+loanI.value||0;saveBal(b);const A=loadAcct();if(A.manual){A.manual=0;saveAcct({eq:A.eq,risk:A.risk,manual:0})}showOwn()}},[cashI,loanI,el('span'),el('button',{class:'btn btn-s',type:'submit',text:'저장'})]),
-    el('p',{class:'why m0',text:'살 수량은 이 금액 기준으로 계산해요. 빌린 돈을 빼야 손절 때 내 돈의 2%만 잃어요.'})]);
+    el('p',{class:'why m0',text:'평가금액 + 현금 − 빌린 돈이에요. 살 수량은 이 금액으로 계산해요. 빌린 돈을 빼야 손절 때 내 돈의 2%만 잃어요.'})]);
   return el('div',{class:'card tsum'},[
     el('span',{class:'lab',text:'내 주식 평가금액'}),el('b',{class:'big',text:Math.round(T).toLocaleString()+'원'}),
     el('span',{class:'chg '+(d>=0?'pos':'neg'),text:`${d>=0?'+':'-'}${Math.round(Math.abs(d)).toLocaleString()}원 (${pct(g)})`}),
