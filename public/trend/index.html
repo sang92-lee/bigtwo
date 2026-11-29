@@ -1398,7 +1398,7 @@ function tradeForm(h,q,sug,redraw){
       el('div',{class:'row'},[el('button',{class:'btn',type:'submit',text:kind==='매수'?'매수 저장':'매도 저장'}),el('button',{class:'btn ghost',type:'button',text:'취소',onclick:()=>box.replaceChildren(bar)})]),
       kind==='매도'&&h.qty?el('p',{class:'sub',cx:'m0',text:`수량을 ${h.qty}주(전부)로 두면 다 판 거예요. 지난 매매로 옮기고, 관심 목록에 '재진입 대기'로 넣어 새 피벗 재돌파를 지켜봐요.`}):null]))};
   bar.append(el('button',{class:'btn ghost',type:'button',text:'추가 매수',onclick:()=>open('매수')}),el('button',{class:'btn ghost',type:'button',text:'매도',onclick:()=>open('매도')}));
-  box.append(bar,el('button',{type:'button',class:'linkbtn',text:'복기 노트로 옮기기 (미너비니 방식 전에 산 종목)',onclick:()=>{if(confirm(h.s+'를 복기 노트로 옮길까요? 내 주식·오늘 할 일에서 빠져요. 실제로 파는 건 아니에요.')){toReview(h,q.price);mine($('view'))}}}));return box}
+  box.append(bar,el('button',{type:'button',class:'linkbtn',text:'복기 노트로 옮기기 (미너비니 방식 전에 산 종목)',onclick:e=>{const t=e.currentTarget;if(t.dataset.sure){toReview(h,q.price);mine($('view'));return}t.dataset.sure='1';t.textContent='한 번 더 누르면 옮겨요 (파는 건 아니에요)';t.style.color='var(--bad-ink)';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='복기 노트로 옮기기 (미너비니 방식 전에 산 종목)';t.style.color=''}},4000)}}));return box}
 // 복기 노트: 미너비니 방식 전에 산 종목. 내 주식·오늘 할 일·갈아타기·8자리에서 빠지고, 메모와 지금 수익률만 남는다
 const RVKEY='tt-review',loadRev=()=>{try{return JSON.parse(localStorage.getItem(RVKEY)||'[]')}catch(e){return[]}},saveRev=r=>{try{localStorage.setItem(RVKEY,JSON.stringify(r))}catch(e){}syncPush()};
 function toReview(h,px){const R=loadRev().filter(x=>x.s!==h.s);R.unshift({s:h.s,cost:h.cost,qty:h.qty||null,date:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,moved:today(),px:px||null,note:'',cur:h.cur||null});saveRev(R);saveMine(loadMine().filter(x=>x.s!==h.s))}
