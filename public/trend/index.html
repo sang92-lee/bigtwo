@@ -1667,6 +1667,7 @@ function watchCheck(h,q,spy,F){
 // 미너비니 엔진 등급 (2021~2026 미국 2,700종목 검증, 매도는 엔진 2 규칙)
 // A: RS 90 + VCP(거래당 +5.6%) 또는 주도 업종 상위 20% 안 1~2등(+5.0%) · B: RS 90 또는 주도 업종(+3.8~4.3%) · C: 기본 조건만(+3.3%)
 function mmGrade(r){const I=indOf(r.s),rs9=r.rr!=null&&r.rr>=90;
+  if(r.must&&r.must[0][0]!=='ok')return{g:'C',k:0.5,txt:'추세 템플릿부터',bt:'-'};
   if((rs9&&r.vcp)||(I&&I.top&&I.lead))return{g:'A',k:1,txt:rs9&&r.vcp?'RS 90↑ + VCP':'주도 업종 1~2등',bt:rs9&&r.vcp?'+5.6%':'+5.0%'};
   if(rs9||(I&&I.top)||r.vcp)return{g:'B',k:0.66,txt:rs9?'RS 90↑':I&&I.top?'주도 업종':'VCP',bt:rs9?'+4.3%':I&&I.top?'+3.8%':'+3.8%'};
   return{g:'C',k:0.5,txt:'기본 조건만',bt:'+3.3%'}}
