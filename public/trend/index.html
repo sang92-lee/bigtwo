@@ -311,7 +311,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 @media (hover:hover) and (pointer:fine){.opts button:hover:not(:disabled){background:rgba(0,0,0,.03)}.rli:hover,.rowi:hover{background:rgba(0,0,0,.025)}}
 @media (prefers-reduced-transparency: reduce){.tabs{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-</style></head><body><title>주식 챔피언</title>
+</style></head><body><title>나는야 챔피언</title>
 <script>document.documentElement.setAttribute('data-theme','light')</script>
 <meta name="color-scheme" content="only light">
 
@@ -321,7 +321,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 
 <div class="wrap">
   <header>
-    <div><h1>주식 챔피언</h1><div class="sub">미너비니 규칙을 매일 조금씩, 잊을 때쯤 다시</div></div>
+    <div><h1>나는야 챔피언</h1><div class="sub">미너비니 규칙을 매일 조금씩, 잊을 때쯤 다시</div></div>
     <button type="button" id="inst" class="chip ok" hidden style="border:0;cursor:pointer;min-height:32px;padding:4px 12px;font-size:12.5px">앱으로 설치</button>
     <div class="prog" id="prog"></div>
   </header>
@@ -2262,7 +2262,7 @@ function lib(){
     L.append(el('details',{},[el('summary',{},[tx(r.text),el('span',{class:'st',text:st})]),el('p',{class:'why',cx:'mt8',text:r.a})]))});
   V.append(L);
 }
-function setTabs(){$('tHome').setAttribute('aria-pressed',tab==='home');$('tLib').setAttribute('aria-pressed',tab==='lib');$('tPrac').setAttribute('aria-pressed',tab==='prac');$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt');$('tSurge').setAttribute('aria-pressed',tab==='surge');const T={home:'수련',prac:'연습',mkt:'시장',watch:'관심',mine:'내 주식',lib:'규칙',paper:'가상 계좌',surge:'밥그릇'};const h=document.querySelector('h1');if(h)h.textContent=T[tab]||'주식 챔피언'}
+function setTabs(){$('tHome').setAttribute('aria-pressed',tab==='home');$('tLib').setAttribute('aria-pressed',tab==='lib');$('tPrac').setAttribute('aria-pressed',tab==='prac');$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt');$('tSurge').setAttribute('aria-pressed',tab==='surge');const T={home:'수련',prac:'연습',mkt:'시장',watch:'관심',mine:'내 주식',lib:'규칙',paper:'가상 계좌',surge:'밥그릇'};const h=document.querySelector('h1');if(h)h.textContent=T[tab]||'나는야 챔피언'}
 const logQ=(n,ok)=>{P.tot.n+=n;P.tot.ok+=ok;P.q=P.q||{};const d=today(),x=P.q[d]||(P.q[d]={n:0,ok:0});x.n+=n;x.ok+=ok};
 // 연습량 카드: 오늘 · 이번 주 · 7일 막대 · 주간 목표 · 익힘 현황
 function practiceCard(){
