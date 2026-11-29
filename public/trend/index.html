@@ -1512,6 +1512,7 @@ function rotCmd(L){const D=MKT&&MKT.ag&&MKT.ag.model?MKT.ag:null;if(!D||!L.lengt
   const old=x=>!x.d||(Date.now()-new Date(x.d))/864e5>=14;
   const W=L.filter(old).map(x=>({s:x.s,g:x.px/x.cost-1})).sort((a,b)=>a.g-b.g)[0];
   if(W&&W.g<=0.05)return row(`${nm(W.s)}(${pct(W.g)}) 팔고 → ${nm(X.s)} (A등급, 손절 $${X.stop})`,'갈아타','meh');
+  if(W&&W.g<=0.10)return row(`${nm(W.s)}(${pct(W.g)}) → ${nm(X.s)} (A등급)? 수익이 +5~10% 사이라 규칙으로 안 갈려`,'판단이 필요해','meh');
   return row(`가장 약한 종목도 ${W?pct(W.g):'산 지 2주 안'}`,'갈아타지 마, 들고 가','info')}
 async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).catch(()=>1350),COL=['#3182f6','#20c4b0','#ffb331','#8b6cf6','#f2698a','#5cc2ff','#9ec94a','#b0b8c1'];
   const L=PF.filter(x=>x.qty>0).map(x=>{const k=x.cur==='KRW'||/\.KS$|\.KQ$/.test(x.s)?1:fx;return{...x,krw:x.qty*x.px*k,tc:x.qty*x.cost*k}}).sort((a,b)=>b.krw-a.krw),T=L.reduce((a,x)=>a+x.krw,0),TC=L.reduce((a,x)=>a+x.tc,0);if(!T&&!PF.length)return null;
@@ -1588,7 +1589,12 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
     if(st&&st<h.cost){const r3=h.cost*(1+3*(1-st/h.cost));say.push(`다음: ${$(r3)}(+${pct(r3/h.cost-1).replace('+','')}) 넘으면 손절선을 평단 ${$(h.cost)}로 올림`)}
     else if(g<0.2)say.push(`다음: ${$(h.cost*1.2)}(+20%) 넘으면 손절선을 산 뒤 최고가 -20%로 따라 올림`)}
   if(MKV0&&MKV0.tone==='bad'&&/더 사기|보유/.test(a))say.push('시장 나쁨: 더 살 땐 평소 절반 크기');
-  return [el('p',{class:'diag',text:diag}),el('div',{class:'say'},say.map(t=>el('p',{text:t})))]}
+  if(!/팔기|절반/.test(a)){
+    if(c<m50&&n>=5&&n<7)say.push(`판단이 필요해: 50일선 아래로 내려왔고 템플릿 ${n}/7이야. 규칙은 손절선까지 들고 가는 거야. 더 강한 자리가 나오면 이 종목부터 바꿀지는 네가 정해.`);
+    if(c/m50-1>=0.25)say.push(`판단이 필요해: 50일선보다 ${pct(c/m50-1)} 위로 벌어졌어. 규칙은 클라이맥스 신호가 나올 때까지 들고 가는 거야. 일부를 미리 챙길지는 네가 정해. (15년 기록에선 미리 판 쪽이 덜 벌었어)`);
+    if(g>=0.2&&st&&st<h.cost)say.push(`판단이 필요해: 수익 ${pct(g)}인데 손절선이 아직 산 값 아래야. 본전으로 올릴지 정해.`);
+    if(MKV0&&MKV0.tone==='bad'&&g<0.05&&g>-0.05)say.push('판단이 필요해: 시장이 나쁜데 이 종목은 제자리야. 규칙은 들고 가지만, 현금을 늘릴지는 네가 정해.')}
+  return [el('p',{class:'diag',text:diag}),el('div',{class:'say'},say.map(t=>el('p',t.startsWith('판단이 필요해')?{cx:'w6',text:t}:{text:t})))]}
 function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ',''),t=r.out[0][0],m50=q.ma[0][q.look],C=[];
   const now=a.startsWith('손절선 올렸')?`손절선 $${h.stop}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?'지금 전량 팔아':a==='절반 팔기'?'절반 매도해':a==='일부 이익 실현'?(h.qty?Math.max(1,Math.round(h.qty/3))+'주 이익 실현해':'3분의 1 이익 실현해'):a==='시간 손절 고려'?'돈 묶어 두지 마, 교체 고려':a;
   C.push(['now','지금',now,t==='bad'?'bad':t==='ok'?'ok':'meh']);
