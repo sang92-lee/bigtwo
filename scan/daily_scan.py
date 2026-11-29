@@ -332,6 +332,24 @@ try:
         BRD['good'] = BRD['n'] >= BRD['q60']; BRD['bad'] = BRD['n'] <= BRD['q20']
     except Exception as e:
         print('breadth failed:', e)
+
+    # 팔로스루 데이 (미너비니·오닐): S&P가 고점에서 10%↑ 빠진 뒤, 반등 4일째부터 +1.25%↑ & 거래량 전날보다 많은 날
+    #  → 반등 저점을 깨거나 고점 2% 안으로 돌아올 때까지 '좋은 장'으로 본다
+    try:
+        sc_, sv_ = spy['Close'].values, spy['Volume'].values; hi_ = np.maximum.accumulate(sc_)
+        st_, low_, lk_, fl_, fd_ = 'none', None, None, None, None
+        for k_ in range(1, len(sc_)):
+            c_ = sc_[k_]
+            if st_ == 'none' and c_ < hi_[k_] * 0.9: st_, low_, lk_ = 'down', c_, k_
+            if st_ == 'down':
+                if c_ < low_: low_, lk_ = c_, k_
+                elif k_ - lk_ >= 3 and c_ >= sc_[k_ - 1] * 1.0125 and sv_[k_] > sv_[k_ - 1]: st_, fl_, fd_ = 'ftd', low_, str(spy.index[k_].date())
+            if st_ == 'ftd':
+                if c_ < fl_: st_, low_, lk_ = 'down', c_, k_
+                if c_ >= hi_[k_] * 0.98: st_ = 'none'
+        if BRD is not None: BRD['ftd'] = st_ == 'ftd'; BRD['ftd_d'] = fd_ if st_ == 'ftd' else None; BRD['dn'] = st_ == 'down'
+    except Exception as e:
+        print('ftd failed:', e)
     json.dump(dict(asof=out['asof'], brk=AB[:20], near=AN[:30], ppb=PB[:15], ppn=PN[:15], brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('A-grade', len(AB), len(AN))
 except Exception as e:
