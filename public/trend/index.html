@@ -1541,9 +1541,9 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).c
     el('span',{class:'chg '+(d>=0?'pos':'neg'),text:`${d>=0?'+':'-'}${Math.round(Math.abs(d)).toLocaleString()}원 (${pct(g)})`}),
     L.length?el('div',{class:'sbar'},L.map((x,i)=>el('i',{style:`width:${x.krw/T*100}%;background:${COL[i%COL.length]}`}))):null,
     L.length?el('div',{class:'sleg'},L.map((x,i)=>el('span',{},[el('i',{style:`background:${COL[i%COL.length]}`}),tx(`${KO[x.s]||x.s} ${Math.round(x.krw/T*100)}%`)]))):null,
-    MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 새로 한 종목 살 때, 손절되면 잃는 최대 금액`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:`$${Math.round((loadAcct().eq||0)*MKV0.rk).toLocaleString()} (${+(MKV0.rk*100).toFixed(2)}%)`})]),el('div',{class:'cmd'},[el('span',{text:'보유 종목 (미너비니 기준 최대 8종목)'}),el('b',{class:PF.filter(x=>x.qty>0).length>8?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / 8`})]),rotCmd(L),el('p',{class:'why m0',text:MKV0.act})]):null,
+    MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 새로 한 종목 살 때, 손절되면 잃는 최대 금액`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:`$${Math.round((loadAcct().eq||0)*MKV0.rk).toLocaleString()} (${+(MKV0.rk*100).toFixed(2)}%)`})]),el('div',{class:'cmd'},[el('span',{text:'보유 종목 (미너비니 기준 최대 8종목)'}),el('b',{class:PF.filter(x=>x.qty>0).length>8?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / 8`})]),rotCmd(L)]):null,
     L.length?ownBox:null,
-    el('span',{class:'sub',cx:'mt8',text:`달러 종목은 환율 ${Math.round(fx).toLocaleString()}원으로 계산했어요.`}),
+
     ...PF.filter(x=>!(x.qty>0)).map(x=>{const inp=el('input',{type:'number',min:'1',step:'1',class:'field',placeholder:'보유 수량 (주)','aria-label':x.s+' 수량'});
       return el('form',{class:'cols2 g8',onsubmit:e=>{e.preventDefault();const n=+inp.value;if(!(n>0))return;const M=loadMine(),h=M.find(y=>y.s===x.s);if(!h)return;h.qty=n;h.trades=h.trades||[[h.date||today(),'매수',n,h.cost,'처음 넣은 보유']];saveMine(M);mine($('view'))}},
         [el('span',{class:'t15',cx:'ac'},[el('b',{text:KO[x.s]||x.s}),tx(' 수량을 넣으면 합계에 들어가요')]),el('span'),inp,el('button',{class:'btn btn-s',type:'submit',text:'넣기'})])})])}
@@ -1598,7 +1598,7 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
   else{if(!st)say.push('할 일: 손절선부터 정하기');
     if(st&&st<h.cost){const r3=h.cost*(1+3*(1-st/h.cost));say.push(`다음: ${$(r3)}(+${pct(r3/h.cost-1).replace('+','')}) 넘으면 손절선을 평단 ${$(h.cost)}로 올림`)}
     else if(g<0.2)say.push(`다음: ${$(h.cost*1.2)}(+20%) 넘으면 손절선을 산 뒤 최고가 -20%로 따라 올림`)}
-  if(MKV0&&MKV0.tone==='bad'&&/더 사기|보유/.test(a))say.push('시장 나쁨: 더 살 땐 평소 절반 크기');
+
   if(!/팔기|절반/.test(a)){
     if(stage==='4단계 하락')say.push('판단이 필요해: 4단계 하락이에요. v2 규칙은 손절선까지 보유. 책은 4단계 종목은 들고 있지 않아요.');
     if(c<m50&&n>=5&&n<7)say.push(`판단이 필요해: 50일선 아래 · 템플릿 ${n}/7. 규칙은 보유. 더 강한 자리가 나오면 먼저 바꿀 후보예요.`);
@@ -1851,7 +1851,7 @@ async function watch(V){
   const STUDY=[['RS','SEPA 결과표: 이익 3분기 가속(+37→+42→+120%), 매출 +43%'],['EXPD','SEPA 결과표: 이익 3분기 가속, 매출 +42%'],['SN','SEPA 결과표: 이익 가속. 단, 이번 분기 이익률엔 관세 환급(일회성)이 섞임'],['CNK','SEPA 결과표: 이익 가속. 단, 연 매출은 제자리'],['ZIM','SEPA 결과표: 이익 급증. 단, 해운은 운임 따라 오르내림'],['U','이익 가속, 새 박스 만드는 중'],
     ['ANET','질적 성장: 매출 3년 +20~34%, 영업이익률 35→43%'],['META','질적 성장: 영업이익률 25→41%'],['HALO','질적 성장: 영업이익률 41→57%'],['FTNT','질적 성장: 영업이익률 22→31%'],['PLTR','질적 성장: 매출 가속(+17→+29→+56%), 이익률 -8→32%'],['SHOP','질적 성장: 매출 3년 +26~30%'],['HEI','질적 성장: 매출 3년 +16~34%'],['WT','질적 성장: 영업이익률 26→36%'],['ARGX','적자→흑자 전환, 매출 +52%']];
   const have=new Set(M.map(x=>x.s)),miss=STUDY.filter(([s])=>!have.has(s));
-  if(miss.length){const sd=el('details',{class:'card addbox'},[el('summary',{},[el('span',{text:'공부용 종목 (연습용)'}),el('span',{class:'cnt',text:String(miss.length)})]),el('div',{cx:'st8 mt10'},[
+  if(false&&miss.length){const sd=el('details',{class:'card addbox'},[el('summary',{},[el('span',{text:'공부용 종목 (연습용)'}),el('span',{class:'cnt',text:String(miss.length)})]),el('div',{cx:'st8 mt10'},[
     el('p',{class:'sub',cx:'m0',text:`11/27에 규칙으로 걸러본 결과표의 종목이에요 (SEPA 결과표 + 질적 성장).\n피벗·조임을 보는 연습용이에요.`}),
     el('button',{class:'btn',type:'button',text:`${miss.length}종목 한 번에 넣기`,onclick:()=>{const t=new Date().toISOString().slice(0,10);saveW(loadW().concat(miss.map(([s,why])=>({s,pivot:null,earn:null,why:'[공부용] '+why,added:t}))));watch(V)}})])]);
     TB.append(sd)}
@@ -1934,9 +1934,9 @@ async function mine(V){
         mid:el('span',{class:r.g>=0?'pos':'neg',text:pct(r.g)}),
         mini:(h.qty?`${h.qty}주`:'수량 없음')+(()=>{const a=r.out[0][1].replace('오늘 할 일: ','');return /^(보유|할 일)/.test(a)?'':' · '+a})(),
         detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),mmCmds(h,q,r,w,addQ),tradeForm(h,q,addQ,()=>mine(V)),
-          el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(()=>drawM())}},[el('summary',{text:'자세히 보기 (차트·이유·매매일지)'}),el('div',{cx:'st12 mt8'},[
+          el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(()=>drawM())}},[el('summary',{text:'차트 · 매매일지'}),el('div',{cx:'st12 mt8'},[
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),
-          h.qty?el('p',{class:'qv',cx:'m0',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),mmWhy(h,q,r,w,addQ),histBox(h.s),chkList(r.out.slice(1)),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h)),(h.trades||[]).length>1?el('button',{class:'linkbtn',type:'button',text:'마지막 기록 지우기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){undoTrade(h.s);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}):null]):null,
+          h.qty?el('p',{class:'qv',cx:'m0',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h)),(h.trades||[]).length>1?el('button',{class:'linkbtn',type:'button',text:'마지막 기록 지우기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){undoTrade(h.s);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}):null]):null,
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'손절선 바꾸기',onclick:()=>{f.s.value=h.s;f.cost.value=h.cost;f.stop.value=h.stop||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.stop.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveMine(loadMine().filter(x=>x.s!==h.s));mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
           null])])],
