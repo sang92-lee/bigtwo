@@ -29,15 +29,16 @@ try:
     U = sorted({r['symbol'].strip() for r in rows if num(r['marketCap']) >= 3e8 and num(r['lastsale']) >= 10
                 and re.fullmatch(r'[A-Z]{1,5}', r['symbol'].strip())})
     if len(U) > 1000: open(UFILE, 'w').write(' '.join(U))
+    RAWU = json.dumps({'data': {'rows': rows}})
 except Exception as e:
     print('universe fetch failed:', e)
-    U = open(UFILE).read().split()
+    U = open(UFILE).read().split(); RAWU = '{"data":{"rows":[]}}'
 print('universe', len(U))
 
-# 2) 가격 2년치 (나눠서 받기)
+# 2) 가격 3년치 (모델이 3년치로 15년 백테스트와 같은 판단을 냄) (나눠서 받기)
 def dl(tickers):
     for k in range(3):
-        try: return yf.download(tickers, period='2y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
+        try: return yf.download(tickers, period='3y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
         except Exception as e: print('download retry', e); time.sleep(5)
     return None
 frames = {}
@@ -387,6 +388,30 @@ try:
     print('A-grade', len(AB), len(AN))
 except Exception as e:
     print('A-grade failed:', e)
+
+# 6-4) 모델 그대로 (15년 백테스트 연 23% 엔진 = scan/model_bt.py). 오늘의 A등급·시장 판단·관심 기준을 모델이 낸다
+try:
+    import model_today, sec_q
+    t0 = time.time(); SQ = sec_q.fetch(list(frames)); print('sec', len(SQ), '%.0fs' % (time.time() - t0))
+    MO, MG = model_today.run(frames, spy, RAWU, SQ)
+    k_ = MG['NI'] - 1; cols_ = MG['cols']; last_ = lambda X: (X.values if hasattr(X, 'values') else X)[k_]
+    v_ = last_(MG['V']) / last_(MG['v50']); C_ = last_(MG['C']); PV_ = last_(MG['piv']); RS_ = np.nan_to_num(last_(MG['RSR']))
+    def rw(j, kind, x=None):
+        x = x or {}; pr = x.get('pr', [])
+        return dict(s=cols_[j], g=x.get('grade', 'A' if RS_[j] >= 90 and bool(last_(MG['vcp'])[j]) else 'B'), rs=int(RS_[j]), px=round(float(C_[j]), 2),
+                    piv=round(float(PV_[j]), 2), stop=x.get('stop', round(float(np.nanmin(MG['LV'][k_-9:k_+1, j]) * 0.99), 2)), sure=x.get('sure', False),
+                    vol=round(float(v_[j]), 1), dist=round(float(C_[j] / PV_[j] - 1), 3), pr=pr, why=' · '.join([x.get('grade', '') + '등급'] + pr) if x else '', ind=(SI.get(cols_[j]) or [''])[0])
+    ci_ = {c: j for j, c in enumerate(cols_)}
+    brk_ = [rw(ci_[x['s']], 'brk', x) for x in MO['picks']]
+    setup_ = np.nan_to_num(last_(MG['tt'])).astype(bool) & (RS_ >= 70) & (np.nan_to_num(last_(MG['depth']), nan=9) <= 0.35)
+    nr_ = setup_ & (np.nan_to_num(last_(MG['tight']), nan=9) <= 0.12) & (C_ >= PV_ * 0.97) & (C_ <= PV_)
+    near_ = sorted([rw(j, 'near') for j in np.where(nr_)[0] if cols_[j] not in {x['s'] for x in brk_}], key=lambda x: (x['g'], -x['rs']))
+    for x in near_: x['why'] = x['g'] + '등급 후보 · 피벗 돌파 기다림'
+    json.dump(dict(asof=MO['asof'], model=1, mk=dict(ok=MO['ok'], bad=MO['bad']), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, near=near_[:30], ppb=[], ppn=[],
+                   watch=sorted(cols_[j] for j in np.where(setup_)[0]), brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('model', MO['asof'], 'ok', MO['ok'], 'bad', MO['bad'], 'picks', len(brk_), 'near', len(near_), 'watch', int(setup_.sum()))
+except Exception as e:
+    import traceback; traceback.print_exc(); print('model failed:', e)
 
 # 7) 종목별 날짜 기록 (trend/hist.json): 스캔 후보 + 해기 목록(관심·내 주식) 종목의 하루 상태
 HP = os.path.join(HERE, '..', 'public', 'trend', 'hist.json')
