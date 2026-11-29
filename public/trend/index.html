@@ -1383,7 +1383,10 @@ async function paper(V){
 /* ================= my real holdings: check them against the book's rules (signals, not orders) ================= */
 const MKEY='tt-mine';
 const loadMine=()=>{try{return JSON.parse(localStorage.getItem(MKEY)||'[]')}catch(e){return[]}};
-const saveMine=m=>{try{localStorage.setItem(MKEY,JSON.stringify(m))}catch(e){}syncPush()};
+const saveMine=m=>{try{localStorage.setItem(MKEY,JSON.stringify(m))}catch(e){}syncPush();pushStops(m)};
+// 손절선 알림(안드로이드 앱): 보유 종목 손절선을 앱에 넘겨 장중에 30분마다 확인
+function pushStops(m){try{const N=window.TrendNative;if(N&&N.setStops)N.setStops(JSON.stringify((m||loadMine()).filter(h=>h.stop&&(+h.qty>0||!h.qty)).map(h=>({s:h.s,stop:+h.stop,name:KO[h.s]||h.s}))))}catch(e){}}
+setTimeout(()=>pushStops(),3000);
 // 다 판 종목은 '지난 매매'로 옮겨 기록을 남긴다(자동 복기)
 const CKEY='tt-closed',loadClosed=()=>{try{return JSON.parse(localStorage.getItem(CKEY)||'[]')}catch(e){return[]}},saveClosed=c=>{try{localStorage.setItem(CKEY,JSON.stringify(c))}catch(e){}syncPush()};
 const md=d=>(d||'').slice(5).replace('-','/');
@@ -1427,6 +1430,25 @@ function reviewSection(){const R=loadRev();if(!R.length)return null;
       el('div',{class:'rowd'},[note,el('p',{class:'sub',cx:'m0',text:`${r.moved.slice(5).replace('-','/')}에 옮김${r.px?` · 그때 ${$m(r.px)} (${pct(g0)})`:''}`}),back])]);
     box.append(d);quote(r.s).then(q=>{now.textContent='지금 '+pct(q.price/r.cost-1);now.className='chip '+(q.price>=r.cost?'ok':'bad')}).catch(()=>{})});
   return grp('복기 노트',R.length,'미너비니 방식 전에 산 종목이에요. 판단에서 빠지고 기록만 남아요.',[box])}
+// 실전 성적표: 한 달 실전을 v2 백테스트(승률 35%, 이기면 +42%, 지면 -9%, 1회 +9%)와 나란히
+function realCard(PF){const C=loadClosed(),fx=FXV||1350,usd=x=>/\.K[SQ]$/.test(x.s)||x.cur==='KRW'?1/fx:1;
+  const W=C.filter(c=>c.ret>0),Ls=C.filter(c=>c.ret<=0),avg=a=>a.length?a.reduce((x,c)=>x+c.ret,0)/a.length:null;
+  const win=C.length?W.length/C.length:null,aw=avg(W),al=avg(Ls),ex=C.length?C.reduce((x,c)=>x+c.ret,0)/C.length:null;
+  const real=C.reduce((x,c)=>x+(c.pnl||0)*usd(c),0),open=(PF||[]).filter(x=>x.qty>0).reduce((x,h)=>x+(h.px-h.cost)*h.qty*usd(h),0);
+  const kept=C.filter(c=>c.ret<=0),keptOk=kept.filter(c=>c.ret>-0.105).length;
+  const start=(()=>{const d=[...C.map(c=>c.start),...loadMine().map(h=>(h.trades&&h.trades[0]&&h.trades[0][0])||h.date)].filter(Boolean).sort()[0];return d?d.slice(5).replace('-','/'):null})();
+  const A=loadAcct(),base=A.eq||0,tot=real+open;
+  const row=(k,me,bt,good)=>el('div',{class:'cmd'},[el('span',{},[tx(k),el('small',{text:'백테스트 '+bt})]),el('b',{class:me==null?'':good?'ok':'bad',text:me==null?'–':me})]);
+  const usd$=v=>(v>=0?'+$':'-$')+Math.round(Math.abs(v)).toLocaleString();
+  const top=el('div',{class:'mitop'},[el('div',{},[el('span',{class:'lab',text:'실전 손익 (실현 + 평가)'}),el('div',{class:'minum'},[el('b',{class:tot>=0?'pos':'neg',text:usd$(tot)}),base?el('span',{text:' · 계좌의 '+pct(tot/base)}):null])]),
+    el('div',{class:'miside'},[el('span',{class:'lab',text:'다 판 매매'}),el('b',{text:C.length+'번'}),el('span',{class:'sub',text:start?start+'부터':''})])]);
+  return grp('실전 성적표',null,C.length?null:'아직 다 판 매매가 없어요. 팔면 매도로 기록해야 여기에 쌓여요.',[el('div',{class:'card micard'},[top,el('div',{class:'mm'},[
+    row('승률',win==null?null:pct(win).replace('+',''),'35%',win!=null&&win>=0.3),
+    row('이긴 거래 평균',aw==null?null:pct(aw),'+42%',aw!=null&&aw>=0.2),
+    row('진 거래 평균',al==null?null:pct(al),'-9%',al!=null&&al>=-0.1),
+    row('1회 평균',ex==null?null:pct(ex),'+9%',ex!=null&&ex>0),
+    row('손절 지킴 (손실 -10% 안)',kept.length?`${keptOk}/${kept.length}`:null,'전부',kept.length&&keptOk===kept.length),
+    el('div',{class:'cmd'},[el('span',{},[tx('실현 손익'),el('small',{text:'평가 손익 '+usd$(open)})]),el('b',{class:real>=0?'pos':'neg',text:usd$(real)})])])])])}
 // 지난 매매: 결과 요약 + 종목별 타임라인 (자동 복기)
 function closedSection(){const C=loadClosed();if(!C.length)return null;
   const W=C.filter(c=>c.ret>0),Ls=C.filter(c=>c.ret<=0),avg=a=>a.length?a.reduce((x,c)=>x+c.ret,0)/a.length:0;
@@ -1960,7 +1982,7 @@ async function mine(V){
     catch(e){let px=null;try{const d=await (await fetch('/api/chart?s='+encodeURIComponent(h.s))).json();px=d.price;PF.push({s:h.s,qty:+h.qty||0,px:d.price,cost:h.cost,cur:d.cur})}catch(_){}return{s:h.s,group:'위험',ord:3,chip:el('span',{class:'chip',text:px?'점검 불가':'못 불러옴'}),mini:px?`${h.qty?h.qty+'주 · ':''}평단 ${h.cost.toLocaleString()} · 현재가 ${px.toLocaleString()} · 상장 1년 안 돼 규칙 점검 불가`:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}}}))).sort((a,b)=>(b.v||0)-(a.v||0)||a.s.localeCompare(b.s));
   {const fix=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);for(let t;t=w.nextNode();)if(t.nodeValue.includes('$'))t.nodeValue=t.nodeValue.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v.replace(/,/g,'')).toLocaleString()+'원')};items.forEach(it=>{if(!it.krw)return;const d=it.detail;it.detail=()=>{const a=[].concat(d());a.forEach(x=>x&&x.nodeType===1&&fix(x));return a};it.mini=it.mini.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v).toLocaleString()+'원')})}
   load.replaceWith(compactList('mine',items,['전체']));
-  {const pc=await pfCard(PF).catch(()=>null);if(pc&&tab==='mine'){const g0=LB.closest('.grp');g0.parentNode.insertBefore(pc,g0)}}
+  {const pc=await pfCard(PF).catch(()=>null);if(pc&&tab==='mine'){const g0=LB.closest('.grp');g0.parentNode.insertBefore(pc,g0);try{g0.parentNode.insertBefore(realCard(PF),g0)}catch(e){}}}
 }
 
 /* ================= Minervini tools: position size, my numbers, market health ================= */
