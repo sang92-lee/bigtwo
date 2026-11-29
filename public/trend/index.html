@@ -455,7 +455,9 @@ function buildSession(){
   const extra=ADV.filter(d=>!newDrills.includes('d:'+d)&&!due.includes('d:'+d)).sort(()=>Math.random()-0.5).slice(0,3).map(d=>'d:'+d);
   const wk=weakKinds();if(wk){const k=wk.k.filter(x=>!(P.skipBasic&&BASIC.includes(x)));if(k.length)extra.unshift('d:'+rnd(k))}
   const a=[...due.filter(x=>!(P.skipBasic&&BASIC.includes(x.slice(2)))).slice(0,10),...newRules],b=[...newDrills,...extra],mix=[];while(a.length||b.length){if(a.length)mix.push(a.shift());if(a.length)mix.push(a.shift());if(b.length)mix.push(b.shift())}
-  return [...mix.slice(0,15),(P.trades.length+(P.replays||[]).length)%2?'replay':'trade'];
+  const seen=new Set(),out=[];for(const x of mix){if(seen.has(x))continue;seen.add(x);out.push(x)}
+  for(let i=1;i<out.length;i++)if(out[i]===out[i-1]||(out[i].startsWith('d:')&&out[i-1].startsWith('d:')&&out[i]===out[i-1])){const j=out.findIndex((y,k)=>k>i&&y!==out[i]);if(j>0)[out[i],out[j]]=[out[j],out[i]]}
+  return [...out.slice(0,10),(P.trades.length+(P.replays||[]).length)%2?'replay':'trade'];
 }
 
 /* ================= chart ================= */
@@ -827,7 +829,16 @@ function drill(V,kind,asRule){
     follow:['샀는데 엿새가 지났어요. 이 주식, 힘이 있어 보여요?','산 뒤 6일 성적표, 몇 점일까?'],
     conscount:['상자 안에서 크게 출렁인 건 몇 번?','바닥을 다지면서 몇 번 크게 흔들렸을까?'],
     accum:['바닥에서 큰손은 사 모았을까, 팔고 있었을까?','바닥 구간 거래량, 어느 쪽 힘이 더 셌을까?'],
-    compare:['둘 중 하나만 살 수 있다면?','책대로라면 오늘 어느 쪽을 고를까?']};
+    compare:['둘 중 하나만 살 수 있다면?','책대로라면 오늘 어느 쪽을 고를까?','돈이 한 종목치밖에 없어요. 어디에 넣을까?','미너비니가 고를 차트는 A일까 B일까?'],
+    tappivot:['돌파를 확인할 문턱을 차트에서 눌러 봐요.','이 박스의 천장, 어디쯤일까? 눌러 봐요.','거래량과 함께 넘어야 할 가격을 찍어 봐요.'],
+    sellext:['꽤 많이 올랐어요. 지금 할 일은?','수익이 커졌어요. 미너비니라면 지금?','이 급등, 들고 갈까 일부 챙길까?'],
+    ma50brk:['50일선 근처에서 무슨 일이 있었을까?','수익 중인데 50일선 쪽이 수상해요. 어떻게 할까?','이 하락, 그냥 흔들림일까 팔 신호일까?'],
+    warn:['산 뒤 흐름에 경고가 보일까?','샀는데 뭔가 찜찜해요. 어떤 신호일까?','산 뒤 며칠, 건강한 출발일까?'],
+    full:['처음 보는 차트예요. 순서대로 판단해 봐요.','이 종목, 처음부터 끝까지 미너비니처럼 봐요.','시기 → 조건 → 모양 → 자리, 하나씩 밟아 봐요.'],
+    stop:['이 자리에서 산다면 손절선은 어디?','틀렸다고 인정할 가격을 정해 봐요.','얼마나 떨어지면 팔까?'],
+    size:['손절폭이 이만큼이면 몇 주 살까?','틀려도 계좌 2.5%만 잃으려면 몇 주?','이 자리, 얼마나 크게 살까?'],
+    ev:['이 손절폭이면 얼마는 벌어야 할까?','손익비로 따지면 살 만한 자리일까?','잃을 만큼의 몇 배를 노려야 할까?'],
+    cut:['손절선에 닿았어요. 지금 할 일은?','뉴스는 좋은데 손절선이 깨졌어요. 어떻게 할까?','손절선 아래로 내려왔어요. 기다려 볼까?']};
   if(QV[kind]&&!asRule)Qd.text=rnd([Qd.text,...QV[kind]]);
   if(Qd.cls==='one'&&!['which','conscount'].includes(kind))Qd.opts=Qd.opts.slice().sort(()=>Math.random()-0.5);
   const right=Qd.right||(v=>v===Qd.ansv);
