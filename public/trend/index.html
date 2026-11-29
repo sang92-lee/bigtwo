@@ -1520,7 +1520,7 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).c
     el('span',{class:'chg '+(d>=0?'pos':'neg'),text:`${d>=0?'+':'-'}${Math.round(Math.abs(d)).toLocaleString()}원 (${pct(g)})`}),
     L.length?el('div',{class:'sbar'},L.map((x,i)=>el('i',{style:`width:${x.krw/T*100}%;background:${COL[i%COL.length]}`}))):null,
     L.length?el('div',{class:'sleg'},L.map((x,i)=>el('span',{},[el('i',{style:`background:${COL[i%COL.length]}`}),tx(`${KO[x.s]||x.s} ${Math.round(x.krw/T*100)}%`)]))):null,
-    MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 미너비니 기준 주식 비중`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:MKV0.exp})]),el('div',{class:'cmd'},[el('span',{text:'보유 종목 (엔진 기준 최대 6종목)'}),el('b',{class:PF.filter(x=>x.qty>0).length>6?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / 6`})]),el('p',{class:'why m0',text:MKV0.act})]):null,
+    MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 미너비니 기준 주식 비중`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:MKV0.exp})]),el('div',{class:'cmd'},[el('span',{text:'보유 종목 (미너비니 기준 최대 8종목)'}),el('b',{class:PF.filter(x=>x.qty>0).length>8?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / 8`})]),el('p',{class:'why m0',text:MKV0.act})]):null,
     L.length?ownBox:null,
     el('span',{class:'sub',cx:'mt8',text:`달러 종목은 환율 ${Math.round(fx).toLocaleString()}원으로 계산했어요.`}),
     ...PF.filter(x=>!(x.qty>0)).map(x=>{const inp=el('input',{type:'number',min:'1',step:'1',class:'field',placeholder:'보유 수량 (주)','aria-label':x.s+' 수량'});
@@ -1568,13 +1568,13 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
   // 종목마다 그 종목 숫자로 말한다 (같은 격언 반복 금지)
   const say=[],$=v=>(/\.K[SQ]$/.test(h.s)?Math.round(v).toLocaleString()+'원':'$'+(+v).toFixed(2)),g=c/h.cost-1,st=h.stop,keep=st?st/h.cost-1:null,I=indOf(h.s);
   if(/무너졌/.test(r.out[0][2])){const lo10=Math.min(...B.slice(L-9,L+1).map(b=>b[2]));say.push(`고점 ${$(hi)}에서 ${pct(off)}, 템플릿 ${n}/7이야. `+(m50/c-1>0.15?`50일선 ${$(m50)}은 너무 멀어서 반등을 기다릴 자리가 아니야. 최근 저점 ${$(lo10)}이 깨지면 그날 바로 정리해.`:`반등해서 50일선 ${$(m50)} 근처에 오면 거기서 정리해.`))}
-  else if(a==='팔기')say.push(`손절선 ${$(st)} 아래로 마감했어. 지금 손실 ${pct(g)}에서 끊으면 다음 종목으로 되찾을 수 있어.`);
-  else if(/절반/.test(a))say.push(`산 지 얼마 안 돼서 경고가 겹쳤어. 절반 팔면 손절에 걸려도 잃는 돈이 반으로 줄어.`);
+  else if(a==='팔기')say.push(`손절선 ${$(st)}에 닿았어. 지금 ${pct(g)}에서 끊으면 다음 종목으로 되찾을 수 있어.`);
+  else if(/절반/.test(a))say.push(`과열 클라이맥스야. 절반 팔아 이익을 챙기고, 나머지는 손절선을 지키며 들고 가.`);
   else if(/추매|더 사기/.test(a))say.push(`첫 매수가 ${pct(g)} 수익 중이라 더 실을 자격이 있어. 추가분은 새 박스 바닥 아래에서 바로 끊어.`);
-  else if(/손절선/.test(a)&&keep!=null)say.push(keep>=0?`수익 ${pct(g)} 중 ${pct(keep)}는 이제 확보야. ${$(st)} 아래로 마감하는 날 끝내.`:`손절선을 ${$(st)}로 올려서 최대 손실이 ${pct(keep)}로 줄었어.`);
+  else if(/손절선/.test(a)&&keep!=null)say.push(keep>=0?`수익 ${pct(g)} 중 ${pct(keep)}는 이제 확보야. ${$(st)}에 닿는 순간 끝내.`:`손절선을 ${$(st)}로 올려서 최대 손실이 ${pct(keep)}로 줄었어.`);
   else if(n===7)say.push(`고점까지 ${pct(off)}. 신고가를 넘고 다시 쉬면서 새 박스가 생길 때가 다음 할 일이야.`);
   else say.push(`템플릿 ${n}/7로 추세가 덜 갖춰졌어. ${st?`${$(st)} 위에 있는 동안만`:'손절선을 정하고 그 위에서만'} 들고 있어.`);
-  if(old)say.push(`평단(${$(h.cost)})은 잊어. 오늘 ${$(c)}에 새로 산다면? `+(n===7?'템플릿 7/7이니 들고 있어도 돼.':`템플릿 ${n}/7이면 새로 안 사. 그럼 들고 있을 이유도 약해.`));
+  if(old)say.push(`평단(${$(h.cost)})은 잊어. 오늘 ${$(c)}에 새로 산다면? `+(n===7?'템플릿 7/7이니 들고 있어도 돼.':`템플릿 ${n}/7이라 새로 사진 않아. 그래도 미너비니 규칙은 손절선에 닿기 전엔 들고 가.`));
   if(I&&!I.top)say.push(`업종(${I.i})이 ${I.gn}개 중 ${I.gr}위라 약해. 큰 상승은 주도 업종에서 나와.`);
   if(MKV0&&MKV0.tone==='bad'&&!/팔기|정리/.test(a)&&!/무너졌/.test(r.out[0][2]))say.push(`시장 날씨가 나쁨이라 추매하더라도 평소 절반만.`);
   return [el('p',{class:'diag',text:diag}),el('div',{class:'say'},say.map(t=>el('p',{text:'“'+t+'”'})))]}
@@ -1587,7 +1587,7 @@ function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ','')
       C.push(['',`$${(h.cost*1.05).toFixed(2)} 넘어가면`,'더 사지 마','meh'])}}}
   if(w&&w.pivot&&addQ&&!a.startsWith('더 사기')&&t!=='bad')C.push(['',`새 피벗 $${w.pivot.toFixed(2)} 생겼어. 거래량 평소 1.4배↑로 넘기면`,`${addQ}주 추매해`,'ok']);
   if(w&&w.pivot&&a.startsWith('더 사기'))C.push(['',`$${(w.pivot*1.05).toFixed(2)} 넘어가면`,'쫓아 사지 마','meh']);
-  if(h.stop&&a!=='팔기')C.push(['',`종가가 $${h.stop} 아래로 떨어지면`,'전량 매도해','bad']);
+  if(h.stop&&a!=='팔기')C.push(['',`장중에 $${h.stop}에 닿으면 (스톱 주문 걸어 둬)`,'전량 매도해','bad']);
   
   return el('div',{class:'mm'},[el('span',{class:'t13 w6',text:'마크 미너비니 한마디'}),...C.map(([c,k,v,tn])=>el('div',{class:'cmd '+c},[el('span',{text:k}),el('b',{class:tn,text:v})])),...mmTalk(h,q,r,a)])}
 function mmWhy(h,q,r,w,addQ){const L=r.out[0][2].split('\n'),why=L.filter(t=>!t.startsWith('팔 때')&&!t.startsWith('더 사기')),m50=q.ma[0][q.look],S=[];
