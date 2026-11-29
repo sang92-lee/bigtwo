@@ -1782,7 +1782,7 @@ async function todayTab(){
   V.append(grp('더 보기',null,null,[el('div',{class:'rows'},[lrow('단련장 (수련·연습·규칙)',home)])]));
   let M=null;try{M=await loadMkt()}catch(e){}
   if(tab!=='today')return;
-  if(M){const v=MKV0=mktVerdict(M),b=mb.querySelector('.hv b'),sit=M.ag&&M.ag.mk&&M.ag.mk.sit,mi=M.ag&&M.ag.mi;b.textContent=v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=[mi?`미너비니 지수 ${mi.now} (3달 평균 ${mi.avg})`:'',sit||''].filter(Boolean).join(' · ')}else mb.remove();
+  if(M){const v=MKV0=mktVerdict(M),b=mb.querySelector('.hv b'),sit=M.ag&&M.ag.mk&&M.ag.mk.sit,mi=M.ag&&M.ag.mi;b.textContent=v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=(sit?`지금 상황: ${sit}. `:'')+v.act}else mb.remove();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
   if(D){const dt=D.asof.slice(5).replace('-','/'),Wn=(D.near||[]).filter(x=>have.has(x.s));
     buy.append(grp('오늘 사는 자리',D.brk.length,`${dt} 종가 · 미너비니 규칙 ${D.ver||''}`,[D.brk.length?el('div',{class:'rows'},D.brk.map(x=>agRow(D,have,x,'brk'))):el('div',{class:'card sub',text:'오늘은 사는 자리가 없어요. 기다리는 것도 매매예요.'})]));
@@ -2044,7 +2044,7 @@ async function market(V){
   const hv=hcard({tag:'div',ic:'mkt',col:'var(--orange)',name:'오늘 시장 날씨',when:`${M.asof.slice(5).replace('-','/')} 종가`,val:v.word,note:v.act,
     kids:[v.why.length?el('details',{class:'addbox more mt2'},[el('summary',{text:`이유 ${v.why.length}개 보기`}),el('div',{class:'ilist'},v.why.map(w=>el('div',{class:'ili',cx:'linkbtn-s'},[el('span',{text:w})])))]):el('div',{class:'hn',text:'지수·체력·분산일 모두 괜찮아요.'}),
       null]});
-  hv.querySelector('.hv b').style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';{const mc=miCard(M);if(mc)V.append(mc)}V.append(hv);
+  hv.querySelector('.hv b').style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';V.append(hv);
   // 2) 지수 (주식 앱처럼 줄마다 이름 + 오른쪽 색 숫자)
   V.append(el('div',{class:'card'},[el('h2',{text:'지수'}),el('div',{class:'ilist',cx:'m0'},Object.entries(M.idx).map(([sym,x])=>el('div',{class:'ili',cx:'ac'},[
     el('div',{cx:'st2'},[el('b',{cx:'w6 ink',text:x.name}),el('span',{class:'sub',cx:'t13',text:[x.a50?'50일선 위':'50일선 아래',x.a200?'200일선 위':'200일선 아래',x.up50?'50일선 오름':'50일선 내림',`분산일 ${x.dd}`].join(' · ')})]),
