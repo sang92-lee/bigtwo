@@ -265,6 +265,46 @@ try:
 except Exception as e:
     print('industry rank failed:', e)
 
+# 6-3) 오늘의 A등급 (trend/agrade.json): 검증한 매수 조건 + A등급(RS 90+VCP 또는 주도 업종 상위 20% 안 1~2등)
+#      brk = 오늘 돌파(사는 자리), near = 피벗까지 3% 안(미리 관심에)
+try:
+    try: SI
+    except NameError: SI = {}
+    gn = max([v[2] for v in SI.values()] or [1])
+    AB, AN = [], []
+    for s_, d_ in frames.items():
+        try:
+            H, Lw, C, V = d_['High'].values, d_['Low'].values, d_['Close'].values, d_['Volume'].values
+            L = len(C) - 1; c = C[L]; cs = pd.Series(C)
+            m50, m150, m200 = [cs.rolling(n).mean().values for n in (50, 150, 200)]
+            if not (c > m150[L] and c > m200[L] and m150[L] > m200[L] and m200[L] > m200[L - 21] and m50[L] > m150[L] and m50[L] > m200[L]
+                    and c > m50[L] and c >= 1.3 * Lw[L - 251:].min() and c >= 0.75 * H[L - 251:].max()): continue
+            rr = RSR.get(s_, 0)
+            if rr < 70: continue
+            v50 = V[L - 50:L].mean(); piv = H[L - 30:L].max()
+            depth = 1 - Lw[L - 59:L + 1].min() / H[L - 59:L + 1].max()
+            tight = 1 - Lw[L - 10:L].min() / H[L - 10:L].max()
+            if depth > 0.35 or tight > 0.12: continue
+            rg = lambda a, b: H[L - b:L - a].max() / Lw[L - b:L - a].min() - 1
+            r1, r2, r3 = rg(40, 60), rg(20, 40), rg(1, 20)
+            vcp = r3 < r2 < r1 and r3 <= 0.15
+            si = SI.get(s_); top = bool(si and si[1] <= max(1, round(si[2] * 0.2))); lead = bool(si and si[3] <= 2)
+            if not ((rr >= 90 and vcp) or (top and lead)): continue
+            stop = max(Lw[L - 9:L + 1].min() * 0.99, c * 0.92)
+            row = dict(s=s_, rs=int(rr), px=round(float(c), 2), piv=round(float(piv), 2), stop=round(float(stop), 2),
+                       why=('RS ' + str(int(rr)) + ' + VCP') if (rr >= 90 and vcp) else '주도 업종 1~2등', ind=si[0] if si else '')
+            if c > piv and C[L - 1] <= piv and V[L] >= 1.4 * v50 and c <= piv * 1.05:
+                row['vol'] = round(float(V[L] / v50), 2); AB.append(row)
+            elif piv * 0.97 <= c <= piv:
+                row['dist'] = round(float(c / piv - 1), 3); AN.append(row)
+        except Exception:
+            pass
+    AB.sort(key=lambda x: -x['rs']); AN.sort(key=lambda x: x['dist'], reverse=True)
+    json.dump(dict(asof=out['asof'], brk=AB[:20], near=AN[:30]), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('A-grade', len(AB), len(AN))
+except Exception as e:
+    print('A-grade failed:', e)
+
 # 7) 종목별 날짜 기록 (trend/hist.json): 스캔 후보 + 해기 목록(관심·내 주식) 종목의 하루 상태
 HP = os.path.join(HERE, '..', 'public', 'trend', 'hist.json')
 def chart_eval(s, d):

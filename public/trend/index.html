@@ -1470,13 +1470,15 @@ function wCmds(r){const P=r.pivot?'$'+r.pivot.toFixed(2):null,B5=r.pivot?'$'+(r.
   const now={'필수 다 맞음':bear?['조건은 맞지만 시장이 나빠, 0.5%만 걸어','meh']:['지금 사','ok'],'발표 대기':['발표 끝나고 사','meh'],'돌파 뒤 경고':['새로 사지 마','bad'],'돌파 확인 필요':['아직 사지 마','meh'],'피벗 코앞':['아직 사지 마','meh'],'기다림':['아직 사지 마','meh'],'늦음':['쫓아 사지 마','bad'],'조건 깨짐':['관심에서 빼','bad']}[r.st]||['기다려','meh'];
   const miss=r.must.filter(m=>m[0]!=='ok').map(m=>m[1].replace(/^\d+\.\s*/,''));
   if(r.st==='돌파 확인 필요')now[0]='돌파는 했어, 아직 사지 마';
-  const GD=mmGrade(r);C.push(['now','지금',now[0],now[1]]);
+  const GD=mmGrade(r);if(GD.g==='C'&&['필수 다 맞음','발표 대기'].includes(r.st)){now[0]='C등급이라 사지 마';now[1]='meh'}
+  const nHeld=loadMine().filter(x=>+x.qty>0||!x.qty).length;if(GD.g!=='C'&&r.st==='필수 다 맞음'&&nHeld>=6){now[0]='자리 없음 (6종목 꽉 참)';now[1]='meh'}
+  C.push(['now','지금',now[0],now[1]]);
   if(!['조건 깨짐','늦음'].includes(r.st))C.push(['',`엔진 등급 (${GD.txt} · 과거 거래당 ${GD.bt})`,GD.g+'등급',GD.g==='A'?'ok':GD.g==='B'?'info':'meh']);
   if(r.st==='돌파 확인 필요'){C.push(['',`피벗 ${P}는 이미 넘었어 (${r.dist>=0?'+':''}${pp(r.dist)})`,'돌파 ✓','ok']);C.push(['',`빠진 것: ${miss.join(', ')}`,'그래서 대기','meh']);C.push(['','다시 박스를 만들고 거래량 실려 넘는 날','사','ok'])}
   else if(P&&!['필수 다 맞음','늦음','조건 깨짐','돌파 뒤 경고'].includes(r.st))C.push(['',`${P} 돌파 (거래량 평소 1.4배↑)`,'사','ok']);
   if(B5&&r.st!=='조건 깨짐')C.push(['',`${B5} 넘어가면`,'쫓아 사지 마','meh']);
   if(S&&r.st!=='조건 깨짐')C.push(['','사면 손절선',S,'bad']);
-  if(r.pivot&&r.stop&&r.pivot>r.stop&&!['조건 깨짐','늦음'].includes(r.st)){const A=loadAcct(),rk=Math.min(A.risk||0.0125,(MKV0&&MKV0.rk)||0.0125)*GD.k,buy=Math.max(r.pivot,0),sh=Math.floor(A.eq*rk/(buy-r.stop));if(sh>0)C.push(['',`살 수량 (계좌 $${Math.round(A.eq).toLocaleString()}의 ${(rk*100).toFixed(2).replace(/\.?0+$/,'')}% 위험)`,`${sh}주`,'info'])}
+  if(GD.g!=='C'&&r.pivot&&r.stop&&r.pivot>r.stop&&!['조건 깨짐','늦음'].includes(r.st)){const A=loadAcct(),rk=((MKV0&&MKV0.rk)||0.0125)*GD.k,buy=Math.max(r.pivot,0),sh=Math.floor(A.eq*rk/(buy-r.stop));if(sh>0)C.push(['',`살 수량 (계좌 $${Math.round(A.eq).toLocaleString()}의 ${(rk*100).toFixed(2).replace(/\.?0+$/,'')}% 위험)`,`${sh}주`,'info'])}
   return el('div',{class:'mm'},[el('span',{class:'t13 w6',text:'마크 미너비니 한마디'}),...C.map(([c,k,v,tn])=>el('div',{class:'cmd '+c},[el('span',{text:k}),el('b',{class:tn,text:v})])),el('p',{class:'why m0',text:r.word})])}
 async function pfCard(PF){const fx=await quote('KRW=X').then(q=>q.price).catch(()=>1350),COL=['#3182f6','#20c4b0','#ffb331','#8b6cf6','#f2698a','#5cc2ff','#9ec94a','#b0b8c1'];
   const L=PF.filter(x=>x.qty>0).map(x=>{const k=x.cur==='KRW'||/\.KS$|\.KQ$/.test(x.s)?1:fx;return{...x,krw:x.qty*x.px*k,tc:x.qty*x.cost*k}}).sort((a,b)=>b.krw-a.krw),T=L.reduce((a,x)=>a+x.krw,0),TC=L.reduce((a,x)=>a+x.tc,0);if(!T&&!PF.length)return null;
@@ -1489,7 +1491,7 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>q.price).catch((
     el('span',{class:'chg '+(d>=0?'pos':'neg'),text:`${d>=0?'+':'-'}${Math.round(Math.abs(d)).toLocaleString()}원 (${pct(g)})`}),
     L.length?el('div',{class:'sbar'},L.map((x,i)=>el('i',{style:`width:${x.krw/T*100}%;background:${COL[i%COL.length]}`}))):null,
     L.length?el('div',{class:'sleg'},L.map((x,i)=>el('span',{},[el('i',{style:`background:${COL[i%COL.length]}`}),tx(`${KO[x.s]||x.s} ${Math.round(x.krw/T*100)}%`)]))):null,
-    MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 미너비니 기준 주식 비중`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:MKV0.exp})]),el('p',{class:'why m0',text:MKV0.act})]):null,
+    MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 미너비니 기준 주식 비중`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:MKV0.exp})]),el('div',{class:'cmd'},[el('span',{text:'보유 종목 (엔진 기준 최대 6종목)'}),el('b',{class:PF.filter(x=>x.qty>0).length>6?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / 6`})]),el('p',{class:'why m0',text:MKV0.act})]):null,
     el('span',{class:'sub',cx:'mt8',text:`달러 종목은 환율 ${Math.round(fx).toLocaleString()}원으로 계산했어요.`}),
     ...PF.filter(x=>!(x.qty>0)).map(x=>{const inp=el('input',{type:'number',min:'1',step:'1',class:'field',placeholder:'보유 수량 (주)','aria-label':x.s+' 수량'});
       return el('form',{class:'cols2 g8',onsubmit:e=>{e.preventDefault();const n=+inp.value;if(!(n>0))return;const M=loadMine(),h=M.find(y=>y.s===x.s);if(!h)return;h.qty=n;h.trades=h.trades||[[h.date||today(),'매수',n,h.cost,'처음 넣은 보유']];saveMine(M);mine($('view'))}},
@@ -1683,6 +1685,14 @@ const loadSum=()=>{try{return JSON.parse(localStorage.getItem(WSUM)||'{}')}catch
 const saveSum=o=>{try{localStorage.setItem(WSUM,JSON.stringify(o))}catch(e){}};
 let WDEP=null;const wDeps=()=>WDEP||(WDEP=Promise.all([quote('SPY').catch(()=>null),loadFund2(),loadHist()]));
 const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 다 맞음','돌파 뒤 경고':'늦음·깨짐','돌파 확인 필요':'돌파·코앞','피벗 코앞':'돌파·코앞','기다림':'기다림','늦음':'늦음·깨짐','조건 깨짐':'늦음·깨짐'};
+async function agradeCard(V){let D;try{D=await (await fetch('agrade.json?d='+new Date().toISOString().slice(0,13))).json()}catch(e){return null}
+  if(!D||(!D.brk.length&&!D.near.length))return grp('오늘의 A등급',0,null,[el('div',{class:'card sub',text:'오늘은 미국 전체에서 A등급 자리가 없어요. 엔진은 기다리라고 해요.'})]);
+  const have=new Set(loadW().map(x=>x.s)),row=(x,kind)=>el('div',{class:'pen'},[el('b',{text:(KO[x.s]?KO[x.s]+' ':'')+x.s}),
+    have.has(x.s)?el('em',{class:'sub',text:'관심에 있음'}):el('button',{class:'linkbtn',type:'button',text:'＋ 관심',onclick:e=>{const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[오늘의 A등급 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));e.currentTarget.replaceWith(el('em',{class:'sub',text:'넣었어요'}))}}),
+    el('small',{text:`${x.why} · ${kind==='brk'?`돌파 거래량 ${x.vol}배`:`피벗 $${x.piv}까지 ${pp(-x.dist)}`} · 손절 $${x.stop}`+(x.ind?` · ${x.ind}`:'')})]);
+  return grp('오늘의 A등급',D.brk.length+D.near.length,`${D.asof.slice(5).replace('-','/')} 종가 · 미국 약 2,800종목 중 엔진 A등급 조건`,[el('div',{class:'card',cx:'st8'},[
+    D.brk.length?el('div',{class:'pacct',text:`오늘 돌파 (사는 자리) ${D.brk.length}`}):null,...D.brk.map(x=>row(x,'brk')),
+    D.near.length?el('div',{class:'pacct',text:`피벗 코앞 (미리 관심에) ${D.near.length}`}):null,...D.near.slice(0,10).map(x=>row(x,'near'))])])}
 async function watch(V){
   if(!MKV0)loadMkt().then(M=>{MKV0=mktVerdict(M)}).catch(()=>{});
   rtMark('watch');
@@ -1699,6 +1709,7 @@ async function watch(V){
       const old=loadW().find(x=>x.s===s);const M2=loadW().filter(x=>x.s!==s);
       M2.push({s,pivot:f.pivot.value?+f.pivot.value:null,earn:f.earn.value||null,why:f.why.value.trim()||old?.why||'',added:old?.added||new Date().toISOString().slice(0,10)});saveW(M2);(LSTATE.watch||(LSTATE.watch={g:'전체',q:''})).open=s;watch(V)}},
     [f.s,symInput(f.s),f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (비우면 자동으로 찾아요)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg])]);
+  {const ph=el('div');V.append(ph);agradeCard(V).then(c=>c?ph.replaceWith(c):ph.remove()).catch(()=>ph.remove())}
   const LB=el('div',{cx:'st8'});V.append(grp('관심 목록',M.length,null,[LB]));
   if(!M.length)LB.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요. 아래 "오늘의 스캔"이나 "종목 직접 넣기"로 담아요.'}));
   const [TG,TB]=toolBox('종목 찾기·넣기');V.append(TG);
@@ -1871,7 +1882,7 @@ function mktVerdict(M){
   if(M.vix&&M.vix.last>=30){sc-=1;why.push(`VIX ${M.vix.last}로 공포 구간이에요`)}
   const [tone,word,act]=sc>=5?['ok','좋음','돌파가 잘 먹히는 편이에요. 조건 맞는 자리에 정상 비중.']:sc>=2?['meh','조심','돌파가 자주 실패할 수 있어요. 비중은 작게(1.25%), 가장 확실한 자리만.']:['bad','나쁨','책 방식이면 현금을 늘리고 기다리는 때예요. 다음 대장주를 관심 목록에 모아둬요.'];
   // 미너비니 엔진 ① 시장 국면: 좋을 땐 크게, 나쁠 땐 현금. 비중과 1회 위험을 국면에 맞춘다.
-  const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=tone==='ok'?0.0125:tone==='meh'?0.01:0.005;
+  const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=tone==='ok'?0.0156:tone==='meh'?0.0125:0.0063; // 계좌 시뮬레이션으로 정함
   return{sc,tone,word,act,why,exp,rk}
 }
 const bar=(v,max)=>{const w=Math.min(50,Math.abs(v)/max*50);return el('span',{cx:'meter'},[el('span',{cx:'meter-mid'}),el('span',{style:`position:absolute;top:0;bottom:0;border-radius:5px;${v>=0?`left:50%;width:${w}%;background:var(--rise)`:`right:50%;width:${w}%;background:var(--fall)`}`})])};
