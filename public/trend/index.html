@@ -1716,10 +1716,10 @@ async function watch(V){
   if(!M.every(h=>loadSum()[h.s+'|'+(h.pivot||'')+'|'+(h.earn||'')]))try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'관심 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
   // 지난 점검 결과(요약)를 저장해두고 바로 보여준다. 30분 지났을 때만 뒤에서 새로 점검.
   const SUM0=loadSum(),key=h=>h.s+'|'+(h.pivot||'')+'|'+(h.earn||''),now=Date.now();
-  const haveSum=M.every(h=>SUM0[key(h)]),fresh=haveSum&&M.every(h=>now-SUM0[key(h)].t<30*60e3);
-  const mkItem=(h,sm)=>({s:h.s,group:WGROUP[sm.st]||'늦음·깨짐',ord:WORDER[sm.st]??9,chip:el('span',{class:'chip '+sm.tone,text:sm.st}),
-    mid:el('span',{class:'chip '+(sm.okM===7?'ok':sm.okM>=5?'meh':'bad'),cx:'js',text:`필수 ${sm.okM}/7`}),
-    mini:`${sm.dist<0?'피벗까지 '+pp(-sm.dist):'피벗 위 '+pp(sm.dist)} · $${sm.price.toFixed(2)}`,
+  const haveSum=M.every(h=>SUM0[key(h)]&&SUM0[key(h)].g),fresh=haveSum&&M.every(h=>now-SUM0[key(h)].t<30*60e3);
+  const mkItem=(h,sm)=>({s:h.s,group:(sm.g||'C')+'등급',ord:(['조건 깨짐','늦음'].includes(sm.st)?100:0)+'ABC'.indexOf(sm.g||'C')*10+(WORDER[sm.st]??9),chip:el('span',{class:'chip '+(sm.g==='A'?'ok':sm.g==='B'?'':'meh'),text:(sm.g||'C')+'등급'}),
+    mid:el('span',{class:'chip',cx:'js',text:sm.st}),
+    mini:`${sm.gt?sm.gt+' · ':''}필수 ${sm.okM}/7 · ${sm.dist<0?'피벗까지 '+pp(-sm.dist):'피벗 위 '+pp(sm.dist)} · $${sm.price.toFixed(2)}`,
     detail:()=>{const box=el('div',{cx:'st10'},[el('div',{class:'sub',text:'차트 불러오는 중…'})]);
       (async()=>{try{const [spy,F]=await wDeps();const q=await quote(h.s),r=watchCheck(h,q,spy,F),id='cvW'+h.s.replace(/[^A-Z0-9]/g,''),w={...q,cons:r.cons,pivot:r.pivot};
         const drawW=()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop,...(r.cons.length?{pivotFrom:r.cons[r.cons.length-1][0]}:{})});
@@ -1731,8 +1731,8 @@ async function watch(V){
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'피벗·발표일 수정',onclick:()=>{f.s.value=h.s;f.pivot.value=h.pivot||'';f.earn.value=h.earn||'';f.why.value=h.why||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.pivot.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveW(loadW().filter(x=>x.s!==h.s));watch(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})])])])])}catch(e){box.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요'}))}})();
       return[box]},draw:()=>{}});
-  const render=()=>{const S2=loadSum();return compactList('watch',M.map(h=>S2[key(h)]?mkItem(h,S2[key(h)]):{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s)),['전체','필수 다 맞음','돌파·코앞','기다림','늦음·깨짐'])};
-  const refresh=async()=>{const [spy,F]=await wDeps(),S2=loadSum();await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F);S2[key(h)]={t:Date.now(),st:r.st,tone:r.tone,okM:r.okM,okB:r.okB,nB:r.nB,dist:r.dist,price:q.price,date:q.date}}catch(e){}}));saveSum(S2)};
+  const render=()=>{const S2=loadSum();return compactList('watch',M.map(h=>S2[key(h)]?mkItem(h,S2[key(h)]):{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s)),['전체','A등급','B등급','C등급'])};
+  const refresh=async()=>{const [spy,F]=await wDeps(),S2=loadSum();await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F);const G=mmGrade(r);S2[key(h)]={t:Date.now(),g:G.g,gt:G.txt,st:r.st,tone:r.tone,okM:r.okM,okB:r.okB,nB:r.nB,dist:r.dist,price:q.price,date:q.date}}catch(e){}}));saveSum(S2)};
   if(haveSum){let listEl=render();LB.append(listEl);
     if(!fresh){const note=el('div',{class:'sub',text:'새 가격으로 다시 점검하는 중…'});LB.insertBefore(note,listEl);refresh().then(()=>{note.remove();if(tab==='watch'&&listEl.isConnected){const n2=render();listEl.replaceWith(n2)}})}}
   else{const load=el('div',{class:'sub',text:`${M.length}종목 처음 점검하는 중…`});LB.append(load);await refresh();load.replaceWith(render())}
