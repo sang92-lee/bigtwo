@@ -1501,12 +1501,19 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).c
   let a0=-Math.PI/2;const R=56,c=66,arcs=L.map((x,i)=>{const a1=a0+2*Math.PI*x.krw/T,big=a1-a0>Math.PI?1:0,p=`M${c+R*Math.cos(a0)} ${c+R*Math.sin(a0)}A${R} ${R} 0 ${big} 1 ${c+R*Math.cos(a1-0.0001)} ${c+R*Math.sin(a1-0.0001)}`;a0=a1;return`<path d="${p}" fill="none" stroke="${COL[i%COL.length]}" stroke-width="20"/>`}).join('');
   const svg=el('div',{});svg.innerHTML=`<svg viewBox="0 0 132 132" role="img" aria-label="포트폴리오 구성">${arcs}<text x="66" y="62" text-anchor="middle" font-size="11" fill="var(--muted)">총 평가</text><text x="66" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${won(T)}</text></svg>`;
   const g=TC?T/TC-1:0,d=T-TC;
+  const BL=loadBal();BL.won=T;BL.fx=fx;saveBal(BL);
+  const cashI=el('input',{type:'number',step:'10000',class:'field',placeholder:'현금 (원)','aria-label':'현금 원',value:BL.cash?String(BL.cash):''}),loanI=el('input',{type:'number',step:'10000',class:'field',placeholder:'빌린 돈 (원)','aria-label':'빌린 돈 원',value:BL.loan?String(BL.loan):''});
+  const own=el('b',{class:'info'}),showOwn=()=>{const b=loadBal(),o=ownWon(b);own.textContent=`${won(o)}원 ($${Math.round(o/fx).toLocaleString()})`};showOwn();
+  const ownBox=el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:'엔진이 쓰는 내 돈 (평가 + 현금 − 빌린 돈)'}),own]),
+    el('form',{class:'cols2 g8',onsubmit:e=>{e.preventDefault();const b=loadBal();b.cash=+cashI.value||0;b.loan=+loanI.value||0;saveBal(b);const A=loadAcct();if(A.manual){A.manual=0;saveAcct({eq:A.eq,risk:A.risk,manual:0})}showOwn()}},[cashI,loanI,el('span'),el('button',{class:'btn btn-s',type:'submit',text:'저장'})]),
+    el('p',{class:'why m0',text:'살 수량은 이 금액 기준으로 계산해요. 빌린 돈을 빼야 손절 때 내 돈의 2%만 잃어요.'})]);
   return el('div',{class:'card tsum'},[
     el('span',{class:'lab',text:'내 주식 평가금액'}),el('b',{class:'big',text:Math.round(T).toLocaleString()+'원'}),
     el('span',{class:'chg '+(d>=0?'pos':'neg'),text:`${d>=0?'+':'-'}${Math.round(Math.abs(d)).toLocaleString()}원 (${pct(g)})`}),
     L.length?el('div',{class:'sbar'},L.map((x,i)=>el('i',{style:`width:${x.krw/T*100}%;background:${COL[i%COL.length]}`}))):null,
     L.length?el('div',{class:'sleg'},L.map((x,i)=>el('span',{},[el('i',{style:`background:${COL[i%COL.length]}`}),tx(`${KO[x.s]||x.s} ${Math.round(x.krw/T*100)}%`)]))):null,
     MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 미너비니 기준 주식 비중`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:MKV0.exp})]),el('div',{class:'cmd'},[el('span',{text:'보유 종목 (엔진 기준 최대 6종목)'}),el('b',{class:PF.filter(x=>x.qty>0).length>6?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / 6`})]),el('p',{class:'why m0',text:MKV0.act})]):null,
+    L.length?ownBox:null,
     el('span',{class:'sub',cx:'mt8',text:`달러 종목은 환율 ${Math.round(fx).toLocaleString()}원으로 계산했어요.`}),
     ...PF.filter(x=>!(x.qty>0)).map(x=>{const inp=el('input',{type:'number',min:'1',step:'1',class:'field',placeholder:'보유 수량 (주)','aria-label':x.s+' 수량'});
       return el('form',{class:'cols2 g8',onsubmit:e=>{e.preventDefault();const n=+inp.value;if(!(n>0))return;const M=loadMine(),h=M.find(y=>y.s===x.s);if(!h)return;h.qty=n;h.trades=h.trades||[[h.date||today(),'매수',n,h.cost,'처음 넣은 보유']];saveMine(M);mine($('view'))}},
@@ -1837,7 +1844,10 @@ async function mine(V){
 
 /* ================= Minervini tools: position size, my numbers, market health ================= */
 const AKEY='tt-acct';
-const loadAcct=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'null')||{eq:10000,risk:0.02}}catch(e){return{eq:10000,risk:0.02}}};
+const BALK='tt-bal',loadBal=()=>{try{return JSON.parse(localStorage.getItem(BALK)||'{}')}catch(e){return{}}},saveBal=b=>{try{localStorage.setItem(BALK,JSON.stringify(b))}catch(e){}};
+const ownWon=b=>(b.won||0)+(b.cash||0)-(b.loan||0);
+const loadAcct=()=>{let A=null;try{A=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}A=A||{eq:10000,risk:0.02};const b=loadBal();
+  if(!A.manual&&b.won>0&&b.fx&&ownWon(b)>0){A.eq=Math.round(ownWon(b)/b.fx);A.auto=1}return A};
 const saveAcct=a=>{try{localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}};
 // 포지션 크기: 손절에 걸려도 계좌의 1.25~2.5%만 잃게
 function sizeCalc(entry,stop){
@@ -1846,16 +1856,19 @@ function sizeCalc(entry,stop){
   const en=el('input',{type:'number',step:'0.01',value:entry.toFixed(2),'aria-label':'살 가격',class:'field'});
   const st=el('input',{type:'number',step:'0.01',value:stop.toFixed(2),'aria-label':'손절 가격',class:'field'});
   const rk=el('div',{class:'fbar',role:'group','aria-label':'한 번에 잃어도 되는 비율'});const res=el('div',{class:'why',cx:'pre'});
-  const calc=()=>{const E=+eq.value,P=+en.value,S=+st.value,R=A.risk;saveAcct({eq:E,risk:R});
+  const calc=()=>{const E=+eq.value,P=+en.value,S=+st.value,R=A.risk;saveAcct({eq:E,risk:R,manual:A.manual||0});
     rk.replaceChildren(...[[0.01,'나쁜 장'],[0.02,'보통'],[0.025,'좋은 장'],[0.035,'파워 플레이']].map(([v,t])=>el('button',{type:'button','aria-pressed':String(R===v),onclick:()=>{A.risk=v;calc()}},[tx(`${t} ${v*100}%`)])));
     if(!(E>0&&P>0&&S>0&&S<P)){res.textContent='계좌 금액, 살 가격, 손절 가격(살 가격보다 낮게)을 넣어주세요.';return}
     const per=P-S,lose=E*R,sh=Math.floor(lose/per),cap=Math.floor(E*0.25/P),use=Math.min(sh,cap),w=use*P/E;
     res.textContent=`손절폭 ${pp(per/P)} · 틀리면 잃는 돈 최대 $${Math.round(lose).toLocaleString()} (계좌의 ${R*100}%)\n→ ${sh}주까지 살 수 있어요.`+
       (sh>cap?`\n다만 한 종목에 계좌의 25%를 넘기지 않는 게 책 방식이라 ${cap}주(약 $${Math.round(cap*P).toLocaleString()})가 상한이에요.`:`\n금액은 약 $${Math.round(sh*P).toLocaleString()}, 계좌의 ${pp(sh*P/E)}예요.`)+
       (per/P>0.1?'\n⚠ 손절폭이 10%를 넘어요. 박스가 더 조여지길 기다리는 게 책 방식이에요.':'')+(use<1?'\n⚠ 계좌에 비해 손절폭이 넓어 1주도 못 사요.':'')};
+  eq.addEventListener('input',()=>{A.manual=1;A.auto=0;lab.replaceChildren(tx('내 계좌 금액 ($) · 직접 넣음 '),autoB)});
+  const autoB=el('button',{type:'button',class:'linkbtn',text:'내 주식 잔고로',onclick:()=>{A.manual=0;saveAcct({eq:A.eq,risk:A.risk,manual:0});const n=loadAcct();A.eq=n.eq;A.auto=n.auto;eq.value=String(n.eq);lab.replaceChildren(tx(n.auto?'내 돈 ($) · 내 주식 잔고에서 자동':'내 계좌 금액 ($)'));calc()}});
+  const lab=el('label',{class:'sub'},A.auto?[tx('내 돈 ($) · 내 주식 잔고에서 자동')]:A.manual?[tx('내 계좌 금액 ($) · 직접 넣음 '),autoB]:[tx('내 계좌 금액 ($)')]);
   [eq,en,st].forEach(i=>i.addEventListener('input',calc));
   box.append(el('b',{text:'몇 주 살까 · 포지션 크기 계산기'}),el('p',{class:'sub',cx:'m0',text:'한 번 틀려도 계좌의 2%만 잃게 주식 수를 정해요. 시장이 좋으면 2.5%, 나쁘면 1%. 좋은 장의 파워 플레이만 3.5%(한 종목 최대 50%). 내 돈 기준으로 넣어요(빌린 돈 빼고).'}),
-    el('label',{class:'sub',text:'내 계좌 금액 ($)'}),eq,el('div',{class:'row',cx:'g8'},[el('label',{class:'sub',cx:'st4 f1'},[tx('살 가격 ($)'),en]),el('label',{class:'sub',cx:'st4 f1'},[tx('손절 가격 ($)'),st])]),rk,res);
+    lab,eq,el('div',{class:'row',cx:'g8'},[el('label',{class:'sub',cx:'st4 f1'},[tx('살 가격 ($)'),en]),el('label',{class:'sub',cx:'st4 f1'},[tx('손절 가격 ($)'),st])]),rk,res);
   calc();return box;
 }
 // 내 숫자: 승률·손익비·기대값, 그리고 점진적 노출(비중을 늘릴 때인가 줄일 때인가)
