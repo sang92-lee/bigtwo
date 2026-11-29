@@ -1,3 +1,4 @@
+MODEL_VERSION = 'v1'   # 버전 기록: scan/MODEL.md
 import io, contextlib
 _g = io.StringIO()
 with contextlib.redirect_stdout(_g):

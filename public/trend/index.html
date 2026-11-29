@@ -1751,7 +1751,7 @@ async function agradeCard(V){const D=await loadAG();if(!D)return null;D.ppb=D.pp
   const have=new Set(loadW().map(x=>x.s)),row=(x,kind)=>el('div',{class:'pen'},[el('b',{text:(KO[x.s]?KO[x.s]+' ':'')+x.s}),
     have.has(x.s)?el('em',{class:'sub',text:'관심에 있음'}):el('button',{class:'linkbtn',type:'button',text:'＋ 관심',onclick:e=>{const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[오늘의 A등급 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));e.currentTarget.replaceWith(el('em',{class:'sub',text:'넣었어요'}))}}),
     el('small',{text:`${x.why} · ${kind==='brk'?`돌파 거래량 ${x.vol}배`:`피벗 $${x.piv}까지 ${pp(-x.dist)}`} · 손절 $${x.stop}`+(x.ind?` · ${x.ind}`:'')})]);
-  return grp(D.model?'오늘 미너비니가 고른 종목':'오늘의 A등급',D.brk.length+D.near.length+D.ppb.length+D.ppn.length,`${D.asof.slice(5).replace('-','/')} 종가 · ${D.model?'15년 백테스트한 미너비니 규칙 그대로':'미국 약 2,800종목 중 엔진 A등급 조건'}`,[el('div',{class:'card',cx:'st8'},[
+  return grp(D.model?'오늘 미너비니가 고른 종목':'오늘의 A등급',D.brk.length+D.near.length+D.ppb.length+D.ppn.length,`${D.asof.slice(5).replace('-','/')} 종가 · ${D.model?`15년 백테스트한 미너비니 규칙 ${D.ver||'v1'}`:'미국 약 2,800종목 중 엔진 A등급 조건'}`,[el('div',{class:'card',cx:'st8'},[
     D.ppb.length?el('div',{class:'pacct',text:`파워 플레이 돌파 (크게 사는 자리) ${D.ppb.length}`}):null,...D.ppb.map(x=>row(x,'brk')),
     D.ppn.length?el('div',{class:'pacct',text:`파워 플레이 깃발 (돌파 대기) ${D.ppn.length}`}):null,...D.ppn.map(x=>row(x,'near')),
     D.brk.length?el('div',{class:'pacct',text:`${D.model?'미너비니가 사는 자리':'오늘 돌파 (사는 자리)'} ${D.brk.length}`}):null,...D.brk.map(x=>row(x,'brk')),

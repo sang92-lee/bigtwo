@@ -46,4 +46,4 @@ def run(D, spy, raw, Q, log=None):
         picks.append(dict(s=cols[j], grade='A' if LAST['GA'][j] else 'B', px=round(e, 2), stop=round(stop, 2), sure=sure,
                           rs=int(round(float(np.nan_to_num(g['RSR'].values[k, j])))), pr=[nm for nm, M in PR.items() if M[k, j]]))
     picks.sort(key=lambda x: (x['grade'], -x['rs']))
-    return dict(asof=str(g['idx'][-1].date()), ok=LAST['OK'], bad=LAST['BAD'], risk=g['B3']['risk'], maxpos=g['B3']['mp'], picks=picks), g
+    return dict(ver=g.get('MODEL_VERSION', '?'), asof=str(g['idx'][-1].date()), ok=LAST['OK'], bad=LAST['BAD'], risk=g['B3']['risk'], maxpos=g['B3']['mp'], picks=picks), g

@@ -407,7 +407,7 @@ try:
     nr_ = setup_ & (np.nan_to_num(last_(MG['tight']), nan=9) <= 0.12) & (C_ >= PV_ * 0.97) & (C_ <= PV_)
     near_ = sorted([rw(j, 'near') for j in np.where(nr_)[0] if cols_[j] not in {x['s'] for x in brk_}], key=lambda x: (x['g'], -x['rs']))
     for x in near_: x['why'] = x['g'] + '등급 후보 · 피벗 돌파 기다림'
-    json.dump(dict(asof=MO['asof'], model=1, mk=dict(ok=MO['ok'], bad=MO['bad']), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, near=near_[:30], ppb=[], ppn=[],
+    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mk=dict(ok=MO['ok'], bad=MO['bad']), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, near=near_[:30], ppb=[], ppn=[],
                    watch=sorted(cols_[j] for j in np.where(setup_)[0]), brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('model', MO['asof'], 'ok', MO['ok'], 'bad', MO['bad'], 'picks', len(brk_), 'near', len(near_), 'watch', int(setup_.sum()))
 except Exception as e:
