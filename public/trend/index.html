@@ -1702,6 +1702,12 @@ function watchCheck(h,q,spy,F){
   else{st='기다림';tone='meh'}
   if(st==='필수 다 맞음'&&ed!=null&&ed>=0&&ed<=14){st='발표 대기';tone='meh'}
   if((st==='필수 다 맞음'||st==='돌파 확인 필요')&&warnN>=2){st='돌파 뒤 경고';tone='bad'}
+  // 미너비니(15년 백테스트 규칙) 판단이 있으면 그걸 따름: 사는 날은 거래량 터진 돌파 날 하루뿐
+  let mw=null;{const D=MKT&&MKT.ag&&MKT.ag.model?MKT.ag:null;if(D){const b=D.brk.find(x=>x.s===h.s),nr=D.near.find(x=>x.s===h.s);
+    if(b){st='필수 다 맞음';tone='ok';mw=`사요. 미너비니가 사는 자리예요 (${b.why}). 손절은 $${b.stop}.`}
+    else if(nr){st='피벗 코앞';tone='meh';mw=`아직 안 사요. 피벗 $${nr.piv}를 거래량 평소 1.4배 이상으로 넘는 날 사요. 손절은 $${nr.stop}.`}
+    else if((D.watch||[]).includes(h.s)){if(dist>0.05){st='늦음';tone='bad'}else{st='기다림';tone='meh';mw=dist>=0?'안 사요. 피벗은 넘었지만 거래량이 터진 돌파 날이 아니었어요. 다음 박스를 기다려요.':'안 사요. 박스가 더 조여지고 피벗에 가까워질 때까지 기다려요.'}}
+    else{st='조건 깨짐';tone='bad';mw='관심에서 빼요. 미너비니 후보(추세 템플릿 + RS 70 + 박스 35% 안)에서 벗어났어요.'}}}
   const $p=v=>v!=null?'$'+(+v).toFixed(2):'?',P=$p(pivot),S=$p(stop),B5=$p(pivot*1.05),sw=pivot&&stop?pp(1-stop/pivot):'?';
   const word={
     '필수 다 맞음':`사요. ${P}~${B5} 안에서 사고, 손절은 ${S}(-${sw}). 수량은 위 "살 수량"대로(시장이 나쁠수록 작게).`,
@@ -1712,7 +1718,7 @@ function watchCheck(h,q,spy,F){
     '늦음':`쫓아 사지 않아요. 피벗 ${P}에서 ${pp(dist)} 올라 5%를 넘었어요. 새 박스가 생기면 다시 봐요.`,
     '조건 깨짐':`관심에서 빼요. 추세 템플릿이 ${n}/7로 무너졌어요.`,
     '발표 대기':`발표(${ed}일 뒤)가 지나고 사요. 지금 사면 발표 하루에 손절선이 뚫릴 수 있어요.`}[st];
-  return{must,bonus,okM,okB,nB:cntB.length,st,tone,word,pivot,stop,cons:C,dist,rr:RR,vcp:C.length>=2&&shrink&&!!last&&last[2]<=0.15,s:h.s}
+  return{must,bonus,okM,okB,nB:cntB.length,st,tone,word:mw||word,pivot,stop,cons:C,dist,rr:RR,vcp:C.length>=2&&shrink&&!!last&&last[2]<=0.15,s:h.s}
 }
 // 미너비니 엔진 등급 (2021~2026 미국 2,700종목 검증, 2010~2026 15년 계좌로 다시 확인, 매도는 엔진 2 규칙)
 // A: RS 90 + VCP(거래당 +5.6%) 또는 주도 업종 상위 20% 안 1~2등(+5.0%) · B: RS 90 또는 주도 업종(+3.8~4.3%) · C: 기본 조건만(+3.3%)
@@ -1748,7 +1754,7 @@ async function watch(V){
   rtMark('watch');
   tab='watch';setTabs();header();const M=loadW();if(Date.now()-(watch.pt||0)>120e3){watch.pt=Date.now();syncPull().then(c=>{if(c&&tab==='watch')watch(V)})}V.replaceChildren();
   {const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view'))});V.append(mb);
-   loadMkt().then(M=>{const v=mktVerdict(M),b=mb.querySelector('.hv b');b.textContent=v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=v.act;if(modelPrune(M.ag).length&&tab==='watch')watch(V)}).catch(()=>mb.remove())}
+   loadMkt().then(M=>{const v=mktVerdict(M),b=mb.querySelector('.hv b');b.textContent=v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=v.act;if((modelPrune(M.ag).length||!watch.mk)&&tab==='watch'){watch.mk=1;watch(V)}watch.mk=1}).catch(()=>mb.remove())}
   const f={s:el('input',{type:'text',placeholder:'종목 이름이나 티커 (예: 아리스타, ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
     earn:el('input',{type:'date','aria-label':'다음 실적 발표일'}),why:el('input',{type:'text',placeholder:'왜 관심 있나 (예: 매출 3년 +30%, 템플릿 6/7)','aria-label':'메모'})};
   Object.values(f).forEach(i=>i.classList.add('field'));
