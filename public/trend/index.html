@@ -563,7 +563,7 @@ function home(){
   const dn=Math.floor(Date.now()/864e5),rate=P.tot.n?Math.round(P.tot.ok/P.tot.n*100):null,trades=(P.trades.length+(P.replays||[]).length)%2?'실전 리플레이':'매매 한 판';
   const seen=k=>r[k]?'봤어요':'';
   {const go=(t,d,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:t})]),el('span',{class:'mini',text:d})]),el('span',{class:'chev','aria-hidden':'true'})])]);
-   V.append(el('div',{class:'rows'},[go('연습','차트 읽기·판단 연습을 골라서 풀어요',prac),go('규칙','미너비니 규칙 53개 · 익힌 것 표시',lib),go('가상 계좌','조건이 맞을 때만 사는 연습',()=>{tab='paper';setTabs();paper($('view'))})]))}
+   V.append(el('div',{class:'rows'},[go('연습','차트 읽기·판단 연습을 골라서 풀어요',prac),go('규칙','미너비니 규칙 53개 · 익힌 것 표시',lib),go('가상 계좌','조건이 맞을 때만 사는 연습',()=>{tab='paper';setTabs();paper($('view'))}),go('내 사용 기록','어떤 화면을 얼마나 쓰는지 · 이 기기에만 저장',usage)]))}
   V.append(el('h2',{class:'sechead',text:'오늘'}));
   V.append(hcard({tag:'div',ic:'train',col:'var(--brand)',name:'수련',when:doneToday?'했어요':'10분',val:String(dueN+newN),unit:'문제',note:doneToday?'오늘 수련 끝이에요. 더 해도 돼요.':`복습 ${dueN} · 새로 ${newN} · 끝에 ${trades}`,
     kids:[el('button',{class:'btn',type:'button',text:doneToday?'한 번 더 하기':'수련 시작하기',onclick:start})]}));
@@ -2406,6 +2406,25 @@ async function surge(V){
   const [HG,HB]=toolBox('공부');V.append(HG);HB.append(el('details',{class:'addbox'},[el('summary',{},[el('span',{text:'이미 터진 밥그릇 해부'}),el('span',{class:'cnt',text:String(ALL.length)})]),sc,kinds,el('p',{class:'sub',cx:'mt8',text:`최근 3개월 크게 오른 상위 ${Object.values(D.kinds||{}).reduce((a,b)=>a+b,0)}개를 유형별로 나눈 숫자예요. 교과서형이 "규칙으로 잡을 수 있던 상승"이에요. 초록 점선 = 40일 고점을 처음 넘은 날(출발).`}),lst]));
 }
 
+// 사용 기록: 어떤 화면을 얼마나 쓰는지 이 기기 안에만 남긴다(밖으로 안 보냄). 편의성 개선용
+const ULK='tt-ulog';
+function ulog(e,d){if(window.__DEMO)return;try{const a=JSON.parse(localStorage.getItem(ULK)||'[]');a.push([Date.now(),e,String(d||'')]);if(a.length>4000)a.splice(0,a.length-4000);localStorage.setItem(ULK,JSON.stringify(a))}catch(_){}}
+document.addEventListener('click',ev=>{const t=ev.target&&ev.target.closest&&ev.target.closest('button.tdo,button.rowi,button.btn,summary');if(!t)return;
+  const k=t.classList.contains('tdo')?'todo':t.classList.contains('rowi')?'row':t.tagName==='SUMMARY'?'fold':'btn',tk=t.querySelector&&t.querySelector('.tk,.tx b');
+  ulog(k,tab+':'+(tk?tk.textContent:(t.textContent||'')).trim().slice(0,28))},true);
+function ulogSummary(days){let a=[];try{a=JSON.parse(localStorage.getItem(ULK)||'[]')}catch(_){}const from=Date.now()-days*864e5;a=a.filter(x=>x[0]>=from);
+  const cnt=(arr,f)=>{const m={};arr.forEach(x=>{const k=f(x);if(k!=null)m[k]=(m[k]||0)+1});return Object.entries(m).sort((p,q)=>q[1]-p[1])},TN={today:'오늘',home:'단련장',prac:'연습',lib:'규칙',paper:'가상 계좌',mkt:'시장',watch:'관심',mine:'내 주식',surge:'밥그릇'};
+  const dayset=new Set(a.map(x=>new Date(x[0]).toISOString().slice(0,10))),tabs=cnt(a.filter(x=>x[1]==='tab'),x=>TN[x[2]]||x[2]);
+  const hr=h=>h>=21||h<4?'밤(21~04시)':h<10?'아침(04~10시)':h<17?'낮(10~17시)':'저녁(17~21시)',when=cnt(a.filter(x=>x[1]==='open'||x[1]==='tab'),x=>hr(new Date(x[0]).getHours()));
+  const rows=cnt(a.filter(x=>x[1]==='row'),x=>x[2]).slice(0,8),btns=cnt(a.filter(x=>x[1]==='btn'),x=>x[2]).slice(0,8),folds=cnt(a.filter(x=>x[1]==='fold'),x=>x[2]).slice(0,6),todo=a.filter(x=>x[1]==='todo').length,opens=a.filter(x=>x[1]==='open').length;
+  return{n:a.length,days:dayset.size,opens,tabs,when,rows,btns,folds,todo}}
+function usage(){tab='lib';setTabs();header();const V=$('view');V.replaceChildren(backStudy());
+  const S=ulogSummary(14),L=(t,arr)=>grp(t,arr.length,null,[el('div',{class:'card'},[arr.length?el('div',{class:'mm'},arr.map(([k,v])=>el('div',{class:'cmd'},[el('span',{text:k}),el('b',{class:'info',text:v+'번'})]))):el('p',{class:'sub',cx:'m0',text:'아직 기록이 없어요.'})])]);
+  const txt=[`최근 14일 사용 기록 (기록 ${S.n}개 · 연 날 ${S.days}일 · 앱 연 횟수 ${S.opens}번 · 오늘 순서 누름 ${S.todo}번)`,'[탭] '+S.tabs.map(x=>x.join(' ')).join(', '),'[시간대] '+S.when.map(x=>x.join(' ')).join(', '),'[펼친 줄] '+S.rows.map(x=>x.join(' ')).join(', '),'[버튼] '+S.btns.map(x=>x.join(' ')).join(', '),'[접힌 것 열기] '+S.folds.map(x=>x.join(' ')).join(', ')].join('\n');
+  V.append(el('p',{class:'sub',text:'어떤 화면을 얼마나 쓰는지 이 기기 안에만 남겨요. 밖으로 보내지 않아요. 아래 "복사"를 눌러 Claude에게 붙여 주면 자주 쓰는 걸 앞으로 옮기고 안 쓰는 걸 줄여요.'}));
+  V.append(hcard({tag:'div',ic:'train',col:'var(--brand)',name:'최근 14일',val:String(S.days),unit:'일 사용',note:`앱 연 횟수 ${S.opens}번 · 오늘 순서 누름 ${S.todo}번 · 기록 ${S.n}개`}));
+  V.append(L('많이 본 탭',S.tabs),L('보는 시간대',S.when),L('많이 펼친 줄',S.rows),L('많이 누른 버튼',S.btns),L('열어 본 접힌 칸',S.folds));
+  V.append(el('div',{class:'row'},[el('button',{type:'button',class:'btn',text:'기록 복사',onclick:async e=>{try{await navigator.clipboard.writeText(txt);e.currentTarget.textContent='복사했어요'}catch(_){prompt('아래를 복사해요',txt)}}}),el('button',{type:'button',class:'btn',text:'기록 지우기',onclick:()=>{if(confirm('사용 기록을 지울까요?')){try{localStorage.removeItem(ULK)}catch(_){}usage()}}})]))}
 function lib(){
   tab='lib';setTabs();header();const V=$('view');V.replaceChildren(backStudy());
   V.append(el('p',{class:'sub',text:'미너비니 책 요점을 제 말로 옮긴 거예요. 책을 읽다가 다르면 책이 맞아요. 엔진 검증 칸은 과거 자료로 직접 돌려 본 결과예요.'}));
@@ -2416,7 +2435,7 @@ function lib(){
   V.append(L);
 }
 const toTop=()=>{try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}};
-function setTabs(){toTop();$('tToday').setAttribute('aria-pressed',tab==='today');$('tHome').setAttribute('aria-pressed',['home','prac','lib','paper'].includes(tab));$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt');const T={today:'오늘',home:'단련장',prac:'연습',mkt:'시장',watch:'관심',mine:'내 주식',lib:'규칙',paper:'가상 계좌',surge:'밥그릇'};const h=document.querySelector('h1');if(h)h.textContent=T[tab]||'불기둥 챔피언'}
+function setTabs(){toTop();ulog('tab',tab);$('tToday').setAttribute('aria-pressed',tab==='today');$('tHome').setAttribute('aria-pressed',['home','prac','lib','paper'].includes(tab));$('tMine').setAttribute('aria-pressed',tab==='mine');$('tWatch').setAttribute('aria-pressed',tab==='watch');$('tMkt').setAttribute('aria-pressed',tab==='mkt');const T={today:'오늘',home:'단련장',prac:'연습',mkt:'시장',watch:'관심',mine:'내 주식',lib:'규칙',paper:'가상 계좌',surge:'밥그릇'};const h=document.querySelector('h1');if(h)h.textContent=T[tab]||'불기둥 챔피언'}
 const logQ=(n,ok)=>{P.tot.n+=n;P.tot.ok+=ok;P.q=P.q||{};const d=today(),x=P.q[d]||(P.q[d]={n:0,ok:0});x.n+=n;x.ok+=ok};
 // 연습량 카드: 오늘 · 이번 주 · 7일 막대 · 주간 목표 · 익힘 현황
 function practiceCard(){
@@ -2494,6 +2513,7 @@ document.querySelector('.tabs').addEventListener('click',()=>{toTop();requestAni
     if(!/empty/.test(D)){saveW(W);saveMine([{s:'META',cost:600,stop:540,date:t},{s:'ANET',cost:150,stop:138,date:t}]);try{localStorage.setItem('tt-bowl',JSON.stringify([{s:'CRDF',ko:'카디프 온콜로지',d:t,px:0.9}]))}catch(e){}}
     const k=D.split('-')[0];if(/open/.test(D))LSTATE[k]={g:'전체',q:'',open:k==='mine'?'META':'ANET'};
     ({today:todayTab,home,prac,lib,mkt:()=>market($('view')),surge:()=>surge($('view')),watch:()=>watch($('view')),mine:()=>mine($('view'))}[k]||home)();return}
+  ulog('open','');
   if(/[?&]only=bowl\b/.test(location.search)){document.body.classList.add('only-bowl');surge($('view'))}else todayTab();
   db=await (window.claude?.use?.('db')??null);
   if(db){try{const s=await db.doc('progress/v3').get();if(s.exists){const r=s.data();if((r.tot?.n||0)>=(P.tot?.n||0))P={...blank(),...r}}}catch(e){} if(tab==='home'&&!S)home()}
