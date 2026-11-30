@@ -1303,13 +1303,35 @@ async function replay(V){
     for(let i=H0;i<=G.i;i++){if(inPos.has(i))continue;const h=hi60(i),c=B[i][3];if(c>h&&c<=h*1.05&&B[i][4]/avg(i)>=1.4&&tpAt(i).every(Boolean)&&(rsAt(i)==null||rsAt(i)>=70)){missed.push(i);i+=10}}
     const sc=G.log.length?Math.round(G.log.reduce((a,l)=>a+(l.ok===2?1:l.ok===1?0.5:0),0)/G.log.length*100):0;
     const bh=B[G.i][3]/B[H0-1][3]-1;
-    P.replays=(P.replays||[]);P.replays.push({id:R0.id,res:Math.round(G.realized*1000)/1000,score:sc,n:G.trades.length,date:today(),t:R0.t,p:[R0.start,R0.end],bh:Math.round(bh*1000)/1000,tr:G.trades.map(t=>Math.round(t.res*1000)/1000),log:G.log.map(l=>[l.d-(H0-1),l.ok,l.t]),miss:missed.map(i=>i-(H0-1))});if(P.replays.length>200)P.replays.splice(0,P.replays.length-200);
+    // 미너비니 정답지: 조건이 다 맞는 날 사고(추세 7개·RS 70↑·문턱 +5% 안·거래량 1.4배), 손절 = 10일 저점 아래(최대 -10%),
+    // 2R에 절반+본전, 3R에 본전, +20% 뒤 최고 종가 -20%, +20%↑에서 큰 거래량 50일선 이탈이면 전량. 시장 상태(조정장)는 이 연습에 없어서 뺌
+    const MM=(()=>{const A=[],TR=[];let pos=null,tot=0;const end=G.i,dn=i=>i-(H0-1);
+      for(let i=H0;i<=end;i++){const [o,h,l,c,v]=B[i];
+        if(pos){if(l<=pos.stop){const px=Math.min(o,pos.stop),g=px/pos.e-1;tot+=pos.w*g;pos.res+=pos.w*g;A.push([dn(i),g>=0?1:0,`팔기: 손절선에 닿음 (${pct(g)})`]);TR.push(pos.res);pos=null;continue}
+          const g=c/pos.e-1;pos.peak=Math.max(pos.peak,c);
+          if(!pos.half&&g>=2*pos.r0){tot+=0.5*g;pos.res+=0.5*g;pos.w=0.5;pos.half=1;pos.stop=Math.max(pos.stop,pos.e);A.push([dn(i),1,`절반 팔기: 수익이 손절폭의 2배를 넘음 (${pct(g)}) · 나머지 손절선은 본전`])}
+          if(g>=3*pos.r0&&pos.stop<pos.e){pos.stop=pos.e;A.push([dn(i),1,'손절선을 본전으로 (수익이 손절폭의 3배)'])}
+          if(g>=0.2&&pos.peak*0.8>pos.stop){pos.stop=pos.peak*0.8;if(!pos.trl){pos.trl=1;A.push([dn(i),1,'+20%를 넘음: 손절선을 최고 종가의 -20%로 따라 올리기 시작'])}}
+          if(g>=0.2&&c<ma[0][i]&&v>=1.5*avg(i)){tot+=pos.w*g;pos.res+=pos.w*g;A.push([dn(i),1,`팔기: 큰 거래량으로 50일선 아래 마감 (${pct(g)})`]);TR.push(pos.res);pos=null}
+          continue}
+        const hh=hi60(i),rs=rsAt(i);
+        if(c>hh&&c<=hh*1.05&&v/avg(i)>=1.4&&tpAt(i).every(Boolean)&&(rs==null||rs>=70)){let st=Math.max(Math.min(...B.slice(i-9,i+1).map(b=>b[2]))*0.99,c*0.9);if(st>=c)st=c*0.93;
+          pos={e:c,stop:st,r0:1-st/c,w:1,res:0,peak:c};A.push([dn(i),2,`사기: 조건이 다 맞음${rs!=null?' (RS '+rs+')':''} · 거래량 ${(v/avg(i)).toFixed(1)}배 · 손절 ${pct(st/c-1)}`])}}
+      if(pos){const g=B[end][3]/pos.e-1;tot+=pos.w*g;pos.res+=pos.w*g;A.push([dn(end),1,`끝나서 정리 (${pct(g)})`]);TR.push(pos.res)}
+      return{A,TR,tot,win:TR.length?TR.filter(x=>x>0).length/TR.length:null}})();
+    const myW=G.trades.length?G.trades.filter(t=>t.res>0).length/G.trades.length:null,W100=v=>v==null?'–':Math.round(v*100)+'%';
+    P.replays=(P.replays||[]);P.replays.push({id:R0.id,res:Math.round(G.realized*1000)/1000,score:sc,n:G.trades.length,date:today(),t:R0.t,p:[R0.start,R0.end],bh:Math.round(bh*1000)/1000,mm:{res:Math.round(MM.tot*1000)/1000,tr:MM.TR.map(x=>Math.round(x*1000)/1000),acts:MM.A.slice(0,40)},tr:G.trades.map(t=>Math.round(t.res*1000)/1000),log:G.log.map(l=>[l.d-(H0-1),l.ok,l.t]),miss:missed.map(i=>i-(H0-1))});if(P.replays.length>200)P.replays.splice(0,P.replays.length-200);
     if(S){S.n+=1;if(sc>=70)S.ok+=1}logQ(1,sc>=70?1:0);save();
     G.i=Math.min(G.i,B.length-1);redraw();ctl.replaceChildren();
     coach.replaceChildren(el('h2',{text:`리플레이 끝 · 규칙 점수 ${sc}점`}),
       el('div',{class:'verdict info'},[el('b',{text:`내 결과 ${pct(G.realized)} · 매매 ${G.trades.length}번`}),el('span',{class:'why',text:`같은 기간 그냥 들고 있었다면 ${pct(bh)}. 결과보다, 각 행동이 규칙에 맞았는지가 실력이에요.`})]),
       el('ul',{class:'chain'},G.log.map(l=>el('li',{},[mk(l.ok===2?'ok':l.ok===1?'meh':'bad'),el('span',{},[el('span',{class:'d',text:`${l.d-(H0-1)}일째 `}),tx(l.t)])]))),
       missed.length?el('div',{class:'rule'},[el('b',{text:'놓친 자리 · '}),tx(`체크리스트가 다 맞았던 날(상대강도 포함)이 ${missed.length}번 있었어요: ${missed.slice(0,4).map(i=>(i-(H0-1))+'일째').join(', ')}. 다음엔 이런 날을 찾아봐요.`)]):el('div',{class:'rule'},[tx('이 기간엔 체크리스트가 다 맞은 날이 없었어요. 그럴 땐 안 사는 게 정답이에요.')]),
+      el('h2',{text:'미너비니 정답지'}),
+      el('div',{class:'kv'},[['나',pct(G.realized)],['미너비니',pct(MM.tot)],['그냥 보유',pct(bh)]].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{text:v})]))),
+      el('div',{class:'kv'},[['내 매매',`${G.trades.length}번`],['내 승률',W100(myW)],['미너비니 매매',`${MM.TR.length}번`],['미너비니 승률',W100(MM.win)]].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{text:v})]))),
+      MM.A.length?el('ul',{class:'chain'},MM.A.map(([d,ok,t])=>el('li',{},[mk(ok?'ok':'meh'),el('span',{},[el('span',{class:'d',text:`${d}일째 `}),tx(t)])]))):el('div',{class:'rule'},[tx('미너비니 규칙으로는 이 기간에 살 날이 없었어요. 한 번도 안 사는 게 정답이에요.')]),
+      el('p',{class:'sub',cx:'m0',text:'같은 250일을 규칙대로만 했을 때예요. 조건이 다 맞는 날만 사고, 손절·절반 팔기·손절선 올리기를 기계적으로 했어요. 시장 상태(조정장)는 이 연습에 없어서 빼고 계산했어요.'}),
       el('div',{class:'sub'},[tx('실제 종목: '),el('span',{class:'tk',text:R0.t}),tx(` · ${R0.start} ~ ${R0.end}`)]),
       el('button',{class:'btn',type:'button',text:'다음',onclick:()=>S&&S.list?nextStep():prac()}))}
   redraw();controls();
@@ -1668,6 +1690,10 @@ function journal(sel){if(typeof sel!=='string')sel=null;tab='today';setTabs();he
     calBox.replaceChildren(el('div',{class:'calh'},[el('button',{type:'button',class:'linkbtn','aria-label':'이전 달',text:'‹',onclick:()=>mv(-1)}),el('b',{text:`${y}년 ${m}월`}),el('button',{type:'button',class:'linkbtn','aria-label':'다음 달',text:'›',onclick:()=>mv(1)})]),
       el('div',{class:'cal'},cells),el('p',{class:'sub',cx:'m0',text:'점 = 한 줄 쓴 날 · 테두리 = 기록이 있는 날 · 날짜를 누르면 아래에 나와요'}))};
   drawCal();drawDet();V.append(calBox,det);
+  {const cp=el('button',{type:'button',class:'btn ghost',text:'일지 전체 복사 (분석용)',onclick:async()=>{const J=loadJ(),ks=[...new Set([...day.keys(),...Object.keys(J)])].sort();
+     const txt=ks.map(k=>{const x=day.get(k)||{eng:[],me:[]};return[`[${k}]`+(x.r?` 미너비니 ${pct(x.r.e)} · 나 ${pct(x.r.m)}`:''),...x.eng.map(t=>'미너비니: '+t),...x.me.map(t=>'나: '+t),J[k]?'한 줄: '+J[k]:null].filter(Boolean).join('\n')}).join('\n\n')||'기록 없음';
+     try{await navigator.clipboard.writeText(txt);cp.textContent='복사했어요 · 대화창에 붙여 넣어요'}catch(e){prompt('아래를 복사해요',txt)}}});
+   V.append(el('div',{class:'row'},[cp]),el('p',{class:'sub',cx:'m0',text:'복사한 글에는 종목·수량·가격이 들어 있어요. 믿을 수 있는 곳에만 붙여 넣어요.'}))}
   if(H.length>1){const W=320,Hh=130,P=8,vs=H.flatMap(x=>[x.e,x.m]),lo=Math.min(0,...vs),hi=Math.max(0,...vs),sp=(hi-lo)||0.01,X=i=>P+i*(W-2*P)/(H.length-1),Y=v=>P+(hi-v)*(Hh-2*P)/sp;
     const pl=k=>H.map((x,i)=>`${X(i).toFixed(1)},${Y(x[k]).toFixed(1)}`).join(' ');const g=el('div');
     g.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="미너비니와 내 수익률"><line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-dasharray="3 3"/><polyline points="${pl('e')}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><polyline points="${pl('m')}" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
@@ -2650,7 +2676,8 @@ async function rplog(){tab='lib';setTabs();header();{const h=document.querySelec
     return el('details',{class:'srow'},[el('summary',{},[el('span',{class:'tt'},[el('b',{text:`${t} · ${r.score}점`}),el('span',{class:'sub',text:`${md(r.date)} · 매매 ${r.n}번${r.bh!=null?' · 그냥 들었으면 '+pct(r.bh):''}`})]),el('b',{class:'tk '+(r.res>=0?'pos':'neg'),text:pct(r.res)}),el('span',{class:'chev','aria-hidden':'true'})]),
       el('div',{class:'sbody'},[pd?el('p',{class:'sub',cx:'m0',text:`${pd[0]} ~ ${pd[1]}`}):null,
         r.log?el('ul',{class:'chain'},r.log.map(([d,ok,x])=>el('li',{},[mk(ok===2?'ok':ok===1?'meh':'bad'),el('span',{},[el('span',{class:'d',text:`${d}일째 `}),tx(x)])]))):el('p',{class:'sub',cx:'m0',text:'이 판은 행동 기록을 남기기 전에 한 판이라 점수와 결과만 있어요.'}),
-        r.miss&&r.miss.length?el('div',{class:'rule'},[el('b',{text:'놓친 자리 · '}),tx(r.miss.slice(0,6).map(d=>d+'일째').join(', '))]):null])])}))]))}
+        r.miss&&r.miss.length?el('div',{class:'rule'},[el('b',{text:'놓친 자리 · '}),tx(r.miss.slice(0,6).map(d=>d+'일째').join(', '))]):null,
+        r.mm?el('div',{cx:'st8'},[el('b',{text:`미너비니 정답지 · ${pct(r.mm.res)} · 매매 ${r.mm.tr.length}번${r.mm.tr.length?' · 승률 '+Math.round(r.mm.tr.filter(x=>x>0).length/r.mm.tr.length*100)+'%':''}`}),el('ul',{class:'chain'},r.mm.acts.map(([d,ok,x])=>el('li',{},[mk(ok?'ok':'meh'),el('span',{},[el('span',{class:'d',text:`${d}일째 `}),tx(x)])])))]):null])])}))]))}
 function usage(){tab='lib';setTabs();header();{const h=document.querySelector('h1');if(h)h.textContent='내 사용 기록'}const V=$('view');V.replaceChildren(backStudy());
   const S=ulogSummary(14),L=(t,arr)=>grp(t,arr.length,null,[el('div',{class:'card'},[arr.length?el('div',{class:'mm'},arr.map(([k,v])=>el('div',{class:'cmd'},[el('span',{text:k}),el('b',{class:'info',text:v+'번'})]))):el('p',{class:'sub',cx:'m0',text:'아직 기록이 없어요.'})])]);
   const txt=[`최근 14일 사용 기록 (기록 ${S.n}개 · 연 날 ${S.days}일 · 앱 연 횟수 ${S.opens}번 · 오늘 순서 누름 ${S.todo}번)`,'[탭] '+S.tabs.map(x=>x.join(' ')).join(', '),'[시간대] '+S.when.map(x=>x.join(' ')).join(', '),'[펼친 줄] '+S.rows.map(x=>x.join(' ')).join(', '),'[버튼] '+S.btns.map(x=>x.join(' ')).join(', '),'[접힌 것 열기] '+S.folds.map(x=>x.join(' ')).join(', ')].join('\n');
