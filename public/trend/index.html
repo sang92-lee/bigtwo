@@ -2107,7 +2107,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
    if(H.length&&tot>0){todo.before(el('div',{class:'mm'},[el('div',{class:'kv'},[['총자산',won(tot)+'원'],['주식',(stk/tot*100).toFixed(0)+'%'],['현금',cash?(cash/tot*100).toFixed(0)+'%':'안 넣음'],['빈자리',`${Math.max(0,mxp-nh)}/${mxp}`]].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{text:v})])))]));
      todo.after(el('p',{class:'sub',cx:'m0',text:(LS?`손절이 다 맞으면 ${won(LS)}원(총자산의 ${(LS/tot*100).toFixed(1)}%)을 잃어요.`:'손절선이 다 본전 위예요.')+(cash?'':' 현금은 내 주식 탭 평가금액 카드에 넣으면 비중이 맞게 나와요.')}))}
    G1.querySelector('.gh').append(el('span',{class:'cnt',text:String(nh||R.length)}))}
-  if(D&&MKV0){const ph=el('div');G1.before(ph);engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c)}else ph.remove()}).catch(e=>{console.error(e);ph.remove()})}
+  if(D&&MKV0){const ph=el('div');G1.before(ph);engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c)}else ph.remove()}).catch(e=>{console.error(e);if(ph.isConnected)ph.replaceWith(grp('미너비니와 겨루기',null,null,[el('div',{class:'card sub',text:'겨루기를 불러오지 못했어요 ('+String(e&&e.message||e).slice(0,80)+'). 새로고침해 보고, 그래도 안 되면 이 화면을 보내 주세요.'})]))})}
 
   // 오늘 순서: 시장 → 팔 것 → 스톱 주문 → 살 것 → 기록. 누르면 지워지고 그날 동안 기억
   {const K='tt-todo-'+today(),done=(()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}})(),IT=[],SQ={},nm=x=>nmBig(x.s),v=MKV0;
@@ -2151,7 +2151,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
        w.append(el('b',{text:`${nmBig(x.s)} · 수익 ${pct(x.g)}`}),bar);return w};
      const skip=el('button',{type:'button',class:'linkbtn',text:'건너뛰고 답 보기',onclick:()=>{try{localStorage.setItem('tt-gskip-'+T,'1')}catch(e){}done();pushDone()}});
      box.append(...left().map(row),skip,foot);
-     const GQ=grp('먼저 맞히기',left().length,'미너비니 답을 보기 전에, 오늘 이 종목을 어떻게 할지 내 답부터 골라요',[box]);if(mb.isConnected)mb.after(GQ);else V.prepend(GQ)}}
+     const GQ=grp('먼저 맞히기',left().length,'내 답부터 골라요. 다 고르면 아래에 미너비니와 겨루기 · 내 종목 · 오늘 순서가 열려요',[box]);if(mb.isConnected)mb.after(GQ);else V.prepend(GQ)}}
   pushDone();
   const rc=D?rotCmd(L.filter(x=>x.qty>0)):null;if(rc&&!/오늘은 없음/.test(rc.textContent))todo.append(el('div',{class:'rowwrap'},[el('div',{class:'rowi',cx:'rotrow'},[rc])]));
 }
