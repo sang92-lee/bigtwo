@@ -1408,15 +1408,47 @@ function undoTrade(s){const M=loadMine(),h=M.find(x=>x.s===s);if(!h||!h.trades||
 function tradeList(T){return el('div',{class:'dlist'},T.map(([d,k,q,px,n])=>el('div',{class:'dsec'},[el('b',{text:`${md(d)} ${k}`}),el('p',{class:'t15',text:`${q}주 × $${(+px).toFixed(2)} = $${Math.round(q*px).toLocaleString()}`+(n?` · ${n}`:'')})])))}
 function tradeForm(h,q,sug,redraw){
   const box=el('div',{cx:'st8'}),bar=el('div',{class:'row'});
-  const open=kind=>{const f={q:el('input',{type:'number',step:'1',min:'1',class:'field','aria-label':'수량',value:String(kind==='매도'?(h.qty||''):(sug||''))}),px:el('input',{type:'number',step:'0.01',class:'field','aria-label':'가격',value:q.price.toFixed(2)}),d:el('input',{type:'date',class:'field','aria-label':'날짜',value:today()})};
-    box.replaceChildren(el('form',{cx:'st8',onsubmit:e=>{e.preventDefault();applyTrade(h.s,kind,f.q.value,f.px.value,f.d.value);redraw()}},[
+  const open=kind=>{const f={q:el('input',{type:'number',step:'1',min:'1',class:'field','aria-label':'수량',value:String(kind==='매도'?(h.qty||''):(sug||''))}),px:el('input',{type:'number',step:'0.01',class:'field','aria-label':'가격',value:q.price.toFixed(2)}),d:el('input',{type:'date',class:'field','aria-label':'날짜',value:today()}),n:el('input',{type:'text',class:'field','aria-label':'메모',placeholder:'메모 (선택, 예: 앱은 절반 팔기였는데 다 팔았어요)'})};
+    box.replaceChildren(el('form',{cx:'st8',onsubmit:e=>{e.preventDefault();applyTrade(h.s,kind,f.q.value,f.px.value,f.d.value,f.n.value.trim());redraw()}},[
       el('b',{text:kind==='매수'?'추가 매수 기록':'매도 기록'}),
-      el('div',{class:'cols2 g8'},[el('label',{class:'sub',text:'수량 (주)'}),el('label',{class:'sub',text:'가격 ($)'}),f.q,f.px]),f.d,
+      el('div',{class:'cols2 g8'},[el('label',{class:'sub',text:'수량 (주)'}),el('label',{class:'sub',text:'가격 ($)'}),f.q,f.px]),f.d,f.n,
       el('div',{class:'row'},[el('button',{class:'btn',type:'submit',text:kind==='매수'?'매수 저장':'매도 저장'}),el('button',{class:'btn ghost',type:'button',text:'취소',onclick:()=>box.replaceChildren(bar)})]),
       kind==='매도'&&h.qty?el('p',{class:'sub',cx:'m0',text:`수량을 ${h.qty}주(전부)로 두면 다 판 거예요. 지난 매매로 옮기고, 관심 목록에 '재진입 대기'로 넣어 새 피벗 재돌파를 지켜봐요.`}):null]))};
   bar.append(el('button',{class:'btn ghost',type:'button',text:'추가 매수',onclick:()=>open('매수')}),el('button',{class:'btn ghost',type:'button',text:'매도',onclick:()=>open('매도')}));
   box.append(bar,el('button',{type:'button',class:'linkbtn',text:'복기 노트로 옮기기 (미너비니 방식 전에 산 종목)',onclick:e=>{const t=e.currentTarget;if(t.dataset.sure){toReview(h,q.price);mine($('view'));return}t.dataset.sure='1';t.textContent='한 번 더 누르면 옮겨요 (파는 건 아니에요)';t.style.color='var(--bad-ink)';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='복기 노트로 옮기기 (미너비니 방식 전에 산 종목)';t.style.color=''}},4000)}}));return box}
 // 복기 노트: 미너비니 방식 전에 산 종목. 내 주식·오늘 할 일·갈아타기·8자리에서 빠지고, 메모와 지금 수익률만 남는다
+// 앱과 다르게 한 결정: 앱이 말한 것, 내가 한 것, 이유, 그날 가격 → 한 달 뒤 누가 나았나 비교
+const OVKEY='tt-ovr',loadOv=()=>{try{return JSON.parse(localStorage.getItem(OVKEY)||'[]')}catch(e){return[]}},saveOv=a=>{try{localStorage.setItem(OVKEY,JSON.stringify(a))}catch(e){}syncPush()};
+function ovrBox(h,q,r){const a=r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),T=today(),id=T+'|'+h.s,box=el('div');
+  const KR=/\.K[SQ]$/.test(h.s)||q.cur==='KRW';
+  const shown=o=>box.replaceChildren(el('b',{text:'오늘 앱과 다르게 해요'}),el('div',{class:'dlist'},[['앱이 한 말',o.app],['내가 할 것',o.mine],['이유',o.why||'(안 적음)']].map(([k,v])=>el('div',{class:'dsec'},[el('b',{text:k}),el('p',{class:'t15',text:v})]))),
+    el('p',{class:'sub',cx:'m0',text:"내 주식 탭 아래 '앱과 다르게 한 결정'에서 한 달 뒤 비교해요."}),
+    el('button',{type:'button',class:'linkbtn',text:'이 기록 지우기',onclick:e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}saveOv(loadOv().filter(x=>x.id!==id));closed()}}));
+  const closed=()=>box.replaceChildren(el('button',{type:'button',class:'linkbtn',text:'앱과 다르게 할래요 · 이유 적기',onclick:form}));
+  const def=/팔기/.test(a)?'안 팔고 들고 가요':a==='비중 줄이기'?'안 줄이고 들고 가요':/^더 사기/.test(a)?'안 사요':/^손절선 올/.test(a)?'손절선 그대로 둬요':a==='보유'?'팔아요':'';
+  function form(){const mi=el('input',{type:'text',class:'field','aria-label':'내가 할 것',placeholder:'내가 할 것 (예: 안 팔고 들고 가요)',value:def}),
+      why=el('textarea',{class:'field',rows:'3','aria-label':'이유',placeholder:'왜 다르게 하나 (예: 새 피벗이 생겨서 더 갈 것 같아요)'}),msg=el('div',{class:'sub'});
+    box.replaceChildren(el('form',{cx:'st8',onsubmit:e=>{e.preventDefault();const m=mi.value.trim();if(!m){msg.textContent='내가 할 것을 적어 주세요.';return}
+        const o={id,d:T,s:h.s,app:a,mine:m,why:why.value.trim(),px:q.price,cost:h.cost,cur:KR?'KRW':'USD'};saveOv(loadOv().filter(x=>x.id!==id).concat([o]));shown(o)}},[
+      el('b',{text:`앱은 "${a}"라고 해요`}),mi,why,
+      el('div',{class:'row'},[el('button',{class:'btn',type:'submit',text:'기록하기'}),el('button',{class:'btn ghost',type:'button',text:'취소',onclick:closed}),msg]),
+      el('p',{class:'sub',cx:'m0',text:'오늘 가격을 같이 남겨요. 한 달 뒤 앱대로 했을 때와 누가 나았는지 비교해요.'})]))}
+  const ex=loadOv().find(x=>x.id===id);ex?shown(ex):closed();return box}
+function ovrSection(){const O=loadOv().slice().reverse();if(!O.length)return null;
+  const sum=el('div',{class:'kv'},[['기록',O.length+'번'],['내가 나음','…'],['앱이 나음','…'],['아직 비슷','…']].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{text:v})])));
+  const cnt=[0,0,0],done=[];
+  const rows=O.map(o=>{const ch=el('b',{class:'tk',text:'…'}),res=el('p',{class:'t15',text:'…'}),res2=el('p',{class:'t15'}),KR=o.cur==='KRW',m=v=>KR?Math.round(v).toLocaleString()+'원':'$'+(+v).toFixed(2);
+    done.push(quote(o.s).then(q=>{const g=q.price/o.px-1;ch.textContent=pct(g);ch.classList.add(g>=0?'pos':'neg');
+      const appSell=/팔기|비중 줄이기/.test(o.app),meSell=/팔|줄/.test(o.mine)&&!/안 팔|안 줄/.test(o.mine),appBuy=/^더 사기/.test(o.app),meBuy=/더 사|샀|사요/.test(o.mine)&&!/안 사/.test(o.mine);
+      // 오르면 들고 간 쪽(또는 산 쪽)이 나음, 내리면 판 쪽(또는 안 산 쪽)이 나음
+      let meHold=null;if(appSell&&!meSell)meHold=true;else if(!appSell&&meSell)meHold=false;else if(appBuy&&!meBuy)meHold=false;else if(!appBuy&&meBuy)meHold=true;
+      let w='';if(meHold==null)w='비교 기준 없음';else if(Math.abs(g)<0.02){w='아직 비슷해요 (±2% 안)';cnt[2]++}else if((g>0)===meHold){w='지금까지는 내 판단이 나았어요';cnt[0]++}else{w='지금까지는 앱대로가 나았어요';cnt[1]++}
+      res.textContent=`그날 ${m(o.px)} → 지금 ${m(q.price)} (${pct(g)})`;res2.textContent=w}).catch(()=>{res.textContent='가격을 못 불러왔어요'}));
+    return el('details',{class:'srow'},[el('summary',{},[el('span',{class:'tt'},[el('b',{text:nmBig(o.s)}),el('span',{class:'sub',text:`${md(o.d)} · 앱 ${o.app} → 나 ${o.mine}`})]),ch,el('span',{class:'chev','aria-hidden':'true'})]),
+      el('div',{class:'sbody'},[el('div',{class:'dlist'},[el('div',{class:'dsec'},[el('b',{text:'이유'}),el('p',{class:'t15',text:o.why||'(안 적음)'})]),el('div',{class:'dsec'},[el('b',{text:'앱이 한 말'}),el('p',{class:'t15',text:o.app})]),el('div',{class:'dsec'},[el('b',{text:'내가 한 것'}),el('p',{class:'t15',text:o.mine})]),el('div',{class:'dsec'},[el('b',{text:'그 뒤'}),res,res2])]),
+        el('button',{type:'button',class:'linkbtn',text:'이 기록 지우기',onclick:e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}saveOv(loadOv().filter(x=>x.id!==o.id));const g=b.closest('.grp'),n=ovrSection();n?g.replaceWith(n):g.remove()}})])])});
+  Promise.all(done).then(()=>{const b=sum.querySelectorAll('b');b[1].textContent=cnt[0]+'번';b[2].textContent=cnt[1]+'번';b[3].textContent=cnt[2]+'번'});
+  return grp('앱과 다르게 한 결정',O.length,'그날 가격과 지금 가격으로 누가 나았는지 봐요',[el('div',{class:'card',cx:'st12'},[sum,...rows])])}
 const RVKEY='tt-review',loadRev=()=>{try{return JSON.parse(localStorage.getItem(RVKEY)||'[]')}catch(e){return[]}},saveRev=r=>{try{localStorage.setItem(RVKEY,JSON.stringify(r))}catch(e){}syncPush()};
 function toReview(h,px){const R=loadRev().filter(x=>x.s!==h.s);R.unshift({s:h.s,cost:h.cost,qty:h.qty||null,date:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,moved:today(),px:px||null,note:'',cur:h.cur||null});saveRev(R);saveMine(loadMine().filter(x=>x.s!==h.s))}
 function reviewSection(){const R=loadRev();if(!R.length)return null;
@@ -1882,7 +1914,7 @@ async function todayTab(){
   const hopen=(wrap,btn,x)=>{const o=wrap.querySelector('.rowd');if(o){o.remove();btn.setAttribute('aria-expanded','false');return}
     btn.setAttribute('aria-expanded','true');const h=x.h,q=x.q;
     wrap.append(el('div',{class:'rowd'},[el('div',{class:'kv'},[['평단',mnyKv(h,h.cost)],['현재가',mnyKv(h,q.price)],['손절',h.stop?mnyKv(h,h.stop):'없음'],['수익',pct(x.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(x.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),
-      mmCmds(h,q,x.r,null,null),el('div',{class:'row'},[el('button',{type:'button',class:'btn',text:'내 주식에서 매매 기록하기',onclick:()=>goMine(x)})])]))};
+      mmCmds(h,q,x.r,null,null),ovrBox(h,q,x.r),el('div',{class:'row'},[el('button',{type:'button',class:'btn',text:'내 주식에서 매매 기록하기',onclick:()=>goMine(x)})])]))};
   const hrow=x=>{const wrap=el('div',{class:'rowwrap'}),btn=el('button',{type:'button',class:'rowi','aria-expanded':'false',onclick:()=>hopen(wrap,btn,x)},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(x.s)}),nmSmall(x.s)?el('span',{class:'ko',text:nmSmall(x.s)}):'']),el('span',{class:'mini',text:x.why})]),
      el('span',{class:'r'},[el('span',{class:'chip '+(x.t==='bad'?'bad':x.t==='ok'?'ok':'meh'),text:x.a}),el('span',{class:'chip',text:pct(x.g)})])]);wrap.append(btn);return wrap};
@@ -2015,6 +2047,7 @@ async function mine(V){
       const old=loadMine().find(x=>x.s===s),M2=loadMine().filter(x=>x.s!==s);const qn=f.qty.value?+f.qty.value:old?.qty||null,dd=f.date.value||old?.date||null;M2.push({s,cost,stop,date:dd,qty:qn,trades:old?.trades||(qn?[[dd||today(),'매수',qn,cost,'처음 넣은 보유']]:undefined),log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,symInput(f.s),el('label',{class:'sub',text:'매수 날짜'}),f.date,f.cost,f.qty,f.stop,el('button',{class:'btn',type:'submit',text:'매매일지 시작'}),msg])]);
   const LB=el('div',{cx:'st8'});V.append(grp('보유 종목',M.length,null,[det,LB]));
   {const cs=closedSection();if(cs)V.append(cs)}
+  {const os=ovrSection();if(os)V.append(os)}
   {const rs=reviewSection();if(rs)V.append(rs)}
   if(!M.length)det.open=true;
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
@@ -2026,7 +2059,7 @@ async function mine(V){
         chip:el('span',{class:'val',text:h.qty?((q.cur==='KRW'||/\.K[SQ]$/.test(h.s))?Math.round(q.price*h.qty).toLocaleString()+'원':'$'+Math.round(q.price*h.qty).toLocaleString()):(/\.K[SQ]$/.test(h.s)?q.price.toLocaleString()+'원':'$'+q.price.toFixed(2))}),
         mid:el('span',{class:r.g>=0?'pos':'neg',text:pct(r.g)}),
         mini:(h.qty?`${h.qty}주`:'수량 없음')+(()=>{const a=r.out[0][1].replace('오늘 할 일: ','');return /^(보유|할 일)/.test(a)?'':' · '+a})(),
-        detail:()=>[el('div',{class:'kv'},[['평단',mnyKv(h,h.cost)],['현재가',mnyKv(h,q.price)],['손절',h.stop?mnyKv(h,h.stop):'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),mmCmds(h,q,r,w,addQ),tradeForm(h,q,addQ,()=>mine(V)),
+        detail:()=>[el('div',{class:'kv'},[['평단',mnyKv(h,h.cost)],['현재가',mnyKv(h,q.price)],['손절',h.stop?mnyKv(h,h.stop):'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),mmCmds(h,q,r,w,addQ),ovrBox(h,q,r),tradeForm(h,q,addQ,()=>mine(V)),
           el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(()=>drawM())}},[el('summary',{text:'차트 · 매매일지'}),el('div',{cx:'st12 mt8'},[
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),
           h.qty?el('p',{class:'qv',cx:'m0',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h)),(h.trades||[]).length>1?el('button',{class:'linkbtn',type:'button',text:'마지막 기록 지우기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){undoTrade(h.s);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}):null]):null,
@@ -2199,12 +2232,13 @@ async function market(V){
 const SKEY='tt-sync',STS='tt-sync-ts';
 const syncCode=()=>{try{return localStorage.getItem(SKEY)||''}catch(e){return''}};
 let syncTimer=null,syncMsg='';
-function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
+function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
 // 서버 쪽이 더 많이 진행됐으면 가져온다 (수련: 푼 문제 수, 가상 계좌: 매매 수)
 function syncTake(d){
   if(Array.isArray(d.pension)&&d.pension.length>=loadPen().length){try{localStorage.setItem(PNKEY,JSON.stringify(d.pension))}catch(e){}}
   if(Array.isArray(d.closed)&&d.closed.length>=loadClosed().length){try{localStorage.setItem(CKEY,JSON.stringify(d.closed))}catch(e){}}
   if(d.start&&d.start.eq&&!localStorage.getItem('tt-start')){try{localStorage.setItem('tt-start',JSON.stringify(d.start))}catch(e){}}
+  if(Array.isArray(d.ovr)&&d.ovr.length>=loadOv().length){try{localStorage.setItem(OVKEY,JSON.stringify(d.ovr))}catch(e){}}
   if(Array.isArray(d.review)&&d.review.length>=loadRev().length){try{localStorage.setItem(RVKEY,JSON.stringify(d.review))}catch(e){}}
   if(Array.isArray(d.bowl)&&d.bowl.length>=loadBowl().length){try{localStorage.setItem('tt-bowl',JSON.stringify(d.bowl))}catch(e){}}
   if(d.prog&&((d.prog.tot&&d.prog.tot.n)||0)>((P&&P.tot&&P.tot.n)||0)){P={...blank(),...d.prog};try{localStorage.setItem('tt3',JSON.stringify(P))}catch(e){}}
