@@ -1921,6 +1921,16 @@ async function todayTab(){
      el('span',{class:'r'},[el('span',{class:'chip '+(x.t==='bad'?'bad':x.t==='ok'?'ok':'meh'),text:x.a}),el('span',{class:'chip',text:pct(x.g)})])]);wrap.append(btn);return wrap};
   todo.replaceChildren(...(!H.length?[el('div',{class:'card sub',text:'내 주식 탭에 종목을 넣으면 여기에 오늘 할 일이 떠요.'})]:act.length?act.map(hrow):[el('div',{class:'card sub',text:`보유 ${R.length}종목 · 오늘 할 일 없음`})]));
   G1.querySelector('.gh').append(el('span',{class:'cnt',text:String(act.length)}));
+  // 내 자산 안에서: 지금 들고 있는 종목의 비중·수익·손절까지, 현금, 빈자리, 손절이 다 맞으면 잃는 돈
+  if(H.length){const BL=loadBal(),fx=FXV||BL.fx||1350,kr=x=>/\.K[SQ]$/.test(x.s)||x.q.cur==='KRW',won=v=>v>=1e8?(v/1e8).toFixed(2)+'억':Math.round(v/1e4).toLocaleString()+'만';
+    const P=R.filter(x=>+x.h.qty>0).map(x=>{const k=kr(x)?1:fx,v=x.h.qty*x.q.price*k,st=+x.h.stop||0,ls=st&&st<x.q.price?x.h.qty*(x.q.price-st)*k:0;return{x,v,ls,st}}).sort((a,b)=>b.v-a.v);
+    const stk=P.reduce((a,y)=>a+y.v,0),cash=Math.max(0,BL.cash||0),tot=stk+cash,LS=P.reduce((a,y)=>a+y.ls,0),mx=(MKV0&&MKV0.maxpos)||6,free=Math.max(0,mx-P.length);
+    if(tot>0){const pc=v=>(v/tot*100).toFixed(0)+'%',row=(k,sm,v,t)=>el('div',{class:'cmd'},[el('span',{},[tx(k),sm?el('small',{text:sm}):null]),el('b',{class:t||'',text:v})]);
+      const kv=el('div',{class:'kv'},[['총자산',won(tot)+'원'],['주식',pc(stk)],['현금',cash?pc(cash):'안 넣음'],['빈자리',`${free}/${mx}`]].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{text:v})])));
+      const rows=P.map(({x,v,st})=>row(nmBig(x.s),`수익 ${pct(x.g)} · ${st?'손절까지 '+pp(st/x.q.price-1):'손절선 없음'}${v/tot>0.25?' · 한 종목 25% 넘음':''}`,pc(v),v/tot>0.25?'meh':''));
+      if(cash)rows.push(row('현금',null,pc(cash)));
+      const box=el('div',{class:'mm'},[kv,...rows,el('p',{class:'sub',cx:'m0',text:(LS?`지금 가격에서 손절이 다 맞으면 ${won(LS)}원(총자산의 ${(LS/tot*100).toFixed(1)}%)을 잃어요.`:'손절선이 다 본전 위거나 안 정해져 있어요.')+(cash?'':' 현금은 내 주식 탭 평가금액 카드에 넣으면 비중이 맞게 나와요.')})]);
+      G1.before(grp('내 자산 안에서',P.length,`${P.length}종목 들고 있어요 · 자리 ${P.length}/${mx}`,[box]))}}
 
   // 오늘 순서: 시장 → 팔 것 → 스톱 주문 → 살 것 → 기록. 누르면 지워지고 그날 동안 기억
   {const K='tt-todo-'+today(),done=(()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}})(),IT=[],nm=x=>nmBig(x.s),v=MKV0;
