@@ -1978,16 +1978,14 @@ function agRow(D,have,x,kind){const add=el('span',{class:'chip'+(have.has(x.s)?'
 async function todayTab(){
   tab='today';setTabs();header();const V=$('view');V.replaceChildren();
   const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view'))});V.append(mb);
-  const todo=el('div',{class:'rows'},[el('div',{class:'card sub',text:'불러오는 중…'})]),G1=grp('내 종목 할 일',null,null,[todo]);V.append(G1);
+  const todo=el('div',{class:'rows'},[el('div',{class:'card sub',text:'불러오는 중…'})]),G1=grp('내 종목',null,null,[todo]);V.append(G1);
   const buy=el('div',{cx:'st8'});V.append(buy);
   const lrow=(t,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'more',text:t}),el('span')])]);
   let M=null;try{M=await loadMkt()}catch(e){}
   if(tab!=='today')return;
   if(M){const v=MKV0=mktVerdict(M),b=mb.querySelector('.hv b'),sit=M.ag&&M.ag.mk&&M.ag.mk.sit,mi=M.ag&&M.ag.mi;b.textContent=v.big||v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=(v.ev?v.ev+' ':'')+v.act}else mb.remove();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
-  if(D){const dt=D.asof.slice(5).replace('-','/'),Wn=(D.near||[]).filter(x=>have.has(x.s));
-    buy.append(grp(D.mk&&D.mk.bad?'오늘 돌파한 종목':'오늘 사는 자리',D.brk.length,`${dt} 종가 · 미너비니 규칙 ${String(D.ver||'')>='v3'?D.ver:'v3'}${D.mk&&D.mk.bad?' · 조정장이라 지금은 안 사요':''}`,[D.brk.length?el('div',{class:'rows'},D.brk.map(x=>agRow(D,have,x,'brk'))):el('div',{class:'card sub',text:'오늘은 사는 자리가 없어요. 기다리는 것도 매매예요.'})]));
-    buy.append(grp('관심 종목 중 돌파 임박',Wn.length,null,[el('div',{class:'rows'},[...Wn.map(x=>agRow(D,have,x,'near')),lrow(`피벗 코앞 후보 ${(D.near||[]).length}개 전부 보기`,()=>watch($('view')))])]))}
+  if(D){const nb=D.brk.length,nn=(D.near||[]).length;buy.append(el('div',{class:'rows'},[lrow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개 · 관심 탭에서 보기`,()=>watch($('view')))]))}
   const H=loadMine(),L=[],R=[];
   await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);L.push({s:h.s,d:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,qty:+h.qty||0,px:q.price,cost:h.cost});
     R.push({s:h.s,a:r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),t:r.out[0][0],why:r.out[0][2].split(/[.\n]/)[0],g:q.price/h.cost-1,h,q,r})}catch(e){}}));
@@ -2001,19 +1999,15 @@ async function todayTab(){
   const hrow=x=>{const wrap=el('div',{class:'rowwrap'}),btn=el('button',{type:'button',class:'rowi','aria-expanded':'false',onclick:()=>hopen(wrap,btn,x)},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(x.s)}),nmSmall(x.s)?el('span',{class:'ko',text:nmSmall(x.s)}):'']),el('span',{class:'mini',text:x.why})]),
      el('span',{class:'r'},[el('span',{class:'chip '+(x.t==='bad'?'bad':x.t==='ok'?'ok':'meh'),text:x.a}),el('span',{class:'chip',text:pct(x.g)})])]);wrap.append(btn);return wrap};
-  todo.replaceChildren(...(!H.length?[el('div',{class:'card sub',text:'내 주식 탭에 종목을 넣으면 여기에 오늘 할 일이 떠요.'})]:act.length?act.map(hrow):[el('div',{class:'card sub',text:`보유 ${R.length}종목 · 오늘 할 일 없음`})]));
-  G1.querySelector('.gh').append(el('span',{class:'cnt',text:String(act.length)}));
-  // 내 자산 안에서: 지금 들고 있는 종목의 비중·수익·손절까지, 현금, 빈자리, 손절이 다 맞으면 잃는 돈
-  if(H.length){const BL=loadBal(),fx=FXV||BL.fx||1350,kr=x=>/\.K[SQ]$/.test(x.s)||x.q.cur==='KRW',won=v=>v>=1e8?(v/1e8).toFixed(2)+'억':Math.round(v/1e4).toLocaleString()+'만';
-    const P=R.filter(x=>+x.h.qty>0).map(x=>{const k=kr(x)?1:fx,v=x.h.qty*x.q.price*k,st=+x.h.stop||0,ls=st&&st<x.q.price?x.h.qty*(x.q.price-st)*k:0;return{x,v,ls,st}}).sort((a,b)=>b.v-a.v);
-    const stk=P.reduce((a,y)=>a+y.v,0),cash=Math.max(0,BL.cash||0),tot=stk+cash,LS=P.reduce((a,y)=>a+y.ls,0),mx=(MKV0&&MKV0.maxpos)||6,free=Math.max(0,mx-P.length);
-    if(tot>0){const pc=v=>(v/tot*100).toFixed(0)+'%',row=(k,sm,v,t)=>el('div',{class:'cmd'},[el('span',{},[tx(k),sm?el('small',{text:sm}):null]),el('b',{class:t||'',text:v})]);
-      const kv=el('div',{class:'kv'},[['총자산',won(tot)+'원'],['주식',pc(stk)],['현금',cash?pc(cash):'안 넣음'],['빈자리',`${free}/${mx}`]].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{text:v})])));
-      const rows=P.map(({x,v,st})=>row(nmBig(x.s),`수익 ${pct(x.g)} · ${st?'손절까지 '+pp(st/x.q.price-1):'손절선 없음'}${v/tot>0.25?' · 한 종목 25% 넘음':''}`,pc(v),v/tot>0.25?'meh':''));
-      if(cash)rows.push(row('현금',null,pc(cash)));
-      const box=el('div',{class:'mm'},[kv,...rows,el('p',{class:'sub',cx:'m0',text:(LS?`지금 가격에서 손절이 다 맞으면 ${won(LS)}원(총자산의 ${(LS/tot*100).toFixed(1)}%)을 잃어요.`:'손절선이 다 본전 위거나 안 정해져 있어요.')+(cash?'':' 현금은 내 주식 탭 평가금액 카드에 넣으면 비중이 맞게 나와요.')})]);
-      G1.before(grp('내 자산 안에서',P.length,`${P.length}종목 들고 있어요 · 자리 ${P.length}/${mx}`,[box]))}}
-  if(D&&MKV0){const ph=el('div');G1.before(ph);engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c)}else ph.remove()}).catch(e=>{console.error(e);ph.remove()})}
+  {const BL=loadBal(),fx=FXV||BL.fx||1350,won=v=>v>=1e8?(v/1e8).toFixed(2)+'억':Math.round(v/1e4).toLocaleString()+'만',mxp=(MKV0&&MKV0.maxpos)||6;
+   const VAL=x=>+x.h.qty>0?x.h.qty*x.q.price*(isKR(x.s)?1:fx):0,stk=R.reduce((a,x)=>a+VAL(x),0),cash=Math.max(0,BL.cash||0),tot=stk+cash,nh=R.filter(x=>+x.h.qty>0).length;
+   const LS=R.reduce((a,x)=>{const st=+x.h.stop||0;return a+(+x.h.qty>0&&st&&st<x.q.price?x.h.qty*(x.q.price-st)*(isKR(x.s)?1:fx):0)},0),ord=x=>x.a==='보유'?2:x.t==='bad'?0:1;
+   const hrow2=x=>{const w=hrow(x),m=w.querySelector('.mini'),v=VAL(x),st=+x.h.stop||0;if(m)m.textContent=(tot>0&&v?`비중 ${(v/tot*100).toFixed(0)}%${v/tot>0.25?'(많음)':''} · `:'')+(st?`손절 ${pp(st/x.q.price-1)}`:'손절선 없음');return w};
+   todo.replaceChildren(...(!H.length?[el('div',{class:'card sub',text:'내 주식 탭에 종목을 넣으면 여기에 오늘 할 일이 떠요.'})]:R.slice().sort((a,b)=>ord(a)-ord(b)||VAL(b)-VAL(a)).map(hrow2)));
+   if(H.length&&tot>0){todo.before(el('div',{class:'mm'},[el('div',{class:'kv'},[['총자산',won(tot)+'원'],['주식',(stk/tot*100).toFixed(0)+'%'],['현금',cash?(cash/tot*100).toFixed(0)+'%':'안 넣음'],['빈자리',`${Math.max(0,mxp-nh)}/${mxp}`]].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{text:v})])))]));
+     todo.after(el('p',{class:'sub',cx:'m0',text:(LS?`손절이 다 맞으면 ${won(LS)}원(총자산의 ${(LS/tot*100).toFixed(1)}%)을 잃어요.`:'손절선이 다 본전 위예요.')+(cash?'':' 현금은 내 주식 탭 평가금액 카드에 넣으면 비중이 맞게 나와요.')}))}
+   G1.querySelector('.gh').append(el('span',{class:'cnt',text:String(nh||R.length)}))}
+  if(D&&MKV0){const ph=el('div');G1.after(ph);engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c)}else ph.remove()}).catch(e=>{console.error(e);ph.remove()})}
 
   // 오늘 순서: 시장 → 팔 것 → 스톱 주문 → 살 것 → 기록. 누르면 지워지고 그날 동안 기억
   {const K='tt-todo-'+today(),done=(()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}})(),IT=[],SQ={},nm=x=>nmBig(x.s),v=MKV0;
@@ -2031,7 +2025,7 @@ async function todayTab(){
      if(v&&v.tone==='bad')IT.push(['buy','새로 사는 것 없음',nb?`조정장이라서요. 돌파한 종목(${P.map(x=>x.s).join(', ')})은 관심에 두고 지켜봐요`:'조정장이고, 돌파한 종목도 없어요']);
      else if(!nb)IT.push(['buy','오늘은 사는 자리가 없어요',`기다리는 것도 매매예요. 지금 ${held}/${mx}종목`]);
      else if(free>0){P.slice(0,free).forEach((x,i)=>{const q=qty(x);IT.push(['buy-'+x.s,`${free>1||nb>1?(i+1)+'순위 ':''}${x.s} ${q?q+'주 ':''}사기 · ${x.g}등급`,
-         `${q?'약 $'+Math.round(q*x.px).toLocaleString()+' · ':'수량은 아래 종목을 펼쳐 봐요 · '}손절 $${x.stop} 스톱 주문 같이 걸기 · $${(x.piv*1.05).toFixed(2)} 넘게 올랐으면 쫓아 사지 않기`])});
+         `${q?'약 $'+Math.round(q*x.px).toLocaleString()+' · ':'수량은 관심 탭에서 펼쳐 봐요 · '}손절 $${x.stop} 스톱 주문 같이 걸기 · $${(x.piv*1.05).toFixed(2)} 넘게 올랐으면 쫓아 사지 않기`])});
        if(nb>free)IT.push(['buy-skip',`나머지 ${nb-free}개는 안 사요`,`빈자리가 ${free}개라서요 (${P.slice(free).map(x=>x.s).join(', ')})`])}
      else{const X=P.find(x=>x.g==='A'),old=x=>!x.d||(Date.now()-new Date(x.d))/864e5>=14,W=L.filter(x=>x.qty>0&&old(x)).map(x=>({s:x.s,g:x.px/x.cost-1})).sort((a,b)=>a.g-b.g)[0];
        if(v&&v.tone==='ok')IT.push(['buy',`자리 꽉 참 (${mx}종목) · 오늘은 안 사요`,'좋은 장에선 잘 가는 종목을 팔고 갈아타지 않아요']);
@@ -2044,7 +2038,7 @@ async function todayTab(){
        if(done[id]&&SQ[id]){const [x,n]=SQ[id],KR=isKR(x.s),fq=el('input',{type:'number',step:'1',min:'1',class:'field','aria-label':'판 수량',value:String(n)}),fp=el('input',{type:'number',step:'0.01',class:'field','aria-label':'판 가격',value:KR?String(Math.round(x.q.price)):x.q.price.toFixed(2)});
          b.after(el('form',{class:'tdorec',onsubmit:e=>{e.preventDefault();if(!(+fq.value>0&&+fp.value>0))return;applyTrade(x.s,'매도',fq.value,fp.value,today(),'오늘 순서');todayTab()}},[el('span',{class:'sub',text:`실제로 판 수량과 가격(${KR?'원':'$'})을 확인하고 기록해요`}),el('div',{class:'cols2 g8'},[fq,fp]),el('button',{class:'btn',type:'submit',text:'매도 기록하기'})]))}}},[el('span',{class:'bx',text:'✓'}),el('span',{class:'tx'},[el('b',{text:t}),sub?el('small',{text:sub}):null])]);return b}));
      const G0=grp('오늘 순서',null,'미너비니가 오늘 하라는 것이에요. 위에서부터 하고, 한 건 눌러서 지워요',[box]);G0.querySelector('.gh').append(cnt);G0.classList.add('gz');if(mb.isConnected)mb.after(G0);else V.prepend(G0)}}
-  // 먼저 맞히기: 미너비니 답(오늘 순서·내 종목 할 일·겨루기)을 보기 전에 종목마다 내 답부터 고른다. 맞힌 비율이 쌓임
+  // 먼저 맞히기: 미너비니 답(오늘 순서·내 종목·겨루기)을 보기 전에 종목마다 내 답부터 고른다. 맞힌 비율이 쌓임
   {const T=today(),GA=loadGuess(),day=GA[T]||(GA[T]={}),cat=a=>a==='팔기'?'전량 팔기':/절반 팔기|비중 줄이기|일부 이익/.test(a)?'일부 팔기':a.startsWith('손절선 올')?'손절 올림':'보유',OPT=['보유','손절 올림','일부 팔기','전량 팔기'];
    const Q=R.filter(x=>+x.h.qty>0),left=()=>Q.filter(x=>!day[x.s]);todayTab.blind=false;
    if(Q.length&&left().length){todayTab.blind=true;G1.classList.add('gz');const setH=h=>V.querySelectorAll('.gz').forEach(e=>{e.hidden=h});setH(true);
