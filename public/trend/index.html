@@ -606,7 +606,7 @@ function learnedCard(){
     wrongR.length?el('div',{cx:'st6'},[el('b',{text:'오늘 헷갈린 규칙'}),...wrongR.slice(0,4).map(r=>el('div',{class:'rule'},[el('b',{text:r+' · '}),tx(RULE[r].text)]))]):el('p',{class:'why',cx:'m0',text:'오늘은 헷갈린 규칙이 없어요'}),
     okK.length?el('div',{class:'tags'},okK.slice(0,6).map(k=>el('span',{class:'tg'},[mk('ok'),tx(DRILL_NAME[k])]))):''])}
 function sessionEnd(){if(S.free){save();const V=$('view');V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'연습 끝'}),el('p',{class:'why',cx:'m0',text:`${S.n}개 중 ${S.ok}개 규칙대로 했어요.`})]),learnedCard(),el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'다른 연습',onclick:prac}),el('button',{class:'btn',type:'button',text:'오늘 수련으로',onclick:home})]));return}
-  markDay();P.days[today()]=(P.days[today()]||0)+1;save();const V=$('view');V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'오늘 수련 끝'}),el('p',{class:'why',cx:'m0',text:'틀린 건 내일 다시 나와요. 오늘 배운 걸 한 장으로 정리했어요.'})]),learnedCard(),el('button',{class:'btn',type:'button',text:'처음으로',onclick:home}));}
+  markDay();P.days[today()]=(P.days[today()]||0)+1;save();pushDone();const V=$('view');V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'오늘 수련 끝'}),el('p',{class:'why',cx:'m0',text:'틀린 건 내일 다시 나와요. 오늘 배운 걸 한 장으로 정리했어요.'})]),learnedCard(),el('button',{class:'btn',type:'button',text:'처음으로',onclick:home}));}
 
 /* ---- rule flashcard: recall, reveal, rate ---- */
 function flash(V,r){
@@ -1634,14 +1634,17 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
     el('button',{type:'button',class:'linkbtn',text:'처음부터 다시 시작 (돈을 넣거나 뺐을 때)',onclick:e=>{const t=e.currentTarget;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='한 번 더 누르면 미너비니 계좌를 지우고 다시 시작해요';return}localStorage.removeItem(ENK);syncPush();todayTab()}})]);
   const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'매일 일지 보기':'매일 일지 · 오늘 한 줄 쓰기'),onclick:journal});
   return grp(T,null,`${md(E.start.d)}부터 · 같은 돈을 미너비니 규칙대로 매일 운용`,[el('div',{class:'mm'},[kv,...rows]),today_,jb,det])}
-const GSK='tt-guess',loadGuess=()=>{try{return JSON.parse(localStorage.getItem(GSK)||'{}')}catch(e){return{}}},saveGuess=g=>{try{localStorage.setItem(GSK,JSON.stringify(g))}catch(e){}syncPush()};
+const GSK='tt-guess',loadGuess=()=>{try{return JSON.parse(localStorage.getItem(GSK)||'{}')}catch(e){return{}}},saveGuess=g=>{try{localStorage.setItem(GSK,JSON.stringify(g))}catch(e){}syncPush();pushDone()};
+// 저녁 9시 공부 알림(안드로이드 앱): 오늘 먼저 맞히기·일지·수련을 했는지 앱에 넘겨준다
+function pushDone(){try{const N=window.TrendNative;if(!N||!N.setDone)return;const T=today(),H=loadMine().filter(h=>+h.qty>0),g=loadGuess()[T]||{};let sk=false;try{sk=!!localStorage.getItem('tt-gskip-'+T)}catch(e){}
+  N.setDone(JSON.stringify({d:T,guess:(!H.length||sk||H.every(h=>g[h.s]))?1:0,jnl:loadJ()[T]?1:0,train:P&&P.days&&P.days[T]?1:0}))}catch(e){}}
 // 매일 일지: 날마다 미너비니가 한 것 / 내가 한 것 / 한 줄 메모 / 두 계좌 수익률. 위에 두 줄 그래프
 const JNK='tt-jnl',loadJ=()=>{try{return JSON.parse(localStorage.getItem(JNK)||'{}')}catch(e){return{}}},saveJ=j=>{try{localStorage.setItem(JNK,JSON.stringify(j))}catch(e){}syncPush()};
 function journal(){tab='today';setTabs();header();{const h=document.querySelector('h1');if(h)h.textContent='매일 일지'}const V=$('view');scrollTo(0,0);
   V.replaceChildren(el('button',{type:'button',class:'linkbtn',text:'‹ 오늘',onclick:todayTab}));
   const E=loadEng(),T=today(),J=loadJ();
   const ta=el('textarea',{class:'field',rows:'3','aria-label':'오늘 일지',placeholder:'오늘 내 판단과 이유, 미너비니와 다르게 한 것, 배운 것 (한두 줄)',value:J[T]||''}),sv=el('div',{class:'sub',text:J[T]?'저장돼 있어요':'쓰면 바로 저장돼요'});
-  ta.addEventListener('input',()=>{const j=loadJ();if(ta.value.trim())j[T]=ta.value;else delete j[T];saveJ(j);sv.textContent='저장됨'});
+  ta.addEventListener('input',()=>{const j=loadJ();if(ta.value.trim())j[T]=ta.value;else delete j[T];saveJ(j);sv.textContent='저장됨';pushDone()});
   V.append(grp('오늘 한 줄',null,md(T),[el('div',{class:'card',cx:'st8'},[ta,sv])]));
   if(!E){V.append(el('div',{class:'card sub',text:'오늘 탭에서 미너비니 계좌를 시작하면 날마다 미너비니와 나를 나란히 기록해요.'}));return}
   const e0=(E.hist[0]||[])[1]||1,m0=E.start.my||(E.hist[0]||[])[2]||1,H=E.hist.map(x=>({d:x[3]||x[0],e:x[1]/e0-1,m:x[2]/m0-1}));
@@ -2061,9 +2064,10 @@ async function todayTab(){
      const row=x=>{const w=el('div',{cx:'st8'}),bar=el('div',{class:'fbar',role:'group','aria-label':nmBig(x.s)+' 내 답'});
        OPT.forEach(o=>bar.append(el('button',{type:'button','aria-pressed':'false',text:o,onclick:()=>{const a=cat(x.a);day[x.s]=[o,a];saveGuess(GA);bar.replaceWith(el('p',{class:'t15',cx:'m0',text:o===a?`내 답 ${o} · 미너비니도 ${a} ✓`:`내 답 ${o} · 미너비니는 ${a}`}));if(!left().length)done()}})));
        w.append(el('b',{text:`${nmBig(x.s)} · 수익 ${pct(x.g)}`}),bar);return w};
-     const skip=el('button',{type:'button',class:'linkbtn',text:'건너뛰고 답 보기',onclick:()=>done()});
+     const skip=el('button',{type:'button',class:'linkbtn',text:'건너뛰고 답 보기',onclick:()=>{try{localStorage.setItem('tt-gskip-'+T,'1')}catch(e){}done();pushDone()}});
      box.append(...left().map(row),skip,foot);
      const GQ=grp('먼저 맞히기',left().length,'미너비니 답을 보기 전에, 오늘 이 종목을 어떻게 할지 내 답부터 골라요',[box]);if(mb.isConnected)mb.after(GQ);else V.prepend(GQ)}}
+  pushDone();
   const rc=D?rotCmd(L.filter(x=>x.qty>0)):null;if(rc&&!/오늘은 없음/.test(rc.textContent))todo.append(el('div',{class:'rowwrap'},[el('div',{class:'rowi',cx:'rotrow'},[rc])]));
 }
 async function agradeCard(V){const D=await loadAG();if(!D)return null;
