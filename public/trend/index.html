@@ -1618,7 +1618,8 @@ function wCmds(r){const P=r.pivot?'$'+r.pivot.toFixed(2):null,B5=r.pivot?'$'+(r.
 function rotCmd(L){const D=MKT&&MKT.ag&&MKT.ag.model?MKT.ag:null;if(!D||!L.length)return null;
   const have=new Set(L.map(x=>x.s)),A=D.brk.filter(x=>x.g==='A'&&!have.has(x.s)),nm=s=>KO[s]?`${KO[s]}(${s})`:s,row=(k,v,t)=>el('div',{class:'cmd'},[el('span',{text:k}),el('b',{class:t,text:v})]);
   if(!A.length)return row('갈아타기','오늘은 없음','info');
-  const X=A[0];if(L.length<8)return row(`자리 ${8-L.length}개 남음 · A등급 ${X.s}`,'그냥 사','ok');
+  const X=A[0],MX=(MKV0&&MKV0.maxpos)||6;if(L.length<MX)return row(`자리 ${MX-L.length}개 남음 · A등급 ${X.s}`,'그냥 사','ok');
+  if(MKV0&&MKV0.tone==='ok')return row('갈아타기 · 좋은 장','안 해','info');
   const old=x=>!x.d||(Date.now()-new Date(x.d))/864e5>=14;
   const W=L.filter(old).map(x=>({s:x.s,g:x.px/x.cost-1})).sort((a,b)=>a.g-b.g)[0];
   if(W&&W.g<=0.05)return row(`${W.s}(${pct(W.g)}) 팔고 → ${X.s}`,'갈아타','meh');
@@ -1929,15 +1930,22 @@ async function todayTab(){
    R.filter(x=>x.a==='비중 줄이기').forEach(x=>IT.push(['cut-'+x.s,`${nm(x)} 실적 발표 전에 비중 줄이기`,x.why]));
    R.filter(x=>x.a.startsWith('손절선 올')).forEach(x=>IT.push(['stop-'+x.s,`${nm(x)} 스톱 주문을 ${mnyOf(x.h,x.h.stop)}로 바꾸기`,x.why]));
    const rest=R.filter(x=>x.a==='보유');if(rest.length)IT.push(['keep',`나머지 ${rest.length}종목은 스톱 주문이 걸려 있는지만 확인`,rest.map(nm).join(', ')]);
-   if(D){const nb=D.brk.length,held=H.filter(x=>+x.qty>0||!x.qty).length,mx=(v&&v.maxpos)||6;
-     if(v&&v.tone==='bad')IT.push(['buy','새로 사는 것 없음',nb?`돌파한 ${nb}종목은 관심에 두고 지켜봐요`:'돌파한 종목도 없어요']);
-     else if(!nb)IT.push(['buy','오늘은 사는 자리가 없어요','기다리는 것도 매매예요']);
-     else if(held>=mx)IT.push(['buy',`자리 없음 (${mx}종목 꽉 참)`,'A등급이 나오면 가장 부진한 종목(+5% 이하)을 팔고 갈아타요']);
-     else IT.push(['buy',`사는 자리 ${nb}개 확인하기`,`아래에서 펼쳐 수량과 손절선을 봐요. 지금 ${held}/${mx}종목`])}
+   if(D){const hv=new Set(H.map(x=>x.s)),P=D.brk.filter(x=>!hv.has(x.s)).sort((a,b)=>(a.g==='A'?0:1)-(b.g==='A'?0:1)||b.rs-a.rs||b.vol-a.vol),nb=P.length,held=H.filter(x=>+x.qty>0||!x.qty).length,mx=(v&&v.maxpos)||6,free=Math.max(0,mx-held);
+     let eq=0;try{eq=loadAcct().eq||0}catch(e){}const rk0=v&&v.rk!=null?v.rk:0.025;
+     const qty=x=>{const r=x.px-x.stop;if(!(eq>0&&r>0))return 0;return Math.max(0,Math.min(Math.floor(eq*rk0*(x.g==='A'?1:0.66)/r),Math.floor(eq*0.25/x.px)))};
+     if(v&&v.tone==='bad')IT.push(['buy','새로 사는 것 없음',nb?`조정장이라서요. 돌파한 종목(${P.map(x=>x.s).join(', ')})은 관심에 두고 지켜봐요`:'조정장이고, 돌파한 종목도 없어요']);
+     else if(!nb)IT.push(['buy','오늘은 사는 자리가 없어요',`기다리는 것도 매매예요. 지금 ${held}/${mx}종목`]);
+     else if(free>0){P.slice(0,free).forEach((x,i)=>{const q=qty(x);IT.push(['buy-'+x.s,`${free>1||nb>1?(i+1)+'순위 ':''}${x.s} ${q?q+'주 ':''}사기 · ${x.g}등급`,
+         `${q?'약 $'+Math.round(q*x.px).toLocaleString()+' · ':'수량은 아래 종목을 펼쳐 봐요 · '}손절 $${x.stop} 스톱 주문 같이 걸기 · $${(x.piv*1.05).toFixed(2)} 넘게 올랐으면 쫓아 사지 않기`])});
+       if(nb>free)IT.push(['buy-skip',`나머지 ${nb-free}개는 안 사요`,`빈자리가 ${free}개라서요 (${P.slice(free).map(x=>x.s).join(', ')})`])}
+     else{const X=P.find(x=>x.g==='A'),old=x=>!x.d||(Date.now()-new Date(x.d))/864e5>=14,W=L.filter(x=>x.qty>0&&old(x)).map(x=>({s:x.s,g:x.px/x.cost-1})).sort((a,b)=>a.g-b.g)[0];
+       if(v&&v.tone==='ok')IT.push(['buy',`자리 꽉 참 (${mx}종목) · 오늘은 안 사요`,'좋은 장에선 잘 가는 종목을 팔고 갈아타지 않아요']);
+       else if(X&&W&&W.g<=0.05)IT.push(['rot',`${nmBig(W.s)} 팔고 ${X.s} 사기 (갈아타기)`,`자리가 꽉 찼고 A등급이 나왔어요. 산 지 2주 넘은 종목 중 가장 부진한 ${nmBig(W.s)}(${pct(W.g)})를 팔아요`]);
+       else IT.push(['buy',`자리 꽉 참 (${mx}종목) · 오늘은 안 사요`,X?'갈아탈 만큼 부진한 종목(+5% 이하, 산 지 2주↑)이 없어요':'A등급이 아니면 갈아타지 않아요'])}}
    if(R.some(x=>/팔기|비중 줄이기/.test(x.a)))IT.push(['log','판 뒤 내 주식에 매도 기록하기','기록해야 다음 안내가 맞게 나와요']);
    if(IT.length){const left=()=>String(IT.filter(x=>!done[x[0]]).length),cnt=el('span',{class:'cnt',text:left()});
      const box=el('div',{class:'card tdos'},IT.map(([id,t,sub])=>{const b=el('button',{type:'button',class:'tdo','aria-pressed':done[id]?'true':'false',onclick:()=>{done[id]=!done[id];b.setAttribute('aria-pressed',done[id]?'true':'false');try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}cnt.textContent=left()}},[el('span',{class:'bx',text:'✓'}),el('span',{class:'tx'},[el('b',{text:t}),sub?el('small',{text:sub}):null])]);return b}));
-     const G0=grp('오늘 순서',null,'위에서부터 하나씩 하고, 한 건 눌러서 지워요',[box]);G0.querySelector('.gh').append(cnt);if(mb.isConnected)mb.after(G0);else V.prepend(G0)}}
+     const G0=grp('오늘 순서',null,'엔진이 오늘 하라는 것이에요. 위에서부터 하고, 한 건 눌러서 지워요',[box]);G0.querySelector('.gh').append(cnt);if(mb.isConnected)mb.after(G0);else V.prepend(G0)}}
   const rc=D?rotCmd(L.filter(x=>x.qty>0)):null;if(rc&&!/오늘은 없음/.test(rc.textContent))todo.append(el('div',{class:'rowwrap'},[el('div',{class:'rowi',cx:'rotrow'},[rc])]));
 }
 async function agradeCard(V){const D=await loadAG();if(!D)return null;
