@@ -1397,6 +1397,7 @@ function applyTrade(s,kind,qty,px,d,note){
   if(kind==='매수'){const q0=h.qty||0,nq=q0+qty;h.cost=+((h.cost*q0+px*qty)/nq).toFixed(2);h.qty=nq}
   else h.qty=Math.max(0,(h.qty||0)-qty);
   h.trades.push([d||today(),kind,qty,px,note||'']);
+  {const b=loadBal();if(b.cash!=null||kind==='매도'){b.cash=Math.round((b.cash||0)+(kind==='매도'?1:-1)*qty*px*(isKR(s)?1:fxNow()));saveBal(b)}}
   if(h.qty>0){saveMine(M);return}
   const B=h.trades.filter(t=>t[1]==='매수'),S=h.trades.filter(t=>t[1]==='매도'),bA=B.reduce((a,t)=>a+t[2]*t[3],0),sA=S.reduce((a,t)=>a+t[2]*t[3],0);
   const C=loadClosed();C.unshift({s,trades:h.trades,log:h.log||[],start:B[0]?.[0]||h.date,end:d||today(),pnl:+(sA-bA).toFixed(2),ret:bA?sA/bA-1:0,lastStop:h.stop});
@@ -1573,6 +1574,52 @@ function dlogPut(h,q,r){try{const D=loadDL(),a=r.out[0][1].replace('오늘 할 �
   if(L.length&&L.at(-1)[0]===T){const o=L.at(-1);if(o[2]===row[2]&&o[3]===row[3]&&o[4]===row[4])return;L[L.length-1]=row}else L.push(row);D[h.s]=L.slice(-400);localStorage.setItem(DLK,JSON.stringify(D));syncPush()}catch(e){}}
 function dlogBox(h){const L=(loadDL()[h.s]||[]).slice(-10).reverse();if(!L.length)return null;
   return el('div',{cx:'st8'},[el('b',{text:'엔진 판단 기록 (앱을 연 날마다)'}),el('div',{class:'dlist'},L.map(([d,qd,a,px,st])=>el('div',{class:'dsec'},[el('b',{text:`${md(d)} · ${a}`}),el('p',{class:'t15',text:`가격 ${mnyOf(h,px)}${st?' · 손절선 '+mnyOf(h,st):''}`})])))])}
+// ===== 엔진 계좌(그림자): 시작한 날 내 총자산·내 종목 그대로에서 출발해, 앱이 매일 말하는 대로 기계적으로 운용 → 내 계좌와 수익률 비교 =====
+const ENK='tt-eng',loadEng=()=>{try{return JSON.parse(localStorage.getItem(ENK)||'null')}catch(e){return null}},saveEng=e=>{try{localStorage.setItem(ENK,JSON.stringify(e))}catch(_){}syncPush()};
+const isKR=s=>/\.K[SQ]$/.test(s),fxNow=()=>FXV||loadBal().fx||1350;
+function myTotal(R){const b=loadBal(),fx=fxNow();return R.filter(x=>+x.h.qty>0).reduce((a,x)=>a+x.h.qty*x.q.price*(isKR(x.s)?1:fx),0)+(b.cash||0)-(b.loan||0)}
+async function engValue(E){const fx=fxNow();let v=E.cash-(E.loan||0);for(const p of E.pos){let px=p.last||p.cost;try{px=(await quote(p.s)).price}catch(e){}p.last=px;v+=p.qty*px*(isKR(p.s)?1:fx)}return v}
+function engStart(R){const b=loadBal(),T=today();
+  const pos=R.filter(x=>+x.h.qty>0).map(x=>({s:x.s,cost:x.h.cost,qty:+x.h.qty,stop:x.h.stop||null,log:(x.h.log||[]).slice(),trades:(x.h.trades||[[x.h.date||T,'매수',+x.h.qty,x.h.cost,'']]).slice(),cur:isKR(x.s)?'KRW':'USD',date:x.h.date||null}));
+  const my=myTotal(R);const E={start:{d:T,my},cash:b.cash||0,loan:b.loan||0,pos,asof:'',hist:[],tl:[]};saveEng(E);return E}
+async function engStep(E,D){if(!D||!MKV0||E.asof>=D.asof)return false;const fx=fxNow(),d=D.asof,did=[],k=s=>isKR(s)?1:fx;
+  const sell=(p,n,px,why)=>{n=Math.min(p.qty,Math.max(1,Math.round(n)));p.qty-=n;E.cash+=n*px*k(p.s);p.trades.push([d,'매도',n,+px.toFixed(2),why]);did.push(`${nmBig(p.s)} ${n}주 팔았어요 · ${why}`)};
+  for(const p of E.pos.slice()){let q;try{q=await quote(p.s)}catch(e){continue}
+    if(E.asof&&p.stop){const i=q.T.findIndex(t=>new Date(t*1000).toISOString().slice(0,10)>E.asof);
+      if(i>=0){const j=q.bars.slice(i).findIndex(b=>b[2]<=p.stop);if(j>=0){const b=q.bars[i+j];sell(p,p.qty,Math.min(b[0],p.stop),'손절선에 닿음');continue}}}
+    const r=coachHolding(p,q),a=r.out[0][1].replace('오늘 할 일: ','');
+    if(/^팔기/.test(a))sell(p,p.qty,q.price,'엔진: 팔기');
+    else if(/^절반 팔기/.test(a))sell(p,p.qty/2,q.price,'엔진: 절반 팔기 (2R)');
+    else if(/^일부 이익 실현/.test(a))sell(p,p.qty/3,q.price,'엔진: 일부 이익 실현');
+    else if(/^비중 줄이기/.test(a)){const m=r.out[0][2].match(/(\d+)주를 팔아/);if(m)sell(p,+m[1],q.price,'엔진: 실적 발표 전 비중 줄이기')}
+    if(p.qty>0&&r.ns&&(!p.stop||r.ns>p.stop)){p.log.push([d,p.stop,r.ns,'엔진']);did.push(`${nmBig(p.s)} 손절선 ${p.stop?mnyOf(p,p.stop)+' → ':''}${mnyOf(p,r.ns)}`);p.stop=r.ns}}
+  E.pos=E.pos.filter(p=>p.qty>0);
+  const v=MKV0,eqW=await engValue(E),eqU=eqW/fx,hv=new Set(E.pos.map(p=>p.s)),mx=v.maxpos||6;
+  if(v.tone!=='bad'){const P=(D.brk||[]).filter(x=>!hv.has(x.s)).sort((a,b)=>(a.g==='A'?0:1)-(b.g==='A'?0:1)||b.rs-a.rs||b.vol-a.vol);
+    for(const x of P){if(E.pos.length>=mx)break;const r0=x.px-x.stop;if(!(r0>0))continue;
+      let n=Math.min(Math.floor(eqU*(v.rk!=null?v.rk:0.025)*(x.g==='A'?1:0.66)/r0),Math.floor(eqU*0.25/x.px),Math.floor(E.cash/fx/x.px));if(n<1)continue;
+      E.cash-=n*x.px*fx;E.pos.push({s:x.s,cost:x.px,qty:n,stop:x.stop,log:[[d,null,x.stop,'처음 손절선']],trades:[[d,'매수',n,x.px,'엔진']],cur:'USD',date:d});did.push(`${x.s} ${n}주 샀어요 · ${x.g}등급 · 손절 $${x.stop}`)}}
+  else if((D.brk||[]).length)did.push('조정장이라 새로 안 샀어요');
+  E.tl.push([d,did.length?did:['할 일 없음 · 들고 가요']]);E.tl=E.tl.slice(-60);E.asof=d;return true}
+async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
+  const T='엔진 계좌와 비교';
+  if(!E){const my=myTotal(R);if(!(my>0))return grp(T,null,null,[el('div',{class:'card sub',text:'내 주식 탭 평가금액 카드에 현금을 넣으면, 그 총자산으로 엔진 계좌를 시작할 수 있어요.'})]);
+    const b=el('button',{class:'btn',type:'button',text:`지금 총자산 ${won(my)}으로 시작하기`,onclick:async()=>{b.disabled=true;b.textContent='시작하는 중…';const E2=engStart(R);await engStep(E2,D);E2.hist.push([D.asof,await engValue(E2),myTotal(R)]);saveEng(E2);todayTab()}});
+    return grp(T,null,'같은 돈으로 엔진이 매일 운용하면 어떻게 되는지 옆에 둬요',[el('div',{class:'card',cx:'st8'},[el('p',{class:'t15',cx:'m0',text:'오늘 내 총자산과 내 종목 그대로에서 출발해요. 그 뒤로 엔진은 앱이 매일 말하는 대로만 사고팔아요. 나는 내 판단대로 하고, 수익률을 나란히 비교해요.'}),b])])}
+  if(await engStep(E,D)){}
+  const ev=await engValue(E),h=E.hist;let mv=myTotal(R);const mOk=full&&mv>0;if(!mOk)mv=(h.at(-1)||[])[2]||E.start.my;if(!h.length||h.at(-1)[0]!==E.asof)h.push([E.asof,ev,mv]);else if(mOk)h[h.length-1]=[E.asof,ev,mv];else h[h.length-1][1]=ev;saveEng(E);
+  const e0=h[0][1],m0=E.start.my||h[0][2],er=ev/e0-1,mr=mv/m0-1,dp=(mr-er)*100;
+  const kv=el('div',{class:'kv'},[['엔진',pct(er)],['나',pct(mr)],['차이',`${dp>=0?'+':''}${dp.toFixed(1)}%p`]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i<2?((i?mr:er)>=0?'pos':'neg'):'',text:v})])));
+  const fxx=fxNow(),last=E.tl.at(-1);
+  const rows=[el('div',{class:'cmd'},[el('span',{},[tx('엔진 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(e0)}`})]),el('b',{text:won(ev)})]),
+    el('div',{class:'cmd'},[el('span',{},[tx('내 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(m0)}`})]),el('b',{text:won(mv)})])];
+  const today_=last?el('div',{class:'dlist'},[el('div',{class:'dsec'},[el('b',{text:`${md(last[0])} 엔진이 한 것`}),...last[1].map(t=>el('p',{class:'t15',text:'· '+t}))])]):null;
+  const posL=E.pos.map(p=>{const px=p.last||p.cost,v=p.qty*px*(isKR(p.s)?1:fxx);return el('div',{class:'cmd'},[el('span',{},[tx(nmBig(p.s)),el('small',{text:`${p.qty}주 · 수익 ${pct(px/p.cost-1)} · 손절 ${p.stop?mnyOf(p,p.stop):'없음'}`})]),el('b',{text:ev>0?(v/ev*100).toFixed(0)+'%':''})])});
+  const cashP=ev>0?((E.cash-(E.loan||0))/ev*100).toFixed(0)+'%':'';
+  const det=el('details',{class:'addbox more'},[el('summary',{text:`엔진이 들고 있는 것 ${E.pos.length}종목 · 현금 ${cashP}`}),el('div',{class:'mm',cx:'mt8'},posL.length?posL:[el('div',{class:'sub',text:'종목 없음 · 전부 현금'})]),
+    E.tl.length>1?el('div',{class:'dlist',cx:'mt8'},E.tl.slice(-8,-1).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',text:'· '+t}))]))):null,
+    el('button',{type:'button',class:'linkbtn',text:'처음부터 다시 시작 (돈을 넣거나 뺐을 때)',onclick:e=>{const t=e.currentTarget;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='한 번 더 누르면 엔진 계좌를 지우고 다시 시작해요';return}localStorage.removeItem(ENK);syncPush();todayTab()}})]);
+  return grp(T,null,`${md(E.start.d)}부터 · 같은 돈으로 엔진이 매일 운용`,[el('div',{class:'mm'},[kv,...rows]),today_,det])}
 // 더 사기(피라미딩): 수익 중 + 평단 위에 새 피벗 + 미너비니 필수 조건. 첫 매수의 절반, 추가분 손절은 새 박스 바닥.
 function addOn(h,q,r,w){
   if(true||!w||mmGrade(w).g!=='A'||!w.pivot||r.out[0][0]==='bad'||r.g<0.02||w.pivot<h.cost*1.02)return null;
@@ -1937,6 +1984,7 @@ async function todayTab(){
       if(cash)rows.push(row('현금',null,pc(cash)));
       const box=el('div',{class:'mm'},[kv,...rows,el('p',{class:'sub',cx:'m0',text:(LS?`지금 가격에서 손절이 다 맞으면 ${won(LS)}원(총자산의 ${(LS/tot*100).toFixed(1)}%)을 잃어요.`:'손절선이 다 본전 위거나 안 정해져 있어요.')+(cash?'':' 현금은 내 주식 탭 평가금액 카드에 넣으면 비중이 맞게 나와요.')})]);
       G1.before(grp('내 자산 안에서',P.length,`${P.length}종목 들고 있어요 · 자리 ${P.length}/${mx}`,[box]))}}
+  if(D&&MKV0){const ph=el('div');G1.before(ph);engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected)ph.replaceWith(c);else ph.remove()}).catch(e=>{console.error(e);ph.remove()})}
 
   // 오늘 순서: 시장 → 팔 것 → 스톱 주문 → 살 것 → 기록. 누르면 지워지고 그날 동안 기억
   {const K='tt-todo-'+today(),done=(()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}})(),IT=[],nm=x=>nmBig(x.s),v=MKV0;
@@ -2256,12 +2304,13 @@ async function market(V){
 const SKEY='tt-sync',STS='tt-sync-ts';
 const syncCode=()=>{try{return localStorage.getItem(SKEY)||''}catch(e){return''}};
 let syncTimer=null,syncMsg='';
-function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),dlog:loadDL(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
+function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),dlog:loadDL(),eng:loadEng(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
 // 서버 쪽이 더 많이 진행됐으면 가져온다 (수련: 푼 문제 수, 가상 계좌: 매매 수)
 function syncTake(d){
   if(Array.isArray(d.pension)&&d.pension.length>=loadPen().length){try{localStorage.setItem(PNKEY,JSON.stringify(d.pension))}catch(e){}}
   if(Array.isArray(d.closed)&&d.closed.length>=loadClosed().length){try{localStorage.setItem(CKEY,JSON.stringify(d.closed))}catch(e){}}
   if(d.start&&d.start.eq&&!localStorage.getItem('tt-start')){try{localStorage.setItem('tt-start',JSON.stringify(d.start))}catch(e){}}
+  if(d.eng&&d.eng.start){const m=loadEng();if(!m||(d.eng.asof||'')>(m.asof||''))try{localStorage.setItem(ENK,JSON.stringify(d.eng))}catch(e){}}
   if(d.dlog&&typeof d.dlog==='object'){const m=loadDL();for(const k in d.dlog)if(!m[k]||d.dlog[k].length>m[k].length)m[k]=d.dlog[k];try{localStorage.setItem(DLK,JSON.stringify(m))}catch(e){}}
   if(Array.isArray(d.ovr)&&d.ovr.length>=loadOv().length){try{localStorage.setItem(OVKEY,JSON.stringify(d.ovr))}catch(e){}}
   if(Array.isArray(d.review)&&d.review.length>=loadRev().length){try{localStorage.setItem(RVKEY,JSON.stringify(d.review))}catch(e){}}
