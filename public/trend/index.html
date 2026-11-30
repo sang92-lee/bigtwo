@@ -1864,16 +1864,21 @@ async function todayTab(){
   if(M){const v=MKV0=mktVerdict(M),b=mb.querySelector('.hv b'),sit=M.ag&&M.ag.mk&&M.ag.mk.sit,mi=M.ag&&M.ag.mi;b.textContent=v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=(sit?`지금 상황: ${sit}. `:'')+v.act}else mb.remove();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
   if(D){const dt=D.asof.slice(5).replace('-','/'),Wn=(D.near||[]).filter(x=>have.has(x.s));
-    buy.append(grp('오늘 사는 자리',D.brk.length,`${dt} 종가 · 미너비니 규칙 ${String(D.ver||'')>='v3'?D.ver:'v3'}`,[D.brk.length?el('div',{class:'rows'},D.brk.map(x=>agRow(D,have,x,'brk'))):el('div',{class:'card sub',text:'오늘은 사는 자리가 없어요. 기다리는 것도 매매예요.'})]));
+    buy.append(grp(D.mk&&D.mk.bad?'오늘 돌파한 종목':'오늘 사는 자리',D.brk.length,`${dt} 종가 · 미너비니 규칙 ${String(D.ver||'')>='v3'?D.ver:'v3'}${D.mk&&D.mk.bad?' · 조정장이라 지금은 안 사요':''}`,[D.brk.length?el('div',{class:'rows'},D.brk.map(x=>agRow(D,have,x,'brk'))):el('div',{class:'card sub',text:'오늘은 사는 자리가 없어요. 기다리는 것도 매매예요.'})]));
     buy.append(grp('관심 종목 중 돌파 임박',Wn.length,null,[el('div',{class:'rows'},[...Wn.map(x=>agRow(D,have,x,'near')),lrow(`피벗 코앞 후보 ${(D.near||[]).length}개 전부 보기`,()=>watch($('view')))])]))}
   const H=loadMine(),L=[],R=[];
   await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);L.push({s:h.s,d:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,qty:+h.qty||0,px:q.price,cost:h.cost});
-    R.push({s:h.s,a:r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),t:r.out[0][0],why:r.out[0][2].split(/[.\n]/)[0],g:q.price/h.cost-1})}catch(e){}}));
+    R.push({s:h.s,a:r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),t:r.out[0][0],why:r.out[0][2].split(/[.\n]/)[0],g:q.price/h.cost-1,h,q,r})}catch(e){}}));
   if(tab!=='today')return;
   const act=R.filter(x=>x.a!=='보유').sort((a,b)=>(a.t==='bad'?0:1)-(b.t==='bad'?0:1));
-  const hrow=x=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{(LSTATE.mine||(LSTATE.mine={g:'전체',q:''})).open=x.s;mine($('view'))}},
+  const goMine=x=>{(LSTATE.mine||(LSTATE.mine={g:'전체',q:''})).open=x.s;mine($('view'))};
+  const hopen=(wrap,btn,x)=>{const o=wrap.querySelector('.rowd');if(o){o.remove();btn.setAttribute('aria-expanded','false');return}
+    btn.setAttribute('aria-expanded','true');const h=x.h,q=x.q;
+    wrap.append(el('div',{class:'rowd'},[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(x.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(x.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),
+      mmCmds(h,q,x.r,null,null),el('div',{class:'row'},[el('button',{type:'button',class:'btn',text:'내 주식에서 매매 기록하기',onclick:()=>goMine(x)})])]))};
+  const hrow=x=>{const wrap=el('div',{class:'rowwrap'}),btn=el('button',{type:'button',class:'rowi','aria-expanded':'false',onclick:()=>hopen(wrap,btn,x)},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(x.s)}),nmSmall(x.s)?el('span',{class:'ko',text:nmSmall(x.s)}):'']),el('span',{class:'mini',text:x.why})]),
-     el('span',{class:'r'},[el('span',{class:'chip '+(x.t==='bad'?'bad':x.t==='ok'?'ok':'meh'),text:x.a}),el('span',{class:'chip',text:pct(x.g)})])])]);
+     el('span',{class:'r'},[el('span',{class:'chip '+(x.t==='bad'?'bad':x.t==='ok'?'ok':'meh'),text:x.a}),el('span',{class:'chip',text:pct(x.g)})])]);wrap.append(btn);return wrap};
   todo.replaceChildren(...(!H.length?[el('div',{class:'card sub',text:'내 주식 탭에 종목을 넣으면 여기에 오늘 할 일이 떠요.'})]:act.length?act.map(hrow):[el('div',{class:'card sub',text:`보유 ${R.length}종목 · 오늘 할 일 없음`})]));
   G1.querySelector('.gh').append(el('span',{class:'cnt',text:String(act.length)}));
   const rc=D?rotCmd(L.filter(x=>x.qty>0)):null;if(rc&&!/오늘은 없음/.test(rc.textContent))todo.append(el('div',{class:'rowwrap'},[el('div',{class:'rowi',cx:'rotrow'},[rc])]));
