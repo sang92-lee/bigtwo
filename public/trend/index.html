@@ -777,7 +777,7 @@ function drill(V,kind,asRule){
   if(kind==='warn')return warnDrill(V,asRule);
   const hs={hint:false};
   const fresh=!it('d:'+kind);let q=null,Qd;const pool=f=>Q.filter(f);
-  if(kind==='ma'){q=pickFresh(Q);const v=rnd([0,1,2]);
+  if(kind==='ma'){const v=rnd([0,1,2]),far=x=>{const L=x.look,m=x.ma;if(!m||m[2][L]==null||m[2][L-22]==null||m[1][L]==null)return true;return v===0?Math.abs(x.bars[L][3]/m[2][L]-1)>=0.03:v===1?Math.abs(m[2][L]/m[2][L-22]-1)>=0.01:Math.abs(m[0][L]/m[1][L]-1)>=0.015},cl=pool(far);q=pickFresh(cl.length>=8?cl:Q);
     if(v===0)Qd={text:'오늘 가격이 200일선(회색)보다 위에 있을까?',look:'맨 오른쪽 봉이 오늘이에요. 이 봉이 회색 선보다 위에 떠 있는지 봐요.',opts:[['위에 있다',null,true],['아래에 있다',null,false]],ansv:String(q.above200),
       see:q.above200?'오늘 봉이 회색 선 위에 떠 있어요.':'오늘 봉이 회색 선 아래에 있어요.',why:'200일선은 약 1년 평균 가격이에요. 그보다 위라는 건 사람들이 1년 평균보다 비싸게 사주고 있다는 뜻이라, 미너비니는 이런 주식만 봐요.',hl:['m200'],rule:'R2'};
     else if(v===1)Qd={text:'200일선(회색)이 한 달 전보다 올라가 있을까?',look:'회색 선 위의 동그라미 두 개를 비교해요. 왼쪽이 한 달 전, 오른쪽이 오늘이에요.',opts:[['올라갔다',null,true],['아니다',null,false]],ansv:String(q.up200),mark:true,
@@ -797,7 +797,7 @@ function drill(V,kind,asRule){
       see:fails.length?fails.map(i=>FAILTXT[i]).join('. ')+'.':'선 순서, 기울기, 1년 최고·최저가와의 거리 모두 조건을 만족해요.',
       why:'7개가 다 맞아야 "오르는 시기"로 봐요. 하나라도 빠지면 아직 사지 않고 기다려요.',draw:{zoom:true,w52:true},rule:fails.length?'R'+(fails[0]+2):'R1',
       extra:()=>el('ul',{class:'chain'},q.tp.map((v,i)=>el('li',{},[mk(v?'ok':'bad'),tx(TPn[i])])))}}
-  else if(kind==='vcp'){q=pickFresh(pool(x=>x.cons.length>=2));
+  else if(kind==='vcp'){q=pickFresh(pool(x=>x.cons.length>=2&&(!x.vcp||x.cons[x.cons.length-1][2]<=0.75*x.cons[0][2])));
     Qd={text:'파란 상자(바닥 다지는 구간) 안에서, 흔들림이 점점 작아졌을까?',look:'상자 안에서 꼭대기→바닥으로 빠진 폭을 왼쪽부터 비교해요. 갈수록 짧아지면 "작아졌다"예요.',
       opts:[['점점 작아졌다',null,true],['들쭉날쭉하다',null,false]],ansv:String(q.vcp),
       see:`빠진 폭: ${q.cons.map(c=>'-'+Math.round(c[2]*100)+'%').join(' → ')} (차트에 숫자로 표시했어요). ${q.vcp?'갈수록 작아졌어요.':'작아졌다 커졌다 해요.'}`,
@@ -833,15 +833,15 @@ function drill(V,kind,asRule){
       see:'손절선은 "여기까지 오면 내가 틀렸다"는 약속이에요.',why:'작게 잃으면 금방 회복하지만, -50%가 되면 본전까지 +100%가 필요해요. 떨어질 때 더 사는(물타기) 것도 안 해요.',rule:'R17'}}
   if(ADV.includes(kind)){Qd=advQ(kind);q=Qd.q||null}
   const QV={stage:['이 주식, 지금 사계절로 치면 어느 시기일까?','미너비니라면 지금 이 차트를 볼까? 어느 시기인지 골라봐요.'],
-    which:['체크리스트 7개를 이 차트에 대보면, 걸리는 게 있을까?','이 주식이 "오르는 시기"가 아니라면, 어느 조건 때문일까?'],
+    which:['체크리스트 7개를 이 차트에 대보면, 걸리는 게 있을까?','오르는 시기 조건 7개 중, 이 차트가 못 채운 게 있을까?'],
     vcp:['바닥 다지는 동안, 출렁임이 점점 잦아들었을까?','상자 안 흔들림이 갈수록 얕아졌을까, 아닐까?'],
-    dry:['칠한 10일 동안 시장이 조용해졌을까?','최근 10일, 사고파는 양이 평소보다 줄었을까?'],
+    dry:['칠한 10일 동안 거래가 조용해졌을까? (거래량이 줄었을까)','최근 10일, 사고파는 양이 평소보다 줄었을까?'],
     act:['지금 내 돈이라면, 오늘 어떻게 할까?','이 차트를 처음 본 오늘, 살까 기다릴까 넘길까?','오늘 장 마감. 주문을 넣을까?'],
     pivotpick:['넘어야 할 진짜 문턱은 어느 선일까?','돌파를 확인할 기준선은 A·B·C 중 어디일까?'],
     stopplace:['사기 전에 "여기 깨지면 판다"를 정한다면 어디?','이 자리에서 산다면, 틀렸다고 인정할 가격은?'],
-    follow:['샀는데 엿새가 지났어요. 이 주식, 힘이 있어 보여요?','산 뒤 6일 성적표, 몇 점일까?'],
+    follow:['샀는데 엿새가 지났어요. 이 주식, 힘이 있어 보여요?','산 뒤 6일, 이 흐름은 건강할까 경고일까?'],
     conscount:['상자 안에서 크게 출렁인 건 몇 번?','바닥을 다지면서 몇 번 크게 흔들렸을까?'],
-    accum:['바닥에서 큰손은 사 모았을까, 팔고 있었을까?','바닥 구간 거래량, 어느 쪽 힘이 더 셌을까?'],
+    accum:['바닥에서 거래량이 실린 날은 오른 날이 많았을까, 내린 날이 많았을까?','바닥 구간 거래량, 어느 쪽 힘이 더 셌을까?'],
     compare:['둘 중 하나만 살 수 있다면?','책대로라면 오늘 어느 쪽을 고를까?','돈이 한 종목치밖에 없어요. 어디에 넣을까?','미너비니가 고를 차트는 A일까 B일까?'],
     tappivot:['돌파를 확인할 문턱을 차트에서 눌러 봐요.','이 박스의 천장, 어디쯤일까? 눌러 봐요.','거래량과 함께 넘어야 할 가격을 찍어 봐요.'],
     sellext:['꽤 많이 올랐어요. 지금 할 일은?','수익이 커졌어요. 미너비니라면 지금?','이 급등, 들고 갈까 일부 챙길까?'],
@@ -852,7 +852,7 @@ function drill(V,kind,asRule){
     size:['손절폭이 이만큼이면 몇 주 살까?','틀려도 계좌 2.5%만 잃으려면 몇 주?','이 자리, 얼마나 크게 살까?'],
     ev:['이 손절폭이면 얼마는 벌어야 할까?','손익비로 따지면 살 만한 자리일까?','잃을 만큼의 몇 배를 노려야 할까?'],
     cut:['손절선에 닿았어요. 지금 할 일은?','뉴스는 좋은데 손절선이 깨졌어요. 어떻게 할까?','손절선 아래로 내려왔어요. 기다려 볼까?']};
-  if(QV[kind]&&!asRule&&!Qd.noChart)Qd.text=rnd([Qd.text,...QV[kind]]);   // 숫자가 문제 글에 들어 있는 계산 문제(크기·기대값)는 글을 바꾸지 않는다
+  if(QV[kind]&&!asRule&&!Qd.noChart&&!/\d/.test(Qd.text))Qd.text=rnd([Qd.text,...QV[kind]]);   // 숫자가 문제 글에 들어 있는 계산 문제(크기·기대값)는 글을 바꾸지 않는다
   if(Qd.cls==='one'&&!['which','conscount'].includes(kind))Qd.opts=Qd.opts.slice().sort(()=>Math.random()-0.5);
   const right=Qd.right||(v=>v===Qd.ansv);
   const cvId='cv'+Math.random().toString(36).slice(2,7);
