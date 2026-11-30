@@ -1566,7 +1566,13 @@ function autoStop(h,q){
   let r=coachHolding(h,q);
   if(r.ns&&r.ns>h.stop){h.log=[...(h.log||[]),[today(),h.stop,r.ns,r.out[0][2].split('\n')[0]]];h.stop=r.ns;saveStopOf(h);r=coachHolding(h,q);r.raised=true}
   const lg=(h.log||[]).at(-1);if(lg&&lg[1]&&lg[0]===today()&&!/팔기/.test(r.out[0][1])){const rest=r.out[0][2].split('\n').filter(t=>t.startsWith('팔 때'));r.out[0]=['meh',`오늘 할 일: 손절선 올렸어요 → ${mnyOf(h,h.stop)}`,[lg[3],...rest].join('\n')]}
+  dlogPut(h,q,r);
   return r}
+const DLK='tt-dlog',loadDL=()=>{try{return JSON.parse(localStorage.getItem(DLK)||'{}')}catch(e){return{}}};
+function dlogPut(h,q,r){try{const D=loadDL(),a=r.out[0][1].replace('오늘 할 일: ',''),L=D[h.s]||[],T=today(),row=[T,q.date||'',a,+(+q.price).toFixed(2),h.stop||null];
+  if(L.length&&L.at(-1)[0]===T){const o=L.at(-1);if(o[2]===row[2]&&o[3]===row[3]&&o[4]===row[4])return;L[L.length-1]=row}else L.push(row);D[h.s]=L.slice(-400);localStorage.setItem(DLK,JSON.stringify(D));syncPush()}catch(e){}}
+function dlogBox(h){const L=(loadDL()[h.s]||[]).slice(-10).reverse();if(!L.length)return null;
+  return el('div',{cx:'st8'},[el('b',{text:'엔진 판단 기록 (앱을 연 날마다)'}),el('div',{class:'dlist'},L.map(([d,qd,a,px,st])=>el('div',{class:'dsec'},[el('b',{text:`${md(d)} · ${a}`}),el('p',{class:'t15',text:`가격 ${mnyOf(h,px)}${st?' · 손절선 '+mnyOf(h,st):''}`})])))])}
 // 더 사기(피라미딩): 수익 중 + 평단 위에 새 피벗 + 미너비니 필수 조건. 첫 매수의 절반, 추가분 손절은 새 박스 바닥.
 function addOn(h,q,r,w){
   if(true||!w||mmGrade(w).g!=='A'||!w.pivot||r.out[0][0]==='bad'||r.g<0.02||w.pivot<h.cost*1.02)return null;
@@ -2080,7 +2086,7 @@ async function mine(V){
         detail:()=>[el('div',{class:'kv'},[['평단',mnyKv(h,h.cost)],['현재가',mnyKv(h,q.price)],['손절',h.stop?mnyKv(h,h.stop):'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),mmCmds(h,q,r,w,addQ),ovrBox(h,q,r),tradeForm(h,q,addQ,()=>mine(V)),
           el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(()=>drawM())}},[el('summary',{text:'차트 · 매매일지'}),el('div',{cx:'st12 mt8'},[
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),
-          h.qty?el('p',{class:'qv',cx:'m0',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h)),(h.trades||[]).length>1?el('button',{class:'linkbtn',type:'button',text:'마지막 기록 지우기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){undoTrade(h.s);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}):null]):null,
+          h.qty?el('p',{class:'qv',cx:'m0',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),dlogBox(h),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h)),(h.trades||[]).length>1?el('button',{class:'linkbtn',type:'button',text:'마지막 기록 지우기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){undoTrade(h.s);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}):null]):null,
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'손절선 바꾸기',onclick:()=>{f.s.value=h.s;f.cost.value=h.cost;f.stop.value=h.stop||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.stop.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveMine(loadMine().filter(x=>x.s!==h.s));mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
           null])])],
@@ -2250,12 +2256,13 @@ async function market(V){
 const SKEY='tt-sync',STS='tt-sync-ts';
 const syncCode=()=>{try{return localStorage.getItem(SKEY)||''}catch(e){return''}};
 let syncTimer=null,syncMsg='';
-function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
+function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),dlog:loadDL(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
 // 서버 쪽이 더 많이 진행됐으면 가져온다 (수련: 푼 문제 수, 가상 계좌: 매매 수)
 function syncTake(d){
   if(Array.isArray(d.pension)&&d.pension.length>=loadPen().length){try{localStorage.setItem(PNKEY,JSON.stringify(d.pension))}catch(e){}}
   if(Array.isArray(d.closed)&&d.closed.length>=loadClosed().length){try{localStorage.setItem(CKEY,JSON.stringify(d.closed))}catch(e){}}
   if(d.start&&d.start.eq&&!localStorage.getItem('tt-start')){try{localStorage.setItem('tt-start',JSON.stringify(d.start))}catch(e){}}
+  if(d.dlog&&typeof d.dlog==='object'){const m=loadDL();for(const k in d.dlog)if(!m[k]||d.dlog[k].length>m[k].length)m[k]=d.dlog[k];try{localStorage.setItem(DLK,JSON.stringify(m))}catch(e){}}
   if(Array.isArray(d.ovr)&&d.ovr.length>=loadOv().length){try{localStorage.setItem(OVKEY,JSON.stringify(d.ovr))}catch(e){}}
   if(Array.isArray(d.review)&&d.review.length>=loadRev().length){try{localStorage.setItem(RVKEY,JSON.stringify(d.review))}catch(e){}}
   if(Array.isArray(d.bowl)&&d.bowl.length>=loadBowl().length){try{localStorage.setItem('tt-bowl',JSON.stringify(d.bowl))}catch(e){}}
