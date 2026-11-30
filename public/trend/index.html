@@ -1656,11 +1656,11 @@ async function engStep(E,D){if(!D||!MKV0||E.asof>=D.asof)return false;const fx=f
     if(p.qty>0&&r.ns&&(!p.stop||r.ns>p.stop)){p.log.push([d,p.stop,r.ns,'미너비니']);did.push(`${nmBig(p.s)} 손절선 ${p.stop?mnyOf(p,p.stop)+' → ':''}${mnyOf(p,r.ns)}`);p.stop=r.ns}}
   E.pos=E.pos.filter(p=>p.qty>0);
   const v=MKV0,eqW=await engValue(E),eqU=eqW/fx,hv=new Set(E.pos.map(p=>p.s)),mx=v.maxpos||6;
-  if(v.tone!=='bad'){const P=(D.brk||[]).filter(x=>!hv.has(x.s)).sort((a,b)=>(a.g==='A'?0:1)-(b.g==='A'?0:1)||b.rs-a.rs||b.vol-a.vol);
+  if(v.tone!=='bad'){const P=(D.brk||[]).filter(x=>!hv.has(x.s)&&mmOK(x)).sort((a,b)=>(a.f==='A'?0:1)-(b.f==='A'?0:1)||b.rs-a.rs||b.vol-a.vol);
     for(const x of P){if(E.pos.length>=mx)break;const r0=x.px-x.stop;if(!(r0>0))continue;
       let n=Math.min(Math.floor(eqU*(v.rk!=null?v.rk:0.025)*(x.g==='A'?1:0.66)/r0),Math.floor(eqU*0.25/x.px),Math.floor(E.cash/fx/x.px));if(n<1)continue;
       E.cash-=n*x.px*fx;E.pos.push({s:x.s,cost:x.px,qty:n,stop:x.stop,log:[[d,null,x.stop,'처음 손절선']],trades:[[d,'매수',n,x.px,'미너비니']],cur:'USD',date:d});did.push(`${x.s} ${n}주 샀어요 · ${x.g}등급 · 손절 $${x.stop}`)}}
-  else if((D.brk||[]).length)did.push('조정장이라 새로 안 샀어요');
+  else if((D.brk||[]).some(mmOK))did.push('조정장이라 새로 안 샀어요');
   E.tl.push([d,did.length?did:['할 일 없음 · 들고 가요'],today()]);E.tl=E.tl.slice(-60);E.asof=d;return true}
 async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
   const T='미너비니와 겨루기';
@@ -1895,7 +1895,7 @@ const modelPrune=D=>{if(!D||!D.model||!D.watch||(Date.now()-new Date(D.asof))/86
   const ok=new Set([...D.watch,...D.brk.map(x=>x.s),...D.near.map(x=>x.s)]),W=loadW(),out=W.filter(x=>/^[A-Z]{1,5}$/.test(x.s)&&!ok.has(x.s)&&(x.added||'')<=D.asof);
   if(out.length){saveW(W.filter(x=>!out.includes(x)));try{localStorage.setItem('tt-pruned',JSON.stringify({d:D.asof,s:out.map(x=>x.s)}))}catch(e){}}return out};
 const WOUT='tt-wout',loadWout=()=>{try{return JSON.parse(localStorage.getItem(WOUT)||'[]')}catch(e){return[]}},saveWout=L=>{try{localStorage.setItem(WOUT,JSON.stringify(L.slice(-30)))}catch(e){}};
-const PRUNE={broken:[14,'조건 깨짐'],late:[30,'늦음(피벗 +5% 넘음)'],C:[30,'C등급']};
+const PRUNE={broken:[0,'추세가 꺾임(조건 깨짐)'],late:[7,'늦음(피벗 +5% 넘음)'],C:[14,'C등급']};
 function pruneW(S2,key){const W=loadW(),held=new Set(loadMine().filter(x=>+x.qty>0||!x.qty).map(x=>x.s)),out=[],keep=[],td=today();
   for(const h of W){const x=S2[key(h)];if(!x){keep.push(h);continue}
     const k=x.st==='조건 깨짐'?'broken':x.st==='늦음'?'late':x.g==='C'?'C':null;
@@ -1906,7 +1906,7 @@ function pruneW(S2,key){const W=loadW(),held=new Set(loadMine().filter(x=>+x.qty
   saveW(keep);if(out.length)saveWout(loadWout().filter(o=>!out.some(n=>n.s===o.s)).concat(out));return out}
 function woutBox(){const L=loadWout();if(!L.length)return null;
   return el('details',{class:'card addbox'},[el('summary',{},[el('span',{text:'자동으로 뺀 종목'}),el('span',{class:'cnt',text:String(L.length)})]),el('div',{cx:'st8 mt10'},[
-    el('p',{class:'sub',cx:'m0',text:'조건 깨짐 14일, 늦음·C등급 30일이 넘으면 미너비니가 관심에서 빼요. 들고 있는 종목과 손절 뒤 60일 안 재진입 대기는 빼지 않아요.'}),
+    el('p',{class:'sub',cx:'m0',text:'추세가 꺾이면(조건 깨짐) 바로, 피벗을 5% 넘게 지나쳐 늦으면 7일, C등급이면 14일 뒤에 관심에서 자동으로 빼요. 들고 있는 종목과 손절 뒤 60일 안 재진입 대기는 빼지 않아요.'}),
     ...L.slice().reverse().map(o=>el('div',{class:'pen'},[el('b',{text:(KO[o.s]?KO[o.s]+' ':'')+o.s}),el('button',{class:'linkbtn',type:'button',text:'다시 넣기',onclick:e=>{const W=loadW();if(!W.some(y=>y.s===o.s))saveW(W.concat([{...o.item,added:today()}]));saveWout(loadWout().filter(y=>y.s!==o.s));e.currentTarget.replaceWith(el('em',{class:'sub',text:'넣었어요'}))}}),el('small',{text:`${o.d.slice(5).replace('-','/')} 뺌 · ${o.why}`})]))])])}
 let FUND2=null;
 async function loadFund2(){if(FUND2)return FUND2;try{const r=await fetch('fund2.json');FUND2=r.ok?await r.json():{d:{}}}catch(e){FUND2={d:{}}}return FUND2}
@@ -2038,6 +2038,8 @@ let WDEP=null;const wDeps=()=>WDEP||(WDEP=Promise.all([quote('SPY').catch(()=>nu
 const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 다 맞음','돌파 뒤 경고':'늦음·깨짐','돌파 확인 필요':'돌파·코앞','피벗 코앞':'돌파·코앞','기다림':'기다림','늦음':'늦음·깨짐','조건 깨짐':'늦음·깨짐'};
 // 고른 종목 한 줄: 누르면 아래로 상세(미너비니 한마디·수량)가 열림. 관심 목록 줄과 같은 모양
 const fundTxt=x=>x.f==null?'':x.f==='N'?'실적 자료 없음':`EPS ${x.eps>=0?'+':''}${x.eps}%${x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':''}`,fundLab=x=>({A:'실적 ✓✓',B:'실적 ✓',C:'실적 약함',N:'실적 ?'})[x.f]||'';
+// 미너비니 기준: 실적 통과 + 돌파 직전(전날 종가가 피벗 5% 안)에서 나온 돌파. 스캔이 mm을 안 붙인 옛 자료는 통과로 봄
+const mmOK=x=>x.mm!==false,mmNo=x=>[x.f&&!['A','B'].includes(x.f)?(x.f==='N'?'실적 자료 없음':'실적이 약함'):null,x.far!=null&&x.far<-0.05?`전날 종가가 피벗보다 ${pct(x.far)}라 돌파 직전이 아니었음(갭)`:null].filter(Boolean).join(' · ');
 const gapNote=x=>x&&x.gap>=0.05?`갭 +${Math.round(x.gap*100)}%로 돌파 · 뉴스 확인(인수·실적)`:'';
 function agRow(D,have,x,kind){const add=el('span',{class:'chip'+(have.has(x.s)?'':' add'),text:have.has(x.s)?'관심에 있음':'상세 보기'});
   const w=el('div',{class:'rowwrap'});let open=false,det=null;
@@ -2046,7 +2048,7 @@ function agRow(D,have,x,kind){const add=el('span',{class:'chip'+(have.has(x.s)?'
     const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub',text:'불러오는 중…'})]);w.append(d0);
     (async()=>{try{const [spy,F]=await wDeps(),q=await quote(x.s),r=watchCheck({s:x.s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
       const ab=el('button',{class:'btn',type:'button',text:have.has(x.s)?'관심에 있어요':'＋ 관심에 넣기',onclick:()=>{put();ab.textContent='관심에 넣었어요';ab.disabled=true}});ab.disabled=have.has(x.s);
-      d0.replaceChildren(wCmds(r),gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,x.f?el('div',{class:'verdict '+(x.f==='A'?'ok':x.f==='B'?'info':'bad')},[el('b',{text:x.f==='A'?'실적도 통과 (SEPA)':x.f==='B'?'이익은 늘었지만 매출이 약해요':x.f==='N'?'실적 자료가 없어요':'실적이 약해요 · 차트만 좋은 종목'}),el('span',{class:'why',text:`최근 분기, 전년 같은 분기 대비 ${fundTxt(x)}. 미너비니 기준은 분기 이익 +25~30% 이상, 매출도 같이 늘 것.${x.f==='C'?' 차트가 좋아도 실적이 받쳐 주지 않으면 대장주가 아니에요.':''}${Math.abs(x.eps||0)>=300?' (이익 숫자가 너무 크면 일회성일 수 있어요)':''}`})]):null,
+      d0.replaceChildren(wCmds(r),kind==='brk'&&!mmOK(x)?el('div',{class:'verdict bad'},[el('b',{text:'미너비니 기준 밖이라 안 사요'}),el('span',{class:'why',text:(mmNo(x)||'기준 밖')+'. 미너비니는 실적이 느는 종목이, 피벗 바로 아래에서 조이다가 넘을 때 사요.'})]):null,gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,x.f?el('div',{class:'verdict '+(x.f==='A'?'ok':x.f==='B'?'info':'bad')},[el('b',{text:x.f==='A'?'실적도 통과 (SEPA)':x.f==='B'?'이익은 늘었지만 매출이 약해요':x.f==='N'?'실적 자료가 없어요':'실적이 약해요 · 차트만 좋은 종목'}),el('span',{class:'why',text:`최근 분기, 전년 같은 분기 대비 ${fundTxt(x)}. 미너비니 기준은 분기 이익 +25~30% 이상, 매출도 같이 늘 것.${x.f==='C'?' 차트가 좋아도 실적이 받쳐 주지 않으면 대장주가 아니에요.':''}${Math.abs(x.eps||0)>=300?' (이익 숫자가 너무 크면 일회성일 수 있어요)':''}`})]):null,
         el('p',{class:'sub',cx:'m0',text:(kind==='brk'?`돌파 거래량 평소 ${x.vol}배 · 피벗 $${x.piv}`:`피벗 $${x.piv} · RS ${x.rs}`)+(x.ind?` · ${x.ind}`:'')}),ab,tossBtn({s:x.s}));
       d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:KO[x.s]}):'']),
@@ -2103,10 +2105,11 @@ async function todayTab(){navRoot();
    R.filter(x=>x.a==='비중 줄이기').forEach(x=>IT.push(['cut-'+x.s,`${nm(x)} 실적 발표 전에 비중 줄이기`,x.why]));
    R.filter(x=>x.a.startsWith('손절선 올')).forEach(x=>IT.push(['stop-'+x.s,`${nm(x)} 스톱 주문을 ${mnyOf(x.h,x.h.stop)}로 바꾸기`,x.why]));
    const rest=R.filter(x=>x.a==='보유');if(rest.length)IT.push(['keep',`나머지 ${rest.length}종목은 스톱 주문이 걸려 있는지만 확인`,rest.map(nm).join(', ')]);
-   if(D){const hv=new Set(H.map(x=>x.s)),P=D.brk.filter(x=>!hv.has(x.s)).sort((a,b)=>(a.g==='A'?0:1)-(b.g==='A'?0:1)||b.rs-a.rs||b.vol-a.vol),nb=P.length,held=H.filter(x=>+x.qty>0||!x.qty).length,mx=(v&&v.maxpos)||6,free=Math.max(0,mx-held);
+   if(D){const hv=new Set(H.map(x=>x.s)),PX=D.brk.filter(x=>!hv.has(x.s)&&!mmOK(x)),P=D.brk.filter(x=>!hv.has(x.s)&&mmOK(x)).sort((a,b)=>(a.f==='A'?0:1)-(b.f==='A'?0:1)||b.rs-a.rs||b.vol-a.vol),nb=P.length,held=H.filter(x=>+x.qty>0||!x.qty).length,mx=(v&&v.maxpos)||6,free=Math.max(0,mx-held);
      let eq=0;try{eq=loadAcct().eq||0}catch(e){}const rk0=v&&v.rk!=null?v.rk:0.025;
      const qty=x=>{const r=x.px-x.stop;if(!(eq>0&&r>0))return 0;return Math.max(0,Math.min(Math.floor(eq*rk0*(x.g==='A'?1:0.66)/r),Math.floor(eq*0.25/x.px)))};
-     if(v&&v.tone==='bad')IT.push(['buy','새로 사는 것 없음',nb?`조정장이라서요. 돌파한 종목(${P.map(x=>x.s).join(', ')})은 관심에 두고 지켜봐요`:'조정장이고, 돌파한 종목도 없어요']);
+     if(PX.length)IT.push(['buyx',`${PX.map(x=>x.s).join(', ')}은 안 사요 (미너비니 기준 밖)`,PX.map(x=>`${x.s}: ${mmNo(x)||'기준 밖'}`).join(' / ')]);
+     if(v&&v.tone==='bad')IT.push(['buy','새로 사는 것 없음',nb?`조정장이라서요. 돌파한 종목(${P.map(x=>x.s).join(', ')})은 관심에 두고 지켜봐요`:'조정장이고, 미너비니 기준으로 돌파한 종목도 없어요']);
      else if(!nb)IT.push(['buy','오늘은 사는 자리가 없어요',`기다리는 것도 매매예요. 지금 ${held}/${mx}종목`]);
      else if(free>0){P.slice(0,free).forEach((x,i)=>{const q=qty(x);IT.push(['buy-'+x.s,`${free>1||nb>1?(i+1)+'순위 ':''}${x.s} ${q?q+'주 ':''}사기 · ${x.g}등급`,
          `${gapNote(x)?gapNote(x)+' · ':''}${q?'약 $'+Math.round(q*x.px).toLocaleString()+' · ':'수량은 관심 탭에서 펼쳐 봐요 · '}손절 $${x.stop} 스톱 주문 같이 걸기 · $${(x.piv*1.05).toFixed(2)} 넘게 올랐으면 쫓아 사지 않기`])});
@@ -2147,7 +2150,8 @@ async function agradeCard(V){const D=await loadAG();if(!D)return null;
   const nearBox=el('div',{class:'rows'},(hasF?[...NA,...NB]:N.slice(0,5)).map(x=>row(x,'near')));
   {const rest=hasF?NC:N.slice(5);if(rest.length){const m=el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{m.replaceWith(...rest.map(x=>row(x,'near')))}},[el('span',{class:'more',text:hasF?`실적이 약하거나 없는 ${rest.length}개 보기 (차트만 통과)`:`나머지 ${rest.length}개 보기`}),el('span')])]);nearBox.append(m)}}
   return grp(T,D.brk.length+N.length,sub,[
-    el('div',{class:'pacct',text:D.brk.length?(D.mk&&D.mk.bad?`돌파한 종목 ${D.brk.length} · 조정장이라 지금은 안 사요`:`사는 자리 ${D.brk.length}`):'사는 자리 없음 · 오늘은 기다려요'}),D.brk.length?el('div',{class:'rows'},D.brk.map(x=>row(x,'brk'))):null,
+    (()=>{const OKb=D.brk.filter(mmOK),NOb=D.brk.filter(x=>!mmOK(x));return el('div',{},[el('div',{class:'pacct',text:OKb.length?(D.mk&&D.mk.bad?`미너비니 기준으로 돌파한 종목 ${OKb.length} · 조정장이라 지금은 안 사요`:`사는 자리 ${OKb.length} (미너비니 기준 통과)`):'미너비니 기준으로 사는 자리 없음 · 오늘은 기다려요'}),OKb.length?el('div',{class:'rows'},OKb.map(x=>row(x,'brk'))):null,
+      NOb.length?el('div',{class:'pacct',text:`모델만 통과 ${NOb.length} · 실적이 약하거나 갭으로 뛴 돌파라 안 사요`}):null,NOb.length?el('div',{class:'rows'},NOb.map(x=>row(x,'brk'))):null])})(),
     N.length?el('div',{class:'pacct',text:hasF?`돌파 직전 ${N.length} · A등급(실적 통과) ${NA.length} · B등급(이익만) ${NB.length} · C등급(차트만) ${NC.length}`:`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,N.length?nearBox:null])}
 async function watch(V){navRoot();
   if(!MKV0)loadMkt().then(M=>{MKV0=mktVerdict(M)}).catch(()=>{});
@@ -2207,10 +2211,12 @@ async function watch(V){navRoot();
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveW(loadW().filter(x=>x.s!==h.s));watch(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})])])])])}catch(e){box.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요'}))}})();
       return[box]},draw:()=>{}});
   const render=()=>{const S2=loadSum();return compactList('watch',M.map(h=>S2[key(h)]?mkItem(h,S2[key(h)]):{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s)),['전체','A등급','B등급','C등급'])};
-  const refresh=async()=>{const [spy,F]=await wDeps(),S2=loadSum();await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F);const G=mmGrade(r);S2[key(h)]={t:Date.now(),g:G.g,gt:G.txt,st:r.st,tone:r.tone,okM:r.okM,okB:r.okB,nB:r.nB,dist:r.dist,price:q.price,date:q.date}}catch(e){}}));saveSum(S2);
+  // 피벗 돌파 알림(안드로이드 앱)에 관심 종목의 피벗을 넘김: 추세가 살아 있고 아직 늦지 않은 종목만
+  const pushPiv=()=>{try{const N=window.TrendNative;if(!N||!N.setPivots)return;const S3=loadSum();N.setPivots(JSON.stringify(loadW().map(h=>{const x=S3[key(h)];return x&&x.piv&&!['조건 깨짐','늦음'].includes(x.st)?{s:h.s,piv:x.piv,name:KO[h.s]||h.s}:null}).filter(Boolean)))}catch(e){}};
+  const refresh=async()=>{const [spy,F]=await wDeps(),S2=loadSum();await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F);const G=mmGrade(r);S2[key(h)]={t:Date.now(),g:G.g,gt:G.txt,st:r.st,tone:r.tone,okM:r.okM,okB:r.okB,nB:r.nB,dist:r.dist,price:q.price,date:q.date,piv:r.pivot?+(+r.pivot).toFixed(2):null}}catch(e){}}));saveSum(S2);pushPiv();
     {const out=pruneW(S2,key);if(out.length){const keepS=new Set(loadW().map(x=>x.s));for(let i=M.length-1;i>=0;i--)if(!keepS.has(M[i].s))M.splice(i,1)}}};
   if(haveSum){let listEl=render();LB.append(listEl);
-    if(!fresh){const note=el('div',{class:'sub',text:'새 가격으로 다시 점검하는 중…'});LB.insertBefore(note,listEl);refresh().then(()=>{note.remove();if(tab==='watch'&&listEl.isConnected){const n2=render();listEl.replaceWith(n2)}})}}
+    pushPiv();if(!fresh){const note=el('div',{class:'sub',text:'새 가격으로 다시 점검하는 중…'});LB.insertBefore(note,listEl);refresh().then(()=>{note.remove();if(tab==='watch'&&listEl.isConnected){const n2=render();listEl.replaceWith(n2)}})}}
   else{const load=el('div',{class:'sub',text:`${M.length}종목 처음 점검하는 중…`});LB.append(load);await refresh();load.replaceWith(render())}
   {const ob=woutBox();if(ob)LB.after(ob)}
 }

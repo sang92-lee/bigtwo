@@ -415,7 +415,7 @@ try:
         x = x or {}; pr = x.get('pr', [])
         return dict(s=cols_[j], g=x.get('grade', 'A' if RS_[j] >= 90 and bool(last_(MG['vcp'])[j]) else 'B'), rs=int(RS_[j]), px=round(float(C_[j]), 2),
                     piv=round(float(PV_[j]), 2), stop=x.get('stop', round(float(np.nanmin(MG['LV'][k_-9:k_+1, j]) * 0.99), 2)), sure=x.get('sure', False),
-                    vol=round(float(v_[j]), 1), dist=round(float(C_[j] / PV_[j] - 1), 3), gap=round(float(gap_[j]), 3), far=round(float(far_[j]), 3), eps=fund_(j)[0], rev=fund_(j)[1], f=fund_(j)[2], pr=pr, why=' · '.join([x.get('grade', '') + '등급'] + pr) if x else '', ind=(SI.get(cols_[j]) or [''])[0])
+                    vol=round(float(v_[j]), 1), dist=round(float(C_[j] / PV_[j] - 1), 3), gap=round(float(gap_[j]), 3), far=round(float(far_[j]), 3), eps=fund_(j)[0], rev=fund_(j)[1], f=fund_(j)[2], mm=bool(fund_(j)[2] in ('A', 'B') and far_[j] >= -0.05), pr=pr, why=' · '.join([x.get('grade', '') + '등급'] + pr) if x else '', ind=(SI.get(cols_[j]) or [''])[0])
     ci_ = {c: j for j, c in enumerate(cols_)}
     pegged_ = [x['s'] for x in MO['picks'] if peg_(ci_[x['s']])]; print('pegged (60일 범위 4% 미만) 제외:', pegged_)
     brk_ = [rw(ci_[x['s']], 'brk', x) for x in MO['picks'] if not peg_(ci_[x['s']])]
