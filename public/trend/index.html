@@ -2043,6 +2043,8 @@ const mmOK=x=>x.mm!==false,mmNo=x=>[x.f&&!['A','B'].includes(x.f)?(x.f==='N'?'�
 const INDK=[[/Biotech|Biological/i,'바이오'],[/Pharmaceutical/i,'제약'],[/Semiconductor/i,'반도체'],[/Software|EDP Services|Programming|Data Processing/i,'소프트웨어·IT'],[/Computer|peripheral/i,'컴퓨터·하드웨어'],[/Medical|Dental|Hospital|Nursing|Health/i,'의료'],[/Bank|Savings/i,'은행'],[/Insur/i,'보험'],[/Real Estate/i,'리츠·부동산'],[/Investment|Finance|Brokers|Financial/i,'금융'],[/Oil|Gas|Petroleum|Coal|Energy/i,'에너지'],[/Electric Util|Power Generation|Utilit|Water Supply/i,'전력·유틸리티'],[/Retail|Stores|Catalog|Department/i,'소매'],[/Restaurant|Food|Beverage|Meat|Packaged Foods/i,'식품·외식'],[/Apparel|Shoe|Clothing|Textile/i,'의류·신발'],[/Auto|Motor Vehicle/i,'자동차'],[/Aerospace|Military|Defense/i,'항공우주·방산'],[/Air Freight|Trucking|Railroad|Marine|Transportation|Airline/i,'운송'],[/Hotel|Resort|Movies|Entertainment|Recreation|Amusement/i,'레저·엔터'],[/Telecom|Radio|Television|Cable|Broadcast|Publishing/i,'통신·미디어'],[/Metal|Steel|Mining|Aluminum|Precious/i,'금속·광업'],[/Chemical|Plastic|Paints/i,'화학'],[/Home|Building|Construction|Engineering/i,'건설·주택'],[/Industrial|Machinery|Tools|Electrical Products|Electronic Components/i,'산업재·부품'],[/Advertising/i,'광고'],[/Business Services|Professional Services|Consumer Services|Diversified Commercial|Other Consumer Services/i,'서비스'],[/Package Goods|Cosmetic|Consumer Specialties|Consumer Electronics/i,'소비재'],[/Blank Check|Trusts/i,'기타']];
 const indKo=n=>{if(!n)return'';const m=INDK.find(([r])=>r.test(n));return m?m[1]:n.split(/[:\/(]/)[0].trim()};
 const indLine=(s,fb,short)=>{const I=indOf(s);if(!I)return fb?indKo(fb):'';return `${indKo(I.i)} · 업종 ${I.gr}위/${I.gn}${I.top?'(주도)':''}`+(short?'':` · 업종 안 ${I.r}등`)};
+const isLead=x=>{const I=indOf(x.s);return !!(I&&I.top&&I.r<=3&&x.rs>=90)},leadNo=x=>{const I=indOf(x.s),m=[];if(x.rs<90)m.push(`RS ${x.rs}(90 미만)`);if(!I)m.push('업종 자료 없음');else{if(!I.top)m.push(`업종 ${I.gr}위(주도 업종 아님)`);if(I.r>3)m.push(`업종 안 ${I.r}등`)}return m.join(' · ')};
+const nearG=x=>['A','B'].includes(x.f)?(isLead(x)?'A':'B'):'C';
 const gapNote=x=>x&&x.gap>=0.05?`갭 +${Math.round(x.gap*100)}%로 돌파 · 뉴스 확인(인수·실적)`:'';
 function agRow(D,have,x,kind){const add=el('span',{class:'chip'+(have.has(x.s)?'':' add'),text:have.has(x.s)?'관심에 있음':'상세 보기'});
   const w=el('div',{class:'rowwrap'});let open=false,det=null;
@@ -2051,12 +2053,13 @@ function agRow(D,have,x,kind){const add=el('span',{class:'chip'+(have.has(x.s)?'
     const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub',text:'불러오는 중…'})]);w.append(d0);
     (async()=>{try{const [spy,F]=await wDeps(),q=await quote(x.s),r=watchCheck({s:x.s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
       const ab=el('button',{class:'btn',type:'button',text:have.has(x.s)?'관심에 있어요':'＋ 관심에 넣기',onclick:()=>{put();ab.textContent='관심에 넣었어요';ab.disabled=true}});ab.disabled=have.has(x.s);
-      d0.replaceChildren(wCmds(r),kind==='brk'&&!mmOK(x)?el('div',{class:'verdict bad'},[el('b',{text:'미너비니 기준 밖이라 안 사요'}),el('span',{class:'why',text:(mmNo(x)||'기준 밖')+'. 미너비니는 실적이 느는 종목이, 피벗 바로 아래에서 조이다가 넘을 때 사요.'})]):null,gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,x.f?el('div',{class:'verdict '+(x.f==='A'?'ok':x.f==='B'?'info':'bad')},[el('b',{text:x.f==='A'?'실적도 통과 (SEPA)':x.f==='B'?'이익은 늘었지만 매출이 약해요':x.f==='N'?'실적 자료가 없어요':'실적이 약해요 · 차트만 좋은 종목'}),el('span',{class:'why',text:`최근 분기, 전년 같은 분기 대비 ${fundTxt(x)}. 미너비니 기준은 분기 이익 +25~30% 이상, 매출도 같이 늘 것.${x.f==='C'?' 차트가 좋아도 실적이 받쳐 주지 않으면 대장주가 아니에요.':''}${Math.abs(x.eps||0)>=300?' (이익 숫자가 너무 크면 일회성일 수 있어요)':''}`})]):null,
+      d0.replaceChildren(wCmds(r),kind==='brk'&&!mmOK(x)?el('div',{class:'verdict bad'},[el('b',{text:'미너비니 기준 밖이라 안 사요'}),el('span',{class:'why',text:(mmNo(x)||'기준 밖')+'. 미너비니는 실적이 느는 종목이, 피벗 바로 아래에서 조이다가 넘을 때 사요.'})]):null,gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,kind==='near'&&['A','B'].includes(x.f)?el('div',{class:'verdict '+(isLead(x)?'ok':'bad')},[el('b',{text:isLead(x)?'대장주 조건 통과':'대장주가 아니에요'}),el('span',{class:'why',text:isLead(x)?'RS 90 이상, 주도 업종 안 1~3등이에요. 미너비니는 업종 안에서 가장 강한 1~2등을 사요.':leadNo(x)+'. 미너비니는 주도 업종(상위 20%) 안에서 가장 강한 종목만 사요.'})]):null,
+        x.f?el('div',{class:'verdict '+(x.f==='A'?'ok':x.f==='B'?'info':'bad')},[el('b',{text:x.f==='A'?'실적도 통과 (SEPA)':x.f==='B'?'이익은 늘었지만 매출이 약해요':x.f==='N'?'실적 자료가 없어요':'실적이 약해요 · 차트만 좋은 종목'}),el('span',{class:'why',text:`최근 분기, 전년 같은 분기 대비 ${fundTxt(x)}. 미너비니 기준은 분기 이익 +25~30% 이상, 매출도 같이 늘 것.${x.f==='C'?' 차트가 좋아도 실적이 받쳐 주지 않으면 대장주가 아니에요.':''}${Math.abs(x.eps||0)>=300?' (이익 숫자가 너무 크면 일회성일 수 있어요)':''}`})]):null,
         el('p',{class:'sub',cx:'m0',text:(kind==='brk'?`돌파 거래량 평소 ${x.vol}배 · 피벗 $${x.piv}`:`피벗 $${x.piv} · RS ${x.rs}`)+(x.ind?` · ${x.ind}`:'')}),ab,tossBtn({s:x.s}));
       d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:KO[x.s]}):'']),
       el('span',{class:'mini',text:kind==='brk'?(gapNote(x)||`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`):(x.f?`${x.f==='N'?'실적 자료 없음':'EPS '+(x.eps>=0?'+':'')+x.eps+'%'+(x.rev!=null?' 매출 '+(x.rev>=0?'+':'')+x.rev+'%':'')} · ${pp(-x.dist)} 남음`:`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`)}),indLine(x.s,x.ind)?el('span',{class:'mini',text:indLine(x.s,x.ind)}):null]),
-     el('span',{class:'r'},[(()=>{const G=kind==='near'&&x.f?({A:'A',B:'B'}[x.f]||'C'):x.g;return el('span',{class:'chip'+(G==='A'?' ok':''),text:(x.sure?'크게 · ':'')+G+'등급'})})(),add])]);
+     el('span',{class:'r'},[(()=>{const G=kind==='near'&&x.f?nearG(x):x.g;return el('span',{class:'chip'+(G==='A'?' ok':''),text:(x.sure?'크게 · ':'')+G+'등급'})})(),add])]);
   w.append(b);return w}
 // 오늘: 앱을 열면 가장 먼저 보는 화면. 시장 상황 → 내 종목 할 일 → 오늘 사는 자리
 async function todayTab(){navRoot();
@@ -2071,8 +2074,9 @@ async function todayTab(){navRoot();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
   if(D){const nb=D.brk.length,nn=(D.near||[]).length;
     // 살 준비: 아직 피벗을 넘지 않았고(3% 안) 실적까지 통과한 종목. 미너비니처럼 전날 밤에 피벗과 손절을 정해 두는 목록
-    const RDY=(D.near||[]).filter(x=>x.f==='A').sort((a,b)=>b.rs-a.rs).slice(0,6),bad=D.mk&&D.mk.bad;
-    if(RDY.length)buy.append(grp('A등급 · 돌파 직전',RDY.length,`실적 통과(EPS +25%↑ · 매출 +20%↑) · 피벗 3% 안 · ${D.asof.slice(5).replace('-','/')} 종가`,[el('div',{class:'rows'},RDY.map(x=>agRow(D,have,x,'near'))),
+    const RDY=(D.near||[]).filter(x=>nearG(x)==='A').sort((a,b)=>b.rs-a.rs).slice(0,6),bad=D.mk&&D.mk.bad;
+    if(!RDY.length)buy.append(grp('A등급 · 대장주 돌파 직전',0,'RS 90↑ · 주도 업종 1~3등 · EPS +25%↑ · 피벗 3% 안',[el('div',{class:'card sub',text:'오늘은 대장주 조건까지 맞는 돌파 직전 종목이 없어요. 조정장에서는 대장주가 적은 게 정상이에요. 기다려요.'})]));
+    if(RDY.length)buy.append(grp('A등급 · 대장주 돌파 직전',RDY.length,`RS 90↑ · 주도 업종 1~3등 · EPS +25%↑ · 피벗 3% 안 · ${D.asof.slice(5).replace('-','/')} 종가`,[el('div',{class:'rows'},RDY.map(x=>agRow(D,have,x,'near'))),
       el('p',{class:'sub',cx:'m0',text:bad?'A등급은 사라는 뜻이 아니라 지켜볼 종목이에요. 지금은 조정장이라 사지 않아요. 시장이 돌아설 때 가장 먼저 봐요.':'A등급은 사라는 뜻이 아니라 지켜볼 종목이에요. 피벗을 평소 1.4배 이상 거래량으로 넘으면(장중이나 마감 뒤 확인) 사요. 피벗보다 5% 넘게 오르면 쫓아 사지 않아요.'})]));
     buy.append(el('div',{class:'rows'},[lrow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개 전부 · 관심 탭에서 보기`,()=>watch($('view')))]))}
   const H=loadMine(),L=[],R=[];
@@ -2149,13 +2153,13 @@ async function agradeCard(V){const D=await loadAG();if(!D)return null;
   if(!D.brk.length&&!N.length)return grp(T,0,sub,[el('div',{class:'card sub',text:'오늘은 미너비니가 사는 자리가 없어요. 기다려요.'})]);
   const have=new Set(loadW().map(x=>x.s));
   const row=(x,kind)=>agRow(D,have,x,kind);
-  const NA=N.filter(x=>x.f==='A'),NB=N.filter(x=>x.f==='B'),NC=N.filter(x=>x.f!=='A'&&x.f!=='B'),hasF=N.some(x=>x.f);
+  const NA=N.filter(x=>nearG(x)==='A'),NB=N.filter(x=>nearG(x)==='B'),NC=N.filter(x=>nearG(x)==='C'),hasF=N.some(x=>x.f);
   const nearBox=el('div',{class:'rows'},(hasF?[...NA,...NB]:N.slice(0,5)).map(x=>row(x,'near')));
   {const rest=hasF?NC:N.slice(5);if(rest.length){const m=el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{m.replaceWith(...rest.map(x=>row(x,'near')))}},[el('span',{class:'more',text:hasF?`실적이 약하거나 없는 ${rest.length}개 보기 (차트만 통과)`:`나머지 ${rest.length}개 보기`}),el('span')])]);nearBox.append(m)}}
   return grp(T,D.brk.length+N.length,sub,[
     (()=>{const OKb=D.brk.filter(mmOK),NOb=D.brk.filter(x=>!mmOK(x));return el('div',{},[el('div',{class:'pacct',text:OKb.length?(D.mk&&D.mk.bad?`미너비니 기준으로 돌파한 종목 ${OKb.length} · 조정장이라 지금은 안 사요`:`사는 자리 ${OKb.length} (미너비니 기준 통과)`):'미너비니 기준으로 사는 자리 없음 · 오늘은 기다려요'}),OKb.length?el('div',{class:'rows'},OKb.map(x=>row(x,'brk'))):null,
       NOb.length?el('div',{class:'pacct',text:`모델만 통과 ${NOb.length} · 실적이 약하거나 갭으로 뛴 돌파라 안 사요`}):null,NOb.length?el('div',{class:'rows'},NOb.map(x=>row(x,'brk'))):null])})(),
-    N.length?el('div',{class:'pacct',text:hasF?`돌파 직전 ${N.length} · A등급(실적 통과) ${NA.length} · B등급(이익만) ${NB.length} · C등급(차트만) ${NC.length}`:`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,N.length?nearBox:null])}
+    N.length?el('div',{class:'pacct',text:hasF?`돌파 직전 ${N.length} · A등급(대장주+실적) ${NA.length} · B등급(실적만) ${NB.length} · C등급(차트만) ${NC.length}`:`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,N.length?nearBox:null])}
 async function watch(V){navRoot();
   if(!MKV0)loadMkt().then(M=>{MKV0=mktVerdict(M)}).catch(()=>{});
   rtMark('watch');
