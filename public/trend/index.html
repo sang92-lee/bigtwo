@@ -1262,17 +1262,25 @@ async function replay(V){
       const miss=[];if(ans[0]!==truth[0])miss.push(truth[0]?'사실 오르는 시기 조건은 맞았어요':'사실 오르는 시기 조건이 안 맞아요('+tp.map((v,j)=>v?null:TPn[j]).filter(Boolean).slice(0,2).join(', ')+(tp.filter(v=>!v).length>2?' 등':'')+')');
       if(ans[1]!==truth[1])miss.push(truth[1]?'사실 문턱을 거래량과 함께 막 넘은 자리였어요':`사실 위험이 작은 자리가 아니에요 (문턱 대비 ${pct(c/h-1)}, 거래량 ${vr.toFixed(1)}배)`);
       G.think={ans,truth,miss};ask(2)};
-    const pickStop=()=>ctl.replaceChildren(el('div',{class:'kicker',text:'미너비니처럼 · ③ 틀리면 어디서 인정할까'}),el('h2',{text:'손절선은?'}),el('p',{class:'look',text:'최근 바닥 바로 아래, 그리고 최대 10% 안이 좋아요.'}),el('div',{class:'opts three'},[5,7,10].map(p=>opt(`-${p}%`,null,p,()=>rr(p/100)))),el('button',{class:'linkbtn',type:'button',text:'취소',onclick:controls}));
-    const rr=st=>{ctl.replaceChildren(el('div',{class:'kicker',text:'미너비니처럼 · ④ 손익비'}),el('h2',{text:`-${Math.round(st*100)}%로 막는다면, 적어도 얼마는 벌어야 할까?`}),el('div',{class:'opts three'},[1,2,3].map(m=>opt(`+${Math.round(st*100*m)}%`,m===1?'손절폭만큼':m===2?'2배':'3배',m,()=>{
-        const ok=m>=2;G.think=G.think||{};G.think.rr=ok;doBuy(st)}))));};
+    const pickStop=()=>{const lo=Math.min(...B.slice(i-9,i+1).map(b=>b[2]))*0.99,rd=1-lo/c,far=rd>0.10,rv=Math.max(0.01,Math.min(rd,0.10));
+      ctl.replaceChildren(el('div',{class:'kicker',text:'미너비니처럼 · ③ 틀리면 어디서 인정할까'}),el('h2',{text:'손절선은?'}),
+      el('p',{class:'look',text:far?`규칙 자리(최근 10일 저점 바로 아래)가 ${pct(-rd)}로 너무 멀어요. 미너비니라면 더 좁아질 때까지 기다려요. 그래도 사면 -10%로 잘라요.`:`규칙 자리는 최근 10일 저점 바로 아래, ${pct(-rd)}예요. 여기가 깨지면 내 생각이 틀린 거예요.`}),
+      el('div',{class:'opts'},[opt(`규칙대로 ${pct(-rv)}`,'최근 10일 저점 아래',rv,()=>rr(rv,far?'far':'rule'))]),
+      el('div',{class:'opts three'},[5,7,10].map(p=>opt(`-${p}%`,null,p,()=>rr(p/100)))),el('button',{class:'linkbtn',type:'button',text:'취소',onclick:controls}))};
+    const rr=(st,how)=>{ctl.replaceChildren(el('div',{class:'kicker',text:'미너비니처럼 · ④ 손익비'}),el('h2',{text:`${pct(-st)}로 막는다면, 적어도 얼마는 벌어야 할까?`}),el('div',{class:'opts three'},[1,2,3].map(m=>opt(`+${Math.round(st*100*m)}%`,m===1?'손절폭만큼':m===2?'2배':'3배',m,()=>{
+        const ok=m>=2;G.think=G.think||{};G.think.rr=ok;doBuy(st,how)}))));};
     ask(0);return;
-    ctl.replaceChildren(el('h2',{text:'오늘 종가에 산다. 손절선은?'}),el('div',{class:'opts three'},[5,7,10].map(p=>opt(`-${p}%`,null,p,()=>doBuy(p/100)))),el('button',{class:'linkbtn',type:'button',text:'취소',onclick:controls}))}
-  function doBuy(stop){
+    {const c0=px(),lo=Math.min(...B.slice(G.i-9,G.i+1).map(b=>b[2]))*0.99,rd=1-lo/c0,far=rd>0.10,rr=Math.max(0.01,Math.min(rd,0.10));
+     ctl.replaceChildren(el('h2',{text:'오늘 종가에 산다. 손절선은?'}),
+      el('p',{class:'sub',cx:'m0',text:far?`규칙 자리(최근 10일 저점 바로 아래)가 ${pct(-rd)}로 너무 멀어요. 미너비니라면 더 좁아질 때까지 기다려요. 그래도 사면 -10%로 잘라요.`:`규칙 자리는 최근 10일 저점 바로 아래, ${pct(-rd)}예요. 여기가 깨지면 내 생각이 틀린 거예요.`}),
+      el('div',{class:'opts'},[opt(`규칙대로 ${pct(-rr)}`,'10일 저점 아래',rr,()=>doBuy(rr,far?'far':'rule'))]),
+      el('div',{class:'opts three'},[5,7,10].map(p=>opt(`-${p}%`,null,p,()=>doBuy(p/100)))),el('button',{class:'linkbtn',type:'button',text:'취소',onclick:controls}))}}
+  function doBuy(stop,how){
     const i=G.i,c=px(),tp=tpAt(i),h=hi60(i),vr=B[i][4]/avg(i),fails=tp.map((v,k)=>v?-1:k).filter(k=>k>=0);
     const bo=c>h?(c<=h*1.05?'ok':'chase'):'below';
     const checks=[[fails.length===0,fails.length?`오르는 시기 조건 ${fails.length}개 빠짐 (${fails.slice(0,2).map(k=>TPn[k]).join(', ')}${fails.length>2?' 등':''})`:'오르는 시기 조건 7개 통과'],
       [bo==='ok',bo==='ok'?`최근 60일 고점(문턱)을 막 넘음 (+${Math.round((c/h-1)*100)}%)`:bo==='chase'?`문턱보다 ${pct(c/h-1)} 위, 쫓아 사는 자리`:`아직 문턱(최근 60일 고점) 아래에서 미리 삼`],
-      [vr>=1.4,`오늘 거래량 평소의 ${vr.toFixed(1)}배${vr>=1.4?'':' (돌파라기엔 약함)'}`],[stop<=0.1,`손절 -${Math.round(stop*100)}%`]];
+      [vr>=1.4,`오늘 거래량 평소의 ${vr.toFixed(1)}배${vr>=1.4?'':' (돌파라기엔 약함)'}`],[stop<=0.1&&how!=='far',how==='far'?'손절 자리가 -10%보다 멀어요 (늦은 자리)':how==='rule'?`손절 ${pct(-stop)} · 규칙 자리(10일 저점 아래)`:`손절 -${Math.round(stop*100)}%`]];
     {const rs=rsAt(i);if(rs!=null)checks.splice(1,0,[rs>=70,`상대강도 RS ${rs}${rs>=90?' (대장주 수준)':rs>=70?' (기준 70 통과)':' (기준 70 미달, 시장보다 약함)'}`])}
     const score=checks.filter(x=>x[0]).length,N=checks.length;
     G.cur={entry:i,costRef:c,res:0,buyScore:score,buyChecks:checks,exit:null,notes:[]};G.lots=[{n:1,cost:c}];G.stopPx=c*(1-stop);
