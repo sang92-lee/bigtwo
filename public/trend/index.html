@@ -2036,6 +2036,7 @@ const saveSum=o=>{try{localStorage.setItem(WSUM,JSON.stringify(o))}catch(e){}};
 let WDEP=null;const wDeps=()=>WDEP||(WDEP=Promise.all([quote('SPY').catch(()=>null),loadFund2(),loadHist()]));
 const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 다 맞음','돌파 뒤 경고':'늦음·깨짐','돌파 확인 필요':'돌파·코앞','피벗 코앞':'돌파·코앞','기다림':'기다림','늦음':'늦음·깨짐','조건 깨짐':'늦음·깨짐'};
 // 고른 종목 한 줄: 누르면 아래로 상세(미너비니 한마디·수량)가 열림. 관심 목록 줄과 같은 모양
+const fundTxt=x=>x.f==null?'':x.f==='N'?'실적 자료 없음':`EPS ${x.eps>=0?'+':''}${x.eps}%${x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':''}`,fundLab=x=>({A:'실적 ✓✓',B:'실적 ✓',C:'실적 약함',N:'실적 ?'})[x.f]||'';
 const gapNote=x=>x&&x.gap>=0.05?`갭 +${Math.round(x.gap*100)}%로 돌파 · 뉴스 확인(인수·실적)`:'';
 function agRow(D,have,x,kind){const add=el('span',{class:'chip'+(have.has(x.s)?'':' add'),text:have.has(x.s)?'관심에 있음':'상세 보기'});
   const w=el('div',{class:'rowwrap'});let open=false,det=null;
@@ -2044,10 +2045,11 @@ function agRow(D,have,x,kind){const add=el('span',{class:'chip'+(have.has(x.s)?'
     const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub',text:'불러오는 중…'})]);w.append(d0);
     (async()=>{try{const [spy,F]=await wDeps(),q=await quote(x.s),r=watchCheck({s:x.s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
       const ab=el('button',{class:'btn',type:'button',text:have.has(x.s)?'관심에 있어요':'＋ 관심에 넣기',onclick:()=>{put();ab.textContent='관심에 넣었어요';ab.disabled=true}});ab.disabled=have.has(x.s);
-      d0.replaceChildren(wCmds(r),gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,el('p',{class:'sub',cx:'m0',text:(kind==='brk'?`돌파 거래량 평소 ${x.vol}배 · 피벗 $${x.piv}`:`피벗 $${x.piv} · RS ${x.rs}`)+(x.ind?` · ${x.ind}`:'')}),ab,tossBtn({s:x.s}));
+      d0.replaceChildren(wCmds(r),gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,x.f?el('div',{class:'verdict '+(x.f==='A'?'ok':x.f==='B'?'info':'bad')},[el('b',{text:x.f==='A'?'실적도 통과 (SEPA)':x.f==='B'?'이익은 늘었지만 매출이 약해요':x.f==='N'?'실적 자료가 없어요':'실적이 약해요 · 차트만 좋은 종목'}),el('span',{class:'why',text:`최근 분기, 전년 같은 분기 대비 ${fundTxt(x)}. 미너비니 기준은 분기 이익 +25~30% 이상, 매출도 같이 늘 것.${x.f==='C'?' 차트가 좋아도 실적이 받쳐 주지 않으면 대장주가 아니에요.':''}${Math.abs(x.eps||0)>=300?' (이익 숫자가 너무 크면 일회성일 수 있어요)':''}`})]):null,
+        el('p',{class:'sub',cx:'m0',text:(kind==='brk'?`돌파 거래량 평소 ${x.vol}배 · 피벗 $${x.piv}`:`피벗 $${x.piv} · RS ${x.rs}`)+(x.ind?` · ${x.ind}`:'')}),ab,tossBtn({s:x.s}));
       d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:KO[x.s]}):'']),
-      el('span',{class:'mini',text:kind==='brk'?(gapNote(x)||`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`):`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`})]),
+      el('span',{class:'mini',text:kind==='brk'?(gapNote(x)||`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`):(x.f?`${fundLab(x)} ${fundTxt(x)} · 피벗까지 ${pp(-x.dist)}`:`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`)})]),
      el('span',{class:'r'},[el('span',{class:'chip'+(x.g==='A'?' ok':''),text:(x.sure?'크게 · ':'')+x.g+'등급'}),add])]);
   w.append(b);return w}
 // 오늘: 앱을 열면 가장 먼저 보는 화면. 시장 상황 → 내 종목 할 일 → 오늘 사는 자리
@@ -2135,11 +2137,12 @@ async function agradeCard(V){const D=await loadAG();if(!D)return null;
   if(!D.brk.length&&!N.length)return grp(T,0,sub,[el('div',{class:'card sub',text:'오늘은 미너비니가 사는 자리가 없어요. 기다려요.'})]);
   const have=new Set(loadW().map(x=>x.s));
   const row=(x,kind)=>agRow(D,have,x,kind);
-  const nearBox=el('div',{class:'rows'},N.slice(0,5).map(x=>row(x,'near')));
-  if(N.length>5){const m=el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{m.replaceWith(...N.slice(5).map(x=>row(x,'near')))}},[el('span',{class:'more',text:`나머지 ${N.length-5}개 보기`}),el('span')])]);nearBox.append(m)}
+  const NA=N.filter(x=>x.f==='A'),NB=N.filter(x=>x.f==='B'),NC=N.filter(x=>x.f!=='A'&&x.f!=='B'),hasF=N.some(x=>x.f);
+  const nearBox=el('div',{class:'rows'},(hasF?[...NA,...NB]:N.slice(0,5)).map(x=>row(x,'near')));
+  {const rest=hasF?NC:N.slice(5);if(rest.length){const m=el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{m.replaceWith(...rest.map(x=>row(x,'near')))}},[el('span',{class:'more',text:hasF?`실적이 약하거나 없는 ${rest.length}개 보기 (차트만 통과)`:`나머지 ${rest.length}개 보기`}),el('span')])]);nearBox.append(m)}}
   return grp(T,D.brk.length+N.length,sub,[
     el('div',{class:'pacct',text:D.brk.length?(D.mk&&D.mk.bad?`돌파한 종목 ${D.brk.length} · 조정장이라 지금은 안 사요`:`사는 자리 ${D.brk.length}`):'사는 자리 없음 · 오늘은 기다려요'}),D.brk.length?el('div',{class:'rows'},D.brk.map(x=>row(x,'brk'))):null,
-    N.length?el('div',{class:'pacct',text:`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,N.length?nearBox:null])}
+    N.length?el('div',{class:'pacct',text:hasF?`피벗 코앞 ${N.length} · 실적 통과 ${NA.length} · 이익만 ${NB.length} · 차트만 ${NC.length}`:`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,N.length?nearBox:null])}
 async function watch(V){navRoot();
   if(!MKV0)loadMkt().then(M=>{MKV0=mktVerdict(M)}).catch(()=>{});
   rtMark('watch');
