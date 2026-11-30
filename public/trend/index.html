@@ -1244,15 +1244,15 @@ async function replay(V){
   const sell=(frac,price)=>{G.lots.forEach(l=>{const n=l.n*frac;G.realized+=n*(price/l.cost-1);G.cur.res+=n*(price/l.cost-1);l.n-=n});G.lots=G.lots.filter(l=>l.n>1e-9);if(!size()){G.cur.exit=G.i;G.trades.push(G.cur);G.cur=null;G.stopPx=null}};
   // layout
   V.append(el('div',{class:'kicker',text:'실전 리플레이 · 실제 주가, 하루씩 · 언제 살지 직접 정해요'}));
-  const cc=chartCard('cvR','노란 점선 = 최근 60일 고점(문턱 후보) · 빨간 점선 = 내 손절선');V.append(cc);
+  const cc=chartCard('cvR','노란 점선 = 문턱(최근 60일 고점). 오르는 시기 조건이 다 맞을 때만 보여요 · 빨간 점선 = 내 손절선');V.append(cc);
   const status=el('div',{class:'card simbar'});V.append(status);
   const coach=el('div',{class:'card',cx:'st8'});V.append(coach);
   const ctl=el('div',{class:'card',cx:'st8'});V.append(ctl);
   function redraw(){const v=view(),marks=[];G.trades.concat(G.cur?[G.cur]:[]).forEach(t=>{marks.push([t.entry,'산']);if(t.exit!=null)marks.push([t.exit,'판'])});
     if(G.done&&G.mmk){const n=G.i-H0+25;draw($('cvR'),v,{before:n,marks:[...marks.map(([i,t])=>[i,t==='산'?'나 삼':'나 팖','--orange']),...G.mmk.map(([i,k])=>[i,k==='B'?'미 삼':k==='H'?'미 절반':'미 팖','--blue',true])]});return}
-    draw($('cvR'),v,{before:120,pivot:true,stopPx:size()?G.stopPx:null,marks:marks.filter(m=>m[0]>G.i-120)});
+    draw($('cvR'),v,{before:120,pivot:tpAt(G.i).every(Boolean),stopPx:size()?G.stopPx:null,marks:marks.filter(m=>m[0]>G.i-120)});
     const d=G.i-(H0-1),p=G.realized+openPnl();
-    status.replaceChildren(el('span',{text:`${d} / ${B.length-H0}일째`}),el('span',{class:'sub',text:(size()?`보유 중 · 손절 ${pct(G.stopPx/G.cur.costRef-1)}`:'현금')+(rsAt(Math.min(G.i,B.length-1))!=null?` · RS ${rsAt(Math.min(G.i,B.length-1))}`:'')}),el('span',{class:'pnl '+(p>=0?'pos':'neg'),text:pct(p)}))}
+    status.replaceChildren(el('span',{text:`${d} / ${B.length-H0}일째`}),el('span',{class:'sub',text:(size()?`보유 중 · 손절 ${pct(G.stopPx/G.cur.costRef-1)}`:'현금')+(rsAt(Math.min(G.i,B.length-1))!=null?` · RS ${rsAt(Math.min(G.i,B.length-1))}`:'')+(G.i>=H0&&!tpAt(Math.min(G.i,B.length-1)).every(Boolean)?' · 오르는 시기 아님(문턱 없음)':'')}),el('span',{class:'pnl '+(p>=0?'pos':'neg'),text:pct(p)}))}
   function say(kind,title,lines){coach.replaceChildren(el('div',{class:'verdict '+kind},[el('b',{text:title}),...lines.map(l=>el('span',{class:'why',text:l}))]))}
   function controls(){
     ctl.replaceChildren();
