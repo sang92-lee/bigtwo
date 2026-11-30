@@ -396,16 +396,26 @@ try:
     MO, MG = model_today.run(frames, spy, RAWU, SQ)
     k_ = MG['NI'] - 1; cols_ = MG['cols']; last_ = lambda X: (X.values if hasattr(X, 'values') else X)[k_]
     v_ = last_(MG['V']) / last_(MG['v50']); C_ = last_(MG['C']); PV_ = last_(MG['piv']); RS_ = np.nan_to_num(last_(MG['RSR']))
+    # 가격이 묶인 종목(인수 확정 등): 돌파 전 60일 동안 고가÷저가-1 이 4% 미만 → 목록에서 뺌 (exp46: 수익에 영향 없음)
+    # 갭 돌파: 시가가 전날 종가보다 5%↑ 뛰었으면 앱에서 '뉴스 확인' 표시 (exp44: 갭 돌파를 빼면 수익이 크게 줄어 빼지는 않음)
+    try:
+        H_ = MG['H'].values; L_ = MG['Lo'].values; O_ = MG['O'].values; Cv_ = MG['C'].values
+        with np.errstate(all='ignore'): rng60_ = np.nanmax(H_[k_-60:k_], axis=0)/np.nanmin(L_[k_-60:k_], axis=0)-1; gap_ = O_[k_]/Cv_[k_-1]-1; far_ = Cv_[k_-1]/PV_-1
+        rng60_ = np.nan_to_num(rng60_, nan=1.0); gap_ = np.nan_to_num(gap_); far_ = np.nan_to_num(far_)
+    except Exception as e:
+        print('peg/gap failed:', e); rng60_ = np.ones(len(cols_)); gap_ = np.zeros(len(cols_)); far_ = np.zeros(len(cols_))
+    peg_ = lambda j: rng60_[j] < 0.04
     def rw(j, kind, x=None):
         x = x or {}; pr = x.get('pr', [])
         return dict(s=cols_[j], g=x.get('grade', 'A' if RS_[j] >= 90 and bool(last_(MG['vcp'])[j]) else 'B'), rs=int(RS_[j]), px=round(float(C_[j]), 2),
                     piv=round(float(PV_[j]), 2), stop=x.get('stop', round(float(np.nanmin(MG['LV'][k_-9:k_+1, j]) * 0.99), 2)), sure=x.get('sure', False),
-                    vol=round(float(v_[j]), 1), dist=round(float(C_[j] / PV_[j] - 1), 3), pr=pr, why=' · '.join([x.get('grade', '') + '등급'] + pr) if x else '', ind=(SI.get(cols_[j]) or [''])[0])
+                    vol=round(float(v_[j]), 1), dist=round(float(C_[j] / PV_[j] - 1), 3), gap=round(float(gap_[j]), 3), far=round(float(far_[j]), 3), pr=pr, why=' · '.join([x.get('grade', '') + '등급'] + pr) if x else '', ind=(SI.get(cols_[j]) or [''])[0])
     ci_ = {c: j for j, c in enumerate(cols_)}
-    brk_ = [rw(ci_[x['s']], 'brk', x) for x in MO['picks']]
+    pegged_ = [x['s'] for x in MO['picks'] if peg_(ci_[x['s']])]; print('pegged (60일 범위 4% 미만) 제외:', pegged_)
+    brk_ = [rw(ci_[x['s']], 'brk', x) for x in MO['picks'] if not peg_(ci_[x['s']])]
     setup_ = np.nan_to_num(last_(MG['tt'])).astype(bool) & (RS_ >= 70) & (np.nan_to_num(last_(MG['depth']), nan=9) <= 0.35)
     nr_ = setup_ & (np.nan_to_num(last_(MG['tight']), nan=9) <= 0.12) & (C_ >= PV_ * 0.97) & (C_ <= PV_)
-    near_ = sorted([rw(j, 'near') for j in np.where(nr_)[0] if cols_[j] not in {x['s'] for x in brk_}], key=lambda x: (x['g'], -x['rs']))
+    near_ = sorted([rw(j, 'near') for j in np.where(nr_)[0] if cols_[j] not in {x['s'] for x in brk_} and not peg_(j)], key=lambda x: (x['g'], -x['rs']))
     for x in near_: x['why'] = x['g'] + '등급 후보 · 피벗 돌파 기다림'
     json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, near=near_[:30], ppb=[], ppn=[],
                    watch=sorted(cols_[j] for j in np.where(setup_)[0]), brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
