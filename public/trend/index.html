@@ -1889,6 +1889,7 @@ function stopLog(h){const L=(h.log||[]).filter(x=>x[0]!==today());if(!L.length)r
 const WKEY='tt-watch';
 const loadW=()=>{try{return JSON.parse(localStorage.getItem(WKEY)||'[]')}catch(e){return[]}};
 const saveW=m=>{try{localStorage.setItem(WKEY,JSON.stringify(m))}catch(e){}syncPush()};
+try{if(!localStorage.getItem('tt-wclear-1')){const w=localStorage.getItem(WKEY);if(w&&w!=='[]')localStorage.setItem('tt-watch-bak',w);localStorage.setItem('tt-wclear-1',new Date().toISOString().slice(0,10));localStorage.setItem(WKEY,'[]')}}catch(e){}
 // 모델(15년 백테스트)이 살 수 있는 후보(추세 템플릿 + RS 70 + 박스 35% 안)가 아니면 관심에서 뺌. 오늘 넣은 종목·한국 종목은 그대로
 const modelPrune=D=>{if(!D||!D.model||!D.watch||(Date.now()-new Date(D.asof))/864e5>5)return[];
   const ok=new Set([...D.watch,...D.brk.map(x=>x.s),...D.near.map(x=>x.s)]),W=loadW(),out=W.filter(x=>/^[A-Z]{1,5}$/.test(x.s)&&!ok.has(x.s)&&(x.added||'')<=D.asof);
@@ -2050,7 +2051,7 @@ function agRow(D,have,x,kind){const add=el('span',{class:'chip'+(have.has(x.s)?'
       d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:KO[x.s]}):'']),
       el('span',{class:'mini',text:kind==='brk'?(gapNote(x)||`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`):(x.f?`${x.f==='N'?'실적 자료 없음':'EPS '+(x.eps>=0?'+':'')+x.eps+'%'+(x.rev!=null?' 매출 '+(x.rev>=0?'+':'')+x.rev+'%':'')} · ${pp(-x.dist)} 남음`:`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`)})]),
-     el('span',{class:'r'},[el('span',{class:'chip'+(x.g==='A'?' ok':''),text:(x.sure?'크게 · ':'')+x.g+'등급'}),add])]);
+     el('span',{class:'r'},[(()=>{const G=kind==='near'&&x.f?({A:'A',B:'B'}[x.f]||'C'):x.g;return el('span',{class:'chip'+(G==='A'?' ok':''),text:(x.sure?'크게 · ':'')+G+'등급'})})(),add])]);
   w.append(b);return w}
 // 오늘: 앱을 열면 가장 먼저 보는 화면. 시장 상황 → 내 종목 할 일 → 오늘 사는 자리
 async function todayTab(){navRoot();
@@ -2066,8 +2067,8 @@ async function todayTab(){navRoot();
   if(D){const nb=D.brk.length,nn=(D.near||[]).length;
     // 살 준비: 아직 피벗을 넘지 않았고(3% 안) 실적까지 통과한 종목. 미너비니처럼 전날 밤에 피벗과 손절을 정해 두는 목록
     const RDY=(D.near||[]).filter(x=>x.f==='A').sort((a,b)=>b.rs-a.rs).slice(0,6),bad=D.mk&&D.mk.bad;
-    if(RDY.length)buy.append(grp('살 준비 · 돌파 직전',RDY.length,`실적 통과(EPS +25%↑ · 매출 +20%↑) · 피벗 3% 안 · ${D.asof.slice(5).replace('-','/')} 종가`,[el('div',{class:'rows'},RDY.map(x=>agRow(D,have,x,'near'))),
-      el('p',{class:'sub',cx:'m0',text:bad?'지금은 조정장이라 사지 않아요. 시장이 돌아설 때 가장 먼저 볼 종목들이에요. 피벗 가격을 미리 적어 둬요.':'피벗을 평소 1.4배 이상 거래량으로 넘어 마감하면 사는 자리예요. 피벗보다 5% 넘게 오르면 쫓아 사지 않아요.'})]));
+    if(RDY.length)buy.append(grp('A등급 · 돌파 직전',RDY.length,`실적 통과(EPS +25%↑ · 매출 +20%↑) · 피벗 3% 안 · ${D.asof.slice(5).replace('-','/')} 종가`,[el('div',{class:'rows'},RDY.map(x=>agRow(D,have,x,'near'))),
+      el('p',{class:'sub',cx:'m0',text:bad?'A등급은 사라는 뜻이 아니라 지켜볼 종목이에요. 지금은 조정장이라 사지 않아요. 시장이 돌아설 때 가장 먼저 봐요.':'A등급은 사라는 뜻이 아니라 지켜볼 종목이에요. 피벗을 평소 1.4배 이상 거래량으로 넘으면(장중이나 마감 뒤 확인) 사요. 피벗보다 5% 넘게 오르면 쫓아 사지 않아요.'})]));
     buy.append(el('div',{class:'rows'},[lrow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개 전부 · 관심 탭에서 보기`,()=>watch($('view')))]))}
   const H=loadMine(),L=[],R=[];
   await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);L.push({s:h.s,d:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,qty:+h.qty||0,px:q.price,cost:h.cost});
@@ -2147,7 +2148,7 @@ async function agradeCard(V){const D=await loadAG();if(!D)return null;
   {const rest=hasF?NC:N.slice(5);if(rest.length){const m=el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{m.replaceWith(...rest.map(x=>row(x,'near')))}},[el('span',{class:'more',text:hasF?`실적이 약하거나 없는 ${rest.length}개 보기 (차트만 통과)`:`나머지 ${rest.length}개 보기`}),el('span')])]);nearBox.append(m)}}
   return grp(T,D.brk.length+N.length,sub,[
     el('div',{class:'pacct',text:D.brk.length?(D.mk&&D.mk.bad?`돌파한 종목 ${D.brk.length} · 조정장이라 지금은 안 사요`:`사는 자리 ${D.brk.length}`):'사는 자리 없음 · 오늘은 기다려요'}),D.brk.length?el('div',{class:'rows'},D.brk.map(x=>row(x,'brk'))):null,
-    N.length?el('div',{class:'pacct',text:hasF?`피벗 코앞 ${N.length} · 실적 통과 ${NA.length} · 이익만 ${NB.length} · 차트만 ${NC.length}`:`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,N.length?nearBox:null])}
+    N.length?el('div',{class:'pacct',text:hasF?`돌파 직전 ${N.length} · A등급(실적 통과) ${NA.length} · B등급(이익만) ${NB.length} · C등급(차트만) ${NC.length}`:`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,N.length?nearBox:null])}
 async function watch(V){navRoot();
   if(!MKV0)loadMkt().then(M=>{MKV0=mktVerdict(M)}).catch(()=>{});
   rtMark('watch');
