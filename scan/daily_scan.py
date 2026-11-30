@@ -423,7 +423,7 @@ try:
     nr_ = setup_ & (np.nan_to_num(last_(MG['tight']), nan=9) <= 0.12) & (C_ >= PV_ * 0.97) & (C_ <= PV_)
     near_ = sorted([rw(j, 'near') for j in np.where(nr_)[0] if cols_[j] not in {x['s'] for x in brk_} and not peg_(j)], key=lambda x: ('ABCN'.index(x.get('f', 'N')), x['g'], -x['rs']))
     for x in near_: x['why'] = x['g'] + '등급 후보 · 피벗 돌파 기다림'
-    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, near=near_[:30], ppb=[], ppn=[],
+    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, near=near_[:60], ppb=[], ppn=[],
                    watch=sorted(cols_[j] for j in np.where(setup_)[0]), brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('model', MO['asof'], 'ok', MO['ok'], 'bad', MO['bad'], 'picks', len(brk_), 'near', len(near_), 'watch', int(setup_.sum()))
 except Exception as e:
