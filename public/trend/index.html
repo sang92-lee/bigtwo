@@ -778,11 +778,11 @@ function drill(V,kind,asRule){
   const hs={hint:false};
   const fresh=!it('d:'+kind);let q=null,Qd;const pool=f=>Q.filter(f);
   if(kind==='ma'){const v=rnd([0,1,2]),far=x=>{const L=x.look,m=x.ma;if(!m||m[2][L]==null||m[2][L-22]==null||m[1][L]==null)return true;return v===0?Math.abs(x.bars[L][3]/m[2][L]-1)>=0.03:v===1?Math.abs(m[2][L]/m[2][L-22]-1)>=0.01:Math.abs(m[0][L]/m[1][L]-1)>=0.015},cl=pool(far);q=pickFresh(cl.length>=8?cl:Q);
-    if(v===0)Qd={text:'오늘 가격이 200일선(회색)보다 위에 있을까?',look:'맨 오른쪽 봉이 오늘이에요. 이 봉이 회색 선보다 위에 떠 있는지 봐요.',opts:[['위에 있다',null,true],['아래에 있다',null,false]],ansv:String(q.above200),
+    if(v===0)Qd={text:'오늘 가격은 200일선(회색 선)보다 위일까, 아래일까?',look:'맨 오른쪽 봉이 오늘이에요. 이 봉이 회색 선보다 위에 떠 있는지 봐요.',opts:[['가격이 200일선 위',null,true],['가격이 200일선 아래',null,false]],ansv:String(q.above200),
       see:q.above200?'오늘 봉이 회색 선 위에 떠 있어요.':'오늘 봉이 회색 선 아래에 있어요.',why:'200일선은 약 1년 평균 가격이에요. 그보다 위라는 건 사람들이 1년 평균보다 비싸게 사주고 있다는 뜻이라, 미너비니는 이런 주식만 봐요.',hl:['m200'],rule:'R2'};
-    else if(v===1)Qd={text:'200일선(회색)이 한 달 전보다 올라가 있을까?',look:'회색 선 위의 동그라미 두 개를 비교해요. 왼쪽이 한 달 전, 오른쪽이 오늘이에요.',opts:[['올라갔다',null,true],['아니다',null,false]],ansv:String(q.up200),mark:true,
+    else if(v===1)Qd={text:'200일선(회색 선)은 한 달 전보다 올랐을까?',look:'회색 선 위의 동그라미 두 개를 비교해요. 왼쪽이 한 달 전, 오른쪽이 오늘이에요.',opts:[['한 달 전보다 올랐다',null,true],['안 올랐다',null,false]],ansv:String(q.up200),mark:true,
       see:q.up200?'오른쪽 동그라미가 왼쪽보다 높아요. 선이 위로 기울었어요.':'오른쪽 동그라미가 왼쪽보다 낮거나 비슷해요.',why:'200일선은 큰 흐름이에요. 이 선이 위로 기울어야 "큰 흐름이 오르는 중"이에요.',hl:['m200'],rule:'R4'};
-    else Qd={text:'50일선(보라)이 150일선(주황)보다 위에 있을까?',look:'차트 오른쪽 끝, 선마다 붙은 이름표를 보고 보라(50일)와 주황(150일) 중 어느 선이 더 위에 있는지 봐요.',opts:[['50일선(보라)이 위',null,true],['150일선(주황)이 위',null,false]],ansv:String(q.m50over150),
+    else Qd={text:'50일선(보라 선)과 150일선(주황 선), 어느 선이 더 위에 있을까?',look:'차트 오른쪽 끝, 선마다 붙은 이름표를 보고 보라(50일)와 주황(150일) 중 어느 선이 더 위에 있는지 봐요.',opts:[['50일선(보라)이 위',null,true],['150일선(주황)이 위',null,false]],ansv:String(q.m50over150),
       see:q.m50over150?'오른쪽 끝에서 50일선(보라)이 150일선(주황)보다 위에 있어요.':'오른쪽 끝에서 50일선(보라)이 150일선(주황)보다 아래에 있어요.',why:'최근 두 달 평균(50일)이 몇 달 평균(150일)보다 높다는 건, 요즘이 그 전보다 강하다는 뜻이에요.',hl:['m50','m150'],rule:'R5'};
     Qd.draw={hl:Qd.hl,mark22:Qd.mark}}
   else if(kind==='stage'){q=pickFresh(Q);const nm={up:'② 오르는 중',down:'④ 내리는 중',side:'①·③ 옆으로'};
@@ -791,20 +791,20 @@ function drill(V,kind,asRule){
       see:{up:'선 세 개가 위에서부터 보라→주황→회색 순서이고, 다 위로 가고 있어요.',down:'가격이 회색(200일)선 아래에 있고, 회색 선도 내려가고 있어요.',side:'선들이 엉켜 있거나 방향이 애매해요. 위로도 아래로도 확실하지 않아요.'}[q.stage],
       why:'미너비니는 ② 오르는 시기에서만 사요. 다른 시기에는 아무리 싸 보여도 기다려요.',draw:{zoom:true,w52:true},rule:'R1'}}
   else if(kind==='which'){q=pickFresh(pool(x=>['near','buy','wait'].includes(x.kind)));const fails=q.tp.map((v,i)=>v?-1:i).filter(i=>i>=0);
-    Qd={text:'아래 7개 중 이 차트에 안 맞는 게 있을까? 있으면 하나만 골라봐요.',look:'1년치 차트예요. 점 두 개는 1년 중 최고가·최저가예요. 선 끝의 이름표로 순서와 기울기를 확인해요.',
+    Qd={text:'아래 7개 중 이 차트가 못 채운 조건을 하나 골라요. 다 채웠으면 맨 아래 "다 맞는다"를 골라요.',look:'1년치 차트예요. 점 두 개는 1년 중 최고가·최저가예요. 선 끝의 이름표로 순서와 기울기를 확인해요.',
       opts:[...TPn.map((t,i)=>[t,null,i]),['다 맞는다',null,-1]],cls:'one',right:v=>fails.length?fails.includes(+v):v==='-1',
       ansLabel:fails.length?fails.map(i=>TPn[i]).join(', ')+' → 안 맞음':'7개 다 맞아요',
       see:fails.length?fails.map(i=>FAILTXT[i]).join('. ')+'.':'선 순서, 기울기, 1년 최고·최저가와의 거리 모두 조건을 만족해요.',
       why:'7개가 다 맞아야 "오르는 시기"로 봐요. 하나라도 빠지면 아직 사지 않고 기다려요.',draw:{zoom:true,w52:true},rule:fails.length?'R'+(fails[0]+2):'R1',
       extra:()=>el('ul',{class:'chain'},q.tp.map((v,i)=>el('li',{},[mk(v?'ok':'bad'),tx(TPn[i])])))}}
-  else if(kind==='vcp'){q=pickFresh(pool(x=>x.cons.length>=2&&(!x.vcp||x.cons[x.cons.length-1][2]<=0.75*x.cons[0][2])));
-    Qd={text:'보라 상자(바닥 다지는 구간) 안에서, 흔들림이 점점 작아졌을까?',look:'상자 안에서 꼭대기→바닥으로 빠진 폭을 왼쪽부터 비교해요. 갈수록 짧아지면 "작아졌다"예요.',
-      opts:[['점점 작아졌다',null,true],['들쭉날쭉하다',null,false]],ansv:String(q.vcp),
+  else if(kind==='vcp'){q=pickFresh(pool(x=>x.cons.length>=2&&(!x.vcp||x.cons[x.cons.length-1][2]<=0.65*x.cons[0][2])));
+    Qd={text:'보라 상자 안에서, 빠지는 폭이 갈수록 작아졌을까?',look:'상자 안에서 꼭대기→바닥으로 빠진 폭을 왼쪽부터 비교해요. 갈수록 짧아지면 "작아졌다"예요.',
+      opts:[['갈수록 작아졌다',null,true],['작아지지 않았다',null,false]],ansv:String(q.vcp),
       see:`빠진 폭: ${q.cons.map(c=>'-'+Math.round(c[2]*100)+'%').join(' → ')} (차트에 숫자로 표시했어요). ${q.vcp?'갈수록 작아졌어요.':'작아졌다 커졌다 해요.'}`,
       why:'흔들림이 작아질수록 팔 사람이 줄었다는 뜻이에요. 이 모양(VCP) 끝에서 크게 오를 때가 많아요.',draw:{base:true},after:{base:true,consLabels:true},rule:'R10'}}
   else if(kind==='dry'){q=pickFresh(pool(x=>x.dry<0.78||x.dry>1.05));
-    Qd={text:'보랏빛으로 칠한 최근 10일, 거래량 막대가 평소보다 짧아졌을까?',look:'아래 막대가 거래량(하루에 사고판 양)이고, 검은 선이 평소(50일 평균)예요. 칠한 구간의 막대가 선보다 대체로 아래면 "줄었다".',
-      opts:[['줄었다',null,true],['안 줄었다',null,false]],ansv:String(q.dry<0.85),
+    Qd={text:'보랏빛으로 칠한 최근 10일, 거래량이 평소보다 줄었을까?',look:'아래 막대가 거래량(하루에 사고판 양)이고, 검은 선이 평소(50일 평균)예요. 칠한 구간의 막대가 선보다 대체로 아래면 "줄었다".',
+      opts:[['평소보다 줄었다',null,true],['줄지 않았다',null,false]],ansv:String(q.dry<0.85),
       see:`최근 10일 거래량은 평소의 ${q.dry}배예요. ${q.dry<0.85?'막대가 선 아래로 내려와 있어요.':'막대가 선 근처이거나 더 길어요.'}`,
       why:'조용해졌다는 건 팔겠다는 사람이 거의 없다는 뜻이에요. 이렇게 마른 뒤 거래량이 터지며 오를 때를 노려요.',draw:{base:true,volZone:true},rule:'R11'}}
   else if(kind==='act'){q=pickFresh(pool(x=>['buy','wait','chase','no'].includes(x.kind)));const ans=q.kind==='buy'?'buy':q.kind==='wait'?'wait':'no';
@@ -852,7 +852,7 @@ function drill(V,kind,asRule){
     size:['손절폭이 이만큼이면 몇 주 살까?','틀려도 계좌 2.5%만 잃으려면 몇 주?','이 자리, 얼마나 크게 살까?'],
     ev:['이 손절폭이면 얼마는 벌어야 할까?','손익비로 따지면 살 만한 자리일까?','잃을 만큼의 몇 배를 노려야 할까?'],
     cut:['손절선에 닿았어요. 지금 할 일은?','뉴스는 좋은데 손절선이 깨졌어요. 어떻게 할까?','손절선 아래로 내려왔어요. 기다려 볼까?']};
-  if(QV[kind]&&!asRule&&!Qd.noChart&&!/\d/.test(Qd.text))Qd.text=rnd([Qd.text,...QV[kind]]);   // 숫자가 문제 글에 들어 있는 계산 문제(크기·기대값)는 글을 바꾸지 않는다
+  // 문장 바꿔 내기는 헷갈려서 끔: 같은 문제는 늘 같은 문장으로   // 숫자가 문제 글에 들어 있는 계산 문제(크기·기대값)는 글을 바꾸지 않는다
   if(Qd.cls==='one'&&!['which','conscount'].includes(kind))Qd.opts=Qd.opts.slice().sort(()=>Math.random()-0.5);
   const right=Qd.right||(v=>v===Qd.ansv);
   const cvId='cv'+Math.random().toString(36).slice(2,7);
@@ -948,7 +948,7 @@ function fullChart(V,asRule){
      see:{up:'선이 위에서부터 50→150→200일 순서로 다 오르고 있어요.',down:'가격이 200일선 아래이고, 200일선도 내려가요.',side:'선이 엉켜 있거나 방향이 애매해요.'}[q.stage]},
     {tag:'which',sh:'7가지 조건',q:'② 오르는 시기 7가지 조건, 다 맞을까?',opts:[['다 맞는다','y'],['안 맞는 게 있다','n']],ans:tpOk?'y':'n',lab:tpOk?'다 맞아요':'안 맞는 게 있어요',draw:{zoom:true,w52:true},
      see:tpOk?'7가지 모두 맞아요.':`안 맞는 것: ${fails.join(', ')}.`}];
-  if(tpOk&&q.cons.length>=2)steps.push({tag:'vcp',sh:'흔들림',q:'③ 보라 상자(바닥) 안에서 흔들림이 점점 작아졌을까?',opts:[['점점 작아졌다','y'],['들쭉날쭉하다','n']],ans:q.vcp?'y':'n',lab:q.vcp?'작아졌어요':'들쭉날쭉해요',draw:{base:true},
+  if(tpOk&&q.cons.length>=2)steps.push({tag:'vcp',sh:'흔들림',q:'③ 보라 상자 안에서, 빠지는 폭이 갈수록 작아졌을까?',opts:[['갈수록 작아졌다','y'],['작아지지 않았다','n']],ans:q.vcp?'y':'n',lab:q.vcp?'작아졌어요':'들쭉날쭉해요',draw:{base:true},
      see:`빠진 폭: ${q.cons.map(c=>'-'+Math.round(c[2]*100)+'%').join(' → ')}.`});
   steps.push({tag:'act',sh:'오늘',q:`${steps.length===3?'④':'③'} 노란 점선이 문턱이에요. 오늘 어떻게 할까?`,opts:[['산다','buy'],['기다린다','wait'],['안 산다','no']],ans:dec,lab:dn[dec],draw:{pivot:q.kind!=='no'},
      see:{buy:`문턱을 넘었고(${pct(q.dist)}), 거래량이 평소의 ${q.bvol}배예요.`,wait:`문턱까지 ${Math.round(-q.dist*100)}% 남았고 조용해요.`,chase:`이미 문턱보다 ${pct(q.dist)} 올라 있어서 쫓는 자리예요.`,near:'조건이 다 맞지 않아서 사지 않아요.',no:'오르는 시기가 아니라서 사지 않아요.'}[q.kind]});
