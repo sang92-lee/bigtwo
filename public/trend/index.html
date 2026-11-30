@@ -200,7 +200,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .cmd b.ok{color:var(--ok-ink)}.cmd b.meh{color:var(--ink)}.cmd b.bad{color:var(--bad-ink)}.cmd b.info{color:var(--blue)}
 .diag{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
 .stg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;padding-top:12px;border-top:.5px solid var(--line)}.stg span{font-size:14px;text-align:center;padding:6px 0;border-radius:8px;background:var(--track);color:var(--muted)}.stg .on{font-weight:700;color:#fff}.stg .s1{background:#8e8e93}.stg .s2{background:var(--up)}.stg .s3{background:#c98f00}.stg .s4{background:var(--down)}
-.say{display:grid;gap:6px;padding:10px 0 12px}.say p{margin:0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.say{display:grid;padding:4px 0 6px}.sayi{display:grid;gap:5px;padding:10px 0}.sayi+.sayi{border-top:.5px solid var(--line)}.sayk{justify-self:start;font-size:13px;font-weight:700;color:var(--muted);background:var(--track);border-radius:7px;padding:2px 8px}.sayk.do{color:var(--ok-ink);background:var(--ok-bg)}.sayk.jd{color:var(--bad-ink);background:var(--bad-bg)}.say p{margin:0;font-size:15px;font-weight:400;color:var(--ink);line-height:1.5}
 .cmd.now{grid-template-columns:1fr;gap:2px;padding-top:6px}.cmd.now span{font-size:14px;color:var(--muted)}.cmd.now b{font-size:21px;text-align:left;white-space:normal}.cmd.now b .ck{white-space:normal}
 .cmd span small{display:block;font-size:14px;color:var(--muted);margin-top:2px}.lt{font-size:19px;font-weight:600;line-height:1.45;letter-spacing:-.015em;margin:0}.ck,.cmd .ck,.cmd b .ck,.cmd small .ck{display:inline-block;white-space:nowrap;font-size:inherit;color:inherit;font-weight:inherit;line-height:inherit}.cmd .nowsub{grid-column:1/-1;font-size:15px;color:var(--ink2);font-weight:600}.cmd .cmdsub{grid-column:1/-1;font-style:normal;font-size:15px;color:var(--ink2);line-height:1.4;background:var(--track);border-radius:10px;padding:8px 12px;margin-top:6px}
 .mm .why{font-size:14px;color:var(--muted);padding:0 0 10px}
@@ -1501,7 +1501,8 @@ function coachHolding(h,q){
    else if(false&&brk50&&g>0){act='팔기';tone='bad';why=`큰 거래량으로 50일선($${m50.toFixed(2)})을 깼어요. 수익 ${pct(g)}가 남아 있을 때 전량 정리해요.`}
    else if(false){act='일부 이익 실현';tone='meh';const k=h.qty?Math.max(1,Math.round(h.qty/3)):null;why=(run>=0.25?`최근 3주 만에 ${pct(run)} 올랐어요. `:'')+`50일선보다 ${pct(c/m50-1)} 위로 벌어졌어요.\n강할 때 ${k?k+'주(3분의 1)':'3분의 1'}를 팔아 이익을 챙기고, 나머지는 손절선을 올려서 들고 가요.`}
    else if(false&&warn&&warn[0]==='bad'&&g<0.1){act='절반 팔기';tone='bad';why=`산 뒤 ${warn[2].replace(/^.*기준 /,'').replace(/\n책은.*$/,'')}\n절반을 팔고, 나머지는 손절선 $${h.stop||(h.cost*0.945).toFixed(2)}까지만 들고 가요.`}
-   else if(V3H&&g>=2*risk&&!(h.trades||[]).some(t=>t[1]==='sell')){act='절반 팔기';tone='meh';ns=cur<h.cost?h.cost:null;const k=h.qty?Math.max(1,Math.round(h.qty/2)):null;why=`수익이 손절폭의 2배(${pct(2*risk)})를 넘었어요. ${k?k+'주(절반)':'절반'} 팔고, 나머지는 손절선을 본전 ${$m(h.cost)}로 올려 들고 가요.`}
+   else if(V3H&&g>=2*risk&&!(h.trades||[]).some(t=>t[1]==='매도')){act='절반 팔기';tone='meh';ns=null;const k=h.qty?Math.max(1,Math.round(h.qty/2)):null;why=`수익이 손절폭의 2배(${pct(2*risk)})를 넘었어요. ${k?k+'주(절반)':'절반'} 팔고, 나머지는 손절선을 본전 ${$m(h.cost)}로 올려 들고 가요.`}
+   else if(V3H&&g>=2*risk&&cur<h.cost&&(h.trades||[]).some(t=>t[1]==='매도')){act='손절선 올리기';tone='meh';ns=h.cost;why=`절반을 팔았으니 남은 건 잃지 않게 해요. 손절선을 본전 ${$m(h.cost)}로.`}
    else if(V3H&&MKV0.tone==='bad'&&c*0.95>cur&&cur<c*0.92){act='손절선 올리기';tone='meh';ns=+(c*0.95).toFixed(2);why=`조정장이에요. 미너비니는 시장이 꺾이면 손절선을 바짝 올려요. 손절선을 현재가의 -5%인 ${$m(c*0.95)}로.`}
    else if(g>=3*risk&&cur<h.cost){act='손절선 올리기';tone='meh';ns=h.cost;why=`수익이 손절폭의 3배를 넘었어요. 손절선을 본전 ${$m(h.cost)}로.`}
    else if(g>=0.2&&peak*0.8>cur){act='손절선 올리기';tone='meh';ns=+(peak*0.8).toFixed(2);why=`수익 +20%를 넘었어요. 손절선을 최고 종가 ${$m(peak)}의 -20%로.`}
@@ -1519,13 +1520,16 @@ function coachHolding(h,q){
 const DSTOP=0.10; // 미너비니 15년 백테스트: 산 날까지 10일 최저가 -1%, 최대 -10%
 const stop0=(h,q)=>{let lo=null;const f=(h.trades||[])[0];if(f&&q&&q.T){const k=q.T.findIndex(x=>new Date(x*(x<1e11?1000:1)).toISOString().slice(0,10)>=f[0]);if(k>=9)lo=Math.min(...q.bars.slice(k-9,k+1).map(b=>b[2]))*0.99}let st=Math.max(lo||0,h.cost*(1-DSTOP));if(st>=h.cost)st=h.cost*0.93;return+st.toFixed(2)};
 function saveStopOf(h){const M=loadMine(),x=M.find(y=>y.s===h.s);if(x){x.stop=h.stop;x.log=h.log;saveMine(M)}}
+const isKRW=h=>/\.K[SQ]$/.test(h.s)||h.cur==='KRW';
+const mnyOf=(h,v)=>isKRW(h)?Math.round(v).toLocaleString()+'원':'$'+(Number.isInteger(+v)?+v:(+v).toFixed(2));
+const mnyKv=(h,v)=>isKRW(h)?Math.round(v).toLocaleString():'$'+(Number.isInteger(+v)?+v:(+v).toFixed(2));
 function autoStop(h,q){
   // 엔진 2(과거 검증으로 바꾼 규칙): 예전 규칙이 자동으로 올린 손절선은 새 규칙으로 다시 계산 (직접 정한 값은 그대로)
   if(h.ev!==3){const man=(h.log||[]).some(x=>x[3]==='직접 바꿈');if(!man&&h.stop&&h.stop<h.cost){const o=h.stop;h.stop=null;h.log=[...(h.log||[]),[today(),o,stop0(h,q),'미너비니 규칙으로 다시 계산 (10일 저점, 최대 -10%)']]}h.ev=3;saveStopOf(h);const M=loadMine(),x=M.find(y=>y.s===h.s);if(x){x.ev=3;saveMine(M)}}
   if(!h.stop){h.stop=stop0(h,q);h.log=[...(h.log||[]),[today(),null,h.stop,'처음 손절선 (산 날까지 10일 저점, 최대 -10%)']];saveStopOf(h)}
   let r=coachHolding(h,q);
   if(r.ns&&r.ns>h.stop){h.log=[...(h.log||[]),[today(),h.stop,r.ns,r.out[0][2].split('\n')[0]]];h.stop=r.ns;saveStopOf(h);r=coachHolding(h,q);r.raised=true}
-  const lg=(h.log||[]).at(-1);if(lg&&lg[1]&&lg[0]===today()){const rest=r.out[0][2].split('\n').filter(t=>t.startsWith('팔 때'));r.out[0]=['meh',`오늘 할 일: 손절선 올렸어요 → $${h.stop}`,[lg[3],...rest].join('\n')]}
+  const lg=(h.log||[]).at(-1);if(lg&&lg[1]&&lg[0]===today()&&!/팔기/.test(r.out[0][1])){const rest=r.out[0][2].split('\n').filter(t=>t.startsWith('팔 때'));r.out[0]=['meh',`오늘 할 일: 손절선 올렸어요 → ${mnyOf(h,h.stop)}`,[lg[3],...rest].join('\n')]}
   return r}
 // 더 사기(피라미딩): 수익 중 + 평단 위에 새 피벗 + 미너비니 필수 조건. 첫 매수의 절반, 추가분 손절은 새 박스 바닥.
 function addOn(h,q,r,w){
@@ -1668,9 +1672,9 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
     if(c/m50-1>=0.25)say.push(`판단이 필요해: 50일선보다 ${pct(c/m50-1)} 위. 규칙은 보유. 일부 챙길지는 선택이에요.`);
     if(g>=0.2&&st&&st<h.cost)say.push(`판단이 필요해: 수익 ${pct(g)}인데 손절선이 본전 아래예요.`);
     if(MKV0&&MKV0.tone==='bad'&&g<0.05&&g>-0.05)say.push('판단이 필요해: 나쁜 장에 제자리. 규칙은 보유, 현금을 늘릴지는 선택이에요.')}
-  return [stg,el('p',{class:'diag',text:diag}),el('div',{class:'say'},say.map(t=>el('p',t.startsWith('판단이 필요해')?{cx:'w6',text:t}:{text:t})))]}
+  return [stg,el('div',{class:'tags',cx:'mt8'},[[n===7?'ok':n>=5?'meh':'bad',`추세 조건 ${n}/7 통과`],[off>-0.25?'ok':'bad',`1년 최고가에서 ${pct(off)}`],[c>m50?'ok':'bad',`50일선 ${c>m50?'위':'아래'}`],[c>m200?'ok':'bad',`200일선 ${c>m200?'위':'아래'}`],...(MKV0?[[MKV0.tone,`시장 ${MKV0.word}`]]:[]),...(indOf(h.s)?[['info',indOf(h.s).i],[indOf(h.s).top?'ok':'meh',`업종 순위 ${indOf(h.s).gr}위 (${indOf(h.s).gn}개 중)`],[indOf(h.s).lead?'ok':'meh',`업종 안에서 ${indOf(h.s).r}등 (${indOf(h.s).n}종목 중)`]]:[])].map(([t,x])=>el('span',{class:'tg'},[mk(t),tx(x)]))),el('div',{class:'say'},say.map(t=>{const m=t.match(/^(이유|할 일|다음|판단이 필요해): ([\s\S]*)$/),k=m?m[1]:null;return el('div',{class:'sayi'},[k?el('span',{class:'sayk'+(k==='판단이 필요해'?' jd':k==='할 일'?' do':''),text:k==='판단이 필요해'?'네가 판단할 것':k}):null,el('p',{text:m?m[2]:t})])}))]}
 function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ',''),t=r.out[0][0],m50=q.ma[0][q.look],C=[];
-  const now=a.startsWith('손절선 올렸')?`손절선 $${h.stop}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?'지금 전량 팔아':a==='절반 팔기'?'절반 매도해':a==='일부 이익 실현'?(h.qty?Math.max(1,Math.round(h.qty/3))+'주 이익 실현해':'3분의 1 이익 실현해'):a==='시간 손절 고려'?'돈 묶어 두지 마, 교체 고려':a;
+  const now=a.startsWith('손절선 올렸')?`손절선 ${mnyOf(h,h.stop)}로 올렸어, 들고 가`:a==='보유'?'들고 가':a.startsWith('더 사기')?`${addQ?addQ+'주':'첫 매수 절반'} 추매해`:a.startsWith('손절선 올리기')?a.replace('손절선 올리기 →','손절선을')+'로 올려':a==='팔기'?'지금 전량 팔아':a==='절반 팔기'?'절반 매도해':a==='일부 이익 실현'?(h.qty?Math.max(1,Math.round(h.qty/3))+'주 이익 실현해':'3분의 1 이익 실현해'):a==='시간 손절 고려'?'돈 묶어 두지 마, 교체 고려':a;
   C.push(['now','지금',now,t==='bad'?'bad':t==='ok'?'ok':'meh']);
   {const c=q.price,kr=/\.KS$|\.KQ$/.test(h.s)||h.cur==='KRW';if(false&&!kr&&h.stop&&+h.qty>0&&c>h.stop&&c<=h.cost*1.05&&t!=='bad'&&a!=='팔기'){const A=loadAcct(),rk=(MKV0&&MKV0.rk)||0.02,tg=Math.min(Math.floor(A.eq*rk/(c-h.stop)),Math.floor(A.eq*0.25/c)),more=tg-(+h.qty);
     if(more>=1){const amt=`$${Math.round(more*c).toLocaleString()}${FXV?' (약 '+wonOf(more*c)+')':''}`;if(C[0][2]==='들고 가'){C[0][2]=`${more}주 더 사 · ${amt}`;C[0][3]='ok'}
@@ -1678,7 +1682,7 @@ function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ','')
       C.push(['',`$${(h.cost*1.05).toFixed(2)} 넘어가면`,'더 사지 마','meh'])}}}
   if(w&&w.pivot&&addQ&&!a.startsWith('더 사기')&&t!=='bad')C.push(['',`새 피벗 $${w.pivot.toFixed(2)} 생겼어. 거래량 평소 1.4배↑로 넘기면`,`${addQ}주 추매해`,'ok']);
   if(w&&w.pivot&&a.startsWith('더 사기'))C.push(['',`$${(w.pivot*1.05).toFixed(2)} 넘어가면`,'쫓아 사지 마','meh']);
-  if(h.stop&&a!=='팔기')C.push(['',`장중에 $${h.stop}에 닿으면 (스톱 주문 걸어 둬)`,'전량 매도해','bad']);
+  if(h.stop&&a!=='팔기')C.push(['',`장중에 ${mnyOf(h,h.stop)}에 닿으면 (스톱 주문 걸어 둬)`,'전량 매도해','bad']);
   
   return el('div',{class:'mm'},[el('span',{class:'t13 w6',text:'마크 미너비니 한마디'}),...C.map(([c,k,v,tn,sub])=>{const V=String(v),nowp=c==='now'&&V.includes(' · ');return el('div',{class:'cmd '+c},[el('span',{},[...ck(String(k).split('|')[0]),String(k).includes('|')?el('small',{},ck(String(k).split('|')[1])):null]),el('b',{class:tn},nowp?ck(V.split(' · ')[0]):ck(V)),nowp?el('small',{class:'nowsub'},ck(V.split(' · ').slice(1).join(' · '))):null,sub?el('em',{class:'cmdsub',text:sub}):null])}),...mmTalk(h,q,r,a)])}
 function mmWhy(h,q,r,w,addQ){const L=r.out[0][2].split('\n'),why=L.filter(t=>!t.startsWith('팔 때')&&!t.startsWith('더 사기')),m50=q.ma[0][q.look],S=[];
@@ -1874,7 +1878,7 @@ async function todayTab(){
   const goMine=x=>{(LSTATE.mine||(LSTATE.mine={g:'전체',q:''})).open=x.s;mine($('view'))};
   const hopen=(wrap,btn,x)=>{const o=wrap.querySelector('.rowd');if(o){o.remove();btn.setAttribute('aria-expanded','false');return}
     btn.setAttribute('aria-expanded','true');const h=x.h,q=x.q;
-    wrap.append(el('div',{class:'rowd'},[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(x.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(x.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),
+    wrap.append(el('div',{class:'rowd'},[el('div',{class:'kv'},[['평단',mnyKv(h,h.cost)],['현재가',mnyKv(h,q.price)],['손절',h.stop?mnyKv(h,h.stop):'없음'],['수익',pct(x.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(x.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),
       mmCmds(h,q,x.r,null,null),el('div',{class:'row'},[el('button',{type:'button',class:'btn',text:'내 주식에서 매매 기록하기',onclick:()=>goMine(x)})])]))};
   const hrow=x=>{const wrap=el('div',{class:'rowwrap'}),btn=el('button',{type:'button',class:'rowi','aria-expanded':'false',onclick:()=>hopen(wrap,btn,x)},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(x.s)}),nmSmall(x.s)?el('span',{class:'ko',text:nmSmall(x.s)}):'']),el('span',{class:'mini',text:x.why})]),
@@ -2001,7 +2005,7 @@ async function mine(V){
         chip:el('span',{class:'val',text:h.qty?((q.cur==='KRW'||/\.K[SQ]$/.test(h.s))?Math.round(q.price*h.qty).toLocaleString()+'원':'$'+Math.round(q.price*h.qty).toLocaleString()):(/\.K[SQ]$/.test(h.s)?q.price.toLocaleString()+'원':'$'+q.price.toFixed(2))}),
         mid:el('span',{class:r.g>=0?'pos':'neg',text:pct(r.g)}),
         mini:(h.qty?`${h.qty}주`:'수량 없음')+(()=>{const a=r.out[0][1].replace('오늘 할 일: ','');return /^(보유|할 일)/.test(a)?'':' · '+a})(),
-        detail:()=>[el('div',{class:'kv'},[['평단','$'+h.cost],['현재가','$'+q.price.toFixed(2)],['손절',h.stop?'$'+h.stop:'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),mmCmds(h,q,r,w,addQ),tradeForm(h,q,addQ,()=>mine(V)),
+        detail:()=>[el('div',{class:'kv'},[['평단',mnyKv(h,h.cost)],['현재가',mnyKv(h,q.price)],['손절',h.stop?mnyKv(h,h.stop):'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(r.g>=0?'pos':'neg'):i===2?'down':i===0?'avg':'',text:v})]))),mmCmds(h,q,r,w,addQ),tradeForm(h,q,addQ,()=>mine(V)),
           el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(()=>drawM())}},[el('summary',{text:'차트 · 매매일지'}),el('div',{cx:'st12 mt8'},[
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),
           h.qty?el('p',{class:'qv',cx:'m0',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h)),(h.trades||[]).length>1?el('button',{class:'linkbtn',type:'button',text:'마지막 기록 지우기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){undoTrade(h.s);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}):null]):null,
