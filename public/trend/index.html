@@ -279,7 +279,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
 
 /* 15. 아래 탭 막대 (떠 있는 유리) ------------------------------------ */
-.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:0;margin:0;padding:5px;border-radius:32px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.7)}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:0;margin:0;padding:5px;border-radius:32px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.7)}.only-bowl .tabs{display:none}
 .tabs button{flex:1;min-width:0;display:grid;justify-items:center;align-content:center;gap:2px;padding:2px 0;min-height:52px;border:0;border-radius:26px;background:none;box-shadow:none;cursor:pointer;color:var(--ink2);font-size:11px;font-weight:500;letter-spacing:.01em;white-space:nowrap}
 .tabs button[aria-pressed="true"]{background:rgba(120,120,128,.14);color:var(--brand);font-weight:600}.tabs button[hidden]{display:none}
 .tabs svg{width:24px;height:24px;display:block;transition:transform 100ms ease-out}.tabs button:active svg{transform:scale(.9)}
@@ -2450,7 +2450,7 @@ document.querySelector('.tabs').addEventListener('click',()=>{toTop();requestAni
     if(!/empty/.test(D)){saveW(W);saveMine([{s:'META',cost:600,stop:540,date:t},{s:'ANET',cost:150,stop:138,date:t}]);try{localStorage.setItem('tt-bowl',JSON.stringify([{s:'CRDF',ko:'카디프 온콜로지',d:t,px:0.9}]))}catch(e){}}
     const k=D.split('-')[0];if(/open/.test(D))LSTATE[k]={g:'전체',q:'',open:k==='mine'?'META':'ANET'};
     ({today:todayTab,home,prac,lib,mkt:()=>market($('view')),surge:()=>surge($('view')),watch:()=>watch($('view')),mine:()=>mine($('view'))}[k]||home)();return}
-  todayTab();
+  if(/[?&]only=bowl\b/.test(location.search)){document.body.classList.add('only-bowl');surge($('view'))}else todayTab();
   db=await (window.claude?.use?.('db')??null);
   if(db){try{const s=await db.doc('progress/v3').get();if(s.exists){const r=s.data();if((r.tot?.n||0)>=(P.tot?.n||0))P={...blank(),...r}}}catch(e){} if(tab==='home'&&!S)home()}
 })();
