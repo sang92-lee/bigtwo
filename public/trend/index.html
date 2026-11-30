@@ -609,7 +609,16 @@ function learnedCard(){
     prev!=null?el('p',{class:'sub',cx:'m0',text:`지난 7일 평균 ${prev}%보다 ${rate>=prev?'높아요. 감이 잡히고 있어요.':'낮아요. 오늘 틀린 건 내일 다시 나와요.'}`}):'',
     wrongR.length?el('div',{cx:'st6'},[el('b',{text:'오늘 헷갈린 규칙'}),...wrongR.slice(0,4).map(r=>el('div',{class:'rule'},[el('b',{text:r+' · '}),tx(RULE[r].text)]))]):el('p',{class:'why',cx:'m0',text:'오늘은 헷갈린 규칙이 없어요'}),
     okK.length?el('div',{class:'tags'},okK.slice(0,6).map(k=>el('span',{class:'tg'},[mk('ok'),tx(DRILL_NAME[k])]))):''])}
-function sessionEnd(){if(S.free){save();const V=$('view');V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'연습 끝'}),el('p',{class:'why',cx:'m0',text:`${S.n}개 중 ${S.ok}개 규칙대로 했어요.`})]),learnedCard(),el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'다른 연습',onclick:prac}),el('button',{class:'btn',type:'button',text:'오늘 수련으로',onclick:home})]));return}
+function sessionEnd(){if(S.free){save();const V=$('view');
+  // 리플레이만 한 판 했을 때: 방금 판의 결과·승률과 미너비니 정답지 요약을 보여 준다
+  if(S.list.length===1&&S.list[0]==='replay'){const r=(P.replays||[]).at(-1),W=a=>a&&a.length?Math.round(a.filter(x=>x>0).length/a.length*100)+'%':'–',again=()=>{S={list:['replay'],i:0,ok:0,n:0,retry:new Set(),free:true};step()};
+    if(r&&r.date===today()){V.replaceChildren(el('div',{class:'card',cx:'st12'},[el('h2',{text:`리플레이 끝 · ${r.t||''} · 규칙 점수 ${r.score}점`}),
+        el('div',{class:'kv'},[['나',pct(r.res)],['미너비니',r.mm?pct(r.mm.res):'–'],['그냥 보유',r.bh!=null?pct(r.bh):'–']].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{text:v})]))),
+        el('div',{class:'kv'},[['내 매매',`${r.n}번`],['내 승률',W(r.tr)],['미너비니 매매',r.mm?`${r.mm.tr.length}번`:'–'],['미너비니 승률',r.mm?W(r.mm.tr):'–']].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{text:v})]))),
+        el('p',{class:'sub',cx:'m0',text:'결과보다 규칙 점수가 실력이에요. 판마다 행동 기록과 미너비니 정답지는 리플레이 기록에 남아 있어요.'})]),
+      el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'리플레이 기록',onclick:rplog}),el('button',{class:'btn',type:'button',text:'한 판 더',onclick:again})]),
+      el('button',{class:'linkbtn',type:'button',text:'단련장으로',onclick:home}));return}}
+  V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'연습 끝'}),el('p',{class:'why',cx:'m0',text:`${S.n}개 중 ${S.ok}개 규칙대로 했어요.`})]),learnedCard(),el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'다른 연습',onclick:prac}),el('button',{class:'btn',type:'button',text:'오늘 수련으로',onclick:home})]));return}
   markDay();P.days[today()]=(P.days[today()]||0)+1;save();pushDone();const V=$('view');V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'오늘 수련 끝'}),el('p',{class:'why',cx:'m0',text:'틀린 건 내일 다시 나와요. 오늘 배운 걸 한 장으로 정리했어요.'})]),learnedCard(),el('button',{class:'btn',type:'button',text:'처음으로',onclick:home}));}
 
 /* ---- rule flashcard: recall, reveal, rate ---- */
@@ -1313,7 +1322,8 @@ async function replay(V){
     // missed setups: days the full checklist held while flat
     const missed=[];const inPos=new Set();G.trades.forEach(t=>{for(let k=t.entry;k<=(t.exit??G.i);k++)inPos.add(k)});
     for(let i=H0;i<=G.i;i++){if(inPos.has(i))continue;const h=hi60(i),c=B[i][3];if(c>h&&c<=h*1.05&&B[i][4]/avg(i)>=1.4&&tpAt(i).every(Boolean)&&(rsAt(i)==null||rsAt(i)>=70)){missed.push(i);i+=10}}
-    const sc=G.log.length?Math.round(G.log.reduce((a,l)=>a+(l.ok===2?1:l.ok===1?0.5:0),0)/G.log.length*100):0;
+    // 한 번도 안 샀을 때: 살 날이 없었으면 잘 참은 것(100점), 놓친 자리가 있었으면 40점
+    const sc=G.log.length?Math.round(G.log.reduce((a,l)=>a+(l.ok===2?1:l.ok===1?0.5:0),0)/G.log.length*100):(missed.length?40:100);
     const bh=B[G.i][3]/B[H0-1][3]-1;
     // 미너비니 정답지: 조건이 다 맞는 날 사고(추세 7개·RS 70↑·문턱 +5% 안·거래량 1.4배), 손절 = 10일 저점 아래(최대 -10%),
     // 2R에 절반+본전, 3R에 본전, +20% 뒤 최고 종가 -20%, +20%↑에서 큰 거래량 50일선 이탈이면 전량. 시장 상태(조정장)는 이 연습에 없어서 뺌
