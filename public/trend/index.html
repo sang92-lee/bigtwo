@@ -1422,16 +1422,16 @@ function tradeForm(h,q,sug,redraw){
 const OVKEY='tt-ovr',loadOv=()=>{try{return JSON.parse(localStorage.getItem(OVKEY)||'[]')}catch(e){return[]}},saveOv=a=>{try{localStorage.setItem(OVKEY,JSON.stringify(a))}catch(e){}syncPush()};
 function ovrBox(h,q,r){const a=r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),T=today(),id=T+'|'+h.s,box=el('div');
   const KR=/\.K[SQ]$/.test(h.s)||q.cur==='KRW';
-  const shown=o=>box.replaceChildren(el('b',{text:'오늘 앱과 다르게 해요'}),el('div',{class:'dlist'},[['앱이 한 말',o.app],['내가 할 것',o.mine],['이유',o.why||'(안 적음)']].map(([k,v])=>el('div',{class:'dsec'},[el('b',{text:k}),el('p',{class:'t15',text:v})]))),
+  const shown=o=>box.replaceChildren(el('b',{text:'오늘 앱과 다르게 해요'}),el('div',{class:'dlist'},[['앱이 한 말',o.app],['내가 할 것',o.mine],['이유',o.why||'(안 적음)'],...(o.inv?[['틀리면 인정할 가격',mnyOf(h,o.inv)+' 아래']]:[])].map(([k,v])=>el('div',{class:'dsec'},[el('b',{text:k}),el('p',{class:'t15',text:v})]))),
     el('p',{class:'sub',cx:'m0',text:"내 주식 탭 아래 '앱과 다르게 한 결정'에서 한 달 뒤 비교해요."}),
     el('button',{type:'button',class:'linkbtn',text:'이 기록 지우기',onclick:e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}saveOv(loadOv().filter(x=>x.id!==id));closed()}}));
   const closed=()=>box.replaceChildren(el('button',{type:'button',class:'linkbtn',text:'앱과 다르게 할래요 · 이유 적기',onclick:form}));
   const def=/팔기/.test(a)?'안 팔고 들고 가요':a==='비중 줄이기'?'안 줄이고 들고 가요':/^더 사기/.test(a)?'안 사요':/^손절선 올/.test(a)?'손절선 그대로 둬요':a==='보유'?'팔아요':'';
   function form(){const mi=el('input',{type:'text',class:'field','aria-label':'내가 할 것',placeholder:'내가 할 것 (예: 안 팔고 들고 가요)',value:def}),
-      why=el('textarea',{class:'field',rows:'3','aria-label':'이유',placeholder:'왜 다르게 하나 (예: 새 피벗이 생겨서 더 갈 것 같아요)'}),msg=el('div',{class:'sub'});
+      why=el('textarea',{class:'field',rows:'3','aria-label':'이유',placeholder:'왜 다르게 하나 (예: 새 피벗이 생겨서 더 갈 것 같아요)'}),inv=el('input',{type:'number',step:'0.01',class:'field','aria-label':'틀렸다고 인정할 가격',placeholder:`이 가격 아래로 내려가면 내가 틀린 것 (${KR?'원':'$'}, 선택)`}),msg=el('div',{class:'sub'});
     box.replaceChildren(el('form',{cx:'st8',onsubmit:e=>{e.preventDefault();const m=mi.value.trim();if(!m){msg.textContent='내가 할 것을 적어 주세요.';return}
-        const o={id,d:T,s:h.s,app:a,mine:m,why:why.value.trim(),px:q.price,cost:h.cost,cur:KR?'KRW':'USD'};saveOv(loadOv().filter(x=>x.id!==id).concat([o]));shown(o)}},[
-      el('b',{text:`앱은 "${a}"라고 해요`}),mi,why,
+        const o={id,d:T,s:h.s,app:a,mine:m,why:why.value.trim(),px:q.price,cost:h.cost,cur:KR?'KRW':'USD',inv:+inv.value>0?+inv.value:null};saveOv(loadOv().filter(x=>x.id!==id).concat([o]));shown(o)}},[
+      el('b',{text:`앱은 "${a}"라고 해요`}),mi,why,inv,
       el('div',{class:'row'},[el('button',{class:'btn',type:'submit',text:'기록하기'}),el('button',{class:'btn ghost',type:'button',text:'취소',onclick:closed}),msg]),
       el('p',{class:'sub',cx:'m0',text:'오늘 가격을 같이 남겨요. 한 달 뒤 앱대로 했을 때와 누가 나았는지 비교해요.'})]))}
   const ex=loadOv().find(x=>x.id===id);ex?shown(ex):closed();return box}
@@ -1446,7 +1446,7 @@ function ovrSection(){const O=loadOv().slice().reverse();if(!O.length)return nul
       let w='';if(meHold==null)w='비교 기준 없음';else if(Math.abs(g)<0.02){w='아직 비슷해요 (±2% 안)';cnt[2]++}else if((g>0)===meHold){w='지금까지는 내 판단이 나았어요';cnt[0]++}else{w='지금까지는 앱대로가 나았어요';cnt[1]++}
       res.textContent=`그날 ${m(o.px)} → 지금 ${m(q.price)} (${pct(g)})`;res2.textContent=w}).catch(()=>{res.textContent='가격을 못 불러왔어요'}));
     return el('details',{class:'srow'},[el('summary',{},[el('span',{class:'tt'},[el('b',{text:nmBig(o.s)}),el('span',{class:'sub',text:`${md(o.d)} · 앱 ${o.app} → 나 ${o.mine}`})]),ch,el('span',{class:'chev','aria-hidden':'true'})]),
-      el('div',{class:'sbody'},[el('div',{class:'dlist'},[el('div',{class:'dsec'},[el('b',{text:'이유'}),el('p',{class:'t15',text:o.why||'(안 적음)'})]),el('div',{class:'dsec'},[el('b',{text:'앱이 한 말'}),el('p',{class:'t15',text:o.app})]),el('div',{class:'dsec'},[el('b',{text:'내가 한 것'}),el('p',{class:'t15',text:o.mine})]),el('div',{class:'dsec'},[el('b',{text:'그 뒤'}),res,res2])]),
+      el('div',{class:'sbody'},[el('div',{class:'dlist'},[el('div',{class:'dsec'},[el('b',{text:'이유'}),el('p',{class:'t15',text:o.why||'(안 적음)'})]),el('div',{class:'dsec'},[el('b',{text:'앱이 한 말'}),el('p',{class:'t15',text:o.app})]),el('div',{class:'dsec'},[el('b',{text:'내가 한 것'}),el('p',{class:'t15',text:o.mine})]),o.inv?el('div',{class:'dsec'},[el('b',{text:'틀리면 인정할 가격'}),el('p',{class:'t15',text:m(o.inv)+' 아래'})]):null,el('div',{class:'dsec'},[el('b',{text:'그 뒤'}),res,res2])]),
         el('button',{type:'button',class:'linkbtn',text:'이 기록 지우기',onclick:e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}saveOv(loadOv().filter(x=>x.id!==o.id));const g=b.closest('.grp'),n=ovrSection();n?g.replaceWith(n):g.remove()}})])])});
   Promise.all(done).then(()=>{const b=sum.querySelectorAll('b');b[1].textContent=cnt[0]+'번';b[2].textContent=cnt[1]+'번';b[3].textContent=cnt[2]+'번'});
   return grp('앱과 다르게 한 결정',O.length,'그날 가격과 지금 가격으로 누가 나았는지 봐요',[el('div',{class:'card',cx:'st12'},[sum,...rows])])}
@@ -1621,6 +1621,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
     el('button',{type:'button',class:'linkbtn',text:'처음부터 다시 시작 (돈을 넣거나 뺐을 때)',onclick:e=>{const t=e.currentTarget;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='한 번 더 누르면 미너비니 계좌를 지우고 다시 시작해요';return}localStorage.removeItem(ENK);syncPush();todayTab()}})]);
   const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'매일 일지 보기':'매일 일지 · 오늘 한 줄 쓰기'),onclick:journal});
   return grp(T,null,`${md(E.start.d)}부터 · 같은 돈을 미너비니 규칙대로 매일 운용`,[el('div',{class:'mm'},[kv,...rows]),today_,jb,det])}
+const GSK='tt-guess',loadGuess=()=>{try{return JSON.parse(localStorage.getItem(GSK)||'{}')}catch(e){return{}}},saveGuess=g=>{try{localStorage.setItem(GSK,JSON.stringify(g))}catch(e){}syncPush()};
 // 매일 일지: 날마다 미너비니가 한 것 / 내가 한 것 / 한 줄 메모 / 두 계좌 수익률. 위에 두 줄 그래프
 const JNK='tt-jnl',loadJ=()=>{try{return JSON.parse(localStorage.getItem(JNK)||'{}')}catch(e){return{}}},saveJ=j=>{try{localStorage.setItem(JNK,JSON.stringify(j))}catch(e){}syncPush()};
 function journal(){tab='today';setTabs();header();{const h=document.querySelector('h1');if(h)h.textContent='매일 일지'}const V=$('view');scrollTo(0,0);
@@ -1642,6 +1643,7 @@ function journal(){tab='today';setTabs();header();{const h=document.querySelecto
   loadClosed().forEach(c=>(c.trades||[]).forEach(t=>{if(t[0]>=st)D(t[0]).me.push(tr(c.s,t))}));
   loadOv().forEach(o=>{if(o.d>=st)D(o.d).me.push(`${nmBig(o.s)} 앱은 ${o.app} → 나는 ${o.mine}${o.why?' ('+o.why+')':''}`)});
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('tt-todo-'))continue;const d=k.slice(8);if(d<st)continue;const o=JSON.parse(localStorage.getItem(k)||'{}');Object.values(o).forEach(v=>{if(typeof v==='string')D(d).me.push('✓ '+v.replace(/엔진/g,'미너비니'))})}}catch(e){}
+  {const G=loadGuess();Object.keys(G).forEach(k=>{if(k<st)return;const v=Object.values(G[k]);if(v.length)D(k).me.unshift(`먼저 맞히기 ${v.filter(x=>x[0]===x[1]).length}/${v.length}`)})}
   Object.keys(J).forEach(k=>{if(k>=st)D(k).memo=J[k]});
   const ks=[...day.keys()].sort().reverse();
   V.append(grp('날마다',ks.length,null,[el('div',{cx:'st8'},ks.map(k=>{const x=day.get(k),sec=(t,a)=>el('div',{class:'dsec'},[el('b',{text:t}),...(a.length?a:['없음']).map(v=>el('p',{class:'t15',text:'· '+v}))]);
@@ -2011,11 +2013,12 @@ async function todayTab(){
       if(cash)rows.push(row('현금',null,pc(cash)));
       const box=el('div',{class:'mm'},[kv,...rows,el('p',{class:'sub',cx:'m0',text:(LS?`지금 가격에서 손절이 다 맞으면 ${won(LS)}원(총자산의 ${(LS/tot*100).toFixed(1)}%)을 잃어요.`:'손절선이 다 본전 위거나 안 정해져 있어요.')+(cash?'':' 현금은 내 주식 탭 평가금액 카드에 넣으면 비중이 맞게 나와요.')})]);
       G1.before(grp('내 자산 안에서',P.length,`${P.length}종목 들고 있어요 · 자리 ${P.length}/${mx}`,[box]))}}
-  if(D&&MKV0){const ph=el('div');G1.before(ph);engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected)ph.replaceWith(c);else ph.remove()}).catch(e=>{console.error(e);ph.remove()})}
+  if(D&&MKV0){const ph=el('div');G1.before(ph);engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c)}else ph.remove()}).catch(e=>{console.error(e);ph.remove()})}
 
   // 오늘 순서: 시장 → 팔 것 → 스톱 주문 → 살 것 → 기록. 누르면 지워지고 그날 동안 기억
   {const K='tt-todo-'+today(),done=(()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}})(),IT=[],SQ={},nm=x=>nmBig(x.s),v=MKV0;
    if(v)IT.push(['mk',`시장은 ${v.big||v.word}`,v.tone==='bad'?'오늘은 새로 사지 않아요':v.tone==='ok'?'사는 자리가 나오면 정상 크기로 사요':'사는 자리가 나오면 보통 크기로 사요']);
+   loadOv().filter(o=>o.inv).forEach(o=>{const x=R.find(y=>y.s===o.s);if(x&&+x.h.qty>0&&x.q.price<=o.inv)IT.push(['inv-'+o.id,`${nm(x)} 내가 정한 조건이 왔어요`,`${mnyOf(x.h,o.inv)} 아래로 내려왔어요(지금 ${mnyOf(x.h,x.q.price)}). ${md(o.d)}에 미너비니는 "${o.app}", 나는 "${o.mine}"였어요. 약속대로 정리할지 정해요`])});
    R.filter(x=>x.a==='팔기').forEach(x=>{if(+x.h.qty>0)SQ['sell-'+x.s]=[x,+x.h.qty]});R.filter(x=>x.a==='절반 팔기').forEach(x=>{if(+x.h.qty>0)SQ['half-'+x.s]=[x,Math.max(1,Math.round(x.h.qty/2))]});R.filter(x=>x.a==='비중 줄이기').forEach(x=>{const m=x.r.out[0][2].match(/(\d+)주를 팔아/);if(m)SQ['cut-'+x.s]=[x,+m[1]]});
    R.filter(x=>x.a==='팔기').forEach(x=>IT.push(['sell-'+x.s,`${nm(x)} 전량 팔기`,x.why]));
    R.filter(x=>x.a==='절반 팔기').forEach(x=>IT.push(['half-'+x.s,`${nm(x)} ${x.h.qty?Math.max(1,Math.round(x.h.qty/2))+'주(절반)':'절반'} 팔기`,x.why]));
@@ -2040,7 +2043,20 @@ async function todayTab(){
      const box=el('div',{class:'card tdos'},IT.map(([id,t,sub])=>{const b=el('button',{type:'button',class:'tdo','aria-pressed':done[id]?'true':'false',onclick:()=>{done[id]=done[id]?false:t;b.setAttribute('aria-pressed',done[id]?'true':'false');try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}cnt.textContent=left();const o=b.nextElementSibling;if(o&&o.classList.contains('tdorec'))o.remove();
        if(done[id]&&SQ[id]){const [x,n]=SQ[id],KR=isKR(x.s),fq=el('input',{type:'number',step:'1',min:'1',class:'field','aria-label':'판 수량',value:String(n)}),fp=el('input',{type:'number',step:'0.01',class:'field','aria-label':'판 가격',value:KR?String(Math.round(x.q.price)):x.q.price.toFixed(2)});
          b.after(el('form',{class:'tdorec',onsubmit:e=>{e.preventDefault();if(!(+fq.value>0&&+fp.value>0))return;applyTrade(x.s,'매도',fq.value,fp.value,today(),'오늘 순서');todayTab()}},[el('span',{class:'sub',text:`실제로 판 수량과 가격(${KR?'원':'$'})을 확인하고 기록해요`}),el('div',{class:'cols2 g8'},[fq,fp]),el('button',{class:'btn',type:'submit',text:'매도 기록하기'})]))}}},[el('span',{class:'bx',text:'✓'}),el('span',{class:'tx'},[el('b',{text:t}),sub?el('small',{text:sub}):null])]);return b}));
-     const G0=grp('오늘 순서',null,'미너비니가 오늘 하라는 것이에요. 위에서부터 하고, 한 건 눌러서 지워요',[box]);G0.querySelector('.gh').append(cnt);if(mb.isConnected)mb.after(G0);else V.prepend(G0)}}
+     const G0=grp('오늘 순서',null,'미너비니가 오늘 하라는 것이에요. 위에서부터 하고, 한 건 눌러서 지워요',[box]);G0.querySelector('.gh').append(cnt);G0.classList.add('gz');if(mb.isConnected)mb.after(G0);else V.prepend(G0)}}
+  // 먼저 맞히기: 미너비니 답(오늘 순서·내 종목 할 일·겨루기)을 보기 전에 종목마다 내 답부터 고른다. 맞힌 비율이 쌓임
+  {const T=today(),GA=loadGuess(),day=GA[T]||(GA[T]={}),cat=a=>a==='팔기'?'전량 팔기':/절반 팔기|비중 줄이기|일부 이익/.test(a)?'일부 팔기':a.startsWith('손절선 올')?'손절 올림':'보유',OPT=['보유','손절 올림','일부 팔기','전량 팔기'];
+   const Q=R.filter(x=>+x.h.qty>0),left=()=>Q.filter(x=>!day[x.s]);todayTab.blind=false;
+   if(Q.length&&left().length){todayTab.blind=true;G1.classList.add('gz');const setH=h=>V.querySelectorAll('.gz').forEach(e=>{e.hidden=h});setH(true);
+     const box=el('div',{class:'card',cx:'st12'}),foot=el('div',{class:'sub'});
+     const done=()=>{todayTab.blind=false;setH(false);skip.remove();const m=Q.filter(x=>day[x.s]).length,n=Q.filter(x=>day[x.s]&&day[x.s][0]===day[x.s][1]).length,all=Object.values(loadGuess()).flatMap(d=>Object.values(d)).slice(-60),ok=all.filter(v=>v[0]===v[1]).length;
+       foot.textContent=m?`오늘 ${n}/${m} 맞힘 · 최근 ${all.length}개 중 ${Math.round(ok/all.length*100)}% · 아래에 미너비니 답이 열렸어요`:'건너뛰었어요. 아래에 답이 열렸어요'};
+     const row=x=>{const w=el('div',{cx:'st8'}),bar=el('div',{class:'fbar',role:'group','aria-label':nmBig(x.s)+' 내 답'});
+       OPT.forEach(o=>bar.append(el('button',{type:'button','aria-pressed':'false',text:o,onclick:()=>{const a=cat(x.a);day[x.s]=[o,a];saveGuess(GA);bar.replaceWith(el('p',{class:'t15',cx:'m0',text:o===a?`내 답 ${o} · 미너비니도 ${a} ✓`:`내 답 ${o} · 미너비니는 ${a}`}));if(!left().length)done()}})));
+       w.append(el('b',{text:`${nmBig(x.s)} · 수익 ${pct(x.g)}`}),bar);return w};
+     const skip=el('button',{type:'button',class:'linkbtn',text:'건너뛰고 답 보기',onclick:()=>done()});
+     box.append(...left().map(row),skip,foot);
+     const GQ=grp('먼저 맞히기',left().length,'미너비니 답을 보기 전에, 오늘 이 종목을 어떻게 할지 내 답부터 골라요',[box]);if(mb.isConnected)mb.after(GQ);else V.prepend(GQ)}}
   const rc=D?rotCmd(L.filter(x=>x.qty>0)):null;if(rc&&!/오늘은 없음/.test(rc.textContent))todo.append(el('div',{class:'rowwrap'},[el('div',{class:'rowi',cx:'rotrow'},[rc])]));
 }
 async function agradeCard(V){const D=await loadAG();if(!D)return null;
@@ -2335,12 +2351,13 @@ async function market(V){
 const SKEY='tt-sync',STS='tt-sync-ts';
 const syncCode=()=>{try{return localStorage.getItem(SKEY)||''}catch(e){return''}};
 let syncTimer=null,syncMsg='';
-function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),dlog:loadDL(),eng:loadEng(),jnl:loadJ(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
+function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),dlog:loadDL(),eng:loadEng(),jnl:loadJ(),guess:loadGuess(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
 // 서버 쪽이 더 많이 진행됐으면 가져온다 (수련: 푼 문제 수, 가상 계좌: 매매 수)
 function syncTake(d){
   if(Array.isArray(d.pension)&&d.pension.length>=loadPen().length){try{localStorage.setItem(PNKEY,JSON.stringify(d.pension))}catch(e){}}
   if(Array.isArray(d.closed)&&d.closed.length>=loadClosed().length){try{localStorage.setItem(CKEY,JSON.stringify(d.closed))}catch(e){}}
   if(d.start&&d.start.eq&&!localStorage.getItem('tt-start')){try{localStorage.setItem('tt-start',JSON.stringify(d.start))}catch(e){}}
+  if(d.guess&&typeof d.guess==='object'){const m=loadGuess();for(const k in d.guess)if(!m[k])m[k]=d.guess[k];try{localStorage.setItem(GSK,JSON.stringify(m))}catch(e){}}
   if(d.jnl&&typeof d.jnl==='object'){const m=loadJ();for(const k in d.jnl)if(!m[k])m[k]=d.jnl[k];try{localStorage.setItem(JNK,JSON.stringify(m))}catch(e){}}
   if(d.eng&&d.eng.start){const m=loadEng();if(!m||(d.eng.asof||'')>(m.asof||''))try{localStorage.setItem(ENK,JSON.stringify(d.eng))}catch(e){}}
   if(d.dlog&&typeof d.dlog==='object'){const m=loadDL();for(const k in d.dlog)if(!m[k]||d.dlog[k].length>m[k].length)m[k]=d.dlog[k];try{localStorage.setItem(DLK,JSON.stringify(m))}catch(e){}}
