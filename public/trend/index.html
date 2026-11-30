@@ -564,7 +564,7 @@ function home(){
   const dn=Math.floor(Date.now()/864e5),rate=P.tot.n?Math.round(P.tot.ok/P.tot.n*100):null,trades=(P.trades.length+(P.replays||[]).length)%2?'실전 리플레이':'매매 한 판';
   const seen=k=>r[k]?'봤어요':'';
   {const go=(t,d,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:t})]),el('span',{class:'mini',text:d})]),el('span',{class:'chev','aria-hidden':'true'})])]);
-   V.append(el('div',{class:'rows'},[go('연습','차트 읽기·판단 연습을 골라서 풀어요',prac),go('규칙','미너비니 규칙 53개 · 익힌 것 표시',lib),go('가상 계좌','조건이 맞을 때만 사는 연습',()=>{tab='paper';setTabs();paper($('view'))}),go('리플레이 기록',`실전 리플레이 ${(P.replays||[]).length}판 · 자주 틀리는 행동`,rplog),go('내 사용 기록','어떤 화면을 얼마나 쓰는지 · 이 기기에만 저장',usage)]))}
+   V.append(el('div',{class:'rows'},[go('연습','차트 읽기·판단 연습을 골라서 풀어요',prac),go('규칙','미너비니 규칙 53개 · 익힌 것 표시',lib),go('가상 계좌','조건이 맞을 때만 사는 연습',()=>{tab='paper';setTabs();paper($('view'))}),go('내 실력','판단이 느는지 · 승률 · 미너비니와 차이',mySkill),go('리플레이 기록',`실전 리플레이 ${(P.replays||[]).length}판 · 자주 틀리는 행동`,rplog),go('내 사용 기록','어떤 화면을 얼마나 쓰는지 · 이 기기에만 저장',usage)]))}
   V.append(el('h2',{class:'sechead',text:'오늘'}));
   V.append(hcard({tag:'div',ic:'train',col:'var(--brand)',name:'수련',when:doneToday?'했어요':'10분',val:String(dueN+newN),unit:'문제',note:doneToday?'오늘 수련 끝이에요. 더 해도 돼요.':`복습 ${dueN} · 새로 ${newN} · 끝에 ${trades}`,
     kids:[el('button',{class:'btn',type:'button',text:doneToday?'한 번 더 하기':'수련 시작하기',onclick:start})]}));
@@ -1302,7 +1302,7 @@ async function replay(V){
     for(let i=H0;i<=G.i;i++){if(inPos.has(i))continue;const h=hi60(i),c=B[i][3];if(c>h&&c<=h*1.05&&B[i][4]/avg(i)>=1.4&&tpAt(i).every(Boolean)){missed.push(i);i+=10}}
     const sc=G.log.length?Math.round(G.log.reduce((a,l)=>a+(l.ok===2?1:l.ok===1?0.5:0),0)/G.log.length*100):0;
     const bh=B[G.i][3]/B[H0-1][3]-1;
-    P.replays=(P.replays||[]);P.replays.push({id:R0.id,res:Math.round(G.realized*1000)/1000,score:sc,n:G.trades.length,date:today(),t:R0.t,p:[R0.start,R0.end],bh:Math.round(bh*1000)/1000,log:G.log.map(l=>[l.d-(H0-1),l.ok,l.t]),miss:missed.map(i=>i-(H0-1))});if(P.replays.length>200)P.replays.splice(0,P.replays.length-200);
+    P.replays=(P.replays||[]);P.replays.push({id:R0.id,res:Math.round(G.realized*1000)/1000,score:sc,n:G.trades.length,date:today(),t:R0.t,p:[R0.start,R0.end],bh:Math.round(bh*1000)/1000,tr:G.trades.map(t=>Math.round(t.res*1000)/1000),log:G.log.map(l=>[l.d-(H0-1),l.ok,l.t]),miss:missed.map(i=>i-(H0-1))});if(P.replays.length>200)P.replays.splice(0,P.replays.length-200);
     if(S){S.n+=1;if(sc>=70)S.ok+=1}logQ(1,sc>=70?1:0);save();
     G.i=Math.min(G.i,B.length-1);redraw();ctl.replaceChildren();
     coach.replaceChildren(el('h2',{text:`리플레이 끝 · 규칙 점수 ${sc}점`}),
@@ -2599,6 +2599,34 @@ function ulogSummary(days){let a=[];try{a=JSON.parse(localStorage.getItem(ULK)||
   const nice=x=>{const i=x[2].indexOf(':');return i<0?x[2]:(TN[x[2].slice(0,i)]||x[2].slice(0,i))+' · '+x[2].slice(i+1)};
   const rows=cnt(a.filter(x=>x[1]==='row'),nice).slice(0,8),btns=cnt(a.filter(x=>x[1]==='btn'),nice).slice(0,8),folds=cnt(a.filter(x=>x[1]==='fold'),nice).slice(0,6),todo=a.filter(x=>x[1]==='todo').length,opens=a.filter(x=>x[1]==='open').length;
   return{n:a.length,days:dayset.size,opens,tabs,when,rows,btns,folds,todo}}
+// 내 실력: 판단이 느는지(앞 절반과 뒤 절반 비교)와 승률을 한 화면에. 기록이 적으면 '쌓는 중'
+function mySkill(){tab='lib';setTabs();header();{const h=document.querySelector('h1');if(h)h.textContent='내 실력'}const V=$('view');V.replaceChildren(backStudy());
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,P100=v=>v==null?'–':Math.round(v*100)+'%';
+  // 앞 절반 → 뒤 절반. need개보다 적으면 비교 안 함
+  const trend=(a,need)=>{if(a.length<need)return null;const m=Math.floor(a.length/2);return[avg(a.slice(0,m)),avg(a.slice(m))]};
+  let up=0,dn=0,wait=0;
+  const row=(k,sm,val,tr,need,n,unit)=>{let t;if(!tr){wait++;t=el('small',{text:`기록 쌓는 중 (${n}/${need})`})}else{const d=(tr[1]-tr[0])*(unit==='점'?1:100);if(d>1)up++;else if(d<-1)dn++;t=el('small',{},[tx(`처음 ${unit==='점'?Math.round(tr[0])+'점':P100(tr[0])} → 요즘 ${unit==='점'?Math.round(tr[1])+'점':P100(tr[1])} `),arw(Math.round(d),true,x=>x+(unit==='점'?'점':'%p'))])}
+    return el('div',{class:'cmd'},[el('span',{},[tx(k),sm?el('small',{text:sm}):null,t]),el('b',{text:val})])};
+  // 1) 판단
+  const G=Object.entries(loadGuess()).sort().flatMap(([d,o])=>Object.values(o).map(v=>v[0]===v[1]?1:0));
+  const HX=(P.hx||[]).map(h=>h[2]),RS=(P.replays||[]).map(r=>r.score||0),st=lvStat();
+  const j1=[row('먼저 맞히기','미너비니 답을 맞힌 비율',P100(avg(G)),trend(G,10),10,G.length),
+    row('차트 연습',`지금 Lv${st.L} ${LVN[st.L]}`,P100(avg(HX.slice(-30))),trend(HX,20),20,HX.length),
+    row('리플레이 규칙 점수','행동이 규칙에 맞았나',RS.length?Math.round(avg(RS.slice(-5)))+'점':'–',trend(RS,4),4,RS.length,'점')];
+  // 2) 승률
+  const C=loadClosed().slice().reverse(),CW=C.map(c=>c.ret>0?1:0),w=C.filter(c=>c.ret>0),l=C.filter(c=>c.ret<=0);
+  const TR=(P.replays||[]).flatMap(r=>r.tr||[]),TW=TR.map(x=>x>0?1:0),RB=(P.replays||[]).filter(r=>r.bh!=null).map(r=>r.res>r.bh?1:0);
+  const j2=[row('실전 매매 승률',C.length?`${C.length}번 · 이기면 ${w.length?pct(avg(w.map(c=>c.ret))):'–'} · 지면 ${l.length?pct(avg(l.map(c=>c.ret))):'–'}`:'다 판 매매가 아직 없어요',P100(avg(CW)),trend(CW,6),6,C.length),
+    row('리플레이 매매 승률',TR.length?`${TR.length}번 · 이기면 ${pct(avg(TR.filter(x=>x>0))||0)} · 지면 ${pct(avg(TR.filter(x=>x<=0))||0)}`:'다음 판부터 쌓여요',P100(avg(TW)),trend(TW,10),10,TR.length),
+    row('리플레이: 그냥 들고 있을 때보다 나은 판','오른 종목만 나오니 이기기 어려운 게 정상이에요',RB.length?`${RB.reduce((a,b)=>a+b,0)}/${RB.length}`:'–',trend(RB,6),6,RB.length)];
+  // 3) 미너비니와 겨루기
+  const E=loadEng(),j3=[];
+  if(E&&E.hist.length){const h=E.hist,e0=h[0][1],m0=E.start.my||h[0][2],L=h.at(-1),er=L[1]/e0-1,mr=L[2]/m0-1,D=h.map(x=>(x[2]/m0-1)-(x[1]/e0-1));
+    j3.push(row('수익률 차이 (나 − 미너비니)',`${h.length}일째 · 미너비니 ${pct(er)} · 나 ${pct(mr)}`,`${(mr-er)>=0?'+':''}${((mr-er)*100).toFixed(1)}%p`,trend(D,6),6,h.length))}
+  const OV=loadOv();j3.push(el('div',{class:'cmd'},[el('span',{},[tx('다르게 한 결정'),el('small',{text:'누가 나았는지는 내 주식 탭 아래에서 봐요'})]),el('b',{text:OV.length+'번'})]));
+  const head=up+dn===0?'아직 비교할 만큼 기록이 안 쌓였어요. 매일 하면 1~2주 뒤부터 보여요.':`늘고 있는 것 ${up}개 · 줄어든 것 ${dn}개 · 기록 쌓는 중 ${wait}개`;
+  V.append(el('div',{class:'card'},[el('b',{text:head}),el('p',{class:'sub',cx:'m0',text:'처음 절반과 요즘 절반을 비교해요. 목표: 먼저 맞히기 80%, 실전 승률 51%(이기면 +26%, 지면 -7%).'})]),
+    grp('판단 (규칙을 아나)',null,null,[el('div',{class:'mm'},j1)]),grp('승률',null,null,[el('div',{class:'mm'},j2)]),grp('미너비니와 겨루기',null,null,[el('div',{class:'mm'},j3)]))}
 // 리플레이 기록: 한 판마다 종목·내 결과·그냥 들었을 때·규칙 점수·행동 기록. 위에 자주 나오는 감점 행동
 async function rplog(){tab='lib';setTabs();header();{const h=document.querySelector('h1');if(h)h.textContent='리플레이 기록'}const V=$('view');V.replaceChildren(backStudy());
   const A=(P.replays||[]).slice().reverse();if(!A.length){V.append(el('div',{class:'card sub',text:'아직 리플레이를 한 판도 안 했어요. 수련 끝에 나오는 실전 리플레이를 하면 여기에 쌓여요.'}));return}
