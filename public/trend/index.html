@@ -2179,6 +2179,7 @@ async function mine(V){
   {const cs=closedSection();if(cs)V.append(cs)}
   {const os=ovrSection();if(os)V.append(os)}
   {const rs=reviewSection();if(rs)V.append(rs)}
+  {const [BG,BB]=toolBox('내 기록 지키기');BB.append(syncCard(()=>mine(V)));V.append(BG)}
   if(!M.length)det.open=true;
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
   try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'내 주식 코칭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
@@ -2362,6 +2363,11 @@ async function market(V){
 const SKEY='tt-sync',STS='tt-sync-ts';
 const syncCode=()=>{try{return localStorage.getItem(SKEY)||''}catch(e){return''}};
 let syncTimer=null,syncMsg='';
+const b64e=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t)},b64d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const E2K={};async function e2eKey(k){if(E2K[k])return E2K[k];const b=await crypto.subtle.importKey('raw',new TextEncoder().encode('tt-e2e:'+k),'PBKDF2',false,['deriveKey']);
+  return E2K[k]=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('bulgidung-v1'),iterations:150000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(k,o){const key=await e2eKey(k),iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));return{v:2,iv:b64e(iv),ct:b64e(ct)}}
+async function unseal(k,d){if(!d||!d.ct)return d||{};try{const key=await e2eKey(k),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(d.iv)},key,b64d(d.ct)),o=JSON.parse(new TextDecoder().decode(pt));o.ts=d.ts;return o}catch(e){return{}}}
 function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),dlog:loadDL(),eng:loadEng(),jnl:loadJ(),guess:loadGuess(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
 // 서버 쪽이 더 많이 진행됐으면 가져온다 (수련: 푼 문제 수, 가상 계좌: 매매 수)
 function syncTake(d){
@@ -2380,23 +2386,23 @@ function syncTake(d){
   if(d.paper&&pn(d.paper)>pn(lp)){try{localStorage.setItem(PKEY,JSON.stringify(d.paper))}catch(e){}}
   if(d.acct){try{localStorage.setItem(AKEY,JSON.stringify(d.acct))}catch(e){}}
 }
-function syncPush(){const k=syncCode();if(!k)return;clearTimeout(syncTimer);syncTimer=setTimeout(async()=>{try{const r=await fetch('/api/list?k='+encodeURIComponent(k),{method:'PUT',body:JSON.stringify(syncBody())});const d=await r.json();if(d.ts){localStorage.setItem(STS,String(d.ts));syncMsg='저장됨'}}catch(e){syncMsg='저장 실패(인터넷 확인)'}},600)}
-async function syncPull(){const k=syncCode();if(!k)return;try{const d=await (await fetch('/api/list?k='+encodeURIComponent(k),{cache:'no-store'})).json();const mine=+(localStorage.getItem(STS)||0);
+function syncPush(){const k=syncCode();if(!k)return;clearTimeout(syncTimer);syncTimer=setTimeout(async()=>{try{const r=await fetch('/api/list?k='+encodeURIComponent(k),{method:'PUT',body:JSON.stringify(await seal(k,syncBody()))});const d=await r.json();if(d.ts){localStorage.setItem(STS,String(d.ts));syncMsg='저장됨'}}catch(e){syncMsg='저장 실패(인터넷 확인)'}},600)}
+async function syncPull(){const k=syncCode();if(!k)return;try{const d=await unseal(k,await (await fetch('/api/list?k='+encodeURIComponent(k),{cache:'no-store'})).json());const mine=+(localStorage.getItem(STS)||0);
   if(d.ts&&d.ts>mine){localStorage.setItem(WKEY,JSON.stringify(d.watch||[]));localStorage.setItem(MKEY,JSON.stringify(d.mine||[]));syncTake(d);localStorage.setItem(STS,String(d.ts));return true}}catch(e){}return false}
 async function syncConnect(k){
-  const d=await (await fetch('/api/list?k='+encodeURIComponent(k),{cache:'no-store'})).json();if(d.error)throw new Error(d.error);
+  const d=await unseal(k,await (await fetch('/api/list?k='+encodeURIComponent(k),{cache:'no-store'})).json());if(d.error)throw new Error(d.error);
   const by=(a,b)=>{const m=new Map();[...b,...a].forEach(x=>x&&x.s&&m.set(x.s,x));return[...m.values()]}; // 이 기기 것이 우선
   const W=by(loadW(),d.watch||[]),Mi=by(loadMine(),d.mine||[]);
   localStorage.setItem(SKEY,k);localStorage.setItem(WKEY,JSON.stringify(W));localStorage.setItem(MKEY,JSON.stringify(Mi));syncTake(d);
-  const r=await (await fetch('/api/list?k='+encodeURIComponent(k),{method:'PUT',body:JSON.stringify(syncBody())})).json();if(r.ts)localStorage.setItem(STS,String(r.ts));
+  const r=await (await fetch('/api/list?k='+encodeURIComponent(k),{method:'PUT',body:JSON.stringify(await seal(k,syncBody()))})).json();if(r.ts)localStorage.setItem(STS,String(r.ts));
   return{w:W.length,m:Mi.length};
 }
 function syncCard(redraw){
-  const k=syncCode(),inp=el('input',{type:'text',placeholder:'나만 아는 코드 (6자 이상, 예: haegi-minervini)','aria-label':'동기화 코드',class:'field',autocomplete:'off'}),msg=el('div',{class:'sub'});
-  const d=el('details',{class:'card addbox'},[el('summary',{text:k?`기기 연결됨 · ${k.slice(0,2)}${'●'.repeat(4)}`:'기기 연결 (앱·크롬 같은 목록)'}),el('div',{cx:'st8 mt10'},k?[
-      el('p',{class:'sub',cx:'m0',text:'관심·내 주식 목록, 수련 기록, 가상 계좌가 서버에 저장돼요. 다른 기기에서 같은 코드를 넣으면 그대로 이어져요.\n매일 아침 스캔이 이 목록의 종목도 날짜별로 기록해요.'+(syncMsg?`\n${syncMsg}`:'')}),
+  const k=syncCode(),inp=el('input',{type:'text',placeholder:'나만 아는 코드 (10자 이상 추천)','aria-label':'동기화 코드',class:'field',autocomplete:'off'}),msg=el('div',{class:'sub'});
+  const d=el('details',{class:'card addbox'},[el('summary',{text:k?`암호화 백업 켜짐 · ${k.slice(0,2)}${'●'.repeat(4)}`:'내 기록 암호화 백업 (꺼짐)'}),el('div',{cx:'st8 mt10'},k?[
+      el('p',{class:'sub',cx:'m0',text:'내 종목·매매 기록·일지·미너비니와 겨루기·수련 기록이 이 폰에서 잠긴 채로 서버에 백업돼요. 서버에는 알아볼 수 없는 글자만 남고, 이 코드를 아는 사람만 풀 수 있어요.\n폰을 바꾸거나 앱을 지워도 같은 코드를 넣으면 그대로 돌아와요.'+(syncMsg?`\n${syncMsg}`:'')}),
       el('button',{class:'btn ghost',type:'button',text:'연결 끊기 (이 기기만)',onclick:()=>{localStorage.removeItem(SKEY);localStorage.removeItem(STS);redraw()}})]:[
-      el('p',{class:'sub',cx:'m0',text:'코드를 정해서 넣으면 이 기기의 목록·수련 기록·가상 계좌가 서버에 저장돼요.\n앱과 크롬에 같은 코드를 넣으면 합쳐져요(수련은 더 많이 푼 쪽으로).\n코드가 열쇠라서 남이 모를 코드로 정해요. 비밀번호와 같은 걸 쓰지는 마세요.'}),inp,
+      el('p',{class:'sub',cx:'m0',text:'지금 내 기록은 이 폰 안에만 있어요. 앱을 지우거나 폰을 바꾸면 사라져요.\n나만 아는 코드를 정해 넣으면 이 폰에서 잠근 뒤 서버에 백업해요. 서버에는 알아볼 수 없는 글자만 남아요.\n코드를 잊으면 백업을 못 풀어요. 길게(10자 이상) 정하고 따로 적어 두세요. 다른 사이트 비밀번호는 쓰지 마세요.'}),inp,
       el('button',{class:'btn',type:'button',text:'연결하기',onclick:async()=>{const v=inp.value.trim();if(!/^[A-Za-z0-9가-힣_-]{6,40}$/.test(v)){msg.textContent='6~40자, 한글·영문·숫자·-·_ 만 돼요.';return}
         msg.textContent='연결 중…';try{const r=await syncConnect(v);syncMsg=`연결됐어요. 관심 ${r.w}개 · 내 주식 ${r.m}개`;redraw()}catch(e){msg.textContent='연결 실패: '+e.message}}}),msg])]);
   return d;

@@ -26,8 +26,11 @@ export default {
       if (req.method === 'GET') { const v = await env.TT.get('l:' + h); return new Response(v || '{}', {headers: {'content-type': 'application/json', 'cache-control': 'no-store'}}); }
       if (req.method === 'PUT') {
         const body = await req.text();
-        if (body.length > 400000) return json({error: 'too big'}, 413);
+        if (body.length > 3000000) return json({error: 'too big'}, 413);
         let d; try { d = JSON.parse(body); } catch (e) { return json({error: 'bad json'}, 400); }
+        // 암호화 백업(v2): 앱이 잠근 글자만 받아 둔다. 서버는 내용을 모른다.
+        if (d && d.v === 2 && typeof d.ct === 'string' && typeof d.iv === 'string') { const ts = Date.now(); await env.TT.put('l:' + h, JSON.stringify({v: 2, ts, iv: d.iv.slice(0, 64), ct: d.ct})); return json({ok: true, ts}); }
+        if (body.length > 400000) return json({error: 'too big'}, 413);
         const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : null;
         const clean = {ts: Date.now(), watch: Array.isArray(d.watch) ? d.watch.slice(0, 200) : [], mine: Array.isArray(d.mine) ? d.mine.slice(0, 100) : [],
           prog: obj(d.prog), paper: obj(d.paper), acct: obj(d.acct), bowl: Array.isArray(d.bowl) ? d.bowl.slice(0, 100) : [], closed: Array.isArray(d.closed) ? d.closed.slice(0, 300) : [], review: Array.isArray(d.review) ? d.review.slice(0, 100) : [], start: obj(d.start), pension: Array.isArray(d.pension) ? d.pension.slice(0, 50) : []};
