@@ -852,7 +852,7 @@ function drill(V,kind,asRule){
     size:['손절폭이 이만큼이면 몇 주 살까?','틀려도 계좌 2.5%만 잃으려면 몇 주?','이 자리, 얼마나 크게 살까?'],
     ev:['이 손절폭이면 얼마는 벌어야 할까?','손익비로 따지면 살 만한 자리일까?','잃을 만큼의 몇 배를 노려야 할까?'],
     cut:['손절선에 닿았어요. 지금 할 일은?','뉴스는 좋은데 손절선이 깨졌어요. 어떻게 할까?','손절선 아래로 내려왔어요. 기다려 볼까?']};
-  if(QV[kind]&&!asRule)Qd.text=rnd([Qd.text,...QV[kind]]);
+  if(QV[kind]&&!asRule&&!Qd.noChart)Qd.text=rnd([Qd.text,...QV[kind]]);   // 숫자가 문제 글에 들어 있는 계산 문제(크기·기대값)는 글을 바꾸지 않는다
   if(Qd.cls==='one'&&!['which','conscount'].includes(kind))Qd.opts=Qd.opts.slice().sort(()=>Math.random()-0.5);
   const right=Qd.right||(v=>v===Qd.ansv);
   const cvId='cv'+Math.random().toString(36).slice(2,7);
