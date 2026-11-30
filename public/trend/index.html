@@ -1622,7 +1622,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   if(await engStep(E,D)){}
   const ev=await engValue(E),h=E.hist;let mv=myTotal(R);const mOk=full&&mv>0;if(!mOk)mv=(h.at(-1)||[])[2]||E.start.my;if(!h.length||h.at(-1)[0]!==E.asof)h.push([E.asof,ev,mv,today()]);else if(mOk)h[h.length-1]=[E.asof,ev,mv,h.at(-1)[3]||today()];else h[h.length-1][1]=ev;saveEng(E);
   const e0=h[0][1],m0=E.start.my||h[0][2],er=ev/e0-1,mr=mv/m0-1,dp=(mr-er)*100;
-  const kv=el('div',{class:'kv'},[['미너비니',pct(er)],['나',pct(mr)],['차이',`${dp>=0?'+':''}${dp.toFixed(1)}%p`]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i<2?((i?mr:er)>=0?'pos':'neg'):'',text:v})])));
+  const kv=el('div',{class:'kv'},[['미너비니',pct(er)],['나',pct(mr)],['차이',`${dp>=0?'+':''}${dp.toFixed(1)}%p`],['겨룬 날',`${h.length}일`]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i<2?((i?mr:er)>=0?'pos':'neg'):'',text:v})])));
   const fxx=fxNow(),last=E.tl.at(-1);
   const rows=[el('div',{class:'cmd'},[el('span',{},[tx('미너비니 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(e0)}`})]),el('b',{text:won(ev)})]),
     el('div',{class:'cmd'},[el('span',{},[tx('내 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(m0)}`})]),el('b',{text:won(mv)})])];
