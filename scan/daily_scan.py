@@ -440,7 +440,19 @@ try:
         near_.sort(key=lambda x: ('ABC'.index(x.get('cg', 'C')), -x['rs']))
     except Exception as e: print('company failed:', e)
     near_ = near_[:60]
-    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, near=near_[:60], ppb=[], ppn=[],
+    # 미너비니 추천 목록(focus): 오늘 돌파·돌파 직전만이 아니라, 추세가 살아 있고(추세 템플릿·RS 70↑·박스 깊이 35%↓) 회사가 살 후보(A)·지켜봄(B)인 종목 전부.
+    # 자리(zone): near 피벗 3% 안 / base 베이스 만드는 중(피벗 3% 넘게 아래) / buy 피벗 위 5% 안(거래량 붙으면 아직 사는 자리) / ext 피벗 위 5% 넘음(쫓지 않고 다음 베이스)
+    focus_ = []
+    try:
+        fc_ = [rw(j, 'near') for j in np.where(setup_)[0] if not peg_(j)]
+        company.attach(fc_, SQ); fc_ = [x for x in fc_ if x['cg'] in 'AB']          # 1차: 전망 없이
+        print('추천 1차', len(fc_), '전망 붙음', fwd_est.attach(fc_)); company.attach(fc_, SQ)   # 2차: 전망 넣고 다시
+        for x in fc_: x['zone'] = 'ext' if x['dist'] > 0.05 else 'buy' if x['dist'] > 0 else 'near' if x['dist'] >= -0.03 else 'base'
+        focus_ = sorted([x for x in fc_ if x['cg'] in 'AB'], key=lambda x: ('ABC'.index(x['cg']), -x['rs']))
+        _seen = set(); focus_ = [x for x in focus_ if not ((kk_ := (tuple(x['eh']), tuple(x['rh']), x.get('ind'))) in _seen or _seen.add(kk_))][:60]   # 같은 회사의 다른 증권(유닛 등) 겹침 빼기
+        print('미너비니 추천', [(x['s'], x['cg'], x['zone']) for x in focus_ if x['cg'] == 'A'], '지켜봄', sum(x['cg'] == 'B' for x in focus_))
+    except Exception as e: print('focus failed:', e)
+    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, near=near_[:60], focus=focus_, ppb=[], ppn=[],
                    watch=sorted(cols_[j] for j in np.where(setup_)[0]), brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('model', MO['asof'], 'ok', MO['ok'], 'bad', MO['bad'], 'picks', len(brk_), 'near', len(near_), 'watch', int(setup_.sum()))
 except Exception as e:
