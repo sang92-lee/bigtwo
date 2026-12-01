@@ -131,7 +131,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .rowi .r{display:grid;justify-items:end;gap:3px}
 .rowi .r .chip{border-radius:7px}
 .rowi .r .chip+.chip{background:none;padding:0;font-size:14px;font-weight:500;color:var(--muted)}
-.rowi .r .chip.add{color:var(--blue)}.rowi .more{font-size:15px;color:var(--blue)}
+.rowi .r .chip.add{color:var(--blue)}.rowi .r .chip.on{color:var(--brand);font-weight:700}.rowi .more{font-size:15px;color:var(--blue)}
 .rowd{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-top:.5px solid var(--line);padding:14px 16px 16px}
 /* 밥그릇·해부 펼침 줄 */
 .srow+.srow{border-top:.5px solid var(--line)}
@@ -2060,9 +2060,9 @@ const nearG=x=>sepaG(x,'near');
 const gapNote=x=>x&&x.gap>=0.05?`갭 +${Math.round(x.gap*100)}%로 돌파 · 뉴스 확인(인수·실적)`:'';
 const prevOf=s=>{const C=loadClosed().filter(y=>y.s===s);if(!C.length)return null;const n=C.length,c=C[0],r=c.ret||0,d=(c.end||'').slice(5).replace('-','/'),hist=C.slice(0,4).reverse().map(y=>pct(y.ret||0)).join(' → ');return{n,tag:`↻ ${n}번 사고팔았음`,head:`${n}번 사고판 종목 · 사면 ${n+1}번째`,txt:`지난 결과 ${hist} (마지막 ${d}). 회사와 추세가 그대로라 다시 추천에 있어요. 미너비니는 같은 종목을 여러 번 사고팔아요. 판 종목도 새 자리를 만들고 피벗을 거래량으로 넘으면 다시 사요. 지난 결과 때문에 피하거나 쫓지 않고, 이번 자리만 봐요.`}};
 const foldRows=(L,n,mk,lab)=>{const box=el('div',{class:'rows'},L.slice(0,n).map(mk)),rest=L.slice(n);if(rest.length){const m=el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{m.replaceWith(...rest.map(mk))}},[el('span',{class:'more',text:lab(rest)}),el('span')])]);box.append(m)}return box};
-function agRow(D,have,x,kind){const PV=prevOf(x.s);const add=el('span',{class:'chip'+(have.has(x.s)?'':' add'),text:have.has(x.s)?'관심에 있음':'상세 보기'});
+function agRow(D,have,x,kind){const PV=prevOf(x.s);const add=el('span',{class:'chip'+(have.has(x.s)?' on':' add'),text:have.has(x.s)?'★ 관심 중':'상세 보기'});
   const w=el('div',{class:'rowwrap'});let open=false,det=null;
-  const put=()=>{if(have.has(x.s))return;const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[미너비니 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));have.add(x.s);add.textContent='관심에 있음';add.classList.remove('add')};
+  const put=()=>{if(have.has(x.s))return;const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[미너비니 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));have.add(x.s);add.textContent='★ 관심 중';add.classList.remove('add');add.classList.add('on')};
   const b=el('button',{type:'button',class:'rowi','aria-expanded':'false',onclick:()=>{open=!open;b.setAttribute('aria-expanded',String(open));if(!open){if(det)det.remove();det=null;return}
     const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub',text:'불러오는 중…'})]);w.append(d0);
     (async()=>{try{const [spy,F]=await wDeps(),q=await quote(x.s),r=watchCheck({s:x.s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
