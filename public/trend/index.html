@@ -1666,6 +1666,7 @@ async function engStep(E,D){if(!D||!MKV0||E.asof>=D.asof)return false;const fx=f
       E.cash-=n*x.px*fx;E.pos.push({s:x.s,cost:x.px,qty:n,stop:x.stop,log:[[d,null,x.stop,'처음 손절선']],trades:[[d,'매수',n,x.px,'미너비니']],cur:'USD',date:d});did.push(`${x.s} ${n}주 샀어요 · ${x.g}등급 · 손절 $${x.stop}`)}}
   else if((D.brk||[]).some(mmOK))did.push('조정장이라 새로 안 샀어요');
   E.tl.push([d,did.length?did:['할 일 없음 · 들고 가요'],today()]);E.tl=E.tl.slice(-60);E.asof=d;return true}
+const spClose=(q,d)=>{let i=q.T.length-1;while(i>0&&new Date(q.T[i]*1000).toISOString().slice(0,10)>d)i--;return q.bars[i][3]},spRet=(q,d0,d1)=>spClose(q,d1)/spClose(q,d0)-1;
 async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
   const T='미너비니와 겨루기';
   if(!E){const my=myTotal(R);if(!(my>0))return grp(T,null,null,[el('div',{class:'card sub',text:'내 주식 탭 평가금액 카드에 현금을 넣으면, 그 총자산으로 미너비니 계좌를 시작할 수 있어요.'})]);
@@ -1673,8 +1674,8 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
     return grp(T,null,'같은 돈을 미너비니 규칙대로 매일 운용하면 어떻게 되는지 옆에 두고 겨뤄요',[el('div',{class:'card',cx:'st8'},[el('p',{class:'t15',cx:'m0',text:'오늘 내 총자산과 내 종목 그대로에서 출발해요. 그 뒤로 미너비니 계좌는 앱이 매일 말하는 대로만 사고팔아요. 나는 내 판단대로 하고, 수익률로 겨뤄요.'}),b])])}
   if(await engStep(E,D)){}
   const ev=await engValue(E),h=E.hist;let mv=myTotal(R);const mOk=full&&mv>0;if(!mOk)mv=(h.at(-1)||[])[2]||E.start.my;if(!h.length||h.at(-1)[0]!==E.asof)h.push([E.asof,ev,mv,today()]);else if(mOk)h[h.length-1]=[E.asof,ev,mv,h.at(-1)[3]||today()];else h[h.length-1][1]=ev;saveEng(E);
-  const e0=h[0][1],m0=E.start.my||h[0][2],er=ev/e0-1,mr=mv/m0-1,dp=(mr-er)*100;
-  const kv=el('div',{class:'kv'},[['미너비니',pct(er)],['나',pct(mr)],['차이',`${dp>=0?'+':''}${dp.toFixed(1)}%p`],['겨룬 날',`${h.length}일`]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i<2?((i?mr:er)>=0?'pos':'neg'):'',text:v})])));
+  const e0=h[0][1],m0=E.start.my||h[0][2],er=ev/e0-1,mr=mv/m0-1,dp=(mr-er)*100;let sr=null;try{sr=spRet(await quote('SPY'),h[0][0],E.asof)}catch(e){}
+  const kv=el('div',{class:'kv'},[['미너비니',pct(er),er],['나',pct(mr),mr],sr!=null?['S&P500',pct(sr),sr]:['차이',`${dp>=0?'+':''}${dp.toFixed(1)}%p`],['겨룬 날',`${h.length}일`]].map(([k,v,c])=>el('div',{},[el('span',{text:k}),el('b',{class:c!=null?(c>=0?'pos':'neg'):'',text:v})])));
   const fxx=fxNow(),last=E.tl.at(-1);
   const rows=[el('div',{class:'cmd'},[el('span',{},[tx('미너비니 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(e0)}`})]),el('b',{text:won(ev)})]),
     el('div',{class:'cmd'},[el('span',{},[tx('내 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(m0)}`})]),el('b',{text:won(mv)})])];
@@ -1723,10 +1724,10 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
      const txt=ks.map(k=>{const x=day.get(k)||{eng:[],me:[]};return[`[${k}]`+(x.r?` 미너비니 ${pct(x.r.e)} · 나 ${pct(x.r.m)}`:''),...x.eng.map(t=>'미너비니: '+t),...x.me.map(t=>'나: '+t),J[k]?'한 줄: '+J[k]:null].filter(Boolean).join('\n')}).join('\n\n')||'기록 없음';
      try{await navigator.clipboard.writeText(txt);cp.textContent='복사했어요 · 대화창에 붙여 넣어요'}catch(e){prompt('아래를 복사해요',txt)}}});
    V.append(el('div',{class:'row'},[cp]),el('p',{class:'sub',cx:'m0',text:'복사한 글에는 종목·수량·가격이 들어 있어요. 믿을 수 있는 곳에만 붙여 넣어요.'}))}
-  if(H.length>1){const W=320,Hh=130,P=8,vs=H.flatMap(x=>[x.e,x.m]),lo=Math.min(0,...vs),hi=Math.max(0,...vs),sp=(hi-lo)||0.01,X=i=>P+i*(W-2*P)/(H.length-1),Y=v=>P+(hi-v)*(Hh-2*P)/sp;
+  if(H.length>1){const ph=el('div');V.append(ph);(async()=>{let SQ=null;try{SQ=await quote('SPY')}catch(e){}if(SQ)E.hist.forEach((x,i)=>{H[i].s=spRet(SQ,E.hist[0][0],x[0])});const W=320,Hh=130,P=8,vs=H.flatMap(x=>SQ?[x.e,x.m,x.s]:[x.e,x.m]),lo=Math.min(0,...vs),hi=Math.max(0,...vs),sp=(hi-lo)||0.01,X=i=>P+i*(W-2*P)/(H.length-1),Y=v=>P+(hi-v)*(Hh-2*P)/sp;
     const pl=k=>H.map((x,i)=>`${X(i).toFixed(1)},${Y(x[k]).toFixed(1)}`).join(' ');const g=el('div');
-    g.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="미너비니와 내 수익률"><line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-dasharray="3 3"/><polyline points="${pl('e')}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><polyline points="${pl('m')}" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
-    const L=H.at(-1);V.append(grp('미너비니와 나',null,`${md(E.start.d)}부터`,[el('div',{class:'card',cx:'st8'},[g,el('p',{class:'sub',cx:'m0',text:`파랑 미너비니 ${pct(L.e)} · 주황 나 ${pct(L.m)} · 점선 0%`})])]))}
+    g.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="미너비니, 나, S&P500 수익률"><line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-dasharray="3 3"/>${SQ?`<polyline points="${pl('s')}" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round"/>`:''}<polyline points="${pl('e')}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><polyline points="${pl('m')}" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+    const L=H.at(-1);if(ph.isConnected)ph.replaceWith(grp('미너비니와 나',null,`${md(E.start.d)}부터`,[el('div',{class:'card',cx:'st8'},[g,el('p',{class:'sub',cx:'m0',text:`파랑 미너비니 ${pct(L.e)} · 주황 나 ${pct(L.m)}${SQ?' · 초록 S&P500 '+pct(L.s):''} · 점선 0%`})])]))})()}
   else if(!E)V.append(el('div',{class:'card sub',text:'오늘 탭에서 미너비니와 겨루기를 시작하면 미너비니가 한 것과 수익률도 날마다 같이 기록돼요.'}))}
 // 더 사기(피라미딩): 수익 중 + 평단 위에 새 피벗 + 미너비니 필수 조건. 첫 매수의 절반, 추가분 손절은 새 박스 바닥.
 function addOn(h,q,r,w){
@@ -2045,7 +2046,7 @@ const fundTxt=x=>x.f==null?'':x.f==='N'?'실적 자료 없음':`EPS ${x.eps>=0?'
 // 미너비니 기준: 실적 통과 + 돌파 직전(전날 종가가 피벗 5% 안)에서 나온 돌파. 스캔이 mm을 안 붙인 옛 자료는 통과로 봄
 const fwTxt=x=>x.fw==null?'':`예상: 다음 분기 매출 ${(v=>v==null?'?':(v>=0?'+':'')+v+'%')(x.nqr)} · 내년 매출 ${(v=>v==null?'?':(v>=0?'+':'')+v+'%')(x.nyr)} · 내년 이익 ${(v=>v==null?'?':(v>=0?'+':'')+v+'%')(x.nye)}`,fwLab=x=>({good:'전망 ✓',ok:'전망 보통',bad:'전망 꺾임'})[x.fw]||'',
   SPOT={rebuy:x=>`다시 사는 자리 · $${x.sp} 넘으면`,pull:x=>`눌림 자리 · $${x.sp} 넘어 마감하면`,cheat:x=>`미리 들어가는 자리 · $${x.sp} 넘으면`},zoneTxt=x=>x.spot&&SPOT[x.spot]?SPOT[x.spot](x):x.dist>0.05?`피벗 위 ${pp(x.dist)} · 쫓지 않고 다음 베이스`:x.dist>0?`피벗 위 ${pp(x.dist)} · 거래량 붙으면 사는 자리`:x.dist>=-0.03?`${pp(-x.dist)} 남음`:`베이스 만드는 중 · 피벗까지 ${pp(-x.dist)}`,zoneR=x=>x.dist>0.05?3:x.dist>0?1:x.dist>=-0.03?0:2,
-  mmOK=x=>x.cg?x.cg==='A'||(x.pr||[]).includes('파워 플레이'):x.co!=null?!!x.co&&x.fw!=='bad':x.eps==null&&x.f==null?x.mm!==false:sepaG(x,'brk')!=='C',
+  mmOK=x=>x.v4?true:x.cg?x.cg==='A'||(x.pr||[]).includes('파워 플레이'):x.co!=null?!!x.co&&x.fw!=='bad':x.eps==null&&x.f==null?x.mm!==false:sepaG(x,'brk')!=='C',
   ehTxt=x=>(x.eh&&x.eh.length?`이익 ${x.eh.map(v=>(v>=0?'+':'')+v+'%').join(' → ')}`:'')+(x.rh&&x.rh.length?` · 매출 ${x.rh.map(v=>(v>=0?'+':'')+v+'%').join(' → ')}`:''),
   coTxt=x=>x.cg?({A:'살 후보: ',B:'지켜봄: ',L:'차트 대장: ',C:'안 삼: '})[x.cg]+x.cw:x.co==null?'':x.co?`SEPA 회사 ✓ (1년 평균 매출 ${x.rev4>=0?'+':''}${x.rev4}%)`:`SEPA 회사 목록 밖 (1년 평균 매출 ${x.rev4==null?'자료 없음':(x.rev4>=0?'+':'')+x.rev4+'%'} · 기준 +15%)`,mmNo=x=>x.co&&x.fw==='bad'?'전망 꺾임 ('+fwTxt(x)+')':x.co!=null?coTxt(x):x.eps!=null||x.f!=null?`SEPA 0점 (${sepaTxt(x,'brk')})`:[x.f&&!['A','B'].includes(x.f)?(x.f==='N'?'실적 자료 없음':'실적이 약함'):null,x.far!=null&&x.far<-0.05?`전날 종가가 피벗보다 ${pct(x.far)}라 돌파 직전이 아니었음(갭)`:null].filter(Boolean).join(' · ');
 const INDK=[[/Biotech|Biological/i,'바이오'],[/Pharmaceutical/i,'제약'],[/Semiconductor/i,'반도체'],[/Software|EDP Services|Programming|Data Processing/i,'소프트웨어·IT'],[/Computer|peripheral/i,'컴퓨터·하드웨어'],[/Medical|Dental|Hospital|Nursing|Health/i,'의료'],[/Bank|Savings/i,'은행'],[/Insur/i,'보험'],[/Real Estate/i,'리츠·부동산'],[/Investment|Finance|Brokers|Financial/i,'금융'],[/Oil|Gas|Petroleum|Coal|Energy/i,'에너지'],[/Electric Util|Power Generation|Utilit|Water Supply/i,'전력·유틸리티'],[/Retail|Stores|Catalog|Department/i,'소매'],[/Restaurant|Food|Beverage|Meat|Packaged Foods/i,'식품·외식'],[/Apparel|Shoe|Clothing|Textile/i,'의류·신발'],[/Auto|Motor Vehicle/i,'자동차'],[/Aerospace|Military|Defense/i,'항공우주·방산'],[/Air Freight|Trucking|Railroad|Marine|Transportation|Airline/i,'운송'],[/Hotel|Resort|Movies|Entertainment|Recreation|Amusement/i,'레저·엔터'],[/Telecom|Radio|Television|Cable|Broadcast|Publishing/i,'통신·미디어'],[/Metal|Steel|Mining|Aluminum|Precious/i,'금속·광업'],[/Chemical|Plastic|Paints/i,'화학'],[/Home|Building|Construction|Engineering/i,'건설·주택'],[/Industrial|Machinery|Tools|Electrical Products|Electronic Components/i,'산업재·부품'],[/Advertising/i,'광고'],[/Business Services|Professional Services|Consumer Services|Diversified Commercial|Other Consumer Services/i,'서비스'],[/Package Goods|Cosmetic|Consumer Specialties|Consumer Electronics/i,'소비재'],[/Blank Check|Trusts/i,'기타']];
@@ -2166,7 +2167,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
   const rc=D?rotCmd(L.filter(x=>x.qty>0)):null;if(rc&&!/오늘은 없음/.test(rc.textContent))todo.append(el('div',{class:'rowwrap'},[el('div',{class:'rowi',cx:'rotrow'},[rc])]));
 }
 async function agradeCard(V){const D=await loadAG();if(!D)return null;
-  const T='오늘 미너비니가 고른 종목',sub=`${D.asof.slice(5).replace('-','/')} 종가 · ${D.focus?'종목 고르기 v4(이익 먼저) · 사고파는 법 v3':'미너비니 규칙 '+(String(D.ver||'')>='v3'?D.ver:'v3')}`,N=D.focus&&D.focus.length?D.focus:D.near||[];
+  const T='오늘 미너비니가 고른 종목',sub=`${D.asof.slice(5).replace('-','/')} 종가 · ${D.focus?(D.buy4?'고르기 · 사는 자리 v4 · 파는 법 v3':'종목 고르기 v4(이익 먼저) · 사고파는 법 v3'):'미너비니 규칙 '+(String(D.ver||'')>='v3'?D.ver:'v3')}`,N=D.focus&&D.focus.length?D.focus:D.near||[];
   if(!D.brk.length&&!N.length)return grp(T,0,sub,[el('div',{class:'card sub',text:'오늘은 미너비니가 사는 자리가 없어요. 기다려요.'})]);
   const have=new Set(loadW().map(x=>x.s));
   const row=(x,kind)=>agRow(D,have,x,kind);

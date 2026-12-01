@@ -442,7 +442,7 @@ try:
     near_ = near_[:60]
     # 미너비니 추천 목록(focus): 오늘 돌파·돌파 직전만이 아니라, 추세가 살아 있고(추세 템플릿·RS 70↑·박스 깊이 35%↓) 회사가 살 후보(A)·지켜봄(B)인 종목 전부.
     # 자리(zone): near 피벗 3% 안 / base 베이스 만드는 중(피벗 3% 넘게 아래) / buy 피벗 위 5% 안(거래량 붙으면 아직 사는 자리) / ext 피벗 위 5% 넘음(쫓지 않고 다음 베이스)
-    focus_ = []
+    focus_ = []; brk3_ = []; buy4_ = False
     try:
         fc_ = [rw(j, 'near') for j in np.where(setup_)[0] if not peg_(j)]
         company.attach(fc_, SQ); fc_ = [x for x in fc_ if x['cg'] in 'ABL']          # 1차: 전망 없이
@@ -451,10 +451,22 @@ try:
         # 사는 자리 여러 가지(연구실 v4/q2: 네 자리 모두 한 번 기대값이 비슷함): spot = rebuy 다시 사기 / pull 눌림 / cheat 미리 들어가는 자리, sp = 넘어야 할 가격
         try:
             _A = lambda q: np.asarray(MG[q].values if hasattr(MG[q], 'values') else MG[q], dtype=float)
-            _C, _H, _L, _V, _v5, _pv = _A('C'), _A('H'), _A('Lo'), _A('V'), _A('v50'), _A('piv')
+            _C, _H, _L, _V, _v5, _pv = _A('C'), _A('H'), _A('Lo'), _A('V'), _A('v50'), _A('piv'); _tg = np.nan_to_num(last_(MG['tight']), nan=9); buy4_ = True
             for x in fc_:
                 j = ci_[x['s']]; t = k_; c, h, l, v, v5, pv = _C[:, j], _H[:, j], _L[:, j], _V[:, j], _v5[:, j], _pv[:, j]
                 bs = [b for b in range(t-60, t+1) if c[b] > pv[b] and c[b-1] <= pv[b-1] and v[b] >= 1.4*v5[b]]
+                # v4 사는 자리(연구실 v4/q3: 피벗 돌파 + 미리 들어가는 자리 + 다시 사기): 오늘 거래량 1.4배로 넘었나
+                big = v[t] >= 1.4*v5[t]; q10 = float(np.nanmax(h[t-10:t])); b4 = None
+                if big and _tg[j] <= 0.12 and c[t] > pv[t] and c[t-1] <= pv[t-1] and c[t] <= pv[t]*1.05: b4 = '피벗 돌파'
+                elif big and 1 - np.nanmin(l[t-10:t])/q10 <= 0.10 and np.nanmean(v[t-10:t]) < v5[t] and c[t] > q10 and c[t-1] <= np.nanmax(h[t-11:t-1]) and c[t] <= q10*1.05 and pv[t]*0.90 <= q10 < pv[t]*0.999: b4 = '미리 들어가는 자리'
+                elif big:
+                    for b in [b for b in bs if b < t][::-1]:
+                        f = next((d for d in range(b+1, min(b+21, t)) if c[d] < c[b]*0.93), None)
+                        if f is None: continue
+                        hh = float(np.nanmax(h[b:f+1]))
+                        if c[t] > hh and not (c[f+1:t] > hh).any(): b4 = '다시 사기'
+                        break
+                if b4: x['v4'] = 1; x['pr'] = [b4]; x['stop'] = round(min(max(float(np.nanmin(l[t-9:t+1]))*0.99, c[t]*0.92), c[t]*0.97), 2); continue
                 for b in bs[::-1]:                                             # 다시 사기: 돌파 뒤 20일 안에 -7% 손절 → 그 고점을 아직 다시 못 넘음
                     f = next((d for d in range(b+1, min(b+21, t+1)) if c[d] < c[b]*0.93), None)
                     if f is None: continue
@@ -472,9 +484,10 @@ try:
         except Exception as e: print('spot failed:', e)
         focus_ = sorted([x for x in fc_ if x['cg'] in 'ABL'], key=lambda x: ('ABLC'.index(x['cg']), x.get('nl', 0), -x['rs']))
         _seen = set(); focus_ = [x for x in focus_ if not ((kk_ := (tuple(x['eh']), tuple(x['rh']), x.get('ind'))) in _seen or _seen.add(kk_))][:160]   # 같은 회사의 다른 증권(유닛 등) 겹침 빼기
+        if buy4_: brk3_ = brk_; brk_ = [x for x in focus_ if x.get('v4')]; print('v4 사는 종목', [(x['s'], x['cg'], x['pr'][0]) for x in brk_], '· v3 신호', [x['s'] for x in brk3_])
         print('미너비니 추천', [(x['s'], x['cg'], x['zone']) for x in focus_ if x['cg'] == 'A'], '지켜봄', sum(x['cg'] == 'B' for x in focus_), '차트 대장', sum(x['cg'] == 'L' for x in focus_))
     except Exception as e: print('focus failed:', e)
-    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, near=near_[:60], focus=focus_, ppb=[], ppn=[],
+    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, brk3=brk3_, buy4=buy4_, near=near_[:60], focus=focus_, ppb=[], ppn=[],
                    watch=sorted(cols_[j] for j in np.where(setup_)[0]), brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('model', MO['asof'], 'ok', MO['ok'], 'bad', MO['bad'], 'picks', len(brk_), 'near', len(near_), 'watch', int(setup_.sum()))
 except Exception as e:
