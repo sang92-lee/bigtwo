@@ -41,7 +41,7 @@ def dl(tickers):
         try: return yf.download(tickers, period='3y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
         except Exception as e: print('download retry', e); time.sleep(5)
     return None
-frames = {}
+frames = {}; young = {}   # young: 상장 1년 안 된 새내기주(주가 30~259일). 모델 행렬에는 안 넣고 추천 목록의 새내기주 유형에만 씀
 for i in range(0, len(U), 300):
     part = U[i:i + 300]; raw = dl(part)
     if raw is None: continue
@@ -49,7 +49,9 @@ for i in range(0, len(U), 300):
         try:
             d = raw[s].dropna()
             if len(d) >= 260: frames[s] = d
+            elif len(d) >= 30: young[s] = d   # 30거래일(약 6주): 미너비니의 2021 공개 매수 중 TSP 37일·IPSC 약 40일·ZIM 48일째가 있음
         except Exception: pass
+print('young', len(young))
 spy = dl(['SPY'])
 spy = spy['SPY'].dropna() if isinstance(spy.columns, pd.MultiIndex) else spy.dropna()
 print('priced', len(frames))
@@ -394,7 +396,7 @@ except Exception as e:
 # 6-4) 모델 그대로 (15년 백테스트 연 23% 엔진 = scan/model_bt.py). 오늘의 A등급·시장 판단·관심 기준을 모델이 낸다
 try:
     import model_today, sec_q
-    t0 = time.time(); SQ = sec_q.fetch(list(frames)); print('sec', len(SQ), '%.0fs' % (time.time() - t0))
+    t0 = time.time(); SQ = sec_q.fetch(list(frames) + list(young)); print('sec', len(SQ), '%.0fs' % (time.time() - t0))
     MO, MG = model_today.run(frames, spy, RAWU, SQ)
     k_ = MG['NI'] - 1; cols_ = MG['cols']; last_ = lambda X: (X.values if hasattr(X, 'values') else X)[k_]
     v_ = last_(MG['V']) / last_(MG['v50']); C_ = last_(MG['C']); PV_ = last_(MG['piv']); RS_ = np.nan_to_num(last_(MG['RSR']))
@@ -491,7 +493,10 @@ try:
                         hh = float(np.nanmax(h[b:f+1]))
                         if c[t] > hh and not (c[f+1:t] > hh).any(): b4 = '다시 사기'
                         break
-                if not b4 and x.get('ty') == 'inst' and x.get('it') and v[t] >= v5[t] and c[t] > q10 and c[t-1] <= q10 and c[t] <= q10*1.05: b4 = '좁은 구간 돌파(기관 선호주)'
+                # 유형별 '사는 날' 규칙은 넣지 않음: 20건에서는 3→11건이었지만 신호가 5배 잦아지고 백테스트가 나빠짐(연구실 v4/q9·q14). 아래 값들은 유형별 지켜볼 자리 표시에만 씀
+                ty = x.get('ty'); m50 = float(np.nanmean(c[t-49:t+1])); hN = lambda n, e=t: float(np.nanmax(h[e-n:e])); tN = lambda n: 1 - float(np.nanmin(l[t-n:t]))/hN(n)
+                cross = lambda n: c[t] > hN(n) and c[t-1] <= hN(n, t-1) and c[t] <= hN(n)*1.05
+                inb = c[t] <= hN(30) and c[t] >= hN(60)*0.82 and c[t] >= float(np.nanmax(h[max(0, t-252):t]))*0.80
                 if b4: x['v4'] = 1; x['pr'] = [b4]; x['stop'] = round(min(max(float(np.nanmin(l[t-9:t+1]))*0.99, c[t]*0.92), c[t]*0.97), 2); continue
                 for b in bs[::-1]:                                             # 다시 사기: 돌파 뒤 20일 안에 -7% 손절 → 그 고점을 아직 다시 못 넘음
                     f = next((d for d in range(b+1, min(b+21, t+1)) if c[d] < c[b]*0.93), None)
@@ -500,7 +505,9 @@ try:
                     if not (c[f+1:t+1] > hh).any() and c[t] >= hh*0.90: x['spot'] = 'rebuy'; x['sp'] = round(hh, 2)
                     break
                 if x.get('spot'): continue
-                if x.get('ty') == 'inst' and x.get('it') and q10*0.97 <= c[t] <= q10: x['spot'] = 'cheat'; x['sp'] = round(q10, 2); continue
+                if c[t] > m50 and inb:                                          # 유형별 지켜볼 자리: 좁은 구간 고점 바로 아래
+                    if ty in ('inst', 'cyc') and tN(10) <= 0.12 and hN(10)*0.97 <= c[t] <= hN(10): x['spot'] = 'cheat'; x['sp'] = round(hN(10), 2); continue
+                    if ty == 'turn' and tN(5) <= 0.08 and hN(5)*0.97 <= c[t] <= hN(5): x['spot'] = 'cheat'; x['sp'] = round(hN(5), 2); continue
                 m20 = float(np.nanmean(c[t-19:t+1]))
                 if bs and 3 <= t - bs[-1] <= 30 and c[t] >= pv[bs[-1]]*0.95 and c[t] <= pv[bs[-1]]*1.10 and l[t] <= m20*1.02 and np.nanmean(v[t-2:t+1]) < v5[t]:
                     x['spot'] = 'pull'; x['sp'] = round(float(h[t]), 2); continue   # 눌림: 돌파 뒤 거래량 줄며 20일선 근처 → 오늘 고가를 넘어 마감하면
@@ -509,6 +516,29 @@ try:
                     x['spot'] = 'cheat'; x['sp'] = round(p10, 2)                  # 미리: 베이스 윗부분의 가장 좁은 10일 구간 고점
             print('자리', {q: sum(x.get('spot') == q for x in fc_) for q in ('rebuy', 'pull', 'cheat')})
         except Exception as e: print('spot failed:', e)
+        # 새내기주: 1년 기준(200일선·52주 고저·RS)을 못 재므로 따로 본다. 50일선 위 · 상장 뒤 고점 25% 안 · 하루 거래대금 500만 달러↑. RS 칸에는 같은 기간(최대 6달) 수익률 순위를 넣음
+        try:
+            ip_ = []
+            for s_, d_ in young.items():
+                c = d_['Close'].values.astype(float); h = d_['High'].values.astype(float); l = d_['Low'].values.astype(float); v = d_['Volume'].values.astype(float); o = d_['Open'].values.astype(float); n = len(c)
+                m50 = c[-50:].mean(); hiA = h.max(); v50 = v[-50:].mean(); pv = h[-31:-1].max()
+                if not (c[-1] > m50 and c[-1] >= hiA*0.75 and c[-1] >= 5 and c[-1]*v50 >= 5e6 and h[-60:].max()/l[-60:].min()-1 >= 0.04): continue
+                w = min(n-1, 126); ref = np.array([f['Close'].values[-1]/f['Close'].values[-1-w]-1 for f in frames.values()]); rs = int(round(float((ref < c[-1]/c[-1-w]-1).mean())*99))
+                x = dict(s=s_, g='B', rs=rs, px=round(float(c[-1]), 2), piv=round(float(pv), 2), stop=round(float(l[-10:].min()*0.99), 2), sure=False, vol=round(float(v[-1]/v50), 1), dist=round(float(c[-1]/pv-1), 3), gap=round(float(o[-1]/c[-2]-1), 3), far=round(float(c[-2]/pv-1), 3),
+                         eps=None, rev=None, f='N', mm=False, co=False, rev4=None, pr=[], why='', ind=INDM.get(s_, ''), ty0='ipo', iok=True, age=int(n))
+                ip_.append(x)
+            if ip_:
+                company.attach(ip_, SQ); fwd_est.attach(ip_); company.attach(ip_, SQ)
+                for x in ip_:
+                    x['zone'] = 'ext' if x['dist'] > 0.05 else 'buy' if x['dist'] > 0 else 'near' if x['dist'] >= -0.03 else 'base'
+                    if x['rh']: x['rev'] = x['rh'][-1]
+                    if x['eh']: x['eps'] = x['eh'][-1]
+                    if x['eh'] or x['rh']: x['f'] = 'C'
+                    if x['cg'] in 'AB' and (x.get('b4') or (0 < x['dist'] <= 0.05 and x['far'] <= 0 and x['vol'] >= 1.4)): x['v4'] = 1; x['pr'] = [x.pop('b4', None) or '피벗 돌파']; x['stop'] = round(min(max(x['stop'], x['px']*0.92), x['px']*0.97), 2)
+                for x in ip_: x.pop('b4', None)
+                fc_ += [x for x in ip_ if x['cg'] in 'AB']
+            print('새내기주', len(young), '중 통과', [(x['s'], x['cg'], x['age']) for x in ip_ if x['cg'] in 'AB'])
+        except Exception as e: print('ipo failed:', e)
         focus_ = sorted([x for x in fc_ if x['cg'] in 'ABL'], key=lambda x: ('ABLC'.index(x['cg']), x.get('nl', 0), -x['rs']))
         _seen = set(); focus_ = [x for x in focus_ if not ((kk_ := (tuple(x['eh']), tuple(x['rh']), x.get('ind')) if x['eh'] else (x['s'],)) in _seen or _seen.add(kk_))][:200]   # 같은 회사의 다른 증권(유닛 등) 겹침 빼기
         if buy4_: brk3_ = brk_; brk_ = [x for x in focus_ if x.get('v4')]; print('v4 사는 종목', [(x['s'], x['cg'], x['pr'][0]) for x in brk_], '· v3 신호', [x['s'] for x in brk3_])

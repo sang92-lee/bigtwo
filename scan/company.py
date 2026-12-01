@@ -43,15 +43,15 @@ def judge_ty(x, q):
     if t0 == 'ipo':                                      # 새내기주: 1년 기준을 못 재니 50일선 위·상장 뒤 고점 25% 안이면 올림. 매출이 빠르게 늘면 A
         x['ty'] = 'ipo'
         if not x.get('iok') or bad: x['cg'], x['cw'] = 'C', ('전망 꺾임' if bad else '50일선 아래이거나 상장 뒤 고점에서 멀어요'); return x
-        if r0 is not None and r0 >= 25: x['cg'], x['cw'] = 'A', f'상장 1년 안 · 매출 {r0:+d}% · 50일선 위'
-        else: x['cg'], x['cw'], x['nl'] = 'B', '상장 1년 안 · 50일선 위 · ' + ('매출 자료 없음' if r0 is None else f'매출 {r0:+d}%(기준 +25%)'), 1
+        # 지켜봄까지만(A를 주지 않음): 그가 2021년에 거래한 새내기주와 아닌 새내기주를 이 기준이 1.4배밖에 못 가름(연구실 v4/q10)
+        x['cg'], x['cw'], x['nl'] = 'B', '상장 1년 안 · 50일선 위 · ' + ('매출 자료 없음' if r0 is None else f'매출 {r0:+d}%'), (0 if r0 is not None and r0 >= 25 else 1)
         return x
     if t0 == 'inst':                                     # 기관 선호주: RS·이익 성장률을 안 봄. 긴 추세가 살아 있고 50일선을 되찾았나, 좁게 모였나
         x['ty'] = 'inst'
         if x.get('cg') == 'A': return x
         if not x.get('iok') or bad: x['cg'], x['cw'] = 'C', ('전망 꺾임' if bad else '200일선·50일선 아래이거나 고점에서 멀어요'); return x
-        if x.get('it'): x['cg'], x['cw'] = 'A', f'대형주 · 200일선 위 · 50일선이 돌아섬 · 최근 10일이 좁음 · {es} · RS {rs}'
-        else: x['cg'], x['cw'], x['nl'] = 'B', f'대형주 · 200일선·50일선 위 · 아직 좁게 모이지 않음 · {es} · RS {rs}', 1
+        # 지켜봄까지만(A를 주지 않음, 주도주 기준으로 A인 대형주는 위에서 그대로 A): 이 기준은 그가 거래한 대형주와 아닌 대형주를 못 가름(1.0배, 연구실 v4/q10)
+        x['cg'], x['cw'], x['nl'] = 'B', ('대형주 · 200일선 위 · 50일선이 돌아섬 · 최근 10일이 좁음' if x.get('it') else '대형주 · 200일선·50일선 위 · 아직 좁게 모이지 않음') + f' · {es} · RS {rs}', (0 if x.get('it') else 1)
         return x
     if t0 == 'cyc' and e0 is not None and e0 >= 25 and not bad:   # 경기순환주: 작년 적자·아주 큰 % 를 흠으로 안 봄(업황이 돌아설 때 원래 그럼)
         x['ty'] = 'cyc'; lack = []
