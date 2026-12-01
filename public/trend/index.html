@@ -106,6 +106,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
 .prog{font-size:14px;color:var(--ink);background:var(--track);border-radius:99px;padding:4px 10px;white-space:nowrap}.prog:empty{display:none}.prog b{font-size:14px}
 .pbar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}.pbar i{display:block;height:100%;background:var(--brand);transition:width .3s}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;z-index:900;transform:translate(-50%,-60px);padding:8px 14px;border-radius:999px;background:var(--card,#fff);box-shadow:0 2px 12px rgba(0,0,0,.14);font-size:13px;font-weight:600;color:var(--sub,#8a8a8e);pointer-events:none;transition:transform .2s ease}.ptr.go{color:var(--brand)}@media(prefers-reduced-motion:reduce){.ptr{transition:none}}
 .splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;background:var(--brand);color:#fff;text-align:center;transition:opacity .45s ease}.splash.out{opacity:0;pointer-events:none}.splash b{font-size:34px;font-weight:700;letter-spacing:-.02em}.splash span{font-size:17px;line-height:1.5;opacity:.92;max-width:20em;word-break:keep-all}.splash small{font-size:13px;opacity:.7;margin-top:18px}@media(prefers-reduced-motion:reduce){.splash{transition:none}}
 .loading{display:flex;align-items:center;gap:8px}.loading::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--track);border-top-color:var(--brand);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -2192,11 +2193,15 @@ async function watch(V){navRoot();
       const old=loadW().find(x=>x.s===s);const M2=loadW().filter(x=>x.s!==s);
       M2.push({s,pivot:f.pivot.value?+f.pivot.value:null,earn:f.earn.value||null,why:f.why.value.trim()||old?.why||'',added:old?.added||new Date().toISOString().slice(0,10)});saveW(M2);(LSTATE.watch||(LSTATE.watch={g:'전체',q:''})).open=s;watch(V)}},
     [f.s,symInput(f.s),f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (비우면 자동으로 찾아요)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg])]);
-  {const ph=el('div');V.append(ph);agradeCard(V).then(c=>c?ph.replaceWith(c):ph.remove()).catch(()=>ph.remove())}
+  let SEG='mine';try{SEG=localStorage.getItem('tt-wseg')||(M.length?'mine':'rec')}catch(e){}if(!M.length&&SEG==='mine')SEG='rec';
+  const segB=[['mine',`내 관심 ${M.length}`],['rec','미너비니 추천']].map(([k,t])=>el('button',{type:'button','aria-pressed':String(SEG===k),text:t,onclick:()=>{SEG=k;try{localStorage.setItem('tt-wseg',k)}catch(e){}segB.forEach((b,i)=>b.setAttribute('aria-pressed',String((i?'rec':'mine')===k)));segShow()}}));
+  const recBox=el('div'),mineBox=el('div'),segShow=()=>{recBox.hidden=SEG!=='rec';mineBox.hidden=SEG!=='mine'};
+  V.append(el('div',{class:'fbar',role:'group','aria-label':'보기'},segB),recBox,mineBox);segShow();
+  {const ph=el('div');recBox.append(ph);agradeCard(V).then(c=>{if(c){ph.replaceWith(c);const n=(MKT&&MKT.ag&&(MKT.ag.focus||MKT.ag.near)||[]).filter(x=>x.cg==='A').length;if(n)segB[1].textContent=`미너비니 추천 A ${n}`}else ph.replaceWith(el('div',{class:'card sub',text:'오늘은 추천이 없어요.'}))}).catch(()=>ph.remove())}
   const LB=el('div',{cx:'st8'});let PRN=null;try{PRN=JSON.parse(localStorage.getItem('tt-pruned')||'null')}catch(e){}
-  V.append(grp('관심 목록',M.length,PRN&&PRN.s.length&&(Date.now()-new Date(PRN.d))/864e5<=4?`미너비니 기준 밖이라 뺐어요: ${PRN.s.join(', ')}`:null,[LB]));
-  if(!M.length)LB.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요. 위 "오늘 미너비니가 고른 종목"에서 ＋ 관심을 누르거나, 아래 "종목 직접 넣기"로 담아요.'}));
-  const [TG,TB]=toolBox('종목 찾기·넣기');V.append(TG);
+  mineBox.append(grp('관심 목록',M.length,PRN&&PRN.s.length&&(Date.now()-new Date(PRN.d))/864e5<=4?`미너비니 기준 밖이라 뺐어요: ${PRN.s.join(', ')}`:null,[LB]));
+  if(!M.length)LB.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요. 위에서 "미너비니 추천"을 눌러 ＋ 관심에 넣거나, 아래 "종목 직접 넣기"로 담아요.'}));
+  const [TG,TB]=toolBox('종목 찾기·넣기');mineBox.append(TG);
   if(!M.length)det.open=true;
   TB.append(det);
   const STUDY=[['RS','SEPA 결과표: 이익 3분기 가속(+37→+42→+120%), 매출 +43%'],['EXPD','SEPA 결과표: 이익 3분기 가속, 매출 +42%'],['SN','SEPA 결과표: 이익 가속. 단, 이번 분기 이익률엔 관세 환급(일회성)이 섞임'],['CNK','SEPA 결과표: 이익 가속. 단, 연 매출은 제자리'],['ZIM','SEPA 결과표: 이익 급증. 단, 해운은 운임 따라 오르내림'],['U','이익 가속, 새 박스 만드는 중'],
@@ -2803,6 +2808,15 @@ function prac(){navDeep();
   V.prepend(pcd);pcd.after(skillCard());pcd.nextSibling.after(quick);
 }
 const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',warn:'돌파 뒤 열흘, 보이는 경고를 모두 고르기',compare:'조건이 다 맞는 쪽 고르기',pivotpick:'A·B·C 선 중 진짜 문턱',stopplace:'수축 바닥·200일선·넉넉히 중',follow:'산 뒤 봉을 보고 출발 판단',sellext:'3주 급등, 일부 팔까 둘까',ma50brk:'수익 중 50일선 이탈',conscount:'바닥 안 흔들림 횟수',tappivot:'차트를 눌러 문턱 높이 찍기',accum:'오른 날 vs 내린 날 거래량',ma:'주가와 50·150·200일선의 위치, 200일선 기울기',stage:'지금이 바닥·오름·꼭대기·내림 중 어디인지',which:'추세 템플릿 7개 중 빠진 것 찾기 (1년 차트)',vcp:'바닥 다질 때 흔들림이 점점 작아졌나',dry:'최근 거래량이 줄었나(말랐나)',act:'산다 · 기다린다 · 쫓지 않는다',stop:'돌파 날 손절선 고르기',size:'계좌 대비 얼마나 살지 계산',ev:'이길 확률과 손익으로 남을지 계산',cut:'손절선에 닿았을 때 어떻게'};
+// 당겨서 새로고침: 맨 위에서 아래로 당겼다 놓으면 가격·추천을 새로 받아 지금 탭을 다시 그림 (탭 첫 화면에서만)
+(()=>{const P=el('div',{class:'ptr','aria-hidden':'true',text:'당겨서 새로고침'});document.body.append(P);let y0=null,dy=0,busy=false;
+  const ok=()=>!busy&&!NAVD&&['today','watch','mine','mkt'].includes(tab)&&(window.scrollY||document.documentElement.scrollTop||0)<=0,set=v=>{P.style.transform=`translate(-50%,${v}px)`};
+  addEventListener('touchstart',e=>{y0=ok()&&e.touches.length===1?e.touches[0].clientY:null;dy=0},{passive:true});
+  addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0||(window.scrollY||0)>0){set(-60);return}P.style.transition='none';set(Math.min(dy*0.45,70)-60+8);const go=dy>130;P.classList.toggle('go',go);P.textContent=go?'놓으면 새로고침':'당겨서 새로고침'},{passive:true});
+  const end=async()=>{if(y0==null)return;const go=dy>130;y0=null;P.style.transition='';if(!go){set(-60);return}
+    busy=true;P.textContent='새로 받는 중…';set(12);try{for(const k in QC)delete QC[k];MKT=null;AGP=null;watch.pt=0;const b=document.querySelector('.tabs [aria-pressed="true"]');if(b)b.click();await new Promise(r=>setTimeout(r,900))}catch(e){}
+    busy=false;P.classList.remove('go');set(-60);setTimeout(()=>{P.textContent='당겨서 새로고침'},250)};
+  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{y0=null;set(-60)},{passive:true})})();
 document.querySelector('.tabs').addEventListener('click',()=>{toTop();requestAnimationFrame(toTop);setTimeout(toTop,250);setTimeout(toTop,700)});$('tToday').addEventListener('click',todayTab);$('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib);$('tPrac').addEventListener('click',prac);$('tMine').addEventListener('click',()=>mine($('view')));$('tWatch').addEventListener('click',()=>watch($('view')));$('tMkt').addEventListener('click',()=>market($('view')));$('tSurge').addEventListener('click',()=>surge($('view')));
 // 옆으로 밀어서 탭 넘기기: 드래그하는 동안 화면이 손가락을 따라오고, 놓으면 넘어가거나 제자리로 돌아온다
 (()=>{const ORDER=['home','prac','mkt','surge','watch','mine','lib'],GO={surge:()=>surge($('view')),home:()=>home(),prac:()=>prac(),mkt:()=>market($('view')),watch:()=>watch($('view')),mine:()=>mine($('view')),lib:()=>lib()};
