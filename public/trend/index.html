@@ -615,12 +615,17 @@ function sessionEnd(){if(S.free){save();const V=$('view');
 
 /* ---- rule flashcard: recall, reveal, rate ---- */
 function flash(V,r){
-  const fresh=!it(r.id);
-  const box=el('div',{class:'card flash'},[el('div',{class:'kicker',text:`${r.cat} · 복습 퀴즈`}),el('div',{class:'q',text:r.q}),
-    el('p',{class:'sub',cx:'m0',text:`힌트: ${r.text.slice(0,18)}… 속으로 먼저 답해보고 눌러요.`}),el('button',{class:'btn ghost',type:'button',text:'답 보기',onclick:reveal})]);
-  V.append(box);
-  function reveal(){box.replaceChildren(el('div',{class:'kicker',text:r.cat}),el('div',{class:'q',text:r.q}),EASY[r.id]?pic(EASY[r.id][0]):null,el('div',{class:'a',text:r.a}),el('div',{class:'rule'},[el('b',{text:'기억할 규칙 · '}),tx(r.text)]),
-    el('div',{class:'rate'},[[0,'다시','조금 뒤에 또'],[1,'애매','며칠 뒤'],[2,'알았다','더 나중에']].map(([g,a,b])=>el('button',{type:'button',onclick:()=>{schedule(r.id,g);S.n++;if(g===2)S.ok++;save();nextStep()}},[tx(a),el('small',{text:b})]))))}
+  // 객관식: 질문에 맞는 규칙을 넷 중에서 고른다. 오답은 같은 묶음의 다른 규칙을 먼저 쓴다
+  const same=RULES.filter(x=>x.id!==r.id&&x.cat===r.cat&&x.text!==r.text),rest=RULES.filter(x=>x.id!==r.id&&x.cat!==r.cat&&x.text!==r.text),mix=a=>a.slice().sort(()=>Math.random()-0.5);
+  const wrong=[...mix(same),...mix(rest)].slice(0,3),sh=mix([r,...wrong]);
+  V.append(el('div',{class:'kicker',text:r.cat+' · 복습 퀴즈'}));
+  const box=el('div',{class:'card'},[el('h2',{text:r.q}),el('p',{class:'look',text:'맞는 것을 골라요.'})]);
+  const o=el('div',{class:'opts one'},sh.map(x=>opt(x.text,null,x.id,e=>{const ok=x.id===r.id;o.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.v===r.id)b.classList.add('right');else if(b===e.currentTarget)b.classList.add('wrong')});
+    schedule(r.id,ok?2:0);S.n++;if(ok)S.ok++;logQ(1,ok?1:0);save();
+    box.append(el('div',{class:'res'},[el('div',{class:'verdict '+(ok?'ok':'bad')},[el('b',{text:ok?'맞았어요':'아쉬워요'})]),EASY[r.id]?pic(EASY[r.id][0]):null,
+      el('div',{class:'fb'},[el('div',{class:'sec'},[el('span',{text:'정답'}),el('span',{text:r.text})]),el('div',{class:'sec'},[el('span',{text:'풀이'}),el('span',{text:r.a})])]),
+      el('button',{class:'btn',type:'button',text:'다음',onclick:nextStep})]))})));
+  box.append(o);V.append(box);
 }
 
 /* ---- review variety: the same rule comes back as a recall card, a fresh chart, or a fill-in ---- */
