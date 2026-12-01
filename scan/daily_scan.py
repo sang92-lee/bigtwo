@@ -384,6 +384,8 @@ try:
         if BRD is not None: BRD['ftd'] = st_ == 'ftd'; BRD['ftd_d'] = fd_ if st_ == 'ftd' else None; BRD['dn'] = st_ == 'down'
     except Exception as e:
         print('ftd failed:', e)
+    try: _AGP = open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json')).read()   # 모델이 실패하면 어제 모델 결과를 그대로 둠
+    except Exception: _AGP = ''
     json.dump(dict(asof=out['asof'], brk=AB[:20], near=AN[:30], ppb=PB[:15], ppn=PN[:15], brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('A-grade', len(AB), len(AN))
 except Exception as e:
@@ -492,6 +494,10 @@ try:
     print('model', MO['asof'], 'ok', MO['ok'], 'bad', MO['bad'], 'picks', len(brk_), 'near', len(near_), 'watch', int(setup_.sum()))
 except Exception as e:
     import traceback; traceback.print_exc(); print('model failed:', e)
+    try:
+        if '"model":1' in globals().get('_AGP', ''):
+            open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w').write(_AGP); print('모델 실패 → 앞선 모델 결과를 그대로 둠')
+    except Exception as e2: print('restore failed', e2)
 
 # 7) 종목별 날짜 기록 (trend/hist.json): 스캔 후보 + 해기 목록(관심·내 주식) 종목의 하루 상태
 HP = os.path.join(HERE, '..', 'public', 'trend', 'hist.json')
