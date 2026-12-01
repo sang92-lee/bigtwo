@@ -448,6 +448,28 @@ try:
         company.attach(fc_, SQ); fc_ = [x for x in fc_ if x['cg'] in 'ABL']          # 1차: 전망 없이
         print('추천 1차', len(fc_), '전망 붙음', fwd_est.attach(fc_)); company.attach(fc_, SQ)   # 2차: 전망 넣고 다시
         for x in fc_: x['zone'] = 'ext' if x['dist'] > 0.05 else 'buy' if x['dist'] > 0 else 'near' if x['dist'] >= -0.03 else 'base'
+        # 사는 자리 여러 가지(연구실 v4/q2: 네 자리 모두 한 번 기대값이 비슷함): spot = rebuy 다시 사기 / pull 눌림 / cheat 미리 들어가는 자리, sp = 넘어야 할 가격
+        try:
+            _A = lambda q: np.asarray(MG[q].values if hasattr(MG[q], 'values') else MG[q], dtype=float)
+            _C, _H, _L, _V, _v5, _pv = _A('C'), _A('H'), _A('Lo'), _A('V'), _A('v50'), _A('piv')
+            for x in fc_:
+                j = ci_[x['s']]; t = k_; c, h, l, v, v5, pv = _C[:, j], _H[:, j], _L[:, j], _V[:, j], _v5[:, j], _pv[:, j]
+                bs = [b for b in range(t-60, t+1) if c[b] > pv[b] and c[b-1] <= pv[b-1] and v[b] >= 1.4*v5[b]]
+                for b in bs[::-1]:                                             # 다시 사기: 돌파 뒤 20일 안에 -7% 손절 → 그 고점을 아직 다시 못 넘음
+                    f = next((d for d in range(b+1, min(b+21, t+1)) if c[d] < c[b]*0.93), None)
+                    if f is None: continue
+                    hh = float(np.nanmax(h[b:f+1]))
+                    if not (c[f+1:t+1] > hh).any() and c[t] >= hh*0.90: x['spot'] = 'rebuy'; x['sp'] = round(hh, 2)
+                    break
+                if x.get('spot'): continue
+                m20 = float(np.nanmean(c[t-19:t+1]))
+                if bs and 3 <= t - bs[-1] <= 30 and c[t] >= pv[bs[-1]]*0.95 and c[t] <= pv[bs[-1]]*1.10 and l[t] <= m20*1.02 and np.nanmean(v[t-2:t+1]) < v5[t]:
+                    x['spot'] = 'pull'; x['sp'] = round(float(h[t]), 2); continue   # 눌림: 돌파 뒤 거래량 줄며 20일선 근처 → 오늘 고가를 넘어 마감하면
+                p10 = float(np.nanmax(h[t-9:t+1])); p30 = float(np.nanmax(h[t-29:t+1]))
+                if 1 - np.nanmin(l[t-9:t+1])/p10 <= 0.10 and np.nanmean(v[t-9:t+1]) < v5[t] and p30*0.90 <= p10 < p30*0.999 and p10*0.97 <= c[t] <= p10:
+                    x['spot'] = 'cheat'; x['sp'] = round(p10, 2)                  # 미리: 베이스 윗부분의 가장 좁은 10일 구간 고점
+            print('자리', {q: sum(x.get('spot') == q for x in fc_) for q in ('rebuy', 'pull', 'cheat')})
+        except Exception as e: print('spot failed:', e)
         focus_ = sorted([x for x in fc_ if x['cg'] in 'ABL'], key=lambda x: ('ABLC'.index(x['cg']), x.get('nl', 0), -x['rs']))
         _seen = set(); focus_ = [x for x in focus_ if not ((kk_ := (tuple(x['eh']), tuple(x['rh']), x.get('ind'))) in _seen or _seen.add(kk_))][:160]   # 같은 회사의 다른 증권(유닛 등) 겹침 빼기
         print('미너비니 추천', [(x['s'], x['cg'], x['zone']) for x in focus_ if x['cg'] == 'A'], '지켜봄', sum(x['cg'] == 'B' for x in focus_), '차트 대장', sum(x['cg'] == 'L' for x in focus_))
