@@ -446,7 +446,30 @@ try:
     # 자리(zone): near 피벗 3% 안 / base 베이스 만드는 중(피벗 3% 넘게 아래) / buy 피벗 위 5% 안(거래량 붙으면 아직 사는 자리) / ext 피벗 위 5% 넘음(쫓지 않고 다음 베이스)
     focus_ = []; brk3_ = []; buy4_ = False
     try:
-        fc_ = [rw(j, 'near') for j in np.where(setup_)[0] if not peg_(j)]
+        # v4 유형: 한 가지 기준 대신 유형을 먼저 가르고 유형마다 다른 기준으로 (company.judge_ty). 기관 선호주·새내기주는 추세 템플릿 밖에서도 후보에 넣음
+        import re as _re, warnings as _w
+        _cyc = _re.compile(r'Oil|Steel|Chemical|Mining|Metal Fab|Precious Metals|Marine|Auto Manu|Auto Parts|Homebuilding|Coal|Aluminum|Paper|Forest|Building (Prod|Mat)|Engineering & Construction', _re.I)
+        _Cf = np.asarray(MG['C'].values if hasattr(MG['C'], 'values') else MG['C'], float); _Vf = np.asarray(MG['V'].values if hasattr(MG['V'], 'values') else MG['V'], float)
+        with _w.catch_warnings(), np.errstate(all='ignore'):
+            _w.simplefilter('ignore')
+            dv_ = np.nan_to_num(np.nanmean((_Cf*_Vf)[k_-49:k_+1], axis=0)); dvr_ = (-dv_).argsort().argsort(); age_ = np.isfinite(_Cf[:k_+1]).sum(0)
+            m50_ = np.nanmean(_Cf[k_-49:k_+1], axis=0); m50p_ = np.nanmean(_Cf[k_-54:k_-4], axis=0); m200_ = np.nanmean(_Cf[k_-199:k_+1], axis=0); m200p_ = np.nanmean(_Cf[k_-220:k_-20], axis=0)
+            hi52_ = np.nanmax(H_[max(0, k_-251):k_+1], axis=0); t10_ = 1 - np.nanmin(L_[k_-10:k_], axis=0)/np.nanmax(H_[k_-10:k_], axis=0)
+        ok_ = np.isfinite(C_) & np.isfinite(PV_) & (PV_ > 0) & np.isfinite(m50_) & (C_ > m50_) & (C_ >= hi52_*0.75)
+        inst_ = (dvr_ < 100) & ok_ & (age_ >= 252) & (C_ > m200_) & (m200_ > m200p_)
+        ipo_ = (age_ >= 45) & (age_ < 252) & ok_
+        ty0_ = lambda j: 'ipo' if 30 <= age_[j] < 252 else 'inst' if dvr_[j] < 100 else 'cyc' if _cyc.search(INDM.get(cols_[j], '') or '') and 'Natural Gas Distribution' not in INDM.get(cols_[j], '') else None
+        pool_ = [j for j in np.where(setup_ | inst_ | ipo_)[0] if not peg_(j)]
+        fc_ = []
+        for j in pool_:
+            x = rw(j, 'near'); t0 = ty0_(j)
+            if t0: x['ty0'] = t0
+            if t0 == 'inst': x['iok'] = bool(inst_[j] or setup_[j]); x['it'] = bool(t10_[j] <= 0.08 and m50_[j] >= m50p_[j])
+            if t0 == 'ipo': x['iok'] = bool(ipo_[j]); x['age'] = int(age_[j])
+            if t0 is None and not setup_[j]: continue
+            if t0 == 'cyc' and not setup_[j]: continue
+            fc_.append(x)
+        print('유형 후보', {q: sum(x.get('ty0') == q for x in fc_) for q in ('inst', 'cyc', 'ipo', None)})
         company.attach(fc_, SQ); fc_ = [x for x in fc_ if x['cg'] in 'ABL']          # 1차: 전망 없이
         print('추천 1차', len(fc_), '전망 붙음', fwd_est.attach(fc_)); company.attach(fc_, SQ)   # 2차: 전망 넣고 다시
         for x in fc_: x['zone'] = 'ext' if x['dist'] > 0.05 else 'buy' if x['dist'] > 0 else 'near' if x['dist'] >= -0.03 else 'base'
@@ -468,6 +491,7 @@ try:
                         hh = float(np.nanmax(h[b:f+1]))
                         if c[t] > hh and not (c[f+1:t] > hh).any(): b4 = '다시 사기'
                         break
+                if not b4 and x.get('ty') == 'inst' and x.get('it') and v[t] >= v5[t] and c[t] > q10 and c[t-1] <= q10 and c[t] <= q10*1.05: b4 = '좁은 구간 돌파(기관 선호주)'
                 if b4: x['v4'] = 1; x['pr'] = [b4]; x['stop'] = round(min(max(float(np.nanmin(l[t-9:t+1]))*0.99, c[t]*0.92), c[t]*0.97), 2); continue
                 for b in bs[::-1]:                                             # 다시 사기: 돌파 뒤 20일 안에 -7% 손절 → 그 고점을 아직 다시 못 넘음
                     f = next((d for d in range(b+1, min(b+21, t+1)) if c[d] < c[b]*0.93), None)
@@ -476,6 +500,7 @@ try:
                     if not (c[f+1:t+1] > hh).any() and c[t] >= hh*0.90: x['spot'] = 'rebuy'; x['sp'] = round(hh, 2)
                     break
                 if x.get('spot'): continue
+                if x.get('ty') == 'inst' and x.get('it') and q10*0.97 <= c[t] <= q10: x['spot'] = 'cheat'; x['sp'] = round(q10, 2); continue
                 m20 = float(np.nanmean(c[t-19:t+1]))
                 if bs and 3 <= t - bs[-1] <= 30 and c[t] >= pv[bs[-1]]*0.95 and c[t] <= pv[bs[-1]]*1.10 and l[t] <= m20*1.02 and np.nanmean(v[t-2:t+1]) < v5[t]:
                     x['spot'] = 'pull'; x['sp'] = round(float(h[t]), 2); continue   # 눌림: 돌파 뒤 거래량 줄며 20일선 근처 → 오늘 고가를 넘어 마감하면
@@ -485,9 +510,9 @@ try:
             print('자리', {q: sum(x.get('spot') == q for x in fc_) for q in ('rebuy', 'pull', 'cheat')})
         except Exception as e: print('spot failed:', e)
         focus_ = sorted([x for x in fc_ if x['cg'] in 'ABL'], key=lambda x: ('ABLC'.index(x['cg']), x.get('nl', 0), -x['rs']))
-        _seen = set(); focus_ = [x for x in focus_ if not ((kk_ := (tuple(x['eh']), tuple(x['rh']), x.get('ind'))) in _seen or _seen.add(kk_))][:160]   # 같은 회사의 다른 증권(유닛 등) 겹침 빼기
+        _seen = set(); focus_ = [x for x in focus_ if not ((kk_ := (tuple(x['eh']), tuple(x['rh']), x.get('ind')) if x['eh'] else (x['s'],)) in _seen or _seen.add(kk_))][:200]   # 같은 회사의 다른 증권(유닛 등) 겹침 빼기
         if buy4_: brk3_ = brk_; brk_ = [x for x in focus_ if x.get('v4')]; print('v4 사는 종목', [(x['s'], x['cg'], x['pr'][0]) for x in brk_], '· v3 신호', [x['s'] for x in brk3_])
-        print('미너비니 추천', [(x['s'], x['cg'], x['zone']) for x in focus_ if x['cg'] == 'A'], '지켜봄', sum(x['cg'] == 'B' for x in focus_), '차트 대장', sum(x['cg'] == 'L' for x in focus_))
+        print('미너비니 추천', [(x['s'], x['cg'], x['zone']) for x in focus_ if x['cg'] == 'A'], '지켜봄', sum(x['cg'] == 'B' for x in focus_), '차트 대장', sum(x['cg'] == 'L' for x in focus_)); print('유형별', {q: (sum(x.get('ty') == q for x in focus_), sum(x.get('ty') == q and x['cg'] == 'A' for x in focus_)) for q in ('lead', 'inst', 'cyc', 'turn', 'ipo')})
     except Exception as e: print('focus failed:', e)
     json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, brk3=brk3_, buy4=buy4_, near=near_[:60], focus=focus_, ppb=[], ppn=[],
                    watch=sorted(cols_[j] for j in np.where(setup_)[0]), brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
