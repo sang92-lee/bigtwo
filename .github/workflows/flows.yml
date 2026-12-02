@@ -1,0 +1,37 @@
+name: flow-make
+# 물길 만들기 (매일 아침, 해기 2026-12-03 "물길 만들자 매일"): 정해 둔 블로그(scan/flow_sources.json)의 새 글을 읽고
+# 서로 다른 곳 둘 이상이 겹치는 이야기를 물길 지도에 넣고(flow_make.py, Claude Max 구독), 새 회사 숫자를 받고(flows_px.py),
+# 새로 넣은 물길·갈래의 물 높이를 정한다(flow_judge.py). 한 곳만 말한 이야기는 후보(flows_cand.json)로 쌓아 둔다.
+on:
+  schedule:
+    # 매일 한국 아침 7:17 (평일 스캔 6:37 뒤, 정각 피함). 주말에도 돈다(블로그는 주말에도 씀)
+    - cron: "17 22 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # 스캔과 같은 판으로 고정 (pandas 3은 .values가 읽기 전용이라 다르게 돎)
+      - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
+      - name: 물길 만들기 · 새 회사 숫자 · 물 높이
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
+          python scan/flow_make.py || echo "물길 만들기 실패 (flows_make_run.json 확인)"
+          python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
+          python scan/flow_judge.py || echo "물 높이 실패 (flows_run.json 확인)"
+      # 스캔이나 맥 작업이 같은 파일을 먼저 올렸으면 rebase_fix.py가 합쳐서 올림
+      - name: commit
+        run: |
+          git config user.name "trend-scan-bot"
+          git config user.email "trend-scan-bot@users.noreply.github.com"
+          git add public/trend/flows.json public/trend/flows_make_run.json public/trend/flows_seen.json public/trend/flows_cand.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json
+          git diff --cached --quiet || (git commit -m "물길 만들기 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))

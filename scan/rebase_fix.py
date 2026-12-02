@@ -1,5 +1,6 @@
 # 스캔·판단 결과를 올릴 때, 다른 곳(맥 아침 작업·해기 요청 때의 Claude)이 같은 파일을 먼저 올려서 git pull --rebase가 부딪히면 푼다.
-# - public/trend/flows.json: 먼저 올라간 지도(물길·갈래를 고쳤을 수 있음)를 받고, 오늘 물 높이 결정만 다시 얹음 (flow_judge.py --reapply)
+# - public/trend/flows.json: 먼저 올라간 지도(물길·갈래를 고쳤을 수 있음)를 받고, 이번 실행이 넣은 물길·갈래(flow_make.py --reapply)와 물 높이(flow_judge.py --reapply)만 다시 얹음
+# - flows_lvlog.json·flows_cand.json(목록)은 두 쪽을 합치고, flows_seen.json(블로그별 읽은 글)도 합침
 # - public/trend/claude.json: 두 쪽 판단을 합침 (같은 종목이 같은 칸에 있으면 t가 나중인 것, log는 합침)
 # - 그 밖의 파일(스캔 결과): 이번 실행 것을 씀
 # 쓰는 법: git pull --rebase || python scan/rebase_fix.py
@@ -29,11 +30,28 @@ def merge_cj(a, b):
 
 U = [p for p in git('diff', '--name-only', '--diff-filter=U').stdout.split() if p]
 if not U: print('rebase_fix: 부딪힌 파일이 없음 (다른 이유로 실패)'); git('rebase', '--abort'); sys.exit(1)
+U.sort(key=lambda p: p.endswith('public/trend/flows.json'))   # 지도는 맨 끝에: 다시 얹을 때 읽는 결과 파일들이 먼저 정리돼 있어야 함
 for p in U:
     if p.endswith('public/trend/flows.json'):
         git('checkout', '--ours', p)   # 리베이스 중 --ours = 먼저 올라간 쪽
-        r = subprocess.run([sys.executable, os.path.join(HERE, 'flow_judge.py'), '--reapply'])
-        print('rebase_fix: flows.json ← 먼저 올라간 지도 + 오늘 물 높이', r.returncode)
+        for sc in ('flow_make.py', 'flow_judge.py'):   # 이번 실행 결과 파일이 있을 때만 얹힘 (없으면 그냥 넘어감)
+            r = subprocess.run([sys.executable, os.path.join(HERE, sc), '--reapply'])
+            print('rebase_fix: flows.json ←', sc, '다시 얹기', r.returncode)
+    elif p.endswith('public/trend/flows_lvlog.json') or p.endswith('public/trend/flows_cand.json'):
+        try:
+            a = json.loads(git('show', ':2:' + p).stdout or '[]'); b = json.loads(git('show', ':3:' + p).stdout or '[]')
+            seen, out = set(), []
+            for e in a + b:
+                k = json.dumps(e, sort_keys=True, ensure_ascii=False)
+                if k not in seen: seen.add(k); out.append(e)
+            json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('rebase_fix:', p, '두 쪽 합침')
+        except Exception as e: print('rebase_fix:', p, '합치기 실패 → 이번 것', e); git('checkout', '--theirs', p)
+    elif p.endswith('public/trend/flows_seen.json'):
+        try:
+            a = json.loads(git('show', ':2:' + p).stdout or '{}'); b = json.loads(git('show', ':3:' + p).stdout or '{}')
+            for k, v in b.items(): a[k] = list(dict.fromkeys((a.get(k) or []) + v))[-200:]
+            json.dump(a, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('rebase_fix: flows_seen.json 합침')
+        except Exception as e: print('rebase_fix: flows_seen 합치기 실패 → 이번 것', e); git('checkout', '--theirs', p)
     elif p.endswith('public/trend/claude.json'):
         try:
             a = json.loads(git('show', ':2:' + p).stdout); b = json.loads(git('show', ':3:' + p).stdout)
