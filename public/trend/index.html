@@ -1683,7 +1683,7 @@ async function engStep(E,D,who){if(!D||!MKV0||E.asof>=D.asof)return false;const 
 const CLK='tt-cl',loadCl=()=>{try{return JSON.parse(localStorage.getItem(CLK)||'null')}catch(e){return null}},saveCl=e=>{try{localStorage.setItem(CLK,JSON.stringify(e))}catch(_){}syncPush()};
 let CJP=null;const loadCJ=()=>CJP||(CJP=fetch('claude.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null));
 // 판단은 그 신호 다음 장이 열리기 전(미국 밤 11:30, 한국 아침 9시)에 적힌 것만 쓴다 — 결과를 보고 고르지 않게
-function clIn(J,s,sd){const y=J&&J.yes&&J.yes[s];if(!y||!sd)return null;const[a,b,c]=sd.split('-').map(Number),nx=new Date(Date.UTC(a,b-1,c+1)).toISOString().slice(0,10);return new Date(y.t)<new Date(nx+(isKR(s)?'T09:00:00+09:00':'T23:30:00+09:00'))?y:null}
+function clIn(J,s,sd){const y=J&&J.yes&&J.yes[s],n=J&&J.no&&J.no[s];if(!y||!sd||(n&&n.t>y.t))return null;const[a,b,c]=sd.split('-').map(Number),nx=new Date(Date.UTC(a,b-1,c+1)).toISOString().slice(0,10);return new Date(y.t)<new Date(nx+(isKR(s)?'T09:00:00+09:00':'T23:30:00+09:00'))?y:null}
 async function clPick(D,hv,did){const J=await loadCJ();if(!J)return[];const FP=await loadFlowPx(),P=[],seen=new Set(hv),miss=[];
   for(const x of D.brk||[]){if(seen.has(x.s)||!mmOK(x))continue;const y=clIn(J,x.s,D.asof);if(y){seen.add(x.s);P.push({s:x.s,nm:y.nm,px:x.px,stop:x.stop,k:x.co!=null?(x.g==='A'?1:0.66):sepaK(sepaG(x,'brk')),why:'물길 '+y.fl})}else if(!(J.no&&J.no[x.s]))miss.push(x.s)}
   const T=(FP&&FP.t)||{};for(const s in T){const t=T[s],sd=isKR(s)?FP.kr:FP.us;if(seen.has(s)||t.sp!=='오늘 돌파'||!t.stop||!sd||sd<D.asof)continue;const y=clIn(J,s,sd);if(y){seen.add(s);P.push({s,nm:y.nm,px:t.px,stop:t.stop,k:0.66,why:'물길 '+y.fl+' · 피벗 돌파'})}}
