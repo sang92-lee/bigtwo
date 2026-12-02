@@ -27,7 +27,23 @@ for s in syms:
     px = float(c.iloc[-1]); r1m = float(px/c.iloc[-22]-1); r3m = float(px/c.iloc[-64]-1); off = float(px/h.tail(252).max()-1)
     a50 = bool(px > c.tail(50).mean()); a200 = bool(px > c.tail(200).mean())
     st = 'ride' if (a50 and a200 and r1m > 0 and acc >= dis) else 'turn' if (a50 and r1m > 0) else 'out' if (not a50 and r1m < 0) else 'wait'
-    T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, acc=acc, dis=dis, st=st)
+    # 사는 자리(간이): 추세 조건(150·200일선 위, 정배열, 200일선 한 달 오름, 1년 저가 +30%, 고가 -25% 안) + 30일 고점(피벗)을 거래량 1.4배로 넘음
+    sp = None
+    try:
+        cv, hv, lv, vv = c.values, h.values, x['Low'].values, v.values; t = len(cv)-1
+        m50, m150, m200 = cv[-50:].mean(), cv[-150:].mean(), cv[-200:].mean(); m200p = cv[-221:-21].mean()
+        tt = px > m150 and px > m200 and m150 > m200 and m200 > m200p and m50 > m150 and px > m50 and px >= lv[-252:].min()*1.3 and px >= hv[-252:].max()*0.75
+        piv = lambda b: hv[b-30:b].max(); v50b = lambda b: vv[b-50:b].mean(); tight = lambda b: 1 - lv[b-10:b].min()/hv[b-10:b].max()
+        if tt:
+            if cv[t] > piv(t) and cv[t-1] <= piv(t-1) and vv[t] >= 1.4*v50b(t) and tight(t) <= 0.12 and cv[t] <= piv(t)*1.05: sp = '오늘 돌파'
+            else:
+                for b in (t-1, t-2, t-3):
+                    if cv[b] > piv(b) and cv[b-1] <= piv(b-1) and vv[b] >= 1.4*v50b(b) and tight(b) <= 0.12:
+                        if piv(b) < cv[t] <= piv(b)*1.05 and cv[b:t+1].min() > piv(b): sp = '돌파 뒤 5% 안'
+                        break
+            if sp is None and tight(t+1) <= 0.12 and 0 <= piv(t+1)/cv[t]-1 <= 0.03: sp = '피벗 코앞'
+    except Exception: pass
+    T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, acc=acc, dis=dis, st=st, **({'sp': sp} if sp else {}))
     last[s] = str(x.index[-1].date())
 def agg(names):
     xs = [T[TK[c]['s']] for c in names if c in TK and TK[c]['s'] in T]
