@@ -2,7 +2,9 @@ name: trend-scan
 # 추세 감별사 매일 스캔: 평일 미국 장 마감 뒤(한국 아침 7시쯤, 8시 알림 전에 끝나게) 필수 6개 통과 종목을 새로 뽑는다
 on:
   schedule:
-    - cron: "0 22 * * 1-5"
+    # 정각은 GitHub 예약이 몰려 2~12시간씩 밀림(12/1 실행은 12시간 늦음) → 정각을 피하고 예비로 한 번 더. 바뀐 게 없으면 두 번째는 커밋하지 않음
+    - cron: "37 21 * * 1-5"
+    - cron: "37 23 * * 1-5"
   workflow_dispatch: {}
 permissions:
   contents: write
