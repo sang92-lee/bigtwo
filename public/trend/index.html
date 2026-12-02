@@ -1820,7 +1820,7 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
   // 날마다 모으기: 미너비니가 한 것, 내가 한 것(매매·다르게 한 결정·체크한 오늘 순서·먼저 맞히기), 수익률
   const day=new Map(),D=k=>{if(!day.has(k))day.set(k,{eng:[],me:[],cl:[]});return day.get(k)};let H=[];
   if(E){const e0=E.start.my||(E.hist[0]||[])[1]||1,m0=E.start.my||(E.hist[0]||[])[2]||1,cm={};
-    if(C&&C.hist.length){const cb=clBase(C,C.hist[0][1]);C.hist.forEach((y,i)=>{cm[y[0]]=i?y[1]/cb-1:0})}
+    if(C&&C.hist.length){const cb=clBase(C,C.hist[0][1]);C.hist.forEach((y,i)=>{cm[y[0]]=i||C.hist.length===1?y[1]/cb-1:0})}   // 기록이 하루뿐이면 그날 값(겨루기 카드와 같게)
     H=E.hist.map((x,i)=>({d:x[3]||x[0],a:x[0],e:i?x[1]/e0-1:0,m:i?x[2]/m0-1:0,c:cm[x[0]]}));   // 시작한 날은 0% (첫 기록은 그날 여러 번 덮어써져서 값이 흔들렸음)
     H.forEach(x=>{D(x.d).r=x});E.tl.forEach(([a,acts,ld])=>{D(ld||a).eng.push(...acts.map(t=>t.replace(/엔진/g,'미너비니')))});if(C)C.tl.forEach(([a,acts,ld])=>{D(ld||a).cl.push(...acts)})}
   const tr=(s,t)=>`${nmBig(s)} ${t[2]}주 ${t[1]} · ${mnyOf({s},t[3])}${t[4]?' · '+t[4]:''}`;
