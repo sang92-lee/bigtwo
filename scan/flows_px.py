@@ -90,7 +90,7 @@ try:
                 if h['s'] == x['s'] and h['d'] == AG['asof'] and 'prof' not in h: h['prof'] = prof(x, m)
             continue
         HITS.append(dict(s=x['s'], d=AG['asof'], px=x['px'], stop=x.get('stop'), g=x.get('cg') or x.get('g'), why=(x.get('pr') or [''])[0], fl=m.get('fl'), br=m.get('br'), on=bool(m.get('on')), prof=prof(x, m)))
-    HITS = HITS[-400:]
+    HITS = HITS[-5000:]   # 배우려고 쌓는 기록이라 지우지 않는다 (1건 0.4KB, 5000건 = 약 2MB)
     json.dump(HITS, open(HP, 'w'), ensure_ascii=False, separators=(',', ':'))
     need = sorted({h['s'] for h in HITS} - set(D))
     if need:
