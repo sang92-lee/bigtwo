@@ -14,9 +14,28 @@ for mk in ('us', 'kr'):
     if not ss: continue
     try: dd = yf.download(ss, period='2y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
     except Exception as e: print('download fail', mk, e); continue
+    # 장이 아직 안 끝난 날의 막대(장중 가격)는 뺀다 — 손으로 돌리는 때가 장중이어도 종가만 쓰게
+    import datetime as _dt
+    from zoneinfo import ZoneInfo as _Z
+    _tz, _cl = (_Z('America/New_York'), (16, 15)) if mk == 'us' else (_Z('Asia/Seoul'), (15, 45))
+    _now = _dt.datetime.now(_tz); _open = _now.weekday() < 5 and (_now.hour, _now.minute) < _cl
     for s in ss:
-        try: D[s] = dd[s].dropna(subset=['Close'])
+        try:
+            x = dd[s].dropna(subset=['Close'])
+            if _open and len(x) and x.index[-1].date() >= _now.date(): x = x.iloc[:-1]
+            D[s] = x
         except Exception: pass
+# 한국 시장 날씨: 미너비니는 시장이 하락 추세(지수가 200일선 아래)면 새로 사지 않는다. 미국 날씨로 한국 종목을 사지 않게 따로 잰다
+KRM = None
+try:
+    ix = yf.download(['^KS11', '^KQ11'], period='2y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
+    def ist(c):
+        c = c.dropna(); px = float(c.iloc[-1]); m50 = float(c.tail(50).mean()); m200 = float(c.tail(200).mean()); m200p = float(c.iloc[-221:-21].mean())
+        return dict(px=round(px, 1), a50=bool(px > m50), a200=bool(px > m200), up200=bool(m200 > m200p), off=round((px/float(c.tail(252).max())-1)*100, 1), d=str(c.index[-1].date()))
+    ks, kq = ist(ix['^KS11']['Close']), ist(ix['^KQ11']['Close'])
+    tone = 'bad' if ((not ks['a200'] and not kq['a200']) or (not ks['a200'] and not ks['up200'])) else 'ok' if (ks['a50'] and ks['a200'] and ks['up200']) else 'meh'
+    KRM = dict(ks=ks, kq=kq, tone=tone)
+except Exception as e: print('krmk fail', e)
 T = {}; last = {}
 for s in syms:
     x = D.get(s)
@@ -112,6 +131,6 @@ try:
             if h.get('stop') and lo <= h['stop']: h['hit'] = 1   # 손절선에 닿은 적 있음
 except Exception as e: print('hits fail', e)
 us = [last[v['s']] for v in TK.values() if v['m'] == 'us' and v['s'] in last]; kr = [last[v['s']] for v in TK.values() if v['m'] == 'kr' and v['s'] in last]
-out = dict(us=max(us) if us else None, kr=max(kr) if kr else None, t=T, f=FL, hits=HITS)
+out = dict(us=max(us) if us else None, kr=max(kr) if kr else None, t=T, f=FL, hits=HITS, krmk=KRM)
 json.dump(out, open(os.path.join(OUT, 'flows_px.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('flows_px', len(T), '/', len(syms), 'us', out['us'], 'kr', out['kr'], {k: (v['all'] or {}).get('ride') for k, v in FL.items()})
