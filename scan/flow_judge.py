@@ -33,7 +33,7 @@ def md(d):
     except Exception: return d or ''
 
 
-def apply(F, ch, d, sm):
+def apply(F, ch, d, sm, add=False):
     """결정(ch: {'id' 또는 'id|갈래': [pw, tr, pwn]})을 flows.json에 얹는다. 없는 물길·갈래는 무시. 바뀐 개수를 돌려줌"""
     n = 0
     for f in F.get('flows', []):
@@ -45,6 +45,7 @@ def apply(F, ch, d, sm):
             o['pw'], o['tr'] = pw, tr
             if pwn: o['pwn'] = pwn
     F['asof'] = NOW.date().isoformat()
+    if add: F.setdefault('lv', {})['add'] = dict(t=NOW.isoformat(), n=n, sum=sm); return n   # 같은 종가에 새로 넣은 물길·갈래만 채운 때: 아침 판단 기록은 그대로
     F['lv'] = dict(d=d, t=NOW.isoformat(), n=n, sum=sm)
     F['pwnote'] = ('물 높이는 Claude가 매일 아침 그날 숫자로 다시 정해요. 그 물길 종목들의 한 달·석 달 수익, 50·200일선 위에 있는지, '
                    f'큰 거래량으로 오른 날과 내린 날을 봐요 ({md(d)} 종가).')
@@ -55,7 +56,7 @@ if '--reapply' in sys.argv:
     # 커밋 직전 충돌 때: 다른 곳에서 고친 flows.json(이미 작업 폴더에 있음) 위에 오늘 결정만 다시 얹는다
     R = rd(P_RUN, {}); F = rd(P_FL)
     if not (R.get('ok') and R.get('ch') and F): print('reapply: 얹을 결정 없음'); sys.exit(0)
-    print('reapply', apply(F, {k: tuple(v) for k, v in R['ch'].items()}, R.get('d'), R.get('sum', ''))); wr(P_FL, F); sys.exit(0)
+    print('reapply', apply(F, {k: tuple(v) for k, v in R['ch'].items()}, R.get('d'), R.get('sum', ''), add=bool(R.get('add')))); wr(P_FL, F); sys.exit(0)
 
 TOKEN = os.environ.get('CLAUDE_CODE_OAUTH_TOKEN', '').strip()
 LOCAL = os.environ.get('JUDGE_LOCAL') == '1'
@@ -63,8 +64,8 @@ if not (TOKEN or LOCAL): print('flow_judge: 토큰 없음 → 건너뜀'); statu
 F = rd(P_FL); PX = rd(os.path.join(OUT, 'flows_px.json'), {}) or {}
 if not F or not PX.get('t'): print('flow_judge: 자료 없음'); status(False, 'skip', 'flows.json 또는 flows_px.json 없음'); sys.exit(0)
 D = f"{PX.get('us')}/{PX.get('kr')}"   # 이번 숫자가 어느 종가인지 (미국/한국)
-if (F.get('lv') or {}).get('d') == D and os.environ.get('FLOW_FORCE') != '1':
-    print('flow_judge: 이 종가로 이미 봄', D); status(True, 'skip', f'{D} 종가로 이미 봤어요', d=D); sys.exit(0)
+# 같은 종가로 이미 봤으면, 그 뒤 새로 넣은 물길·갈래(물 높이 0, 숫자 있음)만 채운다 (FLOW_FORCE=1이면 전부 다시)
+ADD = (F.get('lv') or {}).get('d') == D and os.environ.get('FLOW_FORCE') != '1'
 
 # 1) 물길·갈래마다 숫자 묶기 (flows_px.json의 종목 숫자를 지도에 걸린 회사로 모음)
 TK = F.get('tk', {}); T = PX['t']
@@ -85,10 +86,13 @@ def line(key, name, o, s):
 rows, keys = [], {}
 for f in F['flows']:
     s = stats(f.get('big', []) + [c for b in f.get('br', []) for c in b.get('cos', [])])
+    if s and ADD and int(f.get('pw') or 0) > 0: s = None
     if s: rows.append(line(f['id'], f"{f.get('k')} · {f.get('flow')}", f, s)); keys[f['id']] = f
     for b in f.get('br', []):
         s = stats(b.get('cos', []))
+        if s and ADD and int(b.get('pw') or 0) > 0: s = None
         if s: k = f['id'] + '|' + b['n']; rows.append(line(k, f"{f.get('k')} › {b['n']}", b, s)); keys[k] = b
+if not rows and ADD: print('flow_judge: 이 종가로 이미 봄', D); status(True, 'skip', f'{D} 종가로 이미 봤어요', d=D); sys.exit(0)
 if not rows: print('flow_judge: 숫자 있는 물길 없음'); status(False, 'skip', '숫자 있는 물길 없음', d=D); sys.exit(0)
 
 # 시장 바탕 (물 높이는 시장보다 센가로 봄)
@@ -156,8 +160,11 @@ for k, v in (R.get('lv') or {}).items():
 if not ch: status(False, 'cli', '쓸 수 있는 답이 없음', d=D); print('flow_judge: 쓸 답 없음', text[-400:]); sys.exit(0)
 sm = re.sub(r'\s+', ' ', str(R.get('sum') or ''))[:160]
 before = {k: (int(o.get('pw') or 0), o.get('tr')) for k, o in keys.items()}
-n = apply(F, ch, D, sm); wr(P_FL, F)
-status(True, 'Claude Code·Max 구독', f'물길·갈래 {len(ch)}곳 봄, {n}곳 바뀜', n=n, d=D, ch=ch, sm=sm)
+n = apply(F, ch, D, sm, add=ADD); wr(P_FL, F)
+status(True, 'Claude Code·Max 구독', ('새로 넣은 ' if ADD else '') + f'물길·갈래 {len(ch)}곳 봄, {n}곳 바뀜', n=n, d=D, ch=ch, sm=sm)
+if ADD:
+    try: R0 = rd(P_RUN, {}); R0['add'] = True; wr(P_RUN, R0)
+    except Exception: pass
 LG = rd(P_LOG, []) or []
 LG.append(dict(d=D, t=NOW.isoformat(), sum=sm, lv={k: [v[0], v[1]] for k, v in ch.items()}))
 wr(P_LOG, LG[-400:])
