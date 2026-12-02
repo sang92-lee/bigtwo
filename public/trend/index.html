@@ -1761,7 +1761,8 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   if(await engStep(E,D)){}
   const ev=await engValue(E),h=E.hist;let mv=myTotal(R);const mOk=full&&mv>0;if(!mOk)mv=(h.at(-1)||[])[2]||E.start.my;if(!h.length||h.at(-1)[0]!==E.asof)h.push([E.asof,ev,mv,today()]);else if(mOk)h[h.length-1]=[E.asof,ev,mv,h.at(-1)[3]||today()];else h[h.length-1][1]=ev;saveEng(E);
   let C=loadCl(),J=null,cv=null;try{J=await loadCJ()}catch(e){}
-  if(J&&!C&&E.asof){C={start:{d:today(),asof:E.asof},cash:mv>0?mv:ev,loan:0,pos:[],asof:'',hist:[],tl:[]}}
+  if(C&&J&&J.cash&&C.start.base!==J.cash)C=null;   // 시작 금액(claude.json cash)을 바꾸면 그 금액으로 다시 시작
+  if(J&&!C&&E.asof){const c0=J.cash||(mv>0?mv:ev);C={start:{d:today(),asof:E.asof,base:J.cash||null},cash:c0,loan:0,pos:[],asof:'',hist:[],tl:[]}}
   if(C){try{await engStep(C,D,clPick)}catch(e){console.error(e)}cv=await engValue(C);if(!C.hist.length||C.hist.at(-1)[0]!==C.asof)C.hist.push([C.asof,cv,today()]);else C.hist[C.hist.length-1][1]=cv;saveCl(C)}
   const e0=h[0][1],m0=E.start.my||h[0][2],er=ev/e0-1,mr=mv/m0-1,dp=(mr-er)*100;let sr=null;try{sr=spRet(await quote('SPY'),h[0][0],E.asof)}catch(e){}
   const kv=el('div',{class:'kv'},[['미너비니',pct(er),er],['나',pct(mr),mr],sr!=null?['S&P500',pct(sr),sr]:['차이',`${dp>=0?'+':''}${dp.toFixed(1)}%p`],C?['Claude',pct(cv/C.hist[0][1]-1),cv/C.hist[0][1]-1]:['겨룬 날',`${h.length}일`]].map(([k,v,c])=>el('div',{},[el('span',{text:k}),el('b',{class:c!=null?(c>=0?'pos':'neg'):'',text:v})])));
