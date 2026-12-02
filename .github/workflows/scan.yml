@@ -25,5 +25,5 @@ jobs:
         run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
-          git add public/trend/scan.json public/trend/scan_hist.json public/trend/mkt.json public/trend/fund2.json public/trend/hist.json public/trend/surge.json public/trend/names_ko.json public/trend/ind.json public/trend/agrade.json public/trend/codes_nv.json public/trend/bowl_log.json public/trend/flows_px.json scan/universe.txt
+          git add public/trend/scan.json public/trend/scan_hist.json public/trend/mkt.json public/trend/fund2.json public/trend/hist.json public/trend/surge.json public/trend/names_ko.json public/trend/ind.json public/trend/agrade.json public/trend/codes_nv.json public/trend/bowl_log.json public/trend/flows_px.json public/trend/flows_hits.json scan/universe.txt
           git diff --cached --quiet || (git commit -m "추세 감별사: 매일 스캔 $(date -u +%Y-%m-%d)" && git pull --rebase && git push)

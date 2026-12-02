@@ -54,7 +54,50 @@ FL = {}
 for f in F['flows']:
     names = list(dict.fromkeys(list(f.get('big', [])) + [c for b in f['br'] for c in b['cos']]))
     FL[f['id']] = dict(all=agg(names), br={b['n']: agg(b['cos']) for b in f['br']})
+# 물길 + 미너비니: 엔진이 낸 사는 신호(agrade.json brk)를 날마다 적어 두고, 물길에 있던 것과 없던 것의 그 뒤 수익을 견준다 (flows_hits.json에 쌓임)
+HITS = []
+try:
+    HP = os.path.join(OUT, 'flows_hits.json')
+    try: HITS = json.load(open(HP))
+    except Exception: HITS = []
+    AG = json.load(open(os.path.join(OUT, 'agrade.json')))
+    ok = lambda x: x.get('st') in ('new', 'run') and (x.get('pw') or 0) >= 2 and x.get('tr') != 'down'
+    FM = {}
+    for f in F['flows']:
+        def put(c, b):
+            k = TK.get(c)
+            if not k or k['m'] != 'us': return
+            on = (ok(b) or (not (b.get('pw') or 0) > 0 and ok(f))) if b else ok(f)
+            o = FM.get(k['s'])
+            if not o or (on and not o['on']): FM[k['s']] = dict(fl=f['k'], br=b['n'] if b else None, on=bool(on))
+        for b in f['br']:
+            for c in b['cos']: put(c, b)
+        for c in f.get('big', []): put(c, None)
+    have = {(h['s'], h['d']) for h in HITS}
+    for x in (AG.get('brk') or []) if AG.get('model') else []:
+        if (x['s'], AG['asof']) in have: continue
+        m = FM.get(x['s'], {})
+        HITS.append(dict(s=x['s'], d=AG['asof'], px=x['px'], stop=x.get('stop'), g=x.get('cg') or x.get('g'), why=(x.get('pr') or [''])[0], fl=m.get('fl'), br=m.get('br'), on=bool(m.get('on'))))
+    HITS = HITS[-400:]
+    json.dump(HITS, open(HP, 'w'), ensure_ascii=False, separators=(',', ':'))
+    need = sorted({h['s'] for h in HITS} - set(D))
+    if need:
+        try:
+            dd = yf.download(need, period='1y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
+            for s in need:
+                try: D[s] = (dd[s] if len(need) > 1 else dd).dropna(subset=['Close'])
+                except Exception: pass
+        except Exception as e: print('hits download fail', e)
+    for h in HITS:
+        x = D.get(h['s']); h['now'] = None; h['ret'] = None
+        if x is None or not len(x): continue
+        ld = str(x.index[-1].date())
+        if ld > h['d']:   # 신호 다음 날부터의 수익만 (같은 날이면 아직 결과 없음)
+            h['now'] = round(float(x['Close'].iloc[-1]), 2); h['ret'] = round((h['now']/h['px']-1)*100, 1); h['asof'] = ld
+            lo = float(x['Low'][x.index > h['d']].min())
+            if h.get('stop') and lo <= h['stop']: h['hit'] = 1   # 손절선에 닿은 적 있음
+except Exception as e: print('hits fail', e)
 us = [last[v['s']] for v in TK.values() if v['m'] == 'us' and v['s'] in last]; kr = [last[v['s']] for v in TK.values() if v['m'] == 'kr' and v['s'] in last]
-out = dict(us=max(us) if us else None, kr=max(kr) if kr else None, t=T, f=FL)
+out = dict(us=max(us) if us else None, kr=max(kr) if kr else None, t=T, f=FL, hits=HITS)
 json.dump(out, open(os.path.join(OUT, 'flows_px.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('flows_px', len(T), '/', len(syms), 'us', out['us'], 'kr', out['kr'], {k: (v['all'] or {}).get('ride') for k, v in FL.items()})
