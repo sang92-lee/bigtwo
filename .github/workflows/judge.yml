@@ -18,12 +18,13 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JUDGE_PROBE: "1"
         run: |
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
-          pip install --quiet anthropic && python scan/claude_judge.py
+          pip install --quiet anthropic && python scan/claude_judge.py || echo "판단 실패 (claude_run.json 확인)"
       - name: commit
         run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
-          git add public/trend/claude.json
+          git add public/trend/claude.json public/trend/claude_run.json
           git diff --cached --quiet || (git commit -m "Claude 판단 (손으로 돌림) $(date -u +%Y-%m-%d)" && git pull --rebase && git push)

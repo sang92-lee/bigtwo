@@ -4,10 +4,16 @@
 # - 지난 판단은 고치지 않는다(이미 yes/no에 있는 종목은 묻지 않음). 연습용 가상 계좌. 실제 주문 없음.
 import json, os, re, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'public', 'trend')
+def status(ok, how, msg, n=0):
+    # 이번 실행이 어떻게 끝났나 (앱·아침 예약·Claude가 확인용). 토큰·키 값은 절대 안 적음
+    try:
+        json.dump(dict(t=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).replace(microsecond=0).isoformat(), ok=bool(ok), how=how, n=n, msg=str(msg)[:300]),
+                  open(os.path.join(OUT, 'claude_run.json'), 'w'), ensure_ascii=False)
+    except Exception as e: print('status fail', e)
 KEY = os.environ.get('ANTHROPIC_API_KEY', '').strip()
 TOKEN = os.environ.get('CLAUDE_CODE_OAUTH_TOKEN', '').strip()   # Max 구독 토큰 (claude setup-token) — 있으면 이걸 먼저 씀 (추가 비용 없음)
 LOCAL = os.environ.get('JUDGE_LOCAL') == '1'                      # 맥에서 시험할 때: 이 맥에 로그인된 Claude Code로
-if not (KEY or TOKEN or LOCAL): print('claude_judge: 토큰·키 없음 → 건너뜀'); sys.exit(0)
+if not (KEY or TOKEN or LOCAL): print('claude_judge: 토큰·키 없음 → 건너뜀'); status(False, 'none', '토큰·키 없음'); sys.exit(0)
 
 MODEL = 'claude-opus-5-5'
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -37,7 +43,8 @@ for x in (AG.get('brk') or []) if AG.get('model') else []:
     cand.append(dict(s=x['s'], src='엔진 사는 신호', px=x.get('px'), stop=x.get('stop'), rs=x.get('rs'), grade=x.get('g'), eps=x.get('eps'), rev=x.get('rev'),
                      why=', '.join(x.get('pr') or [])[:120], ind=x.get('ind') or '', flow=where.get(x['s'])))
 # Claude 계좌는 모델과 같은 그물(SEPA 신호) 안에서만 고른다 (2026-12-03 해기: 그물은 같게, 고르기만 비교). 물길 종목만 따로 판단하지 않음
-if not cand: print('claude_judge: 새로 판단할 종목 없음'); sys.exit(0)
+PROBE = os.environ.get('JUDGE_PROBE') == '1'   # 판단할 게 없어도 토큰이 되는지 짧게 확인 (손으로 돌릴 때)
+if not cand and not PROBE: print('claude_judge: 새로 판단할 종목 없음'); status(True, 'skip', '새로 판단할 종목 없음'); sys.exit(0)
 
 # 2) 물길 지도 요약 (Claude가 읽고 정리한 산업 흐름)
 def fsum():
@@ -83,14 +90,16 @@ def via_cli():
     import subprocess, tempfile, shutil
     exe = shutil.which('claude') or os.path.expanduser('~/.local/bin/claude')
     env = {k: v for k, v in os.environ.items() if k != 'ANTHROPIC_API_KEY'}   # 키가 있으면 토큰보다 먼저 쓰여서 뺌
-    r = subprocess.run([exe, '-p', '--model', MODEL, '--output-format', 'json', '--system-prompt', SYSTEM, '--allowedTools', 'WebSearch',
-                        '--permission-mode', 'dontAsk', '--no-session-persistence'], input=USER, capture_output=True, text=True, timeout=1200, cwd=tempfile.mkdtemp(), env=env)
-    if r.returncode != 0: print('claude CLI 실패', r.returncode, (r.stderr or r.stdout)[-600:]); sys.exit(0)
+    try:
+        r = subprocess.run([exe, '-p', '--model', MODEL, '--output-format', 'json', '--system-prompt', SYSTEM, '--allowedTools', 'WebSearch',
+                            '--permission-mode', 'dontAsk', '--no-session-persistence'], input=USER, capture_output=True, text=True, timeout=1200, cwd=tempfile.mkdtemp(), env=env)
+    except Exception as e: print('claude CLI 못 돌림', repr(e)[:300]); status(False, 'cli', '못 돌림: ' + repr(e)[:280]); sys.exit(0)
+    if r.returncode != 0: m = (r.stderr or r.stdout)[-600:]; print('claude CLI 실패', r.returncode, m); status(False, 'cli', f'실패 {r.returncode}: ' + m[-280:]); sys.exit(0)
     o = json.loads(r.stdout); u = o.get('usage') or {}
     use['in'] = (u.get('input_tokens') or 0) + (u.get('cache_read_input_tokens') or 0) + (u.get('cache_creation_input_tokens') or 0); use['out'] = u.get('output_tokens') or 0
     try: use['search'] = (u.get('server_tool_use') or {}).get('web_search_requests') or 0
     except Exception: pass
-    if o.get('is_error'): print('claude CLI 오류', str(o.get('result'))[:400]); sys.exit(0)
+    if o.get('is_error'): print('claude CLI 오류', str(o.get('result'))[:400]); status(False, 'cli', '오류: ' + str(o.get('result'))[:280]); sys.exit(0)
     return o.get('result') or ''
 def via_api():
     import anthropic
@@ -109,13 +118,17 @@ def via_api():
         msgs = [{'role': 'user', 'content': USER}, {'role': 'assistant', 'content': msg.content}]
     if msg.stop_reason == 'refusal': print('거절됨', msg.stop_details); sys.exit(0)
     return '\n'.join(b.text for b in msg.content if b.type == 'text')
+if not cand:
+    if not (TOKEN or LOCAL): status(True, 'skip', '새로 판단할 종목 없음 (확인은 토큰 있을 때만)'); sys.exit(0)
+    SYSTEM, USER = '짧게 답한다.', '연결 확인이에요. "연결됨"이라고만 답해 주세요.'
+    out = via_cli(); print('probe:', out[:80]); status(True, 'cli', '연결 확인: ' + out[:80]); sys.exit(0)
 if TOKEN or LOCAL: HOW = 'Claude Code·Max 구독'; text = via_cli()
 else: HOW = 'API'; text = via_api()
 print('claude_judge:', HOW, 'usage', use)
 m = re.findall(r'```json\s*(\{.*?\})\s*```', text, re.S) or re.findall(r'(\{\s*"items".*\})', text, re.S)
-if not m: print('JSON 못 찾음:', text[-800:]); sys.exit(0)
+if not m: print('JSON 못 찾음:', text[-800:]); status(False, HOW, 'JSON 못 찾음'); sys.exit(0)
 try: R = json.loads(m[-1])
-except Exception as e: print('JSON 파싱 실패', e); sys.exit(0)
+except Exception as e: print('JSON 파싱 실패', e); status(False, HOW, 'JSON 파싱 실패'); sys.exit(0)
 
 # 3) 확인 뒤 덧붙이기 (물어본 종목만, 글자 수 제한)
 ok = {c['s'] for c in cand}; now = datetime.datetime.now(KST).replace(microsecond=0).isoformat()
@@ -134,3 +147,4 @@ CJ['asof'] = now[:10]
 CJ.setdefault('log', []).append(dict(d=now[:10], t=f"{HOW} 판단 ({MODEL}): 산다 {ny} · 안 산다 {nn} · {cl(R.get('summary'), 120)}", use=use, usd=round(cost, 3)))
 json.dump(CJ, open(os.path.join(OUT, 'claude.json'), 'w'), ensure_ascii=False, indent=2)
 print(f'claude_judge: 산다 {ny} · 안 산다 {nn} · 약 ${cost:.2f}')
+status(True, HOW, f'산다 {ny} · 안 산다 {nn}', n=len(cand))
