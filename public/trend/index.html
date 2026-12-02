@@ -1768,10 +1768,11 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const ev=await engValue(E),h=E.hist;let mv=myTotal(R);const mOk=full&&mv>0;if(!mOk)mv=(h.at(-1)||[])[2]||E.start.my;if(!h.length||h.at(-1)[0]!==E.asof)h.push([E.asof,ev,mv,today()]);else if(mOk)h[h.length-1]=[E.asof,ev,mv,h.at(-1)[3]||today()];else h[h.length-1][1]=ev;saveEng(E);
   let C=loadCl(),J=null,cv=null;try{J=await loadCJ()}catch(e){}
   if(C&&J&&J.cash&&C.start.base!==J.cash)C=null;   // 시작 금액(claude.json cash)을 바꾸면 그 금액으로 다시 시작
-  if(J&&!C&&E.asof){const c0=J.cash||(mv>0?mv:ev);C={start:{d:today(),asof:E.asof,base:J.cash||null},cash:c0,loan:0,pos:[],asof:'',hist:[],tl:[]}}
-  let cW=0;if(C){cW=clWait(C,D,J);if(!cW){try{await engStep(C,D,clPick)}catch(e){console.error(e)}}cv=await engValue(C);if(C.asof){if(!C.hist.length||C.hist.at(-1)[0]!==C.asof)C.hist.push([C.asof,cv,today()]);else C.hist[C.hist.length-1][1]=cv}saveCl(C)}
+  if(J&&!C&&E.asof){const c0=J.cash||(mv>0?mv:ev);C={start:{d:today(),asof:E.asof,base:J.cash||null,c0},cash:c0,loan:0,pos:[],asof:'',hist:[],tl:[]}}
+  let cW=0;if(C){cW=clWait(C,D,J);if(!cW){try{await engStep(C,D,clPick)}catch(e){console.error(e)}}cv=await engValue(C);if(C.asof){if(!C.hist.length||C.hist.at(-1)[0]!==C.asof)C.hist.push([C.asof,cv,today()]);else C.hist[C.hist.length-1][1]=cv}
+    if(C.hist.length&&C.start.e==null){const d0=C.hist[0][0],hb=E.hist.find(x=>x[0]===d0);C.start.e=await valAt(E,d0);C.start.m=hb?hb[2]:mv}saveCl(C)}
   const e0=h[0][1],m0=E.start.my||h[0][2],er=ev/e0-1,mr=mv/m0-1,dp=(mr-er)*100;let sr=null;try{sr=spRet(await quote('SPY'),h[0][0],E.asof)}catch(e){}
-  const kv=el('div',{class:'kv'},[['미너비니',pct(er),er],['나',pct(mr),mr],sr!=null?['S&P500',pct(sr),sr]:['차이',`${dp>=0?'+':''}${dp.toFixed(1)}%p`],C?['Claude',pct(C.hist.length?cv/C.hist[0][1]-1:0),C.hist.length?cv/C.hist[0][1]-1:0]:['겨룬 날',`${h.length}일`]].map(([k,v,c])=>el('div',{},[el('span',{text:k}),el('b',{class:c!=null?(c>=0?'pos':'neg'):'',text:v})])));
+  const kv=el('div',{class:'kv'},[['미너비니',pct(er),er],['나',pct(mr),mr],sr!=null?['S&P500',pct(sr),sr]:['차이',`${dp>=0?'+':''}${dp.toFixed(1)}%p`],C?['Claude',pct(cv/clBase(C,cv)-1),cv/clBase(C,cv)-1]:['겨룬 날',`${h.length}일`]].map(([k,v,c])=>el('div',{},[el('span',{text:k}),el('b',{class:c!=null?(c>=0?'pos':'neg'):'',text:v})])));
   const fxx=fxNow(),last=E.tl.at(-1);
   const rows=[el('div',{class:'cmd'},[el('span',{},[tx('미너비니 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(e0)}`})]),el('b',{text:won(ev)})]),
     el('div',{class:'cmd'},[el('span',{},[tx('내 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(m0)}`})]),el('b',{text:won(mv)})])];
@@ -1785,9 +1786,13 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'매일 일지 보기':'매일 일지 · 오늘 한 줄 쓰기'),onclick:()=>journal()});
   const cD=cP?clDets(C,cv,J,posOf):[];
   return grp(T,null,`${md(E.start.d)}부터 ${h.length}일째 · 같은 돈을 미너비니 규칙대로 매일 운용${C?' · Claude는 '+md(C.start.d)+'부터':''}`,[el('div',{class:'mm'},[kv,...rows]),today_,jb,det,...cD])}
+// Claude 계좌 시작 금액(고정): 정해 둔 금액(2억) → 처음 돈 → 첫 기록
+const clBase=(C,cv)=>C.start.base||C.start.c0||(C.hist[0]||[])[1]||cv;
+// 그날 종가로 계좌 값 (같은 날 견주기 기준값)
+async function valAt(A,d){const fx=fxNow();let v=A.cash-(A.loan||0);for(const p of A.pos){let px=p.last||p.cost;try{const q=await quote(p.s);let i=-1;for(let k=0;k<q.T.length;k++)if(new Date(q.T[k]*1000).toISOString().slice(0,10)<=d)i=k;if(i>=0)px=q.bars[i][3]}catch(e){}v+=p.qty*px*(isKR(p.s)?1:fx)}return v}
 // Claude: 미너비니·나와 같은 틀 — 금액 줄(같은 날부터 견주기는 작은 글씨로), 한 것, 들고 있는 것, 판단(왜·틀렸다면)
-function clParts(C,cv,J,E,ev,mv,won,cW){const c0=C.hist.length?C.hist[0][1]:cv,b=(C.hist.length&&E.hist.find(x=>x[0]>=C.hist[0][0]))||E.hist.at(-1),last=C.tl.at(-1);
-  const row=el('div',{class:'cmd'},[el('span',{},[tx('Claude 금액'),el('small',{text:`${md(C.start.d)} 시작 ${won(c0)}`}),el('small',{text:`같은 날부터 · Claude ${pct(cv/c0-1)} · 미너비니 ${pct(ev/b[1]-1)} · 나 ${pct(mv/b[2]-1)}`})]),el('b',{text:won(cv)})]);
+function clParts(C,cv,J,E,ev,mv,won,cW){const c0=clBase(C,cv),b=(C.hist.length&&E.hist.find(x=>x[0]>=C.hist[0][0]))||E.hist.at(-1),e0=C.start.e||b[1],m0=C.start.m||b[2],last=C.tl.at(-1);
+  const row=el('div',{class:'cmd'},[el('span',{},[tx('Claude 금액'),el('small',{text:`${md(C.start.d)} 시작 ${won(c0)}`}),el('small',{text:`같은 날부터 · Claude ${pct(cv/c0-1)} · 미너비니 ${pct(ev/e0-1)} · 나 ${pct(mv/m0-1)}`})]),el('b',{text:won(cv)})]);
   const sec=cW?el('div',{class:'dsec'},[el('b',{text:'Claude가 오늘 신호를 판단하는 중'}),el('p',{class:'t15',text:`· 새 신호 ${cW}개를 아직 판단 안 했어요. 미국 장이 열리기 전(밤 11:30)까지 판단이 올라오면 그때 사요`})])
     :last?el('div',{class:'dsec'},[el('b',{text:`${md(last[2]||last[0])} Claude가 한 것 (${md(last[0])} 종가 기준)`}),...last[1].slice(0,6).map(t=>el('p',{class:'t15',text:'· '+t}))]):null;
   return{row,sec}}
