@@ -1675,7 +1675,7 @@ async function engStep(E,D,who){if(!D||!MKV0||E.asof>=D.asof)return false;const 
     const capU=eqU*(v.expMax!=null?v.expMax:1);let invU=E.pos.reduce((a,p)=>a+p.qty*(p.last||p.cost)*k(p.s),0)/fx,nb=0,skip=0;
     for(const x of P){if(E.pos.length>=mx)break;if(nb>=2){skip++;continue}const u=k(x.s)/fx,r0=(x.px-x.stop)*u;if(!(r0>0))continue;
       let n=Math.min(Math.floor(eqU*(v.rk!=null?v.rk:0.025)*x.k/r0),Math.floor(eqU*0.25/(x.px*u)),Math.floor(E.cash/(x.px*k(x.s))),Math.floor((capU-invU)/(x.px*u)));if(n<1){if(capU-invU<x.px*u)skip++;continue}nb++;invU+=n*x.px*u;
-      E.cash-=n*x.px*k(x.s);E.pos.push({s:x.s,nm:x.nm,cost:x.px,qty:n,stop:x.stop,log:[[d,null,x.stop,'처음 손절선']],trades:[[d,'매수',n,x.px,who?'Claude':'미너비니']],cur:isKR(x.s)?'KRW':'USD',date:d});did.push(`${x.nm||nmBig(x.s)} ${n}주 샀어요 · ${x.why} · 손절 ${mnyOf({s:x.s,cur:isKR(x.s)?'KRW':'USD'},x.stop)}`)}
+      E.cash-=n*x.px*k(x.s);E.pos.push({s:x.s,nm:x.nm,cost:x.px,qty:n,stop:x.stop,log:[[d,null,x.stop,'처음 손절선']],trades:[[d,'매수',n,x.px,who?'Claude':'미너비니']],cur:isKR(x.s)?'KRW':'USD',date:d});did.push(`${(isKR(x.s)&&x.nm)||nmBig(x.s)} ${n}주 샀어요 · ${x.why} · 손절 ${mnyOf({s:x.s,cur:isKR(x.s)?'KRW':'USD'},x.stop)}`)}
     if(skip)did.push(`살 자리 ${skip}개는 넘겼어요 · 하루 2종목, 주식 비중 ${Math.round((v.expMax!=null?v.expMax:1)*100)}%까지만`)}
   else if((D.brk||[]).some(mmOK))did.push('조정장이라 새로 안 샀어요');
   E.tl.push([d,did.length?did:['할 일 없음 · 들고 가요'],today()]);E.tl=E.tl.slice(-60);E.asof=d;return true}
@@ -1769,28 +1769,29 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const fxx=fxNow(),last=E.tl.at(-1);
   const rows=[el('div',{class:'cmd'},[el('span',{},[tx('미너비니 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(e0)}`})]),el('b',{text:won(ev)})]),
     el('div',{class:'cmd'},[el('span',{},[tx('내 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(m0)}`})]),el('b',{text:won(mv)})])];
-  const today_=last?el('div',{class:'dlist'},[el('div',{class:'dsec'},[el('b',{text:`${md(last[2]||last[0])} 미너비니가 한 것 (${md(last[0])} 종가 기준)`}),...last[1].slice(0,6).map(t=>el('p',{class:'t15',text:'· '+t.replace(/엔진/g,'미너비니')})),last[1].length>6?el('p',{class:'sub',text:`외 ${last[1].length-6}개 · 매일 일지에서 다 봐요`}):null])]):null;
-  const posOf=(A,av)=>A.pos.slice().sort((a,b)=>((b.last||b.cost)/b.cost)-((a.last||a.cost)/a.cost)).map(p=>{const px=p.last||p.cost,kx=isKR(p.s)?1:fxx,v=p.qty*px*kx,g=px/p.cost-1,pnl=p.qty*(px-p.cost)*kx,ev=av;return el('div',{class:'cmd'},[el('span',{},[tx(p.nm||nmBig(p.s)),el('small',{text:`수익 ${pnl>=0?'+':''}${won(pnl)} · ${p.qty}주 · 비중 ${ev>0?(v/ev*100).toFixed(0)+'%':'-'}`}),el('small',{text:`산 값 ${mnyOf(p,p.cost)} → 지금 ${mnyOf(p,px)}`}),el('small',{text:`손절 ${p.stop?mnyOf(p,p.stop):'없음'}`})]),el('b',{class:g>0?'pos':g<0?'neg':'',text:pct(g)})])}),posL=posOf(E,ev);
+  const cP=C?clParts(C,cv,J,E,ev,mv,won):null;if(cP)rows.push(cP.row);
+  const today_=last||cP&&cP.sec?el('div',{class:'dlist'},[last?el('div',{class:'dsec'},[el('b',{text:`${md(last[2]||last[0])} 미너비니가 한 것 (${md(last[0])} 종가 기준)`}),...last[1].slice(0,6).map(t=>el('p',{class:'t15',text:'· '+t.replace(/엔진/g,'미너비니')})),last[1].length>6?el('p',{class:'sub',text:`외 ${last[1].length-6}개 · 매일 일지에서 다 봐요`}):null]):null,cP?cP.sec:null]):null;
+  const posOf=(A,av)=>A.pos.slice().sort((a,b)=>((b.last||b.cost)/b.cost)-((a.last||a.cost)/a.cost)).map(p=>{const px=p.last||p.cost,kx=isKR(p.s)?1:fxx,v=p.qty*px*kx,g=px/p.cost-1,pnl=p.qty*(px-p.cost)*kx,ev=av;return el('div',{class:'cmd'},[el('span',{},[tx((isKR(p.s)&&p.nm)||nmBig(p.s)),el('small',{text:`수익 ${pnl>=0?'+':''}${won(pnl)} · ${p.qty}주 · 비중 ${ev>0?(v/ev*100).toFixed(0)+'%':'-'}`}),el('small',{text:`산 값 ${mnyOf(p,p.cost)} → 지금 ${mnyOf(p,px)}`}),el('small',{text:`손절 ${p.stop?mnyOf(p,p.stop):'없음'}`})]),el('b',{class:g>0?'pos':g<0?'neg':'',text:pct(g)})])}),posL=posOf(E,ev);
   const cashP=ev>0?((E.cash-(E.loan||0))/ev*100).toFixed(0)+'%':'';
   const det=el('details',{class:'addbox more'},[el('summary',{text:`미너비니가 들고 있는 것 ${E.pos.length}종목 · 현금 ${cashP}`}),el('div',{class:'mm',cx:'mt8'},posL.length?posL:[el('div',{class:'sub',text:'종목 없음 · 전부 현금'})]),
     E.tl.length?el('div',{class:'dlist',cx:'mt8'},E.tl.slice(-8).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',text:'· '+t}))]))):null,
     el('button',{type:'button',class:'linkbtn',text:'처음부터 다시 시작 (돈을 넣거나 뺐을 때)',onclick:e=>{const t=e.currentTarget;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='한 번 더 누르면 미너비니 계좌를 지우고 다시 시작해요';return}localStorage.removeItem(ENK);syncPush();todayTab()}})]);
   const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'매일 일지 보기':'매일 일지 · 오늘 한 줄 쓰기'),onclick:()=>journal()});
-  const cl=C?clBox(C,cv,J,E,ev,mv,posOf,won):null;
-  return grp(T,null,`${md(E.start.d)}부터 ${h.length}일째 · 같은 돈을 미너비니 규칙대로 매일 운용${C?' · Claude는 '+md(C.start.d)+'부터':''}`,[el('div',{class:'mm'},[kv,...rows]),today_,cl,jb,det])}
-// Claude 칸: 같은 날부터 세 계좌 견주기 + 오늘 한 것 + 들고 있는 것 + 판단(왜·틀렸다면)
-function clBox(C,cv,J,E,ev,mv,posOf,won){const c0=C.hist[0][1],cr=cv/c0-1,b=E.hist.find(x=>x[0]>=C.hist[0][0])||E.hist.at(-1),er=ev/b[1]-1,mr=mv/b[2]-1,last=C.tl.at(-1);
-  const kv=el('div',{class:'kv',cx:'vs3'},[['Claude',cr],['미너비니',er],['나',mr]].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{class:v>=0?'pos':'neg',text:pct(v)})])));
-  const cf={'높음':0,'중간':1,'낮음':2},yes=Object.entries(J&&J.yes||{}).sort((a,b)=>a[1].t<b[1].t?1:a[1].t>b[1].t?-1:(cf[a[1].conf]??3)-(cf[b[1].conf]??3)),no=Object.entries(J&&J.no||{});
-  const jl=el('div',{class:'dlist',cx:'mt8'},[...yes.map(([s,y])=>el('div',{class:'dsec'},[el('b',{text:`${y.nm||nmBig(s)} · 산다 · ${y.fl}`}),el('p',{class:'t15',text:y.why}),el('p',{class:'sub',text:`틀렸다면: ${y.wrong} · ${md(y.t.slice(0,10))} 판단 · 확신 ${y.conf}`})])),
-    no.length?el('div',{class:'dsec'},[el('b',{text:'안 산다'}),...no.map(([s,y])=>el('p',{class:'t15',text:`· ${y.nm||nmBig(s)}: ${y.why}`}))]):null]);
-  const det=el('details',{class:'addbox more'},[el('summary',{text:`Claude가 들고 있는 것 ${C.pos.length}종목 · 현금 ${cv>0?Math.round(C.cash/cv*100)+'%':''}`}),el('div',{class:'mm',cx:'mt8'},C.pos.length?posOf(C,cv):[el('div',{class:'sub',text:'종목 없음 · 전부 현금. 산다고 한 종목이 사는 자리에 오면 사요'})]),
+  const cD=cP?clDets(C,cv,J,posOf):[];
+  return grp(T,null,`${md(E.start.d)}부터 ${h.length}일째 · 같은 돈을 미너비니 규칙대로 매일 운용${C?' · Claude는 '+md(C.start.d)+'부터':''}`,[el('div',{class:'mm'},[kv,...rows]),today_,jb,det,...cD])}
+// Claude: 미너비니·나와 같은 틀 — 금액 줄(같은 날부터 견주기는 작은 글씨로), 한 것, 들고 있는 것, 판단(왜·틀렸다면)
+function clParts(C,cv,J,E,ev,mv,won){const c0=C.hist[0][1],b=E.hist.find(x=>x[0]>=C.hist[0][0])||E.hist.at(-1),last=C.tl.at(-1);
+  const row=el('div',{class:'cmd'},[el('span',{},[tx('Claude 금액'),el('small',{text:`${md(C.start.d)} 시작 ${won(c0)}`}),el('small',{text:`같은 날부터 · Claude ${pct(cv/c0-1)} · 미너비니 ${pct(ev/b[1]-1)} · 나 ${pct(mv/b[2]-1)}`})]),el('b',{text:won(cv)})]);
+  const sec=last?el('div',{class:'dsec'},[el('b',{text:`${md(last[2]||last[0])} Claude가 한 것 (${md(last[0])} 종가 기준)`}),...last[1].slice(0,6).map(t=>el('p',{class:'t15',text:'· '+t}))]):null;
+  return{row,sec}}
+function clDets(C,cv,J,posOf){const cf={'높음':0,'중간':1,'낮음':2},yes=Object.entries(J&&J.yes||{}).sort((a,b)=>a[1].t<b[1].t?1:a[1].t>b[1].t?-1:(cf[a[1].conf]??3)-(cf[b[1].conf]??3)),no=Object.entries(J&&J.no||{});
+  const hold=el('details',{class:'addbox more'},[el('summary',{text:`Claude가 들고 있는 것 ${C.pos.length}종목 · 현금 ${cv>0?Math.round(C.cash/cv*100)+'%':''}`}),el('div',{class:'mm',cx:'mt8'},C.pos.length?posOf(C,cv):[el('div',{class:'sub',text:'종목 없음 · 전부 현금'})]),
     C.tl.length?el('div',{class:'dlist',cx:'mt8'},C.tl.slice(-8).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',text:'· '+t}))]))):null]);
-  const jd=el('details',{class:'addbox more'},[el('summary',{text:`Claude 판단 · 산다 ${yes.length} · 안 산다 ${no.length}`}),jl]);
-  return el('div',{class:'card',cx:'st8'},[el('b',{text:`Claude 계좌 · ${md(C.start.d)}부터 같은 날로 견주기`}),kv,
-    el('div',{class:'cmd'},[el('span',{},[tx('Claude 금액'),el('small',{text:`${md(C.start.d)} 시작 ${won(c0)}`})]),el('b',{text:won(cv)})]),
-    last?el('div',{class:'dsec'},[el('b',{text:`${md(last[0])} 종가 기준 Claude가 한 것`}),...last[1].slice(0,5).map(t=>el('p',{class:'t15',text:'· '+t}))]):null,
-    el('p',{class:'sub',cx:'m0',text:'돈·손절·크기·파는 법은 미너비니와 똑같고, 무엇을 살지만 Claude가 물길로 골라요. 판단은 다음 장이 열리기 전에 적은 것만 써요.'}),jd,det])}
+  const jd=el('details',{class:'addbox more'},[el('summary',{text:`Claude 판단 · 산다 ${yes.length} · 안 산다 ${no.length}`}),el('div',{class:'dlist',cx:'mt8'},[
+    el('div',{class:'dsec'},[el('p',{class:'sub',text:'돈·손절·크기·파는 법은 미너비니와 똑같고, 무엇을 살지만 Claude가 물길로 골라요. 판단은 다음 장이 열리기 전에 적은 것만 써요.'})]),
+    ...yes.map(([s,y])=>el('div',{class:'dsec'},[el('b',{text:`${y.nm||nmBig(s)} · 산다 · ${y.fl}`}),el('p',{class:'t15',text:y.why}),el('p',{class:'sub',text:`틀렸다면: ${y.wrong} · ${md(y.t.slice(0,10))} 판단 · 확신 ${y.conf}`})])),
+    no.length?el('div',{class:'dsec'},[el('b',{text:'안 산다'}),...no.map(([s,y])=>el('p',{class:'t15',text:`· ${y.nm||nmBig(s)}: ${y.why}`}))]):null])]);
+  return[hold,jd]}
 const GSK='tt-guess',loadGuess=()=>{try{return JSON.parse(localStorage.getItem(GSK)||'{}')}catch(e){return{}}},saveGuess=g=>{try{localStorage.setItem(GSK,JSON.stringify(g))}catch(e){}syncPush();pushDone()};
 // 저녁 9시 공부 알림(안드로이드 앱): 오늘 먼저 맞히기·일지·수련을 했는지 앱에 넘겨준다
 function pushDone(){try{const N=window.TrendNative;if(!N||!N.setDone)return;const T=today(),H=loadMine().filter(h=>+h.qty>0),g=loadGuess()[T]||{};let sk=false;try{sk=!!localStorage.getItem('tt-gskip-'+T)}catch(e){}
