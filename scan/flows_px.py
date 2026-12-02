@@ -43,7 +43,9 @@ for s in syms:
                         break
             if sp is None and tight(t+1) <= 0.12 and 0 <= piv(t+1)/cv[t]-1 <= 0.03: sp = '피벗 코앞'
     except Exception: pass
-    T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, acc=acc, dis=dis, st=st, **({'sp': sp} if sp else {}))
+    # 손절(스캔과 같은 식): 10일 저점 아래 1%, 단 산 값의 -8%보다 깊지 않고 -3%보다 얕지 않게 — Claude 계좌가 물길 종목(한국 포함)을 살 때 씀
+    stp = round(min(max(float(x['Low'].tail(10).min())*0.99, px*0.92), px*0.97), 2) if sp else None
+    T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, acc=acc, dis=dis, st=st, **({'sp': sp, 'stop': stp} if sp else {}))
     last[s] = str(x.index[-1].date())
 def agg(names):
     xs = [T[TK[c]['s']] for c in names if c in TK and TK[c]['s'] in T]
