@@ -1,0 +1,29 @@
+name: claude-judge
+# Claude 판단만 따로 (스캔은 안 함): 이미 올라간 스캔·물길 자료로 새 신호를 판단해 claude.json에 덧붙인다. 손으로만 돌림.
+# 장중에 전체 스캔을 돌리면 장중 가격이 섞이므로, 판단만 다시 할 때는 이걸 쓴다.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Claude 판단 (Max 토큰 또는 API 키가 있을 때만)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
+          pip install --quiet anthropic && python scan/claude_judge.py
+      - name: commit
+        run: |
+          git config user.name "trend-scan-bot"
+          git config user.email "trend-scan-bot@users.noreply.github.com"
+          git add public/trend/claude.json
+          git diff --cached --quiet || (git commit -m "Claude 판단 (손으로 돌림) $(date -u +%Y-%m-%d)" && git pull --rebase && git push)
