@@ -1,12 +1,13 @@
 # Claude 계좌 판단 (GitHub Actions에서 매일 스캔 바로 뒤): 새 엔진 신호와 물길 종목을 Claude API(웹 검색)로 판단해 public/trend/claude.json에 덧붙인다.
-# - 키는 GitHub Secrets의 ANTHROPIC_API_KEY (해기가 직접 넣음). 없으면 아무것도 안 하고 끝냄.
+# - 먼저 GitHub Secrets의 CLAUDE_CODE_OAUTH_TOKEN(Max 구독, 추가 비용 없음), 없으면 ANTHROPIC_API_KEY(API 크레딧). 둘 다 없으면 끝냄. 해기가 직접 넣음.
 # - 판단 시각 t는 지금 시각(KST). 앱은 그 신호 다음 장이 열리기 전에 적힌 판단만 쓴다.
 # - 지난 판단은 고치지 않는다(이미 yes/no에 있는 종목은 묻지 않음). 연습용 가상 계좌. 실제 주문 없음.
 import json, os, re, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'public', 'trend')
 KEY = os.environ.get('ANTHROPIC_API_KEY', '').strip()
-if not KEY: print('claude_judge: ANTHROPIC_API_KEY 없음 → 건너뜀'); sys.exit(0)
-import anthropic
+TOKEN = os.environ.get('CLAUDE_CODE_OAUTH_TOKEN', '').strip()   # Max 구독 토큰 (claude setup-token) — 있으면 이걸 먼저 씀 (추가 비용 없음)
+LOCAL = os.environ.get('JUDGE_LOCAL') == '1'                      # 맥에서 시험할 때: 이 맥에 로그인된 Claude Code로
+if not (KEY or TOKEN or LOCAL): print('claude_judge: 토큰·키 없음 → 건너뜀'); sys.exit(0)
 
 MODEL = 'claude-opus-5-5'
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -73,24 +74,41 @@ USER = f"""오늘(한국 {datetime.datetime.now(KST):%Y-%m-%d %H:%M}) 판단할 
 [지금까지 산다고 한 종목] {', '.join(f"{v.get('nm',k)}({v.get('fl','')})" for k, v in CJ.get('yes', {}).items())}
 종목마다 yes/no를 판단해 주세요."""
 
-client = anthropic.Anthropic(api_key=KEY)
-tools = [{'type': 'web_search_20260209', 'name': 'web_search', 'max_uses': 12}]
-msgs = [{'role': 'user', 'content': USER}]
-use = {'in': 0, 'out': 0, 'search': 0}
-msg = None
-for _ in range(5):
-    with client.beta.messages.stream(model=MODEL, max_tokens=32000, system=SYSTEM, messages=msgs, tools=tools,
-                                     output_config={'effort': 'high'}, betas=['server-side-fallback-2026-07-01'],
-                                     extra_body={'fallbacks': 'default'}) as st:
-        msg = st.get_final_message()
-    u = msg.usage; use['in'] += (u.input_tokens or 0) + (getattr(u, 'cache_read_input_tokens', 0) or 0); use['out'] += u.output_tokens or 0
-    try: use['search'] += (u.server_tool_use.web_search_requests or 0)
+use = {'in': 0, 'out': 0, 'search': 0}; HOW = ''
+def via_cli():
+    # Claude Code(구독)로: 웹 검색만 허락하고 나머지 도구는 막음(파일·명령 못 건드림). 빈 폴더에서 돌려 저장소 설정을 안 읽게
+    import subprocess, tempfile, shutil
+    exe = shutil.which('claude') or os.path.expanduser('~/.local/bin/claude')
+    env = {k: v for k, v in os.environ.items() if k != 'ANTHROPIC_API_KEY'}   # 키가 있으면 토큰보다 먼저 쓰여서 뺌
+    r = subprocess.run([exe, '-p', '--model', MODEL, '--output-format', 'json', '--system-prompt', SYSTEM, '--allowedTools', 'WebSearch',
+                        '--permission-mode', 'dontAsk', '--no-session-persistence'], input=USER, capture_output=True, text=True, timeout=1200, cwd=tempfile.mkdtemp(), env=env)
+    if r.returncode != 0: print('claude CLI 실패', r.returncode, (r.stderr or r.stdout)[-600:]); sys.exit(0)
+    o = json.loads(r.stdout); u = o.get('usage') or {}
+    use['in'] = (u.get('input_tokens') or 0) + (u.get('cache_read_input_tokens') or 0) + (u.get('cache_creation_input_tokens') or 0); use['out'] = u.get('output_tokens') or 0
+    try: use['search'] = (u.get('server_tool_use') or {}).get('web_search_requests') or 0
     except Exception: pass
-    if msg.stop_reason != 'pause_turn': break
-    msgs = [{'role': 'user', 'content': USER}, {'role': 'assistant', 'content': msg.content}]
-print('claude_judge: stop', msg.stop_reason, 'usage', use)
-if msg.stop_reason == 'refusal': print('거절됨', msg.stop_details); sys.exit(0)
-text = '\n'.join(b.text for b in msg.content if b.type == 'text')
+    if o.get('is_error'): print('claude CLI 오류', str(o.get('result'))[:400]); sys.exit(0)
+    return o.get('result') or ''
+def via_api():
+    import anthropic
+    client = anthropic.Anthropic(api_key=KEY)
+    tools = [{'type': 'web_search_20260209', 'name': 'web_search', 'max_uses': 12}]
+    msgs = [{'role': 'user', 'content': USER}]; msg = None
+    for _ in range(5):
+        with client.beta.messages.stream(model=MODEL, max_tokens=32000, system=SYSTEM, messages=msgs, tools=tools,
+                                         output_config={'effort': 'high'}, betas=['server-side-fallback-2026-07-01'],
+                                         extra_body={'fallbacks': 'default'}) as st:
+            msg = st.get_final_message()
+        u = msg.usage; use['in'] += (u.input_tokens or 0) + (getattr(u, 'cache_read_input_tokens', 0) or 0); use['out'] += u.output_tokens or 0
+        try: use['search'] += (u.server_tool_use.web_search_requests or 0)
+        except Exception: pass
+        if msg.stop_reason != 'pause_turn': break
+        msgs = [{'role': 'user', 'content': USER}, {'role': 'assistant', 'content': msg.content}]
+    if msg.stop_reason == 'refusal': print('거절됨', msg.stop_details); sys.exit(0)
+    return '\n'.join(b.text for b in msg.content if b.type == 'text')
+if TOKEN or LOCAL: HOW = 'Claude Code·Max 구독'; text = via_cli()
+else: HOW = 'API'; text = via_api()
+print('claude_judge:', HOW, 'usage', use)
 m = re.findall(r'```json\s*(\{.*?\})\s*```', text, re.S) or re.findall(r'(\{\s*"items".*\})', text, re.S)
 if not m: print('JSON 못 찾음:', text[-800:]); sys.exit(0)
 try: R = json.loads(m[-1])
@@ -104,12 +122,12 @@ for it in R.get('items', []):
     s = str(it.get('s', '')).strip()
     if s not in ok or s in done: continue
     if it.get('v') == 'yes':
-        CJ.setdefault('yes', {})[s] = dict(nm=cl(it.get('nm'), 20) or s, t=now, fl=cl(it.get('fl'), 30), conf=it.get('conf') if it.get('conf') in ('높음', '중간', '낮음') else '낮음', why=cl(it.get('why'), 160), wrong=cl(it.get('wrong'), 160), by='api'); ny += 1
+        CJ.setdefault('yes', {})[s] = dict(nm=cl(it.get('nm'), 20) or s, t=now, fl=cl(it.get('fl'), 30), conf=it.get('conf') if it.get('conf') in ('높음', '중간', '낮음') else '낮음', why=cl(it.get('why'), 160), wrong=cl(it.get('wrong'), 160), by='cli' if HOW.startswith('Claude Code') else 'api'); ny += 1
     else:
-        CJ.setdefault('no', {})[s] = dict(nm=cl(it.get('nm'), 20) or s, t=now, why=cl(it.get('why'), 160), by='api'); nn += 1
+        CJ.setdefault('no', {})[s] = dict(nm=cl(it.get('nm'), 20) or s, t=now, why=cl(it.get('why'), 160), by='cli' if HOW.startswith('Claude Code') else 'api'); nn += 1
     done.add(s)
-cost = use['in'] / 1e6 * 4 + use['out'] / 1e6 * 20 + use['search'] * 0.01
+cost = 0.0 if HOW.startswith('Claude Code') else use['in'] / 1e6 * 4 + use['out'] / 1e6 * 20 + use['search'] * 0.01   # 구독이면 추가 비용 없음 (검색 값은 대략)
 CJ['asof'] = now[:10]
-CJ.setdefault('log', []).append(dict(d=now[:10], t=f"API 판단 ({MODEL}): 산다 {ny} · 안 산다 {nn} · {cl(R.get('summary'), 120)}", use=use, usd=round(cost, 3)))
+CJ.setdefault('log', []).append(dict(d=now[:10], t=f"{HOW} 판단 ({MODEL}): 산다 {ny} · 안 산다 {nn} · {cl(R.get('summary'), 120)}", use=use, usd=round(cost, 3)))
 json.dump(CJ, open(os.path.join(OUT, 'claude.json'), 'w'), ensure_ascii=False, indent=2)
 print(f'claude_judge: 산다 {ny} · 안 산다 {nn} · 약 ${cost:.2f}')

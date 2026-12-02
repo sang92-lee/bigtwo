@@ -21,10 +21,13 @@ jobs:
       - run: python scan/daily_scan.py
       - name: 물길 종목 가격·수급
         run: python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
-      - name: Claude 판단 (API, 키가 있을 때만)
+      - name: Claude 판단 (Max 토큰 또는 API 키가 있을 때만)
         env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: pip install --quiet anthropic && python scan/claude_judge.py || echo "Claude 판단 실패 (앞선 판단 유지)"
+        run: |
+          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
+          pip install --quiet anthropic && python scan/claude_judge.py || echo "Claude 판단 실패 (앞선 판단 유지)"
       - name: commit results
         run: |
           git config user.name "trend-scan-bot"
