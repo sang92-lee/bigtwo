@@ -485,13 +485,6 @@ try:
                 # v4 사는 자리(연구실 v4/q3: 피벗 돌파 + 미리 들어가는 자리 + 다시 사기): 오늘 거래량 1.4배로 넘었나
                 big = v[t] >= 1.4*v5[t]; q10 = float(np.nanmax(h[t-10:t])); b4 = None
                 if big and _tg[j] <= 0.12 and c[t] > pv[t] and c[t-1] <= pv[t-1] and c[t] <= pv[t]*1.05: b4 = '피벗 돌파'
-                if b4 is None:
-                    # 책: 피벗을 거래량과 함께 넘은 뒤 5% 안이면 아직 사는 구간. 스캔이 하루 빠지거나 넘은 다음 날 봐도 놓치지 않게 (2026-12-02)
-                    for b in range(t-1, t-4, -1):
-                        if c[b] > pv[b] and c[b-1] <= pv[b-1] and v[b] >= 1.4*v5[b] and 1 - np.nanmin(l[b-10:b])/np.nanmax(h[b-10:b]) <= 0.12 and c[b] <= pv[b]*1.05:
-                            if pv[b] < c[t] <= pv[b]*1.05 and np.nanmin(c[b:t+1]) > pv[b]: b4 = '피벗 돌파 뒤 %d일째 (피벗 5%% 안)' % (t-b)
-                            break
-                if b4: pass
                 elif big and 1 - np.nanmin(l[t-10:t])/q10 <= 0.10 and np.nanmean(v[t-10:t]) < v5[t] and c[t] > q10 and c[t-1] <= np.nanmax(h[t-11:t-1]) and c[t] <= q10*1.05 and pv[t]*0.90 <= q10 < pv[t]*0.999: b4 = '미리 들어가는 자리'
                 elif big:
                     for b in [b for b in bs if b < t][::-1]:
