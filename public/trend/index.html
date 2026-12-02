@@ -1694,7 +1694,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const posL=E.pos.map(p=>{const px=p.last||p.cost,v=p.qty*px*(isKR(p.s)?1:fxx);return el('div',{class:'cmd'},[el('span',{},[tx(nmBig(p.s)),el('small',{text:`${p.qty}주 · 수익 ${pct(px/p.cost-1)} · 손절 ${p.stop?mnyOf(p,p.stop):'없음'}`})]),el('b',{text:ev>0?(v/ev*100).toFixed(0)+'%':''})])});
   const cashP=ev>0?((E.cash-(E.loan||0))/ev*100).toFixed(0)+'%':'';
   const det=el('details',{class:'addbox more'},[el('summary',{text:`미너비니가 들고 있는 것 ${E.pos.length}종목 · 현금 ${cashP}`}),el('div',{class:'mm',cx:'mt8'},posL.length?posL:[el('div',{class:'sub',text:'종목 없음 · 전부 현금'})]),
-    E.tl.length>1?el('div',{class:'dlist',cx:'mt8'},E.tl.slice(-8,-1).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',text:'· '+t}))]))):null,
+    E.tl.length?el('div',{class:'dlist',cx:'mt8'},E.tl.slice(-8).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',text:'· '+t}))]))):null,
     el('button',{type:'button',class:'linkbtn',text:'처음부터 다시 시작 (돈을 넣거나 뺐을 때)',onclick:e=>{const t=e.currentTarget;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='한 번 더 누르면 미너비니 계좌를 지우고 다시 시작해요';return}localStorage.removeItem(ENK);syncPush();todayTab()}})]);
   const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'매일 일지 보기':'매일 일지 · 오늘 한 줄 쓰기'),onclick:()=>journal()});
   return grp(T,null,`${md(E.start.d)}부터 · 같은 돈을 미너비니 규칙대로 매일 운용`,[el('div',{class:'mm'},[kv,...rows]),today_,jb,det])}
