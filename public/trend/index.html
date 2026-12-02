@@ -1693,8 +1693,9 @@ const clWait=(C,D,J)=>!J||!D||!(D.asof>(C.asof||''))||Date.now()>=clDL('X',D.aso
 // Claude가 고르는 것: 모델과 같은 그물(오늘 SEPA 신호) 중 '산다'만. 사는 순서·크기·손절은 모델과 똑같이
 async function clPick(D,hv,did){const J=await loadCJ();if(!J)return[];const P=[],miss=[];let no=0;
   for(const x of D.brk||[]){if(hv.has(x.s)||!mmOK(x))continue;const r=clJ(J,x.s,D.asof);if(!r){miss.push(x.s);continue}if(r.v!=='yes'){no++;continue}
-    P.push({s:x.s,nm:r.x.nm,px:x.px,stop:x.stop,k:x.co!=null?(x.g==='A'?1:0.66):sepaK(sepaG(x,'brk')),why:'물길 '+r.x.fl,o:x})}
-  P.sort((a,b)=>sepaSc(b.o,'brk')-sepaSc(a.o,'brk')||b.o.rs-a.o.rs||b.o.vol-a.o.vol);
+    P.push({s:x.s,nm:r.x.nm,px:x.px,stop:x.stop,k:x.co!=null?(x.g==='A'?1:0.66):sepaK(sepaG(x,'brk')),why:'물길 '+r.x.fl+' · 확신 '+(r.x.conf||'낮음'),cf:({'높음':3,'중간':2,'낮음':1})[r.x.conf]||1,o:x})}
+  // Claude는 확신 높은 것부터 산다 (같은 확신이면 모델과 같은 SEPA 순서) — 하루 2종목이라 순서가 곧 고르기
+  P.sort((a,b)=>b.cf-a.cf||sepaSc(b.o,'brk')-sepaSc(a.o,'brk')||b.o.rs-a.o.rs||b.o.vol-a.o.vol);
   if(no)did.push(`안 산다고 판단한 신호 ${no}개는 넘겼어요`);
   if(miss.length)did.push(`아직 판단 안 한 신호 ${miss.length}개는 넘겼어요 · ${miss.join(', ')}`);
   return P}
