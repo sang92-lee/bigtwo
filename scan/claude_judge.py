@@ -90,6 +90,7 @@ def via_cli():
     import subprocess, tempfile, shutil
     exe = shutil.which('claude') or os.path.expanduser('~/.local/bin/claude')
     env = {k: v for k, v in os.environ.items() if k != 'ANTHROPIC_API_KEY'}   # 키가 있으면 토큰보다 먼저 쓰여서 뺌
+    if TOKEN: env['CLAUDE_CODE_OAUTH_TOKEN'] = re.sub(r'\s+', '', TOKEN)   # 붙여 넣을 때 접혀 들어간 줄바꿈·빈칸 빼기 (토큰에는 빈칸이 없음)
     try:
         r = subprocess.run([exe, '-p', '--model', MODEL, '--output-format', 'json', '--system-prompt', SYSTEM, '--allowedTools', 'WebSearch',
                             '--permission-mode', 'dontAsk', '--no-session-persistence'], input=USER, capture_output=True, text=True, timeout=1200, cwd=tempfile.mkdtemp(), env=env)
