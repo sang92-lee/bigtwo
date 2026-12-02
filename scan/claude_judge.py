@@ -1,4 +1,4 @@
-# Claude 계좌 판단 (GitHub Actions에서 매일 스캔 바로 뒤): 새 엔진 신호와 물길 종목을 Claude API(웹 검색)로 판단해 public/trend/claude.json에 덧붙인다.
+# Claude 계좌 판단 (GitHub Actions에서 매일 스캔 바로 뒤): 오늘 SEPA 사는 신호를 Claude(웹 검색)로 판단해 public/trend/claude.json에 덧붙인다.
 # - 먼저 GitHub Secrets의 CLAUDE_CODE_OAUTH_TOKEN(Max 구독, 추가 비용 없음), 없으면 ANTHROPIC_API_KEY(API 크레딧). 둘 다 없으면 끝냄. 해기가 직접 넣음.
 # - 판단 시각 t는 지금 시각(KST). 앱은 그 신호 다음 장이 열리기 전에 적힌 판단만 쓴다.
 # - 지난 판단은 고치지 않는다(이미 yes/no에 있는 종목은 묻지 않음). 연습용 가상 계좌. 실제 주문 없음.
@@ -15,9 +15,14 @@ rd = lambda f: json.load(open(os.path.join(OUT, f)))
 CJ = rd('claude.json'); AG = rd('agrade.json'); F = rd('flows.json')
 try: FP = rd('flows_px.json')
 except Exception: FP = {'t': {}}
-done = set(CJ.get('yes', {})) | set(CJ.get('no', {}))
+# 30일 안에 적힌 판단만 '판단함'으로 본다 (오래된 판단은 새 신호가 나오면 다시 판단 — 앱도 같은 기준)
+_now = datetime.datetime.now(KST)
+def _fresh(e):
+    try: return (_now - datetime.datetime.fromisoformat(e['t'])).days < 30
+    except Exception: return False
+done = {k for k, e in list(CJ.get('yes', {}).items()) + list(CJ.get('no', {}).items()) if _fresh(e)}
 
-# 1) 판단할 종목: 엔진 사는 신호 중 아직 판단 안 한 것 + 물길 종목 중 돌파했거나 피벗 코앞인 것(많아야 5개)
+# 1) 판단할 종목: 오늘 SEPA 사는 신호 중 30일 안에 판단 안 한 것
 TK = F.get('tk', {}); s2n = {v['s']: k for k, v in TK.items()}
 where = {}
 for f in F['flows']:
@@ -31,9 +36,7 @@ for x in (AG.get('brk') or []) if AG.get('model') else []:
     if x['s'] in done: continue
     cand.append(dict(s=x['s'], src='엔진 사는 신호', px=x.get('px'), stop=x.get('stop'), rs=x.get('rs'), grade=x.get('g'), eps=x.get('eps'), rev=x.get('rev'),
                      why=', '.join(x.get('pr') or [])[:120], ind=x.get('ind') or '', flow=where.get(x['s'])))
-fl = [(s, t) for s, t in (FP.get('t') or {}).items() if s not in done and s not in {c['s'] for c in cand} and t.get('sp') in ('오늘 돌파', '피벗 코앞')]
-for s, t in sorted(fl, key=lambda z: z[1].get('sp') != '오늘 돌파')[:5]:
-    cand.append(dict(s=s, nm=s2n.get(s), src='물길 종목 ' + t['sp'], px=t.get('px'), r3m=t.get('r3m'), off_high=t.get('off'), big_vol_up_days=t.get('acc'), big_vol_down_days=t.get('dis'), flow=where.get(s)))
+# Claude 계좌는 모델과 같은 그물(SEPA 신호) 안에서만 고른다 (2026-12-03 해기: 그물은 같게, 고르기만 비교). 물길 종목만 따로 판단하지 않음
 if not cand: print('claude_judge: 새로 판단할 종목 없음'); sys.exit(0)
 
 # 2) 물길 지도 요약 (Claude가 읽고 정리한 산업 흐름)
