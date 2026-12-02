@@ -1,1 +1,1 @@
-{"t": "2026-12-03T00:48:55+09:00", "ok": false, "how": "cli", "n": 0, "msg": "실패 1: x external auth token · Invalid Authorization header value from CLAUDE_CODE_OAUTH_TOKEN: it contains a line break at character 99 (109 characters on 2 lines).\",\"type\":\"result\",\"duration_ms\":112,\"uuid\":\"0c071a8b-533b-424c-8cc7-a1e5004fcf2d\",\"queued_turn_count\":0,\"result_index\":0}\n"}
+{"t": "2026-12-03T00:49:59+09:00", "ok": true, "how": "cli", "n": 0, "msg": "연결 확인: 연결됨"}
