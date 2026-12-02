@@ -1788,8 +1788,25 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
     E.tl.length?el('div',{class:'dlist',cx:'mt8'},E.tl.slice(-8).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',text:'· '+t}))]))):null,
     el('button',{type:'button',class:'linkbtn',text:'처음부터 다시 시작 (돈을 넣거나 뺐을 때)',onclick:e=>{const t=e.currentTarget;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='한 번 더 누르면 미너비니 계좌를 지우고 다시 시작해요';return}localStorage.removeItem(ENK);syncPush();todayTab()}})]);
   const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'매일 일지 보기':'매일 일지 · 오늘 한 줄 쓰기'),onclick:()=>journal()});
-  const cD=cP?clDets(C,cv,J,posOf):[];
-  return grp(T,null,`${md(E.start.d)}부터 ${h.length}일째 · 같은 돈을 미너비니 규칙대로 매일 운용${C?' · Claude는 '+md(C.start.d)+'부터':''}`,[el('div',{class:'mm'},[kv,...rows]),today_,jb,det,...cD])}
+  const cD=cP?clDets(C,cv,J,posOf):[];let PXs=null;try{PXs=await loadFlowPx()}catch(e){}
+  const sigW=el('div'),drawSig=()=>{const op=!!(sigW.firstChild&&sigW.firstChild.open),b=sigBox(E,C,J,PXs,drawSig);if(b&&op)b.open=true;sigW.replaceChildren(...(b?[b]:[]))};drawSig();
+  return grp(T,null,`${md(E.start.d)}부터 ${h.length}일째 · 같은 돈을 미너비니 규칙대로 매일 운용${C?' · Claude는 '+md(C.start.d)+'부터':''}`,[el('div',{class:'mm'},[kv,...rows]),today_,jb,det,...cD,sigW])}
+// ===== 신호마다 누가 골랐나: 같은 그물(SEPA 신호)에서 모델 · Claude · 나의 선택과 그 뒤 결과. 오늘 신호는 내가 먼저 고르기 전엔 Claude 답을 가린다 =====
+const PKK='tt-pick',loadPick=()=>{try{return JSON.parse(localStorage.getItem(PKK)||'{}')}catch(e){return{}}},savePick=p=>{try{localStorage.setItem(PKK,JSON.stringify(p))}catch(e){}syncPush()};
+function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.s<b.s?-1:1).slice(0,40);if(!H.length)return null;
+  const bought=A=>{const S=new Set();((A&&A.tl)||[]).forEach(([d,acts])=>(acts||[]).forEach(t=>{const m=String(t).match(/^([A-Z][A-Z0-9.\-]*) \d+주 샀어요/);if(m)S.add(m[1]+'|'+d)}));return S},MB=bought(E),PK=loadPick(),mine=new Set();
+  try{[...loadMine(),...loadClosed()].forEach(h=>(h.trades||[]).forEach(t=>{if(t[1]==='매수')mine.add(h.s+'|'+t[0])}))}catch(e){}
+  const iBought=h=>{for(let i=0;i<6;i++){const d=new Date(h.d+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i);if(mine.has(h.s+'|'+d.toISOString().slice(0,10)))return true}return false},
+    myV=h=>{const p=PK[h.s+'|'+h.d];return p?p.v:iBought(h)?'y':null},eff=h=>h.ret==null?null:(h.hit&&h.stop?(h.stop/h.px-1)*100:h.ret),last=H.reduce((a,h)=>h.d>a?h.d:a,'');
+  const rows=H.map(h=>{const k=h.s+'|'+h.d,cj=clJ(J,h.s,h.d),me=myV(h),hide=h.d===last&&!me,r=eff(h),pick=v=>{const P=loadPick();P[k]={v,t:new Date().toISOString()};savePick(P);redraw()};
+    return el('div',{class:'dsec'},[el('b',{text:`${h.s} · ${md(h.d)} 신호 · ${r==null?'결과 아직':pct(r/100)+(h.hit?' (손절에 닿음)':'')}`}),
+      el('p',{class:'t15',text:`모델 ${MB.has(k)?'샀음':'안 삼'} · Claude ${hide?'? (먼저 고르면 보여요)':cj?(cj.v==='yes'?'산다':'안 산다'):'판단 없음'} · 나 ${me==='y'?'산다':me==='n'?'넘김':'?'}`}),
+      hide?el('div',{class:'row'},[el('button',{type:'button',class:'btn ghost',text:'나도 산다',onclick:()=>pick('y')}),el('button',{type:'button',class:'btn ghost',text:'넘긴다',onclick:()=>pick('n')})]):null])});
+  const avg=f=>{const a=H.filter(h=>eff(h)!=null&&f(h));return a.length?[a.reduce((x,h)=>x+eff(h),0)/a.length,a.length]:null},fmt=v=>v?`${pct(v[0]/100)} (${v[1]}건)`:'아직 없음',nDone=H.filter(h=>eff(h)!=null).length;
+  const sM=avg(h=>MB.has(h.s+'|'+h.d)),sC=avg(h=>{const c=clJ(J,h.s,h.d);return c&&c.v==='yes'}),sI=avg(h=>myV(h)==='y'),sA=avg(()=>true);
+  return el('details',{class:'addbox more'},[el('summary',{text:`신호마다 누가 골랐나 · ${H.length}개`}),el('div',{class:'dlist',cx:'mt8'},[
+    el('div',{class:'dsec'},[el('b',{text:'고른 것의 평균 결과 (신호 값에서 지금까지)'}),el('p',{class:'t15',text:`모델 ${fmt(sM)} · Claude ${fmt(sC)} · 나 ${fmt(sI)} · 신호 전부 ${fmt(sA)}`}),
+      el('p',{class:'sub',text:(nDone<20?`결과가 나온 신호가 아직 ${nDone}건이에요. 20건은 쌓여야 견줄 만해요. `:'')+'같은 SEPA 신호에서 누가 더 잘 골랐는지 봐요. 손절에 닿은 건 손절 값으로 쳐요.'})]),...rows])])}
 // Claude 계좌 시작 금액(고정): 정해 둔 금액(2억) → 처음 돈 → 첫 기록
 const clBase=(C,cv)=>C.start.base||C.start.c0||(C.hist[0]||[])[1]||cv;
 // 그날 종가로 계좌 값 (같은 날 견주기 기준값)
@@ -2611,7 +2628,7 @@ const E2K={};async function e2eKey(k){if(E2K[k])return E2K[k];const b=await cryp
   return E2K[k]=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('bulgidung-v1'),iterations:150000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function seal(k,o){const key=await e2eKey(k),iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));return{v:2,iv:b64e(iv),ct:b64e(ct)}}
 async function unseal(k,d){if(!d||!d.ct)return d||{};try{const key=await e2eKey(k),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(d.iv)},key,b64d(d.ct)),o=JSON.parse(new TextDecoder().decode(pt));o.ts=d.ts;return o}catch(e){return{}}}
-function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),dlog:loadDL(),eng:loadEng(),cl:loadCl(),jnl:loadJ(),guess:loadGuess(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
+function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),dlog:loadDL(),eng:loadEng(),cl:loadCl(),pick:loadPick(),jnl:loadJ(),guess:loadGuess(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
 // 서버 쪽이 더 많이 진행됐으면 가져온다 (수련: 푼 문제 수, 가상 계좌: 매매 수)
 function syncTake(d){
   if(Array.isArray(d.pension)&&d.pension.length>=loadPen().length){try{localStorage.setItem(PNKEY,JSON.stringify(d.pension))}catch(e){}}
@@ -2620,6 +2637,7 @@ function syncTake(d){
   if(d.guess&&typeof d.guess==='object'){const m=loadGuess();for(const k in d.guess)if(!m[k])m[k]=d.guess[k];try{localStorage.setItem(GSK,JSON.stringify(m))}catch(e){}}
   if(d.jnl&&typeof d.jnl==='object'){const m=loadJ();for(const k in d.jnl)if(!m[k])m[k]=d.jnl[k];try{localStorage.setItem(JNK,JSON.stringify(m))}catch(e){}}
   if(d.eng&&d.eng.start){const m=loadEng();if(!m||(d.eng.asof||'')>(m.asof||''))try{localStorage.setItem(ENK,JSON.stringify(d.eng))}catch(e){}}
+  if(d.pick&&typeof d.pick==='object'){const m=loadPick();for(const k in d.pick)if(!m[k])m[k]=d.pick[k];try{localStorage.setItem(PKK,JSON.stringify(m))}catch(e){}}
   if(d.cl&&d.cl.start){const m=loadCl();if(!m||(d.cl.asof||'')>(m.asof||''))try{localStorage.setItem(CLK,JSON.stringify(d.cl))}catch(e){}}
   if(d.dlog&&typeof d.dlog==='object'){const m=loadDL();for(const k in d.dlog)if(!m[k]||d.dlog[k].length>m[k].length)m[k]=d.dlog[k];try{localStorage.setItem(DLK,JSON.stringify(m))}catch(e){}}
   if(Array.isArray(d.ovr)&&d.ovr.length>=loadOv().length){try{localStorage.setItem(OVKEY,JSON.stringify(d.ovr))}catch(e){}}
