@@ -74,10 +74,22 @@ try:
             for c in b['cos']: put(c, b)
         for c in f.get('big', []): put(c, None)
     have = {(h['s'], h['d']) for h in HITS}
+    FBK = {f['k']: f for f in F['flows']}
+    def prof(x, m):
+        # 신호가 난 순간의 모습 — 나중에 잘 간 신호와 못 간 신호를 견줘 '닮은 종목'을 찾는 데 쓴다 (나중엔 다시 못 구함)
+        f = FBK.get(m.get('fl')) or {}; b = next((y for y in f.get('br', []) if y['n'] == m.get('br')), None) or {}
+        who = (f.get('who') or []) + (b.get('who') or []); first = min([w['d'] for w in who if len(w.get('d', '')) >= 7] or [None], default=None) if who else None
+        t = T.get(x['s'], {})
+        return dict(rs=x.get('rs'), vol=x.get('vol'), dist=x.get('dist'), eps=x.get('eps'), rev=x.get('rev'), cg=x.get('cg'), ty=x.get('ty'), fw=x.get('fw'), g=x.get('g'),
+                    mk=(AG.get('mk') or {}).get('sit'), fst=f.get('st'), fpw=f.get('pw'), ftr=f.get('tr'), bst=b.get('st'), bpw=b.get('pw'), btr=b.get('tr'), who=len(who), first=first,
+                    acc=t.get('acc'), dis=t.get('dis'), off=t.get('off'), r1m=t.get('r1m'), r3m=t.get('r3m'))
     for x in (AG.get('brk') or []) if AG.get('model') else []:
-        if (x['s'], AG['asof']) in have: continue
         m = FM.get(x['s'], {})
-        HITS.append(dict(s=x['s'], d=AG['asof'], px=x['px'], stop=x.get('stop'), g=x.get('cg') or x.get('g'), why=(x.get('pr') or [''])[0], fl=m.get('fl'), br=m.get('br'), on=bool(m.get('on'))))
+        if (x['s'], AG['asof']) in have:
+            for h in HITS:
+                if h['s'] == x['s'] and h['d'] == AG['asof'] and 'prof' not in h: h['prof'] = prof(x, m)
+            continue
+        HITS.append(dict(s=x['s'], d=AG['asof'], px=x['px'], stop=x.get('stop'), g=x.get('cg') or x.get('g'), why=(x.get('pr') or [''])[0], fl=m.get('fl'), br=m.get('br'), on=bool(m.get('on')), prof=prof(x, m)))
     HITS = HITS[-400:]
     json.dump(HITS, open(HP, 'w'), ensure_ascii=False, separators=(',', ':'))
     need = sorted({h['s'] for h in HITS} - set(D))
