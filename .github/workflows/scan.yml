@@ -23,16 +23,19 @@ jobs:
       - run: python scan/daily_scan.py
       - name: 물길 종목 가격·수급
         run: python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
-      - name: Claude 판단 (Max 토큰 또는 API 키가 있을 때만)
+      # 물길 물 높이·방향을 그날 숫자로 다시 정한 뒤(flows.json), 그 지도를 보고 새 신호를 판단(claude.json)
+      - name: 물길 물 높이·Claude 판단 (Max 토큰 또는 API 키가 있을 때만)
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
+          python scan/flow_judge.py || echo "물길 물 높이 실패 (앞선 지도 유지)"
           pip install --quiet anthropic && python scan/claude_judge.py || echo "Claude 판단 실패 (앞선 판단 유지)"
+      # 맥 아침 작업이 같은 파일(flows.json·claude.json)을 먼저 올렸으면 rebase_fix.py가 합쳐서 올림
       - name: commit results
         run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
-          git add public/trend/scan.json public/trend/scan_hist.json public/trend/mkt.json public/trend/fund2.json public/trend/hist.json public/trend/surge.json public/trend/names_ko.json public/trend/ind.json public/trend/agrade.json public/trend/codes_nv.json public/trend/bowl_log.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/claude.json public/trend/claude_run.json scan/universe.txt
-          git diff --cached --quiet || (git commit -m "추세 감별사: 매일 스캔 $(date -u +%Y-%m-%d)" && git pull --rebase && git push)
+          git add public/trend/scan.json public/trend/scan_hist.json public/trend/mkt.json public/trend/fund2.json public/trend/hist.json public/trend/surge.json public/trend/names_ko.json public/trend/ind.json public/trend/agrade.json public/trend/codes_nv.json public/trend/bowl_log.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/claude.json public/trend/claude_run.json public/trend/flows.json public/trend/flows_run.json public/trend/flows_lvlog.json scan/universe.txt
+          git diff --cached --quiet || (git commit -m "추세 감별사: 매일 스캔 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))

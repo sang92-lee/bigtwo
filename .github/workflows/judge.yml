@@ -1,5 +1,5 @@
 name: claude-judge
-# Claude 판단만 따로 (스캔은 안 함): 이미 올라간 스캔·물길 자료로 새 신호를 판단해 claude.json에 덧붙인다. 손으로만 돌림.
+# Claude 판단만 따로 (스캔은 안 함): 이미 올라간 스캔·물길 자료로 물길 물 높이를 다시 정하고(flows.json) 새 신호를 판단해 claude.json에 덧붙인다. 손으로만 돌림.
 # 장중에 전체 스캔을 돌리면 장중 가격이 섞이므로, 판단만 다시 할 때는 이걸 쓴다.
 on:
   workflow_dispatch: {}
@@ -19,12 +19,14 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           JUDGE_PROBE: "1"
+          FLOW_FORCE: "1"
         run: |
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
+          python scan/flow_judge.py || echo "물길 물 높이 실패 (flows_run.json 확인)"
           pip install --quiet anthropic && python scan/claude_judge.py || echo "판단 실패 (claude_run.json 확인)"
       - name: commit
         run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
-          git add public/trend/claude.json public/trend/claude_run.json
-          git diff --cached --quiet || (git commit -m "Claude 판단 (손으로 돌림) $(date -u +%Y-%m-%d)" && git pull --rebase && git push)
+          git add public/trend/claude.json public/trend/claude_run.json public/trend/flows.json public/trend/flows_run.json public/trend/flows_lvlog.json
+          git diff --cached --quiet || (git commit -m "Claude 판단 (손으로 돌림) $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))
