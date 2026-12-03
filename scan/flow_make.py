@@ -11,7 +11,6 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..'
 KST = datetime.timezone(datetime.timedelta(hours=9)); NOW = datetime.datetime.now(KST).replace(microsecond=0); TODAY = NOW.date().isoformat()
 P_FL, P_RUN, P_SEEN, P_CAND = (os.path.join(OUT, f) for f in ('flows.json', 'flows_make_run.json', 'flows_seen.json', 'flows_cand.json'))
 UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'
-UA_DESK = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
 KINDS = ('사슬', '만남', '조용히', '점검')
 
 
@@ -80,6 +79,7 @@ FAKE, FAKE2 = os.environ.get('FLOW_FAKE'), os.environ.get('FLOW_FAKE_INS')
 if not (TOKEN or LOCAL or FAKE or FAKE2): print('flow_make: 토큰 없음 → 건너뜀'); status(False, 'none', '토큰 없음'); sys.exit(0)
 import requests
 from bs4 import BeautifulSoup
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tg   # 텔레그램 읽기 (claude_judge.py와 같이 씀)
 SRC = rd(os.path.join(HERE, 'flow_sources.json'), []) or []
 F = rd(P_FL); SEEN = rd(P_SEEN, {}) or {}; CAND = rd(P_CAND, []) or []
 PX = rd(os.path.join(OUT, 'flows_px.json'), {}) or {}; PT = PX.get('t') or {}
@@ -155,19 +155,14 @@ posts, tposts, fails = [], [], []
 S = requests.Session(); S.headers.update({'User-Agent': UA})
 for s in SRC:
     if s.get('t') == 'tg':   # 텔레그램 공개 채널 (2026-12-03 해기: "더 빨리 잘 아는 사람들 넣어 보자")
-        try: ms = BeautifulSoup(S.get(f"https://t.me/s/{s['id']}", headers={'User-Agent': UA_DESK}, timeout=20).text, 'lxml').select('.tgme_widget_message[data-post]')
+        try: ms = tg.read(s['id'], since=cut, sess=S)
         except Exception as e: fails.append(s['id']); print('tg fail', s['id'], repr(e)[:100]); continue
         seen = set(SEEN.get(s['id'], [])); cand = []
         for m in ms:
-            pid = m['data-post'].split('/')[-1]; tm = m.select_one('time[datetime]'); tt = m.select_one('.tgme_widget_message_text')
-            if not tm or not tt or pid in seen: continue
-            dt = datetime.datetime.fromisoformat(tm['datetime']).astimezone(KST)
-            if dt < cut: continue
-            txt = clip(tt.get_text(' '), 1500)
-            if len(txt) < 150: SEEN.setdefault(s['id'], []).append(pid); continue
-            cand.append(dict(src=s['n'], id=s['id'], d=dt.date().isoformat(), title=clip(txt, 60), u=f"https://t.me/{s['id']}/{pid}", text=txt, tg=True,
-                             fwd=(m.select_one('.tgme_widget_message_forwarded_from_name') or m.select_one('.tgme_widget_message_forwarded_from') or tt).get_text(' ', strip=True)[:30]
-                             if m.select_one('.tgme_widget_message_forwarded_from') else ''))
+            if m['pid'] in seen: continue
+            txt = clip(m['text'], 1500)
+            if len(txt) < 150: SEEN.setdefault(s['id'], []).append(m['pid']); continue
+            cand.append(dict(src=s['n'], id=s['id'], d=m['dt'].date().isoformat(), title=clip(txt, 60), u=m['u'], text=txt, tg=True, fwd=m['fwd']))
         tposts += [dict(p, rk=i) for i, p in enumerate(sorted(cand, key=lambda p: (not p['fwd'], len(p['text'])), reverse=True)[:5])]   # 채널마다 자기 글·긴 글 먼저 5개까지
         time.sleep(0.4); continue
     try:
