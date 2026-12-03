@@ -8,6 +8,7 @@
     pip install playwright && python -m playwright install chromium
     python scan/acct_run.py          # 아침: 체결 → 손절 → 팔기 규칙 → 살 주문
     python scan/acct_run.py --fill   # 장 시작 뒤: 주문을 오늘 시작가로 체결만
+    python scan/acct_run.py --q=rp=2026-11-27,2026-11-30 --q=st=2026-11-30   # 처음부터 다시 돌리기 (public/trend/_rp/에 날짜별 mkt·ag 자료)
 """
 import json
 import os
@@ -32,7 +33,7 @@ def main():
         pg = b.new_page()
         logs = []
         pg.on('console', lambda m: logs.append(m.text) if m.type == 'error' else None)
-        pg.goto(f'http://127.0.0.1:{PORT}/trend/?demo=acctrun' + ('&fill=1' if '--fill' in sys.argv else ''), wait_until='domcontentloaded')
+        pg.goto(f'http://127.0.0.1:{PORT}/trend/?demo=acctrun' + ('&fill=1' if '--fill' in sys.argv else '') + ''.join('&' + x[4:] for x in sys.argv if x.startswith('--q=')), wait_until='domcontentloaded')
         pg.wait_for_function('window.__ACCT', timeout=300000)
         S = pg.evaluate('window.__ACCT')
         b.close()

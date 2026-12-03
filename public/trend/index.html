@@ -1800,6 +1800,13 @@ async function acctFill(A,fx){const did=[],k=s=>isKR(s)?1:fx,T=today(),Q={},q=s=
 // 서버가 부르는 곳(?demo=acctrun, 저장소는 메모리): acct.json을 읽어 두 계좌를 하루 운용하고 window.__ACCT에 새 내용을 둠
 async function acctRun(){if(/[?&]fill=1/.test(location.search)){let S=null;try{const r=await fetch('acct.json?n='+Date.now());if(r.ok)S=await r.json()}catch(e){}if(!S||!S.mm)return{error:'acct.json 없음'};
     const fx=await quote('KRW=X').then(q=>q.price).catch(()=>S.fx||1350);const r1=await acctFill(S.mm,fx),r2=await acctFill(S.cl,fx);S.ft=new Date().toISOString();S.ran=[r1,r2,'fill'];return S}
+  // 다시 돌리기(&rp=날짜,날짜…&st=시작일): 그날그날 남아 있던 시장·추천 자료(_rp/mkt_날짜.json, _rp/ag_날짜.json)로 처음부터 하루씩 운용 (12/04 해기: 겨루기는 11월 30일부터)
+  {const m=location.search.match(/[?&]rp=([\d,-]+)/),st=(location.search.match(/[?&]st=([\d-]+)/)||[])[1];if(m){const ds=m[1].split(','),J=await loadCJ(),fx=await quote('KRW=X').then(q=>q.price).catch(()=>1350);FXV=fx;try{await flowIndex()}catch(e){}
+    const c=(J&&J.cash)||2e8,A=()=>({cash:c,pos:[],pend:[],tl:[],hist:[],buys:[],asof:''}),S={v:1,note:'미너비니(모델)·Claude 계좌. 매일 아침 스캔 뒤 서버가 운용. 주문은 그날 종가로 내고 다음 장 시작가로 체결. 지우면 그날부터 다시 시작',start:{d:st||today(),asof:ds[0],cash:c},mm:A(),cl:A()};
+    const nx=d=>{const t=new Date(d+'T12:00:00Z');do t.setUTCDate(t.getUTCDate()+1);while(t.getUTCDay()%6===0);return t.toISOString().slice(0,10)};
+    for(const d of ds){const M=await fetch('_rp/mkt_'+d+'.json').then(r=>r.json()),D=await fetch('_rp/ag_'+d+'.json').then(r=>r.json());MKV0=mktVerdict(M);
+      for(const[k,w]of[['mm',null],['cl',clPick]]){const X=S[k],n0=X.tl.length,h0=X.hist.length;await acctDay(X,D,w,fx);const ld=nx(d)<(st||'')?st:nx(d);X.tl.slice(n0).forEach(t=>t[2]=ld);X.hist.slice(h0).forEach(h=>h[2]=ld)}S.asof=D.asof}
+    S.cl.wait=0;S.fx=Math.round(fx*100)/100;S.t=new Date().toISOString();S.ran=['replay',ds];return S}}
   const M=await loadMkt();MKV0=mktVerdict(M);const D=(M&&M.ag)||await loadAG(),J=await loadCJ();
   let S=null;try{const r=await fetch('acct.json?n='+Date.now());if(r.ok)S=await r.json()}catch(e){}
   const fx=await quote('KRW=X').then(q=>q.price).catch(()=>1350);FXV=fx;
