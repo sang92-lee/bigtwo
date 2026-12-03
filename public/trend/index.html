@@ -1786,7 +1786,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
     if(C.hist.length&&C.start.e==null){const d0=C.hist[0][0],hb=E.hist.find(x=>x[0]===d0);C.start.e=await valAt(E,d0);C.start.m=hb?hb[2]:mv}saveCl(C)}
   const e0=E.start.my||h[0][1],m0=E.start.my||h[0][2],er=ev/e0-1,mr=mv/m0-1,dp=(mr-er)*100;let sr=null,sc=null;try{const SQ=await quote('SPY');sr=spRet(SQ,h[0][0],E.asof);if(C&&C.hist.length)sc=spRet(SQ,C.hist[0][0],E.asof)}catch(e){}
   // 같은 날로 견주기: Claude 계좌가 있으면 Claude가 시작한 날을 0으로 놓고 넷을 견준다 (11/30부터 긴 기록은 일지에). 칸마다 지금 금액
-  const cb=!!(C&&C.hist.length&&C.start.e!=null),c0=C?clBase(C,cv):null,bE=cb?C.start.e:e0,bM=cb?(C.start.m||m0):m0,bS=cb?sc:sr,d0=cb?C.hist[0][0]:E.start.d,amt=v=>won(v).replace(/원$/,'');
+  const cb=!!(C&&C.hist.length&&C.start.e!=null),c0=C?clBase(C,cv):null,bE=cb?C.start.e:e0,bM=cb?(C.start.m||m0):m0,bS=cb?sc:sr,d0=cb?C.start.d:E.start.d,amt=v=>won(v).replace(/원$/,'');
   const tile=(k,r,sm,t)=>el('div',{},[el('span',{text:k}),el('b',{class:r!=null?(r>=0?'pos':'neg'):'',text:t??(r!=null?pct(r):'-')}),sm?el('small',{text:sm}):null]);
   const kv=el('div',{class:'kv'},[tile('미너비니',ev/bE-1,amt(ev)),tile('나',mv/bM-1,amt(mv)),tile('S&P500',bS,'지수'),C?tile('Claude',cv/c0-1,amt(cv)):tile('겨룬 날',null,null,h.length+'일')]);
   // 오늘 한 일: 미너비니와 Claude를 이름표 칸 두 줄로 (긴 건 3개까지, 나머지는 일지)
