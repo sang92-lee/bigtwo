@@ -17,9 +17,13 @@ window.TTV = (() => {
     req: 2000,         // 요청 하나가 이보다 오래 걸리면 걸림(ms). 800ms 넘으면 살펴볼 것
     reqWarn: 800,
     tap: 40,           // 누르는 자리 최소 크기(px)
-    font: 13           // 글씨 최소 크기(px)
+    font: 14           // 글씨 최소 크기(px). 디자인 규칙: 13 이하 금지(아래 탭 이름만 예외 · 탭은 검사 범위 밖)
   };
-  const S = { err: [], long: [], cls: [], loaf: [], on: false };
+  // 긴 작업은 '긴 화면 그리기'(long-animation-frame, 크롬 123+)로 잰다: 이 화면에서 난 것만 잡히고 어느 함수인지도 나옴.
+  // 옛 방식(longtask)은 옆 화면(검증 화면의 다른 틀)의 작업까지 잡혀서, 새 방식을 못 쓸 때만 씀
+  const S = { err: [], long: [], cls: [], loaf: [], on: false, loafOK: false };
+  try { S.loafOK = PerformanceObserver.supportedEntryTypes.includes('long-animation-frame'); } catch (e) {}
+  const longs = () => S.loafOK ? S.loaf.map(x => x.d) : S.long;
   // 보이는지: 크기가 있고 숨김이 아님. 접힌 칸(details) 안은 크기가 잡혀 있어도 안 보이는 것이라 checkVisibility로 걸러냄(전에는 접힌 칸 안 글이 넘침·줄바꿈으로 잘못 잡혔음)
   const vis = e => { if (!e || !e.getBoundingClientRect) return false; if (e.checkVisibility && !e.checkVisibility()) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
   const view = () => [...document.querySelectorAll('#view')].find(vis) || document.body;
@@ -80,7 +84,7 @@ window.TTV = (() => {
     return out.slice(0, 30);
   }
 
-  // ③ 작은 글씨(13px 미만) · 누르는 자리(40px 미만). 그림(svg) 안 글씨와 ✓·✕ 같은 기호 하나짜리 표시는 글씨로 치지 않음
+  // ③ 작은 글씨(14px 미만) · 누르는 자리(40px 미만). 그림(svg) 안 글씨와 ✓·✕ 같은 기호 하나짜리 표시는 글씨로 치지 않음
   function small() {
     const fs = [], tap = [], seen = new Set(), V = view();
     const w = document.createTreeWalker(V, NodeFilter.SHOW_TEXT);
@@ -132,7 +136,7 @@ window.TTV = (() => {
     const nav = performance.getEntriesByType('navigation')[0] || {};
     return { requests: R.length, slow: R.filter(r => r.ms >= LIM.reqWarn).sort((a, b) => b.ms - a.ms).slice(0, 8), failed: R.filter(r => r.st >= 400), totalKb: R.reduce((a, r) => a + r.kb, 0),
       html: { ms: Math.round(nav.responseEnd || 0), kb: Math.round((nav.transferSize || 0) / 1024), dom: Math.round(nav.domContentLoadedEventEnd || 0) },
-      longTasks: { n: S.long.length, max: Math.max(0, ...S.long), over: S.long.filter(x => x >= LIM.long).length, where: S.loaf.slice().sort((a, b) => b.d - a.d).slice(0, 2).filter(x => x.d >= 80).map(x => x.d + 'ms ' + (x.fn || '?') + (x.layout > 20 ? ' (화면 다시 재기 ' + x.layout + 'ms)' : '')).join(' / ') }, shift: shiftSum(), shifts: S.cls.filter(c => c.v >= 0.01).slice(0, 8), errors: S.err.slice(0, 10) };
+      longTasks: { n: longs().length, max: Math.max(0, ...longs()), over: longs().filter(x => x >= LIM.long).length, where: S.loaf.slice().sort((a, b) => b.d - a.d).slice(0, 2).filter(x => x.d >= 80).map(x => x.d + 'ms ' + (x.fn || '?') + (x.layout > 20 ? ' (화면 다시 재기 ' + x.layout + 'ms)' : '')).join(' / ') }, shift: shiftSum(), shifts: S.cls.filter(c => c.v >= 0.01).slice(0, 8), errors: S.err.slice(0, 10) };
   }
 
   // ⑧ 느린 통신 흉내: 받아 오는 요청마다 ms씩 늦춤(폰 통신처럼). 요청이 줄줄이 이어진 화면일수록 크게 느려져서, 어디가 느린지 드러남. slow(0)이면 되돌림
@@ -167,7 +171,7 @@ window.TTV = (() => {
     // 접힌 칸(▸ 자세히 보기 같은 것)을 다 펼친 상태에서도 줄바꿈·넘침·깨진 글·작은 글씨를 한 번 더 봄
     let opened = 0;
     if (!o.noOpen) { const dd = [...view().querySelectorAll('details:not([open])')].filter(d => vis(d)).slice(0, 40); opened = dd.length;
-      if (opened) { const nl = S.long.length; dd.forEach(d => { d.open = true; }); await settle(500, 12000); const s2 = screen(), W2 = s2.wraps, has = (a, x) => a.some(y => y.text === x.text && y.at === x.at), P = '펼쳤을 때 ';
+      if (opened) { const nl = S.long.length, nf = S.loaf.length; dd.forEach(d => { d.open = true; }); await settle(500, 12000); const s2 = screen(), W2 = s2.wraps, has = (a, x) => a.some(y => y.text === x.text && y.at === x.at), P = '펼쳤을 때 ';
         const mid2 = W2.filter(x => x.is.some(i => i.startsWith('낱말')) && !has(mid, x)), dot2 = W2.filter(x => x.is.some(i => i.startsWith('줄 끝')) && !has(dot, x)), of2 = s2.overflow.filter(x => !scr.overflow.some(y => y.at === x.at && y.text === x.text)), fs2 = s2.smallText.filter(x => !scr.smallText.some(y => y.at === x.at && y.text === x.text)), tp2 = s2.smallTap.filter(x => !scr.smallTap.some(y => y.at === x.at && y.text === x.text));
         if (mid2.length) fails.push(P + '낱말·숫자가 줄 중간에서 갈림 ' + mid2.length + '곳: ' + ex(mid2, x => x.is.find(i => i.startsWith('낱말'))));
         if (dot2.length) fails.push(P + "줄 끝에 '·'만 매달림 " + dot2.length + '곳: ' + ex(dot2, x => x.is.find(i => i.startsWith('줄 끝'))));
@@ -175,7 +179,7 @@ window.TTV = (() => {
         if (s2.junk.length > scr.junk.length) fails.push(P + '깨진 글: ' + ex(s2.junk, x => x.text));
         if (fs2.length) fails.push(P + '글씨가 ' + LIM.font + 'px보다 작음 ' + fs2.length + '곳: ' + ex(fs2, x => x.px + 'px "' + x.text + '" [' + x.at + ']'));
         if (tp2.length) fails.push(P + '누르는 자리가 ' + LIM.tap + 'px보다 작음 ' + tp2.length + '곳: ' + ex(tp2, x => x.size + ' "' + x.text + '" [' + x.at + ']'));
-        dd.forEach(d => { d.open = false; }); await settle(300, 5000); S.long.splice(nl); } }   // 한꺼번에 펼치느라 생긴 긴 작업은 세지 않음(사람은 하나씩 펼침)
+        dd.forEach(d => { d.open = false; }); await settle(300, 5000); S.long.splice(nl); S.loaf.splice(nf); } }   // 한꺼번에 펼치느라 생긴 긴 작업은 세지 않음(사람은 하나씩 펼침)
     if (lt.n) fails.push('다 뜬 뒤에도 저절로 바뀜 ' + lt.n + '곳: ' + ex(lt.changes, c => c.kind + ' [' + c.at + '] ' + c.from + ' → ' + c.to));
     if (lt.moved.length) fails.push('다 뜬 뒤에 칸이 밀림 ' + lt.moved.length + '곳: ' + ex(lt.moved, m => m.at + ' ' + m.dy + 'px'));
     let rf = null;
