@@ -1,6 +1,6 @@
 # 스캔·판단 결과를 올릴 때, 다른 곳(맥 아침 작업·해기 요청 때의 Claude)이 같은 파일을 먼저 올려서 git pull --rebase가 부딪히면 푼다.
-# - public/trend/flows.json: 먼저 올라간 지도(물길·갈래를 고쳤을 수 있음)를 받고, 이번 실행이 넣은 물길·갈래(flow_make.py --reapply)와 물 높이(flow_judge.py --reapply)만 다시 얹음
-# - flows_lvlog.json·flows_cand.json(목록)은 두 쪽을 합치고, flows_seen.json(블로그별 읽은 글)도 합침
+# - public/trend/flows.json: 먼저 올라간 지도(물길·갈래를 고쳤을 수 있음)를 받고, 이번 실행이 넣은 물길·갈래(flow_make.py --reapply)·공부 결과(flow_study.py --reapply)·물 높이(flow_judge.py --reapply)만 다시 얹음
+# - flows_lvlog.json·flows_cand.json·flows_study.json(목록)은 두 쪽을 합치고, flows_seen.json(블로그별 읽은 글)도 합침
 # - public/trend/claude.json: 두 쪽 판단을 합침 (같은 종목이 같은 칸에 있으면 t가 나중인 것, log는 합침)
 # - 그 밖의 파일(스캔 결과): 이번 실행 것을 씀
 # 쓰는 법: git pull --rebase || python scan/rebase_fix.py
@@ -35,11 +35,11 @@ U.sort(key=lambda p: p.endswith('public/trend/flows.json'))   # 지도는 맨 �
 for p in U:
     if p.endswith('public/trend/flows.json'):
         git('checkout', '--ours', p)   # 리베이스 중 --ours = 먼저 올라간 쪽
-        for sc, rf in (('flow_make.py', 'public/trend/flows_make_run.json'), ('flow_judge.py', 'public/trend/flows_run.json')):
+        for sc, rf in (('flow_make.py', 'public/trend/flows_make_run.json'), ('flow_study.py', 'public/trend/flows_study_run.json'), ('flow_judge.py', 'public/trend/flows_run.json')):
             if rf not in MINE: print('rebase_fix: 이번 실행은', sc, '결과가 없음 → 안 얹음'); continue   # 다른 실행이 낸 결과(이미 지도에 있거나 일부러 뺀 것)는 건드리지 않음
             r = subprocess.run([sys.executable, os.path.join(HERE, sc), '--reapply'])
             print('rebase_fix: flows.json ←', sc, '다시 얹기', r.returncode)
-    elif p.endswith('public/trend/flows_lvlog.json') or p.endswith('public/trend/flows_cand.json'):
+    elif p.endswith('public/trend/flows_lvlog.json') or p.endswith('public/trend/flows_cand.json') or p.endswith('public/trend/flows_study.json'):
         try:
             a = json.loads(git('show', ':2:' + p).stdout or '[]'); b = json.loads(git('show', ':3:' + p).stdout or '[]')
             seen, out = set(), []

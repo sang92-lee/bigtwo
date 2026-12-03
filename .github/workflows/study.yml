@@ -1,0 +1,38 @@
+name: flow-study
+# 물길 하나를 지금 공부시키기 (손으로 돌림, 해기 2026-12-03 "공부해 보는 것도 좋은 것 같아, 분석"):
+# Claude가 숫자와 웹 검색으로 그 물길에 왜 돈이 오는지 따져 보고(flow_study.py), 이유를 찾으면 지도를 고친 뒤
+# 새로 넣은 회사 숫자(flows_px.py)와 새 갈래 물 높이(flow_judge.py)까지 채운다. 매일 아침에는 flow-make 안에서 하나씩 저절로 돈다.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "공부할 물길 id (비우면 알아서 고름: 아직 모르는 물길부터)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
+      - name: 물길 공부 · 새 회사 숫자 · 물 높이
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          FLOW_STUDY: ${{ github.event.inputs.id }}
+        run: |
+          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
+          python scan/flow_study.py || echo "물길 공부 실패 (flows_study_run.json 확인)"
+          python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
+          python scan/flow_judge.py || echo "물 높이 실패 (flows_run.json 확인)"
+      - name: commit
+        run: |
+          git config user.name "trend-scan-bot"
+          git config user.email "trend-scan-bot@users.noreply.github.com"
+          git add public/trend/flows.json public/trend/flows_study.json public/trend/flows_study_run.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json
+          git diff --cached --quiet || (git commit -m "물길 공부 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))
