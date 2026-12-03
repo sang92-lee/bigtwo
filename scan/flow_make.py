@@ -94,9 +94,9 @@ def via_cli(system, user):
     exe = shutil.which('claude') or os.path.expanduser('~/.local/bin/claude')
     env = {k: v for k, v in os.environ.items() if k != 'ANTHROPIC_API_KEY'}
     if TOKEN: env['CLAUDE_CODE_OAUTH_TOKEN'] = re.sub(r'\s+', '', TOKEN)
-    cmd = [exe, '-p', '--model', 'claude-opus-5-5', '--output-format', 'json', '--system-prompt', system, '--allowedTools', 'WebSearch',
+    cmd = [exe, '-p', '--model', 'claude-opus-5-5', '--effort', 'max', '--output-format', 'json', '--system-prompt', system, '--allowedTools', 'WebSearch',
            '--permission-mode', 'dontAsk', '--no-session-persistence']
-    try: r = subprocess.run(cmd, input=user, capture_output=True, text=True, timeout=1800, cwd=tempfile.mkdtemp(), env=env)
+    try: r = subprocess.run(cmd, input=user, capture_output=True, text=True, timeout=2700, cwd=tempfile.mkdtemp(), env=env)
     except Exception as e: ERR.append('못 돌림: ' + repr(e)[:200]); return None
     if r.returncode != 0: ERR.append(f'실패 {r.returncode}: ' + (r.stderr or r.stdout)[-200:]); return None
     try: o = json.loads(r.stdout)

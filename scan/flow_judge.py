@@ -131,8 +131,8 @@ def via_cli():
     env = {k: v for k, v in os.environ.items() if k != 'ANTHROPIC_API_KEY'}
     if TOKEN: env['CLAUDE_CODE_OAUTH_TOKEN'] = re.sub(r'\s+', '', TOKEN)
     try:
-        r = subprocess.run([exe, '-p', '--model', 'claude-opus-5-5', '--output-format', 'json', '--system-prompt', SYSTEM,
-                            '--permission-mode', 'dontAsk', '--no-session-persistence'], input=USER, capture_output=True, text=True, timeout=900, cwd=tempfile.mkdtemp(), env=env)
+        r = subprocess.run([exe, '-p', '--model', 'claude-opus-5-5', '--effort', 'max', '--output-format', 'json', '--system-prompt', SYSTEM,
+                            '--permission-mode', 'dontAsk', '--no-session-persistence'], input=USER, capture_output=True, text=True, timeout=1500, cwd=tempfile.mkdtemp(), env=env)
     except Exception as e: status(False, 'cli', '못 돌림: ' + repr(e)[:280], d=D); print('flow_judge: CLI 못 돌림', repr(e)[:300]); sys.exit(0)
     if r.returncode != 0: m = (r.stderr or r.stdout)[-600:]; status(False, 'cli', f'실패 {r.returncode}: ' + m[-280:], d=D); print('flow_judge: CLI 실패', m); sys.exit(0)
     o = json.loads(r.stdout)
