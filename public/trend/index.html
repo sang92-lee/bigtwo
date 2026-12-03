@@ -1813,13 +1813,15 @@ function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=
     myV=h=>{const p=PK[h.s+'|'+h.d];return p?p.v:iBought(h)?'y':null},eff=h=>h.ret==null?null:(h.hit&&h.stop?(h.stop/h.px-1)*100:h.ret),last=H.reduce((a,h)=>h.d>a?h.d:a,'');
   const rows=H.map(h=>{const k=h.s+'|'+h.d,cj=clJ(J,h.s,h.d),me=myV(h),hide=h.d===last&&!me,r=eff(h),pick=v=>{const P=loadPick();P[k]={v,t:new Date().toISOString()};savePick(P);redraw()};
     return el('div',{class:'dsec'},[el('b',{text:`${h.s} · ${md(h.d)} 신호 · ${r==null?'결과 아직':pct(r/100)+(h.hit?' (손절에 닿음)':'')}`}),
-      el('p',{class:'t15',text:`모델 ${MB.has(k)?'샀음':'안 삼'} · Claude ${hide?'? (먼저 고르면 보여요)':cj?(cj.v==='yes'?'산다':'안 산다'):'판단 없음'} · 나 ${me==='y'?'산다':me==='n'?'넘김':'?'}`}),
+      el('p',{class:'t15',text:`물길 ${h.on?h.fl:h.fl?h.fl+'(약함)':'없음'} · 모델 ${MB.has(k)?'샀음':'안 삼'} · Claude ${hide?'? (먼저 고르면 보여요)':cj?(cj.v==='yes'?'산다':'안 산다'):'판단 없음'} · 나 ${me==='y'?'산다':me==='n'?'넘김':'?'}`}),
       hide?el('div',{class:'row'},[el('button',{type:'button',class:'btn ghost',text:'나도 산다',onclick:()=>pick('y')}),el('button',{type:'button',class:'btn ghost',text:'넘긴다',onclick:()=>pick('n')})]):null])});
   const avg=f=>{const a=H.filter(h=>eff(h)!=null&&f(h));return a.length?[a.reduce((x,h)=>x+eff(h),0)/a.length,a.length]:null},fmt=v=>v?`${pct(v[0]/100)} (${v[1]}건)`:'아직 없음',nDone=H.filter(h=>eff(h)!=null).length;
-  const sM=avg(h=>MB.has(h.s+'|'+h.d)),sC=avg(h=>{const c=clJ(J,h.s,h.d);return c&&c.v==='yes'}),sI=avg(h=>myV(h)==='y'),sA=avg(()=>true);
+  const sM=avg(h=>MB.has(h.s+'|'+h.d)),sC=avg(h=>{const c=clJ(J,h.s,h.d);return c&&c.v==='yes'}),sI=avg(h=>myV(h)==='y'),sA=avg(()=>true),sF=avg(h=>h.on),
+    ln=(a,v,t)=>el('div',{class:'sec'},[el('span',{text:a}),el('span',{text:fmt(v)+' · '+t})]);
   return el('details',{class:'addbox more'},[el('summary',{text:`신호마다 누가 골랐나 · ${H.length}개`}),el('div',{class:'dlist',cx:'mt8'},[
-    el('div',{class:'dsec'},[el('b',{text:'고른 것의 평균 결과 (신호 값에서 지금까지)'}),el('p',{class:'t15',text:`모델 ${fmt(sM)} · Claude ${fmt(sC)} · 나 ${fmt(sI)} · 신호 전부 ${fmt(sA)}`}),
-      el('p',{class:'sub',text:(nDone<20?`결과가 나온 신호가 아직 ${nDone}건이에요. 20건은 쌓여야 견줄 만해요. `:'')+'같은 SEPA 신호에서 누가 더 잘 골랐는지 봐요. 손절에 닿은 건 손절 값으로 쳐요.'})]),...rows])])}
+    el('div',{class:'dsec'},[el('b',{text:'고른 것의 평균 결과 (신호 값에서 지금까지)'}),
+      el('div',{class:'fb',cx:'mt8'},[ln('신호 전부',sA,'고르지 않고 다 샀다면'),ln('물길만',sF,'물길 지도에 있던 것만'),ln('모델',sM,'미너비니 순서로 산 것'),ln('Claude',sC,'물길 + 생각으로 고른 것'),ln('나',sI,'내가 고른 것')]),
+      el('p',{class:'sub',cx:'mt8',text:'물길만 − 신호 전부 = 고수들 의견의 힘, Claude − 물길만 = Claude 생각의 힘이에요. 손절에 닿은 건 손절 값으로 쳐요.'+(nDone<20?`\n결과가 나온 신호가 아직 ${nDone}건이에요. 20건은 쌓여야 견줄 만해요.`:'')})]),...rows])])}
 // Claude 계좌 시작 금액(고정): 정해 둔 금액(2억) → 처음 돈 → 첫 기록
 const clBase=(C,cv)=>C.start.base||C.start.c0||(C.hist[0]||[])[1]||cv;
 // 그날 종가로 계좌 값 (같은 날 견주기 기준값)
