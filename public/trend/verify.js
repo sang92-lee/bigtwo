@@ -171,7 +171,7 @@ window.TTV = (() => {
     // 숫자 칸 가운데 누르면 아래에 펼쳐지는 것(겨루기의 미너비니·나·Claude)
     const cells = () => [...view().querySelectorAll('.kv > button[aria-expanded]')].filter(vis);
     for (let i = 0; i < cells().length; i++) { let b = cells()[i]; if (!b) break; const name = '겨루기 ' + txt(b.querySelector('span') ? b.querySelector('span').textContent : b.textContent, 8), g = b.closest('.grp') || view(); if (b.getAttribute('aria-expanded') !== 'true') b.click(); await sleep(350);
-      g.querySelectorAll('details:not([open])').forEach(d => { d.open = true; }); await sleep(200);
+      g.querySelectorAll('details:not([open])').forEach(d => { d.open = true; }); [...g.querySelectorAll('.ehr[aria-expanded="false"]')].slice(0, 3).forEach(r => r.click()); await sleep(250);   // 접는 줄과 들고 있는 것 표의 줄도 펼쳐서 봄
       if (g.querySelector('.loading,[data-wait]')) add(res.stuck, name);
       junk(g).forEach(x => add(res.junk, name + ': ' + x.text)); overflow(g).forEach(x => add(res.overflow, name + ': ' + x.why + ' [' + x.at + ']'));
       wraps(g).forEach(x => x.is.filter(s => !s.startsWith('마지막')).forEach(s => add(res.wraps, name + ': ' + s)));
