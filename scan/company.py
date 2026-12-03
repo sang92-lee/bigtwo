@@ -15,6 +15,7 @@ def judge(x, q):
     """x: 후보 한 줄(rs, fw, nqr, nye …), q: {'eps': rows, 'rev': rows} 또는 None"""
     e = yoy(q['eps']) if q and q.get('eps') else []; r = yoy(q['rev']) if q and q.get('rev') else []
     x['eh'] = [v for v, _ in e]; x['rh'] = [v for v, _ in r]
+    x['ehr'] = [bool(t) for _, t in e]   # 그 분기 %가 진짜인가 (작년이 적자면 False: eh의 +100은 흑자 전환, -100은 적자) — 앱 글자용, 판정엔 안 씀
     lead = x.get('rs', 0) >= 95
     if not e: x['cg'], x['cw'] = ('L' if lead else 'C'), '이익 자료 없음' + (' · RS %d 차트 힘' % x['rs'] if lead else ''); return x
     e0, real0 = e[-1]; e1 = e[-2][0] if len(e) > 1 else None; r0 = r[-1][0] if r else None
