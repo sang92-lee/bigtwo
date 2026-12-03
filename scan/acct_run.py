@@ -6,7 +6,8 @@
 주문은 그날 종가로 내고 다음 장 시작가로 체결한다(다음 날 아침 운용 때 적힘).
 
     pip install playwright && python -m playwright install chromium
-    python scan/acct_run.py
+    python scan/acct_run.py          # 아침: 체결 → 손절 → 팔기 규칙 → 살 주문
+    python scan/acct_run.py --fill   # 장 시작 뒤: 주문을 오늘 시작가로 체결만
 """
 import json
 import os
@@ -31,7 +32,7 @@ def main():
         pg = b.new_page()
         logs = []
         pg.on('console', lambda m: logs.append(m.text) if m.type == 'error' else None)
-        pg.goto(f'http://127.0.0.1:{PORT}/trend/?demo=acctrun', wait_until='domcontentloaded')
+        pg.goto(f'http://127.0.0.1:{PORT}/trend/?demo=acctrun' + ('&fill=1' if '--fill' in sys.argv else ''), wait_until='domcontentloaded')
         pg.wait_for_function('window.__ACCT', timeout=300000)
         S = pg.evaluate('window.__ACCT')
         b.close()
@@ -46,7 +47,7 @@ def main():
         last = (A['tl'] or [[None, []]])[-1]
         print(f"{nm}: {A['asof']} · 현금 {round(A['cash']):,} · 종목 {len(A['pos'])} · 주문 {len(A.get('pend') or [])}"
               + (f" · 판단 기다림 {A.get('wait')}" if A.get('wait') else ''))
-        for t in last[1] if last[0] == A['asof'] else []:
+        for t in last[1] if (last[0] == A['asof'] or (len(last) > 3 and last[3] == 'fill')) else []:
             print('   ', t)
 
 

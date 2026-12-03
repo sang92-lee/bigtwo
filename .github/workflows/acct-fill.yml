@@ -1,0 +1,32 @@
+name: acct-fill
+# 장 시작 뒤 체결만 (2026-12-04 해기 "개장 후 작업은 없네"): 아침에 낸 미너비니·Claude 계좌 주문을 그날 장 시작가로 체결해 acct.json에 적는다.
+# Claude를 부르지 않음(사용량 0). 사고팔 결정·손절선·팔기 규칙은 아침 스캔 뒤 운용(scan.yml)에서만.
+on:
+  schedule:
+    - cron: "13 0 * * 1-5"    # 한국 9:13 (한국 장 시작 9:00 뒤)
+    - cron: "43 14 * * 1-5"   # 한국 23:43 (미국 장 시작 23:30, 서머타임엔 22:30 뒤)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: acct
+  cancel-in-progress: false
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 주문 체결
+        run: |
+          pip install --quiet playwright && python -m playwright install --with-deps chromium >/dev/null
+          python scan/acct_run.py --fill
+      - name: commit
+        run: |
+          git config user.name "trend-scan-bot"
+          git config user.email "trend-scan-bot@users.noreply.github.com"
+          git add public/trend/acct.json
+          git diff --cached --quiet || (git commit -m "두 계좌 장 시작 체결 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))
