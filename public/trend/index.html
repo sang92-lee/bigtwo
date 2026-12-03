@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#f2f2f7"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#fff7f0"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>
 /* =====================================================================
    추세 감별사 — 디자인 기준 하나 (아이폰 주식·건강·설정 앱)
    규칙: 새 스타일은 여기 해당 칸에만 쓴다. 맨 뒤에 덧대지 않는다.
@@ -8,28 +8,32 @@
 :root{
   color-scheme:only light;
   /* 바탕 */
-  --bg:#f2f2f7; --card:#fff; --soft:#f2f2f7; --track:rgba(120,120,128,.12); --line:rgba(60,60,67,.16); --grid:#f0f0f4;
+  --bg:#fff7f0; --card:#fff; --soft:#fdf1e7; --track:rgba(170,105,60,.11); --line:rgba(140,80,40,.13); --grid:#f8ece2;
   /* 글자 */
-  --ink:#000; --ink2:#3a3a3c; --muted:#6e6e73; --faint:#c4c4c7;
+  --ink:#2b1d14; --ink2:#5b4536; --muted:#85695a; --faint:#d8c6b8;
   /* 시스템 색 */
   --green:#34c759; --red:#ff3b30; --blue:#007aff; --orange:#ff9500; --yellow:#ffcc00; --purple:#af52de; --teal:#30b0c7; --pink:#ff2d55; --indigo:#5856d6;
-  --brand:#f0501a; --brand-ink:#fff; --brand-soft:rgba(240,80,26,.14); --brand-text:#b93c0d; /* 밝은 바탕 위 작은 주황 글자 (대비 4.5:1 넘게) */
+  --brand:#f0501a; --brand-ink:#fff; --brand-soft:rgba(255,110,60,.14); --brand-text:#c2410c; /* 밝은 바탕 위 작은 주황 글자 (대비 4.5:1 넘게) */
   /* 뜻 색 (좋음·주의·나쁨·정보) */
   --up:var(--green); --down:var(--red);
-  --ok-bg:rgba(52,199,89,.12);  --ok-ink:#248a3d;
-  --meh-bg:rgba(120,120,128,.12); --meh-ink:#3a3a3c;
-  --bad-bg:rgba(255,59,48,.10); --bad-ink:#d70015;
-  --info-bg:rgba(0,122,255,.08);
+  --ok-bg:#e9f8ec;  --ok-ink:#2b8a3e;
+  --meh-bg:rgba(170,105,60,.10); --meh-ink:#5b4536;
+  --bad-bg:#ffeeee; --bad-ink:#c92a2a;
+  --info-bg:rgba(255,140,70,.10);
   --chip:var(--track);
   /* 수익률 (한국식: 오름 빨강, 내림 파랑) */
-  --rise:#ff3b30; --fall:#007aff; --tri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M6 1.3 10.9 8.7H1.1Z' fill='black' stroke='black' stroke-width='1.9' stroke-linejoin='round'/%3E%3C/svg%3E"); --rise-ink:#d70015; --rise-bg:rgba(255,59,48,.10); --fall-ink:#0a5fd6; --fall-bg:rgba(0,122,255,.10);
+  --rise:#f03e3e; --fall:#3b82f6; --tri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M6 1.3 10.9 8.7H1.1Z' fill='black' stroke='black' stroke-width='1.9' stroke-linejoin='round'/%3E%3C/svg%3E"); --rise-ink:#e03131; --rise-bg:rgba(240,62,62,.10); --fall-ink:#1c64f2; --fall-bg:rgba(59,130,246,.10);
   /* 차트 선 */
   --m50:#af52de; --m150:#ff9500; --m200:#8e8e93; --hl:#ffcc00; --base:#af52de; --c1:#ff3b30; --c2:#8e8e93; --c3:#3a3a3c; --c4:#ff9500;
   /* 글꼴 */
   --font:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',BlinkMacSystemFont,'Noto Sans KR',system-ui,sans-serif; --num:var(--font); --round:var(--font);
   /* 크기 단계: 34 화면 제목 · 22 섹션 · 17 본문 · 15 보조 · 13 설명 · 11 최소 */
-  --r-card:18px; --r-inner:12px; --pad:16px;
-  --shadow:none;
+  --r-card:22px; --r-inner:14px; --pad:16px;
+  --shadow:0 8px 24px rgba(160,80,30,.08); --sh-hero:0 14px 30px rgba(255,90,54,.28);
+  /* 불꽃 그라데이션: 시장이 보통(기본)·좋음(금빛)·나쁨(자줏빛) */
+  --flame:linear-gradient(135deg,#ff9f43 0%,#ff5a36 55%,#e8364f 100%); --flame-ok:linear-gradient(135deg,#ffc94d 0%,#ff8a3d 60%,#ff5a36 100%); --flame-bad:linear-gradient(135deg,#ff6b6b 0%,#d6336c 50%,#7048e8 100%);
+  /* 종목 둥근 그림 색 */
+  --av0:linear-gradient(135deg,#ff9f43,#ff5a36); --av1:linear-gradient(135deg,#845ef7,#5c7cfa); --av2:linear-gradient(135deg,#38d9a9,#0ca678); --av3:linear-gradient(135deg,#f783ac,#e64980); --av4:linear-gradient(135deg,#4dabf7,#1c7ed6); --av5:linear-gradient(135deg,#ffd43b,#f59f00);
 }
 
 /* 2. 바탕 ------------------------------------------------------------- */
@@ -66,11 +70,11 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .thought{display:grid;gap:4px}.thought p{margin:0;font-size:17px;font-weight:600;line-height:1.5;text-wrap:pretty}
 
 /* 5. 묶음 (섹션 제목 + 카드) ------------------------------------------- */
-.card{background:var(--card);border:0;border-radius:var(--r-card);padding:var(--pad);box-shadow:none}
+.card{background:var(--card);border:0;border-radius:var(--r-card);padding:var(--pad);box-shadow:var(--shadow)}.grp>.dlist,.grp>.mm{box-shadow:var(--shadow)}:is(.card,.rows,.dlist,.mm,.rowd,.hcard,.tools) :is(.card,.rows,.hcard,.mm,.dlist){box-shadow:none}
 .grp{display:grid;gap:8px;margin-top:10px}.grp>.card{margin:0}
 .gh{display:flex;align-items:center;gap:8px;padding:4px 16px 0}
 .gn{margin:-4px 16px 2px;font-size:15px;color:var(--muted);line-height:1.4}
-.cnt{font-size:14px;font-weight:600;color:var(--muted);background:var(--track);border-radius:999px;padding:1px 9px;letter-spacing:0}
+.cnt{font-size:14px;font-weight:600;color:var(--brand-text);background:var(--brand-soft);border-radius:999px;padding:1px 9px;letter-spacing:0}
 
 /* 접는 칸 (addbox) — 설정 앱 줄 */
 .addbox summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-size:17px;font-weight:600}
@@ -87,7 +91,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .tools>.addbox.more>summary{font-size:17px;color:var(--ink)}.tools>.addbox.more>summary::after{border-color:var(--faint)}
 
 /* 6. 버튼 ------------------------------------------------------------- */
-.btn{border:0;background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:13px;min-height:50px;width:100%;font-size:17px;font-weight:600;cursor:pointer;transition:transform 100ms ease-out,filter 100ms ease-out}
+.btn{border:0;background:var(--flame);color:var(--brand-ink);border-radius:14px;padding:13px;min-height:50px;width:100%;font-size:17px;font-weight:600;cursor:pointer;transition:transform 100ms ease-out,filter 100ms ease-out}
 .btn:active{transform:scale(.97);filter:brightness(.94)}
 .btn.ghost{background:var(--track);color:var(--ink)}
 .btn:disabled{background:var(--track);color:var(--muted);cursor:default}
@@ -108,7 +112,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .prog{font-size:14px;color:var(--ink);background:var(--track);border-radius:99px;padding:4px 10px;white-space:nowrap}.prog:empty{display:none}.prog b{font-size:14px}
 .pbar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}.pbar i{display:block;height:100%;background:var(--brand);transition:width .3s}
 .ptr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;z-index:900;transform:translate(-50%,-60px);padding:8px 14px;border-radius:999px;background:var(--card,#fff);box-shadow:0 2px 12px rgba(0,0,0,.14);font-size:13px;font-weight:600;color:var(--sub,#8a8a8e);pointer-events:none;transition:transform .2s ease}.ptr.go{color:var(--brand-text)}@media(prefers-reduced-motion:reduce){.ptr{transition:none}}
-.splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;background:var(--brand);color:#fff;text-align:center;transition:opacity .45s ease}.splash.out{opacity:0;pointer-events:none}.splash b{font-size:34px;font-weight:700;letter-spacing:-.02em}.splash span{font-size:17px;line-height:1.5;opacity:.92;max-width:20em;word-break:keep-all}.splash small{font-size:15px;font-weight:600;margin-top:18px}@media(prefers-reduced-motion:reduce){.splash{transition:none}}
+.splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;background:var(--flame);color:#fff;text-align:center;transition:opacity .45s ease}.splash.out{opacity:0;pointer-events:none}.splash b{font-size:34px;font-weight:700;letter-spacing:-.02em}.splash span{font-size:17px;line-height:1.5;opacity:.92;max-width:20em;word-break:keep-all}.splash small{font-size:15px;font-weight:600;margin-top:18px}@media(prefers-reduced-motion:reduce){.splash{transition:none}}
 .loading{display:flex;align-items:center;gap:8px}.loading::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--track);border-top-color:var(--brand);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -119,11 +123,11 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .fbar button[aria-pressed="true"]{background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);font-weight:600}
 
 /* 9. 종목 목록 (주식 앱 줄) ------------------------------------------- */
-.rows{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--card);border-radius:var(--r-card);overflow:hidden}
+.rows{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--card);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow)}
 .rowwrap{position:relative;background:transparent}
 .rowwrap+.rowwrap::before{content:'';position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--line)}
 .rowi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:64px;padding:12px 16px;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:background-color 120ms ease-out}
-.rowi:active{background:rgba(0,0,0,.05)}
+.rowi[data-av]{grid-template-columns:40px minmax(0,1fr) auto}.rowi[data-av]::before{content:attr(data-av);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:-.02em;color:#fff;background:var(--av0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}.rowi[data-avc="1"]::before{background:var(--av1)}.rowi[data-avc="2"]::before{background:var(--av2)}.rowi[data-avc="3"]::before{background:var(--av3)}.rowi[data-avc="4"]::before{background:var(--av4)}.rowi[data-avc="5"]::before{background:var(--av5)}.rowi:active{background:rgba(160,80,30,.05)}
 .rowi .l{display:grid;gap:2px;min-width:0}
 .rowi .t1{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}
 .rowi .t1 .tk{font-size:17px;font-weight:600;flex:none}
@@ -166,13 +170,13 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 
 /* 11. 요약 카드 (건강 앱) -------------------------------------------- */
 .hgrid{display:grid;gap:12px}.hpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hcard{display:grid;gap:10px;background:var(--card);border-radius:var(--r-card);padding:14px 16px 16px;border:0;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:transform 120ms ease-out}
+.hcard{display:grid;gap:10px;background:var(--card);border-radius:var(--r-card);padding:14px 16px 16px;border:0;box-shadow:var(--shadow);width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:transform 120ms ease-out}
 .hcard:active{transform:scale(.98)}
 .hcard .hh{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;white-space:nowrap;min-width:0}
 .hcard .hh svg{width:20px;height:20px;flex:none}
 .hcard .hh .when{margin-left:auto;font-size:15px;font-weight:400;color:var(--muted);display:flex;align-items:center;gap:6px}
 .hcard .hh .when::after{content:'';width:7px;height:7px;border-right:2px solid var(--faint);border-top:2px solid var(--faint);transform:rotate(45deg)}
-.hcard.hero{padding:18px 16px;cursor:default}.hcard.hero .hh .when::after{display:none}.hcard.hero .btn{margin-top:4px}.hcard.hero .fbar{margin-top:2px}
+.hcard.hero{padding:18px 16px;cursor:default}.hcard.flame{background:var(--flame);color:#fff;box-shadow:var(--sh-hero);position:relative;overflow:hidden;isolation:isolate}.hcard.flame.t-ok{background:var(--flame-ok)}.hcard.flame.t-bad{background:var(--flame-bad);box-shadow:0 14px 30px rgba(112,72,232,.26)}.hcard.flame::after{content:'';position:absolute;right:-46px;top:-58px;width:184px;height:184px;border-radius:50%;background:rgba(255,255,255,.14);z-index:-1;pointer-events:none}.hcard.flame .hh,.hcard.flame .hv b{color:#fff}.hcard.flame .hh .when,.hcard.flame .hn,.hcard.flame .hv span{color:rgba(255,255,255,.86)}.hcard.flame .hh .when::after{border-color:rgba(255,255,255,.7)}.hcard.flame .fb .sec span:first-child{color:rgba(255,255,255,.72)}.hcard.flame .fb .sec>span+span{color:#fff}.hcard.flame .more>summary{color:#fff}.hcard.flame .more>summary::after{border-color:#fff}.hcard.flame .ilist{background:rgba(255,255,255,.14);border-radius:14px}.hcard.flame .ili,.hcard.flame .ili *{color:#fff}.hcard.hero .hh .when::after{display:none}.hcard.hero .btn{margin-top:4px}.hcard.hero .fbar{margin-top:2px}
 .hcard .hv{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
 .hcard .hv b{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .hcard .hv span{font-size:17px;font-weight:600;color:var(--muted)}
@@ -195,7 +199,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 
 .kv{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:var(--r-inner);padding:12px 4px}
 .kv>div{display:grid;gap:2px;justify-items:center;text-align:center}.kv.vs3{grid-template-columns:repeat(3,1fr)}.kv.vs2{grid-template-columns:repeat(2,1fr)}.kv .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.dot.or{background:var(--orange)}.dot.bl{background:var(--blue)}.dot.gr{background:var(--green)}.dot.pu{background:var(--purple)}
-.flowmap svg{display:block;width:100%;height:auto}.flowmap .w{fill:none;stroke:var(--blue);stroke-opacity:.3;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.flowmap g[data-i]{cursor:pointer}.flowmap rect{fill:var(--track);stroke:none}.flowmap .new rect{fill:var(--brand-soft)}.flowmap .run rect{fill:var(--info-bg)}.flowmap .dry rect,.flowmap .unk rect{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:4 3}.flowmap .on rect{stroke:var(--ink);stroke-width:2;stroke-dasharray:none}.flowmap text{font-family:var(--font);text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.flowmap .wl{fill:var(--blue);fill-opacity:.2}.flowmap .tide{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:2.2;stroke-linecap:round}.tide-k{display:inline-block;width:10px;border-top:2.2px solid var(--ink);border-radius:2px;opacity:.55;margin:0 2px 0 6px}.flowmap .new .wl{fill:var(--brand)}.flowmap .known .wl,.flowmap .dry .wl{fill:var(--m200)}.flowmap .nd{fill:var(--brand)}.flowmap .tr{fill:var(--ink2);stroke:var(--ink2);stroke-width:1.6;stroke-linejoin:round;opacity:.7}.flowmap .t{font-weight:600}.flowmap .s{font-size:12px;fill:var(--muted)}.flowmap .new .t{fill:var(--brand)}.flowmap .run .t{fill:var(--blue)}.flowmap .dry text,.flowmap .unk text{fill:var(--muted)}.dot.new{background:var(--brand)}.dot.in{background:var(--rise)}.dot.out{background:var(--fall)}.dot.run{background:var(--blue)}.dot.known{background:var(--m200)}.dot.dry,.dot.unk{background:var(--faint)}.vschart svg{display:block}.vschart text{font-size:12px;fill:var(--muted)}.vschart line.g{stroke:var(--line);stroke-width:1}.vschart line.z{stroke:var(--muted);stroke-width:1}.kv>div+div{box-shadow:inset .5px 0 0 var(--line)}
+.flowmap svg{display:block;width:100%;height:auto}.flowmap .w{fill:none;stroke:var(--blue);stroke-opacity:.3;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.flowmap g[data-i]{cursor:pointer}.flowmap rect{fill:var(--track);stroke:none}.flowmap .new rect{fill:var(--brand-soft)}.flowmap .run rect{fill:rgba(59,130,246,.11)}.flowmap .dry rect,.flowmap .unk rect{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:4 3}.flowmap .on rect{stroke:var(--ink);stroke-width:2;stroke-dasharray:none}.flowmap text{font-family:var(--font);text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.flowmap .wl{fill:var(--blue);fill-opacity:.2}.flowmap .tide{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:2.2;stroke-linecap:round}.tide-k{display:inline-block;width:10px;border-top:2.2px solid var(--ink);border-radius:2px;opacity:.55;margin:0 2px 0 6px}.flowmap .new .wl{fill:var(--brand)}.flowmap .known .wl,.flowmap .dry .wl{fill:var(--m200)}.flowmap .nd{fill:var(--brand)}.flowmap .tr{fill:var(--ink2);stroke:var(--ink2);stroke-width:1.6;stroke-linejoin:round;opacity:.7}.flowmap .t{font-weight:600}.flowmap .s{font-size:12px;fill:var(--muted)}.flowmap .new .t{fill:var(--brand)}.flowmap .run .t{fill:var(--blue)}.flowmap .dry text,.flowmap .unk text{fill:var(--muted)}.dot.new{background:var(--brand)}.dot.in{background:var(--rise)}.dot.out{background:var(--fall)}.dot.run{background:var(--blue)}.dot.known{background:var(--m200)}.dot.dry,.dot.unk{background:var(--faint)}.vschart svg{display:block}.vschart text{font-size:12px;fill:var(--muted)}.vschart line.g{stroke:var(--line);stroke-width:1}.vschart line.z{stroke:var(--muted);stroke-width:1}.kv>div+div{box-shadow:inset .5px 0 0 var(--line)}
 .kv span{font-size:15px;color:var(--muted)}.kv b.down{color:var(--bad-ink)}.qv{font-size:15px;color:var(--ink2);font-weight:600}.kv b{font-size:clamp(14px,3.9vw,17px);font-weight:600;letter-spacing:-.03em;white-space:nowrap}.kv>div{min-width:0;padding:0 2px}.kv small{font-size:14px;color:var(--muted);white-space:nowrap}
 .mm{background:var(--card);border-radius:var(--r-card);padding:14px 16px 6px;display:grid;grid-template-columns:minmax(0,1fr)}.card .mm,.rowd .mm,.mm .mm{background:var(--soft);border-radius:var(--r-inner);padding:10px 14px 2px}.tools .mm{background:none;border-radius:0;padding:0}.tools .dlist{background:none;border-radius:0}.tools .dlist .dsec{padding:10px 0}
 .mm>.t13{color:var(--muted);font-size:15px}.mm>.fb{border-top:.5px solid var(--line);margin-top:12px;padding:12px 0 10px}
@@ -283,9 +287,9 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
 
 /* 15. 아래 탭 막대 (떠 있는 유리) ------------------------------------ */
-.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:0;margin:0;padding:5px;border-radius:32px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.7)}.only-bowl .tabs{display:none}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:0;margin:0;padding:5px;border-radius:32px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgba(160,80,30,.16),0 0 0 .5px rgba(120,60,20,.08),inset 0 1px 0 rgba(255,255,255,.7)}.only-bowl .tabs{display:none}
 .tabs button{flex:1;min-width:0;display:grid;justify-items:center;align-content:center;gap:2px;padding:2px 0;min-height:52px;border:0;border-radius:26px;background:none;box-shadow:none;cursor:pointer;color:var(--ink2);font-size:11px;font-weight:500;letter-spacing:.01em;white-space:nowrap}
-.tabs button[aria-pressed="true"]{background:rgba(120,120,128,.14);color:var(--brand-text);font-weight:600}.tabs button[hidden]{display:none}
+.tabs button[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand-text);font-weight:600}.tabs button[hidden]{display:none}
 .tabs button.nw{position:relative}.tabs button.nw::after{content:'';position:absolute;top:7px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:var(--brand)}.tabs svg{width:24px;height:24px;display:block;transition:transform 100ms ease-out}.tabs button:active svg{transform:scale(.9)}
 
 /* 16. 배치 도우미 (화면 코드에 style 대신 이 이름만 쓴다) ----------- */
@@ -550,7 +554,7 @@ const icn=(k,col)=>{const d=document.createElement('span');d.style.display='inli
 const ck=t=>{const out=[];String(t).split(' · ').forEach((p,i)=>{if(i)out.push(tx(' · '));p.split(/(\([^)]*\))/).forEach(q=>{if(!q)return;if(!q.trim()){out.push(tx(q));return}if(/^\s/.test(q))out.push(tx(' '));out.push(el('span',{class:'ck',text:q.trim()}));if(/\s$/.test(q))out.push(tx(' '))})});return out};
 function grp(title,cnt,note,kids){return el('section',{class:'grp'},[el('h2',{class:'gh'},[el('span',{text:title}),cnt!=null?el('span',{class:'cnt',text:String(cnt)}):'']),note?el('p',{class:'gn',text:note}):'',...kids])}
 function toolBox(title){const c=el('div',{class:'card tools'});return[grp(title,null,null,[c]),c]}
-function hcard({ic,col,name,when,val,unit,note,go,tag='button',kids}){return el(tag,tag==='button'?{type:'button',class:'hcard',onclick:go}:{class:'hcard hero'},[
+function hcard({ic,col,name,when,val,unit,note,go,tag='button',kids,flame}){if(flame)col='#fff';return el(tag,tag==='button'?{type:'button',class:'hcard'+(flame?' flame':''),onclick:go}:{class:'hcard hero'+(flame?' flame':'')},[
   el('div',{class:'hh',style:`color:${col}`},[icn(ic,col),tx(name),when!=null?el('span',{class:'when',text:when}):null]),
   el('div',{class:'hv'},[el('b',{text:val}),unit?el('span',{text:unit}):null]),note?el('div',{class:'hn',text:note}):null,...(kids||[])])}
 let NAVD=false,NAVI=false;
@@ -1537,7 +1541,7 @@ function reviewSection(){const R=loadRev();if(!R.length)return null;
     const now=el('span',{class:'chip',text:g0!=null?pct(g0):'–'}),note=el('textarea',{class:'field',rows:'2',placeholder:'왜 샀고, 무엇을 배웠나 (한 줄)','aria-label':r.s+' 복기 메모',value:r.note||''});note.value=r.note||'';
     note.addEventListener('change',()=>{const R2=loadRev(),x=R2.find(y=>y.s===r.s);if(x){x.note=note.value.trim();saveRev(R2)}});
     const back=el('button',{type:'button',class:'linkbtn',text:'내 주식으로 되돌리기',onclick:()=>{const M=loadMine();if(!M.some(y=>y.s===r.s))M.push({s:r.s,cost:r.cost,qty:r.qty,date:r.date,stop:null});saveMine(M);saveRev(loadRev().filter(y=>y.s!==r.s));mine($('view'))}});
-    const d=el('details',{class:'rowwrap'},[el('summary',{class:'rowi'},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(r.s)}),nmSmall(r.s)?el('span',{class:'ko',text:nmSmall(r.s)}):'']),
+    const d=el('details',{class:'rowwrap'},[el('summary',{class:'rowi',...avA(r.s)},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(r.s)}),nmSmall(r.s)?el('span',{class:'ko',text:nmSmall(r.s)}):'']),
         el('span',{class:'mini',text:`평단 ${$m(r.cost)}${r.qty?' · '+r.qty+'주':''}${r.date?' · '+r.date.slice(2).replace(/-/g,'.')+' 삼':''}${r.note?' · '+r.note:''}`})]),el('span',{class:'r'},[now])]),
       el('div',{class:'rowd'},[note,el('p',{class:'sub',cx:'m0',text:`${r.moved.slice(5).replace('-','/')}에 옮김${r.px?` · 그때 ${$m(r.px)} (${pct(g0)})`:''}`}),back])]);
     box.append(d);quote(r.s).then(q=>{now.textContent='지금 '+pct(q.price/r.cost-1);now.className='chip '+(q.price>=r.cost?'ok':'bad')}).catch(()=>{})});
@@ -1733,7 +1737,7 @@ function flowMap(root,kids,sel,pick){const W=320,CW=98,GX=13,RH=52,RG=22,X=i=>(i
   d.innerHTML=`<svg viewBox="-2 -2 ${W+4} ${H+4}" role="group" aria-label="${esc(root[0])} 물길 지도">`+(w?`<path class="w" d="${w}"/>`:'')+box(50,0,220,48,root[0],root[1],'run')+kids.map((k,i)=>box(X(i),Y(Math.floor(i/3)),CW,RH,k.t,k.sub,k.st+(sel===i?' on':''),i,k.pw,k.tr,k.nw,k.pw0)).join('')+'</svg>';
   const go=e=>{const g=e.target.closest('[data-i]');if(g&&(e.type==='click'||e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}};d.addEventListener('click',go);d.addEventListener('keydown',go);return d}
 async function flowCard(){const F=await loadFlows();if(!F||!F.flows)return null;const PX=await loadFlowPx(),LG=await loadLvlog(),TK=F.tk||{},pxOf=c=>{const k=TK[c];return k&&PX&&PX.t?PX.t[k.s]:null},pc=v=>(v>0?'+':'')+v.toFixed(0)+'%';
-  const stockRow=(c,sub,go)=>{const k=TK[c],x=pxOf(c),nm=c.replace(/ [A-Z][A-Z-]{0,5}$/,'');return el('div',{class:'rowwrap'},[el(go?'button':'div',go?{type:'button',class:'rowi',onclick:go}:{class:'rowi'},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nm}),k&&k.m==='us'?el('span',{class:'ko',text:k.s}):null]),el('span',{class:'mini',text:sub})]),el('span',{class:'r'},x?[el('span',{class:'chip',cx:x.sp?'new':FSC[x.st],text:x.sp||FST[x.st]}),el('span',{class:'chip',text:'한 달 '+pc(x.r1m)})]:[el('span',{class:'chip',text:'자료 없음'})])])])};const ST=F.states,TRO=x=>({up:0,flat:1,down:2})[x.tr]??1,byPw=(a,b)=>(b.pw||0)-(a.pw||0)||TRO(a)-TRO(b)||FLO.indexOf(a.st)-FLO.indexOf(b.st),L=F.flows.slice().sort(byPw).map(f=>(f.br.sort(byPw),f)),pwT=x=>`물길 강도 ${'●'.repeat(x.pw||0)}${'○'.repeat(5-(x.pw||0))} ${F.pw[x.pw||0]}${x.pw&&x.tr?' · '+F.tr[x.tr]:''}`;
+  const stockRow=(c,sub,go)=>{const k=TK[c],x=pxOf(c),nm=c.replace(/ [A-Z][A-Z-]{0,5}$/,'');return el('div',{class:'rowwrap'},[el(go?'button':'div',go?{type:'button',class:'rowi',onclick:go,...avA(k&&k.s)}:{class:'rowi',...avA(k&&k.s)},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nm}),k&&k.m==='us'?el('span',{class:'ko',text:k.s}):null]),el('span',{class:'mini',text:sub})]),el('span',{class:'r'},x?[el('span',{class:'chip',cx:x.sp?'new':FSC[x.st],text:x.sp||FST[x.st]}),el('span',{class:'chip',text:'한 달 '+pc(x.r1m)})]:[el('span',{class:'chip',text:'자료 없음'})])])])};const ST=F.states,TRO=x=>({up:0,flat:1,down:2})[x.tr]??1,byPw=(a,b)=>(b.pw||0)-(a.pw||0)||TRO(a)-TRO(b)||FLO.indexOf(a.st)-FLO.indexOf(b.st),L=F.flows.slice().sort(byPw).map(f=>(f.br.sort(byPw),f)),pwT=x=>`물길 강도 ${'●'.repeat(x.pw||0)}${'○'.repeat(5-(x.pw||0))} ${F.pw[x.pw||0]}${x.pw&&x.tr?' · '+F.tr[x.tr]:''}`;
   const B0=lvBase(LG,String((F.lv&&F.lv.d)||(PX&&PX.us)||'').split('/')[0]),chg=(k,now)=>{const b=now>0&&B0(k);if(!b)return'';const d=(now||0)-(b.pw||0);return' · '+md(b.d)+(d>0?'보다 +'+d:d<0?'보다 '+d:'부터 그대로')},
     FA=(fid,bn)=>{const o=PX&&PX.f&&PX.f[fid];return o?(bn?(o.br||{})[bn]:o.all):null},a50t=a=>a&&a.a50h?'50일선 위 종목: 한 달 전 '+a.a50h[0]+' → 1주 전 '+a.a50h[1]+' → 지금 '+a.a50h[2]+'개 ('+a.n+'개 중)':'';
   let cur=null,bsel=null;try{cur=localStorage.getItem('tt-flow')}catch(e){}
@@ -1772,7 +1776,7 @@ async function flowCard(){const F=await loadFlows();if(!F||!F.flows)return null;
     rideBox.replaceChildren(...(R.length?R.map(o=>stockRow(o.c,o.f.k+(o.b?' › '+o.b:' · 큰 주식'),()=>{cur=o.f.id;bsel=o.b?o.f.br.findIndex(z=>z.n===o.b):null;if(bsel<0)bsel=null;try{localStorage.setItem('tt-flow',cur)}catch(e){}draw();requestAnimationFrame(()=>det.scrollIntoView({behavior:'smooth',block:'start'}))})):[el('div',{class:'rowi'},[el('span',{class:'mini',text:'지금 물길을 타는 종목이 없어요.'})])]))};
   const rideG=PX&&ALLS.length?grp('물길 탄 주식',null,`50일선 위에서 한 달 오른 것 · ${md(PX.us||'')} 종가`,[el('div',{class:'fbar',role:'group','aria-label':'시장'},mkB),krN,rideBox]):null;if(rideG)ride();
   let bothG=null;try{await flowIndex();const AG=await loadAG(),H=(PX&&PX.hits)||[],last=H.reduce((a,h)=>h.d>a?h.d:a,''),nowH=H.filter(h=>h.d===last),avg=a=>a.length?a.reduce((x,y)=>x+y.ret,0)/a.length:null,done=H.filter(h=>h.ret!=null),A1=done.filter(h=>h.on),A0=done.filter(h=>!h.on);
-    const hrow=h=>el('div',{class:'rowwrap'},[el('div',{class:'rowi'},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:h.s}),el('span',{class:'ko',text:md(h.d)+' 신호 · $'+h.px})]),el('span',{class:'mini',text:(h.fl?h.fl+(h.br?' › '+h.br:''):'물길 지도에 없음')+(h.why?' · '+h.why:'')+(h.hit?' · 손절선에 닿음':'')})]),el('span',{class:'r'},[el('span',{class:'chip',cx:h.on?'new':'',text:h.on?'물길 + 미너비니':h.fl?'물길 약함':'미너비니만'}),el('span',{class:'chip',cx:h.ret>0?'pos':h.ret<0?'neg':'',text:h.ret!=null?pct(h.ret/100):'결과 아직'})])])]);
+    const hrow=h=>el('div',{class:'rowwrap'},[el('div',{class:'rowi',...avA(h.s)},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:h.s}),el('span',{class:'ko',text:md(h.d)+' 신호 · $'+h.px})]),el('span',{class:'mini',text:(h.fl?h.fl+(h.br?' › '+h.br:''):'물길 지도에 없음')+(h.why?' · '+h.why:'')+(h.hit?' · 손절선에 닿음':'')})]),el('span',{class:'r'},[el('span',{class:'chip',cx:h.on?'new':'',text:h.on?'물길 + 미너비니':h.fl?'물길 약함':'미너비니만'}),el('span',{class:'chip',cx:h.ret>0?'pos':h.ret<0?'neg':'',text:h.ret!=null?pct(h.ret/100):'결과 아직'})])])]);
     const near=AG&&AG.near?AG.near.filter(x=>FLT[x.s]&&FLT[x.s].on).slice(0,8):[];
     const sum=done.length?`물길에 있던 신호 ${A1.length}개 평균 ${A1.length?pct(avg(A1)/100):'-'} · 없던 신호 ${A0.length}개 평균 ${A0.length?pct(avg(A0)/100):'-'}`:`신호 ${H.length}개를 적어 뒀어요 (물길에 있던 것 ${H.filter(h=>h.on).length}개). 결과는 다음 거래일부터 나와요`;
     if(H.length||near.length)bothG=grp('물길 + 미너비니',nowH.filter(h=>h.on).length,'사는 신호 중 물길에 있던 것 · 없던 신호와 수익을 견줘요',[
@@ -2210,6 +2214,7 @@ const WORDER={'필수 다 맞음':0,'발표 대기':1,'돌파 뒤 경고':2,'돌
 const chkList=L=>el('ul',{class:'chain'},L.map(([k,t,d])=>el('li',{},[mk(k),el('span',{cx:'pre'},[el('b',{text:t+' · '}),tx(d)])])));
 const stLab=st=>MKT&&MKT.ag&&MKT.ag.model?({'필수 다 맞음':MKT.ag.mk&&MKT.ag.mk.bad?'돌파':'사는 자리'}[st]||st):st;
 const KTAIL=/\s*(앤\s*케미컬스|파마슈티컬스|테크놀로지스|테크놀로지|인터내셔널|인코퍼레이티드|코퍼레이션|홀딩스|엔터테인먼트|컴퍼니|시스템즈|리미티드|그룹)$/,koShort=n=>{if(!n||n.length<=9)return n;let m=n;for(let i=0;i<3;i++){const t=m.replace(KTAIL,'');if(t===m||t.replace(/\s/g,'').length<2)break;m=t}return m};
+const avIni=s=>{if(/\.K[SQ]$/.test(s)){const n=(KO[s]||'').replace(/\s/g,'');return /^[A-Za-z]/.test(n)?n.slice(0,2).toUpperCase():n.slice(0,1)||s.slice(0,2)}return s.replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()||s.slice(0,2)},avCol=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return String(h%6)},avA=s=>s?{'data-av':avIni(s),'data-avc':avCol(s)}:{};
 const nmBig=s=>/\.K[SQ]$/.test(s)&&KO[s]?KO[s]:s.replace(/\.K[SQ]$/,''),nmSmall=s=>/\.K[SQ]$/.test(s)?(KO[s]?s.replace(/\.K[SQ]$/,''):''):koShort(KO[s]||'');
 const WSUM='tt-wsum';
 const loadSum=()=>{try{return JSON.parse(localStorage.getItem(WSUM)||'{}')}catch(e){return{}}};
@@ -2240,7 +2245,7 @@ const foldRows=(L,n,mk,lab)=>{const box=el('div',{class:'rows'},L.slice(0,n).map
 function agRow(D,have,x,kind){const PV=prevOf(x.s);const FLAME="<svg viewBox='0 0 14 16' width='13' height='15' aria-hidden='true'><path fill='currentColor' d='M7 .6c1.3 2.3 3.6 3.6 3.6 6.9 0 1.8-1 3.2-2.3 3.9.4-1 .2-2.2-.8-3.2-.4 1.1-1.4 1.7-1.4 3.2-1.5-.7-2.7-2.1-2.7-4C3.4 5.4 5.9 3.9 7 .6z'/><rect fill='currentColor' x='3' y='13.2' width='8' height='1.8' rx='.9'/></svg>",setOn=()=>{add.className='chip on';add.innerHTML=FLAME+'<span>관심 중</span>';add.removeAttribute('role')},add=el('span',{class:'chip add',text:'＋ 관심',role:'button','aria-label':x.s+' 관심에 넣기',onclick:e=>{if(have.has(x.s))return;e.stopPropagation();e.preventDefault();put()}});if(have.has(x.s))setOn();
   const w=el('div',{class:'rowwrap'});let open=false,det=null;
   const put=()=>{if(have.has(x.s))return;const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[미너비니 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));have.add(x.s);setOn();if(tab==='watch')setTimeout(()=>{if(tab!=='watch')return;const y=scrollY;watch($('view')).then(()=>scrollTo(0,y)).catch(()=>{})},900)};
-  const b=el('button',{type:'button',class:'rowi','aria-expanded':'false',onclick:()=>{open=!open;b.setAttribute('aria-expanded',String(open));if(!open){if(det)det.remove();det=null;return}
+  const b=el('button',{type:'button',class:'rowi','aria-expanded':'false',...avA(x.s),onclick:()=>{open=!open;b.setAttribute('aria-expanded',String(open));if(!open){if(det)det.remove();det=null;return}
     const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub loading',text:'불러오는 중…'})]);w.append(d0);
     (async()=>{try{const [spy,F]=await wDeps(),q=await quote(x.s),r=watchCheck({s:x.s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
       const ab=el('button',{class:'btn',type:'button',text:have.has(x.s)?'관심에 있어요':'＋ 관심에 넣기',onclick:()=>{put();ab.textContent='관심에 넣었어요';ab.disabled=true}});ab.disabled=have.has(x.s);
@@ -2258,14 +2263,14 @@ function agRow(D,have,x,kind){const PV=prevOf(x.s);const FLAME="<svg viewBox='0 
 // 오늘: 앱을 열면 가장 먼저 보는 화면. 시장 상황 → 내 종목 할 일 → 오늘 사는 자리
 async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stale=()=>tab!=='today'||todayTab.rt!==RT;
   tab='today';setTabs();header();const V=$('view');V.replaceChildren();
-  const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view'))});V.append(mb);
+  const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view')),flame:1});V.append(mb);
   const todo=el('div',{class:'rows'},[el('div',{class:'card sub loading',text:'불러오는 중…'})]),G1=grp('내 종목',null,null,[todo]);V.append(G1);
   const buy=el('div',{cx:'st8'});V.append(buy);
   const lrow=(t,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'more',text:t}),el('span')])]);
   let M=null;try{M=await loadMkt()}catch(e){}
   try{await flowIndex()}catch(e){}
   if(stale())return;
-  if(M){const v=MKV0=mktVerdict(M),b=mb.querySelector('.hv b'),sit=M.ag&&M.ag.mk&&M.ag.mk.sit,mi=M.ag&&M.ag.mi;b.textContent=v.big||v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn'))}else mb.remove();
+  if(M){const v=MKV0=mktVerdict(M),b=mb.querySelector('.hv b'),sit=M.ag&&M.ag.mk&&M.ag.mk.sit,mi=M.ag&&M.ag.mi;b.textContent=v.big||v.word;mb.classList.add('t-'+v.tone);(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn'))}else mb.remove();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
   if(D){const nb=D.brk.length,nn=(D.near||[]).length;
     // 살 준비: 아직 피벗을 넘지 않았고(3% 안) 실적까지 통과한 종목. 미너비니처럼 전날 밤에 피벗과 손절을 정해 두는 목록
@@ -2284,7 +2289,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
     btn.setAttribute('aria-expanded','true');const h=x.h,q=x.q;
     wrap.append(el('div',{class:'rowd'},[el('div',{class:'kv'},[['평단',mnyKv(h,h.cost)],['현재가',mnyKv(h,q.price)],['손절',h.stop?mnyKv(h,h.stop):'없음'],['수익',pct(x.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(sgnc(x.g)):i===2?'down':i===0?'avg':'',text:v})]))),
       mmCmds(h,q,x.r,null,null),ovrBox(h,q,x.r),el('div',{class:'row'},[el('button',{type:'button',class:'btn',text:'내 주식에서 매매 기록하기',onclick:()=>goMine(x)})])]))};
-  const hrow=x=>{const wrap=el('div',{class:'rowwrap'}),btn=el('button',{type:'button',class:'rowi','aria-expanded':'false',onclick:()=>hopen(wrap,btn,x)},
+  const hrow=x=>{const wrap=el('div',{class:'rowwrap'}),btn=el('button',{type:'button',class:'rowi','aria-expanded':'false',...avA(x.s),onclick:()=>hopen(wrap,btn,x)},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(x.s)}),nmSmall(x.s)?el('span',{class:'ko',text:nmSmall(x.s)}):'']),el('span',{class:'mini',text:x.why})]),
      el('span',{class:'r'},[el('span',{class:'chip '+(x.t==='bad'?'bad':x.t==='ok'?'ok':'meh'),text:x.a}),el('span',{class:'chip',cx:x.g>0?'pos':x.g<0?'neg':'',text:pct(x.g)})])]);wrap.append(btn);return wrap};
   {const BL=loadBal(),fx=FXV||BL.fx||1350,won=v=>v>=1e8?(v/1e8).toFixed(2)+'억':Math.round(v/1e4).toLocaleString()+'만',mxp=(MKV0&&MKV0.maxpos)||6;
@@ -2366,8 +2371,8 @@ async function watch(V){navRoot();
   if(!MKV0)loadMkt().then(M=>{MKV0=mktVerdict(M)}).catch(()=>{});
   rtMark('watch');
   tab='watch';setTabs();header();const M=loadW();if(Date.now()-(watch.pt||0)>120e3){watch.pt=Date.now();syncPull().then(c=>{if(c&&tab==='watch')watch(V)})}V.replaceChildren();
-  {const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view'))});V.append(mb);
-   loadMkt().then(M=>{const v=mktVerdict(M),b=mb.querySelector('.hv b');b.textContent=v.big||v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn'));if((modelPrune(M.ag).length||!watch.mk)&&tab==='watch'){watch.mk=1;watch(V)}watch.mk=1}).catch(()=>mb.remove())}
+  {const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view')),flame:1});V.append(mb);
+   loadMkt().then(M=>{const v=mktVerdict(M),b=mb.querySelector('.hv b');b.textContent=v.big||v.word;mb.classList.add('t-'+v.tone);(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn'));if((modelPrune(M.ag).length||!watch.mk)&&tab==='watch'){watch.mk=1;watch(V)}watch.mk=1}).catch(()=>mb.remove())}
   const f={s:el('input',{type:'text',placeholder:'종목 이름이나 티커 (예: 아리스타, ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
     earn:el('input',{type:'date','aria-label':'다음 실적 발표일'}),why:el('input',{type:'text',placeholder:'왜 관심 있나 (예: 매출 3년 +30%, 템플릿 6/7)','aria-label':'메모'})};
   Object.values(f).forEach(i=>i.classList.add('field'));
@@ -2447,7 +2452,7 @@ function compactList(key,items,groups){
       return el('button',{type:'button','aria-pressed':S.g===g?'true':'false',onclick:()=>{S.g=g;render()}},[tx(g+' '),el('b',{text:String(n)})])}).filter(Boolean));
     const vis=items.filter(it=>(S.g==='전체'||it.group===S.g)&&(!S.q||it.s.includes(S.q)));
     box.replaceChildren(...(vis.length?vis.map(it=>{const on=S.open===it.s;
-      const row=el('button',{type:'button',class:'rowi','aria-expanded':on?'true':'false',onclick:()=>{S.open=on?null:it.s;render();if(!on)requestAnimationFrame(()=>box.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest',behavior:'smooth'}))}},
+      const row=el('button',{type:'button',class:'rowi','aria-expanded':on?'true':'false',...avA(it.s),onclick:()=>{S.open=on?null:it.s;render();if(!on)requestAnimationFrame(()=>box.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest',behavior:'smooth'}))}},
         [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(it.s)}),nmSmall(it.s)?el('span',{class:'ko',text:nmSmall(it.s)}):'']),el('span',{class:'mini',text:it.mini})]),el('span',{class:'r'},[it.chip,it.mid||''])]);
       const w=el('div',{class:'rowwrap'},[row]);if(on){w.append(el('div',{class:'rowd'},[].concat(it.detail(),[tossBtn({s:it.s})])));requestAnimationFrame(it.draw)}return w})
       :[el('div',{class:'card sub',text:'이 조건에 맞는 종목이 없어요.'})]));
@@ -2608,10 +2613,10 @@ async function market(V){navRoot();
   V.replaceChildren();
   // 1) 한 줄 결론 (건강 앱 요약 카드)
   const made=(k=>`${k.getMonth()+1}/${k.getDate()} ${String(k.getHours()).padStart(2,'0')}:${String(k.getMinutes()).padStart(2,'0')}`)(new Date(M.made.replace(' UTC','Z').replace(' ','T')));
-  const hv=hcard({tag:'div',ic:'mkt',col:'var(--orange)',name:'오늘 시장 날씨',when:`${M.asof.slice(5).replace('-','/')} 종가`,val:v.word,note:v.act,
+  const hv=hcard({tag:'div',flame:1,ic:'mkt',col:'var(--orange)',name:'오늘 시장 날씨',when:`${M.asof.slice(5).replace('-','/')} 종가`,val:v.word,note:v.act,
     kids:[v.why.length?el('details',{class:'addbox more mt2'},[el('summary',{text:`이유 ${v.why.length}개 보기`}),el('div',{class:'ilist'},v.why.map(w=>el('div',{class:'ili',cx:'linkbtn-s'},[el('span',{text:w})])))]):el('div',{class:'hn',text:'지수·체력·분산일 모두 괜찮아요.'}),
       null]});
-  hv.querySelector('.hv b').style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';V.append(hv);{const mc=miCard(M);if(mc)V.append(mc)}
+  hv.classList.add('t-'+v.tone);V.append(hv);{const mc=miCard(M);if(mc)V.append(mc)}
   // 2) 지수 (주식 앱처럼 줄마다 이름 + 오른쪽 색 숫자)
   V.append(el('div',{class:'card'},[el('h2',{text:'지수'}),el('div',{class:'ilist',cx:'m0'},Object.entries(M.idx).map(([sym,x])=>el('div',{class:'ili',cx:'ac'},[
     el('div',{cx:'st2'},[el('b',{cx:'w6 ink',text:x.name}),el('span',{class:'sub',cx:'t13',text:[x.a50?'50일선 위':'50일선 아래',x.a200?'200일선 위':'200일선 아래',x.up50?'50일선 오름':'50일선 내림',`분산일 ${x.dd}`].join(' · ')})]),
@@ -2837,7 +2842,7 @@ async function surge(V){navRoot();
   const tone={'교과서형':'ok','추세 이어가기형':'meh','애매형':'meh','바닥 탈출형':'bad','갭 상승형':'bad'};
 
   // 1) 요약 (다른 탭과 같은 첫 카드)
-  V.append(hcard({tag:'div',ic:'bowl',col:'var(--orange)',name:'오늘 밥그릇 후보',when:`${asof} 종가`,val:`${BW.length}종목`,
+  V.append(hcard({tag:'div',flame:1,ic:'bowl',col:'var(--orange)',name:'오늘 밥그릇 후보',when:`${asof} 종가`,val:`${BW.length}종목`,
     note:`폭락 뒤 바닥에서 아직 안 오른 동전주를 점수로 골랐어요. 재미용이고 추천은 아니에요.`}));
 
 
