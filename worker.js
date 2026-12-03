@@ -6,23 +6,27 @@ export default {
     if (url.pathname === '/api/find') {
       const q = (url.searchParams.get('q') || '').trim().slice(0, 40);
       if (!q) return json({items: []});
-      // 같은 검색어는 6시간 저장해 두고 바로 답함 (종목 이름은 잘 안 바뀜)
-      const fcache = caches.default, fkey = new Request('https://cache.local/find2/' + encodeURIComponent(q.toLowerCase()));
-      const fhit = await fcache.match(fkey); if (fhit) return fhit;
-      // 네이버 종목 찾기는 가끔 10초 넘게 답이 없음 (12/03 재 봄: 6번 중 2번) → 1.5초만 기다리고, 안 오면 둘을 같이 다시 보내 먼저 온 답을 씀
+      // 한 번 찾은 검색어는 30일 기억해 두고 바로 답함 (종목 이름은 잘 안 바뀜). 네이버가 막혀도 전에 찾은 건 나옴
+      const fk = 'f:' + q.toLowerCase(), fh = {'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=21600'};
+      try { const v = env.TT && await env.TT.get(fk); if (v) return new Response(v, {headers: fh}); } catch (e) {}
+      // 네이버 종목 찾기는 클라우드플레어에서 부르면 가끔 10초 넘게 답이 없음 (12/03 재 봄: 16번 중 3번은 두 번 다시 물어도 실패)
+      // → 1.5초만 기다리고, 안 오면 둘을 같이 다시 보내 먼저 온 답을 씀. 그래도 안 오면 한 번 더 (다 합쳐 10초 안)
       const NV = 'https://ac.stock.naver.com/ac?q=' + encodeURIComponent(q) + '&target=stock,etf';
       const ask = ms => fetch(NV, {headers: {'user-agent': 'Mozilla/5.0'}, signal: AbortSignal.timeout(ms)}).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
       try {
-        let d; try { d = await ask(1500); } catch (e) { d = await Promise.any([ask(4000), ask(4000)]); }
+        let d = null;
+        for (const plan of [[1500], [3000, 3000], [4000, 4000]]) { try { d = await Promise.any(plan.map(ask)); break; } catch (e) { await new Promise(r => setTimeout(r, 400)); } }
+        if (!d) return json({items: [], error: 'find'});
         // 미국·한국 상장 종목·ETF만: 일본·홍콩 등은 앱이 가격을 못 읽어서(야후 기호가 다름) 눌러도 '못 불러옴'이 됨 → 결과에서 뺌 (12/03)
         const items = (d.items || []).filter(x => x.nationCode === 'KOR' || x.nationCode === 'USA').map(x => {
           const kr = x.nationCode === 'KOR';
           const s = kr ? x.code + (x.typeCode === 'KOSDAQ' ? '.KQ' : '.KS') : String(x.code || '').replace('.', '-');
           return {s, name: x.name, mkt: x.typeName || x.typeCode || ''};
         }).filter(x => /^[A-Z0-9.\-]{1,12}$/.test(x.s)).slice(0, 6);
-        const out = json({items});
-        if (items.length) { out.headers.set('Cache-Control', 'public, max-age=21600'); ctx.waitUntil(fcache.put(fkey, out.clone())); }
-        return out;
+        if (!items.length) return json({items});
+        const body = JSON.stringify({items});
+        if (env.TT) ctx.waitUntil(env.TT.put(fk, body, {expirationTtl: 30 * 86400}).catch(() => {}));
+        return new Response(body, {headers: fh});
       } catch (e) { return json({items: [], error: 'find'}); }
     }
     if (url.pathname === '/api/ver') return json({v: 'kv4', kv: !!env.TT, kis: !!(env.KIS_APPKEY && env.KIS_CODE)});

@@ -2293,7 +2293,7 @@ function wFind(V,box,mode,getW){
   inp.value=watch.q||'';let seq=0,t=0;
   const go=()=>{const q=inp.value.trim();watch.q=q;x.hidden=!q;clearTimeout(t);const my=++seq;
     if(!q){box.replaceChildren();mode();if(wFind.dirty){wFind.dirty=0;watch(V)}return}
-    mode();paint(q,my,null);t=setTimeout(async()=>{let L=await findSymX(q);if(L===null&&my===seq){await new Promise(r=>setTimeout(r,800));if(my===seq)L=await findSymX(q)}if(my===seq)paint(q,my,L||[],L===null)},250)};
+    mode();paint(q,my,null);t=setTimeout(async()=>{let L=await findSymX(q);for(const w of [800,1500]){if(L!==null||my!==seq)break;await new Promise(r=>setTimeout(r,w));if(my===seq)L=await findSymX(q)}if(my===seq)paint(q,my,L||[],L===null)},250)};
   const paint=async(q,my,NV,fail)=>{const D=await loadAG();if(my!==seq)return;
     if(NV)for(const y of NV)if(y.name&&!KO[y.s])rememberName(y.s,y.name);
     const qn=q.replace(/\s+/g,'').toUpperCase(),
