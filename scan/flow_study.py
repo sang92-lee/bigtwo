@@ -183,6 +183,7 @@ SYSTEM = """너는 해기의 앱 '불기둥 챔피언'의 물길 지도에서, �
 순서:
 1. 돈이 정말 오나 — 아래 숫자만으로 답한다(가격·50일선·큰 거래량 상승일, 업종 ETF·업종 그룹 순위, 추천 목록에 이 업종이 얼마나 들어 있나). 숫자를 지어내지 않는다.
 2. 왜 오나 — 가설을 2~3개 세우고 가설마다 근거와 반대 근거를 댄다. 근거는 웹 검색으로 찾은 사실(정책·금리·수요·공급·실적 발표·큰손 포지션)과 아래 숫자다.
+   웹 검색은 모두 8번까지만 쓴다(하루 사용량 안에서 끝나게). 가장 중요한 가설부터 확인한다.
    주장마다 출처와 날짜를 단다. 핵심 숫자·사건은 검색으로 직접 확인한다(확인 못 하면 '확인 못 함'이라고 적는다). 지도에 이미 적힌 근거(누가 비중을 얼마나 올렸다 같은 말)도 확인한다. 검색은 전체 14번 안.
 3. 사슬 — 그 이유가 맞다면 어디가 병목이고 누가 돈을 버나. 갈래 1~3개와 갈래마다 회사 1~4개. 회사는 확실히 아는 상장사만(미국 티커, 한국은 6자리 코드에 .KS/.KQ),
    그 흐름으로 이익·매출이 실제로 느는 곳을 앞에 둔다. 석 달에 크게 오른 곳(+80% 넘게)은 '이미 크게 오름'이라고 적는다. 모르면 비운다.
@@ -218,9 +219,10 @@ def via_cli(system, user):
     exe = shutil.which('claude') or os.path.expanduser('~/.local/bin/claude')
     env = {k: v for k, v in os.environ.items() if k != 'ANTHROPIC_API_KEY'}
     if TOKEN: env['CLAUDE_CODE_OAUTH_TOKEN'] = re.sub(r'\s+', '', TOKEN)
-    cmd = [exe, '-p', '--model', 'claude-opus-5-5', '--effort', 'max', '--output-format', 'json', '--system-prompt', system, '--allowedTools', 'WebSearch',
+    cmd = [exe, '-p', '--model', 'claude-opus-5-5', '--effort', os.environ.get('STUDY_EFFORT', 'high'),   # 2026-12-04 해기 "하루 사용량 안에 커버될 정도만": 매일 아침은 high · 검색 8번까지 (max는 한 번에 5시간 한도를 크게 먹음)
+           '--output-format', 'json', '--system-prompt', system, '--allowedTools', 'WebSearch',
            '--permission-mode', 'dontAsk', '--no-session-persistence']
-    try: r = subprocess.run(cmd, input=user, capture_output=True, text=True, timeout=2400, cwd=tempfile.mkdtemp(), env=env)
+    try: r = subprocess.run(cmd, input=user, capture_output=True, text=True, timeout=1500, cwd=tempfile.mkdtemp(), env=env)
     except Exception as e: ERR.append('못 돌림: ' + repr(e)[:200]); return None
     if r.returncode != 0: ERR.append(f'실패 {r.returncode}: ' + (r.stderr or r.stdout)[-200:]); return None
     try: o = json.loads(r.stdout)
