@@ -5,6 +5,7 @@
 //   앱을 ?demo=화면&verify=1 로 열면(폰 너비 360) 처음부터 오류·긴 작업·화면 밀림을 모은다. &slow=300 을 붙이면 통신을 요청마다 0.3초 늦춘다.
 //   await TTV.check({refresh:true})   이 화면을 기준대로 다 검사 → {ok, fails, warns, nums}
 //   TTV.screen() · await TTV.late(2500) · await TTV.refresh() · TTV.perf() · await TTV.cold('tMine')   하나씩 따로
+//   await TTV.press(8)   펼쳐지는 줄과 물길 지도 칸을 하나씩 눌러, 펼친 상태에서 깨진 글(null 등)·넘침·끝나지 않는 '불러오는 중'을 봄
 // 전체 순서와 기준은 trend-design 스킬의 '마지막 검증' 칸에 있다.
 window.TTV = (() => {
   // ── 통과 기준 ──
@@ -21,7 +22,8 @@ window.TTV = (() => {
   };
   // 긴 작업은 '긴 화면 그리기'(long-animation-frame, 크롬 123+)로 잰다: 이 화면에서 난 것만 잡히고 어느 함수인지도 나옴.
   // 옛 방식(longtask)은 옆 화면(검증 화면의 다른 틀)의 작업까지 잡혀서, 새 방식을 못 쓸 때만 씀
-  const S = { err: [], long: [], cls: [], loaf: [], on: false, loafOK: false };
+  const S = { err: [], long: [], cls: [], loaf: [], junkSeen: [], on: false, loafOK: false };
+  const JUNK = /\b(undefined|null|NaN|Infinity)\b|\[object |\$\{|%null|null%/;
   try { S.loafOK = PerformanceObserver.supportedEntryTypes.includes('long-animation-frame'); } catch (e) {}
   const longs = () => S.loafOK ? S.loaf.map(x => x.d) : S.long;
   // 보이는지: 크기가 있고 숨김이 아님. 접힌 칸(details) 안은 크기가 잡혀 있어도 안 보이는 것이라 checkVisibility로 걸러냄(전에는 접힌 칸 안 글이 넘침·줄바꿈으로 잘못 잡혔음)
@@ -37,6 +39,9 @@ window.TTV = (() => {
     addEventListener('error', e => S.err.push(txt(e.message, 120)));
     addEventListener('unhandledrejection', e => S.err.push('약속 실패: ' + txt(e.reason && (e.reason.message || e.reason), 120)));
     const ce = console.error; console.error = (...a) => { S.err.push('console.error: ' + txt(a.map(x => (x && x.message) || x).join(' '), 120)); ce.apply(console, a); };
+    // 깨진 글 지켜보기: 화면에 null·undefined·NaN 같은 글이 잠깐이라도 찍히면 남김(다 뜬 뒤에는 사라져도 폰에선 보임)
+    try { const noteJ = n => { const p = n.parentElement; if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName)) return; const s = n.nodeValue || ''; if (JUNK.test(s)) { const k = txt(s, 60); if (!S.junkSeen.some(x => x.text === k)) S.junkSeen.push({ text: k, at: path(p) }); } };
+      new MutationObserver(L => { for (const m of L) { if (m.type === 'characterData') noteJ(m.target); for (const a of m.addedNodes) { if (a.nodeType === 3) noteJ(a); else if (a.nodeType === 1) { const tw = document.createTreeWalker(a, NodeFilter.SHOW_TEXT); for (let t; (t = tw.nextNode());) noteJ(t); } } } }).observe(document.documentElement, { subtree: true, childList: true, characterData: true }); } catch (e) {}
     try { new PerformanceObserver(l => { for (const e of l.getEntries()) S.long.push(Math.round(e.duration)); }).observe({ type: 'longtask', buffered: true }); } catch (e) {}
     // 긴 작업이 어느 코드에서 났는지(크롬 123+): 가장 오래 걸린 함수 이름을 남김
     try { new PerformanceObserver(l => { for (const e of l.getEntries()) { const sc = (e.scripts || []).slice().sort((a, b) => b.duration - a.duration)[0]; S.loaf.push({ d: Math.round(e.duration), t: Math.round(e.startTime), fn: sc ? (sc.sourceFunctionName || String(sc.invoker || '').slice(-30)) : '', layout: sc ? Math.round(sc.forcedStyleAndLayoutDuration || 0) : 0 }); } }).observe({ type: 'long-animation-frame', buffered: true }); } catch (e) {}
@@ -55,8 +60,8 @@ window.TTV = (() => {
   }
 
   // ① 줄바꿈: 낱말·숫자가 중간에 갈림 / 줄 끝에 '·'만 매달림 / 마지막 줄에 한두 글자
-  function wraps() {
-    const out = [], w = document.createTreeWalker(view(), NodeFilter.SHOW_TEXT);
+  function wraps(root) {
+    const out = [], w = document.createTreeWalker(root || view(), NodeFilter.SHOW_TEXT);
     for (let t; (t = w.nextNode());) {
       const s = t.nodeValue; if (!s || s.trim().length < 2) continue; const pe = t.parentElement; if (!vis(pe) || pe.closest('svg')) continue;
       const rg = document.createRange(), tops = [];
@@ -75,8 +80,8 @@ window.TTV = (() => {
   }
 
   // ② 넘침·잘림: 화면이 옆으로 밀림 / 글이 '…'로 잘림 / 칸 밖으로 삐져나감. (.sr = 화면 낭독용으로 일부러 숨긴 글은 뺌)
-  function overflow() {
-    const out = [], W = innerWidth, V = view();
+  function overflow(root) {
+    const out = [], W = innerWidth, V = root || view();
     if (document.documentElement.scrollWidth > W + 1) out.push({ at: 'html', why: '화면이 옆으로 ' + (document.documentElement.scrollWidth - W) + 'px 넘침' });
     for (const e of V.querySelectorAll('*')) { if (!vis(e) || e.closest('.sr,svg')) continue; const cs = getComputedStyle(e), r = e.getBoundingClientRect();
       if (r.right > W + 1 && r.left < W && cs.position !== 'fixed' && !e.closest('.fbar,[data-scrollx]')) out.push({ at: path(e), why: '오른쪽으로 ' + Math.round(r.right - W) + 'px 삐져나감', text: txt(e.textContent, 24) });
@@ -98,9 +103,9 @@ window.TTV = (() => {
   }
 
   // ④ 깨진 글: undefined·null·NaN 같은 글이 화면에 보임
-  function junk() {
-    const out = [], w = document.createTreeWalker(view(), NodeFilter.SHOW_TEXT);
-    for (let t; (t = w.nextNode());) { const s = t.nodeValue; if (!vis(t.parentElement)) continue; const m = s.match(/\b(undefined|null|NaN|Infinity)\b|\[object |\$\{|%null|null%/); if (m) out.push({ at: path(t.parentElement), text: txt(s, 50) }); }
+  function junk(root) {
+    const out = [], w = document.createTreeWalker(root || view(), NodeFilter.SHOW_TEXT);
+    for (let t; (t = w.nextNode());) { const s = t.nodeValue; if (!vis(t.parentElement)) continue; if (JUNK.test(s)) out.push({ at: path(t.parentElement), text: txt(s, 50) }); }
     return out;
   }
 
@@ -147,6 +152,30 @@ window.TTV = (() => {
   // 기억해 둔 자료를 비우고 탭을 처음 여는 것처럼 열기: 걸린 시간과 그동안 화면이 밀린 점수
   async function cold(id) { forget(); const n0 = S.cls.length, r = await tab(id); return { ms: r.ms, timeout: r.timeout, shift: shiftSum(n0), shifts: S.cls.slice(n0).filter(c => c.v >= 0.01).slice(0, 6) }; }
 
+  // ⑨ 눌러 보기: 펼쳐지는 줄(.rowi[aria-expanded])과 물길 지도 칸을 하나씩 눌러, 펼친 상태에서 깨진 글·넘침·줄바꿈·끝나지 않는 '불러오는 중'을 봄.
+  // max = 화면마다 눌러 볼 줄 수(물길 칸은 그 두 배까지). 추천 목록처럼 긴 목록을 끝까지 보려면 큰 수를 넘김(verify.html?deep=1)
+  async function press(max) {
+    max = max || 8; const res = { rows: 0, tiles: 0, junk: [], overflow: [], wraps: [], stuck: [] }, sleep = ms => new Promise(r => setTimeout(r, ms)), add = (a, s) => { if (!a.includes(s)) a.push(s); };
+    // '나머지 n개 보기'는 눌러서 목록을 다 편다
+    for (let k = 0; k < 6; k++) { const m = [...view().querySelectorAll('.rowwrap > .rowi')].find(b => vis(b) && b.querySelector('.more') && /^나머지/.test(b.textContent.trim())); if (!m) break; m.click(); await sleep(120); }
+    const list = () => [...view().querySelectorAll('.rowwrap > .rowi[aria-expanded]')].filter(vis), n = Math.min(max, list().length);
+    for (let i = 0; i < n; i++) { let b = list()[i]; if (!b) break; const name = txt(b.textContent, 14), was = b.getAttribute('aria-expanded') === 'true'; if (!was) b.click();
+      const t0 = performance.now(); let w = null;
+      while (performance.now() - t0 < 6000) { await sleep(100); b = list()[i]; w = b && b.parentElement; if (!w) break; const d = w.querySelector('.rowd'); if (d && !w.querySelector('.loading,[data-wait]')) break; if (!d && performance.now() - t0 > 900) break; }
+      if (!w) continue;
+      w.querySelectorAll('details:not([open])').forEach(d => { d.open = true; }); await sleep(160);
+      if (w.querySelector('.loading,[data-wait]')) add(res.stuck, name);
+      junk(w).forEach(x => add(res.junk, name + ': ' + x.text)); overflow(w).forEach(x => add(res.overflow, name + ': ' + x.why + ' [' + x.at + ']'));
+      wraps(w).forEach(x => x.is.filter(s => !s.startsWith('마지막')).forEach(s => add(res.wraps, name + ': ' + s)));
+      res.rows++; b = list()[i]; if (!was && b && b.getAttribute('aria-expanded') === 'true') { b.click(); await sleep(80); } }
+    const tiles = () => [...view().querySelectorAll('svg g.run, svg g.new, svg g.dry, svg g.unk')], nt = Math.min(tiles().length, max * 2);
+    for (let i = 0; i < nt; i++) { const g = tiles()[i]; if (!g) break; const name = txt(g.textContent, 12); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); await sleep(380);
+      view().querySelectorAll('details:not([open])').forEach(d => { d.open = true; }); await sleep(160);
+      junk().forEach(x => add(res.junk, name + ': ' + x.text)); overflow().forEach(x => add(res.overflow, name + ': ' + x.why + ' [' + x.at + ']'));
+      wraps().forEach(x => x.is.filter(s => !s.startsWith('마지막')).forEach(s => add(res.wraps, name + ': ' + s))); res.tiles++; }
+    return res;
+  }
+
   const screen = () => { const s = small(); return { wraps: wraps(), overflow: overflow(), smallText: s.fs, smallTap: s.tap, junk: junk() }; };
 
   // ── 한 화면을 기준대로 다 검사 ── o.refresh: 당겨서 새로 받기도 봄 · o.pre: 검사 전에 돌릴 동작(글로 된 코드) · o.slow: 느린 통신으로 연 화면
@@ -182,6 +211,13 @@ window.TTV = (() => {
         dd.forEach(d => { d.open = false; }); await settle(300, 5000); S.long.splice(nl); S.loaf.splice(nf); } }   // 한꺼번에 펼치느라 생긴 긴 작업은 세지 않음(사람은 하나씩 펼침)
     if (lt.n) fails.push('다 뜬 뒤에도 저절로 바뀜 ' + lt.n + '곳: ' + ex(lt.changes, c => c.kind + ' [' + c.at + '] ' + c.from + ' → ' + c.to));
     if (lt.moved.length) fails.push('다 뜬 뒤에 칸이 밀림 ' + lt.moved.length + '곳: ' + ex(lt.moved, m => m.at + ' ' + m.dy + 'px'));
+    // 눌러 보기(o.press = 눌러 볼 줄 수, 0이면 안 함): 펼친 줄·물길 칸 안의 깨진 글·넘침·끝나지 않는 불러오기
+    let pr = null;
+    if (o.press) { const nl2 = S.long.length, nf2 = S.loaf.length; pr = await press(o.press); await settle(300, 5000); S.long.splice(nl2); S.loaf.splice(nf2);
+      if (pr.junk.length) fails.push('눌러서 펼쳤을 때 깨진 글 ' + pr.junk.length + '곳: ' + pr.junk.slice(0, 3).join(' / '));
+      if (pr.overflow.length) fails.push('눌러서 펼쳤을 때 넘치거나 잘림 ' + pr.overflow.length + '곳: ' + pr.overflow.slice(0, 2).join(' / '));
+      if (pr.stuck.length) fails.push("눌러서 펼쳤는데 6초가 지나도 '불러오는 중' " + pr.stuck.length + '곳: ' + pr.stuck.slice(0, 3).join(', '));
+      if (pr.wraps.length) fails.push('눌러서 펼쳤을 때 줄바꿈 ' + pr.wraps.length + '곳: ' + pr.wraps.slice(0, 2).join(' / ')); }
     let rf = null;
     if (o.refresh) { rf = await refresh(3000);
       if (rf.err) fails.push('새로 받기: ' + rf.err);
@@ -190,6 +226,7 @@ window.TTV = (() => {
         if (rf.moved.length) fails.push('새로 받은 뒤에 칸이 밀림 ' + rf.moved.length + '곳: ' + ex(rf.moved, m => m.at + ' ' + m.dy + 'px'));
         if (rf.views !== 1) fails.push('새로 받은 뒤 화면 틀이 ' + rf.views + '개 남음'); } }
     const pf = perf(), bad = pf.slow.filter(r => r.ms >= LIM.req), meh = pf.slow.filter(r => r.ms < LIM.req);
+    if (S.junkSeen.length) fails.push('잠깐이라도 깨진 글이 찍힘 ' + S.junkSeen.length + '곳: ' + ex(S.junkSeen, x => '"' + x.text + '" [' + x.at + ']'));
     if (pf.errors.length) fails.push('오류 ' + pf.errors.length + '건: ' + ex(pf.errors, x => x));
     if (pf.failed.length) fails.push('실패한 요청 ' + pf.failed.length + '개: ' + ex(pf.failed, r => r.st + ' ' + r.u));
     const lw = pf.longTasks.where ? ' · 어디: ' + pf.longTasks.where : '';
@@ -197,10 +234,10 @@ window.TTV = (() => {
     else if (pf.longTasks.max >= 100) warns.push('긴 작업 ' + pf.longTasks.max + 'ms (폰은 컴퓨터보다 몇 배 느림)' + lw);
     if (bad.length) fails.push('느린 요청 ' + bad.length + '개: ' + ex(bad, r => sec(r.ms) + '초 ' + r.u));
     if (meh.length) warns.push('0.8초 넘는 요청 ' + meh.length + '개: ' + ex(meh, r => sec(r.ms) + '초 ' + r.u));
-    return { ok: !fails.length, fails, warns, nums: { loadMs, shift: shift0, preMs, opened, refreshMs: rf && rf.ms, requests: pf.requests, kb: pf.totalKb, longMax: pf.longTasks.max, htmlMs: pf.html.ms }, lim: LIM };
+    return { ok: !fails.length, fails, warns, nums: { loadMs, shift: shift0, preMs, opened, pressed: pr ? pr.rows + pr.tiles : null, refreshMs: rf && rf.ms, requests: pf.requests, kb: pf.totalKb, longMax: pf.longTasks.max, htmlMs: pf.html.ms }, lim: LIM };
   }
 
   // 주소에 ?verify= 가 있으면 읽히자마자 모으기 시작. &slow=300 이면 통신도 늦춤
   try { if (/[?&]verify=/.test(location.search)) { install(); const m = location.search.match(/[?&]slow=(\d+)/); if (m && +m[1] > 0) slow(+m[1]); } } catch (e) {}
-  return { LIM, install, settle, wraps, overflow, small, junk, late, refresh, perf, screen, slow, tab, cold, forget, check };
+  return { LIM, install, settle, wraps, overflow, small, junk, late, refresh, perf, screen, slow, tab, cold, forget, press, check, seen: () => S.junkSeen };
 })();
