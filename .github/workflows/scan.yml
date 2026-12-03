@@ -21,6 +21,8 @@ jobs:
       # 백테스트를 돌린 맥과 같은 판으로 고정 → 같은 코드, 같은 결과
       - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
       - run: python scan/daily_scan.py
+      # 종목 이름표(검색용): 새로 상장한 종목·바뀐 이름을 반영. 못 받으면 앞선 파일을 그대로 둠
+      - run: python scan/names_index.py || echo "이름표 갱신 실패 (앞선 파일 유지)"
       # 스캔하는 사이 물길 만들기(flow-make)·맥 작업이 올린 새 지도를 받아서 판단 (그쪽이 먼저 끝난 날엔 가장 새 지도로). 스캔 결과 파일과 안 겹침
       - name: 새 지도 받기
         run: |
@@ -43,5 +45,5 @@ jobs:
         run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
-          git add public/trend/scan.json public/trend/scan_hist.json public/trend/mkt.json public/trend/fund2.json public/trend/hist.json public/trend/surge.json public/trend/names_ko.json public/trend/ind.json public/trend/agrade.json public/trend/codes_nv.json public/trend/bowl_log.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/claude.json public/trend/claude_run.json public/trend/flows.json public/trend/flows_run.json public/trend/flows_lvlog.json scan/universe.txt
+          git add public/trend/scan.json public/trend/scan_hist.json public/trend/mkt.json public/trend/fund2.json public/trend/hist.json public/trend/surge.json public/trend/names_ko.json public/trend/names_all.json public/trend/ind.json public/trend/agrade.json public/trend/codes_nv.json public/trend/bowl_log.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/claude.json public/trend/claude_run.json public/trend/flows.json public/trend/flows_run.json public/trend/flows_lvlog.json scan/universe.txt
           git diff --cached --quiet || (git commit -m "추세 감별사: 매일 스캔 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))

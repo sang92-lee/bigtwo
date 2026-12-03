@@ -367,16 +367,27 @@ let INDD=null;fetch('ind.json?d='+new Date().toISOString().slice(0,10)).then(r=>
 // 업종 판정: [업종, 업종 순위, 업종 수, 업종 안 순위, 업종 안 종목 수]
 const indOf=s=>{const x=INDD&&INDD.s&&INDD.s[s];if(!x)return null;const[i,gr,gn,r,n]=x,top=gr<=Math.ceil(gn*0.2),lead=r<=2;return{i,gr,gn,r,n,top,lead,tone:top&&lead?'ok':top||lead?'meh':'bad',txt:`${i} · 업종 ${gr}위/${gn} · 업종 안 ${r}등/${n}`}};
 const KRN0={},NKEY='tt-names';try{Object.assign(KRN0,JSON.parse(localStorage.getItem(NKEY)||'{}'))}catch(e){}
-// 검색 칸용: 못 찾음([])과 찾기 실패(null)를 구분
-async function findSymX(q){try{const d=await (await fetch('/api/find?q='+encodeURIComponent(q))).json();return d&&!d.error?(d.items||[]):null}catch(e){return null}}
-async function findSym(q){try{const d=await (await fetch('/api/find?q='+encodeURIComponent(q))).json();return d.items||[]}catch(e){return[]}}
+// 종목 이름표(names_all.json · scan/names_index.py): 미국·한국 상장 종목과 큰 미국 ETF의 이름, 시가총액 큰 순서.
+// 검색은 여기서 먼저 찾음(바로 나오고 끊기지 않음). 네이버 종목 찾기(/api/find)는 가끔 답이 없어서, 이름표에 없을 때만 물어봄 (12/03)
+let NIDX=null,NIDXP=null;const loadNidx=()=>NIDXP||(NIDXP=fetch('names_all.json?d='+today()).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.l))return null;for(const r of j.l){r[3]=r[0].replace(/\.K[SQ]$/,'');r[4]=r[1].replace(/\s+/g,'').toUpperCase()}return NIDX=j}).catch(()=>null));
+// 티커가 딱 맞음 → 티커·이름이 그 글자로 시작 → 이름에 들어 있음(두 글자부터) 순서, 같은 순서 안에서는 큰 회사부터
+function localFind(q,n=6){if(!NIDX)return[];const qn=q.replace(/\s+/g,'').toUpperCase();if(!qn)return[];const B=[[],[],[]];
+  for(const r of NIDX.l){const g=r[3]===qn?0:r[3].startsWith(qn)||r[4].startsWith(qn)?1:qn.length>1&&r[4].includes(qn)?2:-1;if(g>=0&&B[g].length<n)B[g].push({s:r[0],name:r[1],mkt:NIDX.x[r[2]]||''})}
+  return B[0].concat(B[1],B[2]).slice(0,n)}
+const nidxWait=()=>Promise.race([loadNidx(),new Promise(r=>setTimeout(r,2500))]);
+// 네이버에 직접 물어봄: 못 찾음([])과 찾기 실패(null)를 구분
+async function netFind(q){try{const d=await (await fetch('/api/find?q='+encodeURIComponent(q))).json();return d&&!d.error?(d.items||[]):null}catch(e){return null}}
+// 이름표 먼저, 거기 없으면 네이버 (실패는 null)
+async function findSymX(q){await nidxWait();const L=localFind(q);return L.length?L:netFind(q)}
+async function findSym(q){return(await findSymX(q))||[]}
 function rememberName(s,n){if(!s||!n)return;KO[s]=n;try{const m=JSON.parse(localStorage.getItem(NKEY)||'{}');m[s]=n;localStorage.setItem(NKEY,JSON.stringify(m))}catch(e){}}
 // 한글 이름이 없는 내 종목은 네이버 증권에서 찾아 이 기기에 기억 (12/03 해기 "한글이름 없는데도 있어"). 내 관심·내 주식은 백업이 잠겨 서버 스캔이 모름.
 // 못 찾은 종목은 7일 동안 다시 안 찾음. 찾으면 화면의 줄(.rowi[data-s])에 이름만 끼워 넣음(다시 그리지 않음)
 async function fillKo(L){await KOP;let M0={};try{M0=JSON.parse(localStorage.getItem('tt-nomiss')||'{}')}catch(e){}
   const need=[...new Set(L)].filter(s=>s&&!KO[s]&&Date.now()-(M0[s]||0)>7*864e5).slice(0,12);let n=0;
-  for(const s of need){const d=await fetch('/api/find?q='+encodeURIComponent(s.replace(/\.K[SQ]$/,''))).then(r=>r.json()).catch(()=>null);if(!d||d.error)continue;
-    const x=(d.items||[]).find(y=>y.s===s);if(x&&x.name){rememberName(s,x.name);n++}else M0[s]=Date.now()}
+  if(need.length)await nidxWait();
+  for(const s of need){const r=NIDX&&NIDX.l.find(r=>r[0]===s);if(r){rememberName(s,r[1]);n++;continue}
+    const L=await netFind(s.replace(/\.K[SQ]$/,''));if(L===null)continue;const x=L.find(y=>y.s===s);if(x&&x.name){rememberName(s,x.name);n++}else M0[s]=Date.now()}
   if(need.length)try{localStorage.setItem('tt-nomiss',JSON.stringify(M0))}catch(e){}return n}
 const koPatch=root=>root.querySelectorAll('.rowi[data-s]').forEach(b=>{const s=b.dataset.s,t1=b.querySelector('.t1');if(!t1)return;const tk=t1.querySelector('.tk'),k=nmSmall(s);if(tk)tk.textContent=nmBig(s);if(!k)return;const o=t1.querySelector('.ko');if(o)o.textContent=k;else t1.append(el('span',{class:'ko',text:k}))});
 function symInput(inp){const box=el('div',{class:'finds'});let t=0;
@@ -2290,12 +2301,14 @@ function chartBox(s,q,r,top,end){const cv=el('canvas',{width:640,height:410,role
 function wFind(V,box,mode,getW){
   const inp=el('input',{type:'search',placeholder:'이름·티커로 모든 종목 찾기','aria-label':'모든 종목 검색 (관심에 없는 종목도)',enterkeyhint:'search',autocomplete:'off',autocapitalize:'characters',spellcheck:'false'}),
     x=el('button',{type:'button',class:'x','aria-label':'검색어 지우기',onclick:()=>{inp.value='';go();inp.focus()}},[el('i')]);
-  inp.value=watch.q||'';let seq=0,t=0;
+  inp.value=watch.q||'';let seq=0,t=0;loadNidx();
   const go=()=>{const q=inp.value.trim();watch.q=q;x.hidden=!q;clearTimeout(t);const my=++seq;
     if(!q){box.replaceChildren();mode();if(wFind.dirty){wFind.dirty=0;watch(V)}return}
-    mode();paint(q,my,null);t=setTimeout(async()=>{let L=await findSymX(q);for(const w of [800,1500]){if(L!==null||my!==seq)break;await new Promise(r=>setTimeout(r,w));if(my===seq)L=await findSymX(q)}if(my===seq)paint(q,my,L||[],L===null)},250)};
+    const L0=localFind(q);mode();paint(q,my,L0.length?L0:null);
+    if(!L0.length)t=setTimeout(async()=>{if(!NIDX){await nidxWait();if(my!==seq)return;const L1=localFind(q);if(L1.length){paint(q,my,L1);return}}
+      let L=await netFind(q);for(const w of [800,1500]){if(L!==null||my!==seq)break;await new Promise(r=>setTimeout(r,w));if(my===seq)L=await netFind(q)}
+      if(my===seq)paint(q,my,L||[],L===null)},250)};
   const paint=async(q,my,NV,fail)=>{const D=await loadAG();if(my!==seq)return;
-    if(NV)for(const y of NV)if(y.name&&!KO[y.s])rememberName(y.s,y.name);
     const qn=q.replace(/\s+/g,'').toUpperCase(),
       sc=s=>{const t=s.replace(/\.K[SQ]$/,'').toUpperCase(),k=(KO[s]||'').replace(/\s+/g,'').toUpperCase();return t===qn?0:t.startsWith(qn)?1:k.startsWith(qn)?2:k.includes(qn)?3:qn.length>1&&t.includes(qn)?4:-1},
       pick=L=>L.map(o=>[sc(o.s),o]).filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]||a[1].s.localeCompare(b[1].s)).map(a=>a[1]);
@@ -2304,9 +2317,9 @@ function wFind(V,box,mode,getW){
       A=pick(AL).filter(o=>!seen.has(o.s)&&seen.add(o.s)),O=(NV||[]).filter(y=>!seen.has(y.s)),gi=getW&&getW(),out=[];
     if(W.length)out.push(grp('내 관심',W.length,null,[gi?compactList('wfind',gi(W),['전체'],1):el('div',{class:'rows'},W.map(h=>findRow({s:h.s,name:KO[h.s]||'',mkt:'내 관심 목록에 있어요'},have)))]));
     if(A.length)out.push(grp('미너비니 추천',A.length,null,[foldRows(A,8,o=>agRow(D,have,o.x,o.k),r=>`나머지 ${r.length}개 보기`)]));
-    if(O.length)out.push(grp('다른 종목',O.length,'네이버 증권에서 찾았어요',[el('div',{class:'rows'},O.map(y=>findRow(y,have)))]));
+    if(O.length)out.push(grp('다른 종목',O.length,'내 관심·추천 밖의 종목이에요',[el('div',{class:'rows'},O.map(y=>findRow(y,have)))]));
     if(!NV)out.push(el('div',{class:'sub',cx:'mt8',text:out.length?'다른 종목도 찾는 중…':'찾는 중…'}));
-    else if(fail)out.push(el('div',{class:'card sub',text:'내 관심·추천 밖의 종목은 지금 찾지 못했어요(종목 찾기가 답이 없어요). 잠시 뒤 다시 쳐 봐요.'}));
+    else if(fail)out.push(el('div',{class:'card sub',text:'이름표에 없는 종목이라 따로 찾아봤는데 지금은 답이 없어요. 잠시 뒤 다시 쳐 봐요.'}));
     else if(!out.length)out.push(el('div',{class:'card sub',text:`'${q}'에 맞는 종목이 없어요. 미국·한국 종목과 ETF를 이름이나 티커로 찾아요.`}));
     box.replaceChildren(...out)};
   inp.addEventListener('input',go);inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';go()}else if(e.key==='Enter')inp.blur()});
