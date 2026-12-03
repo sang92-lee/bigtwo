@@ -14,7 +14,7 @@ permissions:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180   # 물길 만들기(두 번 물음) + 물길 공부(한 번) + 물 높이까지 넉넉히
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
