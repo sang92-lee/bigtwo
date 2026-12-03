@@ -633,5 +633,180 @@
   },
   "how": "Claude Code·Max 구독",
   "applied": true
+ },
+ {
+  "d": "2026-12-04",
+  "id": "dc",
+  "k": "데이터센터",
+  "q": "데이터센터 물길에서 50일선 위 종목이 2개→14개로 늘었는데, 큰 물길이 다시 흐르는 건가요, 아니면 전력망 같은 일부로만 돈이 옮겨간 건가요?",
+  "reason": "공부한 적 없음",
+  "flowing": "mixed",
+  "flow_note": "38종목 중 50일선 위가 2→14개로 늘었지만 한 달 가운데 값은 -1.1%로 지도 전체(+3.1%)보다 약해요. 반도체 ETF는 20일 -12.2%, 반도체 그룹은 112위/130이에요. 오르는 건 한국 전력망·전선, 현장 발전, 코히런트 정도예요.",
+  "num": {
+   "n": 38,
+   "r1m": -1.1,
+   "r3m": -12.2,
+   "a50": 14,
+   "a200": 10,
+   "a50h": [
+    4,
+    2,
+    14
+   ],
+   "acc": 120,
+   "dis": 152,
+   "pw": 1,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "돈이 칩에서 전력망·전선 같은 실물 병목으로 옮겨가요",
+    "for": [
+     "미국 하원이 에너지 인허가 간소화 법안을 249대 176으로 통과시켰어요 (Bloomberg·NPR 2026-12-01)",
+     "HD현대일렉트릭이 12-03에 20.08% 올랐고, 기사들이 법안 통과를 계기로 꼽았어요. 3분기 영업이익은 2845억 원이에요 (탑스타뉴스·잡포스트 2026-11~12)",
+     "알파벳은 2027년 설비투자를 크게 늘리고 아직 공급이 모자란다고 했어요. 아마존도 의미 있게 늘린다고 했어요 (2026-10 실적 발표 요약)",
+     "숫자: HD현대일렉트릭(큰 거래량 상승일 7/하락일 4)·LS ELECTRIC(6/3)·대한전선(4/2)이 모두 50일선 위예요"
+    ],
+    "against": [
+     "같은 법이 데이터센터에 전력망 비용을 스스로 내게 해요. 그래서 데이터센터 인허가가 빨라지지 않는다는 평가도 있어요 (DCD 2026-12)",
+     "미국 전력 회사인 버티브(-9.4%)·이튼(-3.5%)은 50일선 아래예요. 산업기계 그룹도 42점이에요",
+     "HD현대일렉트릭 공매도 거래대금이 코스피 2위(475억 원)라 공매도 되갚기 영향이 섞였을 수 있어요. 석 달로 보면 여전히 -22.7%예요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "광연결(구리선을 빛으로 바꾸기)이 병목으로 인정받아요",
+    "for": [
+     "코히런트의 분기 매출이 약 50% 늘어 23억 7천만 달러가 됐고 다음 분기 전망도 예상보다 높아요 (Finviz·Zacks 2026-11-05)",
+     "마벨이 루멘텀을 기업가치 1150억 달러에 주식 교환으로 사기로 했어요 (SEC 8-K 2026-11-02)",
+     "추천 목록의 아리스타네트웍스는 매출 증가율이 29→58%로 빨라졌고 RS는 85예요"
+    ],
+    "against": [
+     "루멘텀(-14.2%)·마벨(-10.2%)·패브리넷은 여전히 50일선 아래예요",
+     "통신장비 그룹은 118위/130(26점)이에요. 오른 곳이 코히런트 하나에 쏠려 있어요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "칩 약세는 수요 탓이 아니라 금리 걱정과 헤지펀드 쏠림 청산 탓이에요",
+    "for": [
+     "골드만삭스 자료로 보면 헤지펀드가 닷새 만에 2년 치 AI 매수를 되돌렸어요 (Forbes 2026-11-02)",
+     "12-02에도 금리 인상 걱정과 국채금리 상승으로 엔비디아가 약세를 이끌었어요 (Invezz 2026-12-02)",
+     "모건스탠리가 SK하이닉스 목표가를 38.5% 낮추고 바닥을 2029년으로 미뤘어요. 2028년 이익 절벽 걱정 때문이에요 (2026-11-10 보도)"
+    ],
+    "against": [
+     "2027년 말부터 새 메모리 공장이 돌면 공급이 늘어나요. 2028년 걱정은 몸값만의 문제가 아니라 실제 이익 문제일 수 있어요",
+     "이건 지도에 이미 적힌 '폭풍' 설명과 같아요. 새 물길을 설명하지는 못해요"
+    ],
+    "conf": "높음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "칩·메모리는 금리 걱정과 쏠림 청산 폭풍이 아직 이어지고 있어요. 돌아서는 건 한국 전력망·전선, 현장 발전, 코히런트 정도예요. 인허가 법 통과와 2027년 투자 증가라는 근거는 있어요. 하지만 미국 전력 회사들이 따라오지 않고 법이 통과된 지 이틀뿐이라 지도는 고치지 않아요.",
+  "why": "",
+  "wrong": "HD현대일렉트릭이 12-03에 오른 폭을 금방 되돌리고 한국 전선주가 50일선 아래로 다시 내려가면 법안 기대와 공매도 되갚기였던 거예요. 50일선 위 종목이 다시 한 자릿수로 줄어도 마찬가지예요.",
+  "next": "대통령 서명과 그 뒤 90일 안에 나올 전력 규제위원회 비용 기준, 12월 연준 회의, 알파벳 4분기 발표의 2027년 투자 숫자, 버티브·이튼·반도체 ETF의 50일선 회복 여부를 봐요",
+  "chain": [],
+  "chk": [
+   "해기 (2026-01) 800VDC→통신 연결→마벨: 이번에는 확인 못 함. 대신 마벨이 루멘텀을 산다는 발표(2026-11-02)는 연결 갈래를 뒷받침해요",
+   "농구천재 '부족한 부품이 오른다': 해석이라 확인 못 함. 지금은 메모리가 빠지고 전력망이 다시 오르는 중이에요",
+   "메르 '헤지펀드 쏠림 구조': 맞음 (Forbes 2026-11-02, 닷새에 2년 치 매수 되돌림). 인허가 위험은 2026-12-01 하원을 통과한 법안의 데이터센터 비용 부담 조항으로 이어져요",
+   "피터케이 '중국 클라우드 2035년 장기계약': 요청 보도까지만 맞음. 알리바바·텐센트·바이트댄스 3곳만 확인됐고 아직 체결은 안 됐어요 (Digitimes 2026-10-28)",
+   "어느정도오차 '모건스탠리 2029년 바닥': 맞음 (2026-11-10, SK하이닉스 목표가 -38.5%). 2028년은 '정체'보다 '이익 절벽'에 가까운 표현이에요. 원문은 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "House Passes Landmark Permitting Overhaul, Sending Bill to Trump",
+    "u": "https://www.bloomberg.com/news/articles/2026-12-01/house-passes-landmark-permitting-overhaul-sending-bill-to-trump",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "House passes BAAJA permitting reform bill",
+    "u": "https://www.npr.org/2026/12/01/nx-s1-6060144/house-permitting-reform-bill-baaja",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "US House passes bill to overhaul federal permitting and make data centers cover generation",
+    "u": "https://www.datacenterdynamics.com/en/news/us-house-passes-bill-to-overhaul-federal-permitting-and-make-data-centers-cover-generation-and-transmission-costs/",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "HD현대일렉트릭·효성중공업 주가 급등…공매도까지 몰렸다",
+    "u": "https://www.topstarnews.net/news/articleView.html?idxno=16292559",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "HD현대일렉트릭 상승 흐름 (3분기 실적)",
+    "u": "https://www.job-post.co.kr/news/articleView.html?idxno=237611",
+    "d": "2026-11-10"
+   },
+   {
+    "t": "Coherent shares rise as AI data centre demand lifts quarterly revenue nearly 50%",
+    "u": "https://finviz.com/news/416620/coherent-shares-rise-4-as-ai-data-centre-demand-lifts-quarterly-revenue-nearly-50",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Lumentum Form 8-K (Marvell merger)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169dex991.htm",
+    "d": "2026-11-02"
+   },
+   {
+    "t": "Hedge Funds Reversed All Their 2025 AI Stock Buying In Five Days",
+    "u": "https://www.forbes.com/sites/jonmarkman/2026/11/02/hedge-funds-reversed-all-their-2025-ai-stock-buying-in-five-days/",
+    "d": "2026-11-02"
+   },
+   {
+    "t": "Nasdaq falls as Nvidia leads AI stock selloff ahead of Fed's rate decision",
+    "u": "https://invezz.com/nz/news/2026/12/02/nasdaq-falls-as-nvidia-leads-ai-stock-selloff-ahead-of-feds-rate-decision/",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "Alibaba, Tencent, ByteDance reportedly seek 10-year DRAM deals",
+    "u": "https://www.digitimes.com/news/a20261028VL228.html",
+    "d": "2026-10-28"
+   }
+  ],
+  "px": {
+   "NVDA": 151.72,
+   "TSM": 370.61,
+   "AVGO": 340.36,
+   "MSFT": 476.54,
+   "AMZN": 262.47,
+   "GOOGL": 291.63,
+   "005930.KS": 201000.0,
+   "000660.KS": 1337000.0,
+   "VRT": 202.97,
+   "ETN": 352.11,
+   "267260.KS": 592000.0,
+   "010120.KS": 172000.0,
+   "CARR": 54.63,
+   "MRVL": 153.92,
+   "COHR": 260.64,
+   "LITE": 587.32,
+   "FN": 351.54,
+   "MTSI": 234.42,
+   "009150.KS": 1060000.0,
+   "AMKR": 34.67,
+   "222800.KQ": 124500.0,
+   "353200.KS": 90900.0,
+   "042700.KS": 183200.0,
+   "AMAT": 331.23,
+   "TER": 241.0,
+   "058470.KQ": 56300.0,
+   "095340.KQ": 140200.0,
+   "CRWV": 52.11,
+   "BE": 225.79,
+   "WMB": 72.29,
+   "KMI": 33.5,
+   "ET": 19.72,
+   "126340.KQ": 129200.0,
+   "089890.KQ": 39050.0,
+   "006400.KS": 478500.0,
+   "373220.KS": 326500.0,
+   "000500.KS": 278000.0,
+   "001440.KS": 23750.0
+  },
+  "how": "Claude Code·Max 구독",
+  "applied": false
  }
 ]
