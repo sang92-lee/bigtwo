@@ -78,10 +78,11 @@ def stats(names):
     cnt = lambda k: sum(x.get('st') == k for x in xs)
     return dict(n=len(xs), r1m=med([x['r1m'] for x in xs]), r3m=med([x['r3m'] for x in xs]), off=med([x['off'] for x in xs]),
                 a50=sum(bool(x.get('a50')) for x in xs), a200=sum(bool(x.get('a200')) for x in xs),
-                ride=cnt('ride'), turn=cnt('turn'), wait=cnt('wait'), out=cnt('out'), acc=sum(x.get('acc') or 0 for x in xs), dis=sum(x.get('dis') or 0 for x in xs))
+                ride=cnt('ride'), turn=cnt('turn'), wait=cnt('wait'), out=cnt('out'), acc=sum(x.get('acc') or 0 for x in xs), dis=sum(x.get('dis') or 0 for x in xs),
+                a50h=[sum(bool((x.get('h50') or [0, 0, 0])[i]) for x in xs) for i in range(3)])
 def line(key, name, o, s):
     return (f"- {key} | {name} | 상태 {o.get('st')} | 지금 물 높이 {o.get('pw', 0)}({SCALE[min(max(int(o.get('pw') or 0), 0), 5)]}), 방향 {o.get('tr', 'flat')} | 근거였던 말: {(o.get('pwn') or '')[:70]}\n"
-            f"  숫자: 종목 {s['n']}개, 한 달 {s['r1m']:+}%, 석 달 {s['r3m']:+}%, 1년 고점에서 {s['off']}%, 50일선 위 {s['a50']}개, 200일선 위 {s['a200']}개, "
+            f"  숫자: 종목 {s['n']}개, 한 달 {s['r1m']:+}%, 석 달 {s['r3m']:+}%, 1년 고점에서 {s['off']}%, 50일선 위 {s['a50']}개(같은 종목이 한 달 전 {s['a50h'][0]}개·1주 전 {s['a50h'][1]}개), 200일선 위 {s['a200']}개, "
             f"타는 중 {s['ride']}·돌아서는 중 {s['turn']}·기다림 {s['wait']}·빠지는 중 {s['out']}, 큰 거래량 상승일 {s['acc']}·하락일 {s['dis']}")
 rows, keys = [], {}
 for f in F['flows']:
@@ -110,7 +111,7 @@ SYSTEM = """너는 마크 미너비니 방식으로 공부하는 해기의 앱 '
 0 아직 모름(숫자로 판단할 수 없음) · 1 얕음(대부분 50일선 아래, 한 달·석 달 마이너스, 하락일이 많음) · 2 고이는 중(바닥을 다지거나 섞임) ·
 3 흐름이 보임(절반 넘게 50일선 위, 한 달 플러스, 상승일이 하락일과 비슷하거나 많음) · 4 세게 흐름(대부분 50·200일선 위, 시장보다 확실히 셈, 상승일이 많음) ·
 5 넘치는 중(석 달에 크게 오르고 고점 근처, 상승일이 아주 많음 — 늦게 타면 위험)
-방향: up 세지는 중 / flat 제자리 / down 빠지는 중 — 한 달 흐름이 석 달 흐름보다 나아지는지, 큰 거래량 상승일과 하락일, 타는 중·빠지는 중 개수로 본다.
+방향: up 세지는 중 / flat 제자리 / down 빠지는 중 — 같은 종목의 50일선 위 개수가 1주 전·한 달 전보다 늘었는지(물이 느는지)를 먼저 보고, 한 달 흐름이 석 달 흐름보다 나아지는지, 큰 거래량 상승일과 하락일, 타는 중·빠지는 중 개수로 본다.
 
 규칙:
 - 시장과 견준다(시장 전체가 빠질 때 덜 빠지고 먼저 버티는 물길이 강함). 미너비니가 보는 건 시장보다 강한 주식이 몰려 있는 곳이다.

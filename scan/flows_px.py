@@ -45,6 +45,7 @@ for s in syms:
     acc = int(((r >= 0.02) & (v >= 1.5*v50)).tail(50).sum()); dis = int(((r <= -0.02) & (v >= 1.5*v50)).tail(50).sum())
     px = float(c.iloc[-1]); r1m = float(px/c.iloc[-22]-1); r3m = float(px/c.iloc[-64]-1); off = float(px/h.tail(252).max()-1)
     a50 = bool(px > c.tail(50).mean()); a200 = bool(px > c.tail(200).mean())
+    m50s = c.rolling(50).mean(); h50 = [bool(c.iloc[-1 - k] > m50s.iloc[-1 - k]) for k in (21, 5, 0)]   # 한 달 전·1주 전·지금 50일선 위였나 — 같은 종목으로 '물이 늘었나' (해기 2026-12-03)
     st = 'ride' if (a50 and a200 and r1m > 0 and acc >= dis) else 'turn' if (a50 and r1m > 0) else 'out' if (not a50 and r1m < 0) else 'wait'
     # 사는 자리(간이): 추세 조건(150·200일선 위, 정배열, 200일선 한 달 오름, 1년 저가 +30%, 고가 -25% 안) + 30일 고점(피벗)을 거래량 1.4배로 넘음
     sp = None
@@ -64,13 +65,13 @@ for s in syms:
     except Exception: pass
     # 손절(스캔과 같은 식): 10일 저점 아래 1%, 단 산 값의 -8%보다 깊지 않고 -3%보다 얕지 않게 — Claude 계좌가 물길 종목(한국 포함)을 살 때 씀
     stp = round(min(max(float(x['Low'].tail(10).min())*0.99, px*0.92), px*0.97), 2) if sp else None
-    T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, acc=acc, dis=dis, st=st, **({'sp': sp, 'stop': stp} if sp else {}))
+    T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, h50=h50, acc=acc, dis=dis, st=st, **({'sp': sp, 'stop': stp} if sp else {}))
     last[s] = str(x.index[-1].date())
 def agg(names):
     xs = [T[TK[c]['s']] for c in names if c in TK and TK[c]['s'] in T]
     if not xs: return None
     return dict(n=len(xs), r1m=round(float(np.median([x['r1m'] for x in xs])), 1), ride=sum(x['st'] == 'ride' for x in xs), turn=sum(x['st'] == 'turn' for x in xs), out=sum(x['st'] == 'out' for x in xs),
-                acc=sum(x['acc'] for x in xs), dis=sum(x['dis'] for x in xs))
+                acc=sum(x['acc'] for x in xs), dis=sum(x['dis'] for x in xs), a50h=[sum(bool(x['h50'][i]) for x in xs) for i in range(3)])
 FL = {}
 for f in F['flows']:
     names = list(dict.fromkeys(list(f.get('big', [])) + [c for b in f['br'] for c in b['cos']]))
