@@ -9,7 +9,8 @@ export default {
       try {
         const r = await fetch('https://ac.stock.naver.com/ac?q=' + encodeURIComponent(q) + '&target=stock,etf', {headers: {'user-agent': 'Mozilla/5.0'}});
         const d = await r.json();
-        const items = (d.items || []).map(x => {
+        // 미국·한국 상장 종목·ETF만: 일본·홍콩 등은 앱이 가격을 못 읽어서(야후 기호가 다름) 눌러도 '못 불러옴'이 됨 → 결과에서 뺌 (12/03)
+        const items = (d.items || []).filter(x => x.nationCode === 'KOR' || x.nationCode === 'USA').map(x => {
           const kr = x.nationCode === 'KOR';
           const s = kr ? x.code + (x.typeCode === 'KOSDAQ' ? '.KQ' : '.KS') : String(x.code || '').replace('.', '-');
           return {s, name: x.name, mkt: x.typeName || x.typeCode || ''};
