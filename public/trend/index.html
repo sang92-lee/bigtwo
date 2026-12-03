@@ -2305,6 +2305,8 @@ function wFind(V,box,mode,getW){
   const go=()=>{const q=inp.value.trim();watch.q=q;x.hidden=!q;clearTimeout(t);const my=++seq;
     if(!q){box.replaceChildren();mode();if(wFind.dirty){wFind.dirty=0;watch(V)}return}
     const L0=localFind(q);mode();paint(q,my,L0.length?L0:null);
+    // 한글 검색어: 이름표에 영어로 적힌 한국 종목(POSCO홀딩스·NAVER)은 한글로는 안 걸림 → 네이버에도 조용히 물어 빠진 것만 덧붙임(펼쳐 본 줄이 있으면 그대로 둠)
+    if(L0.length&&/[가-힣]/.test(q))t=setTimeout(async()=>{const L=await netFind(q);if(my!==seq||!L||box.querySelector('[aria-expanded="true"]'))return;const ex=L.filter(y=>!L0.some(z=>z.s===y.s));if(ex.length)paint(q,my,L0.concat(ex).slice(0,8))},400);
     if(!L0.length)t=setTimeout(async()=>{if(!NIDX){await nidxWait();if(my!==seq)return;const L1=localFind(q);if(L1.length){paint(q,my,L1);return}}
       let L=await netFind(q);for(const w of [800,1500]){if(L!==null||my!==seq)break;await new Promise(r=>setTimeout(r,w));if(my===seq)L=await netFind(q)}
       if(my===seq)paint(q,my,L||[],L===null)},250)};
