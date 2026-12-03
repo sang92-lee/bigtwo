@@ -1554,7 +1554,7 @@ function realCard(PF){const fx=fxNow(),b=loadBal(),E=loadEng(),kf=x=>/\.K[SQ]$/.
   const usd=v=>'$'+Math.round(Math.abs(v)).toLocaleString(),mo=v=>m0?man(v):usd(v/fx),sg=v=>Math.abs(v)<(m0?5e3:fx/2)?mo(0):(v<0?'-':'+')+mo(v);
   let big,dl='',dc='',sub,note='',stBox=null;
   if(m0){const now=H.reduce((a,h)=>a+h.qty*h.px*kf(h),0)+(b.cash||0)-(b.loan||0),r=now/m0-1,miss=loadMine().filter(h=>+h.qty>0).length>H.length;
-    big=man(now);dl=`${pct(r)} · ${sg(now-m0)}`;dc=sgnc(r);sub=`${md(sd)} ${man(m0)}에서 · 겨루기 '나'와 같은 숫자예요`;note=miss?'값을 못 불러온 종목이 있어 금액이 모자랄 수 있어요':''}
+    if(!(now>0)){big='–';sub='보유 수량과 현금을 넣으면 '+md(sd)+'부터 수익률이 나와요';note=''}else{big=man(now);dl=`${pct(r)} · ${sg(now-m0)}`;dc=sgnc(r);sub=`${md(sd)} ${man(m0)}에서 · 겨루기 '나'와 같은 숫자예요`;note=miss?'값을 못 불러온 종목이 있어 금액이 모자랄 수 있어요':''}}
   else{const A=loadAcct(),tot=real+open;if(!ST.eq&&A.eq){ST={eq:Math.round(A.eq-tot/fx),d:today()};try{localStorage.setItem('tt-start',JSON.stringify(ST))}catch(e){}}
     const base=ST.eq||0;big=usd(base+tot/fx);if(base){dl=`${pct(tot/fx/base)} · ${sg(tot)}`;dc=sgnc(tot/fx/base)}sub=`시작 ${usd(base)}${ST.d?' ('+md(ST.d)+')':''}`;
     const stIn=el('input',{type:'number',step:'100',class:'field','aria-label':'시작 금액 달러',value:base?String(base):''});stIn.addEventListener('change',()=>{const v=+stIn.value;if(v>0){try{localStorage.setItem('tt-start',JSON.stringify({eq:v,d:ST.d||today()}))}catch(e){}mine($('view'))}});
