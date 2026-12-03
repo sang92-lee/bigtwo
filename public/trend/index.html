@@ -131,9 +131,9 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .rowi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:64px;padding:12px 16px;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:background-color 120ms ease-out}
 .rowi[data-av]{grid-template-columns:40px minmax(0,1fr) auto}:is(.rowi,.srow summary)[data-av]::before{flex:none;content:attr(data-av);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:-.02em;color:#fff;background:var(--av0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}:is(.rowi,.srow summary)[data-avc="1"]::before{background:var(--av1)}:is(.rowi,.srow summary)[data-avc="2"]::before{background:var(--av2)}:is(.rowi,.srow summary)[data-avc="3"]::before{background:var(--av3)}:is(.rowi,.srow summary)[data-avc="4"]::before{background:var(--av4)}:is(.rowi,.srow summary)[data-avc="5"]::before{background:var(--av5)}.rowi:active{background:rgba(160,80,30,.05)}
 .rowi .l{display:grid;gap:2px;min-width:0}
-.rowi .t1{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}
-.rowi .t1 .tk{font-size:17px;font-weight:600;flex:none}
-.rowi .t1 .ko{font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;min-width:0}/* nf = 이름이 먼저 오는 줄(물길 종목): 긴 이름은 줄을 바꾸고, 뒤의 티커는 잘리지 않음 */.rowi .t1.nf{white-space:normal;flex-wrap:wrap;row-gap:0}.rowi .t1.nf .tk{flex:0 1 auto;min-width:0}.rowi .t1.nf .ko{flex:none;overflow:visible}
+.rowi .t1{display:flex;align-items:baseline;gap:6px;min-width:0}
+.rowi .t1 .tk{font-size:17px;font-weight:600;flex:none;white-space:nowrap}
+.rowi .t1 .ko{font-size:15px;color:var(--muted);min-width:0;line-height:1.3}/* nf = 이름이 먼저 오는 줄(물길 종목): 긴 이름은 줄을 바꾸고, 뒤의 티커는 잘리지 않음 */.rowi .t1.nf{flex-wrap:wrap;row-gap:0}.rowi .t1.nf .tk{flex:0 1 auto;min-width:0;white-space:normal}.rowi .t1.nf .ko{flex:none}
 .rowi .mini{font-size:15px;color:var(--ink2);line-height:1.4}
 .dl{display:block;overflow:hidden}.dli{display:block;margin-left:-.86em}.ds{display:inline-block;position:relative;padding-left:.86em;vertical-align:top}.ds>.dd{position:absolute;left:.28em;top:0}
 .rowi .r{display:grid;justify-items:end;gap:3px}
@@ -2537,7 +2537,9 @@ async function watch(V){wFind.f=document.activeElement?.closest?.('.srch')?1:0;i
       nn.length?el('button',{class:'btn ghost',type:'button',text:`아깝게 빠진 ${nn.length}개도 넣기`,onclick:()=>add(nn)}):''])]);
       TB.insertBefore(d,det)}}catch(e){}})();   // 목록이 이걸 기다리지 않게 따로 돌림(전에는 scan.json이 올 때까지 관심 목록이 안 떴음)
   await KOP;if(!M.length)return;
-  if(!M.every(h=>loadSum()[h.s+'|'+(h.pivot||'')+'|'+(h.earn||'')]))try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'관심 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
+  let pre0=null;   // 처음 점검: 첫 가격을 기다리는 동안에도 '점검하는 중'이 바로 보이게(전에는 그동안 목록 자리가 아무 표시 없이 비어 있었음)
+  if(!M.every(h=>loadSum()[h.s+'|'+(h.pivot||'')+'|'+(h.earn||'')])){pre0=el('div',{class:'sub',text:`${M.length}종목 처음 점검하는 중…`});LB.append(pre0);TG.classList.add('pend');
+    try{await quote(M[0].s)}catch(e){pre0.remove();TG.classList.remove('pend');LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'관심 탭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}}
   // 지난 점검 결과(요약)를 저장해두고 바로 보여준다. 30분 지났을 때만 뒤에서 새로 점검.
   {const MV=MKT&&MKT.ag&&MKT.ag.model?MKT.ag.ver+MKT.ag.asof:'';try{if(MV&&localStorage.getItem('tt-wsum-v')!==MV){saveSum({});localStorage.setItem('tt-wsum-v',MV)}}catch(e){}}
   const SUM0=loadSum(),key=h=>h.s+'|'+(h.pivot||'')+'|'+(h.earn||''),now=Date.now();
@@ -2557,9 +2559,9 @@ async function watch(V){wFind.f=document.activeElement?.closest?.('.srch')?1:0;i
   const pushPiv=()=>{try{const N=window.TrendNative;if(!N||!N.setPivots)return;const S3=loadSum();N.setPivots(JSON.stringify(loadW().map(h=>{const x=S3[key(h)];return x&&x.piv&&!['조건 깨짐','늦음'].includes(x.st)?{s:h.s,piv:x.piv,name:KO[h.s]||h.s}:null}).filter(Boolean)))}catch(e){}};
   const refresh=async()=>{M.forEach(h=>quote(h.s).catch(()=>{}));const [spy,F]=await wDeps(),S2=loadSum();await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F);const G=mmGrade(r);S2[key(h)]={t:Date.now(),g:G.g,gt:G.txt,st:r.st,tone:r.tone,okM:r.okM,okB:r.okB,nB:r.nB,dist:r.dist,price:q.price,date:q.date,piv:r.pivot?+(+r.pivot).toFixed(2):null}}catch(e){}}));saveSum(S2);pushPiv();
     {const out=pruneW(S2,key);if(out.length){const keepS=new Set(loadW().map(x=>x.s));for(let i=M.length-1;i>=0;i--)if(!keepS.has(M[i].s))M.splice(i,1)}}};
-  if(haveSum){let listEl=render();LB.append(listEl);
+  if(haveSum){if(pre0){pre0.remove();TG.classList.remove('pend')}let listEl=render();LB.append(listEl);
     pushPiv();if(!fresh){const note=el('span',{class:'ghn',text:'다시 점검하는 중…'});LB.closest('.grp').querySelector('.gh').append(note);refresh().then(()=>{note.remove();if(tab==='watch'&&listEl.isConnected){const n2=render();listEl.replaceWith(n2)}})}}
-  else{const load=el('div',{class:'sub',text:`${M.length}종목 처음 점검하는 중…`});LB.append(load);TG.classList.add('pend');await refresh();load.replaceWith(render());TG.classList.remove('pend')}
+  else{const load=pre0||el('div',{class:'sub',text:`${M.length}종목 처음 점검하는 중…`});if(!pre0)LB.append(load);TG.classList.add('pend');await refresh();load.replaceWith(render());TG.classList.remove('pend')}
   {const ob=woutBox();if(ob)LB.after(ob)}
   fillKo(M.map(h=>h.s)).then(()=>{if(tab==='watch')koPatch(V)}).catch(()=>{});
 }
