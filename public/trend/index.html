@@ -345,7 +345,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 if(/[?&]demo=/.test(location.search)){const m={};try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},clear:()=>{for(const k in m)delete m[k]}}})}catch(e){}window.__DEMO=new URLSearchParams(location.search).get('demo')}
 ['append','prepend','replaceChildren','before','after'].forEach(m=>{for(const P of [Element.prototype]){const o=P[m];if(o)P[m]=function(...a){return o.apply(this,a.filter(x=>x!=null&&x!==false))}}});
 const $=id=>document.getElementById(id);
-const brk=t=>t.length>40?t.replace(/([.!?])[^\S\u00a0]+(?=\S)/g,'$1\n'):t;
+const brk=t=>t.length>40?t.replace(/([.!?])\s+(?=[^\s·])/g,'$1\n'):t;
 const el=(t,p={},k=[])=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a==='text'){let b=typeof v==='string'?v.replace(/ · /g,'\u00a0· ').replace(/ (?=[+\-−]?[$₩]?\d)/g,'\u00a0'):v;if(typeof b==='string'&&!['button','option','h2','summary'].includes(t))b=brk(b);e.textContent=b;if(typeof b==='string'&&b.includes('\n'))e.style.whiteSpace='pre-line'}else if(a==='class')e.className=v;else if(a==='cx'){}else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}if(p.cx)e.classList.add(...p.cx.split(' ').filter(Boolean));for(const c of[].concat(k))if(c!=null&&c!==false)e.append(c);if(!e.children.length&&t!=='button'&&/중…$/.test(e.textContent))e.classList.add('loading');return e};
 const tx=s=>document.createTextNode(typeof s==='string'?s.replace(/ · /g,'\u00a0· ').replace(/ (?=[+\-−]?[$₩]?\d)/g,'\u00a0'):s);
 const pad=n=>String(n).padStart(2,'0');
