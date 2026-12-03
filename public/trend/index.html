@@ -1814,6 +1814,9 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const kv=el('div',{class:'kv'},[tile('미너비니',ev/e0-1,amt(ev)),tile('나',mv/m0-1,amt(mv)),tile('S&P500',sr,'지수'),C?tile('Claude',cv/c0-1,amt(cv)):tile('겨룬 날',null,null,h.length+'일')]);
   // 오늘 한 일: 미너비니와 Claude를 이름표 칸 두 줄로 (긴 건 3개까지, 나머지는 일지)
   const fxx=fxNow(),last=E.tl.at(-1),lastC=C&&C.tl.at(-1),lines=a=>a.slice(0,3).join('\n')+(a.length>3?`\n외 ${a.length-3}개 · 일지에서 다 봐요`:'');
+  // 폰 홈 화면 겨루기 위젯(안드로이드 앱)에 숫자를 넘김: 11/30부터 넷의 수익률·시장 날씨·오늘 한 일 한 줄 (앱 밖 브라우저면 아무 일 없음)
+  try{if(window.TrendNative&&TrendNative.setWidget){const got=(t,re)=>((t&&t[1])||[]).map(x=>(String(x).match(re)||[])[1]).filter(Boolean),say=(nm,t)=>{const b=got(t,/^(.+?) \d+주 샀어요/),s=got(t,/^(.+?) \d+주 팔았어요/);return nm+' '+(b.length?b.slice(0,2).join('·')+' 샀어요':s.length?s.slice(0,2).join('·')+' 팔았어요':'쉼')};
+    TrendNative.setWidget(JSON.stringify({start:md(E.start.d),asof:md(E.asof)+' 종가',e:ev/e0-1,m:mv/m0-1,s:sr,c:C?cv/c0-1:null,mk:MKV0?(MKV0.big||MKV0.word||''):'',note:say('미너비니',last)+(C?' · '+say('Claude',lastC):'')}))}}catch(e){}
   const doE=last?lines(last[1].map(t=>t.replace(/엔진/g,'미너비니'))):null,doC=C?(cW?`새 신호 ${cW}개를 판단하는 중이에요. 밤 11:30 전에 판단이 오면 그때 사요`:lastC?lines(lastC[1]):null):null,ref=last||lastC;
   const todo=doE||doC?el('div',{class:'fb'},[el('p',{class:'sub',cx:'m0',text:`${md(ref?(ref[2]||ref[0]):today())} 한 일 · ${md(ref?ref[0]:E.asof)} 종가 기준`}),
     doE?el('div',{class:'sec'},[el('span',{text:'미너비니'}),el('span',{text:doE})]):null,doC?el('div',{class:'sec'},[el('span',{text:'Claude'}),el('span',{text:doC})]):null]):null;
