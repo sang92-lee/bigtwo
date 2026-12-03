@@ -8,7 +8,7 @@ export default {
       if (!q) return json({items: []});
       // 한 번 찾은 검색어는 30일 기억해 두고 바로 답함 (종목 이름은 잘 안 바뀜). 네이버가 막혀도 전에 찾은 건 나옴
       const fk = 'f:' + q.toLowerCase(), fh = {'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=21600'};
-      try { const v = env.TT && await env.TT.get(fk); if (v) return new Response(v, {headers: fh}); } catch (e) {}
+      { const v = await cget(fk); if (v) return new Response(v, {headers: fh}); }
       // 네이버 종목 찾기는 클라우드플레어에서 부르면 가끔 10초 넘게 답이 없음 (12/03 재 봄: 16번 중 3번은 두 번 다시 물어도 실패)
       // → 1.5초만 기다리고, 안 오면 둘을 같이 다시 보내 먼저 온 답을 씀. 그래도 안 오면 한 번 더 (다 합쳐 10초 안)
       const NV = 'https://ac.stock.naver.com/ac?q=' + encodeURIComponent(q) + '&target=stock,etf';
@@ -25,7 +25,7 @@ export default {
         }).filter(x => /^[A-Z0-9.\-]{1,12}$/.test(x.s)).slice(0, 6);
         if (!items.length) return json({items});
         const body = JSON.stringify({items});
-        if (env.TT) ctx.waitUntil(env.TT.put(fk, body, {expirationTtl: 30 * 86400}).catch(() => {}));
+        cput(fk, body, 30 * 86400, ctx);
         return new Response(body, {headers: fh});
       } catch (e) { return json({items: [], error: 'find'}); }
     }
@@ -138,7 +138,7 @@ function chartTtl(s, now = Date.now()) {
 async function earnOf(s, env, ctx) {
   if (/[\^=]|\.K[SQ]$/.test(s)) return {earn: null, earnEst: false, earnWhy: null, src: 'skip'};   // 환율·지수·한국 종목: 나스닥에 자료가 없음
   const k = 'e:' + s, today = new Date().toISOString().slice(0, 10);
-  let old = null; try { old = env.TT && await env.TT.get(k, 'json'); } catch (e) {}
+  let old = null; try { old = JSON.parse((await cget(k)) || 'null'); } catch (e) {}
   if (old && old.earn && old.earn < today) old = null;   // 기억해 둔 날짜가 이미 지났으면 새로 찾음
   const find = async () => {
     const H = {headers: {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}, cf: {cacheTtl: 21600}};
@@ -158,7 +158,7 @@ async function earnOf(s, env, ctx) {
     // ok = 나스닥이 답은 했음(날짜가 없을 뿐: ETF 등). 답을 못 들었으면(시간 초과·오류) 곧 다시 물음
     const v = {earn, earnEst, earnWhy, ok: !!(a.j || b.j), t: Date.now()};
     // 찾았으면 이틀, 날짜가 없다는 답이면 6시간, 답을 못 들었으면 10분만 기억. 전에 찾아 둔 날짜가 있으면 못 찾은 값으로 덮지 않음
-    try { if (env.TT && (earn || !(old && old.earn))) await env.TT.put(k, JSON.stringify(v), {expirationTtl: earn ? 2 * 86400 : v.ok ? 6 * 3600 : 600}); } catch (e) {}
+    if (earn || !(old && old.earn)) await cput(k, JSON.stringify(v), earn ? 2 * 86400 : v.ok ? 6 * 3600 : 600);
     return v;
   };
   if (old && old.t) {
@@ -169,4 +169,9 @@ async function earnOf(s, env, ctx) {
   const v = await find();
   return {...v, src: 'net'};
 }
+// KV 대신 Cloudflare 캐시(무료·횟수 제한 없음)에 잠깐 기억하는 도우미. 2026-12-03 KV 무료 한도(쓰기 하루 1,000번) 50% 경고가 와서
+// 실적 발표일·종목 찾기 기억을 KV에서 여기로 옮김. KV에는 관심·내 주식 저장(사라지면 안 되는 것)만 남김
+const cacheKey = k => new Request('https://cache.local/kv/' + encodeURIComponent(k));
+async function cget(k) { try { const r = await caches.default.match(cacheKey(k)); return r ? await r.text() : null; } catch (e) { return null; } }
+function cput(k, body, sec, ctx) { try { const p = caches.default.put(cacheKey(k), new Response(body, {headers: {'Cache-Control': 'public, max-age=' + Math.max(60, Math.floor(sec))}})); if (ctx) ctx.waitUntil(p.catch(() => {})); return p.catch(() => {}); } catch (e) { return Promise.resolve(); } }
 function json(o, status = 200) { return new Response(JSON.stringify(o), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*'}}); }
