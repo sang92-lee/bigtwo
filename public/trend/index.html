@@ -195,7 +195,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 
 .kv{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:var(--r-inner);padding:12px 4px}
 .kv>div{display:grid;gap:2px;justify-items:center;text-align:center}.kv.vs3{grid-template-columns:repeat(3,1fr)}.kv.vs2{grid-template-columns:repeat(2,1fr)}.kv .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.dot.or{background:var(--orange)}.dot.bl{background:var(--blue)}.dot.gr{background:var(--green)}.dot.pu{background:var(--purple)}
-.flowmap svg{display:block;width:100%;height:auto}.flowmap .w{fill:none;stroke:var(--blue);stroke-opacity:.3;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.flowmap g[data-i]{cursor:pointer}.flowmap rect{fill:var(--track);stroke:none}.flowmap .new rect{fill:var(--brand-soft)}.flowmap .run rect{fill:var(--info-bg)}.flowmap .dry rect,.flowmap .unk rect{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:4 3}.flowmap .on rect{stroke:var(--ink);stroke-width:2;stroke-dasharray:none}.flowmap text{font-family:var(--font);text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.flowmap .wl{fill:var(--blue);fill-opacity:.2}.flowmap .new .wl{fill:var(--brand)}.flowmap .known .wl,.flowmap .dry .wl{fill:var(--m200)}.flowmap .nd{fill:var(--brand)}.flowmap .tr{font-size:12px;fill:var(--muted)}.flowmap .t{font-weight:600}.flowmap .s{font-size:12px;fill:var(--muted)}.flowmap .new .t{fill:var(--brand)}.flowmap .run .t{fill:var(--blue)}.flowmap .dry text,.flowmap .unk text{fill:var(--muted)}.dot.new{background:var(--brand)}.dot.run{background:var(--blue)}.dot.known{background:var(--m200)}.dot.dry,.dot.unk{background:var(--faint)}.vschart svg{display:block}.vschart text{font-size:12px;fill:var(--muted)}.vschart line.g{stroke:var(--line);stroke-width:1}.vschart line.z{stroke:var(--muted);stroke-width:1}.kv>div+div{box-shadow:inset .5px 0 0 var(--line)}
+.flowmap svg{display:block;width:100%;height:auto}.flowmap .w{fill:none;stroke:var(--blue);stroke-opacity:.3;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.flowmap g[data-i]{cursor:pointer}.flowmap rect{fill:var(--track);stroke:none}.flowmap .new rect{fill:var(--brand-soft)}.flowmap .run rect{fill:var(--info-bg)}.flowmap .dry rect,.flowmap .unk rect{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:4 3}.flowmap .on rect{stroke:var(--ink);stroke-width:2;stroke-dasharray:none}.flowmap text{font-family:var(--font);text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.flowmap .wl{fill:var(--blue);fill-opacity:.2}.flowmap .new .wl{fill:var(--brand)}.flowmap .known .wl,.flowmap .dry .wl{fill:var(--m200)}.flowmap .nd{fill:var(--brand)}.flowmap .tr{font-size:12px;fill:var(--muted)}.flowmap .t{font-weight:600}.flowmap .s{font-size:12px;fill:var(--muted)}.flowmap .new .t{fill:var(--brand)}.flowmap .run .t{fill:var(--blue)}.flowmap .dry text,.flowmap .unk text{fill:var(--muted)}.dot.new{background:var(--brand)}.dot.in{background:var(--rise)}.dot.out{background:var(--fall)}.dot.run{background:var(--blue)}.dot.known{background:var(--m200)}.dot.dry,.dot.unk{background:var(--faint)}.vschart svg{display:block}.vschart text{font-size:12px;fill:var(--muted)}.vschart line.g{stroke:var(--line);stroke-width:1}.vschart line.z{stroke:var(--muted);stroke-width:1}.kv>div+div{box-shadow:inset .5px 0 0 var(--line)}
 .kv span{font-size:15px;color:var(--muted)}.kv b.down{color:var(--bad-ink)}.qv{font-size:15px;color:var(--ink2);font-weight:600}.kv b{font-size:clamp(14px,3.9vw,17px);font-weight:600;letter-spacing:-.03em;white-space:nowrap}.kv>div{min-width:0;padding:0 2px}.kv small{font-size:14px;color:var(--muted);white-space:nowrap}
 .mm{background:var(--card);border-radius:var(--r-card);padding:14px 16px 6px;display:grid;grid-template-columns:minmax(0,1fr)}.card .mm,.rowd .mm,.mm .mm{background:var(--soft);border-radius:var(--r-inner);padding:10px 14px 2px}.tools .mm{background:none;border-radius:0;padding:0}.tools .dlist{background:none;border-radius:0}.tools .dlist .dsec{padding:10px 0}
 .mm>.t13{color:var(--muted);font-size:15px}.mm>.fb{border-top:.5px solid var(--line);margin-top:12px;padding:12px 0 10px}
@@ -313,7 +313,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .meter-mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
 .bars{display:flex;gap:6px;align-items:flex-end;height:70px}
 .barcol{flex:1;display:grid;gap:2px;justify-items:center;align-content:end;height:100%}
-.btab{display:grid;grid-template-columns:96px 1fr 52px 52px;gap:8px;align-items:center}.btab.bhead{font-size:15px;color:var(--muted)}
+.btab{display:grid;grid-template-columns:108px 1fr 56px 56px;gap:8px;align-items:center}.bname{display:flex;align-items:center;white-space:nowrap;font-size:15px;min-width:0}.bname.on{font-weight:700}.btab.bhead{font-size:15px;color:var(--muted)}
 
 /* 17. 마우스·접근성 -------------------------------------------------- */
 @media (hover:hover) and (pointer:fine){.opts button:hover:not(:disabled){background:rgba(0,0,0,.03)}.rli:hover,.rowi:hover{background:rgba(0,0,0,.025)}}
@@ -2619,14 +2619,18 @@ async function market(V){navRoot();
     el('div',{class:'stats',cx:'cols2'},[M.vix?el('div',{},[el('b',{style:M.vix.last>=30?'color:var(--down)':M.vix.last>=20?'color:#b7791f':'',text:String(M.vix.last)}),tx('VIX 변동성'),arw(M.vix.chg20,false,x=>x.toFixed(2)+' (20일)')]):'',
       M.tnx?el('div',{},[el('b',{text:M.tnx.last+'%'}),tx('미국 10년 금리'),arw(M.tnx.chg20,false,x=>x.toFixed(2)+'%p (20일)')]):'']),
     null]));
-  // 5) 업종 날씨
-  const mx=Math.max(...M.sect.map(x=>Math.abs(x.r63)),0.05);
+  // 5) 업종 날씨: 막대 = 3달 수익률, 줄도 3달이 높은 순(막대와 같은 기준). 점은 수익률과 같은 한국식 색:
+  //    빨강 = 50·200일선 위에서 50일선이 오르고 3달 오름(돈이 들어옴), 파랑 = 50·200일선 둘 다 아래(돈이 빠짐), 나머지는 점 없음.
+  //    (2026-12-03 해기 "안 맞지": 전엔 안 보이는 1달+3달 합으로 줄 세워 막대 순서가 들쭉날쭉했고, 위 3개 초록·아래 3개 빨강 점이라
+  //     빨강이 오름(숫자)과 약함(점)을 같이 뜻했고, 200일선 아래인 통신·미디어에 초록 점이 붙었고, 같은 기간을 '3개월'·'3달'로 따로 적었음)
+  const SC=M.sect.slice().sort((a,b)=>b.r63-a.r63),mx=Math.max(...SC.map(x=>Math.abs(x.r63)),0.05),fin=x=>x.a50&&x.a200&&x.up50&&x.r63>0,fout=x=>!x.a50&&!x.a200;
   V.append(el('div',{class:'card',cx:'st8'},[el('h2',{cx:'m0',text:'업종 날씨 · 돈이 가는 곳'}),
-
-    el('div',{cx:'btab bhead'},[el('span'),el('span',{cx:'tc',text:'3개월'}),el('span',{cx:'tr',text:'1달'}),el('span',{cx:'tr',text:'3달'})]),
-    ...M.sect.map((x,i)=>el('div',{cx:'btab'},[
-      el('span',{style:'font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:6px;font-weight:'+(i<3?700:400)},[el('span',{class:'dot',style:'background:'+(i<3?'var(--up)':i>=M.sect.length-3?'var(--down)':'transparent')}),tx(x.name)]),bar(x.r63,mx),
-      el('span',{class:'tk '+(sgnc(x.r20)),cx:'tr t12',text:pc(x.r20)}),el('span',{class:'tk '+(sgnc(x.r63)),cx:'tr t12',text:pc(x.r63)})]))]));
+    el('div',{cx:'btab bhead'},[el('span'),el('span'),el('span',{cx:'tr',text:'1달'}),el('span',{cx:'tr',text:'3달'})]),
+    ...SC.map(x=>el('div',{cx:'btab'},[
+      el('span',{class:'bname'+(fin(x)?' on':'')},[el('span',{class:'dot'+(fin(x)?' in':fout(x)?' out':'')}),tx(x.name)]),bar(x.r63,mx),
+      el('span',{class:'tk '+sgnc(x.r20),cx:'tr t13',text:pc(x.r20)}),el('span',{class:'tk '+sgnc(x.r63),cx:'tr t13',text:pc(x.r63)})])),
+    el('div',{class:'tags'},[el('span',{class:'tg'},[el('span',{class:'dot in'}),tx('돈이 들어옴 · 50·200일선 위에서 오름')]),el('span',{class:'tg'},[el('span',{class:'dot out'}),tx('돈이 빠짐 · 50·200일선 둘 다 아래')])]),
+    el('p',{class:'sub',cx:'m0',text:'막대는 3달 수익률이에요. 3달이 높은 순으로 놓았어요.'})]));
   // 6) 스캔 추이
   const S=M.scan||[];
   if(S.length&&!(M.ag&&M.ag.model))V.append(el('div',{class:'card',cx:'st8'},[el('h2',{cx:'m0',text:'필수 7개 통과 종목 수'}),
