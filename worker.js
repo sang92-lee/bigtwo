@@ -93,6 +93,10 @@ export default {
       if (!/^[A-Z0-9.\-^=]{1,12}$/.test(s)) return json({error: 'bad symbol'}, 400);
       const cache = caches.default, key = new Request(`https://cache.local/chart/${s}`);
       let hit = await cache.match(key); if (hit) return hit;
+      // 2026-12-03 빠르게: 전에는 야후(가격) → 나스닥(실적 발표일) → 나스닥(지난 발표일)을 차례로 기다려서 처음 여는 종목은 2~5.6초 걸렸음.
+      //   ① 실적 발표일은 가격과 동시에 찾고, 한 번 찾은 날짜는 하루 동안 KV에 기억(earnOf) ② 환율·지수·한국 종목은 나스닥에 묻지 않음
+      //   ③ 장이 닫혀 있으면 일봉이 안 바뀌니 다음 장이 열릴 때까지(최대 2시간) 저장본을 씀
+      const t0 = Date.now(), earnP = earnOf(s, env, ctx);
       const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=2y&interval=1d`, {headers: {'User-Agent': 'Mozilla/5.0'}});
       if (!r.ok) return json({error: 'upstream ' + r.status}, 502);
       const d = await r.json(), res0 = d.chart && d.chart.result && d.chart.result[0];
@@ -100,24 +104,11 @@ export default {
       const q = res0.indicators.quote[0], t = res0.timestamp || [], bars = [];
       for (let i = 0; i < t.length; i++) { if (q.close[i] == null || q.open[i] == null) continue;
         bars.push([t[i], +q.open[i].toFixed(4), +q.high[i].toFixed(4), +q.low[i].toFixed(4), +q.close[i].toFixed(4), q.volume[i] || 0]); }
-      // next earnings date (Nasdaq, "expected" date); null when unknown
-      let earn = null, earnWhy = null;
-      try {
-        const e = await fetch(`https://api.nasdaq.com/api/analyst/${encodeURIComponent(s)}/earnings-date`, {headers: {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}, cf: {cacheTtl: 21600}});
-        const m = e.ok && ((await e.json()).data?.reportText || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
-        if (m) earn = `${m[3]}-${m[1]}-${m[2]}`; else earnWhy = 'nasdaq ' + e.status;
-      } catch (err) { earnWhy = String(err).slice(0, 60); }
-      // no expected date yet: estimate from the last report + 91 days (marked as an estimate)
-      let earnEst = false;
-      if (!earn) try {
-        const e2 = await fetch(`https://api.nasdaq.com/api/company/${encodeURIComponent(s)}/earnings-surprise`, {headers: {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}, cf: {cacheTtl: 21600}});
-        const j2 = e2.ok ? await e2.json() : null, row = j2?.data?.earningsSurpriseTable?.rows?.[0];
-        if (!row) earnWhy += ' / surprise ' + e2.status + ' ' + JSON.stringify(j2 || {}).slice(0, 80);
-        const m2 = row && String(row.dateReported || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
-        if (m2) { const d0 = new Date(`${m2[3]}-${m2[1]}-${m2[2]}T00:00:00Z`); d0.setUTCDate(d0.getUTCDate() + 91); earn = d0.toISOString().slice(0, 10); earnEst = true; }
-      } catch (err) { earnWhy += ' / ' + String(err).slice(0, 60); }
-      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: res0.meta.regularMarketPrice, earn, earnEst, earnWhy, bars});
-      out.headers.set('Cache-Control', 'public, max-age=600');
+      const tY = Date.now() - t0, E = await earnP, tE = Date.now() - t0;
+      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: res0.meta.regularMarketPrice, earn: E.earn, earnEst: !!E.earnEst, earnWhy: E.earnWhy || null, bars});
+      const ttl = chartTtl(s);
+      out.headers.set('Cache-Control', 'public, max-age=' + ttl);
+      out.headers.set('Server-Timing', `price;dur=${tY}, earn;dur=${tE};desc="${E.src || ''}"`);
       ctx.waitUntil(cache.put(key, out.clone()));
       return out;
     }
@@ -131,4 +122,48 @@ export default {
     return res;
   },
 };
+// 가격 저장 시간(초): 장이 열려 있을 수 있는 시간에는 10분, 닫혀 있으면 다음 장이 열릴 때까지(최대 2시간). 환율은 늘 10분.
+// 장 시간(넉넉히): 미국 월~금 13:25~21:30 UTC (서머타임·표준시 둘 다 덮음), 한국 월~금 08:55~15:45 KST
+function chartTtl(s, now = Date.now()) {
+  if (/=/.test(s)) return 600;
+  const kr = /\.K[SQ]$|^\^K[SQ]/.test(s);
+  const open = ms => { const d = new Date(ms + (kr ? 9 * 3600e3 : 0)), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); return day >= 1 && day <= 5 && (kr ? m >= 535 && m <= 945 : m >= 805 && m <= 1290); };
+  if (open(now)) return 600;
+  for (let k = 1; k <= 24; k++) if (open(now + k * 300e3)) return Math.max(300, k * 300);
+  return 7200;
+}
+// 다음 실적 발표일 (나스닥). 한 번 찾은 날짜는 KV 'e:종목'에 기억해 하루 동안 그대로 씀.
+// 하루가 지난 값은 일단 그걸로 답하고 뒤에서 새로 찾아 둠(다음 요청부터 새 값). 처음 보는 종목만 나스닥을 기다리고, 그것도 3.5초까지만.
+async function earnOf(s, env, ctx) {
+  if (/[\^=]|\.K[SQ]$/.test(s)) return {earn: null, earnEst: false, earnWhy: null, src: 'skip'};   // 환율·지수·한국 종목: 나스닥에 자료가 없음
+  const k = 'e:' + s;
+  let old = null; try { old = env.TT && await env.TT.get(k, 'json'); } catch (e) {}
+  const find = async () => {
+    let earn = null, earnWhy = null, earnEst = false;
+    const H = {headers: {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}, cf: {cacheTtl: 21600}};
+    try {
+      const e = await fetch(`https://api.nasdaq.com/api/analyst/${encodeURIComponent(s)}/earnings-date`, {...H, signal: AbortSignal.timeout(3500)});
+      const m = e.ok && ((await e.json()).data?.reportText || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (m) earn = `${m[3]}-${m[1]}-${m[2]}`; else earnWhy = 'nasdaq ' + e.status;
+    } catch (err) { earnWhy = String(err).slice(0, 60); }
+    // 예정일이 아직 없으면: 지난 발표일 + 91일로 어림(어림이라고 표시)
+    if (!earn) try {
+      const e2 = await fetch(`https://api.nasdaq.com/api/company/${encodeURIComponent(s)}/earnings-surprise`, {...H, signal: AbortSignal.timeout(3500)});
+      const j2 = e2.ok ? await e2.json() : null, row = j2?.data?.earningsSurpriseTable?.rows?.[0];
+      if (!row) earnWhy += ' / surprise ' + e2.status + ' ' + JSON.stringify(j2 || {}).slice(0, 80);
+      const m2 = row && String(row.dateReported || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (m2) { const d0 = new Date(`${m2[3]}-${m2[1]}-${m2[2]}T00:00:00Z`); d0.setUTCDate(d0.getUTCDate() + 91); earn = d0.toISOString().slice(0, 10); earnEst = true; }
+    } catch (err) { earnWhy += ' / ' + String(err).slice(0, 60); }
+    const v = {earn, earnEst, earnWhy, t: Date.now()};
+    // 찾았으면 이틀 기억(하루 지나면 새로 찾음). 못 찾았으면 3시간만 기억하되, 전에 찾아 둔 날짜가 있으면 그건 지우지 않음
+    try { if (env.TT && (earn || !(old && old.earn))) await env.TT.put(k, JSON.stringify(v), {expirationTtl: earn ? 2 * 86400 : 3 * 3600}); } catch (e) {}
+    return v;
+  };
+  if (old && old.t) {
+    if (Date.now() - old.t > (old.earn ? 20 * 3600e3 : 2 * 3600e3)) ctx.waitUntil(find().catch(() => {}));
+    return {...old, src: 'kv'};
+  }
+  const v = await find();
+  return {...v, src: 'net'};
+}
 function json(o, status = 200) { return new Response(JSON.stringify(o), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*'}}); }
