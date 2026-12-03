@@ -1941,6 +1941,12 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
   draw();return el('div',{},[grp('지금의 물길',L.length,`${md(F.asof)} 기준 · 산업을 누르면 갈래가 펼쳐져요`,[nwBox,top,det,el('details',{class:'addbox more'},[el('summary',{text:'물 높이와 이 지도 읽는 법'}),el('p',{class:'sub',cx:'mt8',text:F.pwnote}),b0d?el('p',{class:'sub',cx:'mt8',text:'지도 칸의 점선이 '+md(b0d)+' 물 높이예요. 점선 위 진한 물은 그 뒤 차오른 만큼, 점선 아래 빗금은 빠진 자리예요.'}):null,el('p',{class:'sub',cx:'mt8',text:F.note})])]),insG,bothG,rideG])}
 async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub loading',text:'불러오는 중…'}));const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}))}
 const spClose=(q,d)=>{let i=q.T.length-1;while(i>0&&new Date(q.T[i]*1000).toISOString().slice(0,10)>d)i--;return q.bars[i][3]},spRet=(q,d0,d1)=>spClose(q,d1)/spClose(q,d0)-1;
+// 겨루기 시작일(d0 종가)의 '나' 값: 지금 보유·다 판 종목의 거래 기록을 d0까지만 세고 그날 종가로 셈. d0 뒤에 사고판 돈은 현금에서 되돌림(그 뒤에 넣은 돈은 출발 값에 더해져 수익으로 안 잡힘)
+async function myAt(R,d0){const fx=fxNow(),b=loadBal(),k=s=>isKR(s)?1:fx;let cash=(b.cash||0)-(b.loan||0),v=0;
+  const P=R.map(x=>({s:x.s,tr:trades0(x.h)})).concat(loadClosed().filter(c=>(c.end||'')>d0).map(c=>({s:c.s,tr:c.trades||[]})));
+  for(const p of P){let n=0;for(const[d,kd,q,px]of p.tr){if(d>d0)cash+=(kd==='매수'?1:-1)*q*px*k(p.s);else n+=kd==='매수'?q:-q}
+    if(n>0){const q=await quote0(p.s,d0);if(!(q&&q.price>0))return null;v+=n*q.price*k(p.s)}}
+  return Math.round(cash+v)}
 async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
   const T='겨루기';
   // 2026-12-04: 미너비니·Claude 계좌는 서버가 매일 아침 운용(acct.json). 폰은 보여 주기만 하고, 나의 값만 폰에서 셈
@@ -1948,7 +1954,9 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   if(!S||!S.mm)return grp(T,null,null,[el('div',{class:'card sub',text:'미너비니·Claude 계좌는 매일 아침 스캔 뒤 서버가 사고팔아요. 첫 운용이 올라오면 여기에 보여요.'})]);
   loadCJ();quote('SPY').catch(()=>{});
   let mv=myTotal(R);const mOk=full&&mv>0;if(!mOk)mv=(E&&E.hist&&(E.hist.at(-1)||[])[2])||(E&&E.start&&E.start.my)||mv;
-  E=mirE(E,S,mv);const h=E.hist,ev=(h.at(-1)||[])[1]||S.start.cash;
+  E=mirE(E,S,mv);
+  if(mOk){const sig=S.start.asof+'|'+JSON.stringify(R.map(x=>trades0(x.h)))+'|'+loadClosed().length+'|'+(loadBal().cash||0);if(E.start.mySig!==sig){try{const m=await myAt(R,S.start.asof);if(m>0){E.start.my=m;E.start.mySig=sig;if(E.hist[0])E.hist[0][2]=m;saveEng(E)}}catch(e){}}}
+  const h=E.hist,ev=(h.at(-1)||[])[1]||S.start.cash;
   let J=null;try{J=await loadCJ()}catch(e){}const C=mirC(S),cv=(C.hist.at(-1)||[])[1]||S.start.cash,cW=C.wait||0;
   const e0=E.start.e0,m0=E.start.my,er=ev/e0-1,mr=m0>0&&mv>0?mv/m0-1:null;let sr=null;try{const SQ=await quote('SPY');sr=spRet(SQ,h[0][0],E.asof)}catch(e){}
   // 숫자 칸: 넷 다 겨루기를 시작한 날(11/30)부터 지금까지 수익률. Claude는 12/02에 들어왔지만 11/30에 시작한 걸로 침(그 전은 현금 = 0%). 칸마다 지금 금액
