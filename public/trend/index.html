@@ -1945,11 +1945,12 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
 async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub loading',text:'불러오는 중…'}));const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}))}
 const spClose=(q,d)=>{let i=q.T.length-1;while(i>0&&new Date(q.T[i]*1000).toISOString().slice(0,10)>d)i--;return q.bars[i][3]},spRet=(q,d0,d1)=>spClose(q,d1)/spClose(q,d0)-1;
 // 겨루기 시작일(d0 종가)의 '나' 값: 지금 보유·다 판 종목의 거래 기록을 d0까지만 세고 그날 종가로 셈. d0 뒤에 사고판 돈은 현금에서 되돌림(그 뒤에 넣은 돈은 출발 값에 더해져 수익으로 안 잡힘)
-async function myAt(R,d0){const fx=fxNow(),b=loadBal(),k=s=>isKR(s)?1:fx;let cash=(b.cash||0)-(b.loan||0),v=0;
-  const P=R.map(x=>({s:x.s,tr:trades0(x.h)})).concat(loadClosed().filter(c=>(c.end||'')>d0).map(c=>({s:c.s,tr:c.trades||[]})));
-  for(const p of P){let n=0;for(const[d,kd,q,px]of p.tr){if(d>d0)cash+=(kd==='매수'?1:-1)*q*px*k(p.s);else n+=kd==='매수'?q:-q}
-    if(n>0){const q=await quote0(p.s,d0);if(!(q&&q.price>0))return null;v+=n*q.price*k(p.s)}}
-  return Math.round(cash+v)}
+async function myAt(R,d0){const fx=fxNow(),b=loadBal(),k=s=>isKR(s)?1:fx;let cash=(b.cash||0)-(b.loan||0),v=0;const L=[];
+  // 그날 들고 있던 수 = 지금 수에서 그 뒤 거래만 되돌림 (거래 기록 합이 아니라 지금 수가 기준: 수를 직접 고친 종목도 맞게)
+  const P=R.map(x=>({s:x.s,q0:+x.h.qty||0,tr:trades0(x.h)})).concat(loadClosed().filter(c=>(c.end||'')>d0).map(c=>({s:c.s,q0:0,tr:c.trades||[]})));
+  for(const p of P){let n=p.q0;for(const[d,kd,q,px]of p.tr)if(d>d0){cash+=(kd==='매수'?1:-1)*q*px*k(p.s);n-=kd==='매수'?q:-q}
+    if(n>0){const q=await quote0(p.s,d0);if(!(q&&q.price>0))return null;v+=n*q.price*k(p.s);L.push([p.s,n,q.price])}}
+  myAt.L={L,cash:Math.round(cash)};return Math.round(cash+v)}
 async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
   const T='겨루기';
   // 2026-12-04: 미너비니·Claude 계좌는 서버가 매일 아침 운용(acct.json). 폰은 보여 주기만 하고, 나의 값만 폰에서 셈
@@ -1958,7 +1959,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   loadCJ();quote('SPY').catch(()=>{});
   let mv=myTotal(R);const mOk=full&&mv>0;if(!mOk)mv=(E&&E.hist&&(E.hist.at(-1)||[])[2])||(E&&E.start&&E.start.my)||mv;
   E=mirE(E,S,mv);
-  if(mOk){const sig=S.start.asof+'|'+JSON.stringify(R.map(x=>trades0(x.h)))+'|'+loadClosed().length+'|'+(loadBal().cash||0);if(E.start.mySig!==sig){try{const m=await myAt(R,S.start.asof);if(m>0){E.start.my=m;E.start.mySig=sig;if(E.hist[0])E.hist[0][2]=m;saveEng(E)}}catch(e){}}}
+  if(mOk){const sig='v2|'+S.start.asof+'|'+JSON.stringify(R.map(x=>trades0(x.h)))+'|'+loadClosed().length+'|'+(loadBal().cash||0);if(E.start.mySig!==sig){try{const m=await myAt(R,S.start.asof);if(m>0){E.start.my=m;E.start.mySig=sig;E.start.myL=myAt.L;if(E.hist[0])E.hist[0][2]=m;saveEng(E)}}catch(e){}}}
   const h=E.hist,ev=(h.at(-1)||[])[1]||S.start.cash;
   let J=null;try{J=await loadCJ()}catch(e){}const C=mirC(S),cv=(C.hist.at(-1)||[])[1]||S.start.cash,cW=C.wait||0;
   const e0=E.start.e0,m0=E.start.my,er=ev/e0-1,mr=m0>0&&mv>0?mv/m0-1:null;let sr=null;try{const SQ=await quote('SPY');sr=spRet(SQ,h[0][0],E.asof)}catch(e){}
@@ -1996,10 +1997,13 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const cJ=C?clJudge(J):null;let PXs=null;try{PXs=await loadFlowPx()}catch(e){}
   let sigEl=null;const drawSig=()=>{const op=!!(sigEl&&sigEl.open),b=sigBox(E,C,J,PXs,drawSig)||el('span');if(op&&b.tagName==='DETAILS')b.open=true;if(sigEl&&sigEl.parentNode)sigEl.replaceWith(b);sigEl=b};drawSig();
   // 나: 내 종목을 두 계좌와 같은 모양으로(수량 넣은 것만). 현금은 내 주식 탭 평가금액 카드에 넣은 값
+  // '나'의 출발 값이 어떻게 셈해졌나 (12/04 해기 '24.9%는 안 맞아' — 직접 맞춰 볼 수 있게)
+  const myStart=()=>{const X=E.start.myL;if(!X||!E.start.my)return null;const fx=fxNow(),ln=X.L.map(([s,n,p])=>`${(isKR(s)&&KO[s])||nmBig(s)} ${n}주 × ${isKR(s)?Math.round(p).toLocaleString()+'원':'$'+p.toFixed(2)} = ${won(n*p*(isKR(s)?1:fx))}`);
+    if(X.cash)ln.push(`현금 ${won(X.cash)} (그 뒤 사고판 돈을 되돌린 값)`);return el('div',{class:'dlist'},[el('div',{class:'dsec'},[el('b',{text:`출발 값 ${won(E.start.my)} · ${md(S.start.asof)} 종가`}),el('p',{class:'t15',text:ln.join('\n')})])])};
   const BLm=loadBal(),myA={pos:R.filter(x=>+x.h.qty>0).map(x=>({s:x.s,qty:+x.h.qty,cost:x.h.cost,last:x.q.price,stop:x.h.stop,nm:KO[x.s]}))},cashM=BLm.cash>0&&mv>0?Math.round(BLm.cash/mv*100)+'%':'안 넣음';
   const myDid=(()=>{const T0=today(),a=[];try{[...loadMine(),...loadClosed()].forEach(x=>(x.trades||[]).forEach(t=>{if(t[0]===T0&&(t[1]==='매수'||t[1]==='매도'))a.push(`${nmBig(x.s)} ${t[2]}주 ${t[1]==='매수'?'샀어요':'팔았어요'}${t[4]?' · '+t[4]:''}`)}))}catch(e){}return a})();
   const PANE={e:()=>[didS(last,doE,'한 일이 없어요'),holdS(E,ev,cashP),past(E)],
-    m:()=>[didS(null,myDid,'오늘 기록한 매매가 없어요'),holdS(myA,mv,cashM),sigEl,jb],
+    m:()=>[didS(null,myDid,'오늘 기록한 매매가 없어요'),holdS(myA,mv,cashM),myStart(),sigEl,jb],
     c:()=>[didS(lastC,doC,'한 일이 없어요'),holdS(C,cv,cv>0?Math.round(C.cash/cv*100)+'%':''),past(C),cJ]};
   function pick(id){engCard.sel=id&&PANE[id]?id:null;kv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.k===engCard.sel)));pane.hidden=!engCard.sel;pane.replaceChildren(...(engCard.sel?PANE[engCard.sel]().filter(x=>x!=null&&x!==false):[]))}
   if(engCard.sel)pick(engCard.sel==='c'&&!C?null:engCard.sel);
