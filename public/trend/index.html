@@ -1786,7 +1786,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   let cW=0;if(C){cW=clWait(C,D,J);if(!cW){try{await engStep(C,D,clPick)}catch(e){console.error(e)}}cv=await engValue(C);if(C.asof){if(!C.hist.length||C.hist.at(-1)[0]!==C.asof)C.hist.push([C.asof,cv,today()]);else C.hist[C.hist.length-1][1]=cv}
     saveCl(C)}
   const e0=E.start.my||h[0][1],m0=E.start.my||h[0][2],er=ev/e0-1,mr=mv/m0-1,dp=(mr-er)*100;let sr=null;try{const SQ=await quote('SPY');sr=spRet(SQ,h[0][0],E.asof)}catch(e){}
-  // 숫자 칸: 겨루기를 시작한 날(11/30)부터 지금까지 수익률. Claude는 중간(12/02)에 합류 — 그 전은 현금으로 쳐서 합류한 날부터의 수익률을 그대로 씀. 칸마다 지금 금액
+  // 숫자 칸: 넷 다 겨루기를 시작한 날(11/30)부터 지금까지 수익률. Claude는 12/02에 들어왔지만 11/30에 시작한 걸로 침(그 전은 현금 = 0%). 칸마다 지금 금액
   const c0=C?clBase(C,cv):null,amt=v=>won(v).replace(/원$/,'');
   const tile=(k,r,sm,t)=>el('div',{},[el('span',{text:k}),el('b',{class:r!=null?(sgnc(r)):'',text:t??(r!=null?pct(r):'-')}),sm?el('small',{text:sm}):null]);
   const kv=el('div',{class:'kv'},[tile('미너비니',ev/e0-1,amt(ev)),tile('나',mv/m0-1,amt(mv)),tile('S&P500',sr,'지수'),C?tile('Claude',cv/c0-1,amt(cv)):tile('겨룬 날',null,null,h.length+'일')]);
@@ -1803,7 +1803,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'매일 일지 보기':'매일 일지 · 오늘 한 줄 쓰기'),onclick:()=>journal()});
   const cD=C?clDets(C,cv,J,posOf):[];let PXs=null;try{PXs=await loadFlowPx()}catch(e){}
   let sigEl=null;const drawSig=()=>{const op=!!(sigEl&&sigEl.open),b=sigBox(E,C,J,PXs,drawSig)||el('span');if(op&&b.tagName==='DETAILS')b.open=true;if(sigEl&&sigEl.parentNode)sigEl.replaceWith(b);sigEl=b};drawSig();
-  return grp(T,null,`${md(E.start.d)}부터 지금까지 수익률${C?' · Claude는 '+md(C.start.d)+'에 합류':''}`,[el('div',{class:'mm'},[kv,todo]),el('div',{class:'card tools'},[det,...cD,sigEl]),jb])}
+  return grp(T,null,`${md(E.start.d)}부터 지금까지 수익률`,[el('div',{class:'mm'},[kv,todo]),el('div',{class:'card tools'},[det,...cD,sigEl]),jb])}
 // ===== 신호마다 누가 골랐나: 같은 그물(SEPA 신호)에서 모델 · Claude · 나의 선택과 그 뒤 결과. 오늘 신호는 내가 먼저 고르기 전엔 Claude 답을 가린다 =====
 const PKK='tt-pick',loadPick=()=>{try{return JSON.parse(localStorage.getItem(PKK)||'{}')}catch(e){return{}}},savePick=p=>{try{localStorage.setItem(PKK,JSON.stringify(p))}catch(e){}syncPush()};
 function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.s<b.s?-1:1).slice(0,40);if(!H.length)return null;
@@ -1845,7 +1845,7 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
   const day=new Map(),D=k=>{if(!day.has(k))day.set(k,{eng:[],me:[],cl:[]});return day.get(k)};let H=[];
   if(E){const e0=E.start.my||(E.hist[0]||[])[1]||1,m0=E.start.my||(E.hist[0]||[])[2]||1,cm={};
     if(C&&C.hist.length){const cb=clBase(C,C.hist[0][1]);C.hist.forEach((y,i)=>{cm[y[0]]=i||C.hist.length===1?y[1]/cb-1:0})}   // 기록이 하루뿐이면 그날 값(겨루기 카드와 같게)
-    H=E.hist.map((x,i)=>({d:x[3]||x[0],a:x[0],e:i?x[1]/e0-1:0,m:i?x[2]/m0-1:0,c:cm[x[0]]}));   // 시작한 날은 0% (첫 기록은 그날 여러 번 덮어써져서 값이 흔들렸음)
+    const c1=C&&C.hist.length?C.hist[0][0]:null;H=E.hist.map((x,i)=>({d:x[3]||x[0],a:x[0],e:i?x[1]/e0-1:0,m:i?x[2]/m0-1:0,c:cm[x[0]]??(c1&&x[0]<c1?0:undefined)}));   // Claude도 11/30에 시작한 걸로: 들어오기 전 날은 현금(0%)   // 시작한 날은 0% (첫 기록은 그날 여러 번 덮어써져서 값이 흔들렸음)
     H.forEach(x=>{D(x.d).r=x});E.tl.forEach(([a,acts,ld])=>{D(ld||a).eng.push(...acts.map(t=>t.replace(/엔진/g,'미너비니')))});if(C)C.tl.forEach(([a,acts,ld])=>{D(ld||a).cl.push(...acts)})}
   const tr=(s,t)=>`${nmBig(s)} ${t[2]}주 ${t[1]} · ${mnyOf({s},t[3])}${t[4]?' · '+t[4]:''}`;
   loadMine().forEach(h=>(h.trades||[]).forEach(t=>D(t[0]).me.push(tr(h.s,t))));
@@ -1858,7 +1858,7 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
   const drawDet=()=>{const J=loadJ(),x=day.get(cur)||{eng:[],me:[],cl:[]},sec=(t,a)=>el('div',{class:'dsec'},[el('b',{text:t}),...(a.length?a:['없음']).map(v=>el('p',{class:'t15',text:'· '+v}))]);
     const ta=el('textarea',{class:'field',rows:'3','aria-label':md(cur)+' 일지',placeholder:cur===T?'오늘 내 판단과 이유, 미너비니와 다르게 한 것, 배운 것 (한두 줄)':'이 날의 판단과 이유, 배운 것',value:J[cur]||''}),sv=el('div',{class:'sub',text:J[cur]?'저장돼 있어요. 고치면 바로 저장돼요':'쓰면 바로 저장돼요'});ta.value=J[cur]||'';
     ta.addEventListener('input',()=>{const j=loadJ();if(ta.value.trim())j[cur]=ta.value;else delete j[cur];saveJ(j);sv.textContent='저장됨';pushDone();const b=calBox.querySelector(`[data-d="${cur}"]`);if(b)b.classList.toggle('memo',!!ta.value.trim())});
-    det.replaceChildren(grp(cur===T?`${md(cur)} 오늘`:md(cur),null,x.r?`미너비니 ${pct(x.r.e)} · 나 ${pct(x.r.m)}${x.r.s!=null?' · S&P500 '+pct(x.r.s):''} (${md(E.start.d)}부터)${x.r.c!=null?` · Claude ${pct(x.r.c)} (${md(C.start.d)}부터)`:''}`:null,[el('div',{class:'card',cx:'st8'},[el('b',{text:'내 한 줄'}),ta,sv]),
+    det.replaceChildren(grp(cur===T?`${md(cur)} 오늘`:md(cur),null,x.r?`미너비니 ${pct(x.r.e)} · 나 ${pct(x.r.m)}${x.r.s!=null?' · S&P500 '+pct(x.r.s):''}${x.r.c!=null?' · Claude '+pct(x.r.c):''} (${md(E.start.d)}부터)`:null,[el('div',{class:'card',cx:'st8'},[el('b',{text:'내 한 줄'}),ta,sv]),
       el('div',{class:'card'},[el('div',{class:'dlist'},[sec('미너비니가 한 것',x.eng),C?sec('Claude가 한 것',x.cl):null,sec('내가 한 것',x.me)])])]))};
   const drawCal=()=>{const J=loadJ(),[y,m]=ym.split('-').map(Number),first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),mv=k=>{const d=new Date(y,m-1+k,1);ym=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;drawCal()};
     const cells=[...'일월화수목금토'].map(w=>el('span',{class:'wk',text:w}));for(let i=0;i<first;i++)cells.push(el('span'));
