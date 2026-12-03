@@ -168,6 +168,15 @@ window.TTV = (() => {
       junk(w).forEach(x => add(res.junk, name + ': ' + x.text)); overflow(w).forEach(x => add(res.overflow, name + ': ' + x.why + ' [' + x.at + ']'));
       wraps(w).forEach(x => x.is.filter(s => !s.startsWith('마지막')).forEach(s => add(res.wraps, name + ': ' + s)));
       res.rows++; b = list()[i]; if (!was && b && b.getAttribute('aria-expanded') === 'true') { b.click(); await sleep(80); } }
+    // 숫자 칸 가운데 누르면 아래에 펼쳐지는 것(겨루기의 미너비니·나·Claude)
+    const cells = () => [...view().querySelectorAll('.kv > button[aria-expanded]')].filter(vis);
+    for (let i = 0; i < cells().length; i++) { let b = cells()[i]; if (!b) break; const name = '겨루기 ' + txt(b.querySelector('span') ? b.querySelector('span').textContent : b.textContent, 8), g = b.closest('.grp') || view(); if (b.getAttribute('aria-expanded') !== 'true') b.click(); await sleep(350);
+      g.querySelectorAll('details:not([open])').forEach(d => { d.open = true; }); await sleep(200);
+      if (g.querySelector('.loading,[data-wait]')) add(res.stuck, name);
+      junk(g).forEach(x => add(res.junk, name + ': ' + x.text)); overflow(g).forEach(x => add(res.overflow, name + ': ' + x.why + ' [' + x.at + ']'));
+      wraps(g).forEach(x => x.is.filter(s => !s.startsWith('마지막')).forEach(s => add(res.wraps, name + ': ' + s)));
+      const sm = small(); sm.fs.forEach(x => add(res.overflow, name + ': 글씨 ' + x.px + 'px "' + x.text + '"')); sm.tap.forEach(x => add(res.overflow, name + ': 누르는 자리 ' + x.size + ' "' + x.text + '"'));
+      res.rows++; b = cells()[i]; if (b && b.getAttribute('aria-expanded') === 'true') { b.click(); await sleep(120); } }
     const tiles = () => [...view().querySelectorAll('svg g.run, svg g.new, svg g.dry, svg g.unk')], nt = Math.min(tiles().length, max * 2);
     for (let i = 0; i < nt; i++) { const g = tiles()[i]; if (!g) break; const name = txt(g.textContent, 12); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); await sleep(380);
       view().querySelectorAll('details:not([open])').forEach(d => { d.open = true; }); await sleep(160);
