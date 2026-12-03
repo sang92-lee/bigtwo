@@ -1760,7 +1760,15 @@ async function flowCard(){const F=await loadFlows();if(!F||!F.flows)return null;
       el('div',{class:'verdict info'},[el('b',{text:'지금까지 결과'}),el('span',{class:'why',text:sum+(done.length&&done.length<20?'\n아직 '+done.length+'건이라 우연일 수 있어요. 20건은 쌓여야 봐요.':'')})]),
       H.length?el('div',{class:'rows'},H.slice().sort((a,b)=>(a.d<b.d?1:a.d>b.d?-1:0)||(b.on?1:0)-(a.on?1:0)).slice(0,30).map(hrow)):null,
       near.length?el('p',{class:'gn',text:'피벗 근처까지 온 물길 종목: '+near.map(x=>x.s+' ('+FLT[x.s].k+')').join(', ')}):null])}catch(e){console.error(e)}
-  draw();return el('div',{},[grp('지금의 물길',L.length,`${md(F.asof)} 기준 · 산업을 누르면 갈래가 펼쳐져요`,[nwBox,top,det,el('p',{class:'gn',text:F.pwnote+'\n'+F.note})]),bothG,rideG])}
+  // 오늘의 발견 (scan/flow_make.py 2단계, 하루 한 번): 지도·숫자·근거를 엮어 Claude가 찾은 다음 병목·만나는 회사·조용히 좋아지는 곳·지난 발견 점검. 누르면 그 자리에서 펼침
+  const INS=(F.ins||[]).slice().reverse(),KND={'사슬':'다음 병목','만남':'두 물길이 만나는 곳','조용히':'조용히 좋아지는 곳','점검':'지난 발견 점검'},
+    insG=INS.length?grp('오늘의 발견',INS.length,'여러 글과 숫자를 엮어 Claude가 찾은 것 · 깊이 공부할 후보예요',[el('div',{class:'dlist'},INS.map((x,i)=>{const d=el('details',{class:'addbox more'},[
+      el('summary',{text:md(x.d)+' · '+(KND[x.kind]||x.kind)+' · '+x.t}),
+      el('div',{class:'dlist',cx:'mt8'},[el('div',{class:'dsec'},[el('p',{class:'t15',text:x.body})]),
+        ...(x.cos||[]).map(c=>{const p=pxOf(c.nm);return el('div',{class:'dsec'},[el('b',{text:c.nm}),c.why?el('p',{class:'t15',text:c.why}):null,p?el('p',{class:'sub',text:'한 달 '+pc(p.r1m)+' · 석 달 '+pc(p.r3m)+' · 1년 고점에서 '+pc(p.off)}):null])}),
+        x.wrong?el('div',{class:'dsec'},[el('b',{text:'틀렸다면'}),el('p',{class:'t15',text:x.wrong})]):null,
+        (x.src||[]).length?el('p',{class:'sub',text:'근거: '+x.src.join(' · ')}):null])]);if(i===0)d.open=true;return d}))]):null;
+  draw();return el('div',{},[grp('지금의 물길',L.length,`${md(F.asof)} 기준 · 산업을 누르면 갈래가 펼쳐져요`,[nwBox,top,det,el('p',{class:'gn',text:F.pwnote+'\n'+F.note})]),insG,bothG,rideG])}
 async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub',text:'불러오는 중…'}));const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}))}
 const spClose=(q,d)=>{let i=q.T.length-1;while(i>0&&new Date(q.T[i]*1000).toISOString().slice(0,10)>d)i--;return q.bars[i][3]},spRet=(q,d0,d1)=>spClose(q,d1)/spClose(q,d0)-1;
 async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
