@@ -7,6 +7,7 @@
 //   await TTV.late(2500)     그 뒤 2.5초 동안 저절로 바뀌는 곳(글·자리)
 //   await TTV.refresh()      당겨서 새로 받기를 돌리고, 바꿔 끼운 뒤 바뀌는 곳
 //   TTV.perf()               느린 요청·긴 작업·오류·화면 밀림 점수
+//   TTV.slow(300); await TTV.tab('tWatch')   통신을 요청마다 0.3초 늦추고 탭이 다 뜨는 시간 재기 (끝나면 TTV.slow(0))
 // 전체 순서와 기준은 trend-design 스킬의 '마지막 검증' 칸에 있다.
 window.TTV = (() => {
   const S = { err: [], long: [], cls: [], t0: performance.now(), on: false };
@@ -113,6 +114,11 @@ window.TTV = (() => {
       longTasks: { n: S.long.length, max: Math.max(0, ...S.long), over200: S.long.filter(x => x >= 200).length }, shift: +S.cls.reduce((a, c) => a + c.v, 0).toFixed(3), shifts: S.cls.filter(c => c.v >= 0.01).slice(0, 8), errors: S.err.slice(0, 10) };
   }
 
+  // ⑧ 느린 통신 흉내: 받아 오는 요청마다 ms씩 늦춤(폰 통신처럼). 요청이 줄줄이 이어진 화면일수록 크게 느려져서, 어디가 느린지 드러남. slow(0)이면 되돌림
+  let F0 = null;
+  function slow(ms = 300) { if (!F0) F0 = window.fetch.bind(window); window.fetch = ms > 0 ? (...a) => new Promise(r => setTimeout(r, ms)).then(() => F0(...a)) : F0; return ms; }
+  // 탭을 눌러 다 채워질 때까지 걸린 시간 (id: tToday·tFlow·tHome·tMkt·tWatch·tMine)
+  async function tab(id) { const b = document.getElementById(id); if (!b) return { err: 'no tab ' + id }; const t0 = performance.now(); b.click(); const r = await settle(600, 25000); return { ms: Math.round(performance.now() - t0 - 600), timeout: r.timeout }; }
   const screen = () => { const s = small(); return { wraps: wraps(), overflow: overflow(), smallText: s.fs, smallTap: s.tap, junk: junk() }; };
-  return { install, settle, wraps, overflow, small, junk, late, refresh, perf, screen };
+  return { install, settle, wraps, overflow, small, junk, late, refresh, perf, screen, slow, tab };
 })();
