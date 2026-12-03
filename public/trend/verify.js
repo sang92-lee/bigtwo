@@ -1,21 +1,32 @@
-// 불기둥 챔피언 마지막 검증 (개발용 · 앱은 이 파일을 부르지 않는다)
+// 불기둥 챔피언 마지막 검증 도구 (개발용 · 평소 앱은 이 파일을 읽지 않는다. 주소에 ?verify=1 이 있을 때만 맨 먼저 읽힘)
 // 2026-12-03 해기: "내릴 때마다 '미너비니 추천 A 25' 이런 게 바뀌는 곳이 생겨. 마지막 검증 단계가 있어야 할 것 같아. 느리거나 그런 것도 체크하고."
-// 쓰는 법(Aside 등 브라우저 도구에서, 폰 너비 360으로): 화면을 연 뒤 이 파일을 넣고
-//   TTV.install()            오류·긴 작업·화면 밀림을 모으기 시작
-//   await TTV.settle()       화면이 다 채워질 때까지 기다림 → 걸린 시간(ms)
-//   TTV.screen()             지금 화면 검사: 줄바꿈·넘침·작은 글씨·누르는 자리·깨진 글
-//   await TTV.late(2500)     그 뒤 2.5초 동안 저절로 바뀌는 곳(글·자리)
-//   await TTV.refresh()      당겨서 새로 받기를 돌리고, 바꿔 끼운 뒤 바뀌는 곳
-//   TTV.perf()               느린 요청·긴 작업·오류·화면 밀림 점수
-//   TTV.slow(300); await TTV.tab('tWatch')   통신을 요청마다 0.3초 늦추고 탭이 다 뜨는 시간 재기 (끝나면 TTV.slow(0))
+//
+// 보통은 직접 부르지 않고 검증 화면(verify.html)이 화면마다 불러서 쓴다. 따로 볼 때는:
+//   앱을 ?demo=화면&verify=1 로 열면(폰 너비 360) 처음부터 오류·긴 작업·화면 밀림을 모은다. &slow=300 을 붙이면 통신을 요청마다 0.3초 늦춘다.
+//   await TTV.check({refresh:true})   이 화면을 기준대로 다 검사 → {ok, fails, warns, nums}
+//   TTV.screen() · await TTV.late(2500) · await TTV.refresh() · TTV.perf() · await TTV.cold('tMine')   하나씩 따로
 // 전체 순서와 기준은 trend-design 스킬의 '마지막 검증' 칸에 있다.
 window.TTV = (() => {
-  const S = { err: [], long: [], cls: [], t0: performance.now(), on: false };
-  const vis = e => { if (!e || !e.getBoundingClientRect) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+  // ── 통과 기준 ──
+  const LIM = {
+    settle: 2500,      // 화면이 다 채워지기까지(ms). 보통 통신
+    settleSlow: 4500,  // 요청마다 0.3초 늦췄을 때. 하나 받고 다음 걸 받는 식으로 줄줄이 이어지면 여기서 걸림
+    refresh: 5000,     // 당겨서 새로 받기가 끝나기까지
+    shift: 0.1,        // 뜨는 동안 화면이 밀린 점수(먼저 뜬 칸이 나중 칸에 밀려 움직인 정도). 0.1 넘으면 눈에 띔
+    long: 250,         // 화면이 멈춘 듯한 긴 작업(ms). 폰은 컴퓨터보다 3~4배 느려서 컴퓨터의 250ms는 폰의 1초쯤
+    req: 2000,         // 요청 하나가 이보다 오래 걸리면 걸림(ms). 800ms 넘으면 살펴볼 것
+    reqWarn: 800,
+    tap: 40,           // 누르는 자리 최소 크기(px)
+    font: 13           // 글씨 최소 크기(px)
+  };
+  const S = { err: [], long: [], cls: [], loaf: [], on: false };
+  // 보이는지: 크기가 있고 숨김이 아님. 접힌 칸(details) 안은 크기가 잡혀 있어도 안 보이는 것이라 checkVisibility로 걸러냄(전에는 접힌 칸 안 글이 넘침·줄바꿈으로 잘못 잡혔음)
+  const vis = e => { if (!e || !e.getBoundingClientRect) return false; if (e.checkVisibility && !e.checkVisibility()) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
   const view = () => [...document.querySelectorAll('#view')].find(vis) || document.body;
   const tag = e => { if (!e || !e.tagName) return ''; const c = (typeof e.className === 'string' ? e.className : '').trim().split(/\s+/).filter(Boolean).slice(0, 2).join('.'); return e.tagName.toLowerCase() + (c ? '.' + c : ''); };
   const path = e => { const a = []; for (let x = e; x && x.id !== 'view' && x !== document.body && a.length < 3; x = x.parentElement) a.unshift(tag(x)); return a.join(' > '); };
-  const txt = (s, n = 40) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const txt = (s, n) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n || 40);
+  const sec = ms => (ms / 1000).toFixed(1);
 
   function install() {
     if (S.on) return; S.on = true;
@@ -23,22 +34,27 @@ window.TTV = (() => {
     addEventListener('unhandledrejection', e => S.err.push('약속 실패: ' + txt(e.reason && (e.reason.message || e.reason), 120)));
     const ce = console.error; console.error = (...a) => { S.err.push('console.error: ' + txt(a.map(x => (x && x.message) || x).join(' '), 120)); ce.apply(console, a); };
     try { new PerformanceObserver(l => { for (const e of l.getEntries()) S.long.push(Math.round(e.duration)); }).observe({ type: 'longtask', buffered: true }); } catch (e) {}
+    // 긴 작업이 어느 코드에서 났는지(크롬 123+): 가장 오래 걸린 함수 이름을 남김
+    try { new PerformanceObserver(l => { for (const e of l.getEntries()) { const sc = (e.scripts || []).slice().sort((a, b) => b.duration - a.duration)[0]; S.loaf.push({ d: Math.round(e.duration), t: Math.round(e.startTime), fn: sc ? (sc.sourceFunctionName || String(sc.invoker || '').slice(-30)) : '', layout: sc ? Math.round(sc.forcedStyleAndLayoutDuration || 0) : 0 }); } }).observe({ type: 'long-animation-frame', buffered: true }); } catch (e) {}
     try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) S.cls.push({ v: +e.value.toFixed(4), t: Math.round(e.startTime), src: (e.sources || []).slice(0, 2).map(s => path(s.node && s.node.nodeType === 1 ? s.node : s.node && s.node.parentElement)) }); }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}
   }
+  const shiftSum = from => +S.cls.slice(from || 0).reduce((a, c) => a + c.v, 0).toFixed(3);
 
-  // 화면이 다 채워질 때까지: '불러오는 중' 표시가 없고, 화면이 quiet(ms) 동안 안 바뀜. 걸린 시간을 돌려줌
-  function settle(quiet = 600, max = 20000) {
+  // 화면이 다 채워질 때까지: '불러오는 중'(.loading)·기다리는 칸([data-wait])이 없고, 화면이 quiet(ms) 동안 안 바뀜.
+  // ms = 부른 때부터 마지막으로 바뀐 때까지, at = 페이지를 열기 시작한 때부터 마지막으로 바뀐 때까지
+  function settle(quiet, max) {
+    quiet = quiet || 600; max = max || 20000;
     return new Promise(res => { const t0 = performance.now(); let last = performance.now();
       const mo = new MutationObserver(() => { last = performance.now(); }); mo.observe(document.body, { subtree: true, childList: true, characterData: true });
       const iv = setInterval(() => { const now = performance.now(), busy = !!view().querySelector('.loading,[data-wait]');
-        if ((!busy && now - last >= quiet) || now - t0 > max) { clearInterval(iv); mo.disconnect(); res({ ms: Math.round(last - t0), timeout: now - t0 > max, loading: busy }); } }, 60); });
+        if ((!busy && now - last >= quiet) || now - t0 > max) { clearInterval(iv); mo.disconnect(); res({ ms: Math.round(last - t0), at: Math.round(last), timeout: now - t0 > max, loading: busy }); } }, 60); });
   }
 
   // ① 줄바꿈: 낱말·숫자가 중간에 갈림 / 줄 끝에 '·'만 매달림 / 마지막 줄에 한두 글자
   function wraps() {
     const out = [], w = document.createTreeWalker(view(), NodeFilter.SHOW_TEXT);
     for (let t; (t = w.nextNode());) {
-      const s = t.nodeValue; if (!s || s.trim().length < 2) continue; const pe = t.parentElement; if (!vis(pe)) continue;
+      const s = t.nodeValue; if (!s || s.trim().length < 2) continue; const pe = t.parentElement; if (!vis(pe) || pe.closest('svg')) continue;
       const rg = document.createRange(), tops = [];
       for (let i = 0; i < s.length; i++) { rg.setStart(t, i); rg.setEnd(t, i + 1); const rc = rg.getClientRects()[0]; tops.push(rc ? Math.round(rc.top) : null); }
       const is = [];
@@ -48,30 +64,32 @@ window.TTV = (() => {
         if (/[0-9A-Za-z가-힣.,%+\-$]/.test(a) && /[0-9A-Za-z가-힣.,%]/.test(b)) is.push('낱말 중간: …' + s.slice(Math.max(0, i - 8), i) + '|' + s.slice(i, i + 6));
         let j = i - 1; while (j >= 0 && /[\s ⁠]/.test(s[j])) j--; if (j >= 0 && s[j] === '·') is.push("줄 끝 '·': …" + s.slice(Math.max(0, j - 10), j + 1) + ' ↵ ' + s.slice(i, i + 8));
       }
-      const tp = tops.filter(x => x != null); if (tp.length && tp[tp.length - 1] - tp[0] > 6) { const n = tp.filter(x => x === tp[tp.length - 1]).length, tail = s.slice(s.length - n).trim(); if (tail.length > 0 && tail.length <= 2) is.push('마지막 줄 ' + tail.length + '글자: …' + s.slice(-12)); }
+      const tp = tops.filter(x => x != null); if (tp.length && tp[tp.length - 1] - tp[0] > 6) { const n = tp.filter(x => x === tp[tp.length - 1]).length, tail = s.slice(s.length - n).trim(); if (tail.length > 0 && tail.length <= 2 && !t.nextSibling) is.push('마지막 줄 ' + tail.length + '글자: …' + s.slice(-12)); }
       if (is.length) out.push({ at: path(pe), text: txt(s), is });
     }
     return out;
   }
 
-  // ② 넘침·잘림: 화면이 옆으로 밀림 / 글이 '…'로 잘림 / 칸 밖으로 삐져나감
+  // ② 넘침·잘림: 화면이 옆으로 밀림 / 글이 '…'로 잘림 / 칸 밖으로 삐져나감. (.sr = 화면 낭독용으로 일부러 숨긴 글은 뺌)
   function overflow() {
     const out = [], W = innerWidth, V = view();
-    if (document.documentElement.scrollWidth > W + 1) out.push({ at: 'html', why: `화면이 옆으로 ${document.documentElement.scrollWidth - W}px 넘침` });
-    for (const e of V.querySelectorAll('*')) { if (!vis(e)) continue; const cs = getComputedStyle(e), r = e.getBoundingClientRect();
-      if (r.right > W + 1 && r.left < W && cs.position !== 'fixed' && !e.closest('.fbar,[data-scrollx]')) out.push({ at: path(e), why: `오른쪽으로 ${Math.round(r.right - W)}px 삐져나감`, text: txt(e.textContent, 24) });
+    if (document.documentElement.scrollWidth > W + 1) out.push({ at: 'html', why: '화면이 옆으로 ' + (document.documentElement.scrollWidth - W) + 'px 넘침' });
+    for (const e of V.querySelectorAll('*')) { if (!vis(e) || e.closest('.sr,svg')) continue; const cs = getComputedStyle(e), r = e.getBoundingClientRect();
+      if (r.right > W + 1 && r.left < W && cs.position !== 'fixed' && !e.closest('.fbar,[data-scrollx]')) out.push({ at: path(e), why: '오른쪽으로 ' + Math.round(r.right - W) + 'px 삐져나감', text: txt(e.textContent, 24) });
       if (e.children.length === 0 && e.scrollWidth > e.clientWidth + 1 && /hidden|clip/.test(cs.overflowX) && e.textContent.trim()) out.push({ at: path(e), why: cs.textOverflow === 'ellipsis' ? "글이 '…'로 잘림" : '글이 잘림', text: txt(e.textContent, 30) }); }
     return out.slice(0, 30);
   }
 
-  // ③ 작은 글씨(15px 미만 본문, 12px 미만은 무조건) · 누르는 자리(44px 미만)
+  // ③ 작은 글씨(13px 미만) · 누르는 자리(40px 미만). 그림(svg) 안 글씨와 ✓·✕ 같은 기호 하나짜리 표시는 글씨로 치지 않음
   function small() {
     const fs = [], tap = [], seen = new Set(), V = view();
     const w = document.createTreeWalker(V, NodeFilter.SHOW_TEXT);
-    for (let t; (t = w.nextNode());) { if (!t.nodeValue.trim()) continue; const pe = t.parentElement; if (!vis(pe) || seen.has(pe)) continue; seen.add(pe); const px = parseFloat(getComputedStyle(pe).fontSize); if (px < 13) fs.push({ at: path(pe), px, text: txt(pe.textContent, 24) }); }
-    for (const e of V.querySelectorAll('button,a[href],[role=button],summary,input,select')) { if (!vis(e)) continue; let r = e.getBoundingClientRect(); const af = getComputedStyle(e, '::after');
-      let w2 = r.width, h2 = r.height; if (af && af.content !== 'none' && af.position === 'absolute') { w2 = Math.max(w2, parseFloat(af.width) || 0); h2 = Math.max(h2, parseFloat(af.height) || 0); }   // 누르는 자리만 넓힌 것(::after)
-      if (Math.min(w2, h2) < 40) tap.push({ at: path(e), size: Math.round(w2) + '×' + Math.round(h2), text: txt(e.textContent || e.getAttribute('aria-label'), 20) }); }
+    for (let t; (t = w.nextNode());) { const s = t.nodeValue.trim(); if (!s) continue; const pe = t.parentElement; if (!vis(pe) || seen.has(pe) || pe.closest('svg,.sr')) continue; seen.add(pe);
+      if (/^[^0-9A-Za-z가-힣]{1,2}$/.test(pe.textContent.trim())) continue;
+      const px = parseFloat(getComputedStyle(pe).fontSize); if (px < LIM.font) fs.push({ at: path(pe), px, text: txt(pe.textContent, 24) }); }
+    for (const e of V.querySelectorAll('button,a[href],[role=button],summary,input,select')) { if (!vis(e) || e.closest('.sr')) continue; const r = e.getBoundingClientRect(), af = getComputedStyle(e, '::after');
+      let w2 = r.width, h2 = r.height; if (af && af.content !== 'none' && af.position === 'absolute') { w2 = Math.max(w2, parseFloat(af.width) || 0); h2 = Math.max(h2, parseFloat(af.height) || 0); }   // 보이는 크기는 두고 누르는 자리만 넓힌 것(::after)
+      if (Math.min(w2, h2) < LIM.tap) tap.push({ at: path(e), size: Math.round(w2) + '×' + Math.round(h2), text: txt(e.textContent || e.getAttribute('aria-label'), 20) }); }
     return { fs: fs.slice(0, 20), tap: tap.slice(0, 20) };
   }
 
@@ -83,10 +101,11 @@ window.TTV = (() => {
   }
 
   // ⑤ 저절로 바뀌는 곳: ms 동안 보이는 화면에서 글이 바뀌거나 칸이 생기고 없어지거나 자리가 밀린 곳
-  function late(ms = 2500, V = view()) {
+  function late(ms, V) {
+    ms = ms || 2500; V = V || view();
     return new Promise(res => { const ch = [], pos = new Map(), key = [...V.querySelectorAll('.grp,.card,.rows,.fbar,.hcard,.srch,.rowwrap')].filter(vis).slice(0, 80);
       for (const e of key) pos.set(e, Math.round(e.getBoundingClientRect().top + scrollY));
-      const mo = new MutationObserver(L => { for (const m of L) { const host = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (!host || !V.contains(host) && host !== V) continue;
+      const mo = new MutationObserver(L => { for (const m of L) { const host = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (!host || (!V.contains(host) && host !== V)) continue;
         if (m.type === 'characterData') ch.push({ kind: '글 바뀜', at: path(host), from: txt(m.oldValue, 30), to: txt(m.target.nodeValue, 30) });
         else if (m.type === 'childList') { const add = [...m.addedNodes].filter(n => n.nodeType === 1 || (n.nodeType === 3 && n.nodeValue.trim())), rem = [...m.removedNodes].filter(n => n.nodeType === 1 || (n.nodeType === 3 && n.nodeValue.trim()));
           if (add.length || rem.length) ch.push({ kind: rem.length && add.length ? '바꿔 넣음' : add.length ? '새로 생김' : '없어짐', at: path(host), from: txt(rem.map(n => n.textContent).join(' '), 30), to: txt(add.map(n => n.textContent).join(' '), 30) }); } } });
@@ -95,30 +114,89 @@ window.TTV = (() => {
         res({ n: ch.length, changes: ch.slice(0, 25), moved: moved.slice(0, 12) }); }, ms); });
   }
 
+  // 앱이 기억해 둔 자료를 비움(당겨서 새로 받기가 하는 것과 같게)
+  function forget() { try { for (const k in QC) delete QC[k]; MKT = null; AGP = null; WDEP = null; FUND2 = null; HIST = null; FLP = FPP = FLL = FSP = null; watch.pt = 0; } catch (e) {} }
+
   // ⑥ 당겨서 새로 받기: 걸린 시간, 그리고 바꿔 끼운 뒤에 바뀌는 곳(있으면 안 됨)
-  async function refresh(after = 3000) {
+  async function refresh(after) {
     if (typeof softRefresh !== 'function') return { err: 'softRefresh 없음' };
-    scrollTo(0, 0); const before = txt(view().textContent, 100000), t0 = performance.now();
-    try { for (const k in QC) delete QC[k]; MKT = null; AGP = null; WDEP = null; FUND2 = null; HIST = null; FLP = FPP = FLL = FSP = null; watch.pt = 0; } catch (e) {}
-    await softRefresh(); const ms = Math.round(performance.now() - t0), same = txt(view().textContent, 100000) === before;
-    const l = await late(after);
-    return { ms, sameText: same, lateAfterSwap: l.n, changes: l.changes, moved: l.moved, views: document.querySelectorAll('#view').length };
+    scrollTo(0, 0); const before = txt(view().textContent, 100000), t0 = performance.now(), n0 = S.cls.length;
+    forget(); await softRefresh(); const ms = Math.round(performance.now() - t0), same = txt(view().textContent, 100000) === before;
+    const l = await late(after || 3000);
+    return { ms, sameText: same, lateAfterSwap: l.n, changes: l.changes, moved: l.moved, views: document.querySelectorAll('#view').length, shift: shiftSum(n0) };
   }
 
   // ⑦ 속도·오류: 느린 요청, 긴 작업, 오류, 화면 밀림 점수
   function perf() {
-    const R = performance.getEntriesByType('resource').map(e => ({ u: e.name.replace(location.origin, '').replace(/\?.*$/, '').slice(-50), ms: Math.round(e.duration), kb: Math.round((e.transferSize || 0) / 1024), st: e.responseStatus || 0 }));
+    const R = performance.getEntriesByType('resource').map(e => ({ u: e.name.replace(location.origin, '').replace(/[?&](v|d)=[^&]*/g, '').slice(-60), ms: Math.round(e.duration), kb: Math.round((e.transferSize || 0) / 1024), st: e.responseStatus || 0 }));
     const nav = performance.getEntriesByType('navigation')[0] || {};
-    return { requests: R.length, slow: R.filter(r => r.ms >= 800).sort((a, b) => b.ms - a.ms).slice(0, 8), failed: R.filter(r => r.st >= 400), totalKb: R.reduce((a, r) => a + r.kb, 0),
+    return { requests: R.length, slow: R.filter(r => r.ms >= LIM.reqWarn).sort((a, b) => b.ms - a.ms).slice(0, 8), failed: R.filter(r => r.st >= 400), totalKb: R.reduce((a, r) => a + r.kb, 0),
       html: { ms: Math.round(nav.responseEnd || 0), kb: Math.round((nav.transferSize || 0) / 1024), dom: Math.round(nav.domContentLoadedEventEnd || 0) },
-      longTasks: { n: S.long.length, max: Math.max(0, ...S.long), over200: S.long.filter(x => x >= 200).length }, shift: +S.cls.reduce((a, c) => a + c.v, 0).toFixed(3), shifts: S.cls.filter(c => c.v >= 0.01).slice(0, 8), errors: S.err.slice(0, 10) };
+      longTasks: { n: S.long.length, max: Math.max(0, ...S.long), over: S.long.filter(x => x >= LIM.long).length, where: S.loaf.slice().sort((a, b) => b.d - a.d).slice(0, 2).filter(x => x.d >= 80).map(x => x.d + 'ms ' + (x.fn || '?') + (x.layout > 20 ? ' (화면 다시 재기 ' + x.layout + 'ms)' : '')).join(' / ') }, shift: shiftSum(), shifts: S.cls.filter(c => c.v >= 0.01).slice(0, 8), errors: S.err.slice(0, 10) };
   }
 
   // ⑧ 느린 통신 흉내: 받아 오는 요청마다 ms씩 늦춤(폰 통신처럼). 요청이 줄줄이 이어진 화면일수록 크게 느려져서, 어디가 느린지 드러남. slow(0)이면 되돌림
   let F0 = null;
-  function slow(ms = 300) { if (!F0) F0 = window.fetch.bind(window); window.fetch = ms > 0 ? (...a) => new Promise(r => setTimeout(r, ms)).then(() => F0(...a)) : F0; return ms; }
+  function slow(ms) { if (!F0) F0 = window.fetch.bind(window); window.fetch = ms > 0 ? (...a) => new Promise(r => setTimeout(r, ms)).then(() => F0(...a)) : F0; return ms; }
   // 탭을 눌러 다 채워질 때까지 걸린 시간 (id: tToday·tFlow·tHome·tMkt·tWatch·tMine)
-  async function tab(id) { const b = document.getElementById(id); if (!b) return { err: 'no tab ' + id }; const t0 = performance.now(); b.click(); const r = await settle(600, 25000); return { ms: Math.round(performance.now() - t0 - 600), timeout: r.timeout }; }
+  async function tab(id) { const b = document.getElementById(id); if (!b) return { err: 'no tab ' + id }; const t0 = performance.now(); b.click(); const r = await settle(600, 25000); return { ms: Math.max(0, Math.round(r.ms)), timeout: r.timeout, total: Math.round(performance.now() - t0) }; }
+  // 기억해 둔 자료를 비우고 탭을 처음 여는 것처럼 열기: 걸린 시간과 그동안 화면이 밀린 점수
+  async function cold(id) { forget(); const n0 = S.cls.length, r = await tab(id); return { ms: r.ms, timeout: r.timeout, shift: shiftSum(n0), shifts: S.cls.slice(n0).filter(c => c.v >= 0.01).slice(0, 6) }; }
+
   const screen = () => { const s = small(); return { wraps: wraps(), overflow: overflow(), smallText: s.fs, smallTap: s.tap, junk: junk() }; };
-  return { install, settle, wraps, overflow, small, junk, late, refresh, perf, screen, slow, tab };
+
+  // ── 한 화면을 기준대로 다 검사 ── o.refresh: 당겨서 새로 받기도 봄 · o.pre: 검사 전에 돌릴 동작(글로 된 코드) · o.slow: 느린 통신으로 연 화면
+  async function check(o) {
+    o = o || {}; install();
+    const fails = [], warns = [], ex = (a, f) => a.slice(0, 2).map(f).join(' / ');
+    const st = await settle(700, 25000), loadMs = st.at, lim = o.slow ? LIM.settleSlow : LIM.settle, shift0 = shiftSum(), sh0 = S.cls.filter(c => c.v >= 0.01);
+    if (st.timeout) fails.push('25초가 지나도 화면이 다 채워지지 않음(불러오는 중이 남아 있음)');
+    else if (loadMs > lim) fails.push('다 채워지기까지 ' + sec(loadMs) + '초 (기준 ' + sec(lim) + '초)');
+    if (shift0 > LIM.shift) fails.push('뜨는 동안 화면이 밀림: 점수 ' + shift0.toFixed(2) + ' (기준 ' + LIM.shift + ') · ' + ex(sh0, c => c.src.join(', ') + ' ' + c.v));
+    let preMs = null;
+    if (o.pre) { const t0 = performance.now(); try { await (0, eval)(o.pre); } catch (e) { fails.push('검사 전 동작 실패: ' + txt(e && e.message, 80)); } const r = await settle(700, 25000); preMs = Math.round(r.at - t0); if (r.timeout) fails.push('동작 뒤 화면이 다 채워지지 않음'); }
+    const scr = screen(), W = scr.wraps, mid = W.filter(x => x.is.some(i => i.startsWith('낱말'))), dot = W.filter(x => x.is.some(i => i.startsWith('줄 끝'))), tail = W.filter(x => x.is.some(i => i.startsWith('마지막')));
+    if (mid.length) fails.push('낱말·숫자가 줄 중간에서 갈림 ' + mid.length + '곳: ' + ex(mid, x => x.is.find(i => i.startsWith('낱말'))));
+    if (dot.length) fails.push("줄 끝에 '·'만 매달림 " + dot.length + '곳: ' + ex(dot, x => x.is.find(i => i.startsWith('줄 끝'))));
+    if (tail.length) warns.push('마지막 줄에 한두 글자만 남음 ' + tail.length + '곳: ' + ex(tail, x => x.is.find(i => i.startsWith('마지막'))));
+    if (scr.overflow.length) fails.push('넘치거나 잘린 곳 ' + scr.overflow.length + '곳: ' + ex(scr.overflow, x => x.why + ' [' + x.at + '] ' + (x.text || '')));
+    if (scr.junk.length) fails.push('깨진 글 ' + scr.junk.length + '곳: ' + ex(scr.junk, x => x.text));
+    if (scr.smallText.length) fails.push('글씨가 ' + LIM.font + 'px보다 작음 ' + scr.smallText.length + '곳: ' + ex(scr.smallText, x => x.px + 'px "' + x.text + '" [' + x.at + ']'));
+    if (scr.smallTap.length) fails.push('누르는 자리가 ' + LIM.tap + 'px보다 작음 ' + scr.smallTap.length + '곳: ' + ex(scr.smallTap, x => x.size + ' "' + x.text + '" [' + x.at + ']'));
+    const lt = await late(2500);
+    // 접힌 칸(▸ 자세히 보기 같은 것)을 다 펼친 상태에서도 줄바꿈·넘침·깨진 글·작은 글씨를 한 번 더 봄
+    let opened = 0;
+    if (!o.noOpen) { const dd = [...view().querySelectorAll('details:not([open])')].filter(d => vis(d)).slice(0, 40); opened = dd.length;
+      if (opened) { const nl = S.long.length; dd.forEach(d => { d.open = true; }); await settle(500, 12000); const s2 = screen(), W2 = s2.wraps, has = (a, x) => a.some(y => y.text === x.text && y.at === x.at), P = '펼쳤을 때 ';
+        const mid2 = W2.filter(x => x.is.some(i => i.startsWith('낱말')) && !has(mid, x)), dot2 = W2.filter(x => x.is.some(i => i.startsWith('줄 끝')) && !has(dot, x)), of2 = s2.overflow.filter(x => !scr.overflow.some(y => y.at === x.at && y.text === x.text)), fs2 = s2.smallText.filter(x => !scr.smallText.some(y => y.at === x.at && y.text === x.text)), tp2 = s2.smallTap.filter(x => !scr.smallTap.some(y => y.at === x.at && y.text === x.text));
+        if (mid2.length) fails.push(P + '낱말·숫자가 줄 중간에서 갈림 ' + mid2.length + '곳: ' + ex(mid2, x => x.is.find(i => i.startsWith('낱말'))));
+        if (dot2.length) fails.push(P + "줄 끝에 '·'만 매달림 " + dot2.length + '곳: ' + ex(dot2, x => x.is.find(i => i.startsWith('줄 끝'))));
+        if (of2.length) fails.push(P + '넘치거나 잘린 곳 ' + of2.length + '곳: ' + ex(of2, x => x.why + ' [' + x.at + '] ' + (x.text || '')));
+        if (s2.junk.length > scr.junk.length) fails.push(P + '깨진 글: ' + ex(s2.junk, x => x.text));
+        if (fs2.length) fails.push(P + '글씨가 ' + LIM.font + 'px보다 작음 ' + fs2.length + '곳: ' + ex(fs2, x => x.px + 'px "' + x.text + '" [' + x.at + ']'));
+        if (tp2.length) fails.push(P + '누르는 자리가 ' + LIM.tap + 'px보다 작음 ' + tp2.length + '곳: ' + ex(tp2, x => x.size + ' "' + x.text + '" [' + x.at + ']'));
+        dd.forEach(d => { d.open = false; }); await settle(300, 5000); S.long.splice(nl); } }   // 한꺼번에 펼치느라 생긴 긴 작업은 세지 않음(사람은 하나씩 펼침)
+    if (lt.n) fails.push('다 뜬 뒤에도 저절로 바뀜 ' + lt.n + '곳: ' + ex(lt.changes, c => c.kind + ' [' + c.at + '] ' + c.from + ' → ' + c.to));
+    if (lt.moved.length) fails.push('다 뜬 뒤에 칸이 밀림 ' + lt.moved.length + '곳: ' + ex(lt.moved, m => m.at + ' ' + m.dy + 'px'));
+    let rf = null;
+    if (o.refresh) { rf = await refresh(3000);
+      if (rf.err) fails.push('새로 받기: ' + rf.err);
+      else { if (rf.ms > LIM.refresh) fails.push('새로 받기가 ' + sec(rf.ms) + '초 걸림 (기준 ' + sec(LIM.refresh) + '초)');
+        if (rf.lateAfterSwap) fails.push('새로 받은 뒤에 바뀜 ' + rf.lateAfterSwap + '곳: ' + ex(rf.changes, c => c.kind + ' [' + c.at + '] ' + c.from + ' → ' + c.to));
+        if (rf.moved.length) fails.push('새로 받은 뒤에 칸이 밀림 ' + rf.moved.length + '곳: ' + ex(rf.moved, m => m.at + ' ' + m.dy + 'px'));
+        if (rf.views !== 1) fails.push('새로 받은 뒤 화면 틀이 ' + rf.views + '개 남음'); } }
+    const pf = perf(), bad = pf.slow.filter(r => r.ms >= LIM.req), meh = pf.slow.filter(r => r.ms < LIM.req);
+    if (pf.errors.length) fails.push('오류 ' + pf.errors.length + '건: ' + ex(pf.errors, x => x));
+    if (pf.failed.length) fails.push('실패한 요청 ' + pf.failed.length + '개: ' + ex(pf.failed, r => r.st + ' ' + r.u));
+    const lw = pf.longTasks.where ? ' · 어디: ' + pf.longTasks.where : '';
+    if (pf.longTasks.over) fails.push('화면이 멈춘 듯한 긴 작업 ' + pf.longTasks.over + '번 (가장 긴 ' + pf.longTasks.max + 'ms, 기준 ' + LIM.long + 'ms)' + lw);
+    else if (pf.longTasks.max >= 100) warns.push('긴 작업 ' + pf.longTasks.max + 'ms (폰은 컴퓨터보다 몇 배 느림)' + lw);
+    if (bad.length) fails.push('느린 요청 ' + bad.length + '개: ' + ex(bad, r => sec(r.ms) + '초 ' + r.u));
+    if (meh.length) warns.push('0.8초 넘는 요청 ' + meh.length + '개: ' + ex(meh, r => sec(r.ms) + '초 ' + r.u));
+    return { ok: !fails.length, fails, warns, nums: { loadMs, shift: shift0, preMs, opened, refreshMs: rf && rf.ms, requests: pf.requests, kb: pf.totalKb, longMax: pf.longTasks.max, htmlMs: pf.html.ms }, lim: LIM };
+  }
+
+  // 주소에 ?verify= 가 있으면 읽히자마자 모으기 시작. &slow=300 이면 통신도 늦춤
+  try { if (/[?&]verify=/.test(location.search)) { install(); const m = location.search.match(/[?&]slow=(\d+)/); if (m && +m[1] > 0) slow(+m[1]); } } catch (e) {}
+  return { LIM, install, settle, wraps, overflow, small, junk, late, refresh, perf, screen, slow, tab, cold, forget, check };
 })();

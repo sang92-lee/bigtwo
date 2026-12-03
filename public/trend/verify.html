@@ -1,0 +1,66 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>마지막 검증</title>
+<style>
+/* 불기둥 챔피언 마지막 검증 화면 (개발용). 모든 화면을 폰 너비 360으로 하나씩 열어 verify.js의 기준대로 검사하고 통과·걸림을 보여 준다. */
+:root{color-scheme:only light}
+body{margin:0;padding:20px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,sans-serif;background:#fff7f0;color:#2a1a10;word-break:keep-all}
+h1{font-size:22px;line-height:1.3;margin:0 0 6px}
+#sum{font-size:17px;font-weight:600;margin:0 0 4px}
+#note{color:#8a6f5e;font-size:13px;margin:0 0 16px}
+.lay{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+iframe{flex:none;width:360px;height:800px;border:1px solid rgba(140,80,40,.2);border-radius:16px;background:#fff}
+#out{flex:1;min-width:320px;display:grid;gap:8px}
+.r{background:#fff;border-radius:12px;padding:12px 14px}
+.r .h{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:700}
+.r.ok .st{color:#0a8f4f}.r.no .st{color:#d92c3a}.r.run .st{color:#8a6f5e}
+.r .n{color:#8a6f5e;font-size:13px}
+.r .f,.r .w{margin-top:6px;padding-left:12px;border-left:3px solid #d92c3a;font-size:14px;overflow-wrap:anywhere}
+.r .w{border-left-color:#e0b25a;color:#6b5a4c}
+</style></head><body>
+<h1>불기둥 챔피언 · 마지막 검증</h1>
+<p id="sum">준비 중…</p>
+<p id="note">화면을 하나씩 폰 너비(360)로 열어 검사해요. 다 끝나기까지 2~3분쯤 걸려요. 주소 뒤에 ?only=today,mine 을 붙이면 그 화면만, ?fast=1 이면 새로 받기·느린 통신 검사를 건너뛰어요.</p>
+<div class="lay"><iframe id="fr" title="검사 중인 화면"></iframe><div id="out"></div></div>
+<script>
+const Q=new URLSearchParams(location.search),ONLY=(Q.get('only')||'').split(',').filter(Boolean),FAST=Q.get('fast')==='1',SLOW=Q.has('slow')?+Q.get('slow'):300;
+// [데모 이름, 화면 이름, 당겨서 새로 받기도 보나, 느린 통신으로도 여나, 검사 전에 돌릴 동작]
+const S=[
+  ['today','오늘',1,1],
+  ['flow','물길',1,1],
+  ['home','단련장',0,0],
+  ['prac','단련장 · 연습',0,0],
+  ['lib','단련장 · 규칙',0,0],
+  ['mkt','시장',1,1],
+  ['watch','관심',1,1],
+  ['watch','관심 · 미너비니 추천',1,0,"document.querySelector('#view .fbar[aria-label=\"보기\"] button:nth-child(2)').click()"],
+  ['watch-open','관심 · 종목 펼침',0,0],
+  ['watch-empty','관심 · 빈 상태',0,0],
+  ['mine','내 주식',1,1],
+  ['mine-open','내 주식 · 종목 펼침',0,0],
+  ['mine-empty','내 주식 · 빈 상태',0,0],
+  ['surge','밥그릇',0,0]];
+const fr=document.getElementById('fr'),out=document.getElementById('out'),sum=document.getElementById('sum'),sec=ms=>(ms/1000).toFixed(1);
+const R=window.TTV_RESULT={done:false,pass:0,fail:0,total:0,rows:[],host:location.host,at:new Date().toISOString()};
+// 화면 하나를 열고, 그 안에서 검증 도구(TTV)가 준비될 때까지 기다림
+function open(demo,slow){const tok='t'+Date.now()+Math.random().toString(36).slice(2,6);fr.src='./?demo='+demo+'&verify=1'+(slow?'&slow='+slow:'')+'&t='+tok;
+  return new Promise((res,rej)=>{const t0=Date.now(),iv=setInterval(()=>{try{const w=fr.contentWindow;if(w&&w.location.search.includes(tok)&&w.TTV&&w.document.body){clearInterval(iv);res(w);return}}catch(e){}
+    if(Date.now()-t0>20000){clearInterval(iv);rej(new Error('화면이 열리지 않았어요'))}},40)})}
+function draw(){const n=R.rows.filter(r=>r.ok!=null).length;
+  sum.textContent=R.done?(R.fail?'걸린 화면 '+R.fail+'개 · 통과 '+R.pass+'개':'전부 통과 ('+R.pass+'개 화면)'):'검사 중… '+n+' / '+R.total;
+  document.title=R.done?(R.fail?'검증: '+R.fail+'개 걸림':'검증: 전부 통과'):'검증 중 '+n+'/'+R.total;
+  out.replaceChildren(...R.rows.map(r=>{const d=document.createElement('div'),x=r.nums||{};d.className='r '+(r.ok==null?'run':r.ok?'ok':'no');
+    const add=(c,t)=>{const e=document.createElement('div');e.className=c;e.textContent=t;d.append(e);return e};
+    const h=add('h',''),a=document.createElement('span'),b=document.createElement('span');a.textContent=r.name;b.className='st';b.textContent=r.ok==null?'검사 중…':r.ok?'통과':'걸림 '+r.fails.length;h.append(a,b);
+    const nums=[];if(x.loadMs!=null)nums.push('다 채워지기 '+sec(x.loadMs)+'초');if(x.shift!=null)nums.push('화면 밀림 '+(+x.shift).toFixed(2));if(x.refreshMs!=null)nums.push('새로 받기 '+sec(x.refreshMs)+'초');if(x.slowMs!=null)nums.push('느린 통신 '+sec(x.slowMs)+'초');if(x.requests!=null)nums.push('요청 '+x.requests+'개 · '+x.kb+'KB');if(x.longMax)nums.push('가장 긴 작업 '+x.longMax+'ms');
+    if(nums.length)add('n',nums.join(' · '));(r.fails||[]).forEach(t=>add('f',t));(r.warns||[]).forEach(t=>add('w',t));return d}))}
+(async()=>{const list=S.filter(x=>!ONLY.length||ONLY.includes(x[0]));R.total=list.length;
+  for(const [demo,name,rf,sl,pre] of list){const row={demo,name,ok:null,fails:[],warns:[],nums:{}};R.rows.push(row);draw();
+    try{const w=await open(demo,0),r=await w.TTV.check({refresh:!!rf&&!FAST,pre});row.fails=r.fails;row.warns=r.warns;row.nums=r.nums;
+      if(sl&&!FAST&&SLOW>0){const w2=await open(demo,SLOW),s2=await w2.TTV.settle(700,30000),L=w2.TTV.LIM,p2=w2.TTV.perf();row.nums.slowMs=s2.at;
+        if(s2.timeout)row.fails.push('느린 통신에서 30초가 지나도 화면이 다 채워지지 않음');
+        else if(s2.at>L.settleSlow)row.fails.push('느린 통신(요청마다 '+sec(SLOW)+'초 늦춤)에서 다 채워지기까지 '+sec(s2.at)+'초 (기준 '+sec(L.settleSlow)+'초). 하나 받고 다음 걸 받는 요청이 줄줄이 이어져 있어요');
+        if(p2.shift>L.shift)row.fails.push('느린 통신에서 뜨는 동안 화면이 밀림: 점수 '+p2.shift.toFixed(2)+' (기준 '+L.shift+') · '+p2.shifts.slice(0,2).map(c=>c.src.join(', ')+' '+c.v).join(' / '));
+        if(p2.errors.length)row.fails.push('느린 통신에서 오류: '+p2.errors.slice(0,2).join(' / '))}
+      row.ok=!row.fails.length}catch(e){row.ok=false;row.fails.push('검사하지 못함: '+(e&&e.message||e))}
+    row.ok?R.pass++:R.fail++;draw()}
+  R.done=true;fr.src='about:blank';draw()})();
+</script></body></html>
