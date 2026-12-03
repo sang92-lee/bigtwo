@@ -369,10 +369,11 @@ const indOf=s=>{const x=INDD&&INDD.s&&INDD.s[s];if(!x)return null;const[i,gr,gn,
 const KRN0={},NKEY='tt-names';try{Object.assign(KRN0,JSON.parse(localStorage.getItem(NKEY)||'{}'))}catch(e){}
 // 종목 이름표(names_all.json · scan/names_index.py): 미국·한국 상장 종목과 큰 미국 ETF의 이름, 시가총액 큰 순서.
 // 검색은 여기서 먼저 찾음(바로 나오고 끊기지 않음). 네이버 종목 찾기(/api/find)는 가끔 답이 없어서, 이름표에 없을 때만 물어봄 (12/03)
-let NIDX=null,NIDXP=null;const loadNidx=()=>NIDXP||(NIDXP=fetch('names_all.json?d='+today()).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.l))return null;for(const r of j.l){r[3]=r[0].replace(/\.K[SQ]$/,'');r[4]=r[1].replace(/\s+/g,'').toUpperCase()}return NIDX=j}).catch(()=>null));
+let NIDX=null,NIDXP=null;const loadNidx=()=>NIDXP||(NIDXP=fetch('names_all.json?d='+today()).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.l))return null;for(const r of j.l){const al=r[3]||'';r[3]=r[0].replace(/\.K[SQ]$/,'');r[4]=r[1].replace(/\s+/g,'').toUpperCase();r[5]=al.replace(/\s+/g,'').toUpperCase()}return NIDX=j}).catch(()=>null));
 // 티커가 딱 맞음 → 티커·이름이 그 글자로 시작 → 이름에 들어 있음(두 글자부터) 순서, 같은 순서 안에서는 큰 회사부터
+// r[5] = 한글로 읽은 별명('LG화학' → '엘지화학', 'NAVER' → '네이버'): 영어로 적힌 한국 종목을 한글로 쳐도 찾게
 function localFind(q,n=6){if(!NIDX)return[];const qn=q.replace(/\s+/g,'').toUpperCase();if(!qn)return[];const B=[[],[],[]];
-  for(const r of NIDX.l){const g=r[3]===qn?0:r[3].startsWith(qn)||r[4].startsWith(qn)?1:qn.length>1&&r[4].includes(qn)?2:-1;if(g>=0&&B[g].length<n)B[g].push({s:r[0],name:r[1],mkt:NIDX.x[r[2]]||''})}
+  for(const r of NIDX.l){const g=r[3]===qn?0:r[3].startsWith(qn)||r[4].startsWith(qn)||(r[5]&&r[5].startsWith(qn))?1:qn.length>1&&(r[4].includes(qn)||(r[5]&&r[5].includes(qn)))?2:-1;if(g>=0&&B[g].length<n)B[g].push({s:r[0],name:r[1],mkt:NIDX.x[r[2]]||''})}
   return B[0].concat(B[1],B[2]).slice(0,n)}
 const nidxWait=()=>Promise.race([loadNidx(),new Promise(r=>setTimeout(r,2500))]);
 // 네이버에 직접 물어봄: 못 찾음([])과 찾기 실패(null)를 구분
