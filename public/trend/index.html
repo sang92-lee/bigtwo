@@ -2286,7 +2286,7 @@ function chartBox(s,q,r,top,end){const cv=el('canvas',{width:640,height:410,role
 // 관심 탭 맨 위 검색 (12/03 해기 "관심종목에 검색기능"): 치는 대로 내 관심 · 미너비니 추천 · 다른 종목(네이버 증권)을 한 번에 보여 줌.
 // 한글 이름·티커 둘 다. 줄은 누르면 그 자리에서 펼치고 ＋ 관심으로 바로 담음. 검색어(watch.q)는 같은 탭에서 다시 그려도 이어짐
 function wFind(V,box,mode,getW){
-  const inp=el('input',{type:'search',placeholder:'이름이나 티커로 찾기','aria-label':'종목 검색',enterkeyhint:'search',autocomplete:'off',autocapitalize:'characters',spellcheck:'false'}),
+  const inp=el('input',{type:'search',placeholder:'이름·티커로 모든 종목 찾기','aria-label':'모든 종목 검색 (관심에 없는 종목도)',enterkeyhint:'search',autocomplete:'off',autocapitalize:'characters',spellcheck:'false'}),
     x=el('button',{type:'button',class:'x','aria-label':'검색어 지우기',onclick:()=>{inp.value='';go();inp.focus()}},[el('i')]);
   inp.value=watch.q||'';let seq=0,t=0;
   const go=()=>{const q=inp.value.trim();watch.q=q;x.hidden=!q;clearTimeout(t);const my=++seq;
