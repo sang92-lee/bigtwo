@@ -3,6 +3,9 @@
 # flow_make.py는 블로그·텔레그램이 말해 준 것을 지도에 옮긴다. 여기서는 Claude가 물길 하나를 골라 스스로 따져 본다.
 #  1) 대상(하루 하나): '아직 모름'(st unk)이고 공부한 적 없는 물길 → 공부한 지 7일 넘은 '아직 모름' → 숫자와 말이 어긋난 물길 → 2주 넘게 안 본 물길.
 #     FLOW_STUDY=물길id 로 고를 수 있음. 볼 게 없으면 조용히 끝남
+#     지도에 없는 물길 후보(해기 2026-12-04 "물길 공부도 알아서 하나씩")도 하루씩 번갈아 공부: 지도 물길 하루, 새 후보 하루.
+#     후보 = ① 숫자: 업종 그룹 상위 30위 안인데 지도에 없는 종목이 추천 목록(A·B)에 둘 이상 ② 글: 한 곳만 말해 쌓아 둔 이야기(flows_cand.json).
+#     숫자 후보 먼저. 공부한 후보는 30일 동안 다시 안 봄. found면 새 물길로 지도에 올림(물 높이는 뒤의 flow_judge가 정함)
 #     --list: 아직 공부한 적 없는 물길 id를 차례로 찍기만 함(전부 공부할 때 study.yml이 씀)
 #  2) 근거: 코드가 숫자를 먼저 정리해 준다(지어내지 못하게) — 지도에 걸린 회사의 가격·수급, 업종 ETF, 업종 그룹 순위,
 #     미너비니 추천 목록 속 종목의 실적. 여기에 Claude가 웹 검색으로 '왜'에 대한 사실(정책·금리·수요·공급·실적·큰손)을 찾아 출처와 함께 댄다.
@@ -44,6 +47,10 @@ def apply(F, A):
     """공부 결과(A)를 지도에 얹는다. 두 번 얹어도 같음. 물길에는 늘 '언제 공부했고 판정이 뭐였나'(study)를 적고,
     이유를 찾았을 때(found)만 이유·이름·갈래를 고친다. 새로 생긴 갈래 수를 돌려줌"""
     f = next((x for x in F.get('flows', []) if x['id'] == A.get('id')), None)
+    if not f and A.get('verdict') == 'found' and A.get('newf'):   # 지도에 없던 후보가 이유를 찾으면 새 물길로
+        nf = A['newf']; F.setdefault('flows', []).append(dict(id=A['id'], ind=nf['ind'], k=nf['k'], flow=A.get('flow') or nf['k'], short=A.get('short') or nf['k'][:6], st='new',
+            why=A.get('why', ''), wrong=A.get('wrong', ''), who=[], br=[], read=nf.get('read') or [], big=[], cal=[], pw=0, tr='flat', pwn='새로 넣어서 물 높이는 숫자로 곧 정해요.', since=A['d'], v=F.get('ver', 1) + 1))
+        f = F['flows'][-1]; F['ver'] = F.get('ver', 1) + 1
     if not f: return 0
     f['study'] = dict(d=A['d'], v=A['verdict'], t=A.get('sum', ''))
     if A['verdict'] != 'found': return 0
@@ -119,13 +126,40 @@ def rank(f):
     if m and age >= 7: return (2, -age, m)
     if age >= 14: return (3, -age, '2주 넘게 안 봄' if d else '공부한 적 없음')
     return (9, 0, '')
+def slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:24]
+def cands():
+    """지도에 없는 물길 후보: 숫자(업종 그룹 상위 30위 + 지도 밖 추천 종목 둘 이상) 먼저, 그다음 글(flows_cand.json, 새것부터). 30일 안에 공부한 건 뺌"""
+    known = {v['s'] for v in TK.values()}; out = []
+    for i, g in enumerate((IND.get('groups') or [])[:30]):
+        xs = [x for x in FO.values() if x.get('ind') == g[0] and x.get('cg') in ('A', 'B') and x['s'] not in known]
+        if len(xs) >= 2: out.append(dict(id='g-' + slug(g[0]), kind='num', grp=g[0], score=g[1], rank=i + 1, xs=xs))
+    for c in (rd(os.path.join(OUT, 'flows_cand.json'), []) or []):
+        if c.get('idea'):
+            import hashlib
+            out.append(dict(id='i-' + hashlib.md5(c['idea'].encode()).hexdigest()[:8], kind='idea', idea=c['idea'], n=c.get('n'), u=c.get('u'), d=c.get('d')))
+    return [c for c in out if days(last.get(c['id'], '')) > 30]
+CAND = None
 pick = os.environ.get('FLOW_STUDY', '').strip()
-if pick:
+if not pick:
+    mc = sorted(((rank(x), i, x) for i, x in enumerate(F['flows'])), key=lambda z: (z[0][0], z[0][1], z[1]))[0]
+    CL = cands(); was_c = bool(ST) and str(ST[-1].get('id', '')).startswith(('g-', 'i-'))
+    if CL and (mc[0][0] == 9 or (not was_c and mc[0][0] != 0)):   # 지도에 '공부한 적 없는 아직 모름'이 있으면 그게 먼저
+        CAND = CL[0]
+if CAND:
+    c = CAND
+    if c['kind'] == 'num':
+        f = dict(id=c['id'], k=c['grp'], flow='(지도에 없음)', ind=c['grp'], st='unk', why='아직 지도에 없어요. 숫자가 먼저 보여서 고른 후보예요.', pwn='없음', who=[], br=[], pw=0, tr='flat')
+        reason = f"지도에 없는 후보 · 업종 그룹 {c['rank']}위({c['score']}점)인데 지도 밖 추천 종목 {len(c['xs'])}개"
+    else:
+        f = dict(id=c['id'], k=c['idea'][:30], flow='(지도에 없음)', ind='모름', st='unk', why='아직 지도에 없어요. 한 곳만 말한 이야기예요.', pwn='없음',
+                 who=[dict(n=c.get('n'), d=c.get('d'), t=c['idea'])], br=[], pw=0, tr='flat')
+        reason = f"지도에 없는 후보 · {c.get('n')}가 {c.get('d')}에 한 이야기"
+elif pick:
     f = next((x for x in F['flows'] if x['id'] == pick), None)
     if not f: print('flow_study: 그런 물길 없음', pick); status(False, 'skip', f'물길 {pick} 없음'); sys.exit(0)
     reason = '골라서 공부'
 else:
-    c = sorted(((rank(x), i, x) for i, x in enumerate(F['flows'])), key=lambda z: (z[0][0], z[0][1], z[1]))[0]
+    c = mc
     if c[0][0] == 9: print('flow_study: 오늘은 공부할 물길이 없음'); status(True, 'skip', '오늘은 새로 공부할 물길이 없어요'); sys.exit(0)
     f, reason = c[2], c[0][2]
 print('flow_study: 대상', f['id'], f.get('k'), '|', reason)
@@ -176,6 +210,14 @@ PACK = (
     + f"\n\n## 스캔 후보 {len(F2)}종목의 섹터 분포\n{sec_cnt or '없음'}"
     + "\n\n## 이 물길의 지난 공부\n" + ('\n'.join(f"- {r['d']} [{VERD.get(r.get('verdict'), r.get('verdict'))}] {r.get('sum')} / 다음에 확인: {r.get('next')}" for r in prev) or '없음'))
 
+if CAND:
+    if CAND['kind'] == 'num':
+        PACK += (f"\n\n## 이 후보는 아직 지도에 없어요\n업종 그룹 '{CAND['grp']}'이 130개 중 {CAND['rank']}위({CAND['score']}점)인데, 지도에 없는 이 업종 종목이 추천 목록에 있어요:\n"
+                 + '\n'.join(f"  - {x['s']} | 등급 {x.get('cg')} | 이익 {x.get('eh')} 매출 {x.get('rh')} | RS {x.get('rs')} | 유형 {x.get('ty', '')}" for x in CAND['xs']))
+    else:
+        PACK += f"\n\n## 이 후보는 아직 지도에 없어요\n{CAND.get('n')}({CAND.get('d')}): {CAND['idea']}\n주소: {CAND.get('u')}\n숫자는 아직 없어요. 관련 상장사를 찾아 검색으로 실적·주가를 확인해요."
+    PACK += "\n지금 지도의 물길: " + ' / '.join(f"{x['k']}({x.get('ind')})" for x in F['flows']) + ". 이 후보가 이미 있는 물길의 한 갈래일 뿐이면 새 물길이 아니에요: verdict는 partial로 두고 sum에 어느 물길에 붙는지 적어요."
+    PACK += "\n이유가 확인되면(found) 새 물길로 지도에 올라가요. 판정과 상관없이 JSON에 \"k\"(이 후보를 부를 쉬운 한국어 이름, 6자 안)와 \"ind\"(산업 이름, 12자 안)도 넣어요."
 SYSTEM = """너는 해기의 앱 '불기둥 챔피언'의 물길 지도에서, 아직 이유를 모르는 물길 하나를 스스로 공부하는 분석가다.
 물길 = 돈이 몰려 흐르는 산업 이야기("○○가 온다")와 그 사슬. 다른 작업은 블로그·텔레그램이 한 말을 지도에 옮긴다. 너는 남의 말을 옮기지 않고, 숫자와 사실로 직접 따져 본다.
 해기 방식: '○○가 온다' 한 문장 → 그 변화가 옆 영역에 요구하는 것을 사슬로 따라감 → 두 흐름이 겹치는 회사. 미너비니 눈: 이익·매출이 빨라지고 주가가 시장보다 센 곳.
@@ -294,7 +336,7 @@ for b in (R.get('chain') or [])[:3]:
         if not same: newtk[nm] = {'s': s, 'm': want[s]}
         cos.append(same or nm); whys.append(dict(nm=same or nm, why=clip(c.get('why'), 120)))
     chain.append(dict(n=clip(b.get('n'), 8), sub=clip(b.get('sub'), 7), note=clip(b.get('note'), 140), cos=cos, why=whys))
-rec = dict(d=TODAY, id=f['id'], k=f.get('k'), q=clip(R.get('q'), 100), reason=reason, flowing=R.get('flowing') if R.get('flowing') in ('yes', 'mixed', 'no') else 'mixed',
+rec = dict(d=TODAY, id=f['id'], k=(clip(R.get('k'), 8) if CAND and R.get('k') else f.get('k')), new=bool(CAND), q=clip(R.get('q'), 100), reason=reason, flowing=R.get('flowing') if R.get('flowing') in ('yes', 'mixed', 'no') else 'mixed',
            flow_note=clip(R.get('flow_note'), 200), num=num, hyp=hyp, verdict=verdict, sum=clip(R.get('sum'), 260), why=clip(R.get('why'), 220) if verdict == 'found' else '',
            wrong=clip(R.get('wrong'), 170), next=clip(R.get('next'), 150), chain=chain, chk=[clip(x, 150) for x in (R.get('chk') or []) if clip(x, 150)][:5], src=src,
            px={TK[c]['s']: T[TK[c]['s']].get('px') for c in names if c in TK and TK[c]['s'] in T}, how=os.environ.get('FLOW_STUDY_HOW') or 'Claude Code·Max 구독')
@@ -304,6 +346,9 @@ A = dict(id=f['id'], d=TODAY, verdict=verdict, sum=rec['sum'])
 if verdict == 'found':
     A.update(why=rec['why'], wrong=rec['wrong'], flow=clip(R.get('flow'), 20), short=clip(R.get('short'), 6), tk=newtk,
              br=[dict(n=b['n'], sub=b['sub'], note=b['note'], cos=b['cos']) for b in chain if b['cos']])
+    if CAND:
+        A['newf'] = dict(k=clip(R.get('k'), 8) or clip(R.get('short'), 6) or clip(f.get('k'), 8), ind=clip(R.get('ind'), 14) or clip(f.get('ind'), 14),
+                         read=[dict(t=f"{CAND.get('n')}: {CAND['idea'][:40]}", u=CAND['u'])] if CAND.get('u') else [])
 F = rd(P_FL)   # 그사이 다른 작업이 고쳤을 수 있어 다시 읽음
 n_new = apply(F, A); rec['applied'] = verdict == 'found'
 ST = [r for r in ST if not (r.get('id') == f['id'] and r.get('d') == TODAY)] + [rec]
