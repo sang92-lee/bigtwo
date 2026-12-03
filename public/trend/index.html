@@ -345,7 +345,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 if(/[?&]demo=/.test(location.search)){const m={};try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},clear:()=>{for(const k in m)delete m[k]}}})}catch(e){}window.__DEMO=new URLSearchParams(location.search).get('demo')}
 ['append','prepend','replaceChildren','before','after'].forEach(m=>{for(const P of [Element.prototype]){const o=P[m];if(o)P[m]=function(...a){return o.apply(this,a.filter(x=>x!=null&&x!==false))}}});
 const $=id=>document.getElementById(id);
-const brk=t=>t.length>40?t.replace(/([.!?])\s+(?=\S)/g,'$1\n'):t;
+const brk=t=>t.length>40?t.replace(/([.!?])[^\S\u00a0]+(?=\S)/g,'$1\n'):t;
 const el=(t,p={},k=[])=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a==='text'){let b=typeof v==='string'?v.replace(/ · /g,'\u00a0· ').replace(/ (?=[+\-−]?[$₩]?\d)/g,'\u00a0'):v;if(typeof b==='string'&&!['button','option','h2','summary'].includes(t))b=brk(b);e.textContent=b;if(typeof b==='string'&&b.includes('\n'))e.style.whiteSpace='pre-line'}else if(a==='class')e.className=v;else if(a==='cx'){}else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}if(p.cx)e.classList.add(...p.cx.split(' ').filter(Boolean));for(const c of[].concat(k))if(c!=null&&c!==false)e.append(c);if(!e.children.length&&t!=='button'&&/중…$/.test(e.textContent))e.classList.add('loading');return e};
 const tx=s=>document.createTextNode(typeof s==='string'?s.replace(/ · /g,'\u00a0· ').replace(/ (?=[+\-−]?[$₩]?\d)/g,'\u00a0'):s);
 const pad=n=>String(n).padStart(2,'0');
@@ -1813,7 +1813,7 @@ function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=
     myV=h=>{const p=PK[h.s+'|'+h.d];return p?p.v:iBought(h)?'y':null},eff=h=>h.ret==null?null:(h.hit&&h.stop?(h.stop/h.px-1)*100:h.ret),last=H.reduce((a,h)=>h.d>a?h.d:a,'');
   const rows=H.map(h=>{const k=h.s+'|'+h.d,cj=clJ(J,h.s,h.d),me=myV(h),hide=h.d===last&&!me,r=eff(h),pick=v=>{const P=loadPick();P[k]={v,t:new Date().toISOString()};savePick(P);redraw()};
     return el('div',{class:'dsec'},[el('b',{text:`${h.s} · ${md(h.d)} 신호 · ${r==null?'결과 아직':pct(r/100)+(h.hit?' (손절에 닿음)':'')}`}),
-      el('p',{class:'t15',text:`물길 ${h.on?h.fl:h.fl?h.fl+'(약함)':'없음'} · 모델 ${MB.has(k)?'샀음':'안 삼'} · 나 ${me==='y'?'산다':me==='n'?'넘김':'?'} · ${hide?'Claude는 내가 고른 뒤 보여요':'Claude '+(cj?(cj.v==='yes'?'산다':'안 산다'):'판단 없음')}`}),
+      el('p',{class:'t15',text:`물길 ${h.on?h.fl:h.fl?h.fl+'(약함)':'없음'} · 모델 ${MB.has(k)?'샀음':'안 삼'} · 나 ${me==='y'?'산다':me==='n'?'넘김':'아직'} · ${hide?'Claude는 내가 고른 뒤 보여요':'Claude '+(cj?(cj.v==='yes'?'산다':'안 산다'):'판단 없음')}`}),
       hide?el('div',{class:'row'},[el('button',{type:'button',class:'btn ghost',text:'나도 산다',onclick:()=>pick('y')}),el('button',{type:'button',class:'btn ghost',text:'넘긴다',onclick:()=>pick('n')})]):null])});
   const avg=f=>{const a=H.filter(h=>eff(h)!=null&&f(h));return a.length?[a.reduce((x,h)=>x+eff(h),0)/a.length,a.length]:null},fmt=v=>v?`${pct(v[0]/100)} (${v[1]}건)`:'아직 없음',nDone=H.filter(h=>eff(h)!=null).length;
   const sM=avg(h=>MB.has(h.s+'|'+h.d)),sC=avg(h=>{const c=clJ(J,h.s,h.d);return c&&c.v==='yes'}),sI=avg(h=>myV(h)==='y'),sA=avg(()=>true),sF=avg(h=>h.on),
