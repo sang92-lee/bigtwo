@@ -3,6 +3,7 @@
 # flow_make.py는 블로그·텔레그램이 말해 준 것을 지도에 옮긴다. 여기서는 Claude가 물길 하나를 골라 스스로 따져 본다.
 #  1) 대상(하루 하나): '아직 모름'(st unk)이고 공부한 적 없는 물길 → 공부한 지 7일 넘은 '아직 모름' → 숫자와 말이 어긋난 물길 → 2주 넘게 안 본 물길.
 #     FLOW_STUDY=물길id 로 고를 수 있음. 볼 게 없으면 조용히 끝남
+#     --list: 아직 공부한 적 없는 물길 id를 차례로 찍기만 함(전부 공부할 때 study.yml이 씀)
 #  2) 근거: 코드가 숫자를 먼저 정리해 준다(지어내지 못하게) — 지도에 걸린 회사의 가격·수급, 업종 ETF, 업종 그룹 순위,
 #     미너비니 추천 목록 속 종목의 실적. 여기에 Claude가 웹 검색으로 '왜'에 대한 사실(정책·금리·수요·공급·실적·큰손)을 찾아 출처와 함께 댄다.
 #  3) 순서(해기 방식 + 미너비니 눈): 돈이 정말 오나 → 왜 오나(가설마다 근거·반대 근거) → 사슬(누가 돈을 버나) → 틀렸다면 → 다음에 확인할 것
@@ -71,6 +72,14 @@ if '--reapply' in sys.argv:
     R = rd(P_RUN, {}); F = rd(P_FL)
     if not (R.get('ok') and R.get('add') and F): print('study reapply: 얹을 것 없음'); sys.exit(0)
     print('study reapply', apply(F, R['add'])); wr(P_FL, F); sys.exit(0)
+
+if '--list' in sys.argv:
+    # 아직 공부 기록이 없는 물길 id를 차례로 찍는다('아직 모름' 먼저, 그다음 지도 순서). study.yml의 '전부 공부'(id=all)가 이 순서로 하나씩 돌림
+    # (해기 2026-12-03 "공부 다 하도록 해": 하루 하나씩이면 한 바퀴에 두 주가 걸려서)
+    F = rd(P_FL) or {}; done = {r.get('id') for r in (rd(P_ST, []) or [])}
+    L = [f for f in (F.get('flows') or []) if f.get('id') not in done]
+    L.sort(key=lambda f: 0 if f.get('st') == 'unk' else 1)
+    print(' '.join(f['id'] for f in L)); sys.exit(0)
 
 TOKEN = os.environ.get('CLAUDE_CODE_OAUTH_TOKEN', '').strip(); LOCAL = os.environ.get('JUDGE_LOCAL') == '1'
 FAKE, DRY = os.environ.get('FLOW_STUDY_FAKE'), os.environ.get('FLOW_STUDY_DRY') == '1'

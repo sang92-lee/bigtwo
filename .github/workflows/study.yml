@@ -6,33 +6,49 @@ on:
   workflow_dispatch:
     inputs:
       id:
-        description: "공부할 물길 id (비우면 알아서 고름: 아직 모르는 물길부터)"
+        description: "공부할 물길 id (비우면 알아서 하나 · all 이면 아직 공부 안 한 물길을 전부 차례로)"
         required: false
         default: ""
 permissions:
   contents: write
+# 전부 공부(all)는 몇 시간 걸림: 두 개가 같이 돌면 같은 파일을 서로 덮으니 한 번에 하나만
+concurrency:
+  group: flow-study
+  cancel-in-progress: false
 jobs:
   study:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 350   # 물길 하나에 15~25분 · 전부(12개쯤)면 4~5시간. 하나 끝날 때마다 올리므로 중간에 끊겨도 한 데까지는 남음(다시 돌리면 남은 것만 함)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
-      - name: 물길 공부 · 새 회사 숫자 · 물 높이
+      - name: 물길 공부 (하나 끝날 때마다 올림) · 새 회사 숫자 · 물 높이
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          FLOW_STUDY: ${{ github.event.inputs.id }}
+          WANT: ${{ github.event.inputs.id }}
         run: |
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
-          python scan/flow_study.py || echo "물길 공부 실패 (flows_study_run.json 확인)"
-          python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
-          python scan/flow_judge.py || echo "물 높이 실패 (flows_run.json 확인)"
-      - name: commit
-        run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
-          git add public/trend/flows.json public/trend/flows_study.json public/trend/flows_study_run.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json
-          git diff --cached --quiet || (git commit -m "물길 공부 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))
+          FILES="public/trend/flows.json public/trend/flows_study.json public/trend/flows_study_run.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json"
+          save() { git add $FILES; git diff --cached --quiet || (git commit -q -m "$1" && (git pull -q --rebase || python scan/rebase_fix.py) && (git push -q || ((git pull -q --rebase || python scan/rebase_fix.py) && git push -q))); }
+          if [ "$WANT" = "all" ]; then IDS=$(python scan/flow_study.py --list); else IDS="${WANT:-_auto_}"; fi
+          echo "공부할 물길: $IDS"
+          fails=0
+          for id in $IDS; do
+            echo "::group::물길 공부 $id"
+            if [ "$id" = "_auto_" ]; then python scan/flow_study.py || echo "물길 공부 실패 (flows_study_run.json 확인)"
+            else FLOW_STUDY="$id" python scan/flow_study.py || echo "물길 공부 실패 (flows_study_run.json 확인)"; fi
+            ok=$(python -c "import json;r=json.load(open('public/trend/flows_study_run.json'));print(1 if r.get('ok') and r.get('how') not in ('skip','none') else 0)" 2>/dev/null || echo 0)
+            save "물길 공부 $id $(date -u +%Y-%m-%d)"
+            echo "::endgroup::"
+            if [ "$ok" = "1" ]; then fails=0; else fails=$((fails+1)); fi
+            # 두 번 잇달아 실패하면 멈춤(구독 한도에 걸렸을 수 있음). 남은 물길은 다시 돌리거나 매일 아침 하나씩 이어짐
+            if [ "$fails" -ge 2 ]; then echo "두 번 잇달아 실패해서 멈춰요"; break; fi
+          done
+          python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
+          python scan/flow_judge.py || echo "물 높이 실패 (flows_run.json 확인)"
+          save "물길 공부 뒤 숫자·물 높이 $(date -u +%Y-%m-%d)"
