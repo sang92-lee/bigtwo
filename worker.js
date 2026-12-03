@@ -134,33 +134,36 @@ function chartTtl(s, now = Date.now()) {
 }
 // 다음 실적 발표일 (나스닥). 한 번 찾은 날짜는 KV 'e:종목'에 기억해 하루 동안 그대로 씀.
 // 하루가 지난 값은 일단 그걸로 답하고 뒤에서 새로 찾아 둠(다음 요청부터 새 값). 처음 보는 종목만 나스닥을 기다리고, 그것도 3.5초까지만.
+// 2026-12-03 재 봄: 가격(야후)은 0.1~0.3초인데 나스닥은 한 번에 2~3.5초 → 예정일·지난 발표일 두 군데를 동시에 물음(전에는 차례로 물어 4~6초).
 async function earnOf(s, env, ctx) {
   if (/[\^=]|\.K[SQ]$/.test(s)) return {earn: null, earnEst: false, earnWhy: null, src: 'skip'};   // 환율·지수·한국 종목: 나스닥에 자료가 없음
-  const k = 'e:' + s;
+  const k = 'e:' + s, today = new Date().toISOString().slice(0, 10);
   let old = null; try { old = env.TT && await env.TT.get(k, 'json'); } catch (e) {}
+  if (old && old.earn && old.earn < today) old = null;   // 기억해 둔 날짜가 이미 지났으면 새로 찾음
   const find = async () => {
-    let earn = null, earnWhy = null, earnEst = false;
     const H = {headers: {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}, cf: {cacheTtl: 21600}};
-    try {
-      const e = await fetch(`https://api.nasdaq.com/api/analyst/${encodeURIComponent(s)}/earnings-date`, {...H, signal: AbortSignal.timeout(3500)});
-      const m = e.ok && ((await e.json()).data?.reportText || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
-      if (m) earn = `${m[3]}-${m[1]}-${m[2]}`; else earnWhy = 'nasdaq ' + e.status;
-    } catch (err) { earnWhy = String(err).slice(0, 60); }
-    // 예정일이 아직 없으면: 지난 발표일 + 91일로 어림(어림이라고 표시)
-    if (!earn) try {
-      const e2 = await fetch(`https://api.nasdaq.com/api/company/${encodeURIComponent(s)}/earnings-surprise`, {...H, signal: AbortSignal.timeout(3500)});
-      const j2 = e2.ok ? await e2.json() : null, row = j2?.data?.earningsSurpriseTable?.rows?.[0];
-      if (!row) earnWhy += ' / surprise ' + e2.status + ' ' + JSON.stringify(j2 || {}).slice(0, 80);
+    const ask = async u => { try { const r = await fetch(u, {...H, signal: AbortSignal.timeout(3500)}); return {st: r.status, j: r.ok ? await r.json() : null}; } catch (err) { return {st: 0, err: String(err).slice(0, 60)}; } };
+    const [a, b] = await Promise.all([ask(`https://api.nasdaq.com/api/analyst/${encodeURIComponent(s)}/earnings-date`), ask(`https://api.nasdaq.com/api/company/${encodeURIComponent(s)}/earnings-surprise`)]);
+    let earn = null, earnEst = false, earnWhy = null;
+    const m = ((a.j && a.j.data && a.j.data.reportText) || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+    if (m) earn = `${m[3]}-${m[1]}-${m[2]}`;
+    else {
+      earnWhy = 'nasdaq ' + (a.st || a.err);
+      // 예정일이 아직 없으면: 지난 발표일 + 91일로 어림(어림이라고 표시)
+      const row = b.j && b.j.data && b.j.data.earningsSurpriseTable && b.j.data.earningsSurpriseTable.rows && b.j.data.earningsSurpriseTable.rows[0];
       const m2 = row && String(row.dateReported || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
       if (m2) { const d0 = new Date(`${m2[3]}-${m2[1]}-${m2[2]}T00:00:00Z`); d0.setUTCDate(d0.getUTCDate() + 91); earn = d0.toISOString().slice(0, 10); earnEst = true; }
-    } catch (err) { earnWhy += ' / ' + String(err).slice(0, 60); }
-    const v = {earn, earnEst, earnWhy, t: Date.now()};
-    // 찾았으면 이틀 기억(하루 지나면 새로 찾음). 못 찾았으면 3시간만 기억하되, 전에 찾아 둔 날짜가 있으면 그건 지우지 않음
-    try { if (env.TT && (earn || !(old && old.earn))) await env.TT.put(k, JSON.stringify(v), {expirationTtl: earn ? 2 * 86400 : 3 * 3600}); } catch (e) {}
+      else earnWhy += ' / surprise ' + (b.st || b.err);
+    }
+    // ok = 나스닥이 답은 했음(날짜가 없을 뿐: ETF 등). 답을 못 들었으면(시간 초과·오류) 곧 다시 물음
+    const v = {earn, earnEst, earnWhy, ok: !!(a.j || b.j), t: Date.now()};
+    // 찾았으면 이틀, 날짜가 없다는 답이면 6시간, 답을 못 들었으면 10분만 기억. 전에 찾아 둔 날짜가 있으면 못 찾은 값으로 덮지 않음
+    try { if (env.TT && (earn || !(old && old.earn))) await env.TT.put(k, JSON.stringify(v), {expirationTtl: earn ? 2 * 86400 : v.ok ? 6 * 3600 : 600}); } catch (e) {}
     return v;
   };
   if (old && old.t) {
-    if (Date.now() - old.t > (old.earn ? 20 * 3600e3 : 2 * 3600e3)) ctx.waitUntil(find().catch(() => {}));
+    const age = Date.now() - old.t, keep = old.earn ? 20 * 3600e3 : old.ok ? 5 * 3600e3 : 300e3;
+    if (age > keep) ctx.waitUntil(find().catch(() => {}));
     return {...old, src: 'kv'};
   }
   const v = await find();
