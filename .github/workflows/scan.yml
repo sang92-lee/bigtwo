@@ -21,6 +21,12 @@ jobs:
       # 백테스트를 돌린 맥과 같은 판으로 고정 → 같은 코드, 같은 결과
       - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml
       - run: python scan/daily_scan.py
+      # 스캔하는 사이 물길 만들기(flow-make)·맥 작업이 올린 새 지도를 받아서 판단 (그쪽이 먼저 끝난 날엔 가장 새 지도로). 스캔 결과 파일과 안 겹침
+      - name: 새 지도 받기
+        run: |
+          git config user.name "trend-scan-bot"
+          git config user.email "trend-scan-bot@users.noreply.github.com"
+          git pull -q --rebase --autostash || echo "새 지도 받기 실패 (받아 둔 지도로 계속)"
       - name: 물길 종목 가격·수급
         run: python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
       # 물길 물 높이·방향을 그날 숫자로 다시 정한 뒤(flows.json), 그 지도를 보고 새 신호를 판단(claude.json)
