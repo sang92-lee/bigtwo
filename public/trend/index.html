@@ -291,7 +291,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 /* 16. 배치 도우미 (화면 코드에 style 대신 이 이름만 쓴다) ----------- */
 .st0,.st2,.st4,.st6,.st8,.st10,.st12,.st14{display:grid}
 .st2{gap:2px}.st4{gap:4px}.st6{gap:6px}.st8{gap:8px}.st10{gap:10px}.st12{gap:12px}.st14{gap:14px}.g8{gap:8px}
-.m0{margin:0}.p0{padding:0}.mt2{margin-top:2px}.mt4{margin-top:4px}.mt6{margin-top:6px}.mt8{margin-top:8px}.mt10{margin-top:10px}.mt14{margin-top:14px}
+.m0{margin:0}.p0{padding:0}.mt2{margin-top:2px}.mt4{margin-top:4px}.mt6{margin-top:6px}.mt8{margin-top:8px}.qhint{grid-column:1/-1;margin-top:8px}.mt10{margin-top:10px}.mt14{margin-top:14px}
 .mb4{margin:0 0 4px}.mb6{margin:0 0 6px}.mb8{margin:0 0 8px}.mb14{margin:0 0 14px}.lead{margin:-4px 0 6px}
 .between{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.between.ac,.ac{align-items:center}
 .hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hrow.t15{gap:12px;align-items:baseline}
@@ -347,7 +347,7 @@ if(/[?&]demo=/.test(location.search)){const m={};try{Object.defineProperty(windo
 const $=id=>document.getElementById(id);
 const brk=t=>t.length>40?t.replace(/([.!?])\s+(?=[^\s·])/g,'$1\n'):t;
 // 줄바꿈 붙이기(2026-12-03 다듬기): ' · '로 나눈 짧은 묶음(12자 안)은 안에서 안 끊기게 — '피벗 위 4.8%'가 '피벗 / 위 4.8%'로 갈리지 않게. 금액·숫자는 앞말과 붙게
-const glue=s=>s.split(' · ').map(p=>p.length<=12&&!p.includes('\n')?p.replace(/ /g,'\u00a0'):p).join('\u00a0· ').replace(/ (?=[+\-−]?[$₩]?\d)/g,'\u00a0');
+const glue=s=>s.split(' · ').map(p=>p.length<=12&&!p.includes('\n')?p.replace(/ /g,'\u00a0'):p).join('\u00a0· ').replace(/ (?=[+\-−]?[$₩]?\d)/g,'\u00a0').replace(/\)(?=[가-힣])/g,')\u2060');
 const el=(t,p={},k=[])=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a==='text'){let b=typeof v==='string'?glue(v):v;if(typeof b==='string'&&!['button','option','h2','summary'].includes(t))b=brk(b);e.textContent=b;if(typeof b==='string'&&b.includes('\n'))e.style.whiteSpace='pre-line'}else if(a==='class')e.className=v;else if(a==='cx'){}else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}if(p.cx)e.classList.add(...p.cx.split(' ').filter(Boolean));for(const c of[].concat(k))if(c!=null&&c!==false)e.append(c);if(!e.children.length&&t!=='button'&&/중…$/.test(e.textContent))e.classList.add('loading');return e};
 const tx=s=>document.createTextNode(typeof s==='string'?glue(s):s);
 const pad=n=>String(n).padStart(2,'0');
@@ -1983,7 +1983,7 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).c
 
     ...PF.filter(x=>!(x.qty>0)).map(x=>{const inp=el('input',{type:'number',min:'1',step:'1',class:'field',placeholder:'보유 수량 (주)','aria-label':x.s+' 수량'});
       return el('form',{class:'cols2 g8',onsubmit:e=>{e.preventDefault();const n=+inp.value;if(!(n>0))return;const M=loadMine(),h=M.find(y=>y.s===x.s);if(!h)return;h.qty=n;h.trades=h.trades||[[h.date||today(),'매수',n,h.cost,'처음 넣은 보유']];saveMine(M);mine($('view'))}},
-        [el('span',{class:'t15',cx:'ac'},[el('b',{text:KO[x.s]||x.s}),tx(' 수량을 넣으면 합계에 들어가요')]),el('span'),inp,el('button',{class:'btn ghost btn-s',type:'submit',text:'넣기'})])})])}
+        [el('span',{class:'t15 qhint'},[el('b',{text:koShort(KO[x.s])||x.s}),tx(' 수량을 넣으면 합계에 들어가요')]),inp,el('button',{class:'btn ghost btn-s',type:'submit',text:'넣기'})])})])}
 // ===== 연금: 미너비니 단기 규칙과 따로. 장기 기준(쏠림 · 200일선 · 비중)만 본다 =====
 const PNKEY='tt-pension',loadPen=()=>{try{return JSON.parse(localStorage.getItem(PNKEY)||'[]')}catch(e){return[]}},savePen=L=>{try{localStorage.setItem(PNKEY,JSON.stringify(L))}catch(e){}syncPush()};
 function penForm(V){const f={acct:el('select',{class:'field','aria-label':'계좌'},['개인연금','퇴직연금(DC)','퇴직연금(IRP)'].map(a=>el('option',{text:a}))),kind:el('select',{class:'field','aria-label':'종류'},['ETF','펀드','현금'].map(a=>el('option',{text:a}))),
