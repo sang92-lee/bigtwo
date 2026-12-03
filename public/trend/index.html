@@ -22,7 +22,7 @@
   --info-bg:rgba(0,122,255,.08);
   --chip:var(--track);
   /* 수익률 (한국식: 오름 빨강, 내림 파랑) */
-  --rise:#ff3b30; --fall:#007aff;
+  --rise:#ff3b30; --fall:#007aff; --rise-ink:#d70015; --rise-bg:rgba(255,59,48,.10); --fall-ink:#0a5fd6; --fall-bg:rgba(0,122,255,.10);
   /* 차트 선 */
   --m50:#af52de; --m150:#ff9500; --m200:#8e8e93; --hl:#ffcc00; --base:#af52de; --c1:#ff3b30; --c2:#8e8e93; --c3:#3a3a3c; --c4:#ff9500;
   /* 글꼴 */
@@ -73,12 +73,12 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .cnt{font-size:14px;font-weight:600;color:var(--muted);background:var(--track);border-radius:999px;padding:1px 9px;letter-spacing:0}
 
 /* 접는 칸 (addbox) — 설정 앱 줄 */
-.addbox summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:28px;font-size:17px;font-weight:600}
+.addbox summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-size:17px;font-weight:600}
 .addbox summary::-webkit-details-marker{display:none}
 .addbox summary::after{content:'';margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
 .addbox[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 .addbox summary .cnt{margin-left:auto}.addbox summary .cnt+*{margin-left:0}
-.addbox>summary.sec{font-size:22px;font-weight:700;letter-spacing:-.025em;min-height:34px}
+.addbox>summary.sec{font-size:22px;font-weight:700;letter-spacing:-.025em;min-height:44px}
 .tools{padding:0 16px!important;display:block}
 .tools>.addbox{background:none;border-radius:0;padding:0;margin:0}
 .tools>.addbox>summary{min-height:50px;font-weight:400}
@@ -99,10 +99,10 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 
 /* 7. 알약·표시 -------------------------------------------------------- */
 .chip{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--track);color:var(--ink);white-space:nowrap}
-.chip.new{background:var(--brand-soft);color:var(--brand-text)}.chip.run{background:var(--info-bg);color:var(--blue)}.chip.ok{background:var(--ok-bg);color:var(--ok-ink)}.chip.meh{background:var(--meh-bg);color:var(--meh-ink)}.chip.bad{background:var(--bad-bg);color:var(--bad-ink)}
+.chip.new{background:var(--brand-soft);color:var(--brand-text)}.chip.run{background:var(--info-bg);color:var(--blue)}.chip.ok{background:var(--ok-bg);color:var(--ok-ink)}.inst{border:0;cursor:pointer;min-height:36px;padding:4px 12px;font-size:14px;position:relative}.inst::after{content:'';position:absolute;inset:-6px -4px}.chip.meh{background:var(--meh-bg);color:var(--meh-ink)}.chip.bad{background:var(--bad-bg);color:var(--bad-ink)}
 .mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:14px;font-weight:800;line-height:1;margin-top:1px;font-family:system-ui,sans-serif}
 .mk.ok{background:var(--ok-bg);color:var(--ok-ink)}.mk.meh{background:var(--meh-bg);color:var(--meh-ink)}.mk.bad{background:var(--bad-bg);color:var(--bad-ink)}.mk.info{background:var(--track);color:var(--muted)}
-.arw{display:inline-flex;align-items:center;gap:3px;font-size:14px;font-weight:700;padding:2px 8px;border-radius:999px}
+.arw{display:inline-flex;align-items:center;gap:3px;font-size:14px;font-weight:700;padding:2px 8px;border-radius:999px}.arw.up{color:var(--rise-ink);background:var(--rise-bg)}.arw.dn{color:var(--fall-ink);background:var(--fall-bg)}.arw.z{color:var(--muted);background:var(--track)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tg{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 9px 3px 4px}.tg .mk{width:16px;height:16px;font-size:10px;margin:0}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
 .prog{font-size:14px;color:var(--ink);background:var(--track);border-radius:99px;padding:4px 10px;white-space:nowrap}.prog:empty{display:none}.prog b{font-size:14px}
@@ -114,7 +114,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 
 /* 8. 세그먼트 단추 (거르기) ------------------------------------------- */
 .fbar{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;background:var(--track);border-radius:9px;padding:2px;margin:0 0 2px}.fbar::-webkit-scrollbar{display:none}
-.fbar button{flex:1 1 0;min-height:32px;padding:5px 6px;border:0;border-radius:7px;background:none;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.fbar button{flex:1 1 0;min-height:36px;padding:5px 6px;border:0;border-radius:7px;background:none;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
 .fbar button b{font-weight:500;color:var(--muted);margin-left:2px}
 .fbar button[aria-pressed="true"]{background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);font-weight:600}
 
@@ -157,11 +157,11 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .ili b{font-weight:400;color:var(--muted)}
 .lib{display:grid;gap:0}
 .lib .cat{color:var(--muted);font-size:15px;font-weight:400;margin:22px 0 7px;padding:0 16px}.lib .cat:first-child{margin-top:4px}
-.lib details{background:var(--card);border:0;border-radius:0;padding:12px 16px;box-shadow:inset 0 .5px 0 var(--line);margin:0}
+.lib details{background:var(--card);border:0;border-radius:0;padding:0 16px;box-shadow:inset 0 .5px 0 var(--line);margin:0}
 .lib .cat+details{border-radius:12px 12px 0 0;box-shadow:none}
 .lib details:has(+.cat),.lib details:last-child{border-bottom-left-radius:12px;border-bottom-right-radius:12px}
 .lib .cat+details:has(+.cat),.lib .cat+details:last-child{border-radius:12px}
-.lib summary{cursor:pointer;display:flex;gap:8px;align-items:baseline;list-style:none;font-size:17px;font-weight:400;line-height:1.4}
+.lib details[open]{padding-bottom:12px}.lib summary{cursor:pointer;display:flex;gap:8px;align-items:baseline;list-style:none;padding:12px 0;font-size:17px;font-weight:400;line-height:1.4}
 .lib summary .st{margin-left:auto;font-size:15px;color:var(--muted);white-space:nowrap}
 
 /* 11. 요약 카드 (건강 앱) -------------------------------------------- */
@@ -183,7 +183,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .stats div{background:var(--soft);border-radius:var(--r-inner);padding:14px 6px;font-size:15px;color:var(--muted)}
 .stats b{display:block;font-size:22px;color:var(--ink);font-weight:700;letter-spacing:-.03em;line-height:1.3}.stats .arw{margin-top:6px}
-.spark{display:grid;justify-items:center;margin-left:auto;min-width:64px}.spark small{font-size:12px;color:var(--muted)}.ili .spark+div{min-width:74px}
+.spark{display:grid;justify-items:center;margin-left:auto;min-width:64px}.spark small{font-size:13px;color:var(--muted)}.ili .spark+div{min-width:74px}
 .skrow{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 0;border-top:.5px solid var(--line)}
 .skrow .nm{display:grid;gap:1px}.skrow .nm b{font-size:17px;font-weight:400}
 .skrow .bar{grid-column:1/3;display:block;height:5px;border-radius:3px;background:var(--track);overflow:hidden}.skrow .bar i{display:block;height:100%;border-radius:4px;background:var(--brand)}
@@ -204,7 +204,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .cmd b.ok{color:var(--ok-ink)}.cmd b.meh{color:var(--ink)}.cmd b.bad{color:var(--bad-ink)}.cmd b.info{color:var(--blue)}
 .diag{margin:4px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
 .stg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;padding-top:12px;border-top:.5px solid var(--line)}.stg span{font-size:14px;text-align:center;padding:6px 0;border-radius:8px;background:var(--track);color:var(--muted)}.stg .on{font-weight:700;color:#fff}.stg .s1{background:#8e8e93}.stg .s2{background:var(--up)}.stg .s3{background:#c98f00}.stg .s4{background:var(--down)}
-.calh{display:flex;align-items:center;justify-content:space-between}.calh b{font-size:17px}.calh .linkbtn{min-width:44px;justify-content:center;font-size:22px}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .wk{font-size:13px;color:var(--muted);text-align:center;padding:2px 0}.cal button{min-height:44px;border:0;border-radius:10px;background:none;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}.cal button i{width:5px;height:5px;border-radius:50%}.cal button.memo i{background:var(--brand)}.cal button.has{box-shadow:inset 0 0 0 1.5px var(--line)}.cal button.now{font-weight:700;color:var(--brand-text)}.cal button[aria-pressed="true"]{background:var(--brand);color:#fff}.cal button[aria-pressed="true"].memo i{background:#fff}.card.tdos{padding:0;overflow:hidden}.tdorec{display:grid;gap:8px;padding:0 16px 14px 52px}.tdo{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:44px;padding:13px 16px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.tdo+.tdo{box-shadow:inset 0 .5px 0 var(--line)}.tdo .bx{flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:transparent}.tdo[aria-pressed=true] .bx{background:var(--ok-ink);box-shadow:none;color:#fff}.tdo .tx b{display:block;font-size:17px;font-weight:600;line-height:1.35}.tdo .tx small{display:block;font-size:15px;color:var(--muted);margin-top:2px;line-height:1.4}.tdo[aria-pressed=true] .tx b{color:var(--muted);text-decoration:line-through}.mksum{margin:10px 0 0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.35}.say{display:grid;padding:4px 0 6px}.sayi{display:grid;gap:5px;padding:10px 0}.sayi+.sayi{border-top:.5px solid var(--line)}.sayk{justify-self:start;font-size:13px;font-weight:700;color:var(--muted);background:var(--track);border-radius:7px;padding:2px 8px}.sayk.do{color:var(--ok-ink);background:var(--ok-bg)}.sayk.jd{color:var(--bad-ink);background:var(--bad-bg)}.say p{margin:0;font-size:15px;font-weight:400;color:var(--ink);line-height:1.5}
+.calh{display:flex;align-items:center;justify-content:space-between}.calh b{font-size:17px}.calh .linkbtn{min-width:44px;justify-content:center;font-size:22px}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .wk{font-size:13px;color:var(--muted);text-align:center;padding:2px 0}.wk7{font-size:13px}.wk7.on{font-weight:700;color:var(--ink)}.cal button{min-height:44px;border:0;border-radius:10px;background:none;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}.cal button i{width:5px;height:5px;border-radius:50%}.cal button.memo i{background:var(--brand)}.cal button.has{box-shadow:inset 0 0 0 1.5px var(--line)}.cal button.now{font-weight:700;color:var(--brand-text)}.cal button[aria-pressed="true"]{background:var(--brand);color:#fff}.cal button[aria-pressed="true"].memo i{background:#fff}.card.tdos{padding:0;overflow:hidden}.tdorec{display:grid;gap:8px;padding:0 16px 14px 52px}.tdo{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:44px;padding:13px 16px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.tdo+.tdo{box-shadow:inset 0 .5px 0 var(--line)}.tdo .bx{flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:transparent}.tdo[aria-pressed=true] .bx{background:var(--ok-ink);box-shadow:none;color:#fff}.tdo .tx b{display:block;font-size:17px;font-weight:600;line-height:1.35}.tdo .tx small{display:block;font-size:15px;color:var(--muted);margin-top:2px;line-height:1.4}.tdo[aria-pressed=true] .tx b{color:var(--muted);text-decoration:line-through}.mksum{margin:10px 0 0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.35}.say{display:grid;padding:4px 0 6px}.sayi{display:grid;gap:5px;padding:10px 0}.sayi+.sayi{border-top:.5px solid var(--line)}.sayk{justify-self:start;font-size:14px;font-weight:700;color:var(--muted);background:var(--track);border-radius:7px;padding:2px 8px}.sayk.do{color:var(--ok-ink);background:var(--ok-bg)}.sayk.jd{color:var(--bad-ink);background:var(--bad-bg)}.say p{margin:0;font-size:15px;font-weight:400;color:var(--ink);line-height:1.5}
 .cmd.now{grid-template-columns:1fr;gap:2px;padding-top:6px}.cmd.now span{font-size:15px;color:var(--muted)}.cmd.now b{font-size:21px;text-align:left;white-space:normal}.cmd.now b .ck{white-space:normal}
 .cmd span small{display:block;font-size:15px;color:var(--muted);margin-top:2px}.lt{font-size:19px;font-weight:600;line-height:1.45;letter-spacing:-.015em;margin:0}.ck,.cmd .ck,.cmd b .ck,.cmd small .ck{display:inline-block;white-space:nowrap;font-size:inherit;color:inherit;font-weight:inherit;line-height:inherit}.cmd .nowsub{grid-column:1/-1;font-size:15px;color:var(--ink2);font-weight:600}.cmd .cmdsub{grid-column:1/-1;font-style:normal;font-size:15px;color:var(--ink2);line-height:1.4;background:var(--track);border-radius:10px;padding:8px 12px;margin-top:6px}
 .mm .why{font-size:15px;color:var(--muted);padding:0 0 10px}
@@ -278,7 +278,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .tile{display:grid;gap:6px;text-align:left;background:var(--card);border:0;border-radius:var(--r-inner);padding:14px;cursor:pointer;transition:transform 100ms ease-out}
 .tile:active{transform:scale(.97)}
 .tile svg{background:var(--soft);border-radius:10px;height:74px}
-.tile b{font-size:15px;font-weight:600;line-height:1.35}.tile .sub{font-size:15px;line-height:1.4}.tile .st{font-size:12px;color:var(--muted);font-weight:500}
+.tile b{font-size:15px;font-weight:600;line-height:1.35}.tile .sub{font-size:15px;line-height:1.4}.tile .st{font-size:13px;color:var(--muted);font-weight:500}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--muted);margin-top:8px;align-items:center}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
 
@@ -332,7 +332,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 <div class="wrap">
   <header>
     <div><h1>불기둥 챔피언</h1><div class="sub">미너비니 규칙을 매일 조금씩, 잊을 때쯤 다시</div></div>
-    <button type="button" id="inst" class="chip ok" hidden style="border:0;cursor:pointer;min-height:32px;padding:4px 12px;font-size:12.5px">앱으로 설치</button>
+    <button type="button" id="inst" class="chip ok inst" hidden>앱으로 설치</button>
     <div class="prog" id="prog"></div>
   </header>
   <nav class="tabs" aria-label="화면"><button type="button" id="tToday" aria-pressed="true">오늘</button><button type="button" id="tFlow" aria-pressed="false">물길</button><button type="button" id="tHome" aria-pressed="false">단련장</button><button type="button" id="tMkt" aria-pressed="false">시장</button><button type="button" id="tWatch" aria-pressed="false">관심</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tPrac" hidden>연습</button><button type="button" id="tSurge" hidden>밥그릇</button><button type="button" id="tLib" hidden>규칙</button></nav>
@@ -346,8 +346,10 @@ if(/[?&]demo=/.test(location.search)){const m={};try{Object.defineProperty(windo
 ['append','prepend','replaceChildren','before','after'].forEach(m=>{for(const P of [Element.prototype]){const o=P[m];if(o)P[m]=function(...a){return o.apply(this,a.filter(x=>x!=null&&x!==false))}}});
 const $=id=>document.getElementById(id);
 const brk=t=>t.length>40?t.replace(/([.!?])\s+(?=[^\s·])/g,'$1\n'):t;
-const el=(t,p={},k=[])=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a==='text'){let b=typeof v==='string'?v.replace(/ · /g,'\u00a0· ').replace(/ (?=[+\-−]?[$₩]?\d)/g,'\u00a0'):v;if(typeof b==='string'&&!['button','option','h2','summary'].includes(t))b=brk(b);e.textContent=b;if(typeof b==='string'&&b.includes('\n'))e.style.whiteSpace='pre-line'}else if(a==='class')e.className=v;else if(a==='cx'){}else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}if(p.cx)e.classList.add(...p.cx.split(' ').filter(Boolean));for(const c of[].concat(k))if(c!=null&&c!==false)e.append(c);if(!e.children.length&&t!=='button'&&/중…$/.test(e.textContent))e.classList.add('loading');return e};
-const tx=s=>document.createTextNode(typeof s==='string'?s.replace(/ · /g,'\u00a0· ').replace(/ (?=[+\-−]?[$₩]?\d)/g,'\u00a0'):s);
+// 줄바꿈 붙이기(2026-12-03 다듬기): ' · '로 나눈 짧은 묶음(12자 안)은 안에서 안 끊기게 — '피벗 위 4.8%'가 '피벗 / 위 4.8%'로 갈리지 않게. 금액·숫자는 앞말과 붙게
+const glue=s=>s.split(' · ').map(p=>p.length<=12&&!p.includes('\n')?p.replace(/ /g,'\u00a0'):p).join('\u00a0· ').replace(/ (?=[+\-−]?[$₩]?\d)/g,'\u00a0');
+const el=(t,p={},k=[])=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a==='text'){let b=typeof v==='string'?glue(v):v;if(typeof b==='string'&&!['button','option','h2','summary'].includes(t))b=brk(b);e.textContent=b;if(typeof b==='string'&&b.includes('\n'))e.style.whiteSpace='pre-line'}else if(a==='class')e.className=v;else if(a==='cx'){}else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}if(p.cx)e.classList.add(...p.cx.split(' ').filter(Boolean));for(const c of[].concat(k))if(c!=null&&c!==false)e.append(c);if(!e.children.length&&t!=='button'&&/중…$/.test(e.textContent))e.classList.add('loading');return e};
+const tx=s=>document.createTextNode(typeof s==='string'?glue(s):s);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, today=()=>ymd(new Date());
 const addDays=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return ymd(d)};
@@ -1562,7 +1564,7 @@ function realCard(PF){const fx=fxNow(),b=loadBal(),E=loadEng(),kf=x=>/\.K[SQ]$/.
   const row=(t,me,bt,good)=>el('div',{class:'cmd'},[el('span',{},[tx(t),el('small',{text:'백테스트 '+bt})]),el('b',{class:me==null?'':good?'ok':'bad',text:me==null?'–':me})]);
   const top=el('div',{class:'mihero'},[el('span',{class:'lab',text:'지금 금액 (최종)'}),el('b',{text:big}),dl?el('span',{class:'dl '+dc,text:dl}):null,el('span',{class:'sub'},ck(sub)),note?el('span',{class:'sub',text:note}):null]);
   return grp('실전 성적표',null,C.length?null:`${sd?md(sd)+'부터 ':''}다 판 매매가 아직 없어요. 팔면 매도로 기록해야 여기에 쌓여요.`,[el('div',{class:'card micard'},[top,el('div',{class:'mm'},[
-    el('div',{class:'cmd'},[el('span',{},[tx('다 판 매매'),el('small',{text:sd?md(sd)+'부터':'처음부터'})]),el('b',{text:C.length+'번'})]),
+    el('div',{class:'cmd'},[el('span',{},[tx('다 판 매매'),el('small',{text:(sd||ST.d)?md(sd||ST.d)+'부터':'처음부터'})]),el('b',{text:C.length+'번'})]),
     row('승률',win==null?null:pct(win).replace('+',''),'51%',win!=null&&win>=0.45),
     row('이긴 거래 평균',aw==null?null:pct(aw),'+26%',aw!=null&&aw>=0.15),
     row('진 거래 평균',al==null?null:pct(al),'-7%',al!=null&&al>=-0.08),
@@ -2207,7 +2209,8 @@ function mmGrade(r){const I=indOf(r.s),rs9=r.rr!=null&&r.rr>=90,MDL=MKT&&MKT.ag&
 const WORDER={'필수 다 맞음':0,'발표 대기':1,'돌파 뒤 경고':2,'돌파 확인 필요':2,'피벗 코앞':3,'기다림':4,'늦음':5,'조건 깨짐':6};
 const chkList=L=>el('ul',{class:'chain'},L.map(([k,t,d])=>el('li',{},[mk(k),el('span',{cx:'pre'},[el('b',{text:t+' · '}),tx(d)])])));
 const stLab=st=>MKT&&MKT.ag&&MKT.ag.model?({'필수 다 맞음':MKT.ag.mk&&MKT.ag.mk.bad?'돌파':'사는 자리'}[st]||st):st;
-const nmBig=s=>/\.K[SQ]$/.test(s)&&KO[s]?KO[s]:s.replace(/\.K[SQ]$/,''),nmSmall=s=>/\.K[SQ]$/.test(s)?(KO[s]?s.replace(/\.K[SQ]$/,''):''):(KO[s]||'');
+const KTAIL=/\s*(앤\s*케미컬스|파마슈티컬스|테크놀로지스|테크놀로지|인터내셔널|인코퍼레이티드|코퍼레이션|홀딩스|엔터테인먼트|컴퍼니|시스템즈|리미티드|그룹)$/,koShort=n=>{if(!n||n.length<=9)return n;let m=n;for(let i=0;i<3;i++){const t=m.replace(KTAIL,'');if(t===m||t.replace(/\s/g,'').length<2)break;m=t}return m};
+const nmBig=s=>/\.K[SQ]$/.test(s)&&KO[s]?KO[s]:s.replace(/\.K[SQ]$/,''),nmSmall=s=>/\.K[SQ]$/.test(s)?(KO[s]?s.replace(/\.K[SQ]$/,''):''):koShort(KO[s]||'');
 const WSUM='tt-wsum';
 const loadSum=()=>{try{return JSON.parse(localStorage.getItem(WSUM)||'{}')}catch(e){return{}}};
 const saveSum=o=>{try{localStorage.setItem(WSUM,JSON.stringify(o))}catch(e){}};
@@ -2248,8 +2251,8 @@ function agRow(D,have,x,kind){const PV=prevOf(x.s);const FLAME="<svg viewBox='0 
         x.f?el('div',{class:'verdict '+(x.f==='A'?'ok':x.f==='B'?'info':'bad')},[el('b',{text:x.f==='A'?'실적도 통과 (SEPA)':x.f==='B'?'이익은 늘었지만 매출이 약해요':x.f==='N'?'실적 자료가 없어요':'실적이 약해요 · 차트만 좋은 종목'}),el('span',{class:'why',text:`최근 분기, 전년 같은 분기 대비 ${fundTxt(x)}. 미너비니 기준은 분기 이익 +25~30% 이상, 매출도 같이 늘 것.${x.f==='C'?' 차트가 좋아도 실적이 받쳐 주지 않으면 대장주가 아니에요.':''}${Math.abs(x.eps||0)>=300?' (이익 숫자가 너무 크면 일회성일 수 있어요)':''}`})]):null,
         el('p',{class:'sub',cx:'m0',text:(kind==='brk'?`돌파 거래량 평소 ${x.vol}배 · 피벗 $${x.piv}`:`피벗 $${x.piv} · RS ${x.rs}`)+(x.ind?` · ${x.ind}`:'')}),ab,tossBtn({s:x.s}));
       d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
-    [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:KO[x.s]}):'']),
-      el('span',{class:'mini',text:kind==='brk'?(gapNote(x)||`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`):(x.f?`${x.f==='N'?'실적 자료 없음':'EPS '+(x.eps>=0?'+':'')+x.eps+'%'+(x.rev!=null?' 매출 '+(x.rev>=0?'+':'')+x.rev+'%':'')}${x.fw?' · '+fwLab(x):''} · ${zoneTxt(x)}${PV?' · '+PV.tag:''}`:`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`)}),tyLine(x)?el('span',{class:'mini',text:tyLine(x)}):null]),
+    [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:koShort(KO[x.s])}):'']),
+      el('span',{class:'mini',text:kind==='brk'?(gapNote(x)||`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`):(x.f?`${x.f==='N'?'실적 자료 없음':'EPS '+(x.eps>=0?'+':'')+x.eps+'%'+(x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':'')}${x.fw?' · '+fwLab(x):''}\n${zoneTxt(x)}${PV?' · '+PV.tag:''}`:`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`)}),tyLine(x)?el('span',{class:'mini',text:tyLine(x)}):null]),
      el('span',{class:'r'},[(()=>{if(x.cg==='A')return el('span',{class:'chip ok',text:'A · 살 후보'});if((x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'투기형 · 실적 없음'});if(x.cg==='B')return el('span',{class:'chip',text:'B · 지켜봄'});if(x.cg==='L')return el('span',{class:'chip',text:'차트 대장'});if(x.cg==='C'&&!(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'안 삼'});if(x.co===false)return el('span',{class:'chip',text:'회사 기준 밖'});if(x.co&&x.fw==='bad')return el('span',{class:'chip',text:'전망 꺾임'});const G=x.co?x.g:x.f!=null||x.eps!=null?sepaG(x,kind):x.g;return el('span',{class:'chip'+(G==='A'?' ok':''),text:(x.sure?'크게 · ':'')+G+'등급'})})(),add])]);
   w.append(b);return w}
 // 오늘: 앱을 열면 가장 먼저 보는 화면. 시장 상황 → 내 종목 할 일 → 오늘 사는 자리
@@ -2584,7 +2587,7 @@ function mktVerdict(M){
   return{big,ev,sc,tone,word,act:act+(pilot&&tone==='ok'?' 조정장이 끝난 직후라 절반 크기로 시작해요. 산 종목이 +10% 가거나 이익으로 팔면 정상 크기로 돌아가요.':''),pilot,why,exp,expMax:tone==='ok'?1:tone==='meh'?0.5:0,rk,v3:V3,maxpos:(M.ag&&String(M.ag.ver||'')>='v3'&&M.ag.maxpos)||(V3?6:8)}
 }
 const bar=(v,max)=>{const w=Math.min(50,Math.abs(v)/max*50);return el('span',{cx:'meter'},[el('span',{cx:'meter-mid'}),el('span',{style:`position:absolute;top:0;bottom:0;border-radius:5px;${v>=0?`left:50%;width:${w}%;background:var(--rise)`:`right:50%;width:${w}%;background:var(--fall)`}`})])};
-const arw=(v,goodUp,fmt)=>{if(v==null||!isFinite(v))return'';const z=Math.abs(v)<1e-9,up=v>0,good=up===goodUp,st=z?'color:var(--muted);background:var(--track)':good?'color:#2e7d52;background:#e3f2e9':'color:#c2473a;background:#fbe6e3';return el('span',{class:'arw',style:st},[tx((z?'–':up?'▲':'▼')+' '+fmt(Math.abs(v)))])};
+const arw=(v,goodUp,fmt)=>{if(v==null||!isFinite(v))return'';const z=Math.abs(v)<1e-9,up=v>0;return el('span',{class:'arw '+(z?'z':up?'up':'dn')},[tx((z?'–':up?'▲':'▼')+' '+fmt(Math.abs(v)))])};   // 색은 방향만(한국식): 오름 빨강·내림 파랑 — 좋음·나쁨은 글로
 function miCard(M){const m=M&&M.ag&&M.ag.mi;if(!m||!m.s)return null;
   const col=v=>v>=70?'var(--up)':v>=40?'#c98f00':'var(--down)',W=320,H=120,n=m.s.length,X=i=>i/(n-1)*W,Y=v=>H-6-(v/100)*(H-12);
   const path=a=>a.map((v,i)=>v==null?null:`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(' ');
@@ -2966,7 +2969,7 @@ function practiceCard(){
   const all=[...ADV,...BASIC],st=k=>{const c=it('d:'+k);return c?(c.box>=3?2:1):0},done=all.filter(k=>st(k)===2).length,ing=all.filter(k=>st(k)===1).length;
   const bars=el('div',{cx:'bars mt4'},days.map((x,i)=>el('div',{cx:'barcol'},[
       el('span',{style:`display:block;width:100%;max-width:26px;height:${Math.max(4,x.n/mx*48)}px;border-radius:6px;background:${x.n?'var(--brand)':'var(--track)'};opacity:${i===6||!x.n?1:.45}`}),
-      el('span',{class:'sub',style:'font-size:11px;'+(i===6?'font-weight:700;color:var(--ink)':''),text:i===6?'오늘':wd[new Date(x.k+'T00:00:00').getDay()]})])));
+      el('span',{class:'sub wk7'+(i===6?' on':''),text:i===6?'오늘':wd[new Date(x.k+'T00:00:00').getDay()]})])));
   const gbar=el('span',{cx:'pbar'},[el('span',{style:`display:block;height:100%;width:${Math.min(100,wk/GOAL*100)}%;background:var(--orange);border-radius:3px`})]);
   return el('div',{class:'hgrid'},[
     hcard({tag:'div',ic:'train',col:'var(--brand)',name:'최근 7일',when:wk?`정답률 ${Math.round(wok/wk*100)}%`:'',val:String(wk),unit:'문제',note:`오늘 ${td.n}문제 · 연습 ${all.length}가지 중 익힘 ${done}`,kids:[bars]}),
@@ -2994,7 +2997,7 @@ function prac(){navDeep();
     go('실전 리플레이','실제 주가가 하루씩 흘러가요. 언제 살지 직접 정해요',()=>{S={list:['replay'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),
     go('매매 한 판','산 뒤 120일, 일이 생길 때마다 골라요',()=>{S={list:['trade'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),
     go('가상 계좌','게임머니로 오늘 가격에 사고팔아요',()=>{tab='paper';setTabs();paper($('view'))})])]);
-  V.prepend(pcd);pcd.after(skillCard());pcd.nextSibling.after(quick);
+  {const bk=V.querySelector(':scope>.back');bk?bk.after(pcd):V.prepend(pcd)}pcd.after(skillCard());pcd.nextSibling.after(quick);
 }
 const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',warn:'돌파 뒤 열흘, 보이는 경고를 모두 고르기',compare:'조건이 다 맞는 쪽 고르기',pivotpick:'A·B·C 선 중 진짜 문턱',stopplace:'수축 바닥·200일선·넉넉히 중',follow:'산 뒤 봉을 보고 출발 판단',sellext:'3주 급등, 일부 팔까 둘까',ma50brk:'수익 중 50일선 이탈',conscount:'바닥 안 흔들림 횟수',tappivot:'차트를 눌러 문턱 높이 찍기',accum:'오른 날 vs 내린 날 거래량',ma:'주가와 50·150·200일선의 위치, 200일선 기울기',stage:'지금이 바닥·오름·꼭대기·내림 중 어디인지',which:'추세 템플릿 7개 중 빠진 것 찾기 (1년 차트)',vcp:'바닥 다질 때 흔들림이 점점 작아졌나',dry:'최근 거래량이 줄었나(말랐나)',act:'산다 · 기다린다 · 쫓지 않는다',stop:'돌파 날 손절선 고르기',size:'계좌 대비 얼마나 살지 계산',ev:'이길 확률과 손익으로 남을지 계산',cut:'손절선에 닿았을 때 어떻게'};
 // 당겨서 새로고침: 맨 위에서 아래로 당겼다 놓으면 가격·추천을 새로 받아 지금 탭을 다시 그림 (탭 첫 화면에서만)
