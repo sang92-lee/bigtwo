@@ -76,7 +76,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .addbox summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-size:17px;font-weight:600}
 .addbox summary::-webkit-details-marker{display:none}
 .addbox summary::after{content:'';margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
-.addbox[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.addbox[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}.addbox summary:active,.lib summary:active,.more>summary:active,.linkbtn:active,.chip.add:active{opacity:.5}.fbar button:active:not([aria-pressed="true"]){background:rgba(0,0,0,.06)}details[open]>:not(summary),.rowd{animation:fold .22s cubic-bezier(.2,.8,.2,1)}@keyframes fold{from{opacity:0;transform:translateY(-6px)}}
 .addbox summary .cnt{margin-left:auto}.addbox summary .cnt+*{margin-left:0}
 .addbox>summary.sec{font-size:22px;font-weight:700;letter-spacing:-.025em;min-height:44px}
 .tools{padding:0 16px!important;display:block}
@@ -220,7 +220,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .finds button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;border:0;background:none;padding:11px 14px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer}
 .finds button+button{border-top:.5px solid var(--line)}.finds b{font-size:15px;font-weight:600}.finds span{font-size:15px;color:var(--muted)}
 .tsum{display:grid;gap:4px;padding:20px var(--pad)}.tsum .lab{font-size:15px;color:var(--muted)}
-.tsum .big{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.2}.tsum .chg{font-size:15px;font-weight:600}
+.tsum .big{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.2}.tsum .dl{font-size:15px;font-weight:600}
 .sbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-top:14px;background:var(--track)}.sbar i{display:block;height:100%}
 .sleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:15px;color:var(--ink2)}.sleg span{display:inline-flex;align-items:center;gap:5px}.sleg i{width:8px;height:8px;border-radius:2px;display:inline-block}
 .rowi .r .val{font-size:17px;font-weight:600;letter-spacing:-.02em}.rowi .r .val+span{font-size:15px;font-weight:600}
@@ -1236,7 +1236,7 @@ async function loadReplay(){if(RP.length)return RP;try{RP=await (await fetch('re
 let RM=[];async function loadReal(){if(RM.length)return RM;try{RM=await (await fetch('real.json?v=1')).json()}catch(e){RM=[]}return RM}
 // real=true: 미너비니 본인이 공개한 2021 대회 매수(real.json). 그가 산 날 40거래일 전부터 하루씩 열고, 끝에 그가 실제로 산 날을 보여 준다
 async function replay(V,real){
-  V.append(el('p',{class:'sub',text:'차트 불러오는 중…'}));const RPL=real?await loadReal():await loadReplay();V.replaceChildren();
+  V.append(el('p',{class:'sub loading',text:'차트 불러오는 중…'}));const RPL=real?await loadReal():await loadReplay();V.replaceChildren();
   if(!RPL.length){V.append(el('div',{class:'card',text:'리플레이 데이터를 못 불러왔어요.'}));return}
   const seen=P.rpSeen||(P.rpSeen={});const fresh=RPL.filter(r=>!seen[r.id]);const R0=rnd(fresh.length?fresh:RPL);seen[R0.id]=today();
   const B=R0.bars,H0=R0.hist,ma=[sma(B,50),sma(B,150),sma(B,200)],rsAt=i=>R0.rs&&R0.rs[i]>=0?R0.rs[i]:null;   // 상대강도: 모델 v3와 같은 RS 순위(0~100)
@@ -1742,11 +1742,11 @@ async function flowCard(){const F=await loadFlows();if(!F||!F.flows)return null;
   const MV=L.map(f=>{const b=f.pw>0&&B0(f.id);return b?{f,b,d:(f.pw||0)-(b.pw||0)}:null}).filter(Boolean),UP=MV.filter(x=>x.d>0).sort((a,b)=>b.d-a.d),DN=MV.filter(x=>x.d<0).sort((a,b)=>a.d-b.d),
     mvs=a=>a.slice(0,4).map(x=>x.f.k+' '+(x.b.pw||0)+'→'+(x.f.pw||0)).join(', ')+(a.length>4?' 외 '+(a.length-4)+'곳':''),
     mvBox=MV.length?el('div',{class:'verdict meh'},[el('b',{text:UP.length||DN.length?md(MV[0].b.d)+'보다 물이 늘어난 곳 '+UP.length+' · 줄어든 곳 '+DN.length:md(MV[0].b.d)+'부터 물 높이가 그대로예요'}),
-      UP.length?el('span',{class:'why',text:'늘어남: '+mvs(UP)}):null,DN.length?el('span',{class:'why',text:'줄어듦: '+mvs(DN)}):null,el('span',{class:'why',text:'지도 칸 양옆의 짧은 선이 그때 물 높이예요.'})]):null;
+      UP.length?el('span',{class:'why',text:'늘어남: '+mvs(UP)}):null,DN.length?el('span',{class:'why',text:'줄어듦: '+mvs(DN)}):null]):null;
   const top=el('div',{class:'card',cx:'st8'}),det=el('div',{cx:'st8'}),leg=()=>el('div',{class:'tags'},FLO.map(k=>el('span',{class:'tg'},[el('span',{class:'dot',cx:k}),tx(ST[k])])).concat([el('span',{class:'tg'},[tx('물 높이 = 강도')]),el('span',{class:'tg'},[el('span',{class:'mk info'},[el('i',{class:'tri'})]),tx('세지는 중')])]).concat((()=>{const b=L.map(f=>B0(f.id)).find(Boolean);return b?[el('span',{class:'tg'},[el('span',{class:'tide-k'}),tx(md(b.d)+' 물 높이')])]:[]})()));
   const who=a=>a&&a.length?el('div',{class:'dlist'},a.map(x=>el('div',{class:'dsec'},[el('b',{text:[x.n,/t\.me\//.test(x.u||'')?'텔레그램':/blog\.naver/.test(x.u||'')?'블로그':'',md(x.d)].filter(Boolean).join(' · ')}),el('p',{class:'t15',text:x.t}),x.u?el('a',{class:'linkbtn',href:x.u,target:'_blank',rel:'noopener',text:'글 보기'}):null]))):null;
   const draw=()=>{const ix=L.findIndex(f=>f.id===cur);
-    top.replaceChildren(flowMap(['지금의 물길','물 높이 높은 것부터'],L.map(f=>({t:f.k,sub:f.short,st:f.st,pw:f.pw,tr:f.tr,nw:NW.some(x=>x[1]===f.id),pw0:(f.pw>0&&B0(f.id)||{}).pw})),ix,i=>{cur=L[i].id===cur?null:L[i].id;bsel=null;try{cur?localStorage.setItem('tt-flow',cur):localStorage.removeItem('tt-flow')}catch(e){}draw();if(cur)requestAnimationFrame(()=>det.scrollIntoView({behavior:'smooth',block:'start'}))}),leg());
+    top.replaceChildren(flowMap(['지금의 물길','물 높이 높은 것부터'],L.map(f=>({t:f.k,sub:f.short,st:f.st,pw:f.pw,tr:f.tr,nw:NW.some(x=>x[1]===f.id),pw0:(f.pw>0&&B0(f.id)||{}).pw})),ix,i=>{cur=L[i].id===cur?null:L[i].id;bsel=null;try{cur?localStorage.setItem('tt-flow',cur):localStorage.removeItem('tt-flow')}catch(e){}draw();if(cur)requestAnimationFrame(()=>det.scrollIntoView({behavior:'smooth',block:'start'}))}),leg(),...(mvBox?[mvBox]:[]));
     det.replaceChildren();const f=L[ix];if(!f)return;
     const cnt={};for(const b of f.br)for(const c of b.cos)cnt[c]=(cnt[c]||0)+1;
     const b=bsel!=null?f.br[bsel]:null;
@@ -1787,8 +1787,8 @@ async function flowCard(){const F=await loadFlows();if(!F||!F.flows)return null;
         ...(x.cos||[]).map(c=>{const p=pxOf(c.nm);return el('div',{class:'dsec'},[el('b',{text:c.nm.replace(/ [A-Z][A-Z-]{0,5}$/,'')}),c.why?el('p',{class:'t15',text:c.why}):null,p?el('p',{class:'sub',text:'한 달 '+pc(p.r1m)+' · 석 달 '+pc(p.r3m)+' · '+(p.off>-1?'1년 고점 근처':'1년 고점에서 '+pc(p.off))}):null])}),
         x.wrong?el('div',{class:'dsec'},[el('b',{text:'틀렸다면'}),el('p',{class:'t15',text:x.wrong})]):null,
         (x.src||[]).length?el('p',{class:'sub',text:'근거: '+x.src.join(' · ')}):null])]);if(i===0)d.open=true;return d}))]):null;
-  draw();return el('div',{},[grp('지금의 물길',L.length,`${md(F.asof)} 기준 · 산업을 누르면 갈래가 펼쳐져요`,[nwBox,mvBox,top,det,el('details',{class:'addbox more'},[el('summary',{text:'물 높이와 이 지도 읽는 법'}),el('p',{class:'sub',cx:'mt8',text:F.pwnote}),el('p',{class:'sub',cx:'mt8',text:F.note})])]),insG,bothG,rideG])}
-async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub',text:'불러오는 중…'}));const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}))}
+  draw();return el('div',{},[grp('지금의 물길',L.length,`${md(F.asof)} 기준 · 산업을 누르면 갈래가 펼쳐져요`,[nwBox,top,det,el('details',{class:'addbox more'},[el('summary',{text:'물 높이와 이 지도 읽는 법'}),el('p',{class:'sub',cx:'mt8',text:F.pwnote}),el('p',{class:'sub',cx:'mt8',text:F.note})])]),insG,bothG,rideG])}
+async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub loading',text:'불러오는 중…'}));const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}))}
 const spClose=(q,d)=>{let i=q.T.length-1;while(i>0&&new Date(q.T[i]*1000).toISOString().slice(0,10)>d)i--;return q.bars[i][3]},spRet=(q,d0,d1)=>spClose(q,d1)/spClose(q,d0)-1;
 async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
   const T='겨루기';
@@ -1975,7 +1975,7 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).c
     el('p',{class:'why m0',text:'평가금액 + 현금 − 빌린 돈이에요. 살 수량은 이 금액으로 계산해요. 빌린 돈을 빼야 손절 때 내 돈의 2%만 잃어요.'})]);
   return el('div',{class:'card tsum'},[
     el('span',{class:'lab',text:'내 주식 평가금액'}),el('b',{class:'big',text:Math.round(T).toLocaleString()+'원'}),
-    el('span',{class:'chg '+(sgnc(d)),text:`${d>=0?'+':'-'}${Math.round(Math.abs(d)).toLocaleString()}원 (${pct(g)})`}),
+    el('span',{class:'dl '+sgnc(d)},[chg(g),tx(' · '+(Math.abs(d)<1?'0원':(d>0?'+':'-')+Math.round(Math.abs(d)).toLocaleString()+'원'))]),
     L.length?el('div',{class:'sbar'},L.map((x,i)=>el('i',{style:`width:${x.krw/T*100}%;background:${COL[i%COL.length]}`}))):null,
     L.length?el('div',{class:'sleg'},L.map((x,i)=>el('span',{},[el('i',{style:`background:${COL[i%COL.length]}`}),tx(`${KO[x.s]||x.s} ${Math.round(x.krw/T*100)}%`)]))):null,
     MKV0?el('div',{class:'mm',cx:'mt8'},[el('div',{class:'cmd'},[el('span',{text:`시장 ${MKV0.word} → 새로 한 종목 살 때, 손절되면 잃는 최대 금액`}),el('b',{class:MKV0.tone==='ok'?'ok':MKV0.tone==='bad'?'bad':'meh',text:`$${Math.round((loadAcct().eq||0)*MKV0.rk).toLocaleString()} (${+(MKV0.rk*100).toFixed(2)}%)`})]),el('div',{class:'cmd'},[el('span',{text:`보유 종목 (미너비니 기준 최대 ${(MKV0&&MKV0.maxpos)||8}종목)`}),el('b',{class:PF.filter(x=>x.qty>0).length>((MKV0&&MKV0.maxpos)||8)?'bad':'info',text:`${PF.filter(x=>x.qty>0).length} / ${(MKV0&&MKV0.maxpos)||8}`})]),rotCmd(L)]):null,
@@ -2241,7 +2241,7 @@ function agRow(D,have,x,kind){const PV=prevOf(x.s);const FLAME="<svg viewBox='0 
   const w=el('div',{class:'rowwrap'});let open=false,det=null;
   const put=()=>{if(have.has(x.s))return;const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[미너비니 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));have.add(x.s);setOn();if(tab==='watch')setTimeout(()=>{if(tab!=='watch')return;const y=scrollY;watch($('view')).then(()=>scrollTo(0,y)).catch(()=>{})},900)};
   const b=el('button',{type:'button',class:'rowi','aria-expanded':'false',onclick:()=>{open=!open;b.setAttribute('aria-expanded',String(open));if(!open){if(det)det.remove();det=null;return}
-    const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub',text:'불러오는 중…'})]);w.append(d0);
+    const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub loading',text:'불러오는 중…'})]);w.append(d0);
     (async()=>{try{const [spy,F]=await wDeps(),q=await quote(x.s),r=watchCheck({s:x.s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
       const ab=el('button',{class:'btn',type:'button',text:have.has(x.s)?'관심에 있어요':'＋ 관심에 넣기',onclick:()=>{put();ab.textContent='관심에 넣었어요';ab.disabled=true}});ab.disabled=have.has(x.s);
       d0.replaceChildren(wCmds(r),(x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이')?el('div',{class:'verdict bad'},[el('b',{text:'실적 없이 차트 힘만으로 오르는 종목이에요 (파워 플레이)'}),el('span',{class:'why',text:`회사 판정: ${x.cw}. ${ehTxt(x)}. 미너비니는 RS가 최상위면 실적 없이도 사지만, 기대만으로 오르는 투기형이라 틀리면 빠르게 빠져요. 산다면 평소보다 작게, 손절은 그대로 지켜요. 회사가 좋은 종목을 원하면 건너뛰어요.`})]):null,PV?el('div',{class:'verdict info'},[el('b',{text:PV.head}),el('span',{class:'why',text:PV.txt})]):null,kind==='brk'&&!mmOK(x)?el('div',{class:'verdict bad'},[el('b',{text:'미너비니 기준 밖이라 안 사요'}),el('span',{class:'why',text:(mmNo(x)||'기준 밖')+'. 미너비니는 실적이 느는 종목이, 피벗 바로 아래에서 조이다가 넘을 때 사요.'})]):null,gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,x.fw!=null?el('div',{class:'verdict '+({good:'ok',ok:'info',bad:'bad'}[x.fw])},[el('b',{text:x.fw==='bad'?'전망이 꺾여서 안 사요':x.fw==='good'?'앞으로도 성장이 이어져요':'앞으로 전망은 보통이에요'}),el('span',{class:'why',text:fwTxt(x)+'. 애널리스트 예상치(작년 같은 때 대비)예요. 미너비니는 지난 실적만이 아니라 앞으로의 전망을 봐요. 과거 예상치 자료는 없어서 이 규칙은 백테스트에 들어 있지 않아요.'})]):null,
@@ -2259,13 +2259,13 @@ function agRow(D,have,x,kind){const PV=prevOf(x.s);const FLAME="<svg viewBox='0 
 async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stale=()=>tab!=='today'||todayTab.rt!==RT;
   tab='today';setTabs();header();const V=$('view');V.replaceChildren();
   const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view'))});V.append(mb);
-  const todo=el('div',{class:'rows'},[el('div',{class:'card sub',text:'불러오는 중…'})]),G1=grp('내 종목',null,null,[todo]);V.append(G1);
+  const todo=el('div',{class:'rows'},[el('div',{class:'card sub loading',text:'불러오는 중…'})]),G1=grp('내 종목',null,null,[todo]);V.append(G1);
   const buy=el('div',{cx:'st8'});V.append(buy);
   const lrow=(t,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'more',text:t}),el('span')])]);
   let M=null;try{M=await loadMkt()}catch(e){}
   try{await flowIndex()}catch(e){}
   if(stale())return;
-  if(M){const v=MKV0=mktVerdict(M),b=mb.querySelector('.hv b'),sit=M.ag&&M.ag.mk&&M.ag.mk.sit,mi=M.ag&&M.ag.mi;b.textContent=v.big||v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=(v.ev?v.ev+' ':'')+v.act}else mb.remove();
+  if(M){const v=MKV0=mktVerdict(M),b=mb.querySelector('.hv b'),sit=M.ag&&M.ag.mk&&M.ag.mk.sit,mi=M.ag&&M.ag.mi;b.textContent=v.big||v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn'))}else mb.remove();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
   if(D){const nb=D.brk.length,nn=(D.near||[]).length;
     // 살 준비: 아직 피벗을 넘지 않았고(3% 안) 실적까지 통과한 종목. 미너비니처럼 전날 밤에 피벗과 손절을 정해 두는 목록
@@ -2367,7 +2367,7 @@ async function watch(V){navRoot();
   rtMark('watch');
   tab='watch';setTabs();header();const M=loadW();if(Date.now()-(watch.pt||0)>120e3){watch.pt=Date.now();syncPull().then(c=>{if(c&&tab==='watch')watch(V)})}V.replaceChildren();
   {const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view'))});V.append(mb);
-   loadMkt().then(M=>{const v=mktVerdict(M),b=mb.querySelector('.hv b');b.textContent=v.big||v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';mb.querySelector('.hn').textContent=(v.ev?v.ev+' ':'')+v.act;if((modelPrune(M.ag).length||!watch.mk)&&tab==='watch'){watch.mk=1;watch(V)}watch.mk=1}).catch(()=>mb.remove())}
+   loadMkt().then(M=>{const v=mktVerdict(M),b=mb.querySelector('.hv b');b.textContent=v.big||v.word;b.style.color={bad:'var(--down)',meh:'#c98f00',ok:'var(--up)'}[v.tone]||'';(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn'));if((modelPrune(M.ag).length||!watch.mk)&&tab==='watch'){watch.mk=1;watch(V)}watch.mk=1}).catch(()=>mb.remove())}
   const f={s:el('input',{type:'text',placeholder:'종목 이름이나 티커 (예: 아리스타, ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
     earn:el('input',{type:'date','aria-label':'다음 실적 발표일'}),why:el('input',{type:'text',placeholder:'왜 관심 있나 (예: 매출 3년 +30%, 템플릿 6/7)','aria-label':'메모'})};
   Object.values(f).forEach(i=>i.classList.add('field'));
@@ -2412,7 +2412,7 @@ async function watch(V){navRoot();
   const mkItem=(h,sm)=>({s:h.s,group:(sm.g||'C')+'등급',ord:(['조건 깨짐','늦음'].includes(sm.st)?100:0)+'ABC'.indexOf(sm.g||'C')*10+(WORDER[sm.st]??9),chip:el('span',{class:'chip '+(sm.g==='A'?'ok':sm.g==='B'?'':'meh'),text:(sm.g||'C')+'등급'}),
     mid:el('span',{class:'chip',cx:'js',text:stLab(sm.st)}),
     mini:`${sm.gt?sm.gt+' · ':''}${MKT&&MKT.ag&&MKT.ag.model?'':`필수 ${sm.okM}/7 · `}${sm.dist<0?'피벗까지 '+pp(-sm.dist):'피벗 위 '+pp(sm.dist)} · $${sm.price.toFixed(2)}`,
-    detail:()=>{const box=el('div',{cx:'st10'},[el('div',{class:'sub',text:'차트 불러오는 중…'})]);
+    detail:()=>{const box=el('div',{cx:'st10'},[el('div',{class:'sub loading',text:'차트 불러오는 중…'})]);
       (async()=>{try{const [spy,F]=await wDeps();const q=await quote(h.s),r=watchCheck(h,q,spy,F),id='cvW'+h.s.replace(/[^A-Z0-9]/g,''),w={...q,cons:r.cons,pivot:r.pivot};
         const drawW=()=>draw($(id),w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop,...(r.cons.length?{pivotFrom:r.cons[r.cons.length-1][0]}:{})});
         box.replaceChildren(...[wCmds(r),
@@ -2471,7 +2471,7 @@ async function mine(V){navRoot();
   if(!M.length)det.open=true;
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
   try{await quote(M[0].s)}catch(e){LB.append(el('div',{class:'card'},[el('h2',{text:'여기서는 가격을 못 가져와요'}),el('p',{class:'why',text:'내 주식 코칭은 사이트 주소에서 열어주세요.\nhttps://bigtwo.dltkdrndl92.workers.dev/trend/'})]));return}
-  const load=el('div',{class:'sub',text:'불러오는 중…'});LB.append(load);await loadHist();
+  const load=el('div',{class:'sub loading',text:'불러오는 중…'});LB.append(load);await loadHist();
   M.forEach(h=>findToss(h.s));MKV0=await loadMkt().then(mktVerdict).catch(()=>null);const PF=[];const items=(await Promise.all(M.map(async h=>{try{const q=await quote(h.s);PF.push({s:h.s,d:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,qty:+h.qty||0,px:q.price,cost:h.cost,cur:q.cur||(/\.KS$/.test(h.s)?'KRW':'USD')});const r=autoStop(h,q),[spy,F]=await wDeps(),w=(()=>{try{return watchCheck({s:h.s,pivot:null,earn:null},q,spy,F)}catch(e){return null}})(),addQ=addOn(h,q,r,w),bad=r.out.filter(o=>o[0]==='bad').length,meh=r.out.filter(o=>o[0]==='meh').length,id='cvM'+h.s.replace(/[^A-Z0-9]/g,'');
       const group=bad?'위험':meh?'챙길 것':'건강';
       return{krw:q.cur==='KRW'||/\.K[SQ]$/.test(h.s),s:h.s,title:KO[h.s]||h.s,v:(+h.qty||0)*q.price*(/\.K[SQ]$/.test(h.s)?1:1350),group,ord:bad?0:meh?1:2,
@@ -2541,7 +2541,7 @@ function myNumbers(hist){
 // 시장 상태: 지수 추세 + 분산일(내리면서 거래량 늘어난 날) + 돌파 종목 수
 function distDays(q){const B=q.bars,L=q.look;let n=0;for(let i=L-24;i<=L;i++){if(B[i][3]<B[i-1][3]*0.998&&B[i][4]>B[i-1][4])n++}return n}
 async function marketCard(){
-  const box=el('div',{class:'card',cx:'st8'},[el('div',{class:'sub',text:'시장 상태 불러오는 중…'})]);
+  const box=el('div',{class:'card',cx:'st8'},[el('div',{class:'sub loading',text:'시장 상태 불러오는 중…'})]);
   (async()=>{try{const [spy,qqq]=await Promise.all([quote('SPY'),quote('QQQ')]);let SC=null;try{SC=await (await fetch('scan.json')).json()}catch(e){}
     const st=q=>{const L=q.look,c=q.price,m50=q.ma[0][L],m200=q.ma[2][L],up=m50>q.ma[0][L-10];return{ok:c>m50&&c>m200&&up,mid:c>m200,c,m50,m200,dd:distDays(q),r20:c/q.bars[L-20][3]-1}};
     const S=st(spy),Q=st(qqq),score=(S.ok?2:S.mid?1:0)+(Q.ok?2:Q.mid?1:0)-(Math.max(S.dd,Q.dd)>=5?1:0);
@@ -2583,9 +2583,11 @@ function mktVerdict(M){
   let pilot=false;if(V3&&MD&&!MD.bad&&MD.since!=null&&MD.since<=125){const st=new Date(Date.now()-MD.since*1.45*864e5).toISOString().slice(0,10);let won=false;try{won=loadClosed().some(c=>c.ret>0&&c.end>=st)||loadMine().some(h=>QC[h.s]&&QC[h.s].price/h.cost-1>=0.10)}catch(e){}pilot=!won}
   const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=MD?(M.ag.risk||0.025)*(MD.ok?1.25:MD.bad?(V3?0:0.5):0.5)*STRK()*(pilot&&MD.ok?0.5:1):tone==='ok'?0.025:tone==='meh'?0.02:0.01; // 15년 계좌 시뮬레이션(8번 평균 연 20%): 기본 2% × 시장(좋음 1.25 · 나쁨 0.5), 파워 플레이는 좋은 장에 3.5%
   const big=MD?(MD.ok?'상승장':MD.bad?'조정장':'보통 장'):word;
-  let ev='';try{const sp=M.ag.mi&&M.ag.mi.spy;if(sp&&sp.length>=200){const c=sp[sp.length-1],m200=sp.slice(-200).reduce((a,b)=>a+b,0)/200,hi=Math.max(...sp);ev=`S&P500이 200일선 ${c>m200?'위':'아래'}예요(고점에서 ${((c/hi-1)*100).toFixed(1)}%)`+(B&&B.n!=null?`. 최근 대장주 돌파 ${B.n}개로 ${B.bad?'적어요':B.good?'많아요':'보통이에요'}`:'')+'.'}}catch(e){}
-  return{big,ev,sc,tone,word,act:act+(pilot&&tone==='ok'?' 조정장이 끝난 직후라 절반 크기로 시작해요. 산 종목이 +10% 가거나 이익으로 팔면 정상 크기로 돌아가요.':''),pilot,why,exp,expMax:tone==='ok'?1:tone==='meh'?0.5:0,rk,v3:V3,maxpos:(M.ag&&String(M.ag.ver||'')>='v3'&&M.ag.maxpos)||(V3?6:8)}
+  let ev='',evs='';try{const sp=M.ag.mi&&M.ag.mi.spy;if(sp&&sp.length>=200){const c=sp[sp.length-1],m200=sp.slice(-200).reduce((a,b)=>a+b,0)/200,hi=Math.max(...sp);evs=`S&P500 200일선 ${c>m200?'위':'아래'} · 고점에서 ${((c/hi-1)*100).toFixed(1)}%`+(B&&B.n!=null?`\n대장주 돌파 ${B.n}개 · ${B.bad?'적음':B.good?'많음':'보통'}`:'');ev=`S&P500이 200일선 ${c>m200?'위':'아래'}예요(고점에서 ${((c/hi-1)*100).toFixed(1)}%)`+(B&&B.n!=null?`. 최근 대장주 돌파 ${B.n}개로 ${B.bad?'적어요':B.good?'많아요':'보통이에요'}`:'')+'.'}}catch(e){}
+  return{big,ev,evs,sc,tone,word,act:act+(pilot&&tone==='ok'?' 조정장이 끝난 직후라 절반 크기로 시작해요. 산 종목이 +10% 가거나 이익으로 팔면 정상 크기로 돌아가요.':''),pilot,why,exp,expMax:tone==='ok'?1:tone==='meh'?0.5:0,rk,v3:V3,maxpos:(M.ag&&String(M.ag.ver||'')>='v3'&&M.ag.maxpos)||(V3?6:8)}
 }
+// 시장 날씨 카드(오늘·관심): 긴 문단 대신 '할 일'·'근거' 이름표 칸 — 시장 탭과 같은 판정을 한눈에 (2026-12-03 마감)
+const mktNote=v=>el('div',{class:'fb hfb'},[el('div',{class:'sec'},[el('span',{text:'할 일'}),el('span',{text:v.act})]),v.evs?el('div',{class:'sec'},[el('span',{text:'근거'}),el('span',{text:v.evs})]):null]);
 const bar=(v,max)=>{const w=Math.min(50,Math.abs(v)/max*50);return el('span',{cx:'meter'},[el('span',{cx:'meter-mid'}),el('span',{style:`position:absolute;top:0;bottom:0;border-radius:5px;${v>=0?`left:50%;width:${w}%;background:var(--rise)`:`right:50%;width:${w}%;background:var(--fall)`}`})])};
 const arw=(v,goodUp,fmt)=>{if(v==null||!isFinite(v))return'';const z=Math.abs(v)<1e-9,up=v>0;return el('span',{class:'arw '+(z?'z':up?'up':'dn')},[z?tx('– '):el('i',{class:'tri','aria-hidden':'true'}),el('span',{class:'sr',text:z?'그대로 ':up?'오름 ':'내림 '}),tx(fmt(Math.abs(v)))])};   // 색은 방향만(한국식): 오름 빨강·내림 파랑 — 좋음·나쁨은 글로
 // 오름·내림 숫자 (2026-12-03 해기 "이쁜 상승 하락 표시"): 둥근 삼각형 + 부호 없는 숫자, 오름 빨강·내림 파랑, 0은 회색. 카드의 요약 숫자에 쓰고, 목록·표 안 숫자는 +/− 그대로
@@ -2600,7 +2602,7 @@ function miCard(M){const m=M&&M.ag&&M.ag.mi;if(!m||!m.s)return null;
     sv,el('div',{class:'sub',cx:'t13',text:`${m.d[0].slice(2).replace(/-/g,'.')} ~ ${m.d[n-1].slice(5).replace('-','/')} · 실선 오늘 점수, 점선 3달 평균 · 사고팔기는 위 시장 날씨(모델)가 정해요`})])}
 async function market(V){navRoot();
   rtMark('mkt');
-  tab='mkt';setTabs();header();V.replaceChildren(el('div',{class:'sub',text:'불러오는 중…'}));
+  tab='mkt';setTabs();header();V.replaceChildren(el('div',{class:'sub loading',text:'불러오는 중…'}));
   let M;try{M=await loadMkt()}catch(e){V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'시장 자료를 못 불러왔어요'}),el('p',{class:'why',text:'사이트 주소(앱)에서 열어주세요. 자료는 평일 아침 8시쯤 새로 만들어져요.'})]));return}
   const v=mktVerdict(M),pc=x=>(x>=0?'+':'')+pp(x);
   V.replaceChildren();
@@ -2795,7 +2797,7 @@ function myBowlCard(){
   const L=loadBowl(),pc=v=>(v>=0?'+':'')+Math.round(v*100)+'%';
   const card=el('div',{class:'card'},[el('p',{class:'sub',cx:'mb6',text:L.length?'등록한 날 가격으로 샀다고 치고 따라가요. 산 뒤 규칙(손절 -30%, 20일 신호, 더 사기, 6개월)으로 지금 할 일을 알려 줘요.':'아래 동전주 밥그릇에서 종목을 펼쳐 "내 밥그릇에 등록"을 누르면 여기서 따라가요.'})]);
   if(L.length)card.open=true;
-  L.forEach(b=>{const box=el('div',{class:'sub',text:'불러오는 중…'});
+  L.forEach(b=>{const box=el('div',{class:'sub loading',text:'불러오는 중…'});
     card.append(el('div',{cx:'st6 item'},[
       el('div',{cx:'between'},[el('b',{cx:'t17b'},[tx(b.s),b.ko?el('span',{cx:'ko2',text:b.ko}):'']),el('span',{class:'sub',text:`${b.d.slice(5).replace('-','/')} $${b.px} 등록`})]),box,
       el('button',{type:'button',class:'btn ghost',cx:'btn-s',text:'내 밥그릇에서 빼기',onclick:e=>{const t=e.currentTarget;if(t.dataset.sure){saveBowl(loadBowl().filter(x=>x.s!==b.s));surge($('view'))}else{t.dataset.sure='1';t.textContent='한 번 더 누르면 빠져요'}}})]));
@@ -2828,7 +2830,7 @@ function smellCard(D){
   return sv;
 }
 async function surge(V){navRoot();
-  tab='surge';setTabs();header();V.replaceChildren(el('div',{class:'sub',text:'불러오는 중…'}));
+  tab='surge';setTabs();header();V.replaceChildren(el('div',{class:'sub loading',text:'불러오는 중…'}));
   let D;try{const r=await fetch('surge.json?d='+new Date().toISOString().slice(0,13));if(!r.ok)throw 0;D=await r.json()}catch(e){V.replaceChildren(el('div',{class:'card'},[el('h2',{text:'밥그릇 자료가 아직 없어요'}),el('p',{class:'why',text:'평일 아침 8시쯤 스캔이 돌면 새로 만들어져요.'})]));return}
   V.replaceChildren();
   const pc=x=>(x>=0?'+':'')+Math.round(x*100)+'%',asof=D.asof.slice(5).replace('-','/'),SU=D.setup||[],BW=D.bowl||[],RB=D.rebound||[];
