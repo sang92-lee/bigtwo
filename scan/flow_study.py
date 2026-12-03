@@ -58,7 +58,7 @@ def apply(F, A):
     if not any(y.get('n') == WHO and y.get('d') == A['d'] for y in L): L.append(w); del L[:-12]
     for b in A.get('br') or []:
         if any(x['n'] == b['n'] for x in f.setdefault('br', [])): continue
-        f['br'].append(dict(n=b['n'], sub=b['sub'], st='new', note=b['note'], cos=b['cos'], who=[dict(n=WHO, d=A['d'], t=b['note'][:100])], pw=0, tr='flat',
+        f['br'].append(dict(n=b['n'], sub=b['sub'], st='new', note=b['note'], cos=b['cos'], who=[dict(n=WHO, d=A['d'], t='물길을 스스로 공부하다 찾은 갈래예요')], pw=0, tr='flat',
                             pwn='새로 넣어서 물 높이는 숫자로 곧 정해요.', since=A['d'], v=nv)); new += 1
     for c in A.get('big') or []:
         if c not in f.setdefault('big', []): f['big'].append(c)
