@@ -1,6 +1,6 @@
 {
- "t": "2026-12-03T20:27:56+09:00",
+ "t": "2026-12-03T20:34:51+09:00",
  "ok": false,
  "how": "Claude Code·Max 구독",
- "msg": "데이터센터 공부 실패: 실패 1: limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 1:20pm (UTC)\",\"type\":\"result\",\"duration_ms\":412157,\"uuid\":\"0729d662-62c2-47c3-9007-f3ad73ee"
+ "msg": "로봇 공부 실패: 실패 1: ge_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 1:20pm (UTC)\",\"type\":\"result\",\"duration_ms\":353,\"uuid\":\"96b80d56-ed2e-4f85-81aa-89cbaf84"
 }
