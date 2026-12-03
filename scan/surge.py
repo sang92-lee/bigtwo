@@ -193,6 +193,7 @@ def ko_names(tickers):
     except Exception: CD = {}
     for t in tickers:
         if t in N and t in CD: continue
+        if t.endswith(('.KS', '.KQ')): continue   # 한국 종목은 이 주소로 안 나옴(이름은 앱에서 찾을 때 기억)
         for suf in ('.O', '.N', '.K', '.A', ''):
             try:
                 r = subprocess.run(['curl', '-s', '-m', '8', '-A', 'Mozilla/5.0', f'https://api.stock.naver.com/stock/{t}{suf}/basic'], capture_output=True, text=True)

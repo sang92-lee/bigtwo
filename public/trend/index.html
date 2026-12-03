@@ -22,7 +22,7 @@
   --info-bg:rgba(255,140,70,.10);
   --chip:var(--track);
   /* 수익률 (한국식: 오름 빨강, 내림 파랑) */
-  --rise:#f03e3e; --fall:#3b82f6; --tri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M6 1.3 10.9 8.7H1.1Z' fill='black' stroke='black' stroke-width='1.9' stroke-linejoin='round'/%3E%3C/svg%3E");--pillar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 258 400'%3E%3Cpath d='M30 382V160C21 132 12 110 24 82C33 98 48 108 57 112C54 76 69 44 102 10C108 44 129 66 147 88C159 68 162 52 159 34C189 64 207 98 201 134V382Q201 396 180 396H51Q30 396 30 382Z'/%3E%3Ccircle cx='236' cy='40' r='19'/%3E%3C/svg%3E"); --rise-ink:#e03131; --rise-bg:rgba(240,62,62,.10); --fall-ink:#1c64f2; --fall-bg:rgba(59,130,246,.10);
+  --rise:#f03e3e; --fall:#3b82f6; --tri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M6 1.3 10.9 8.7H1.1Z' fill='black' stroke='black' stroke-width='1.9' stroke-linejoin='round'/%3E%3C/svg%3E");--pillar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 258 400'%3E%3Cpath d='M30 382V160C21 132 12 110 24 82C33 98 48 108 57 112C54 76 69 44 102 10C108 44 129 66 147 88C159 68 162 52 159 34C189 64 207 98 201 134V382Q201 396 180 396H51Q30 396 30 382Z'/%3E%3Ccircle cx='236' cy='40' r='19'/%3E%3C/svg%3E");--mag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.6' fill='none' stroke='black' stroke-width='2.4'/%3E%3Cpath d='M15.6 15.6 20.5 20.5' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); --rise-ink:#e03131; --rise-bg:rgba(240,62,62,.10); --fall-ink:#1c64f2; --fall-bg:rgba(59,130,246,.10);
   /* 차트 선 */
   --m50:#af52de; --m150:#ff9500; --m200:#8e8e93; --hl:#ffcc00; --base:#af52de; --c1:#ff3b30; --c2:#8e8e93; --c3:#3a3a3c; --c4:#ff9500;
   /* 글꼴 */
@@ -121,6 +121,8 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .fbar button{flex:1 1 0;min-height:36px;padding:5px 6px;border:0;border-radius:7px;background:none;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
 .fbar button b{font-weight:500;color:var(--muted);margin-left:2px}
 .fbar button[aria-pressed="true"]{background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);font-weight:600}
+/* 검색 칸 (관심 탭 맨 위): 흰 카드 칸 + 왼쪽 돋보기 + 오른쪽 지우기 */
+.sbar{position:relative;margin:0 0 12px}.sbar::before{content:'';position:absolute;left:13px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--muted);-webkit-mask:var(--mag) center/contain no-repeat;mask:var(--mag) center/contain no-repeat;pointer-events:none}.sbar input{display:block;width:100%;min-width:0;min-height:46px;padding:11px 44px 11px 40px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font:inherit;font-size:17px;color:var(--ink);-webkit-appearance:none;appearance:none}.sbar input::placeholder{color:var(--muted)}.sbar input::-webkit-search-cancel-button,.sbar input::-webkit-search-decoration{-webkit-appearance:none;display:none}.sbar input:focus{outline:none;box-shadow:var(--shadow),0 0 0 2px var(--brand)}.sbar .x{position:absolute;right:3px;top:50%;margin-top:-20px;width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}.sbar .x i{position:relative;width:18px;height:18px;border-radius:50%;background:var(--faint)}.sbar .x i::before,.sbar .x i::after{content:'';position:absolute;left:50%;top:50%;width:9px;height:1.8px;border-radius:1px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}.sbar .x i::after{transform:translate(-50%,-50%) rotate(-45deg)}
 
 /* 9. 종목 목록 (주식 앱 줄) ------------------------------------------- */
 .rows{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--card);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow)}
@@ -368,13 +370,21 @@ const indOf=s=>{const x=INDD&&INDD.s&&INDD.s[s];if(!x)return null;const[i,gr,gn,
 const KRN0={},NKEY='tt-names';try{Object.assign(KRN0,JSON.parse(localStorage.getItem(NKEY)||'{}'))}catch(e){}
 async function findSym(q){try{const d=await (await fetch('/api/find?q='+encodeURIComponent(q))).json();return d.items||[]}catch(e){return[]}}
 function rememberName(s,n){if(!s||!n)return;KO[s]=n;try{const m=JSON.parse(localStorage.getItem(NKEY)||'{}');m[s]=n;localStorage.setItem(NKEY,JSON.stringify(m))}catch(e){}}
+// 한글 이름이 없는 내 종목은 네이버 증권에서 찾아 이 기기에 기억 (12/03 해기 "한글이름 없는데도 있어"). 내 관심·내 주식은 백업이 잠겨 서버 스캔이 모름.
+// 못 찾은 종목은 7일 동안 다시 안 찾음. 찾으면 화면의 줄(.rowi[data-s])에 이름만 끼워 넣음(다시 그리지 않음)
+async function fillKo(L){await KOP;let M0={};try{M0=JSON.parse(localStorage.getItem('tt-nomiss')||'{}')}catch(e){}
+  const need=[...new Set(L)].filter(s=>s&&!KO[s]&&Date.now()-(M0[s]||0)>7*864e5).slice(0,12);let n=0;
+  for(const s of need){const d=await fetch('/api/find?q='+encodeURIComponent(s.replace(/\.K[SQ]$/,''))).then(r=>r.json()).catch(()=>null);if(!d||d.error)continue;
+    const x=(d.items||[]).find(y=>y.s===s);if(x&&x.name){rememberName(s,x.name);n++}else M0[s]=Date.now()}
+  if(need.length)try{localStorage.setItem('tt-nomiss',JSON.stringify(M0))}catch(e){}return n}
+const koPatch=root=>root.querySelectorAll('.rowi[data-s]').forEach(b=>{const s=b.dataset.s,t1=b.querySelector('.t1');if(!t1)return;const tk=t1.querySelector('.tk'),k=nmSmall(s);if(tk)tk.textContent=nmBig(s);if(!k)return;const o=t1.querySelector('.ko');if(o)o.textContent=k;else t1.append(el('span',{class:'ko',text:k}))});
 function symInput(inp){const box=el('div',{class:'finds'});let t=0;
   inp.addEventListener('input',()=>{clearTimeout(t);const v=inp.value.trim();inp.dataset.sym='';if(!/[가-힣]/.test(v)){box.replaceChildren();return}
     t=setTimeout(async()=>{const L=await findSym(v);if(inp.value.trim()!==v)return;box.replaceChildren(...L.map(x=>el('button',{type:'button',onclick:()=>{inp.value=x.s;inp.dataset.sym=x.s;rememberName(x.s,x.name);box.replaceChildren()}},[el('b',{text:x.name}),el('span',{text:`${x.s} · ${x.mkt}`})])))},250)});
   return box}
 // 저장할 때: 아직 한글이면 첫 후보로 바꾼다
 async function toSym(v){v=v.trim();if(!/[가-힣]/.test(v))return(/^\d[0-9A-Z]{5}$/i.test(v)?v+'.KS':v).toUpperCase();const L=await findSym(v);if(!L.length)return null;rememberName(L[0].s,L[0].name);return L[0].s}
-const KRN={'005930.KS':'삼성전자','012330.KS':'현대모비스','0173Y0.KS':'KODEX 미국AI광통신네트워크'};let KO={...KRN,...KRN0};fetch('names_ko.json').then(r=>r.ok?r.json():{}).then(j=>{KO={...KRN,...(j||{}),...KRN0}}).catch(()=>{});
+const KRN={'005930.KS':'삼성전자','012330.KS':'현대모비스','0173Y0.KS':'KODEX 미국AI광통신네트워크'};let KO={...KRN,...KRN0};const KOP=fetch('names_ko.json').then(r=>r.ok?r.json():{}).then(j=>{KO={...KRN,...(j||{}),...KRN0}}).catch(()=>{});
 const buzz=ok=>{try{if(NT){ok?NT.ok():NT.err()}else navigator.vibrate&&navigator.vibrate(ok?8:[12,40,12])}catch(e){}};
 // 누르는 손맛: 안드로이드 WebView는 터치 리스너가 있어야 :active(눌림 모양)가 보인다. 앱에서는 누르는 순간 폰 '틱' 진동도.
 document.addEventListener('touchstart',()=>{},{passive:true});
@@ -2248,9 +2258,10 @@ const nearG=x=>sepaG(x,'near');
 const gapNote=x=>x&&x.gap>=0.05?`갭 +${Math.round(x.gap*100)}%로 돌파 · 뉴스 확인(인수·실적)`:'';
 const prevOf=s=>{const C=loadClosed().filter(y=>y.s===s);if(!C.length)return null;const n=C.length,c=C[0],r=c.ret||0,d=(c.end||'').slice(5).replace('-','/'),hist=C.slice(0,4).reverse().map(y=>pct(y.ret||0)).join(' → ');return{n,tag:`↻ ${n}번 사고팔았음`,head:`${n}번 사고판 종목 · 사면 ${n+1}번째`,txt:`지난 결과 ${hist} (마지막 ${d}). 회사와 추세가 그대로라 다시 추천에 있어요. 미너비니는 같은 종목을 여러 번 사고팔아요. 판 종목도 새 자리를 만들고 피벗을 거래량으로 넘으면 다시 사요. 지난 결과 때문에 피하거나 쫓지 않고, 이번 자리만 봐요.`}};
 const foldRows=(L,n,mk,lab)=>{const box=el('div',{class:'rows'},L.slice(0,n).map(mk)),rest=L.slice(n);if(rest.length){const m=el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{m.replaceWith(...rest.map(mk))}},[el('span',{class:'more',text:lab(rest)}),el('span')])]);box.append(m)}return box};
-function agRow(D,have,x,kind){const PV=prevOf(x.s);const FLAME="<i class='fpil' aria-hidden='true'></i>",setOn=()=>{add.className='chip on';add.innerHTML=FLAME+'<span>관심 중</span>';add.removeAttribute('role')},add=el('span',{class:'chip add',text:'＋ 관심',role:'button','aria-label':x.s+' 관심에 넣기',onclick:e=>{if(have.has(x.s))return;e.stopPropagation();e.preventDefault();put()}});if(have.has(x.s))setOn();
+const FPIL="<i class='fpil' aria-hidden='true'></i>";
+function agRow(D,have,x,kind){const PV=prevOf(x.s);const setOn=()=>{add.className='chip on';add.innerHTML=FPIL+'<span>관심 중</span>';add.removeAttribute('role')},add=el('span',{class:'chip add',text:'＋ 관심',role:'button','aria-label':x.s+' 관심에 넣기',onclick:e=>{if(have.has(x.s))return;e.stopPropagation();e.preventDefault();put()}});if(have.has(x.s))setOn();
   const w=el('div',{class:'rowwrap'});let open=false,det=null;
-  const put=()=>{if(have.has(x.s))return;const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[미너비니 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));have.add(x.s);setOn();if(tab==='watch')setTimeout(()=>{if(tab!=='watch')return;const y=scrollY;watch($('view')).then(()=>scrollTo(0,y)).catch(()=>{})},900)};
+  const put=()=>{if(have.has(x.s))return;const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[미너비니 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));have.add(x.s);setOn();if(tab==='watch'){if(watch.q)wFind.dirty=1;else setTimeout(()=>{if(tab!=='watch'||watch.q)return;const y=scrollY;watch($('view')).then(()=>scrollTo(0,y)).catch(()=>{})},900)}};
   const b=el('button',{type:'button',class:'rowi','aria-expanded':'false',onclick:()=>{open=!open;b.setAttribute('aria-expanded',String(open));if(!open){if(det)det.remove();det=null;return}
     const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub loading',text:'불러오는 중…'})]);w.append(d0);
     (async()=>{try{const [spy,F]=await wDeps(),q=await quote(x.s),r=watchCheck({s:x.s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
@@ -2265,6 +2276,46 @@ function agRow(D,have,x,kind){const PV=prevOf(x.s);const FLAME="<i class='fpil' 
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:koShort(KO[x.s])}):'']),
       el('span',{class:'mini',text:kind==='brk'?(gapNote(x)||`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`):(x.f?`${x.f==='N'?'실적 자료 없음':epsTxt(x)+(x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':'')}${x.fw?' · '+fwLab(x):''}\n${zoneTxt(x)}${PV?' · '+PV.tag:''}`:`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`)}),tyLine(x)?el('span',{class:'mini',text:tyLine(x)}):null]),
      el('span',{class:'r'},[(()=>{if(x.cg==='A')return el('span',{class:'chip ok',text:'A · 살 후보'});if((x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'투기형 · 실적 없음'});if(x.cg==='B')return el('span',{class:'chip',text:'B · 지켜봄'});if(x.cg==='L')return el('span',{class:'chip',text:'차트 대장'});if(x.cg==='C'&&!(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'안 삼'});if(x.co===false)return el('span',{class:'chip',text:'회사 기준 밖'});if(x.co&&x.fw==='bad')return el('span',{class:'chip',text:'전망 꺾임'});const G=x.co?x.g:x.f!=null||x.eps!=null?sepaG(x,kind):x.g;return el('span',{class:'chip'+(G==='A'?' ok':''),text:(x.sure?'크게 · ':'')+G+'등급'})})(),add])]);
+  w.append(b);return w}
+// 관심 탭 맨 위 검색 (12/03 해기 "관심종목에 검색기능"): 치는 대로 내 관심 · 미너비니 추천 · 다른 종목(네이버 증권)을 한 번에 보여 줌.
+// 한글 이름·티커 둘 다. 줄은 누르면 그 자리에서 펼치고 ＋ 관심으로 바로 담음. 검색어(watch.q)는 같은 탭에서 다시 그려도 이어짐
+function wFind(V,box,mode,getW){
+  const inp=el('input',{type:'search',placeholder:'이름이나 티커로 찾기','aria-label':'종목 검색',enterkeyhint:'search',autocomplete:'off',autocapitalize:'characters',spellcheck:'false'}),
+    x=el('button',{type:'button',class:'x','aria-label':'검색어 지우기',onclick:()=>{inp.value='';go();inp.focus()}},[el('i')]);
+  inp.value=watch.q||'';let seq=0,t=0;
+  const go=()=>{const q=inp.value.trim();watch.q=q;x.hidden=!q;clearTimeout(t);const my=++seq;
+    if(!q){box.replaceChildren();mode();if(wFind.dirty){wFind.dirty=0;watch(V)}return}
+    mode();paint(q,my,null);t=setTimeout(async()=>{const L=await findSym(q);if(my===seq)paint(q,my,L)},250)};
+  const paint=async(q,my,NV)=>{const D=await loadAG();if(my!==seq)return;
+    if(NV)for(const y of NV)if(y.name&&!KO[y.s])rememberName(y.s,y.name);
+    const qn=q.replace(/\s+/g,'').toUpperCase(),
+      sc=s=>{const t=s.replace(/\.K[SQ]$/,'').toUpperCase(),k=(KO[s]||'').replace(/\s+/g,'').toUpperCase();return t===qn?0:t.startsWith(qn)?1:k.startsWith(qn)?2:k.includes(qn)?3:qn.length>1&&t.includes(qn)?4:-1},
+      pick=L=>L.map(o=>[sc(o.s),o]).filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]||a[1].s.localeCompare(b[1].s)).map(a=>a[1]);
+    const W=pick(loadW()),seen=new Set(W.map(h=>h.s)),have=new Set(loadW().map(h=>h.s)),
+      AL=D?[...(D.brk||[]).map(x=>({s:x.s,x,k:'brk'})),...((D.focus&&D.focus.length?D.focus:D.near)||[]).map(x=>({s:x.s,x,k:'near'}))]:[],
+      A=pick(AL).filter(o=>!seen.has(o.s)&&seen.add(o.s)),O=(NV||[]).filter(y=>!seen.has(y.s)),gi=getW&&getW(),out=[];
+    if(W.length)out.push(grp('내 관심',W.length,null,[gi?compactList('wfind',gi(W),['전체'],1):el('div',{class:'rows'},W.map(h=>findRow({s:h.s,name:KO[h.s]||'',mkt:'내 관심 목록에 있어요'},have)))]));
+    if(A.length)out.push(grp('미너비니 추천',A.length,null,[foldRows(A,8,o=>agRow(D,have,o.x,o.k),r=>`나머지 ${r.length}개 보기`)]));
+    if(O.length)out.push(grp('다른 종목',O.length,'네이버 증권에서 찾았어요',[el('div',{class:'rows'},O.map(y=>findRow(y,have)))]));
+    if(!NV)out.push(el('div',{class:'sub',cx:'mt8',text:out.length?'다른 종목도 찾는 중…':'찾는 중…'}));
+    else if(!out.length)out.push(el('div',{class:'card sub',text:`'${q}'에 맞는 종목이 없어요. 이름이나 티커를 다르게 넣어 봐요.`}));
+    box.replaceChildren(...out)};
+  inp.addEventListener('input',go);inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';go()}else if(e.key==='Enter')inp.blur()});
+  x.hidden=!inp.value.trim();if(inp.value.trim())go();
+  if(wFind.f){wFind.f=0;requestAnimationFrame(()=>{inp.focus();const n=inp.value.length;try{inp.setSelectionRange(n,n)}catch(e){}})}
+  return el('div',{class:'sbar',role:'search'},[inp,x])}
+// 검색 결과 한 줄 (내 목록·추천 밖 종목): 누르면 그 자리에서 미너비니 점검, ＋ 관심으로 담음
+function findRow(y,have){const s=y.s,kr=/\.K[SQ]$/.test(s),code=s.replace(/\.K[SQ]$/,''),nm=y.name||KO[s]||'',w=el('div',{class:'rowwrap'});let det=null,ab=null;
+  const add=el('span',{class:'chip add',text:'＋ 관심',role:'button','aria-label':s+' 관심에 넣기',onclick:e=>{e.stopPropagation();e.preventDefault();put()}}),
+    setOn=()=>{add.className='chip on';add.innerHTML=FPIL+'<span>관심 중</span>';add.removeAttribute('role');add.removeAttribute('aria-label')},
+    put=()=>{if(have.has(s))return;if(y.name)rememberName(s,y.name);const W=loadW();if(!W.some(z=>z.s===s))saveW(W.concat([{s,pivot:null,earn:null,why:'',added:today()}]));have.add(s);setOn();wFind.dirty=1;if(ab){ab.textContent='관심에 넣었어요';ab.disabled=true}};
+  if(have.has(s))setOn();
+  const b=el('button',{type:'button',class:'rowi','aria-expanded':'false','data-s':s,...avA(s),onclick:()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));if(!o){if(det)det.remove();det=null;return}
+      const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub',text:'불러오는 중…'})]);w.append(d0);
+      (async()=>{try{const [spy,F]=await wDeps(),q=await quote(s),r=watchCheck({s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
+        ab=el('button',{class:'btn',type:'button',text:have.has(s)?'관심에 있어요':'＋ 관심에 넣기',onclick:put});ab.disabled=have.has(s);
+        d0.replaceChildren(wCmds(r),ab,tossBtn({s}));d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
+    [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:kr?(nm||code):s}),(kr?nm:koShort(nm))?el('span',{class:'ko',text:kr?code:koShort(nm)}):null]),y.mkt?el('span',{class:'mini',text:y.mkt}):null]),el('span',{class:'r'},[add])]);
   w.append(b);return w}
 // 오늘: 앱을 열면 가장 먼저 보는 화면. 시장 상황 → 내 종목 할 일 → 오늘 사는 자리
 async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stale=()=>tab!=='today'||todayTab.rt!==RT;
@@ -2373,7 +2424,7 @@ async function agradeCard(V){const D=await loadAG();if(!D)return null;
     (()=>{const OKb=D.brk.filter(mmOK),NOb=D.brk.filter(x=>!mmOK(x));return el('div',{},[el('div',{class:'pacct',text:OKb.length?(D.mk&&D.mk.bad?`미너비니 기준으로 돌파한 종목 ${OKb.length} · 조정장이라 지금은 안 사요`:`사는 자리 ${OKb.length} (미너비니 기준 통과)`):'미너비니 기준으로 사는 자리 없음 · 오늘은 기다려요'}),OKb.length?el('div',{class:'rows'},OKb.map(x=>row(x,'brk'))):null,
       ])})(),
     N.length?el('div',{class:'pacct',text:hasF?(hasCo?(hasCg?`미너비니 추천 · A 살 후보 ${NA.length} · B 지켜봄 ${NB.length}${NL.length?' · 차트 대장 '+NL.length:''}`:`돌파 직전 ${N.length} · SEPA 회사 ${NA.length} · 회사 기준 밖·전망 꺾임 ${NC.length}`):`돌파 직전 ${N.length} · A(SEPA 3~4점, 정상 크기) ${NA.length} · B(1~2점, 절반) ${NB.length} · C(0점, 안 삼) ${NC.length}`):`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,tyBar,N.length?nearBox:null])}
-async function watch(V){navRoot();
+async function watch(V){wFind.f=document.activeElement?.closest?.('.sbar')?1:0;if(tab!=='watch')watch.q='';navRoot();
   if(!MKV0)loadMkt().then(M=>{MKV0=mktVerdict(M)}).catch(()=>{});
   rtMark('watch');
   tab='watch';setTabs();header();const M=loadW();if(Date.now()-(watch.pt||0)>120e3){watch.pt=Date.now();syncPull().then(c=>{if(c&&tab==='watch')watch(V)})}V.replaceChildren();
@@ -2391,12 +2442,13 @@ async function watch(V){navRoot();
     [f.s,symInput(f.s),f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (비우면 자동으로 찾아요)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg])]);
   let SEG='mine';try{SEG=localStorage.getItem('tt-wseg')||(M.length?'mine':'rec')}catch(e){}if(!M.length&&SEG==='mine')SEG='rec';
   const segB=[['mine',`내 관심 ${M.length}`],['rec','미너비니 추천']].map(([k,t])=>el('button',{type:'button','aria-pressed':String(SEG===k),text:t,onclick:()=>{SEG=k;try{localStorage.setItem('tt-wseg',k)}catch(e){}segB.forEach((b,i)=>b.setAttribute('aria-pressed',String((i?'rec':'mine')===k)));segShow()}}));
-  const recBox=el('div'),mineBox=el('div'),segShow=()=>{recBox.hidden=SEG!=='rec';mineBox.hidden=SEG!=='mine'};
-  V.append(el('div',{class:'fbar',role:'group','aria-label':'보기'},segB),recBox,mineBox);segShow();
+  let wItems=null;const recBox=el('div'),mineBox=el('div'),segBar=el('div',{class:'fbar',role:'group','aria-label':'보기'},segB),findBox=el('div'),
+    segShow=()=>{const q=!!watch.q;segBar.hidden=q;findBox.hidden=!q;recBox.hidden=q||SEG!=='rec';mineBox.hidden=q||SEG!=='mine'};
+  V.append(wFind(V,findBox,segShow,()=>wItems),segBar,recBox,mineBox,findBox);segShow();
   {const ph=el('div');recBox.append(ph);agradeCard(V).then(c=>{if(c){ph.replaceWith(c);const n=(MKT&&MKT.ag&&(MKT.ag.focus||MKT.ag.near)||[]).filter(x=>x.cg==='A').length;if(n)segB[1].textContent=`미너비니 추천 A ${n}`}else ph.replaceWith(el('div',{class:'card sub',text:'오늘은 추천이 없어요.'}))}).catch(()=>ph.remove())}
   const LB=el('div',{cx:'st8'});let PRN=null;try{PRN=JSON.parse(localStorage.getItem('tt-pruned')||'null')}catch(e){}
   mineBox.append(grp('관심 목록',M.length,PRN&&PRN.s.length&&(Date.now()-new Date(PRN.d))/864e5<=4?`미너비니 기준 밖이라 뺐어요: ${PRN.s.join(', ')}`:null,[LB]));
-  if(!M.length)LB.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요. 위에서 "미너비니 추천"을 눌러 ＋ 관심에 넣거나, 아래 "종목 직접 넣기"로 담아요.'}));
+  if(!M.length)LB.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요. 맨 위 검색 칸에서 찾아 ＋ 관심을 누르거나, "미너비니 추천"에서 골라 담아요.'}));
   const [TG,TB]=toolBox('종목 찾기·넣기');mineBox.append(TG);
   if(!M.length)det.open=true;
   TB.append(det);
@@ -2434,7 +2486,8 @@ async function watch(V){navRoot();
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'피벗·발표일 수정',onclick:()=>{f.s.value=h.s;f.pivot.value=h.pivot||'';f.earn.value=h.earn||'';f.why.value=h.why||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.pivot.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveW(loadW().filter(x=>x.s!==h.s));watch(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})])])])])}catch(e){box.replaceChildren(el('div',{class:'sub',text:'가격을 못 불러왔어요'}))}})();
       return[box]},draw:()=>{}});
-  const render=()=>{const S2=loadSum();return compactList('watch',M.map(h=>S2[key(h)]?mkItem(h,S2[key(h)]):{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s)),['전체','A등급','B등급','C등급'])};
+  wItems=hs=>{const S2=loadSum();return hs.map(h=>S2[key(h)]?mkItem(h,S2[key(h)]):{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}})};
+  const render=()=>{const S2=loadSum();return compactList('watch',M.map(h=>S2[key(h)]?mkItem(h,S2[key(h)]):{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s)),['전체','A등급','B등급','C등급'],1)};
   // 피벗 돌파 알림(안드로이드 앱)에 관심 종목의 피벗을 넘김: 추세가 살아 있고 아직 늦지 않은 종목만
   const pushPiv=()=>{try{const N=window.TrendNative;if(!N||!N.setPivots)return;const S3=loadSum();N.setPivots(JSON.stringify(loadW().map(h=>{const x=S3[key(h)];return x&&x.piv&&!['조건 깨짐','늦음'].includes(x.st)?{s:h.s,piv:x.piv,name:KO[h.s]||h.s}:null}).filter(Boolean)))}catch(e){}};
   const refresh=async()=>{const [spy,F]=await wDeps(),S2=loadSum();await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F);const G=mmGrade(r);S2[key(h)]={t:Date.now(),g:G.g,gt:G.txt,st:r.st,tone:r.tone,okM:r.okM,okB:r.okB,nB:r.nB,dist:r.dist,price:q.price,date:q.date,piv:r.pivot?+(+r.pivot).toFixed(2):null}}catch(e){}}));saveSum(S2);pushPiv();
@@ -2443,22 +2496,23 @@ async function watch(V){navRoot();
     pushPiv();if(!fresh){const note=el('div',{class:'sub',text:'새 가격으로 다시 점검하는 중…'});LB.insertBefore(note,listEl);refresh().then(()=>{note.remove();if(tab==='watch'&&listEl.isConnected){const n2=render();listEl.replaceWith(n2)}})}}
   else{const load=el('div',{class:'sub',text:`${M.length}종목 처음 점검하는 중…`});LB.append(load);await refresh();load.replaceWith(render())}
   {const ob=woutBox();if(ob)LB.after(ob)}
+  fillKo(M.map(h=>h.s)).then(n=>{if(n&&tab==='watch')koPatch(V)}).catch(()=>{});
 }
 
 /* ================= compact list: one line per stock, tap to open details ================= */
 const LSTATE={};
-function compactList(key,items,groups){
+function compactList(key,items,groups,nos){
   const S=LSTATE[key]||(LSTATE[key]={g:'전체',q:'',open:null});
   const wrap=el('div',{cx:'st8'}),bar=el('div',{class:'fbar',role:'group','aria-label':'목록 거르기'}),box=el('div',{class:'rows'});
   const search=el('input',{type:'search',placeholder:'종목 찾기','aria-label':'종목 찾기',value:S.q,oninput:e=>{S.q=e.target.value.trim().toUpperCase();render()},
     cx:'field'});
-  if(groups.length>1)wrap.append(bar);if(items.length>6)wrap.append(search);wrap.append(box);
+  if(groups.length>1)wrap.append(bar);if(items.length>6&&!nos)wrap.append(search);wrap.append(box);
   function render(){
     bar.replaceChildren(...groups.map(g=>{const n=g==='전체'?items.length:items.filter(it=>it.group===g).length;if(!n&&g!=='전체')return null;
       return el('button',{type:'button','aria-pressed':S.g===g?'true':'false',onclick:()=>{S.g=g;render()}},[tx(g+' '),el('b',{text:String(n)})])}).filter(Boolean));
-    const vis=items.filter(it=>(S.g==='전체'||it.group===S.g)&&(!S.q||it.s.includes(S.q)));
+    const vis=items.filter(it=>(S.g==='전체'||it.group===S.g)&&(!S.q||it.s.includes(S.q)||(KO[it.s]||'').replace(/\s+/g,'').toUpperCase().includes(S.q.replace(/\s+/g,''))));
     box.replaceChildren(...(vis.length?vis.map(it=>{const on=S.open===it.s;
-      const row=el('button',{type:'button',class:'rowi','aria-expanded':on?'true':'false',...avA(it.s),onclick:()=>{S.open=on?null:it.s;render();if(!on)requestAnimationFrame(()=>box.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest',behavior:'smooth'}))}},
+      const row=el('button',{type:'button',class:'rowi','aria-expanded':on?'true':'false','data-s':it.s,...avA(it.s),onclick:()=>{S.open=on?null:it.s;render();if(!on)requestAnimationFrame(()=>box.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest',behavior:'smooth'}))}},
         [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(it.s)}),nmSmall(it.s)?el('span',{class:'ko',text:nmSmall(it.s)}):'']),el('span',{class:'mini',text:it.mini})]),el('span',{class:'r'},[it.chip,it.mid||''])]);
       const w=el('div',{class:'rowwrap'},[row]);if(on){w.append(el('div',{class:'rowd'},[].concat(it.detail(),[tossBtn({s:it.s})])));requestAnimationFrame(it.draw)}return w})
       :[el('div',{class:'card sub',text:'이 조건에 맞는 종목이 없어요.'})]));
@@ -2499,7 +2553,7 @@ async function mine(V){navRoot();
         draw:()=>{}};function drawM(){draw($(id),q,{before:160,stopPx:h.stop||null,lines:[[h.cost,'평단','--m50'],...(w&&w.pivot&&w.pivot>h.cost?[[w.pivot,'피벗','--up']]:[])]})}}
     catch(e){let px=null;try{const d=await (await fetch('/api/chart?s='+encodeURIComponent(h.s))).json();px=d.price;PF.push({s:h.s,qty:+h.qty||0,px:d.price,cost:h.cost,cur:d.cur})}catch(_){}return{s:h.s,group:'위험',ord:3,chip:el('span',{class:'chip',text:px?'점검 불가':'못 불러옴'}),mini:px?`${h.qty?h.qty+'주 · ':''}평단 ${h.cost.toLocaleString()} · 현재가 ${px.toLocaleString()} · 상장 1년 안 돼 규칙 점검 불가`:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}}}))).sort((a,b)=>(b.v||0)-(a.v||0)||a.s.localeCompare(b.s));
   {const fix=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);for(let t;t=w.nextNode();)if(t.nodeValue.includes('$'))t.nodeValue=t.nodeValue.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v.replace(/,/g,'')).toLocaleString()+'원')};items.forEach(it=>{if(!it.krw)return;const d=it.detail;it.detail=()=>{const a=[].concat(d());a.forEach(x=>x&&x.nodeType===1&&fix(x));return a};it.mini=it.mini.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v).toLocaleString()+'원')})}
-  load.replaceWith(compactList('mine',items,['전체']));
+  load.replaceWith(compactList('mine',items,['전체']));fillKo(M.map(h=>h.s)).then(n=>{if(n&&tab==='mine')koPatch(V)}).catch(()=>{});
   {const pc=await pfCard(PF).catch(()=>null);if(pc&&tab==='mine'){const g0=LB.closest('.grp');g0.parentNode.insertBefore(pc,g0);try{g0.parentNode.insertBefore(realCard(PF),g0)}catch(e){}}}
 }
 

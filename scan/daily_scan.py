@@ -609,7 +609,11 @@ for s in want:
 json.dump(HI, open(HP, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('hist', len(HI), 'tracked', len(track))
 try:
-    try: want = list(want) + [x['s'] for x in json.load(open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'))).get('brk', []) + json.load(open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'))).get('near', [])]
+    # 앱에 이름으로 보이는 추천 목록 전부 (focus = '오늘 미너비니가 고른 종목' 170개도. 12/03 해기 "한글이름 없는데도 있어": 전에는 brk·near만 받아 104개가 빠졌음)
+    # watch(386개 티커)는 앱에 이름이 안 보여서 뺌. 내 관심·내 주식은 백업이 잠겨 서버가 모르니 앱이 네이버에서 찾아 기기에 기억(fillKo)
+    try:
+        AGJ = json.load(open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json')))
+        want = list(want) + [x['s'] for k, v in AGJ.items() if k != 'watch' and isinstance(v, list) for x in v if isinstance(x, dict) and x.get('s')]
     except Exception: pass
     surge.ko_names(sorted(set(want)))
 except Exception as e: print('names failed', e)
