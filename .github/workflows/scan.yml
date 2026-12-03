@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
       # pandas 3(11/30 나옴)은 .values를 읽기 전용으로 줘서 모델이 'assignment destination is read-only'로 멈춤(12/1·12/3 자동 스캔).
       # 백테스트를 돌린 맥과 같은 판으로 고정 → 같은 코드, 같은 결과
-      - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml
+      - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
       - run: python scan/daily_scan.py
       # 스캔하는 사이 물길 만들기(flow-make)·맥 작업이 올린 새 지도를 받아서 판단 (그쪽이 먼저 끝난 날엔 가장 새 지도로). 스캔 결과 파일과 안 겹침
       - name: 새 지도 받기

@@ -22,7 +22,8 @@ jobs:
         run: |
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
           python scan/flow_judge.py || echo "물길 물 높이 실패 (flows_run.json 확인)"
-          pip install --quiet anthropic && python scan/claude_judge.py || echo "판단 실패 (claude_run.json 확인)"
+          # 판단할 종목마다 텔레그램 고수 채널 최근 언급을 읽음(scan/tg.py)
+          pip install --quiet anthropic requests beautifulsoup4 lxml && python scan/claude_judge.py || echo "판단 실패 (claude_run.json 확인)"
       - name: commit
         run: |
           git config user.name "trend-scan-bot"
