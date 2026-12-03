@@ -112,7 +112,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .prog{font-size:14px;color:var(--ink);background:var(--track);border-radius:99px;padding:4px 10px;white-space:nowrap}.prog:empty{display:none}.prog b{font-size:14px}
 .pbar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}.pbar i{display:block;height:100%;background:var(--flame);transition:width .3s}
 .ptr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;z-index:900;transform:translate(-50%,-60px);padding:8px 14px;border-radius:999px;background:var(--card,#fff);box-shadow:0 2px 12px rgba(0,0,0,.14);font-size:13px;font-weight:600;color:var(--sub,#8a8a8e);pointer-events:none;transition:transform .2s ease}.ptr.go{color:var(--brand-text)}@media(prefers-reduced-motion:reduce){.ptr{transition:none}}
-.splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;background:var(--flame);color:#fff;text-align:center;transition:opacity .45s ease}.splash.out{opacity:0;pointer-events:none}.splash .smark{width:72px;height:72px;margin-bottom:2px;filter:drop-shadow(0 8px 18px rgba(120,30,10,.22))}.splash b{font-size:34px;font-weight:700;letter-spacing:-.02em}.splash span{font-size:17px;line-height:1.5;opacity:.92;max-width:20em;word-break:keep-all}.splash small{font-size:15px;font-weight:600;margin-top:18px}@media(prefers-reduced-motion:reduce){.splash{transition:none}}
+.splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;background:var(--brand);color:#fff;text-align:center;transition:opacity .45s ease}.splash.out{opacity:0;pointer-events:none}.splash b{font-size:34px;font-weight:700;letter-spacing:-.02em}.splash span{font-size:17px;line-height:1.5;opacity:.92;max-width:20em;word-break:keep-all}.splash small{font-size:15px;font-weight:600;margin-top:18px}@media(prefers-reduced-motion:reduce){.splash{transition:none}}
 .loading{display:flex;align-items:center;gap:8px}.loading::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--track);border-top-color:var(--brand);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -331,7 +331,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 
-<div class="splash" id="splash" role="status"><img class="smark" src="mark.png" alt="" width="72" height="72"><b>넌 챔피언이야</b><span id="splashT"></span><small>챔피언처럼 생각하고 거래하라 · 과정에만 집중</small></div>
+<div class="splash" id="splash" role="status"><b>넌 챔피언이야</b><span id="splashT"></span><small>챔피언처럼 생각하고 거래하라 · 과정에만 집중</small></div>
 <script>(function(){var L=['손절은 실패가 아니야. 규칙을 지킨 거야.','완벽한 종목은 없어. 규칙만 지키면 돼.','오늘도 결과 말고 과정.','과정에만 집중하자. 결과는 따라와.','틀릴 수 있어. 작게 틀리면 돼.','기다리는 것도 매매야.','크게 잃지 않으면 크게 벌 날이 와.','의심 말고 기록. 기록이 실력이 돼.','한 종목에서 다 못 벌어도 돼. 다음 자리가 또 와.','어제의 나보다 규칙을 한 번 더 지키면 이긴 거야.'],e=document.getElementById('splash');if(/[?&]demo=/.test(location.search)){e.remove();return}document.getElementById('splashT').textContent=L[Math.floor(Math.random()*L.length)];var out=function(){e.classList.add('out');setTimeout(function(){e.remove()},500)};e.onclick=out;setTimeout(out,2200)})()</script>
 <div class="wrap">
   <header>
