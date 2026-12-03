@@ -44,14 +44,14 @@ input,textarea,select{font-size:max(16px,1em)}input::placeholder{color:#a1a1a6}
 button,summary,.tile,.rowi,.rli{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
 /* 3. 화면 틀 ----------------------------------------------------------- */
-.wrap{position:relative;max-width:640px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-right,0px)) calc(112px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;min-height:100dvh}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}header .sub{display:none}
+.wrap{max-width:640px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-right,0px)) calc(112px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;min-height:100dvh}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}header .sub{display:none}
 #view{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0;touch-action:pan-y;will-change:transform}#view>*{margin-block:0!important;min-width:0}
 #view.swl{animation:swl .24s ease-out}#view.swr{animation:swr .24s ease-out}
 @keyframes swl{from{opacity:.4;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:.4;transform:translateX(-28px)}to{opacity:1;transform:none}}
 
 /* 4. 글자 ------------------------------------------------------------- */
-h1{font-size:34px;font-weight:700;line-height:1.2;letter-spacing:-.03em;margin:0;padding:8px 16px 0}.wrap:has(#view>.back:first-child)>header{padding-top:34px}#view>.back:first-child{position:absolute;top:8px;left:calc(max(16px,env(safe-area-inset-left,0px)) + 8px);min-height:36px;padding:0 8px;font-size:17px;color:var(--blue)}
+h1{font-size:34px;font-weight:700;line-height:1.2;letter-spacing:-.03em;margin:0;padding:8px 16px 0}header>.back{flex:0 0 100%;order:-1;align-self:flex-start;text-align:left;min-height:36px;margin:0 0 -8px;padding:0 8px;font-size:17px;color:var(--blue);background:none;border:0}
 h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
 .sechead,.ptitle,.gh{font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.025em;color:var(--ink);margin:0;text-wrap:balance}p,.sub,.gn,.hn,.mini{text-wrap:pretty}
 .sechead{padding:14px 16px 0}.sechead+.card{margin-top:-4px!important}
@@ -1553,7 +1553,7 @@ function realCard(PF){const C=loadClosed(),fx=FXV||1350,usd=x=>/\.K[SQ]$/.test(x
   const row=(k,me,bt,good)=>el('div',{class:'cmd'},[el('span',{},[tx(k),el('small',{text:'백테스트 '+bt})]),el('b',{class:me==null?'':good?'ok':'bad',text:me==null?'–':me})]);
   const usd$=v=>(v>=0?'+$':'-$')+Math.round(Math.abs(v)).toLocaleString();
   const stIn=el('input',{type:'number',step:'100',class:'field','aria-label':'시작 금액 달러',value:base?String(base):''});stIn.addEventListener('change',()=>{const v=+stIn.value;if(v>0){try{localStorage.setItem('tt-start',JSON.stringify({eq:v,d:ST.d||today()}))}catch(e){}mine($('view'))}});
-  const top=el('div',{class:'mitop'},[el('div',{},[el('span',{class:'lab',text:'지금 금액 (최종)'}),el('div',{class:'minum'},[el('b',{class:fin>=base?'pos':'neg',text:'$'+Math.round(fin).toLocaleString()}),base?el('span',{text:' '+pct(tot/base)}):null]),el('span',{class:'sub'},ck(`시작 $${Math.round(base).toLocaleString()}${ST.d?' ('+ST.d.slice(5).replace('-','/')+')':''} · 손익 ${usd$(tot)}`))]),
+  const top=el('div',{class:'mitop'},[el('div',{},[el('span',{class:'lab',text:'지금 금액 (최종)'}),el('div',{class:'minum'},[el('b',{class:sgnc(base?fin/base-1:0),text:'$'+Math.round(fin).toLocaleString()}),base?el('span',{text:' '+pct(tot/base)}):null]),el('span',{class:'sub'},ck(`시작 $${Math.round(base).toLocaleString()}${ST.d?' ('+ST.d.slice(5).replace('-','/')+')':''} · 손익 ${usd$(tot)}`))]),
     el('div',{class:'miside'},[el('span',{class:'lab',text:'다 판 매매'}),el('b',{text:C.length+'번'}),el('span',{class:'sub',text:start?start+'부터':''})])]);
   const stBox=el('details',{class:'addbox more'},[el('summary',{text:'시작 금액 바꾸기'}),stIn]);
   return grp('실전 성적표',null,C.length?null:'아직 다 판 매매가 없어요. 팔면 매도로 기록해야 여기에 쌓여요.',[el('div',{class:'card micard'},[top,el('div',{class:'mm'},[
@@ -1881,7 +1881,7 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
     g.innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="나, 미너비니, Claude, S&amp;P500 수익률 그래프">'+tk.map(v=>'<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="'+(v===0?'z':'g')+'"/><text x="'+(PL-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+lab(v)+'</text>').join('')
       +'<text x="'+PL+'" y="'+(Hh-5)+'">'+md(H[0].d)+'</text><text x="'+(W-PR)+'" y="'+(Hh-5)+'" text-anchor="end">'+md(H.at(-1).d)+'</text>'
       +SER.slice().reverse().map(([k,n,c])=>'<polyline points="'+pl(k)+'" fill="none" stroke="var('+COL[c]+')" stroke-width="'+(k==='s'?2:2.5)+'" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+X(lastI(k)).toFixed(1)+'" cy="'+Y(val(k)).toFixed(1)+'" r="3.5" fill="var('+COL[c]+')"/>').join('')+'</svg>';
-    const tiles=el('div',{class:'kv',cx:'vs'+SER.length},SER.map(([k,n,c])=>el('div',{},[el('span',{},[el('i',{class:'dot '+c}),tx(n)]),el('b',{class:val(k)<0?'down':'',text:pct(val(k))})])));
+    const tiles=el('div',{class:'kv',cx:'vs'+SER.length},SER.map(([k,n,c])=>el('div',{},[el('span',{},[el('i',{class:'dot '+c}),tx(n)]),el('b',{class:sgnc(val(k)),text:pct(val(k))})])));
     if(ph.isConnected)ph.replaceWith(grp(C?'미너비니 · Claude · 나':'미너비니와 나',null,md(E.start.d)+'부터 · 시작한 날을 0%로 놓고 비교해요',[el('div',{class:'card',cx:'st12'},[tiles,g])]))})()}
   else if(!E)V.append(el('div',{class:'card sub',text:'오늘 탭에서 미너비니와 겨루기를 시작하면 미너비니가 한 것과 수익률도 날마다 같이 기록돼요.'}))}
 // 더 사기(피라미딩): 수익 중 + 평단 위에 새 피벗 + 미너비니 필수 조건. 첫 매수의 절반, 추가분 손절은 새 박스 바닥.
@@ -2985,7 +2985,9 @@ const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',warn:'돌파 �
     busy=true;P.textContent='새로 받는 중…';set(12);try{for(const k in QC)delete QC[k];MKT=null;AGP=null;watch.pt=0;const b=document.querySelector('.tabs [aria-pressed="true"]');if(b)b.click();await new Promise(r=>setTimeout(r,900))}catch(e){}
     busy=false;P.classList.remove('go');set(-60);setTimeout(()=>{P.textContent='당겨서 새로고침'},250)};
   addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{y0=null;set(-60)},{passive:true})})();
-document.querySelector('.tabs').addEventListener('click',()=>{toTop();requestAnimationFrame(toTop);setTimeout(toTop,250);setTimeout(toTop,700)});$('tToday').addEventListener('click',todayTab);$('tFlow').addEventListener('click',flowTab);flowBadge();$('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib);$('tPrac').addEventListener('click',prac);$('tMine').addEventListener('click',()=>mine($('view')));$('tWatch').addEventListener('click',()=>watch($('view')));$('tMkt').addEventListener('click',()=>market($('view')));$('tSurge').addEventListener('click',()=>surge($('view')));
+document.querySelector('.tabs').addEventListener('click',()=>{toTop();requestAnimationFrame(toTop);setTimeout(toTop,250);setTimeout(toTop,700)});
+// 뒤로 가기(‹ …)는 큰 제목 위 줄에: 깊은 화면이 #view 맨 앞에 .back을 그리면 머리말로 옮기고, 첫 화면(탭)으로 돌아가면 뺀다
+new MutationObserver(()=>{const hd=document.querySelector('header'),f=$('view').firstElementChild,old=hd.querySelector('.back');if(f&&f.classList.contains('back')){if(old&&old!==f)old.remove();hd.prepend(f)}else if(old&&!NAVD)old.remove()}).observe($('view'),{childList:true});$('tToday').addEventListener('click',todayTab);$('tFlow').addEventListener('click',flowTab);flowBadge();$('tHome').addEventListener('click',home);$('tLib').addEventListener('click',lib);$('tPrac').addEventListener('click',prac);$('tMine').addEventListener('click',()=>mine($('view')));$('tWatch').addEventListener('click',()=>watch($('view')));$('tMkt').addEventListener('click',()=>market($('view')));$('tSurge').addEventListener('click',()=>surge($('view')));
 // 옆으로 밀어서 탭 넘기기: 드래그하는 동안 화면이 손가락을 따라오고, 놓으면 넘어가거나 제자리로 돌아온다
 (()=>{const ORDER=['home','prac','mkt','surge','watch','mine','lib'],GO={surge:()=>surge($('view')),home:()=>home(),prac:()=>prac(),mkt:()=>market($('view')),watch:()=>watch($('view')),mine:()=>mine($('view')),lib:()=>lib()};
   const V=$('view');let sx=0,sy=0,st=0,ok=false,drag=false,dx=0;
