@@ -2335,7 +2335,8 @@ function findRow(y,have){const s=y.s,kr=/\.K[SQ]$/.test(s),code=s.replace(/\.K[S
     setOn=()=>{add.className='chip on';add.innerHTML=FPIL+'<span>관심 중</span>';add.removeAttribute('role');add.removeAttribute('aria-label')},
     put=()=>{if(have.has(s))return;if(y.name)rememberName(s,y.name);const W=loadW();if(!W.some(z=>z.s===s))saveW(W.concat([{s,pivot:null,earn:null,why:'',added:today()}]));have.add(s);setOn();wFind.dirty=1;if(ab){ab.textContent='관심에 넣었어요';ab.disabled=true}};
   if(have.has(s))setOn();
-  const b=el('button',{type:'button',class:'rowi','aria-expanded':'false','data-s':s,...avA(s),onclick:()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));if(!o){if(det)det.remove();det=null;return}
+  const av=avA(s);if(kr&&nm)av['data-av']=/^[A-Za-z]/.test(nm)?nm.slice(0,2).toUpperCase():nm.slice(0,1);   // 한국 종목: 코드 숫자 말고 이름 첫 글자
+  const b=el('button',{type:'button',class:'rowi','aria-expanded':'false','data-s':s,...av,onclick:()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));if(!o){if(det)det.remove();det=null;return}
       const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub',text:'불러오는 중…'})]);w.append(d0);
       (async()=>{try{const [spy,F]=await wDeps(),q=await quote(s),r=watchCheck({s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
         ab=el('button',{class:'btn',type:'button',text:have.has(s)?'관심에 있어요':'＋ 관심에 넣기',onclick:put});ab.disabled=have.has(s);if(r.st==='조건 깨짐')ab.className='btn ghost';
