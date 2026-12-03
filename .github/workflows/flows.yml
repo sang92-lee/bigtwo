@@ -8,6 +8,9 @@ on:
   schedule:
     # 매일 한국 아침 7:17 (평일 스캔 6:37 뒤, 정각 피함). 주말에도 돈다(블로그·텔레그램은 주말에도 씀)
     - cron: "17 22 * * *"
+    # GitHub 예약은 가끔 늦거나 빠짐(12/04 아침 7:17이 안 돎) → 8:47·10:47에 한 번 더. 오늘 이미 돌았으면 바로 끝냄
+    - cron: "47 23 * * *"
+    - cron: "47 1 * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -22,7 +25,12 @@ jobs:
           python-version: "3.12"
       # 스캔과 같은 판으로 고정 (pandas 3은 .values가 읽기 전용이라 다르게 돎)
       - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
+      - name: 오늘 이미 돌았나 (예약으로 불렸을 때만)
+        id: g
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && python -c "import json,datetime;r=json.load(open('public/trend/flows_make_run.json'));k=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat();raise SystemExit(0 if str(r.get('t',''))[:10]==k else 1)"; then echo "오늘 이미 돌았어요 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - name: 물길 만들기 · 새 회사 숫자 · 물 높이
+        if: steps.g.outputs.skip != '1'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
@@ -33,6 +41,7 @@ jobs:
           python scan/flow_judge.py || echo "물 높이 실패 (flows_run.json 확인)"
       # 스캔이나 맥 작업이 같은 파일을 먼저 올렸으면 rebase_fix.py가 합쳐서 올림
       - name: commit
+        if: steps.g.outputs.skip != '1'
         run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
