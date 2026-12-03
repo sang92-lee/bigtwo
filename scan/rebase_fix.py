@@ -29,12 +29,14 @@ def merge_cj(a, b):
 
 
 U = [p for p in git('diff', '--name-only', '--diff-filter=U').stdout.split() if p]
+MINE = set(git('show', '--name-only', '--format=', 'REBASE_HEAD').stdout.split())   # 지금 얹는 커밋(이번 실행)이 바꾼 파일
 if not U: print('rebase_fix: 부딪힌 파일이 없음 (다른 이유로 실패)'); git('rebase', '--abort'); sys.exit(1)
 U.sort(key=lambda p: p.endswith('public/trend/flows.json'))   # 지도는 맨 끝에: 다시 얹을 때 읽는 결과 파일들이 먼저 정리돼 있어야 함
 for p in U:
     if p.endswith('public/trend/flows.json'):
         git('checkout', '--ours', p)   # 리베이스 중 --ours = 먼저 올라간 쪽
-        for sc in ('flow_make.py', 'flow_judge.py'):   # 이번 실행 결과 파일이 있을 때만 얹힘 (없으면 그냥 넘어감)
+        for sc, rf in (('flow_make.py', 'public/trend/flows_make_run.json'), ('flow_judge.py', 'public/trend/flows_run.json')):
+            if rf not in MINE: print('rebase_fix: 이번 실행은', sc, '결과가 없음 → 안 얹음'); continue   # 다른 실행이 낸 결과(이미 지도에 있거나 일부러 뺀 것)는 건드리지 않음
             r = subprocess.run([sys.executable, os.path.join(HERE, sc), '--reapply'])
             print('rebase_fix: flows.json ←', sc, '다시 얹기', r.returncode)
     elif p.endswith('public/trend/flows_lvlog.json') or p.endswith('public/trend/flows_cand.json'):
