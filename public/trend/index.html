@@ -195,9 +195,9 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .kv{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:var(--r-inner);padding:12px 4px}
 .kv>div{display:grid;gap:2px;justify-items:center;text-align:center}.kv.vs3{grid-template-columns:repeat(3,1fr)}.kv.vs2{grid-template-columns:repeat(2,1fr)}.kv .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.dot.or{background:var(--orange)}.dot.bl{background:var(--blue)}.dot.gr{background:var(--green)}.dot.pu{background:var(--purple)}
 .flowmap svg{display:block;width:100%;height:auto}.flowmap .w{fill:none;stroke:var(--blue);stroke-opacity:.3;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.flowmap g[data-i]{cursor:pointer}.flowmap rect{fill:var(--track);stroke:none}.flowmap .new rect{fill:var(--brand-soft)}.flowmap .run rect{fill:var(--info-bg)}.flowmap .dry rect,.flowmap .unk rect{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:4 3}.flowmap .on rect{stroke:var(--ink);stroke-width:2;stroke-dasharray:none}.flowmap text{font-family:var(--font);text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.flowmap .wl{fill:var(--blue);fill-opacity:.2}.flowmap .new .wl{fill:var(--brand)}.flowmap .known .wl,.flowmap .dry .wl{fill:var(--m200)}.flowmap .nd{fill:var(--brand)}.flowmap .tr{font-size:11px;fill:var(--muted)}.flowmap .t{font-weight:600}.flowmap .s{font-size:11px;fill:var(--muted)}.flowmap .new .t{fill:var(--brand)}.flowmap .run .t{fill:var(--blue)}.flowmap .dry text,.flowmap .unk text{fill:var(--muted)}.dot.new{background:var(--brand)}.dot.run{background:var(--blue)}.dot.known{background:var(--m200)}.dot.dry,.dot.unk{background:var(--faint)}.vschart svg{display:block}.vschart text{font-size:11px;fill:var(--muted)}.vschart line.g{stroke:var(--line);stroke-width:1}.vschart line.z{stroke:var(--muted);stroke-width:1}.kv>div+div{box-shadow:inset .5px 0 0 var(--line)}
-.kv span{font-size:14px;color:var(--muted)}.kv b.down{color:var(--bad-ink)}.qv{font-size:15px;color:var(--ink2);font-weight:600}.kv b{font-size:clamp(14px,3.9vw,17px);font-weight:600;letter-spacing:-.03em;white-space:nowrap}.kv>div{min-width:0;padding:0 2px}
+.kv span{font-size:14px;color:var(--muted)}.kv b.down{color:var(--bad-ink)}.qv{font-size:15px;color:var(--ink2);font-weight:600}.kv b{font-size:clamp(14px,3.9vw,17px);font-weight:600;letter-spacing:-.03em;white-space:nowrap}.kv>div{min-width:0;padding:0 2px}.kv small{font-size:13px;color:var(--muted);white-space:nowrap}
 .mm{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:var(--r-card);padding:14px 16px 6px;display:grid;grid-template-columns:minmax(0,1fr)}
-.mm>.t13{color:var(--muted);font-size:14px}
+.mm>.t13{color:var(--muted);font-size:14px}.mm>.fb{border-top:.5px solid var(--line);margin-top:12px;padding:12px 0 10px}
 .cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0}.cmd+.cmd{border-top:.5px solid var(--line)}
 .cmd span{font-size:15px;color:var(--ink2);line-height:1.35;min-width:0}.cmd>span .ck,.cmd>span small .ck{white-space:normal}.cmd b{font-size:19px;font-weight:700;white-space:nowrap;text-align:right}
 .cmd b.ok{color:var(--ok-ink)}.cmd b.meh{color:var(--ink)}.cmd b.bad{color:var(--bad-ink)}.cmd b.info{color:var(--blue)}
@@ -235,7 +235,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .rule{font-size:15px;background:var(--soft);border-radius:10px;padding:10px 12px;line-height:1.6}.rule b{font-weight:700;color:var(--muted)}
 .empty{font-size:15px;color:var(--muted);background:var(--soft);border-radius:14px;padding:14px;line-height:1.6}
 .fb{display:grid;gap:8px}.res{display:grid;gap:10px;margin-top:12px}
-.fb .sec{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:15px;line-height:1.6}.fb .sec span:first-child{font-size:14px;font-weight:500;color:var(--muted);padding-top:2px}
+.fb .sec{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:15px;line-height:1.6}.fb .sec span:first-child{font-size:14px;font-weight:500;color:var(--muted);padding-top:2px}.fb .sec>span+span{white-space:pre-line}
 .chain{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}.chain li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}.chain .d{font-size:14px;color:var(--muted)}
 .intro ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:i;display:grid;gap:10px}
 .intro li{counter-increment:i;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:baseline;font-size:15px}
@@ -1772,7 +1772,7 @@ async function flowCard(){const F=await loadFlows();if(!F||!F.flows)return null;
 async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub',text:'불러오는 중…'}));const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}))}
 const spClose=(q,d)=>{let i=q.T.length-1;while(i>0&&new Date(q.T[i]*1000).toISOString().slice(0,10)>d)i--;return q.bars[i][3]},spRet=(q,d0,d1)=>spClose(q,d1)/spClose(q,d0)-1;
 async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
-  const T='미너비니와 겨루기';
+  const T='겨루기';
   if(!E){const my=myTotal(R);if(!(my>0))return grp(T,null,null,[el('div',{class:'card sub',text:'내 주식 탭 평가금액 카드에 현금을 넣으면, 그 총자산으로 미너비니 계좌를 시작할 수 있어요.'})]);
     const b=el('button',{class:'btn',type:'button',text:`지금 총자산 ${won(my)}으로 시작하기`,onclick:async()=>{b.disabled=true;b.textContent='시작하는 중…';const E2=engStart(R);try{await flowIndex()}catch(e){}await engStep(E2,D);E2.hist.push([D.asof,await engValue(E2),myTotal(R),today()]);saveEng(E2);todayTab()}});
     return grp(T,null,'같은 돈을 미너비니 규칙대로 매일 운용하면 어떻게 되는지 옆에 두고 겨뤄요',[el('div',{class:'card',cx:'st8'},[el('p',{class:'t15',cx:'m0',text:'오늘 내 총자산과 내 종목 그대로에서 출발해요. 그 뒤로 미너비니 계좌는 앱이 매일 말하는 대로만 사고팔아요. 나는 내 판단대로 하고, 수익률로 겨뤄요.'}),b])])}
@@ -1785,21 +1785,24 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   let cW=0;if(C){cW=clWait(C,D,J);if(!cW){try{await engStep(C,D,clPick)}catch(e){console.error(e)}}cv=await engValue(C);if(C.asof){if(!C.hist.length||C.hist.at(-1)[0]!==C.asof)C.hist.push([C.asof,cv,today()]);else C.hist[C.hist.length-1][1]=cv}
     if(C.hist.length&&C.start.e==null){const d0=C.hist[0][0],hb=E.hist.find(x=>x[0]===d0);C.start.e=await valAt(E,d0);C.start.m=hb?hb[2]:mv}saveCl(C)}
   const e0=E.start.my||h[0][1],m0=E.start.my||h[0][2],er=ev/e0-1,mr=mv/m0-1,dp=(mr-er)*100;let sr=null,sc=null;try{const SQ=await quote('SPY');sr=spRet(SQ,h[0][0],E.asof);if(C&&C.hist.length)sc=spRet(SQ,C.hist[0][0],E.asof)}catch(e){}
-  const kv=el('div',{class:'kv'},[['미너비니',pct(er),er],['나',pct(mr),mr],sr!=null?['S&P500',pct(sr),sr]:['차이',`${dp>=0?'+':''}${dp.toFixed(1)}%p`],C?['Claude',pct(cv/clBase(C,cv)-1),cv/clBase(C,cv)-1]:['겨룬 날',`${h.length}일`]].map(([k,v,c])=>el('div',{},[el('span',{text:k}),el('b',{class:c!=null?(c>=0?'pos':'neg'):'',text:v})])));
-  const fxx=fxNow(),last=E.tl.at(-1);
-  const rows=[el('div',{class:'cmd'},[el('span',{},[tx('미너비니 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(e0)}`})]),el('b',{text:won(ev)})]),
-    el('div',{class:'cmd'},[el('span',{},[tx('내 금액'),el('small',{text:`${md(E.start.d)} 시작 ${won(m0)}`})]),el('b',{text:won(mv)})])];
-  const cP=C?clParts(C,cv,J,E,ev,mv,won,cW,sc):null;if(cP)rows.push(cP.row);
-  const today_=last||cP&&cP.sec?el('div',{class:'dlist'},[last?el('div',{class:'dsec'},[el('b',{text:`${md(last[2]||last[0])} 미너비니가 한 것 (${md(last[0])} 종가 기준)`}),...last[1].slice(0,6).map(t=>el('p',{class:'t15',text:'· '+t.replace(/엔진/g,'미너비니')})),last[1].length>6?el('p',{class:'sub',text:`외 ${last[1].length-6}개 · 매일 일지에서 다 봐요`}):null]):null,cP?cP.sec:null]):null;
+  // 같은 날로 견주기: Claude 계좌가 있으면 Claude가 시작한 날을 0으로 놓고 넷을 견준다 (11/30부터 긴 기록은 일지에). 칸마다 지금 금액
+  const cb=!!(C&&C.hist.length&&C.start.e!=null),c0=C?clBase(C,cv):null,bE=cb?C.start.e:e0,bM=cb?(C.start.m||m0):m0,bS=cb?sc:sr,d0=cb?C.hist[0][0]:E.start.d,amt=v=>won(v).replace(/원$/,'');
+  const tile=(k,r,sm,t)=>el('div',{},[el('span',{text:k}),el('b',{class:r!=null?(r>=0?'pos':'neg'):'',text:t??(r!=null?pct(r):'-')}),sm?el('small',{text:sm}):null]);
+  const kv=el('div',{class:'kv'},[tile('미너비니',ev/bE-1,amt(ev)),tile('나',mv/bM-1,amt(mv)),tile('S&P500',bS,'지수'),C?tile('Claude',cv/c0-1,amt(cv)):tile('겨룬 날',null,null,h.length+'일')]);
+  // 오늘 한 일: 미너비니와 Claude를 이름표 칸 두 줄로 (긴 건 3개까지, 나머지는 일지)
+  const fxx=fxNow(),last=E.tl.at(-1),lastC=C&&C.tl.at(-1),lines=a=>a.slice(0,3).join('\n')+(a.length>3?`\n외 ${a.length-3}개 · 일지에서 다 봐요`:'');
+  const doE=last?lines(last[1].map(t=>t.replace(/엔진/g,'미너비니'))):null,doC=C?(cW?`새 신호 ${cW}개를 판단하는 중이에요. 밤 11:30 전에 판단이 오면 그때 사요`:lastC?lines(lastC[1]):null):null,ref=last||lastC;
+  const todo=doE||doC?el('div',{class:'fb'},[el('p',{class:'sub',cx:'m0',text:`${md(ref?(ref[2]||ref[0]):today())} 한 일 · ${md(ref?ref[0]:E.asof)} 종가 기준`}),
+    doE?el('div',{class:'sec'},[el('span',{text:'미너비니'}),el('span',{text:doE})]):null,doC?el('div',{class:'sec'},[el('span',{text:'Claude'}),el('span',{text:doC})]):null]):null;
   const posOf=(A,av)=>A.pos.slice().sort((a,b)=>((b.last||b.cost)/b.cost)-((a.last||a.cost)/a.cost)).map(p=>{const px=p.last||p.cost,kx=isKR(p.s)?1:fxx,v=p.qty*px*kx,g=px/p.cost-1,pnl=p.qty*(px-p.cost)*kx,ev=av;return el('div',{class:'cmd'},[el('span',{},[tx((isKR(p.s)&&p.nm)||nmBig(p.s)),el('small',{text:`수익 ${pnl>=0?'+':''}${won(pnl)} · ${p.qty}주 · 비중 ${ev>0?(v/ev*100).toFixed(0)+'%':'-'}`}),el('small',{text:`산 값 ${mnyOf(p,p.cost)} → 지금 ${mnyOf(p,px)}`}),el('small',{text:`손절 ${p.stop?mnyOf(p,p.stop):'없음'}`})]),el('b',{class:g>0?'pos':g<0?'neg':'',text:pct(g)})])}),posL=posOf(E,ev);
   const cashP=ev>0?((E.cash-(E.loan||0))/ev*100).toFixed(0)+'%':'';
   const det=el('details',{class:'addbox more'},[el('summary',{text:`미너비니가 들고 있는 것 ${E.pos.length}종목 · 현금 ${cashP}`}),el('div',{class:'mm',cx:'mt8'},posL.length?posL:[el('div',{class:'sub',text:'종목 없음 · 전부 현금'})]),
     E.tl.length?el('div',{class:'dlist',cx:'mt8'},E.tl.slice(-8).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',text:'· '+t}))]))):null,
     el('button',{type:'button',class:'linkbtn',text:'처음부터 다시 시작 (돈을 넣거나 뺐을 때)',onclick:e=>{const t=e.currentTarget;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='한 번 더 누르면 미너비니 계좌를 지우고 다시 시작해요';return}localStorage.removeItem(ENK);syncPush();todayTab()}})]);
   const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'매일 일지 보기':'매일 일지 · 오늘 한 줄 쓰기'),onclick:()=>journal()});
-  const cD=cP?clDets(C,cv,J,posOf):[];let PXs=null;try{PXs=await loadFlowPx()}catch(e){}
+  const cD=C?clDets(C,cv,J,posOf):[];let PXs=null;try{PXs=await loadFlowPx()}catch(e){}
   const sigW=el('div'),drawSig=()=>{const op=!!(sigW.firstChild&&sigW.firstChild.open),b=sigBox(E,C,J,PXs,drawSig);if(b&&op)b.open=true;sigW.replaceChildren(...(b?[b]:[]))};drawSig();
-  return grp(T,null,`${md(E.start.d)}부터 ${h.length}일째 · 같은 돈을 미너비니 규칙대로 매일 운용${C?' · Claude는 '+md(C.start.d)+'부터':''}`,[el('div',{class:'mm'},[kv,...rows]),today_,jb,det,...cD,sigW])}
+  return grp(T,null,cb?`${md(d0)}부터 같은 날로 견줘요 · 긴 기록은 일지에`:`${md(E.start.d)}부터 ${h.length}일째 · 같은 돈을 미너비니 규칙대로 매일 운용`,[el('div',{class:'mm'},[kv,todo]),det,...cD,sigW,jb])}
 // ===== 신호마다 누가 골랐나: 같은 그물(SEPA 신호)에서 모델 · Claude · 나의 선택과 그 뒤 결과. 오늘 신호는 내가 먼저 고르기 전엔 Claude 답을 가린다 =====
 const PKK='tt-pick',loadPick=()=>{try{return JSON.parse(localStorage.getItem(PKK)||'{}')}catch(e){return{}}},savePick=p=>{try{localStorage.setItem(PKK,JSON.stringify(p))}catch(e){}syncPush()};
 function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.s<b.s?-1:1).slice(0,40);if(!H.length)return null;
@@ -1821,11 +1824,6 @@ const clBase=(C,cv)=>C.start.base||C.start.c0||(C.hist[0]||[])[1]||cv;
 // 그날 종가로 계좌 값 (같은 날 견주기 기준값)
 async function valAt(A,d){const fx=fxNow();let v=A.cash-(A.loan||0);for(const p of A.pos){let px=p.last||p.cost;try{const q=await quote(p.s);let i=-1;for(let k=0;k<q.T.length;k++)if(new Date(q.T[k]*1000).toISOString().slice(0,10)<=d)i=k;if(i>=0)px=q.bars[i][3]}catch(e){}v+=p.qty*px*(isKR(p.s)?1:fx)}return v}
 // Claude: 미너비니·나와 같은 틀 — 금액 줄(같은 날부터 견주기는 작은 글씨로), 한 것, 들고 있는 것, 판단(왜·틀렸다면)
-function clParts(C,cv,J,E,ev,mv,won,cW,sc){const c0=clBase(C,cv),b=(C.hist.length&&E.hist.find(x=>x[0]>=C.hist[0][0]))||E.hist.at(-1),e0=C.start.e||b[1],m0=C.start.m||b[2],last=C.tl.at(-1);
-  const row=el('div',{class:'cmd'},[el('span',{},[tx('Claude 금액'),el('small',{text:`${md(C.start.d)} 시작 ${won(c0)}`}),el('small',{text:`같은 날부터 · Claude ${pct(cv/c0-1)} · 미너비니 ${pct(ev/e0-1)} · 나 ${pct(mv/m0-1)}${sc!=null?' · S&P500 '+pct(sc):''}`})]),el('b',{text:won(cv)})]);
-  const sec=cW?el('div',{class:'dsec'},[el('b',{text:'Claude가 오늘 신호를 판단하는 중'}),el('p',{class:'t15',text:`· 새 신호 ${cW}개를 아직 판단 안 했어요. 미국 장이 열리기 전(밤 11:30)까지 판단이 올라오면 그때 사요`})])
-    :last?el('div',{class:'dsec'},[el('b',{text:`${md(last[2]||last[0])} Claude가 한 것 (${md(last[0])} 종가 기준)`}),...last[1].slice(0,6).map(t=>el('p',{class:'t15',text:'· '+t}))]):null;
-  return{row,sec}}
 function clDets(C,cv,J,posOf){const cf={'높음':0,'중간':1,'낮음':2},yes=Object.entries(J&&J.yes||{}).sort((a,b)=>a[1].t<b[1].t?1:a[1].t>b[1].t?-1:(cf[a[1].conf]??3)-(cf[b[1].conf]??3)),no=Object.entries(J&&J.no||{});
   const hold=el('details',{class:'addbox more'},[el('summary',{text:`Claude가 들고 있는 것 ${C.pos.length}종목 · 현금 ${cv>0?Math.round(C.cash/cv*100)+'%':''}`}),el('div',{class:'mm',cx:'mt8'},C.pos.length?posOf(C,cv):[el('div',{class:'sub',text:'종목 없음 · 전부 현금'})]),
     C.tl.length?el('div',{class:'dlist',cx:'mt8'},C.tl.slice(-8).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',text:'· '+t}))]))):null]);
