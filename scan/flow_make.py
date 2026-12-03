@@ -141,7 +141,9 @@ def cos_names(lst, good, want):
         if not isinstance(c, dict): continue
         s = clip(c.get('s'), 12).upper(); nm = clip(c.get('nm'), 30)
         if not nm: continue
+        same = next((k for k, v in TK.items() if v.get('s') == s), None) if s else None   # 같은 종목이 이미 다른 이름으로 있으면 그 이름을 씀(이름 겹침 방지)
         if nm in TK: out.append(nm)
+        elif same: out.append(same)
         elif s in good and s in want: TK[nm] = {'s': s, 'm': want[s]}; out.append(nm)
     return out
 known = lambda: {v['s'] for v in TK.values()}
@@ -298,8 +300,8 @@ if (F.get('ins_d') != TODAY or os.environ.get('FLOW_FORCE_INS') == '1') and (TOK
             cs = []
             for c in (x.get('cos') or [])[:6]:
                 nm = cos_names([c], good, want)
-                if nm: cs.append(dict(nm=nm[0], why=clip(c.get('why'), 100)))
-            A['ins'].append(dict(id=f"{TODAY}-{i}", d=TODAY, kind=x.get('kind') if x.get('kind') in KINDS else '사슬', t=clip(x.get('t'), 40), body=clip(x.get('body'), 340),
+                if nm: cs.append(dict(nm=nm[0], why=clip(c.get('why'), 120)))
+            A['ins'].append(dict(id=f"{TODAY}-{i}", d=TODAY, kind=x.get('kind') if x.get('kind') in KINDS else '사슬', t=clip(x.get('t'), 40), body=clip(x.get('body'), 420),
                                  cos=cs, fl=[f for f in (x.get('fl') or []) if f in fids][:4], src=[clip(s, 30) for s in (x.get('src') or [])][:6], wrong=clip(x.get('wrong'), 120)))
         if not A['ins']: A['ins_d'] = TODAY   # 오늘은 볼 게 없었음 — 다시 묻지 않게
         sm2 = clip(R2.get('sum'), 160)
