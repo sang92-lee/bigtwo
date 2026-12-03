@@ -215,7 +215,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .pen{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;align-items:center}.pen+.pen{border-top:.5px solid var(--line)}
 .pen b{font-size:16px;font-weight:600;line-height:1.3}.pen small{grid-column:1/3;font-size:15px;color:var(--muted)}.pen em{font-style:normal;font-size:16px;font-weight:600;text-align:right;white-space:nowrap}
 .pacct{font-size:15px;color:var(--muted);font-weight:600;padding:10px 0 0}.rotrow{cursor:default}.rotrow .cmd{grid-column:1/3;display:flex;justify-content:space-between;width:100%;gap:12px;font-size:15px}
-.micard{display:grid;gap:10px}.mitop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.minum b{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.02em}.minum span{font-size:15px;color:var(--muted)}.miside{display:grid;justify-items:end;gap:2px}.miside b{font-size:22px;font-weight:700}.mich svg{display:block;width:100%;height:120px;border-radius:8px}.grp>.pacct{padding:6px 16px 0}
+.micard{display:grid;gap:10px}.mihero{display:grid;gap:2px}.mihero .lab{font-size:15px;font-weight:500;color:var(--muted)}.mihero b{font-size:40px;font-weight:700;line-height:1.15;letter-spacing:-.02em}.mihero .dl{font-size:17px;font-weight:600}.mihero .sub{margin-top:2px}.mitop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.minum b{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.02em}.minum span{font-size:15px;color:var(--muted)}.miside{display:grid;justify-items:end;gap:2px}.miside b{font-size:22px;font-weight:700}.mich svg{display:block;width:100%;height:120px;border-radius:8px}.grp>.pacct{padding:6px 16px 0}
 .finds{display:grid;background:var(--soft);border-radius:10px;overflow:hidden}.finds:empty{display:none}
 .finds button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;border:0;background:none;padding:11px 14px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer}
 .finds button+button{border-top:.5px solid var(--line)}.finds b{font-size:15px;font-weight:600}.finds span{font-size:15px;color:var(--muted)}
@@ -1540,29 +1540,35 @@ function reviewSection(){const R=loadRev();if(!R.length)return null;
       el('div',{class:'rowd'},[note,el('p',{class:'sub',cx:'m0',text:`${r.moved.slice(5).replace('-','/')}에 옮김${r.px?` · 그때 ${$m(r.px)} (${pct(g0)})`:''}`}),back])]);
     box.append(d);quote(r.s).then(q=>{now.textContent='지금 '+pct(q.price/r.cost-1);now.className='chip '+(q.price>=r.cost?'ok':'bad')}).catch(()=>{})});
   return grp('복기 노트',R.length,'미너비니 방식 전에 산 종목이에요. 판단에서 빠지고 기록만 남아요.',[box])}
-// 실전 성적표: 한 달 실전을 v3 백테스트(승률 51%, 이기면 +26%, 지면 -7%, 1회 +10%. 2R 절반 매도도 한 번으로 셈)와 나란히
-function realCard(PF){const C=loadClosed(),fx=FXV||1350,usd=x=>/\.K[SQ]$/.test(x.s)||x.cur==='KRW'?1/fx:1;
+// 실전 성적표: 한 달 실전을 v3 백테스트(승률 51%, 이기면 +26%, 지면 -7%, 1회 +10%. 2R 절반 매도도 한 번으로 셈)와 나란히.
+// 맨 위 금액·수익률은 겨루기 '나'와 같은 숫자: 겨루기를 시작한 날(11/30) 총자산에서 지금까지, 원으로. 다 판 매매·승률도 그날부터.
+// (2026-12-03 해기 화면: 전에는 산 값에서의 손익 +20.4%를 '시작 (11/30)' 옆에 써서 겨루기 '나 +6.1%'와 달랐고, 다 판 매매는 11/29부터라 시작일도 둘이었음)
+// 겨루기가 없으면 예전처럼 시작 금액($)에서
+function realCard(PF){const fx=fxNow(),b=loadBal(),E=loadEng(),kf=x=>/\.K[SQ]$/.test(x.s)||x.cur==='KRW'?1:fx;
+  let ST={};try{ST=JSON.parse(localStorage.getItem('tt-start')||'{}')}catch(e){}
+  const m0=E&&E.start&&E.start.my,sd=(m0?E.start.d:ST.d)||null,C=loadClosed().filter(c=>!sd||(c.end||'')>=sd);
   const W=C.filter(c=>c.ret>0),Ls=C.filter(c=>c.ret<=0),avg=a=>a.length?a.reduce((x,c)=>x+c.ret,0)/a.length:null;
-  const win=C.length?W.length/C.length:null,aw=avg(W),al=avg(Ls),ex=C.length?C.reduce((x,c)=>x+c.ret,0)/C.length:null;
-  const real=C.reduce((x,c)=>x+(c.pnl||0)*usd(c),0),open=(PF||[]).filter(x=>x.qty>0).reduce((x,h)=>x+(h.px-h.cost)*h.qty*usd(h),0);
-  const kept=C.filter(c=>c.ret<=0),keptOk=kept.filter(c=>c.ret>-0.105).length;
-  const start=(()=>{const d=[...C.map(c=>c.start),...loadMine().map(h=>(h.trades&&h.trades[0]&&h.trades[0][0])||h.date)].filter(Boolean).sort()[0];return d?d.slice(5).replace('-','/'):null})();
-  const A=loadAcct(),tot=real+open;let ST={};try{ST=JSON.parse(localStorage.getItem('tt-start')||'{}')}catch(e){}
-  if(!ST.eq&&A.eq){ST={eq:Math.round(A.eq-tot),d:today()};try{localStorage.setItem('tt-start',JSON.stringify(ST))}catch(e){}}
-  const base=ST.eq||0,fin=base+tot;
-  const row=(k,me,bt,good)=>el('div',{class:'cmd'},[el('span',{},[tx(k),el('small',{text:'백테스트 '+bt})]),el('b',{class:me==null?'':good?'ok':'bad',text:me==null?'–':me})]);
-  const usd$=v=>(v>=0?'+$':'-$')+Math.round(Math.abs(v)).toLocaleString();
-  const stIn=el('input',{type:'number',step:'100',class:'field','aria-label':'시작 금액 달러',value:base?String(base):''});stIn.addEventListener('change',()=>{const v=+stIn.value;if(v>0){try{localStorage.setItem('tt-start',JSON.stringify({eq:v,d:ST.d||today()}))}catch(e){}mine($('view'))}});
-  const top=el('div',{class:'mitop'},[el('div',{},[el('span',{class:'lab',text:'지금 금액 (최종)'}),el('div',{class:'minum'},[el('b',{class:sgnc(base?fin/base-1:0),text:'$'+Math.round(fin).toLocaleString()}),base?el('span',{text:' '+pct(tot/base)}):null]),el('span',{class:'sub'},ck(`시작 $${Math.round(base).toLocaleString()}${ST.d?' ('+ST.d.slice(5).replace('-','/')+')':''} · 손익 ${usd$(tot)}`))]),
-    el('div',{class:'miside'},[el('span',{class:'lab',text:'다 판 매매'}),el('b',{text:C.length+'번'}),el('span',{class:'sub',text:start?start+'부터':''})])]);
-  const stBox=el('details',{class:'addbox more'},[el('summary',{text:'시작 금액 바꾸기'}),stIn]);
-  return grp('실전 성적표',null,C.length?null:'아직 다 판 매매가 없어요. 팔면 매도로 기록해야 여기에 쌓여요.',[el('div',{class:'card micard'},[top,el('div',{class:'mm'},[
+  const win=C.length?W.length/C.length:null,aw=avg(W),al=avg(Ls),ex=C.length?C.reduce((x,c)=>x+c.ret,0)/C.length:null,keptOk=Ls.filter(c=>c.ret>-0.105).length;
+  const H=(PF||[]).filter(x=>x.qty>0),real=C.reduce((x,c)=>x+(c.pnl||0)*kf(c),0),open=H.reduce((x,h)=>x+(h.px-h.cost)*h.qty*kf(h),0);   // 원
+  const man=v=>{const m=Math.round(Math.abs(v)/1e4),e=Math.floor(m/1e4),r=m%1e4;return e?`${e}억${r?' '+r.toLocaleString()+'만':''}원`:m?m.toLocaleString()+'만원':Math.round(Math.abs(v)).toLocaleString()+'원'};
+  const usd=v=>'$'+Math.round(Math.abs(v)).toLocaleString(),mo=v=>m0?man(v):usd(v/fx),sg=v=>Math.abs(v)<(m0?5e3:fx/2)?mo(0):(v<0?'-':'+')+mo(v);
+  let big,dl='',dc='',sub,note='',stBox=null;
+  if(m0){const now=H.reduce((a,h)=>a+h.qty*h.px*kf(h),0)+(b.cash||0)-(b.loan||0),r=now/m0-1,miss=loadMine().filter(h=>+h.qty>0).length>H.length;
+    big=man(now);dl=`${pct(r)} · ${sg(now-m0)}`;dc=sgnc(r);sub=`${md(sd)} ${man(m0)}에서 · 겨루기 '나'와 같은 숫자예요`;note=miss?'값을 못 불러온 종목이 있어 금액이 모자랄 수 있어요':''}
+  else{const A=loadAcct(),tot=real+open;if(!ST.eq&&A.eq){ST={eq:Math.round(A.eq-tot/fx),d:today()};try{localStorage.setItem('tt-start',JSON.stringify(ST))}catch(e){}}
+    const base=ST.eq||0;big=usd(base+tot/fx);if(base){dl=`${pct(tot/fx/base)} · ${sg(tot)}`;dc=sgnc(tot/fx/base)}sub=`시작 ${usd(base)}${ST.d?' ('+md(ST.d)+')':''}`;
+    const stIn=el('input',{type:'number',step:'100',class:'field','aria-label':'시작 금액 달러',value:base?String(base):''});stIn.addEventListener('change',()=>{const v=+stIn.value;if(v>0){try{localStorage.setItem('tt-start',JSON.stringify({eq:v,d:ST.d||today()}))}catch(e){}mine($('view'))}});
+    stBox=el('details',{class:'addbox more'},[el('summary',{text:'시작 금액 바꾸기'}),stIn])}
+  const row=(t,me,bt,good)=>el('div',{class:'cmd'},[el('span',{},[tx(t),el('small',{text:'백테스트 '+bt})]),el('b',{class:me==null?'':good?'ok':'bad',text:me==null?'–':me})]);
+  const top=el('div',{class:'mihero'},[el('span',{class:'lab',text:'지금 금액 (최종)'}),el('b',{text:big}),dl?el('span',{class:'dl '+dc,text:dl}):null,el('span',{class:'sub'},ck(sub)),note?el('span',{class:'sub',text:note}):null]);
+  return grp('실전 성적표',null,C.length?null:`${sd?md(sd)+'부터 ':''}다 판 매매가 아직 없어요. 팔면 매도로 기록해야 여기에 쌓여요.`,[el('div',{class:'card micard'},[top,el('div',{class:'mm'},[
+    el('div',{class:'cmd'},[el('span',{},[tx('다 판 매매'),el('small',{text:sd?md(sd)+'부터':'처음부터'})]),el('b',{text:C.length+'번'})]),
     row('승률',win==null?null:pct(win).replace('+',''),'51%',win!=null&&win>=0.45),
     row('이긴 거래 평균',aw==null?null:pct(aw),'+26%',aw!=null&&aw>=0.15),
     row('진 거래 평균',al==null?null:pct(al),'-7%',al!=null&&al>=-0.08),
     row('1회 평균',ex==null?null:pct(ex),'+10%',ex!=null&&ex>0),
-    row('손절 지킴 (손실 -10% 안)',kept.length?`${keptOk}/${kept.length}`:null,'전부',kept.length&&keptOk===kept.length),
-    el('div',{class:'cmd'},[el('span',{},[tx('실현 손익'),el('small',{text:'평가 손익 '+usd$(open)})]),el('b',{class:sgnc(real),text:usd$(real)})])]),stBox])])}
+    row('손절 지킴 (손실 -10% 안)',Ls.length?`${keptOk}/${Ls.length}`:null,'전부',Ls.length&&keptOk===Ls.length),
+    el('div',{class:'cmd'},[el('span',{},[tx('실현 손익'),el('small',{text:'평가 손익 '+sg(open)+' · 산 값에서'})]),el('b',{class:sgnc(real),text:sg(real)})])]),stBox])])}
 // 지난 매매: 결과 요약 + 종목별 타임라인 (자동 복기)
 function closedSection(){const C=loadClosed();if(!C.length)return null;
   const W=C.filter(c=>c.ret>0),Ls=C.filter(c=>c.ret<=0),avg=a=>a.length?a.reduce((x,c)=>x+c.ret,0)/a.length:0;
