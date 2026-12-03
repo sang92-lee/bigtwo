@@ -12,7 +12,7 @@
   /* 글자 */
   --ink:#2b1d14; --ink2:#5b4536; --muted:#85695a; --faint:#d8c6b8;
   /* 시스템 색 */
-  --green:#34c759; --red:#ff3b30; --blue:#007aff; --orange:#ff9500; --yellow:#ffcc00; --purple:#af52de; --teal:#30b0c7; --pink:#ff2d55; --indigo:#5856d6;
+  --green:#34c759; --red:#ff3b30; --blue:#007aff; --orange:#ff9500; --yellow:#ffcc00; --purple:#845ef7; --teal:#0ca678; --pink:#e64980; --indigo:#5c7cfa;
   --brand:#f0501a; --brand-ink:#fff; --brand-soft:rgba(255,110,60,.14); --brand-text:#c2410c; /* 밝은 바탕 위 작은 주황 글자 (대비 4.5:1 넘게) */
   /* 뜻 색 (좋음·주의·나쁨·정보) */
   --up:var(--green); --down:var(--red);
@@ -110,7 +110,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tg{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 9px 3px 4px}.tg .mk{width:16px;height:16px;font-size:10px;margin:0}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
 .prog{font-size:14px;color:var(--ink);background:var(--track);border-radius:99px;padding:4px 10px;white-space:nowrap}.prog:empty{display:none}.prog b{font-size:14px}
-.pbar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}.pbar i{display:block;height:100%;background:var(--brand);transition:width .3s}
+.pbar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}.pbar i{display:block;height:100%;background:var(--flame);transition:width .3s}
 .ptr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;z-index:900;transform:translate(-50%,-60px);padding:8px 14px;border-radius:999px;background:var(--card,#fff);box-shadow:0 2px 12px rgba(0,0,0,.14);font-size:13px;font-weight:600;color:var(--sub,#8a8a8e);pointer-events:none;transition:transform .2s ease}.ptr.go{color:var(--brand-text)}@media(prefers-reduced-motion:reduce){.ptr{transition:none}}
 .splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;background:var(--flame);color:#fff;text-align:center;transition:opacity .45s ease}.splash.out{opacity:0;pointer-events:none}.splash .smark{width:72px;height:72px;margin-bottom:2px;filter:drop-shadow(0 8px 18px rgba(120,30,10,.22))}.splash b{font-size:34px;font-weight:700;letter-spacing:-.02em}.splash span{font-size:17px;line-height:1.5;opacity:.92;max-width:20em;word-break:keep-all}.splash small{font-size:15px;font-weight:600;margin-top:18px}@media(prefers-reduced-motion:reduce){.splash{transition:none}}
 .loading{display:flex;align-items:center;gap:8px}.loading::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--track);border-top-color:var(--brand);animation:spin .8s linear infinite}
@@ -176,7 +176,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .hcard .hh svg{width:20px;height:20px;flex:none}
 .hcard .hh .when{margin-left:auto;font-size:15px;font-weight:400;color:var(--muted);display:flex;align-items:center;gap:6px}
 .hcard .hh .when::after{content:'';width:7px;height:7px;border-right:2px solid var(--faint);border-top:2px solid var(--faint);transform:rotate(45deg)}
-.hcard.hero{padding:18px 16px;cursor:default}.hcard.flame{background:var(--flame);color:#fff;box-shadow:var(--sh-hero);position:relative;overflow:hidden;isolation:isolate}.hcard.flame.t-ok{background:var(--flame-ok)}.hcard.flame.t-bad{background:var(--flame-bad);box-shadow:0 14px 30px rgba(112,72,232,.26)}.hcard.flame::after{content:'';position:absolute;right:-46px;top:-58px;width:184px;height:184px;border-radius:50%;background:rgba(255,255,255,.14);z-index:-1;pointer-events:none}.hcard.flame .hh,.hcard.flame .hv b{color:#fff}.hcard.flame .hh .when,.hcard.flame .hn,.hcard.flame .hv span{color:rgba(255,255,255,.86)}.hcard.flame .hh .when::after{border-color:rgba(255,255,255,.7)}.hcard.flame .fb .sec span:first-child{color:rgba(255,255,255,.72)}.hcard.flame .fb .sec>span+span{color:#fff}.hcard.flame .more>summary{color:#fff}.hcard.flame .more>summary::after{border-color:#fff}.hcard.flame .ilist{background:rgba(255,255,255,.14);border-radius:14px}.hcard.flame .ili,.hcard.flame .ili *{color:#fff}.hcard.hero .hh .when::after{display:none}.hcard.hero .btn{margin-top:4px}.hcard.hero .fbar{margin-top:2px}
+.hcard.hero{padding:18px 16px;cursor:default}.hcard.flame{background:var(--flame);color:#fff;box-shadow:var(--sh-hero);position:relative;overflow:hidden;isolation:isolate}.hcard.flame.t-ok{background:var(--flame-ok)}.hcard.flame.t-bad{background:var(--flame-bad);box-shadow:0 14px 30px rgba(112,72,232,.26)}.hcard.flame::after{content:'';position:absolute;right:-46px;top:-58px;width:184px;height:184px;border-radius:50%;background:rgba(255,255,255,.14);z-index:-1;pointer-events:none}.hcard.flame .hh,.hcard.flame .hv b{color:#fff}.hcard.flame .hh .when,.hcard.flame .hn,.hcard.flame .hv span{color:rgba(255,255,255,.86)}.hcard.flame .hh .when::after{border-color:rgba(255,255,255,.7)}.hcard.flame .fb .sec span:first-child{color:rgba(255,255,255,.72)}.hcard.flame .fb .sec>span+span{color:#fff}.hcard.flame .btn{background:#fff;color:var(--brand-text);box-shadow:0 6px 16px rgba(120,30,10,.18)}.hcard.flame .more>summary{color:#fff}.hcard.flame .more>summary::after{border-color:#fff}.hcard.flame .ilist{background:rgba(255,255,255,.14);border-radius:14px}.hcard.flame .ili,.hcard.flame .ili *{color:#fff}.hcard.hero .hh .when::after{display:none}.hcard.hero .btn{margin-top:4px}.hcard.hero .fbar{margin-top:2px}
 .hcard .hv{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
 .hcard .hv b{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .hcard .hv span{font-size:17px;font-weight:600;color:var(--muted)}
@@ -569,10 +569,10 @@ function home(){navRoot();
   const PRIN=['사기 전에 "틀리면 얼마 잃지?"부터 묻는다.','결과가 아니라 규칙을 지켰는지로 나를 평가한다.','작은 손실은 수업료, 큰 손실은 재앙이다.','싼 주식이 아니라 강한 주식을 산다.','조건이 하나라도 안 맞으면 기다린다. 기다리는 것도 매매다.','맞을 때 키우고, 틀릴 때는 키우지 않는다.','번 돈을 다시 잃지 않게 손절선을 따라 올린다.','연달아 틀리면 덜 사고 쉰다. 내 결과가 시장을 알려준다.','예측하지 않고 대응한다. 가격과 거래량이 말해줄 때 움직인다.','매매가 끝나면 기록하고, 왜 그랬는지 돌아본다.'];
   const dn=Math.floor(Date.now()/864e5),rate=P.tot.n?Math.round(P.tot.ok/P.tot.n*100):null,trades=(P.trades.length+(P.replays||[]).length)%2?'실전 리플레이':'매매 한 판';
   const seen=k=>r[k]?'봤어요':'';
-  {const go=(t,d,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:t})]),el('span',{class:'mini',text:d})]),el('span',{class:'chev','aria-hidden':'true'})])]);
-   V.append(el('div',{class:'rows'},[go('미너비니 실제 매매 맞히기','2021년 대회에서 그가 실제로 산 종목 · 그가 산 날을 맞혀요',()=>{S={list:['real'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),go('실전 리플레이만 하기','실제 주가 250일을 하루씩 · 끝에 미너비니 정답지',()=>{S={list:['replay'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),go('매매 한 판만 하기','차트 한 장으로 사고 들고 파는 판단',()=>{S={list:['trade'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),go('연습','차트 읽기·판단 연습을 골라서 풀어요',prac),go('규칙','미너비니 규칙 53개 · 익힌 것 표시',lib),go('가상 계좌','조건이 맞을 때만 사는 연습',()=>{tab='paper';setTabs();paper($('view'))}),go('내 실력','판단이 느는지 · 승률 · 미너비니와 차이',mySkill),go('리플레이 기록',`실전 리플레이 ${(P.replays||[]).length}판 · 자주 틀리는 행동`,rplog),go('내 사용 기록','어떤 화면을 얼마나 쓰는지 · 이 기기에만 저장',usage)]))}
+  let HLIST=null;{const go=(t,d,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:t})]),el('span',{class:'mini',text:d})]),el('span',{class:'chev','aria-hidden':'true'})])]);
+   HLIST=(el('div',{class:'rows'},[go('미너비니 실제 매매 맞히기','2021년 대회에서 그가 실제로 산 종목 · 그가 산 날을 맞혀요',()=>{S={list:['real'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),go('실전 리플레이만 하기','실제 주가 250일을 하루씩 · 끝에 미너비니 정답지',()=>{S={list:['replay'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),go('매매 한 판만 하기','차트 한 장으로 사고 들고 파는 판단',()=>{S={list:['trade'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),go('연습','차트 읽기·판단 연습을 골라서 풀어요',prac),go('규칙','미너비니 규칙 53개 · 익힌 것 표시',lib),go('가상 계좌','조건이 맞을 때만 사는 연습',()=>{tab='paper';setTabs();paper($('view'))}),go('내 실력','판단이 느는지 · 승률 · 미너비니와 차이',mySkill),go('리플레이 기록',`실전 리플레이 ${(P.replays||[]).length}판 · 자주 틀리는 행동`,rplog),go('내 사용 기록','어떤 화면을 얼마나 쓰는지 · 이 기기에만 저장',usage)]))}
   V.append(el('h2',{class:'sechead',text:'오늘'}));
-  V.append(hcard({tag:'div',ic:'train',col:'var(--brand)',name:'수련',when:doneToday?'했어요':'10분',val:String(dueN+newN),unit:'문제',note:doneToday?'오늘 수련 끝이에요. 더 해도 돼요.':`복습 ${dueN} · 새로 ${newN} · 끝에 ${trades}`,
+  V.append(hcard({tag:'div',flame:1,ic:'train',col:'var(--brand)',name:'수련',when:doneToday?'했어요':'10분',val:String(dueN+newN),unit:'문제',note:doneToday?'오늘 수련 끝이에요. 더 해도 돼요.':`복습 ${dueN} · 새로 ${newN} · 끝에 ${trades}`,
     kids:[el('button',{class:'btn',type:'button',text:doneToday?'한 번 더 하기':'수련 시작하기',onclick:start})]}));
   {const st=lvStat(),L=st.L,m=P.lvMsg&&P.lvMsg[0]===today()?P.lvMsg:null,pr=L<5?Math.round(Math.min(1,st.n/30)*Math.min(1,(st.acc||0)/0.8)*100):100;
    V.append(hcard({tag:'div',ic:'check',col:'var(--purple)',name:'내 레벨',when:m?(m[1]==='up'?'오늘 올라갔어요':'오늘 내려갔어요'):'',val:'Lv'+L,unit:LVN[L],
@@ -585,7 +585,7 @@ function home(){navRoot();
   V.append(el('div',{class:'hpair'},[
     hcard({ic:'flame',col:'var(--pink)',name:'연속',val:String(streakNow()),unit:'일',go:prac}),
     hcard({ic:'trade',col:'var(--indigo)',name:'실전 매매',val:String(P.trades.length),unit:'판',go:prac})]));
-
+  if(HLIST)V.append(el('h2',{class:'sechead',text:'골라서 하기'}),HLIST);   // 오늘 상태가 맨 위, 연습 목록은 아래 (해기 "단련장엔 이게 상단")
 }
 function start(){S={list:buildSession(),i:0,ok:0,n:0,retry:new Set()};step()}
 function step(){navDeep();
