@@ -2367,14 +2367,14 @@ function findRow(y,have){const s=y.s,kr=/\.K[SQ]$/.test(s),code=s.replace(/\.K[S
 // 오늘: 앱을 열면 가장 먼저 보는 화면. 시장 상황 → 내 종목 할 일 → 오늘 사는 자리
 async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stale=()=>tab!=='today'||todayTab.rt!==RT;
   tab='today';setTabs();header();const V=$('view');V.replaceChildren();
-  const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view')),flame:1});V.append(mb);
+  const mb=mktCard();V.append(mb);
   const todo=el('div',{class:'rows'},[el('div',{class:'card sub loading',text:'불러오는 중…'})]),G1=grp('내 종목',null,null,[todo]);V.append(G1);
   const buy=el('div',{cx:'st8'});V.append(buy);
   const lrow=(t,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'more',text:t}),el('span')])]);
   let M=null;try{M=await loadMkt()}catch(e){}
   try{await flowIndex()}catch(e){}
   if(stale())return;
-  if(M){const v=MKV0=mktVerdict(M),b=mb.querySelector('.hv b'),sit=M.ag&&M.ag.mk&&M.ag.mk.sit,mi=M.ag&&M.ag.mi;b.textContent=v.big||v.word;mb.classList.add('t-'+v.tone);(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn'))}else mb.remove();
+  if(M){const v=MKV0=mktVerdict(M);mb.fill(v,1)}else mb.remove();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
   if(D){const nb=D.brk.length,nn=(D.near||[]).length;
     // 살 준비: 아직 피벗을 넘지 않았고(3% 안) 실적까지 통과한 종목. 미너비니처럼 전날 밤에 피벗과 손절을 정해 두는 목록
@@ -2475,8 +2475,8 @@ async function watch(V){wFind.f=document.activeElement?.closest?.('.srch')?1:0;i
   if(!MKV0)loadMkt().then(M=>{MKV0=mktVerdict(M)}).catch(()=>{});
   rtMark('watch');
   tab='watch';setTabs();header();const M=loadW();if(Date.now()-(watch.pt||0)>120e3){watch.pt=Date.now();syncPull().then(c=>{if(c&&tab==='watch')watch(V)})}V.replaceChildren();
-  {const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view')),flame:1});V.append(mb);
-   loadMkt().then(M=>{const v=mktVerdict(M),b=mb.querySelector('.hv b');b.textContent=v.big||v.word;mb.classList.add('t-'+v.tone);(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn'));if((modelPrune(M.ag).length||!watch.mk)&&tab==='watch'){watch.mk=1;watch(V)}watch.mk=1}).catch(()=>mb.remove())}
+  {const mb=mktCard();V.append(mb);
+   loadMkt().then(M=>{const v=mktVerdict(M);mb.fill(v,1);if((modelPrune(M.ag).length||!watch.mk)&&tab==='watch'){watch.mk=1;watch(V)}watch.mk=1}).catch(()=>mb.remove())}
   const f={s:el('input',{type:'text',placeholder:'종목 이름이나 티커 (예: 아리스타, ANET)','aria-label':'종목'}),pivot:el('input',{type:'number',step:'0.01',placeholder:'내가 본 피벗 $ (비우면 자동)','aria-label':'피벗'}),
     earn:el('input',{type:'date','aria-label':'다음 실적 발표일'}),why:el('input',{type:'text',placeholder:'왜 관심 있나 (예: 매출 3년 +30%, 템플릿 6/7)','aria-label':'메모'})};
   Object.values(f).forEach(i=>i.classList.add('field'));
@@ -2488,11 +2488,12 @@ async function watch(V){wFind.f=document.activeElement?.closest?.('.srch')?1:0;i
       M2.push({s,pivot:f.pivot.value?+f.pivot.value:null,earn:f.earn.value||null,why:f.why.value.trim()||old?.why||'',added:old?.added||new Date().toISOString().slice(0,10)});saveW(M2);(LSTATE.watch||(LSTATE.watch={g:'전체',q:''})).open=s;watch(V)}},
     [f.s,symInput(f.s),f.pivot,el('label',{class:'sub',text:'다음 실적 발표일 (비우면 자동으로 찾아요)'}),f.earn,f.why,el('button',{class:'btn',type:'submit',text:'넣고 점검하기'}),msg])]);
   let SEG='mine';try{SEG=localStorage.getItem('tt-wseg')||(M.length?'mine':'rec')}catch(e){}if(!M.length&&SEG==='mine')SEG='rec';
-  const segB=[['mine',`내 관심 ${M.length}`],['rec','미너비니 추천']].map(([k,t])=>el('button',{type:'button','aria-pressed':String(SEG===k),text:t,onclick:()=>{SEG=k;try{localStorage.setItem('tt-wseg',k)}catch(e){}segB.forEach((b,i)=>b.setAttribute('aria-pressed',String((i?'rec':'mine')===k)));segShow()}}));
+  let nA=0;try{nA=+(localStorage.getItem('tt-agA')||0)}catch(e){}if(MKT&&MKT.ag)nA=((MKT.ag.focus||MKT.ag.near)||[]).filter(x=>x.cg==='A').length||nA;   // 단추 글이 나중에 바뀌어 보이지 않게, 전에 센 A 개수로 처음부터
+  const segB=[['mine',`내 관심 ${M.length}`],['rec',nA?`미너비니 추천 A ${nA}`:'미너비니 추천']].map(([k,t])=>el('button',{type:'button','aria-pressed':String(SEG===k),text:t,onclick:()=>{SEG=k;try{localStorage.setItem('tt-wseg',k)}catch(e){}segB.forEach((b,i)=>b.setAttribute('aria-pressed',String((i?'rec':'mine')===k)));segShow()}}));
   let wItems=null;const recBox=el('div'),mineBox=el('div'),segBar=el('div',{class:'fbar',role:'group','aria-label':'보기'},segB),findBox=el('div'),
     segShow=()=>{const q=!!watch.q;segBar.hidden=q;findBox.hidden=!q;recBox.hidden=q||SEG!=='rec';mineBox.hidden=q||SEG!=='mine'};
   V.append(wFind(V,findBox,segShow,()=>wItems),segBar,recBox,mineBox,findBox);segShow();
-  {const ph=el('div');recBox.append(ph);agradeCard(V).then(c=>{if(c){ph.replaceWith(c);const n=(MKT&&MKT.ag&&(MKT.ag.focus||MKT.ag.near)||[]).filter(x=>x.cg==='A').length;if(n)segB[1].textContent=`미너비니 추천 A ${n}`}else ph.replaceWith(el('div',{class:'card sub',text:'오늘은 추천이 없어요.'}))}).catch(()=>ph.remove())}
+  {const ph=el('div',{'data-wait':'1'});recBox.append(ph);agradeCard(V).then(async c=>{if(c){ph.replaceWith(c);let A=MKT&&MKT.ag;if(!A)A=await loadAG().catch(()=>null);const n=(A&&(A.focus||A.near)||[]).filter(x=>x.cg==='A').length;if(n){const t=`미너비니 추천 A ${n}`;if(segB[1].textContent!==t)segB[1].textContent=t;try{localStorage.setItem('tt-agA',String(n))}catch(e){}}}else ph.replaceWith(el('div',{class:'card sub',text:'오늘은 추천이 없어요.'}))}).catch(()=>ph.remove())}
   const LB=el('div',{cx:'st8'});let PRN=null;try{PRN=JSON.parse(localStorage.getItem('tt-pruned')||'null')}catch(e){}
   mineBox.append(grp('관심 목록',M.length,PRN&&PRN.s.length&&(Date.now()-new Date(PRN.d))/864e5<=4?`미너비니 기준 밖이라 뺐어요: ${PRN.s.join(', ')}`:null,[LB]));
   if(!M.length)LB.append(el('div',{class:'card sub',text:'아직 관심 종목이 없어요. 맨 위 검색 칸에서 찾아 ＋ 관심을 누르거나, "미너비니 추천"에서 골라 담아요.'}));
@@ -2694,6 +2695,12 @@ function mktVerdict(M){
   return{big,ev,evs,sc,tone,word,act:act+(pilot&&tone==='ok'?' 조정장이 끝난 직후라 절반 크기로 시작해요. 산 종목이 +10% 가거나 이익으로 팔면 정상 크기로 돌아가요.':''),pilot,why,exp,expMax:tone==='ok'?1:tone==='meh'?0.5:0,rk,v3:V3,maxpos:(M.ag&&String(M.ag.ver||'')>='v3'&&M.ag.maxpos)||(V3?6:8)}
 }
 // 시장 날씨 카드(오늘·관심): 긴 문단 대신 '할 일'·'근거' 이름표 칸 — 시장 탭과 같은 판정을 한눈에 (2026-12-03 마감)
+// 맨 위 시장 날씨 카드(오늘·관심 탭): 전에 본 판정(MKV0)이 있으면 그걸로 바로 채워서 '…' → 글로 바뀌는 게 안 보이게. 새 자료가 오면 fill(v,1)로 달라진 것만 바꿈.
+// 새 자료를 기다리는 동안은 data-wait(당겨서 새로 받기가 이게 없어질 때까지 기다림)
+const mktCard=()=>{const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view')),flame:1});mb.dataset.wait='1';
+  mb.fill=(v,done)=>{const b=mb.querySelector('.hv b'),w=v.big||v.word,k=v.tone+'|'+v.act+'|'+(v.evs||'');if(b&&b.textContent!==w)b.textContent=w;
+    if(mb.dataset.k!==k){mb.dataset.k=k;mb.classList.remove('t-ok','t-meh','t-bad');mb.classList.add('t-'+v.tone);(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn,.hfb'))}if(done)delete mb.dataset.wait};
+  if(MKV0)mb.fill(MKV0);return mb};
 const mktNote=v=>el('div',{class:'fb hfb'},[el('div',{class:'sec'},[el('span',{text:'할 일'}),el('span',{text:v.act})]),v.evs?el('div',{class:'sec'},[el('span',{text:'근거'}),el('span',{cx:'dots',text:v.evs})]):null]);
 const bar=(v,max)=>{const w=Math.min(50,Math.abs(v)/max*50);return el('span',{cx:'meter'},[el('span',{cx:'meter-mid'}),el('span',{style:`position:absolute;top:0;bottom:0;border-radius:5px;${v>=0?`left:50%;width:${w}%;background:var(--rise)`:`right:50%;width:${w}%;background:var(--fall)`}`})])};
 const arw=(v,goodUp,fmt)=>{if(v==null||!isFinite(v))return'';const z=Math.abs(v)<1e-9,up=v>0;return el('span',{class:'arw '+(z?'z':up?'up':'dn')},[z?tx('– '):el('i',{class:'tri','aria-hidden':'true'}),el('span',{class:'sr',text:z?'그대로 ':up?'오름 ':'내림 '}),tx(fmt(Math.abs(v)))])};   // 색은 방향만(한국식): 오름 빨강·내림 파랑 — 좋음·나쁨은 글로
@@ -2727,7 +2734,7 @@ async function market(V){navRoot();
   const itg=(ok,a,b)=>el('span',{class:'tg'},[mk(ok?'ok':'bad'),tx(ok?a:b)]);
   V.append(el('div',{class:'card'},[el('h2',{text:'지수'}),el('div',{class:'ilist',cx:'m0'},Object.entries(M.idx).map(([sym,x])=>{const nm=String(x.name).match(/^(.*?)\s*\((.+)\)$/);return el('div',{class:'ili',cx:'idxr'},[
     el('div',{class:'idxh'},[el('div',{class:'idxn'},[el('b',{cx:'w6 ink',text:nm?nm[1]:x.name}),nm?el('span',{class:'sub',cx:'t13',text:nm[2]}):null]),
-      el('span',{class:'spark','data-s':sym}),
+      el('span',{class:'spark','data-s':sym,'data-wait':'1'}),
       el('div',{cx:'st2 tr'},[el('b',{class:'idxchg'},[chg(x.r20)]),el('span',{class:'sub',cx:'t13',text:'20일'})])]),
     el('div',{class:'tags'},[itg(x.a50,'50일선 위','50일선 아래'),itg(x.a200,'200일선 위','200일선 아래'),itg(x.up50,'50일선 오름','50일선 내림'),el('span',{class:'tg'},[mk(x.dd>=5?'meh':'ok'),tx(`분산일 ${x.dd}`)])])])})),
     null]));
@@ -2735,7 +2742,7 @@ async function market(V){navRoot();
   V.querySelectorAll('.spark').forEach(async sp=>{try{const q=await quote(sp.dataset.s),c=q.bars.slice(-6).map(b=>b[3]),lo=Math.min(...c),hi=Math.max(...c),w=64,h=30,pad=3,
     X=i=>pad+i*(w-2*pad)/(c.length-1),Y=v=>pad+(hi-v)/((hi-lo)||1)*(h-2*pad),col=c[c.length-1]>=c[0]?'var(--rise)':'var(--fall)';
     sp.innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><line x1="${pad}" x2="${w-pad}" y1="${Y(c[0])}" y2="${Y(c[0])}" stroke="#c7c7cc" stroke-width="1" stroke-dasharray="2 2"/><polyline points="${c.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(c.length-1)}" cy="${Y(c[c.length-1])}" r="2.3" fill="${col}"/></svg>`;
-    sp.title='최근 1주일';sp.insertAdjacentHTML('beforeend',`<small>1주 ${pc(c[c.length-1]/c[0]-1)}</small>`)}catch(e){sp.remove()}});
+    sp.title='최근 1주일';sp.insertAdjacentHTML('beforeend',`<small>1주 ${pc(c[c.length-1]/c[0]-1)}</small>`);sp.removeAttribute('data-wait')}catch(e){sp.remove()}});
   // 3) 시장 체력
   const b=M.breadth,tot=Math.max(1,b.nh+b.nl),PB=(M.bh||[]).filter(x=>x.asof<M.asof).slice(-1)[0]||null;
   V.append(el('div',{class:'card',cx:'st10'},[el('h2',{cx:'m0',text:`시장 체력 · 미국 ${b.n.toLocaleString()}종목`}),
@@ -3124,9 +3131,13 @@ const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',warn:'돌파 �
 const softRefresh=async()=>{const RUN={today:()=>todayTab(),watch:()=>watch($('view')),mine:()=>mine($('view')),mkt:()=>market($('view')),flow:()=>flowTab()},t0=tab,run=RUN[t0];if(!run)return;
   const old=$('view'),r=old.getBoundingClientRect(),nv=old.cloneNode(false),st0=old.getAttribute('style');
   nv.style.cssText=`position:fixed;left:${r.left}px;top:${Math.max(0,r.top)}px;width:${r.width}px;visibility:hidden;pointer-events:none`;old.parentNode.insertBefore(nv,old);
-  const wait=ms=>new Promise(r=>setTimeout(r,ms)),t1=Date.now();let fin=false;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms)),t1=Date.now();let fin=false,last=Date.now();
+  // 다 채워진 뒤에 바꿔 끼움: 그리기가 끝났고 · '불러오는 중'(.loading)이나 기다리는 칸([data-wait])이 없고 · 0.45초 동안 새 화면이 더 안 바뀜.
+  // (전에는 .loading만 봐서 시장 날씨 카드·'미너비니 추천 A 25' 단추 글·작은 그림이 바꿔 끼운 뒤에 채워졌음)
+  const mo=new MutationObserver(()=>{last=Date.now()});mo.observe(nv,{subtree:true,childList:true,characterData:true});
   try{Promise.resolve().then(run).catch(()=>{}).then(()=>{fin=true});
-    while(tab===t0&&Date.now()-t1<12000&&(!fin||nv.querySelector('.loading')))await wait(120)}catch(e){}
+    while(tab===t0&&Date.now()-t1<12000&&(!fin||nv.querySelector('.loading,[data-wait]')||Date.now()-last<450))await wait(90)}catch(e){}
+  mo.disconnect();
   if(old.isConnected)old.remove();if(st0==null)nv.removeAttribute('style');else nv.setAttribute('style',st0)};
 (()=>{const P=el('div',{class:'ptr','aria-hidden':'true',text:'당겨서 새로고침'});document.body.append(P);let y0=null,dy=0,busy=false;
   const ok=()=>!busy&&!NAVD&&['today','watch','mine','mkt','flow'].includes(tab)&&(window.scrollY||document.documentElement.scrollTop||0)<=0,set=v=>{P.style.transform=`translate(-50%,${v}px)`};
