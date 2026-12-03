@@ -347,7 +347,7 @@ if(/[?&]demo=/.test(location.search)){const m={};try{Object.defineProperty(windo
 const $=id=>document.getElementById(id);
 const brk=t=>t.length>40?t.replace(/([.!?])\s+(?=[^\s·])/g,'$1\n'):t;
 // 줄바꿈 붙이기(2026-12-03 다듬기): ' · '로 나눈 짧은 묶음(12자 안)은 안에서 안 끊기게 — '피벗 위 4.8%'가 '피벗 / 위 4.8%'로 갈리지 않게. 금액·숫자는 앞말과 붙게
-const glue=s=>s.split(' · ').map(p=>p.length<=12&&!p.includes('\n')?p.replace(/ /g,'\u00a0'):p).join('\u00a0· ').replace(/ (?=[+\-−]?[$₩]?\d)/g,'\u00a0').replace(/\)(?=[가-힣])/g,')\u2060');
+const glue=s=>s.split(' · ').map(p=>p.length<=12&&!p.includes('\n')?p.replace(/ /g,'\u00a0'):p).join('\u00a0· ').replace(/(^|[\s(])([^\s·]{1,3}) (?=[+\-−]?[$₩]?\d)/g,'$1$2\u00a0').replace(/\)(?=[가-힣])/g,')\u2060');
 const el=(t,p={},k=[])=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a==='text'){let b=typeof v==='string'?glue(v):v;if(typeof b==='string'&&!['button','option','h2','summary'].includes(t))b=brk(b);e.textContent=b;if(typeof b==='string'&&b.includes('\n'))e.style.whiteSpace='pre-line'}else if(a==='class')e.className=v;else if(a==='cx'){}else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}if(p.cx)e.classList.add(...p.cx.split(' ').filter(Boolean));for(const c of[].concat(k))if(c!=null&&c!==false)e.append(c);if(!e.children.length&&t!=='button'&&/중…$/.test(e.textContent))e.classList.add('loading');return e};
 const tx=s=>document.createTextNode(typeof s==='string'?glue(s):s);
 const pad=n=>String(n).padStart(2,'0');
