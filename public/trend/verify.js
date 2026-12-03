@@ -70,7 +70,8 @@ window.TTV = (() => {
       for (let i = 1; i < s.length; i++) {
         if (tops[i] == null || tops[i - 1] == null || Math.abs(tops[i] - tops[i - 1]) < 6) continue;
         const a = s[i - 1], b = s[i];
-        if (/[0-9A-Za-z가-힣.,%+\-$]/.test(a) && /[0-9A-Za-z가-힣.,%]/.test(b)) is.push('낱말 중간: …' + s.slice(Math.max(0, i - 8), i) + '|' + s.slice(i, i + 6));
+        const enHyph = a === '-' && /[A-Za-z]/.test(s[i - 2] || '') && /[A-Za-z]/.test(b);   // 영어 낱말을 줄표에서 나눈 것(first-|quarter)은 정상이라 잡지 않음
+        if (!enHyph && /[0-9A-Za-z가-힣.,%+\-$]/.test(a) && /[0-9A-Za-z가-힣.,%]/.test(b)) is.push('낱말 중간: …' + s.slice(Math.max(0, i - 8), i) + '|' + s.slice(i, i + 6));
         let j = i - 1; while (j >= 0 && /[\s ⁠]/.test(s[j])) j--; if (j >= 0 && s[j] === '·') is.push("줄 끝 '·': …" + s.slice(Math.max(0, j - 10), j + 1) + ' ↵ ' + s.slice(i, i + 8));
       }
       const tp = tops.filter(x => x != null); if (tp.length && tp[tp.length - 1] - tp[0] > 6) { const n = tp.filter(x => x === tp[tp.length - 1]).length, tail = s.slice(s.length - n).trim(); if (tail.length > 0 && tail.length <= 2 && !t.nextSibling) is.push('마지막 줄 ' + tail.length + '글자: …' + s.slice(-12)); }
