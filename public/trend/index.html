@@ -2162,8 +2162,8 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
      const txt=ks.map(k=>{const x=day.get(k)||{eng:[],me:[]};return[`[${k}]`+(x.r?` 미너비니 ${pct(x.r.e)}${x.r.m!=null?' · 나 '+pct(x.r.m):''}`:''),...x.eng.map(t=>'미너비니: '+t),...(x.cl||[]).map(t=>'Claude: '+t),...x.me.map(t=>'나: '+(typeof t==='string'?t:t.t)),J[k]?'한 줄: '+J[k]:null].filter(Boolean).join('\n')}).join('\n\n')||'기록 없음';
      try{await navigator.clipboard.writeText(txt);cp.textContent='복사했어요 · 대화창에 붙여 넣어요'}catch(e){prompt('아래를 복사해요',txt)}}});
    V.append(el('div',{class:'row'},[cp]),el('p',{class:'sub',cx:'m0',text:'복사한 글에는 종목·수량·가격이 들어 있어요. 믿을 수 있는 곳에만 붙여 넣어요.'}))}
-  if(H.length>1){const ph=el('div');V.append(ph);(async()=>{const G=await vsGraph(E,H);if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))drawDet();
-    if(ph.isConnected)ph.replaceWith(grp(C?'미너비니 · Claude · 나':'미너비니와 나',null,md(E.start.d)+'부터 · 시작한 날을 0%로 놓고 비교해요',[el('div',{class:'card',cx:'st12'},[G.tiles,G.g])]))})()}
+  // 일지 맨 아래 같은 그래프를 한 번 더 그리던 것은 뺌 (12/05 해기 "두 번째도 있고 순서도 달라"): 그래프는 겨루기 카드 하나. S&P500 값만 받아 날짜 칸을 다시 그림
+  if(H.length>1)vsGraph(E,H).then(()=>{if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))drawDet()}).catch(()=>{});
   else if(!E)V.append(el('div',{class:'card sub',text:'오늘 탭에서 미너비니와 겨루기를 시작하면 미너비니가 한 것과 수익률도 날마다 같이 기록돼요.'}))}
 // 더 사기(피라미딩): 수익 중 + 평단 위에 새 피벗 + 미너비니 필수 조건. 첫 매수의 절반, 추가분 손절은 새 박스 바닥.
 function addOn(h,q,r,w){
