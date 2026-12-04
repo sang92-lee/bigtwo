@@ -91,6 +91,21 @@ if '--list' in sys.argv:
 TOKEN = os.environ.get('CLAUDE_CODE_OAUTH_TOKEN', '').strip(); LOCAL = os.environ.get('JUDGE_LOCAL') == '1'
 FAKE, DRY = os.environ.get('FLOW_STUDY_FAKE'), os.environ.get('FLOW_STUDY_DRY') == '1'
 if not (TOKEN or LOCAL or FAKE or DRY): print('flow_study: 토큰 없음 → 건너뜀'); status(False, 'none', '토큰 없음'); sys.exit(0)
+# 사용량 지킴이 (해기 2026-12-04 "사용량 안에서 공부 자유롭게 최대치"): 공부 전에 구독 사용량을 보고 해기가 쓸 몫을 남긴다.
+# 5시간 한도가 STUDY_MAX5(50)% 넘었거나 한 주 한도가 STUDY_MAX7(70)% 넘었으면 이번 공부는 쉼. 못 읽으면 그냥 공부(한도에 걸리면 바로 거절돼 손해 없음)
+def usage():
+    if not TOKEN: return None, None
+    try:
+        import urllib.request
+        rq = urllib.request.Request('https://api.anthropic.com/api/oauth/usage', headers={'Authorization': 'Bearer ' + re.sub(r'\s+', '', TOKEN), 'anthropic-beta': 'oauth-2025-04-20', 'Content-Type': 'application/json'})
+        j = json.load(urllib.request.urlopen(rq, timeout=15)); g = lambda k: (j.get(k) or {}).get('utilization')
+        return g('five_hour'), g('seven_day')
+    except Exception as e: print('사용량 못 읽음', repr(e)[:150]); return None, None
+U0 = usage(); print('사용량 (5시간, 한 주):', U0)
+if os.environ.get('FLOW_STUDY', '').strip() == 'probe': sys.exit(0)
+LIM = (float(os.environ.get('STUDY_MAX5') or 50), float(os.environ.get('STUDY_MAX7') or 70))
+if not DRY and not FAKE and ((U0[0] or 0) >= LIM[0] or (U0[1] or 0) >= LIM[1]):
+    status(True, 'skip', f'사용량 아껴 쉼: 5시간 {U0[0]}% · 한 주 {U0[1]}% (기준 {LIM[0]:g}·{LIM[1]:g}%)'); sys.exit(0)
 F = rd(P_FL); ST = rd(P_ST, []) or []
 PX = rd(os.path.join(OUT, 'flows_px.json'), {}) or {}; T = PX.get('t') or {}
 if not F or not F.get('flows'): print('flow_study: 지도 없음'); status(False, 'skip', 'flows.json 없음'); sys.exit(0)
@@ -377,5 +392,5 @@ F = rd(P_FL)   # 그사이 다른 작업이 고쳤을 수 있어 다시 읽음
 n_new = apply(F, A); rec['applied'] = verdict == 'found'
 ST = [r for r in ST if not (r.get('id') == f['id'] and r.get('d') == TODAY)] + [rec]
 wr(P_FL, F); wr(P_ST, ST[-60:], compact=False)
-status(True, rec['how'], f"{f.get('k')} 공부: {VERD[verdict]}" + (f" · 새 갈래 {n_new}" if n_new else '') + (f" · 문제: {'; '.join(ERR)[:100]}" if ERR else ''), id=f['id'], verdict=verdict, sum=rec['sum'], add=A)
+status(True, rec['how'], f"{f.get('k')} 공부: {VERD[verdict]}" + (f" · 새 갈래 {n_new}" if n_new else '') + (f" · 문제: {'; '.join(ERR)[:100]}" if ERR else ''), id=f['id'], verdict=verdict, sum=rec['sum'], add=A, use=[*U0, *usage()])
 print('flow_study:', f['id'], VERD[verdict], '|', rec['sum'][:120]); print('  가설', [(h['t'][:30], h['conf'], len(h['for']), len(h['against'])) for h in hyp]); print('  갈래', [(b['n'], b['cos']) for b in chain], '| 출처', len(src))
