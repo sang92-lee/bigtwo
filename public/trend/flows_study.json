@@ -1147,5 +1147,187 @@
   },
   "how": "Claude Code·Max 구독",
   "applied": true
+ },
+ {
+  "d": "2026-12-04",
+  "id": "j-well-eab3a0eba0",
+  "k": "시니어주거",
+  "new": true,
+  "q": "베이비붐 80세 진입으로 미국 시니어 주거에 돈이 정말 오고, 그 이유는 수요 증가와 공급 부족인가?",
+  "reason": "지도에 없는 후보 · Claude 판단가 2026-12-04에 한 이야기",
+  "flowing": "mixed",
+  "flow_note": "웰타워는 미너비니 목록(상대강도 75)에 있고 1년 최고가 근처예요. 하지만 부동산 업종 ETF는 석 달 0%, 20일 -2.7%고 리츠 그룹 점수도 45점이라 업종 전체로 돈이 몰리진 않아요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "80세 넘는 인구는 빠르게 느는데 새 시설은 거의 안 지어져서 입주율과 이익이 오른다",
+    "for": [
+     "가장 나이 많은 베이비붐 세대가 올해 80세가 됐어요 (하버드 주택연구센터, 2026)",
+     "3분기 입주율 90.4%, 1년 동안 늘어난 방 0.4%, 짓는 중인 방 16,159개 (NIC 자료·IREI, 2026-10)",
+     "웰타워 운영 시설 이익 +21.0%·입주율 +3.2%p, 벤타스 +16%·+2.9%p (각 회사 실적, 2026-10-26/27)"
+    ],
+    "against": [
+     "브룩데일은 입주율이 느리게 올라 11/6 올해 전망을 내렸어요. 입주율은 83.1%에 그쳐요 (회사 발표, 2026-11-06)",
+     "중간 소득층 노인은 비싼 월세를 감당하기 어렵다는 지적이 있어요 (포춘, 2026-05-09)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "웰타워·벤타스가 큰 덩치의 인수로 몸집과 매출을 키운다",
+    "for": [
+     "웰타워는 올해 210억 달러를 사들였거나 살 계약을 맺었고, 그중 133억 달러는 9월까지 끝났어요 (웰타워 3분기 발표, 2026-10-26)",
+     "웰타워 매출 +38~41%는 기존 시설 매출 +9.1%보다 훨씬 커요 (추천 목록 숫자·회사 발표)"
+    ],
+    "against": [
+     "벤타스는 새 주식 47.3백만 주로 39억 달러를 받아, 주당 이익이 묽어질 수 있어요 (24/7 월스트리트, 2026-11-17)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "금리가 높아 리츠 주가가 눌린다",
+    "for": [
+     "벤타스는 금리와 환율 때문에 전망을 올린 폭이 줄었다고 밝혔어요 (벤타스 3분기 발표, 2026-10-27)"
+    ],
+    "against": [
+     "12월 주가 하락이 금리 때문이라는 날짜 있는 기사는 확인 못 함. 웰타워는 올해 +35%예요 (2026-11-10 기준)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "80세 인구 급증과 거의 0%인 새 공급이 겹쳐 입주율이 90%를 넘었어요. 웰타워·벤타스의 기존 시설 이익이 두 자릿수로 늘어난 게 서로 다른 근거로 확인됐어요. 다만 업종 ETF는 제자리이고 운영사 브룩데일은 전망을 내려서 돈의 흐름은 섞여 있어요.",
+  "why": "가장 나이 많은 베이비붐 세대가 2026년 80세가 됐어요. 새 시설은 거의 안 지어져 1년에 0.4%만 늘었고, 입주율은 90.4%예요(NIC). 그래서 웰타워 운영 시설 이익 +21%, 벤타스 +16%처럼 기존 시설이 돈을 벌어요. 인수로 몸집을 키우는 것과 높은 금리, 비싼 주가는 함께 봐야 해요.",
+  "wrong": "입주율이 90% 아래로 꺾이거나, 새 공사가 다시 늘거나, 웰타워·벤타스의 기존 시설 이익 증가가 한 자릿수로 내려오면 틀린 거예요. 브룩데일처럼 전망을 내리는 곳이 늘어도 경고 신호예요.",
+  "next": "2027년 1월 초 NIC 4분기 입주율(90% 유지?), 2027년 2월 웰타워 운영 시설 이익 전망(두 자릿수?), 브룩데일 월별 입주율(83% 위?)",
+  "chain": [
+   {
+    "n": "운영형 리츠",
+    "sub": "직접 운영",
+    "note": "건물을 갖고 운영 이익을 직접 가져가요. 공급이 막힌 동안 입주율과 방값이 같이 올라 이익이 가장 크게 늘어요.",
+    "cos": [
+     "웰타워 WELL",
+     "벤타스 VTR"
+    ],
+    "why": [
+     {
+      "nm": "웰타워 WELL",
+      "why": "운영 시설 이익 +21%, 입주율 +3.2%p, 올해 인수 210억 달러. 주가는 1년 최고가 근처예요"
+     },
+     {
+      "nm": "벤타스 VTR",
+      "why": "운영 시설 이익 +16%, 입주율 +2.9%p. 새 주식 발행으로 39억 달러를 마련했어요"
+     }
+    ]
+   },
+   {
+    "n": "운영사",
+    "sub": "시설 운영",
+    "note": "입주율이 오르면 고정비 덕에 이익이 크게 늘지만, 입주율이 낮고 인건비 부담이 커요.",
+    "cos": [
+     "브룩데일 BKD"
+    ],
+    "why": [
+     {
+      "nm": "브룩데일 BKD",
+      "why": "입주율 83.1%(+1.3%p), 영업이익 +12%. 하지만 11/6 올해 전망을 내렸어요"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "베이비붐 80세 진입: 맞음 (하버드 주택연구센터, 2026)",
+   "새 공급은 바닥: 맞음. 1년 공급 증가 0.4%, 짓는 중인 방 16,159개 (NIC, 2026년 3분기)",
+   "기존 시설 이익 +21%(입주율 +3.2%p): 맞음 (웰타워 3분기, 2026-10-26)",
+   "매출 대부분이 인수: 대체로 맞음. 매출 +38~41% 대비 기존 시설 매출은 +9.1%예요",
+   "금리 역풍: 일부 확인. 벤타스가 금리 영향을 밝혔지만 12월 주가와 연결된 근거는 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "Welltower Reports Third Quarter 2026 Results",
+    "u": "https://finviz.com/news/408031/welltower-reports-third-quarter-2026-results",
+    "d": "2026-10-26"
+   },
+   {
+    "t": "Welltower Reports $2.7B in Senior Housing Acquisitions in Third Quarter",
+    "u": "https://seniorhousingnews.com/2026/10/26/welltower-reports-2-7b-in-senior-housing-acquisitions-in-third-quarter/",
+    "d": "2026-10-26"
+   },
+   {
+    "t": "Ventas Reports 2026 Third Quarter Results (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000740260/000074026026000026/q32026earningsrelease.htm",
+    "d": "2026-10-27"
+   },
+   {
+    "t": "Senior housing occupancy clears 90% as new supply stalls",
+    "u": "https://irei.com/publications/article/senior-housing-occupancy-clears-90-as-new-supply-stalls/",
+    "d": "2026-10-01"
+   },
+   {
+    "t": "As Baby Boomers Age, Housing Demand Faces a Rising Headwind",
+    "u": "https://www.jchs.harvard.edu/blog/baby-boomers-age-housing-demand-faces-rising-headwind",
+    "d": "2026-01-01"
+   },
+   {
+    "t": "Brookdale Announces Third Quarter 2026 Results",
+    "u": "https://www.morningstar.com/news/pr-newswire/20261106ny90644/brookdale-announces-third-quarter-2026-results",
+    "d": "2026-11-06"
+   },
+   {
+    "t": "$200,000 in These 2 Senior Housing REITs Could Pay You $3,600 a Year",
+    "u": "https://247wallst.com/investing/2026/11/11/200000-in-these-2-senior-housing-reits-could-pay-you-3600-a-year/",
+    "d": "2026-11-11"
+   },
+   {
+    "t": "Baby boomers senior housing real estate gold rush",
+    "u": "https://fortune.com/2026/05/09/baby-boomers-senior-housing-real-estate-gold-rush-24-billion-silver-tsunami/",
+    "d": "2026-05-09"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-11-06",
+    "t": "입주율이 느리게 올라 운영사 실적 전망을 낮춤",
+    "hit": "브룩데일 올해 영업이익 전망을 4.95억~5.02억 달러로, 방당 매출 증가율 전망을 7.4~7.9%로 낮췄어요",
+    "who": [
+     {
+      "n": "브룩데일 3분기 발표",
+      "d": "2026-11-06",
+      "t": "입주율이 느리게 올라 운영사 실적 전망을 낮춤",
+      "u": "https://www.morningstar.com/news/pr-newswire/20261106ny90644/brookdale-announces-third-quarter-2026-results"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-10-01",
+    "t": "80~84세 인구가 2026~2030년 해마다 약 50만 명씩 늘어요. 지난 10년보다 두 배 가까이 빨라요 (마커스앤밀리챕 전망)",
+    "s": "Marcus & Millichap",
+    "u": "https://www.marcusmillichap.com/research/special-report/2026/10/seniors-housing-outlook-2026-demand-rises-as-supply-and-affordability-tighten"
+   },
+   {
+    "b": "",
+    "d": "2026-10-01",
+    "t": "NIC가 보는 31개 큰 시장 가운데 16곳의 입주율이 90%를 넘었어요. 새 착공은 최고 때보다 85% 줄었어요",
+    "s": "Senior Housing News",
+    "u": "https://seniorhousingnews.com/2026/10/01/more-than-half-of-primary-markets-have-90-average-senior-living-occupancy-or-higher/"
+   },
+   {
+    "b": "",
+    "d": "2026-11-17",
+    "t": "웰타워 주가는 이익 대비 약 37~38배로 벤타스보다 훨씬 비싸요. 시가총액은 약 1,795억 달러예요",
+    "s": "24/7 Wall St.",
+    "u": "https://247wallst.com/investing/2026/11/17/welltower-and-ventas-are-riding-the-same-senior-housing-boom-but-their-valuations-tell-different-stories/"
+   }
+  ],
+  "applied": true
  }
 ]
