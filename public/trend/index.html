@@ -1545,7 +1545,8 @@ function fix1205(){const F='tt-fix1205';try{if(localStorage.getItem(F))return;co
 // 12/05 200주 매도($148.53) 두 줄로 → 남은 589주·평단 $124.8. 손절선이 비었거나 잘못된 평단으로 잡힌 $125.87이면 전에 쓰던 $133.51로.
 // 잘못 판 것으로 '지난 매매'·관심(재진입 대기)에 들어간 MRVL은 뺌. 현금은 해기 말대로 0원
 function fix1205b(){const F='tt-fix1205b';try{if(localStorage.getItem(F))return;const M=loadMine(),h=M.find(x=>x.s==='MRVL');
-  if(h&&+h.qty===589){const T=trades0(h);h.trades=[[(T[0]&&T[0][0])||h.date||'2026-11-29','매수',789,124.8,'처음 넣은 보유'],['2026-12-05','매도',200,148.53,'200주 매도']];rebuild(h);
+  const T0=h&&trades0(h);if(h&&+h.qty===589&&T0.length===1&&Math.abs(T0[0][3]-139.86)<0.01){const T=T0;   // 해기가 직접 고친 뒤면(줄이 늘었거나 평단이 바뀜) 건드리지 않음
+    h.trades=[[(T[0]&&T[0][0])||h.date||'2026-11-29','매수',789,124.8,'처음 넣은 보유'],['2026-12-05','매도',200,148.53,'200주 매도']];rebuild(h);
     if(!h.stop||Math.abs(h.stop-125.87)<0.02)h.stop=133.51;saveMine(M);
     saveClosed(loadClosed().filter(c=>!(c.s==='MRVL'&&(c.end||'')>='2026-12-04')));
     try{saveW(loadW().filter(w=>!(w.s==='MRVL'&&w.re&&(w.re.d||'')>='2026-12-04')))}catch(e){}
