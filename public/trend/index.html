@@ -1541,6 +1541,16 @@ function fix1205(){const F='tt-fix1205';try{if(localStorage.getItem(F))return;co
   const cv=M.find(x=>x.s==='CVLT'),t0=cv&&cv.trades&&cv.trades[0];
   if(t0&&cv.trades.length===1&&+t0[2]===176&&t0[4]==='처음 넣은 보유'&&t0[0]>='2026-12-04'){t0[4]='';const b=loadBal();b.cash=Math.max(0,Math.round((b.cash||0)+tradeCash('CVLT',t0)));saveBal(b);ch=1}
   if(ch)saveMine(M);localStorage.setItem(F,'1')}catch(e){}}
+// 12/05 해기 "마벨 평단 124.8이야 · 마벨 200주 매도가 없어 · 현금이 지금 없다니까"(한 번만): MRVL을 원래 있던 789주(평단 $124.8)와
+// 12/05 200주 매도($148.53) 두 줄로 → 남은 589주·평단 $124.8. 손절선이 비었거나 잘못된 평단으로 잡힌 $125.87이면 전에 쓰던 $133.51로.
+// 잘못 판 것으로 '지난 매매'·관심(재진입 대기)에 들어간 MRVL은 뺌. 현금은 해기 말대로 0원
+function fix1205b(){const F='tt-fix1205b';try{if(localStorage.getItem(F))return;const M=loadMine(),h=M.find(x=>x.s==='MRVL');
+  if(h&&+h.qty===589){const T=trades0(h);h.trades=[[(T[0]&&T[0][0])||h.date||'2026-11-29','매수',789,124.8,'처음 넣은 보유'],['2026-12-05','매도',200,148.53,'200주 매도']];rebuild(h);
+    if(!h.stop||Math.abs(h.stop-125.87)<0.02)h.stop=133.51;saveMine(M);
+    saveClosed(loadClosed().filter(c=>!(c.s==='MRVL'&&(c.end||'')>='2026-12-04')));
+    try{saveW(loadW().filter(w=>!(w.s==='MRVL'&&w.re&&(w.re.d||'')>='2026-12-04')))}catch(e){}
+    const b=loadBal();b.cash=0;saveBal(b)}
+  localStorage.setItem(F,'1')}catch(e){}}
 function rebuild(h){let q=0,c=0;for(const[,k,n,px]of h.trades){if(k==='매수'){c=(c*q+px*n)/(q+n);q+=n}else q=Math.max(0,q-n)}h.qty=q;if(q)h.cost=+c.toFixed(2)}
 // 매매 한 줄이 현금에 준 영향(원): 판 건 +, 산 건 −. '처음 넣은 보유'는 원래 있던 것이라 현금과 상관없음 (applyTrade와 같은 규칙)
 const tradeCash=(s,t)=>t[4]==='처음 넣은 보유'?0:(t[1]==='매도'?1:-1)*t[2]*t[3]*(isKR(s)?1:fxNow());
@@ -1550,9 +1560,9 @@ function editTrade(s,i,nt){const M=loadMine(),h=M.find(x=>x.s===s);if(!h)return;
   h.trades.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);rebuild(h);
   const dc=(nt?tradeCash(s,nt):0)-tradeCash(s,old),b=loadBal();if(dc&&(b.cash!=null||dc>0)){b.cash=Math.max(0,Math.round((b.cash||0)+dc));saveBal(b)}
   saveMine(M)}
-function tradeList(T,h,redraw){const M=t=>h?mnyOf(h,t):'$'+(+t).toFixed(2);
-  return el('div',{class:'dlist'},T.map((t,i)=>{const[d,k,q,px,n]=t,row=el('div',{class:'dsec'});
-    const show=()=>row.replaceChildren(el('b',{text:`${md(d)} ${k}`}),el('p',{class:'t15',text:`${q}주 × ${M(px)} = ${M(q*px)}`+(n?` · ${n}`:'')}),
+// 기록 한 줄: 보여 주기 + '고치기'를 누르면 그 자리에서 고치는 칸 (종목 화면의 '사고판 기록'과 투자 일지가 같이 씀)
+function tradeRow(h,i,redraw,cls,title){const T=trades0(h),t=T[i],[d,k,q,px,n]=t,row=el('div',{class:cls||'dsec'}),M=v=>mnyOf(h,v),Tot=v=>isKRW(h)?Math.round(v).toLocaleString()+'원':'$'+Math.round(v).toLocaleString();
+    const show=()=>row.replaceChildren(el('b',{text:title?title(t):`${md(d)} ${k}`}),el('p',{class:'t15',text:`${q}주 × ${M(px)} = ${Tot(q*px)}`+(n?` · ${n}`:'')}),
       h&&redraw?el('button',{type:'button',class:'linkbtn',text:'고치기',onclick:edit}):null);
     function edit(){const f={k:el('select',{class:'field','aria-label':'매수 또는 매도'},['매수','매도'].map(v=>el('option',{value:v,text:v}))),q:el('input',{type:'number',step:'1',min:'1',class:'field','aria-label':'수량',value:String(q)}),
         px:el('input',{type:'number',step:'0.01',class:'field','aria-label':'가격',value:String(px)}),d:el('input',{type:'date',class:'field','aria-label':'날짜',value:d}),
@@ -1564,8 +1574,10 @@ function tradeList(T,h,redraw){const M=t=>h?mnyOf(h,t):'$'+(+t).toFixed(2);
         el('b',{text:'기록 고치기'}),el('div',{class:'cols2 g8'},[el('label',{class:'sub',text:'매수·매도'}),el('label',{class:'sub',text:'수량 (주)'}),f.k,f.q]),
         el('label',{class:'sub',text:isKRW(h)?'가격 (원)':'가격 ($)'}),f.px,el('label',{class:'sub',text:'날짜'}),f.d,
         f.o,f.n,el('div',{class:'row'},[el('button',{class:'btn',type:'submit',text:'저장'}),el('button',{class:'btn ghost',type:'button',text:'취소',onclick:show})]),del,
-        el('p',{class:'sub',cx:'m0',text:'저장하면 수량·평단을 매매일지 전체로 다시 셈하고, 현금도 바뀐 만큼 맞춰요.'})]))}
-    show();return row}))}
+        el('p',{class:'sub',cx:'m0',text:'저장하면 수량·평단을 이 종목 기록 전체로 다시 셈하고, 현금도 바뀐 만큼 맞춰요.'})]))}
+    show();return row}
+function tradeList(T,h,redraw){if(!h||!redraw){const M=t=>h?mnyOf(h,t):'$'+(+t).toFixed(2),Tot=v=>h&&isKRW(h)?Math.round(v).toLocaleString()+'원':'$'+Math.round(v).toLocaleString();return el('div',{class:'dlist'},T.map(([d,k,q,px,n])=>el('div',{class:'dsec'},[el('b',{text:`${md(d)} ${k}`}),el('p',{class:'t15',text:`${q}주 × ${M(px)} = ${Tot(q*px)}`+(n?` · ${n}`:'')})])))}
+  return el('div',{class:'dlist'},T.map((t,i)=>tradeRow(h,i,redraw)))}
 function tradeForm(h,q,sug,redraw){
   const box=el('div',{cx:'st8'}),bar=el('div',{class:'row'});
   const open=kind=>{const f={q:el('input',{type:'number',step:'1',min:'1',class:'field','aria-label':'수량',value:String(kind==='매도'?(h.qty||''):(sug||''))}),px:el('input',{type:'number',step:'0.01',class:'field','aria-label':'가격',value:q.price.toFixed(2)}),d:el('input',{type:'date',class:'field','aria-label':'날짜',value:today()}),n:el('input',{type:'text',class:'field','aria-label':'메모',placeholder:'메모 (선택, 예: 앱은 절반 팔기였는데 다 팔았어요)'})};
@@ -1575,8 +1587,7 @@ function tradeForm(h,q,sug,redraw){
       el('div',{class:'row'},[el('button',{class:'btn',type:'submit',text:kind==='매수'?'매수 저장':'매도 저장'}),el('button',{class:'btn ghost',type:'button',text:'취소',onclick:()=>box.replaceChildren(bar)})]),
       kind==='매도'&&h.qty?el('p',{class:'sub',cx:'m0',text:`수량을 ${h.qty}주(전부)로 두면 다 판 거예요. 지난 매매로 옮기고, 관심 목록에 '재진입 대기'로 넣어 새 피벗 재돌파를 지켜봐요.`}):null]))};
   bar.append(el('button',{class:'btn ghost',type:'button',text:'추가 매수',onclick:()=>open('매수')}),el('button',{class:'btn ghost',type:'button',text:'매도',onclick:()=>open('매도')}));
-  box.append(bar,el('button',{type:'button',class:'linkbtn',text:'복기 노트로 옮기기 (미너비니 방식 전에 산 종목)',onclick:e=>{const t=e.currentTarget;if(t.dataset.sure){toReview(h,q.price);mine($('view'));return}t.dataset.sure='1';t.textContent='한 번 더 누르면 옮겨요 (파는 건 아니에요)';t.style.color='var(--bad-ink)';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='복기 노트로 옮기기 (미너비니 방식 전에 산 종목)';t.style.color=''}},4000)}}));return box}
-// 복기 노트: 미너비니 방식 전에 산 종목. 내 주식·오늘 할 일·갈아타기·8자리에서 빠지고, 메모와 지금 수익률만 남는다
+  box.append(bar);return box}
 // 앱과 다르게 한 결정: 앱이 말한 것, 내가 한 것, 이유, 그날 가격 → 한 달 뒤 누가 나았나 비교
 const OVKEY='tt-ovr',loadOv=()=>{try{return JSON.parse(localStorage.getItem(OVKEY)||'[]')}catch(e){return[]}},saveOv=a=>{try{localStorage.setItem(OVKEY,JSON.stringify(a))}catch(e){}syncPush()};
 function ovrBox(h,q,r){const a=r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),T=today(),id=T+'|'+h.s,box=el('div');
@@ -1610,18 +1621,10 @@ function ovrSection(){const O=loadOv().slice().reverse();if(!O.length)return nul
   Promise.all(done).then(()=>{const b=sum.querySelectorAll('b');b[1].textContent=cnt[0]+'번';b[2].textContent=cnt[1]+'번';b[3].textContent=cnt[2]+'번'});
   return grp('앱과 다르게 한 결정',O.length,'그날 가격과 지금 가격으로 누가 나았는지 봐요',[el('div',{class:'card',cx:'st12'},[sum,...rows])])}
 const RVKEY='tt-review',loadRev=()=>{try{return JSON.parse(localStorage.getItem(RVKEY)||'[]')}catch(e){return[]}},saveRev=r=>{try{localStorage.setItem(RVKEY,JSON.stringify(r))}catch(e){}syncPush()};
-function toReview(h,px){const R=loadRev().filter(x=>x.s!==h.s);R.unshift({s:h.s,cost:h.cost,qty:h.qty||null,date:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,moved:today(),px:px||null,note:'',cur:h.cur||null});saveRev(R);saveMine(loadMine().filter(x=>x.s!==h.s))}
-function reviewSection(){const R=loadRev();if(!R.length)return null;
-  const box=el('div',{class:'rows'});
-  R.forEach(r=>{const KRW=/\.K[SQ]$/.test(r.s),$m=v=>KRW?Math.round(v).toLocaleString()+'원':'$'+(+v).toFixed(2),g0=r.px?r.px/r.cost-1:null;
-    const now=el('span',{class:'chip',text:g0!=null?pct(g0):'–'}),note=el('textarea',{class:'field',rows:'2',placeholder:'왜 샀고, 무엇을 배웠나 (한 줄)','aria-label':r.s+' 복기 메모',value:r.note||''});note.value=r.note||'';
-    note.addEventListener('change',()=>{const R2=loadRev(),x=R2.find(y=>y.s===r.s);if(x){x.note=note.value.trim();saveRev(R2)}});
-    const back=el('button',{type:'button',class:'linkbtn',text:'내 주식으로 되돌리기',onclick:()=>{const M=loadMine();if(!M.some(y=>y.s===r.s))M.push({s:r.s,cost:r.cost,qty:r.qty,date:r.date,stop:null});saveMine(M);saveRev(loadRev().filter(y=>y.s!==r.s));mine($('view'))}});
-    const d=el('details',{class:'rowwrap'},[el('summary',{class:'rowi',...avA(r.s)},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(r.s)}),nmSmall(r.s)?el('span',{class:'ko',text:nmSmall(r.s)}):'']),
-        el('span',{class:'mini',text:`평단 ${$m(r.cost)}${r.qty?' · '+r.qty+'주':''}${r.date?' · '+r.date.slice(2).replace(/-/g,'.')+' 삼':''}${r.note?' · '+r.note:''}`})]),el('span',{class:'r'},[now])]),
-      el('div',{class:'rowd'},[note,el('p',{class:'sub',cx:'m0',text:`${r.moved.slice(5).replace('-','/')}에 옮김${r.px?` · 그때 ${$m(r.px)} (${pct(g0)})`:''}`}),back])]);
-    box.append(d);quote(r.s).then(q=>{now.textContent='지금 '+pct(q.price/r.cost-1);now.className='chip '+(q.price>=r.cost?'ok':'bad')}).catch(()=>{})});
-  return grp('복기 노트',R.length,'미너비니 방식 전에 산 종목이에요. 판단에서 빠지고 기록만 남아요.',[box])}
+// 복기 노트는 없앰(12/05 해기): 남아 있던 종목은 아직 가진 것이라 내 종목으로 되돌리고, 적어 둔 메모는 옮긴 날의 투자 일지 한 줄에 붙임. 한 번만
+function fixReview(){const R=loadRev();if(!R.length)return;const M=loadMine(),J=loadJ();
+  for(const r of R){if(!M.some(y=>y.s===r.s))M.push({s:r.s,cost:r.cost,qty:r.qty,date:r.date,stop:null});if(r.note){const k=r.moved||today();J[k]=((J[k]||'')+(J[k]?'\n':'')+`[${nmBig(r.s)} 복기] ${r.note}`)}}
+  saveMine(M);saveJ(J);saveRev([])}
 // 실전 성적표: 한 달 실전을 v3 백테스트(승률 51%, 이기면 +26%, 지면 -7%, 1회 +10%. 2R 절반 매도도 한 번으로 셈)와 나란히.
 // 맨 위 금액·수익률은 겨루기 '나'와 같은 숫자: 겨루기를 시작한 날(11/30) 총자산에서 지금까지, 원으로. 다 판 매매·승률도 그날부터.
 // (2026-12-03 해기 화면: 전에는 산 값에서의 손익 +20.4%를 '시작 (11/30)' 옆에 써서 겨루기 '나 +6.1%'와 달랐고, 다 판 매매는 11/29부터라 시작일도 둘이었음)
@@ -2031,7 +2034,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const DC={'미너비니':'bl','나':'or','S&P500':'gr','Claude':'pu'},tile=(k,r,sm,t,id)=>el(id?'button':'div',id?{type:'button','aria-expanded':'false','data-k':id,onclick:()=>pick(engCard.sel===id?null:id)}:{},[el('span',{},[el('i',{class:'dot '+DC[k]}),tx(k)]),el('b',{},[t!=null?tx(t):r!=null?chg(r):tx('-')]),sm?el('small',{text:sm}):null]);
   const kv=el('div',{class:'kv'},[tile('미너비니',ev/e0-1,amt(ev),null,'e'),tile('나',mr,mv>0?amt(mv):'현금 안 넣음',null,'m'),tile('S&P500',sr,'지수'),tile('Claude',cv/c0-1,amt(cv),null,'c')]);
   // 오늘 한 일: 미너비니와 Claude를 이름표 칸 두 줄로 (긴 건 3개까지, 나머지는 일지)
-  const fxx=fxNow(),last=E.tl.at(-1),lastC=C&&C.tl.at(-1),lines=a=>a.slice(0,3).join('\n')+(a.length>3?`\n외 ${a.length-3}개 · 일지에서 다 봐요`:'');
+  const fxx=fxNow(),last=E.tl.at(-1),lastC=C&&C.tl.at(-1),lines=a=>a.slice(0,3).join('\n')+(a.length>3?`\n외 ${a.length-3}개 · 투자 일지에서 다 봐요`:'');
   // 폰 홈 화면 겨루기 위젯(안드로이드 앱)에 숫자를 넘김: 11/30부터 넷의 수익률·시장 날씨·오늘 한 일 한 줄 (앱 밖 브라우저면 아무 일 없음)
   try{if(window.TrendNative&&TrendNative.setWidget){const got=(t,re)=>((t&&t[1])||[]).map(x=>(String(x).match(re)||[])[1]).filter(Boolean),say=(nm,t)=>{const b=got(t,/^(.+?) \d+주 샀어요/),s=got(t,/^(.+?) \d+주 팔았어요/);return nm+' '+(b.length?b.slice(0,2).join('·')+' 샀어요':s.length?s.slice(0,2).join('·')+' 팔았어요':'쉼')};
     TrendNative.setWidget(JSON.stringify({start:md(E.start.d),asof:md(E.asof)+' 종가',e:ev/e0-1,m:mr,s:sr,c:C?cv/c0-1:null,mk:MKV0?(MKV0.big||MKV0.word||''):'',note:say('미너비니',last)+(C?' · '+say('Claude',lastC):'')}))}}catch(e){}
@@ -2053,7 +2056,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const cashP=ev>0?((E.cash-(E.loan||0))/ev*100).toFixed(0)+'%':'';
   const holdS=(A,av,cash)=>sec(`들고 있는 것 · ${A.pos.length}종목 · 현금 ${cash}`,A.pos.length?el('div',{class:'eht'},[el('div',{class:'ehh'},[el('span',{text:'종목 · 비중'}),el('span',{text:'수익'}),el('span',{text:'수익률'})]),...A.pos.slice().sort((a,b)=>((b.last||b.cost)/b.cost)-((a.last||a.cost)/a.cost)).flatMap(p=>posRow(p,av))]):el('p',{class:'ev',text:'종목 없음 · 전부 현금'}));
   const past=A=>A.tl.length>1?el('details',{class:'addbox more'},[el('summary',{text:'지난 한 일'}),el('div',{class:'dlist',cx:'mt8'},A.tl.slice(-8).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',cx:'dots',text:'· '+t}))])))]):null;
-  const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'매일 일지 보기':'매일 일지 · 오늘 한 줄 쓰기'),onclick:()=>journal()});
+  const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'투자 일지 보기':'투자 일지 · 오늘 한 줄 쓰기'),onclick:()=>journal()});
   const cJ=C?clJudge(J):null;let PXs=null;try{PXs=await loadFlowPx()}catch(e){}
   let sigEl=null;const drawSig=()=>{const op=!!(sigEl&&sigEl.open),b=sigBox(E,C,J,PXs,drawSig)||el('span');if(op&&b.tagName==='DETAILS')b.open=true;if(sigEl&&sigEl.parentNode)sigEl.replaceWith(b);sigEl=b};drawSig();
   // 나: 내 종목을 두 계좌와 같은 모양으로(수량 넣은 것만). 현금은 내 주식 탭 평가금액 카드에 넣은 값
@@ -2125,7 +2128,7 @@ async function vsGraph(E,H){let SQ=null;try{SQ=await quote('SPY')}catch(e){}if(S
     +SER.slice().reverse().map(([k,n,c])=>'<polyline points="'+pl(k)+'" fill="none" stroke="var('+COL[c]+')" stroke-width="'+(k==='s'?2:2.5)+'" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+X(lastI(k)).toFixed(1)+'" cy="'+Y(val(k)).toFixed(1)+'" r="3.5" fill="var('+COL[c]+')"/>').join('')+'</svg>';
   const tiles=el('div',{class:'kv',cx:'vs'+SER.length},SER.map(([k,n,c])=>el('div',{},[el('span',{},[el('i',{class:'dot '+c}),tx(n)]),el('b',{},[chg(val(k))])])));
   return{tiles,g}}
-function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';setTabs();header();{const h=document.querySelector('h1');if(h)h.textContent='매일 일지'}const V=$('view');scrollTo(0,0);
+function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';setTabs();header();{const h=document.querySelector('h1');if(h)h.textContent='투자 일지'}const V=$('view');scrollTo(0,0);
   V.replaceChildren(el('button',{type:'button',class:'linkbtn back',text:'‹ 오늘',onclick:todayTab}));
   const E=loadEng(),C=loadCl(),T=today();
   // 날마다 모으기: 미너비니가 한 것, 내가 한 것(매매·다르게 한 결정·체크한 오늘 순서·먼저 맞히기), 수익률
@@ -2133,14 +2136,14 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
   if(E){H=vsHist(E,C);
     H.forEach(x=>{D(x.d).r=x});E.tl.forEach(([a,acts,ld])=>{D(ld||a).eng.push(...acts.map(t=>t.replace(/엔진/g,'미너비니')))});if(C)C.tl.forEach(([a,acts,ld])=>{D(ld||a).cl.push(...acts)})}
   const tr=(s,t)=>`${nmBig(s)} ${t[2]}주 ${t[1]} · ${mnyOf({s},t[3])}${t[4]?' · '+t[4]:''}`;
-  loadMine().forEach(h=>(h.trades||[]).forEach(t=>D(t[0]).me.push(tr(h.s,t))));
+  loadMine().forEach(h=>(h.trades||[]).forEach((t,i)=>D(t[0]).me.push({t:tr(h.s,t),h,i})));
   loadClosed().forEach(c=>(c.trades||[]).forEach(t=>D(t[0]).me.push(tr(c.s,t))));
   loadOv().forEach(o=>D(o.d).me.push(`${nmBig(o.s)} 앱은 ${o.app} → 나는 ${o.mine}${o.why?' ('+o.why+')':''}`));
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('tt-todo-'))continue;const o=JSON.parse(localStorage.getItem(k)||'{}');Object.values(o).forEach(v=>{if(typeof v==='string')D(k.slice(8)).me.push('✓ '+v.replace(/엔진/g,'미너비니'))})}}catch(e){}
   {const G=loadGuess();Object.keys(G).forEach(k=>{const v=Object.values(G[k]);if(v.length)D(k).me.unshift(`먼저 맞히기 ${v.filter(x=>x[0]===x[1]).length}/${v.length}`)})}
   // 달력: 날짜를 누르면 아래에 그날 기록. 점 = 한 줄 쓴 날, 테두리 = 기록이 있는 날
   let cur=sel||T,ym=cur.slice(0,7);const calBox=el('div',{class:'card',cx:'st12'}),det=el('div',{cx:'st8'});
-  const drawDet=()=>{const J=loadJ(),x=day.get(cur)||{eng:[],me:[],cl:[]},sec=(t,a)=>el('div',{class:'dsec'},[el('b',{text:t}),...(a.length?a:['없음']).map(v=>el('p',{class:'t15',text:'· '+v}))]);
+  const drawDet=()=>{const J=loadJ(),x=day.get(cur)||{eng:[],me:[],cl:[]},sec=(t,a)=>el('div',{class:'dsec'},[el('b',{text:t}),...(a.length?a:['없음']).map(v=>typeof v==='string'?el('p',{class:'t15',text:'· '+v}):tradeRow(v.h,v.i,()=>journal(cur),'trow',x=>`${nmBig(v.h.s)} ${x[1]}`))]);
     const ta=el('textarea',{class:'field',rows:'3','aria-label':md(cur)+' 일지',placeholder:cur===T?'오늘 내 판단과 이유, 미너비니와 다르게 한 것, 배운 것 (한두 줄)':'이 날의 판단과 이유, 배운 것',value:J[cur]||''}),sv=el('div',{class:'sub',text:J[cur]?'저장돼 있어요. 고치면 바로 저장돼요':'쓰면 바로 저장돼요'});ta.value=J[cur]||'';
     ta.addEventListener('input',()=>{const j=loadJ();if(ta.value.trim())j[cur]=ta.value;else delete j[cur];saveJ(j);sv.textContent='저장됨';pushDone();const b=calBox.querySelector(`[data-d="${cur}"]`);if(b)b.classList.toggle('memo',!!ta.value.trim())});
     det.replaceChildren(grp(cur===T?`${md(cur)} 오늘`:md(cur),null,x.r?`미너비니 ${pct(x.r.e)}${x.r.m!=null?' · 나 '+pct(x.r.m):''}${x.r.s!=null?' · S&P500 '+pct(x.r.s):''}${x.r.c!=null?' · Claude '+pct(x.r.c):''} (${md(E.start.d)}부터)`:null,[el('div',{class:'card',cx:'st8'},[el('b',{text:'내 한 줄'}),ta,sv]),
@@ -2153,7 +2156,7 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
       el('div',{class:'cal'},cells),el('p',{class:'sub',cx:'m0',text:'점 = 한 줄 쓴 날 · 테두리 = 기록이 있는 날 · 날짜를 누르면 아래에 나와요'}))};
   drawCal();drawDet();V.append(calBox,det);
   {const cp=el('button',{type:'button',class:'btn ghost',text:'일지 전체 복사 (분석용)',onclick:async()=>{const J=loadJ(),ks=[...new Set([...day.keys(),...Object.keys(J)])].sort();
-     const txt=ks.map(k=>{const x=day.get(k)||{eng:[],me:[]};return[`[${k}]`+(x.r?` 미너비니 ${pct(x.r.e)}${x.r.m!=null?' · 나 '+pct(x.r.m):''}`:''),...x.eng.map(t=>'미너비니: '+t),...(x.cl||[]).map(t=>'Claude: '+t),...x.me.map(t=>'나: '+t),J[k]?'한 줄: '+J[k]:null].filter(Boolean).join('\n')}).join('\n\n')||'기록 없음';
+     const txt=ks.map(k=>{const x=day.get(k)||{eng:[],me:[]};return[`[${k}]`+(x.r?` 미너비니 ${pct(x.r.e)}${x.r.m!=null?' · 나 '+pct(x.r.m):''}`:''),...x.eng.map(t=>'미너비니: '+t),...(x.cl||[]).map(t=>'Claude: '+t),...x.me.map(t=>'나: '+(typeof t==='string'?t:t.t)),J[k]?'한 줄: '+J[k]:null].filter(Boolean).join('\n')}).join('\n\n')||'기록 없음';
      try{await navigator.clipboard.writeText(txt);cp.textContent='복사했어요 · 대화창에 붙여 넣어요'}catch(e){prompt('아래를 복사해요',txt)}}});
    V.append(el('div',{class:'row'},[cp]),el('p',{class:'sub',cx:'m0',text:'복사한 글에는 종목·수량·가격이 들어 있어요. 믿을 수 있는 곳에만 붙여 넣어요.'}))}
   if(H.length>1){const ph=el('div');V.append(ph);(async()=>{const G=await vsGraph(E,H);if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))drawDet();
@@ -2639,7 +2642,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
        if(v&&v.tone==='ok')IT.push(['buy',`자리 꽉 참 (${mx}종목) · 오늘은 안 사요`,'좋은 장에선 잘 가는 종목을 팔고 갈아타지 않아요']);
        else if(X&&W&&W.g<=0.05)IT.push(['rot',`${nmBig(W.s)} 팔고 ${X.s} 사기 (갈아타기)`,`자리가 꽉 찼고 A등급이 나왔어요. 산 지 2주 넘은 종목 중 가장 부진한 ${nmBig(W.s)}(${pct(W.g)})를 팔아요`]);
        else IT.push(['buy',`자리 꽉 참 (${mx}종목) · 오늘은 안 사요`,X?'갈아탈 만큼 부진한 종목(+5% 이하, 산 지 2주↑)이 없어요':'A등급이 아니면 갈아타지 않아요'])}}
-   if(loadEng())IT.push(['jnl','일지 한 줄 쓰기','겨루기에서 "나"를 누르면 "매일 일지"가 있어요. 오늘 판단과 이유를 남겨요']);
+   if(loadEng())IT.push(['jnl','일지 한 줄 쓰기','겨루기 카드의 "투자 일지"에 오늘 판단과 이유를 남겨요']);
    if(R.some(x=>/팔기|비중 줄이기/.test(x.a)))IT.push(['log','판 뒤 내 주식에 매도 기록하기','기록해야 다음 안내가 맞게 나와요']);
    if(IT.length){const left=()=>String(IT.filter(x=>!done[x[0]]).length),cnt=el('span',{class:'cnt',text:left()});
      const box=el('div',{class:'card tdos'},IT.map(([id,t,sub])=>{const b=el('button',{type:'button',class:'tdo','aria-pressed':done[id]?'true':'false',onclick:()=>{done[id]=done[id]?false:t;b.setAttribute('aria-pressed',done[id]?'true':'false');try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}cnt.textContent=left();const o=b.nextElementSibling;if(o&&o.classList.contains('tdorec'))o.remove();
@@ -2785,11 +2788,10 @@ async function mine(V){navRoot();
   const det=el('details',{class:'card addbox'},[el('summary',{text:'＋ 종목 추가'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=await toSym(f.s.value),cost=+f.cost.value;findToss(s),stop=f.stop.value?+f.stop.value:null;
       if(!s||!cost||(!f.qty.value&&!loadMine().some(x=>x.s===s))){msg.textContent='종목, 매수 가격, 수량은 꼭 넣어주세요.';return}
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
-      const old=loadMine().find(x=>x.s===s),M2=loadMine().filter(x=>x.s!==s);const qn=f.qty.value?+f.qty.value:old?.qty||null,dd=f.date.value||old?.date||null;M2.push({s,cost,stop,date:dd,qty:qn,trades:old?.trades||(qn?[[dd||today(),'매수',qn,cost,'처음 넣은 보유']]:undefined),log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,symInput(f.s),el('label',{class:'sub',text:'매수 날짜'}),f.date,f.cost,f.qty,f.stop,el('button',{class:'btn',type:'submit',text:'매매일지 시작'}),msg])]);
+      const old=loadMine().find(x=>x.s===s),M2=loadMine().filter(x=>x.s!==s);const qn=f.qty.value?+f.qty.value:old?.qty||null,dd=f.date.value||old?.date||null;M2.push({s,cost,stop,date:dd,qty:qn,trades:old?.trades||(qn?[[dd||today(),'매수',qn,cost,'처음 넣은 보유']]:undefined),log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,symInput(f.s),el('label',{class:'sub',text:'매수 날짜'}),f.date,f.cost,f.qty,f.stop,el('button',{class:'btn',type:'submit',text:'내 종목에 넣기'}),msg])]);
   const LB=el('div',{cx:'st8'});V.append(grp('보유 종목',M.length,null,[det,LB]));
   {const cs=closedSection();if(cs)V.append(cs)}
   {const os=ovrSection();if(os)V.append(os)}
-  {const rs=reviewSection();if(rs)V.append(rs)}
   {const [BG,BB]=toolBox('내 기록 지키기');BB.append(syncCard(()=>mine(V)));V.append(BG)}
   if(!M.length)det.open=true;
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
@@ -2803,9 +2805,9 @@ async function mine(V){navRoot();
         mid:el('span',{class:sgnc(r.g),text:pct(r.g)}),
         mini:(h.qty?`${h.qty}주`:'수량 없음')+(()=>{const a=r.out[0][1].replace('오늘 할 일: ','');return /^(보유|할 일)/.test(a)?'':' · '+a})(),
         detail:()=>[el('div',{class:'kv'},[['평단',mnyKv(h,h.cost)],['현재가',mnyKv(h,q.price)],['손절',h.stop?mnyKv(h,h.stop):'없음'],['수익',pct(r.g)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(sgnc(r.g)):i===2?'down':i===0?'avg':'',text:v})]))),mmCmds(h,q,r,w,addQ),ovrBox(h,q,r),tradeForm(h,q,addQ,()=>mine(V)),
-          el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(()=>drawM())}},[el('summary',{text:'차트 · 매매일지'}),el('div',{cx:'st12 mt8'},[
+          el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(()=>drawM())}},[el('summary',{text:'차트 · 사고판 기록'}),el('div',{cx:'st12 mt8'},[
           el('canvas',{id,width:640,height:410,role:'img','aria-label':h.s+' 차트'}),
-          h.qty?el('p',{class:'qv',cx:'m0',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),dlogBox(h),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'매매일지'}),tradeList(trades0(h),h,()=>mine(V))]):null,
+          h.qty?el('p',{class:'qv',cx:'m0',text:`${h.qty}주 · 평가손익 ${r.g>=0?'+':'-'}$${Math.abs(Math.round((q.price-h.cost)*h.qty)).toLocaleString()}`}):null,stopLog(h),dlogBox(h),(h.trades||h.qty)?el('div',{cx:'st8'},[el('b',{text:'사고판 기록'}),el('p',{class:'sub',cx:'m0',text:'투자 일지에도 날짜별로 같은 기록이 나와요. 어디서 고쳐도 같이 바뀌어요.'}),tradeList(trades0(h),h,()=>mine(V))]):null,
           el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'손절선 바꾸기',onclick:()=>{f.s.value=h.s;f.cost.value=h.cost;f.stop.value=h.stop||'';det.open=true;det.scrollIntoView({behavior:'smooth',block:'start'});f.stop.focus()}}),
             el('button',{class:'btn ghost',type:'button',text:'목록에서 빼기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){saveMine(loadMine().filter(x=>x.s!==h.s));mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 빠져요'}}})]),
           null])])],
@@ -3406,7 +3408,7 @@ new MutationObserver(()=>{const hd=document.querySelector('header'),f=$('view').
   // 이제 셋을 한꺼번에 시작함. 연습 문제 데이터는 문제를 풀 때만 필요해서 뒤에서 받고(step이 기다림), 동기화는 오늘 탭이 종목을 읽기 직전에만 기다림
   QREADY=(async()=>{try{Q=await (await fetch('data.json')).json();BUYS=Q.filter(q=>q.kind==='buy');QOK=true;return true}catch(e){return false}})();
   if(syncCode())BOOTSYNC=syncPull().catch(()=>false);
-  if(!window.__DEMO)BOOTSYNC=Promise.resolve(BOOTSYNC).then(r=>{fix1205();return r});   // 동기화로 받은 목록에 한 번 바로잡기
+  if(!window.__DEMO)BOOTSYNC=Promise.resolve(BOOTSYNC).then(r=>{fix1205();fix1205b();try{fixReview()}catch(e){}return r});   // 동기화로 받은 목록에 한 번 바로잡기
   if(window.__DEMO==='acctrun'){window.__ACCT=await acctRun().catch(e=>({error:String(e&&e.stack||e)}));return}
   if(window.__DEMO){const D=__DEMO,t='2026-11-20',W=['ANET','META','PLTR','RS'].map(x=>({s:x,pivot:null,earn:null,why:'',added:t}));
     if(!/empty/.test(D)){saveW(W);saveMine([{s:'META',cost:600,stop:540,date:t},{s:'ANET',cost:150,stop:138,date:t}]);try{localStorage.setItem('tt-bowl',JSON.stringify([{s:'CRDF',ko:'카디프 온콜로지',d:t,px:0.9}]))}catch(e){}}
