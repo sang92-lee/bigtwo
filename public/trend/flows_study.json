@@ -1970,5 +1970,143 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-05",
+  "id": "g-biotechnology-biological",
+  "k": "바이오 인수",
+  "new": true,
+  "q": "바이오 생물의약품 업종이 왜 업종 그룹 8위까지 올라왔나요?",
+  "reason": "지도에 없는 후보 · 업종 그룹 8위(82점)인데 지도 밖 추천 종목 3개",
+  "flowing": "yes",
+  "flow_note": "업종 그룹 130개 중 8위(82점, 42종목)이고 추천 177종목 중 6개가 이 업종이에요. 헬스케어 ETF는 석 달 +5.8%로 50일선 위지만 20일은 -3.8%로 쉬었어요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "특허 끝나는 큰 제약사가 바이오 회사를 사들이는 인수 바람",
+    "for": [
+     "사노피가 인스메드를 410억 달러(주당 175달러)에 인수 합의, 3년 만에 가장 큰 바이오 인수 (Fierce Pharma·블룸버그, 날짜 확인 못 함)",
+     "1분기 바이오 인수 금액 840억 달러로 1년 전 444억 달러의 약 두 배 (로이터·딜로직 인용, 2026년)",
+     "바이오센추리: 상반기 인수 금액 1,350억 달러 넘어 2014년 최고 기록(2,093억 달러)을 넘을 속도 (2026년 중반)"
+    ],
+    "against": [
+     "인수 바람 때문에 상장을 미루는 회사도 있다는 보도 (바이오스페이스, 2026년)",
+     "업종 그룹 순위와 실제 인수 소식이 시기상 겹치는지는 날짜까지 맞춰 보지 못했어요"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "큰 바이오 회사의 실적이 다시 좋아짐",
+    "for": [
+     "암젠 3분기 매출 104억 달러(+8%), 조정 주당이익 6.45달러(+14%), 연간 전망 상향 (암젠 발표, 2026-11-03)",
+     "바이오젠 주당이익 1.99달러로 예상 1.62달러를 넘었고, 11월 9일 1년 최고 종가 254.87달러 (벤징가 데이터, 2026-11)"
+    ],
+    "against": [
+     "암젠 뼈 질환 약 프롤리아 -45%, 엑스지바 -47%로 복제약에 매출이 깎임 (암젠, 2026-11-03)",
+     "추천 목록의 바이오젠 이익 숫자가 -119, -85, -104%로 빨라지는 모습이 아니에요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "금리·약값 정책 부담이 줄어서 다시 사는 돈",
+    "for": [
+     "약값을 깎아 주는 대신 관세를 면제받는 합의에 제약사 26곳이 서명했다는 글 (서브스택, 2026-08, 근거 약함)"
+    ],
+    "against": [
+     "미국 중앙은행이 9월에 금리를 올렸고 12월 8~9일에 또 올릴 거라는 글이 있어요 (킬킨 등, 공식 확인 못 함)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "숫자상 돈은 들어오고, 이유는 큰 제약사의 바이오 인수 바람이 가장 그럴듯해요(인수 금액 숫자 + 사노피·인스메드 410억 달러). 다만 지도의 '헬스케어(헬스케어·제약)' 물길에 붙는 한 갈래라서 새 물길로 올리지 않았어요.",
+  "why": "",
+  "wrong": "인수 발표가 줄고 바이오 ETF가 50일선 아래로 내려가며, 업종 그룹 점수가 70점 밑으로 떨어지면 인수 바람 가설이 약해진 거예요. 금리를 올린 뒤 작은 바이오만 크게 빠져도 그래요.",
+  "next": "12월 8~9일 미국 금리 결정, 12월 바이오젠 루푸스 3상 결과, 사노피·인스메드 인수 마무리 여부, 업종 그룹 점수가 80점 위에 남는지.",
+  "chain": [],
+  "chk": [
+   "지도에 적혀 있던 근거가 없어서 확인할 것이 없었어요."
+  ],
+  "src": [
+   {
+    "t": "AMGEN REPORTS THIRD QUARTER 2026 FINANCIAL RESULTS",
+    "u": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results",
+    "d": "2026-11-03"
+   },
+   {
+    "t": "Sanofi inks massive $41B Insmed buyout for post-Dupixent growth drivers",
+    "u": "https://www.fiercebiotech.com/pharma/sanofi-inks-41b-insmed-buyout-post-dupixent-growth-drivers",
+    "d": ""
+   },
+   {
+    "t": "Big Pharma M&A set for mega year as patent expiries drive deal urgency",
+    "u": "https://www.investing.com/news/stock-market-news/big-pharma-ma-set-for-mega-year-as-patent-expiries-drive-deal-urgency-4653562",
+    "d": ""
+   },
+   {
+    "t": "BioCentury: biotech M&A on pace for record",
+    "u": "https://www.biocentury.com/article/660132",
+    "d": ""
+   },
+   {
+    "t": "Biotech Stocks More Than Doubled The S&P 500's Gain",
+    "u": "https://finance.yahoo.com/healthcare/articles/biotech-stocks-more-doubled-p-054031803.html",
+    "d": ""
+   },
+   {
+    "t": "Biogen BIIB charts",
+    "u": "https://www.benzinga.com/quote/BIIB/charts",
+    "d": ""
+   },
+   {
+    "t": "From drought to demand: biotech IPOs roar back with Kailera and Alamar",
+    "u": "https://fortune.com/2026/04/18/from-drought-to-demand-biotech-ipos-roar-back-with-kailera-and-alamar/",
+    "d": "2026-04-18"
+   },
+   {
+    "t": "Biotech is showing what an open window really looks like",
+    "u": "https://www.foley.com/insights/publications/2026/11/biotech-is-showing-what-an-open-window-really-looks-like/",
+    "d": ""
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-11-03",
+    "t": "복제약 출시로 암젠의 오래된 대형 약 매출이 줄고 있어요",
+    "hit": "3분기 프롤리아 -45%, 엑스지바 -47%. 새 약이 늘어 전체 매출은 +8%로 버텼어요",
+    "who": [
+     {
+      "n": "암젠 3분기 실적 발표",
+      "d": "2026-11-03",
+      "t": "복제약 출시로 암젠의 오래된 대형 약 매출이 줄고 있어요",
+      "u": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-11-03",
+    "t": "암젠은 3분기 실적 뒤 올해 매출 전망을 382~394억 달러에서 389~397억 달러로 올렸어요. 리파타, 테즈파이어, 임델트라 같은 새 약이 끌었어요.",
+    "s": "암젠 발표",
+    "u": "https://investors.amgen.com/news-releases/news-release-details/amgen-reports-third-quarter-2026-financial-results"
+   },
+   {
+    "b": "",
+    "d": "2026-04-18",
+    "t": "바이오 상장 시장이 다시 열렸어요. 카일레라가 6억 2,500만 달러를 모아 나스닥 역사상 가장 큰 바이오 상장으로 꼽혀요. 추천 목록의 새내기(COAG, IAM)도 이 흐름 위에 있어요.",
+    "s": "포춘",
+    "u": "https://fortune.com/2026/04/18/from-drought-to-demand-biotech-ipos-roar-back-with-kailera-and-alamar/"
+   }
+  ],
+  "applied": false
  }
 ]
