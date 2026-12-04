@@ -808,5 +808,145 @@
   },
   "how": "Claude Code·Max 구독",
   "applied": false
+ },
+ {
+  "d": "2026-12-04",
+  "id": "g-ordnance-and-accessories",
+  "k": "총기 수요",
+  "new": true,
+  "q": "미국 총기 업종(Ordnance And Accessories)이 왜 업종 순위 3위까지 올라왔나?",
+  "reason": "지도에 없는 후보 · 업종 그룹 3위(89점)인데 지도 밖 추천 종목 2개",
+  "flowing": "yes",
+  "flow_note": "업종 그룹 130개 중 3위(89점), 추천 목록에 RGR·SWBI 둘 다 RS 93. SWBI는 12/3 장 뒤 +8% 올라 52주 신고가 위로 갔어요. 그룹 50일선·거래량 숫자는 없어요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "11월 중간선거 뒤 규제를 걱정한 사람들의 미리 사기 수요",
+    "for": [
+     "판매용 총기 신원조회(업계 조정치) 11월 1,816,213건, 작년보다 +29% (TTAG·업계 매체, 2026-12)",
+     "민주당이 11/3 선거에서 상원·하원 모두 차지 (OPB, 2026-11-04)",
+     "SWBI: 11월 후반 주문 급증, 3분기 매출 +45% 이상으로 올림 (SWBI 실적 발표, 2026-12-03)"
+    ],
+    "against": [
+     "대통령이 민주당 법안에 거부권을 쓰겠다고 해서 실제 규제 가능성은 낮아요 (OPB, 2026-11-04)",
+     "선거 뒤 원인은 업계 매체의 추정이고, 이런 반짝 수요는 2021년 뒤처럼 금방 식곤 했어요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "2025년 바닥 뒤 총기 수요가 원래대로 회복되는 중",
+    "for": [
+     "10월 신고조회 1,402,422건, +7.9% (선거 전, 업계 매체, 2026-11-06)",
+     "RGR 3분기 매출 +16.5%, 주당순이익 0.36달러(작년 0.10) (RGR 발표, 2026-11-04)"
+    ],
+    "against": [
+     "2025년 11월 -7%로 작년 비교 기준이 낮아서 생긴 착시일 수 있어요",
+     "SWBI 자체 브랜드 연간 성장은 10~15%로 +29%보다 훨씬 작아요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "SWBI의 Savage Arms 인수로 생긴 매출 증가",
+    "for": [
+     "10/21 인수 완료, 약 1.6억 달러, Savage 연매출 약 1.6억 달러 (SWBI 8-K, 2026-10)"
+    ],
+    "against": [
+     "업종 전체 신고조회도 +29%라서 한 회사 인수만으로는 설명이 안 돼요"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "11월 선거에서 민주당이 의회를 모두 차지한 뒤 총기 신원조회가 29% 늘었고, SWBI는 주문 급증으로 전망을 올렸어요. 서로 독립인 근거가 셋이라 found예요. 다만 선거 전부터 회복 중이었고 반짝 수요일 수 있어서 확신은 보통이에요.",
+  "why": "11/3 중간선거에서 민주당이 상원·하원을 모두 차지한 뒤 판매용 총기 신원조회가 11월 +29%(1,816,213건)였어요. SWBI는 11월 후반 주문 급증으로 3분기 매출 +45% 이상, 연간 +30%로 전망을 올렸어요. RGR도 3분기 매출 +16.5%로 이미 회복 중이었어요.",
+  "wrong": "12월 신고조회가 작년과 비슷하거나 줄고, 유통 재고가 쌓이고, SWBI·RGR 다음 분기 주문이 꺾이면 반짝 수요였다는 뜻이에요.",
+  "next": "2027년 1월 초 12월 신고조회(+10% 넘나), 2월 RGR 4분기 매출(+15% 이상?), 3월 초 SWBI 3분기 매출 +45% 달성 여부.",
+  "chain": [
+   {
+    "n": "총기 제조",
+    "sub": "권총·소총",
+    "note": "주문이 갑자기 몰리면 생산 능력이 병목이에요. 이미 공장을 돌리던 큰 회사가 마진 개선(SWBI 28%, RGR 이익 3배)으로 돈을 벌어요.",
+    "cos": [
+     "Smith & Wesson SWBI",
+     "Sturm Ruger RGR"
+    ],
+    "why": [
+     {
+      "nm": "Smith & Wesson SWBI",
+      "why": "2분기 매출 1.518억 달러(+21.8%), 마진 28.0%(작년 24.3%), 3분기 매출 +45% 이상 전망"
+     },
+     {
+      "nm": "Sturm Ruger RGR",
+      "why": "3분기 매출 1.476억 달러(+16.5%), 주당순이익 0.36달러(작년 0.10), 빚 없음"
+     }
+    ]
+   },
+   {
+    "n": "탄약",
+    "sub": "총알 수요",
+    "note": "총이 새로 팔리면 탄약이 따라 팔려요. Winchester 탄약을 만드는 Olin이 걸리지만, 화학 사업이 커서 효과는 작을 수 있어요.",
+    "cos": [
+     "Olin OLN"
+    ],
+    "why": [
+     {
+      "nm": "Olin OLN",
+      "why": "Winchester 탄약 부문을 가진 회사. 이번에 탄약 숫자는 확인 못 함"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "지도에 적힌 근거가 없어서 확인할 것이 없어요 (이번 공부의 숫자는 모두 새로 찾은 것)"
+  ],
+  "src": [
+   {
+    "t": "Smith & Wesson Brands Reports Second Quarter Fiscal 2027 Financial Results",
+    "u": "https://www.stocktitan.net/news/SWBI/smith-wesson-brands-inc-reports-second-quarter-fiscal-2027-financial-xkuwce21pgeo.html",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Smith & Wesson (SWBI) Raises Outlook as Late-November Orders Surge",
+    "u": "https://www.gurufocus.com/news/9238904/smith-wesson-swbi-raises-outlook-as-latenovember-orders-surge",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Sturm, Ruger & Company Reports Third Quarter 2026 Results",
+    "u": "https://www.morningstar.com/news/business-wire/20261104806361/sturm-ruger-company-inc-reports-third-quarter-2026-results",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "November Gun Sales Surge 29% After Midterm Elections",
+    "u": "https://www.thetruthaboutguns.com/november-2026-gun-sales-surge/",
+    "d": "2026-12"
+   },
+   {
+    "t": "Black Friday Week Firearm Background Checks Top 682,000",
+    "u": "https://gunsamerica.com/digest/black-friday-firearm-background-checks-2026/",
+    "d": "2026-11"
+   },
+   {
+    "t": "NSSF federal NICS data shows October gun sales up 8% year over year",
+    "u": "https://www.guns.com/news/2026/11/06/nssf-federal-nics-data-shows-october-gun-sales-up-8-year-over-year",
+    "d": "2026-11-06"
+   },
+   {
+    "t": "Democrats win full control of Congress, ushering in a new era of divided government",
+    "u": "https://www.opb.org/article/2026/11/04/2026-midterms-democrats-win-the-senate/",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Smith & Wesson Acquires Savage Arms (SEC 8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001092796/000119312526427316/d166089dex991.htm",
+    "d": "2026-10-21"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "applied": true
  }
 ]
