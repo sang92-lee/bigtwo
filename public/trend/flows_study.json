@@ -948,5 +948,204 @@
   "px": {},
   "how": "Claude Code·Max 구독",
   "applied": true
+ },
+ {
+  "d": "2026-12-04",
+  "id": "sec",
+  "k": "보안",
+  "new": false,
+  "q": "보안주가 시장과 따로 크게 오르는 진짜 이유는 'AI 때문에 보안이 필수비용이 됐다'인가",
+  "reason": "골라서 공부",
+  "flowing": "yes",
+  "flow_note": "9종목 모두 50·200일선 위(1주 전 50일선 위 5개→9개), 한 달 가운데 값 +36.6%로 지도 전체 +2.2%를 크게 앞서요. 소프트웨어 ETF는 50일선 아래라 보안만 따로 세요.",
+  "num": {
+   "n": 9,
+   "r1m": 36.6,
+   "r3m": 47.1,
+   "a50": 9,
+   "a200": 9,
+   "a50h": [
+    5,
+    5,
+    9
+   ],
+   "acc": 70,
+   "dis": 30,
+   "pw": 5,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "AI가 공격·업무에 쓰이며 지킬 곳이 늘어 보안이 필수비용이 됐다",
+    "for": [
+     "크라우드스트라이크 새로 는 연간 반복 매출 4.19억 달러 사상 최대, +58% (회사 발표 2026-11-23)",
+     "옥타 'AI 에이전트용' 고객 한 분기에 2배, 역대 2위 계약에 포함 (회사 발표 2026-12-01)",
+     "CIA·국가정보국 해킹, 수사관들이 AI 해킹 도구 사용 의심 (CNN 2026-11-24)"
+    ],
+    "against": [
+     "AI 도구 사용은 아직 공식 확인 안 됨 (워싱턴타임스 2026-11-25)",
+     "옥타 매출 +12%로 느림, 팔로알토 매출 +39%엔 사이버아크 인수분 섞임 (2026-11-18)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "한국은 잇단 해킹+내년 공시 규제+실적이 겹쳤다",
+    "for": [
+     "금융보안원 해킹(11/11)·CIA 해킹 뒤 보안 테마 상승률 1위, 안랩 상한가 (한국경제 2026-11-25)",
+     "2027년 1월 정보보호 공시 의무 전 상장사로 확대, 지니언스 3분기 영업이익 +253% (한국경제 2026-11-25)"
+    ],
+    "against": [
+     "사고 소식에 하루 급등하는 테마 성격, 실적 뒷받침이 관건이라는 지적 (네이트 2026-11-29)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "인수합병·양자암호 소식이 하루하루 끌어올렸다",
+    "for": [
+     "크라우드스트라이크가 지스케일러를 약 439억 달러 주식으로 인수 합의 (2026-11-23)",
+     "국가안보국 양자내성 암호 전환 권고+빅테크 8곳 성명 뒤 클라우드플레어·실SQ 급등 (Investing 2026-12)"
+    ],
+    "against": [
+     "하루짜리 소식, 실SQ는 매출이 작고 1년 고점에서 -35.6%"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "숫자상 돈이 확실히 와요. 가장 그럴듯한 이유는 'AI가 공격도 하고 일도 하니 지킬 곳이 늘었다'이고, 기록적인 연간 반복 매출, AI 에이전트 신원 고객 2배, CIA 해킹이라는 따로 확인한 근거가 있어요. 한국은 해킹 사고와 2027년 공시 규제가 더해졌어요. 지스케일러 급등은 인수 가격 영향이 커요.",
+  "why": "AI가 해킹 도구로 쓰이고(CIA 해킹에서 AI 도구 의심), 회사 안에선 AI 에이전트가 시스템에 들어가요. 크라우드스트라이크 새 연간 반복 매출이 사상 최대(+58%)이고 옥타 AI 에이전트 고객이 한 분기에 2배가 됐어요. 한국은 2027년 1월 정보보호 공시가 전 상장사로 넓어져요.",
+  "wrong": "다음 분기 크라우드스트라이크 새 연간 반복 매출 증가가 꺾이거나, 해킹 소식이 끊긴 뒤 한국 보안주가 50일선 아래로 내려가고 큰 거래량 하락일이 늘면 틀린 거예요.",
+  "next": "커머볼트 1월 말 실적(구독 연간 반복 매출 목표 12.05~12.15억 달러), 2027-01 공시 확대 시행, 2월 한국 4분기 실적, 3월 초 크라우드스트라이크 실적",
+  "chain": [
+   {
+    "n": "위협 탐지",
+    "sub": "AI 공격 막",
+    "note": "AI 해킹이 빨라지면 실시간 탐지가 병목이에요. 기록적 연간 반복 매출을 낸 큰 플랫폼과 한국 탐지·대응 업체가 돈을 벌어요.",
+    "cos": [
+     "크라우드스트라이크 CRWD",
+     "팔로알토 PANW",
+     "지니언스",
+     "안랩"
+    ],
+    "why": [
+     {
+      "nm": "크라우드스트라이크 CRWD",
+      "why": "매출 +28%, 새 연간 반복 매출 +58% 사상 최대, 지스케일러 인수 합의(2026-11-23)"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "매출 +39%, 차세대 보안 연간 반복 매출 +66%(사이버아크 인수분 포함), 연간 전망 올림"
+     },
+     {
+      "nm": "지니언스",
+      "why": "3분기 영업이익 38억원 +253%, 예상치 2배. 석 달 +181.5% 이미 크게 오름"
+     },
+     {
+      "nm": "안랩",
+      "why": "계약부채 701억원 +29.9%로 앞으로 매출 쌓임. 석 달 +192.7% 이미 크게 오름"
+     }
+    ]
+   },
+   {
+    "n": "신원·권한",
+    "sub": "AI 출입증",
+    "note": "사람 대신 AI 에이전트가 시스템에 들어가니 누가 무엇을 할 수 있나를 관리하는 곳이 병목이에요.",
+    "cos": [
+     "옥타 OKTA",
+     "라온시큐어"
+    ],
+    "why": [
+     {
+      "nm": "옥타 OKTA",
+      "why": "AI 에이전트용 고객 한 분기 2배, 남은 계약 50억 달러 +17%, 매출 +12%(2026-12-01)"
+     },
+     {
+      "nm": "라온시큐어",
+      "why": "한국 신원 인증 대표주, 실적 숫자는 확인 못 함. 석 달 +133.9% 이미 크게 오름"
+     }
+    ]
+   },
+   {
+    "n": "데이터 복구",
+    "sub": "뚫린 뒤 복구",
+    "note": "다 막을 순 없으니 뚫린 뒤 신원 시스템과 데이터를 되살리는 곳으로 돈이 가요.",
+    "cos": [
+     "커머볼트 CVLT"
+    ],
+    "why": [
+     {
+      "nm": "커머볼트 CVLT",
+      "why": "신원 복구·데이터 보안이 새 연간 반복 매출의 약 30%, 계정 관리 복구 매출 약 2배, 매출 +13%"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "'석 달 +70.3%'는 지스케일러 한 종목 숫자예요. 9종목 가운데 값은 +47.1% (숫자가 다름)",
+   "한국 보안주 석 달 두 배 넘게: 안랩 +192.7%, 지니언스 +181.5%, 라온시큐어 +133.9% (맞음)",
+   "'7개 모두 200일선 위': 지금은 9개 모두 위 (맞음, 종목 수는 늘었음)",
+   "의교창 2026-10-28 '다음 주도주 후보로 보안': 검색으로 확인 못 함",
+   "커머볼트 신원 복구 30%·신원 구독 약 2배·매출 +13% (맞음, 2026-10-28 발표)"
+  ],
+  "src": [
+   {
+    "t": "코스피 반토막 난 사이 3배로 뛰었다…보안주 고공행진",
+    "u": "https://www.hankyung.com/article/2026112505786",
+    "d": "2026-11-25"
+   },
+   {
+    "t": "폭락장서 역주행한 보안株…해킹 테마 넘어 실적주 될까",
+    "u": "https://m.news.nate.com/view/20261129n05658",
+    "d": "2026-11-29"
+   },
+   {
+    "t": "CrowdStrike Reports Third Quarter Fiscal Year 2027 Financial Results",
+    "u": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial",
+    "d": "2026-11-23"
+   },
+   {
+    "t": "Okta Announces Third Quarter Fiscal Year 2027 Financial Results",
+    "u": "https://stockhouse.com/news/press-releases/2026/12/01/okta-announces-third-quarter-fiscal-year-2027-financial-results",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Palo Alto Networks Reports Fiscal First Quarter 2027 Financial Results",
+    "u": "https://www.placera.se/pressmeddelanden/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results-20261118",
+    "d": "2026-11-18"
+   },
+   {
+    "t": "CIA hit by hack impacting unclassified information",
+    "u": "https://www.cnn.com/2026/11/24/politics/cia-odni-hack-unclassified-information",
+    "d": "2026-11-24"
+   },
+   {
+    "t": "Cybersecurity breach at CIA, ODNI affects unclassified information",
+    "u": "https://www.washingtontimes.com/news/2026/nov/25/cybersecurity-breach-cia-odni-impacts-unclassified-information/",
+    "d": "2026-11-25"
+   },
+   {
+    "t": "Cybersecurity stocks rise on quantum encryption warning",
+    "u": "https://www.investing.com/news/stock-market-news/cybersecurity-stocks-rise-on-quantum-encryption-warning-93CH-5064805",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Commvault fiscal 2Q27 financial results",
+    "u": "https://www.storagenewsletter.com/2026/10/28/commvault-fiscal-2q27-financial-results/",
+    "d": "2026-10-28"
+   }
+  ],
+  "px": {
+   "CRWD": 271.62,
+   "PANW": 461.91,
+   "ZS": 302.75,
+   "053800.KQ": 173000.0,
+   "OKTA": 232.17,
+   "042510.KQ": 20700.0,
+   "263860.KQ": 49550.0,
+   "NET": 373.65,
+   "LAES": 3.53
+  },
+  "how": "Claude Code·Max 구독",
+  "applied": true
  }
 ]
