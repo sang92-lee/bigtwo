@@ -239,7 +239,7 @@ prev = [r for r in ST if r.get('id') == f['id']][-3:]
 PACK = (
     f"## 공부할 물길\n- id {f['id']} | {f.get('k')} · {f.get('flow')} | 산업 {f.get('ind')} | 상태 {F['states'].get(f.get('st'), f.get('st'))}"
     f" | 물 높이 {num['pw']}({F['pw'][min(max(num['pw'], 0), 5)]}), 방향 {num['tr']}\n- 지금 지도에 적힌 이유: {f.get('why')}\n- 물 높이 근거: {f.get('pwn')}\n"
-    f"- 고른 까닭: {reason}\n- 지금까지 근거를 낸 곳:\n" + ('\n'.join(f"  - {w.get('n')} ({w.get('d')}): {w.get('t')}" for w in f.get('who', [])) or '  없음')
+    f"- 고른 까닭: {reason}\n- 둑(돈을 막는 사건): " + ('; '.join(f"{x.get('d')} {x.get('t')} ({x.get('hit')})" for o in [f] + f.get('br', []) for x in o.get('dam', [])) or '없음') + "\n- 지금까지 근거를 낸 곳:\n" + ('\n'.join(f"  - {w.get('n')} ({w.get('d')}): {w.get('t')}" for w in f.get('who', [])) or '  없음')
     + "\n- 갈래: " + (' / '.join(f"{b['n']}({', '.join(b.get('cos') or [])})" for b in f.get('br', [])) or '없음')
     + "\n\n## 지도에 걸린 회사 숫자 (" + f"{PX.get('us')} 미국 · {PX.get('kr')} 한국 종가)\n" + ('\n'.join(co_line(c) for c in names) or '  없음')
     + (f"\n  → 묶어 보면: 종목 {num['n']}개 · 한 달 가운데 값 {num['r1m']}% · 석 달 {num['r3m']}% · 50일선 위 {num['a50']}개(같은 종목이 한 달 전 {num['a50h'][0]}개 → 1주 전 {num['a50h'][1]}개 → 지금 {num['a50h'][2]}개)"
