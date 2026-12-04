@@ -53,6 +53,18 @@ def apply(F, A):
         f = F['flows'][-1]; F['ver'] = F.get('ver', 1) + 1
     if not f: return 0
     f['study'] = dict(d=A['d'], v=A['verdict'], t=A.get('sum', ''))
+    # 공부하다 보이면 다 넣기(해기 2026-12-04 "공부하다가 보이면 좋은거 이런건 다 넣어줘"): 판정과 상관없이
+    # 돈을 막는 사건은 반대 의견(dam)에, 확인한 좋은 사실은 공부한 내용(memo)에. 같은 일은 한 번
+    for key, cap in (('dam', 6), ('memo', 12)):
+        for x in A.get(key) or []:
+            o = next((b for b in f.get('br', []) if b['n'] == x.get('b')), f) if x.get('b') else f
+            L = o.setdefault(key, []); us = {w.get('u') for w in x.get('who', [])} | {x.get('u')} - {None}
+            if any(y.get('t') == x['t'] or us & ({w.get('u') for w in y.get('who', [])} | {y.get('u')}) for y in L): continue
+            y = {k: v for k, v in x.items() if k != 'b'}
+            if key == 'dam': y.update(at=A['d'], v=F.get('ver', 1))
+            L.append(y)
+            if key == 'dam': L.sort(key=lambda z: z.get('d') or '')
+            del L[:-cap]
     if A['verdict'] != 'found': return 0
     nv = F.get('ver', 1) + 1; new = 0
     F.setdefault('tk', {}).update(A.get('tk') or {})
@@ -276,6 +288,10 @@ SYSTEM = """너는 해기의 앱 '불기둥 챔피언'의 물길 지도에서, �
 3. 사슬 — 그 이유가 맞다면 어디가 병목이고 누가 돈을 버나. 갈래 1~3개와 갈래마다 회사 1~4개. 회사는 확실히 아는 상장사만(미국 티커, 한국은 6자리 코드에 .KS/.KQ),
    그 흐름으로 이익·매출이 실제로 느는 곳을 앞에 둔다. 석 달에 크게 오른 곳(+80% 넘게)은 '이미 크게 오름'이라고 적는다. 모르면 비운다.
 4. 틀렸다면 무엇이 보일까, 다음에 무엇을 확인하면 되나(날짜·숫자).
+5. 공부하다 본 것 — 판정과 상관없이 버리지 않고 적는다(해기: "공부하다가 보이면 좋은 거 다 넣어줘").
+   dam: 이 물길로 오는 돈을 실제로 막는 사건(수출 통제·조사·출하 중단·주문 연기·실적 경고·매출 부진 보도). 날짜와 출처 주소가 있는 것만, 0~2개.
+   memo: 이 물길을 이해하는 데 좋은 확인된 사실(숫자·발표·계약), 0~3개. 둘 다 위 '반대 의견'·'공부한 내용'에 이미 있는 건 빼고, 지어내지 않는다.
+   갈래에 붙일 일이면 "b"에 지금 갈래 이름을 그대로 쓴다(없으면 비움 → 물길 전체).
 
 판정:
 - found: 가장 그럴듯한 가설에 서로 독립인 근거가 둘 이상 있다(예: 숫자 + 확인된 사건, 또는 서로 다른 두 사건). 이때만 지도에 적을 이유(why)·이름(flow·short)·갈래(chain)를 낸다.
@@ -295,6 +311,8 @@ SYSTEM = """너는 해기의 앱 '불기둥 챔피언'의 물길 지도에서, �
  "chain": [{"n": "갈래 이름(8자 안)", "sub": "짧은 설명(7자 안)", "note": "왜 여기가 병목이고 누가 돈을 버나(120자 안)",
             "cos": [{"nm": "회사이름 TICK 또는 한국 회사이름", "s": "TICK 또는 005930.KS", "m": "us|kr", "why": "이 회사가 걸린 자리와 확인한 숫자(90자 안)"}]}],
  "chk": ["지도에 이미 적혀 있던 근거를 확인한 결과 한 줄씩 (맞음 / 숫자가 다름 / 확인 못 함) (120자 안)"],
+ "dam": [{"b": "갈래 이름 또는 빈칸", "d": "사건 날짜 YYYY-MM-DD", "t": "무엇이 막나(70자 안)", "hit": "누가 얼마나 영향받나, 확인한 숫자(100자 안)", "n": "출처 이름", "u": "주소"}],
+ "memo": [{"b": "갈래 이름 또는 빈칸", "d": "YYYY-MM-DD", "t": "좋은 사실, 숫자와 함께 쉬운 말로(130자 안)", "s": "출처 이름", "u": "주소"}],
  "src": [{"t": "글 제목 또는 발표 이름", "u": "주소", "d": "YYYY-MM-DD"}]}"""
 USER = f"오늘 {TODAY}\n\n{PACK}"
 if DRY: print(USER); print('\n...', len(USER), '글자'); sys.exit(0)
@@ -387,8 +405,18 @@ rec = dict(d=TODAY, id=f['id'], k=(clip(R.get('k'), 8) if CAND and R.get('k') el
            wrong=clip(R.get('wrong'), 170), next=clip(R.get('next'), 150), chain=chain, chk=[clip(x, 150) for x in (R.get('chk') or []) if clip(x, 150)][:5], src=src,
            px={TK[c]['s']: T[TK[c]['s']].get('px') for c in names if c in TK and TK[c]['s'] in T}, how=os.environ.get('FLOW_STUDY_HOW') or 'Claude Code·Max 구독')
 
+BRN = {b['n'] for b in f.get('br', [])}
+okb = lambda x: clip(x.get('b'), 12) if clip(x.get('b'), 12) in BRN else ''
+isu = lambda x: bool(re.match(r'https?://', str(x.get('u') or '')))
+dam = [dict(b=okb(x), d=clip(x.get('d'), 10) or TODAY, t=clip(x.get('t'), 80), hit=clip(x.get('hit'), 110),
+            who=[dict(n=clip(x.get('n'), 20) or '출처', d=clip(x.get('d'), 10) or TODAY, t=clip(x.get('t'), 60), u=clip(x.get('u'), 300))])
+       for x in (R.get('dam') or [])[:2] if isinstance(x, dict) and clip(x.get('t'), 80) and isu(x)]
+memo = [dict(b=okb(x), d=clip(x.get('d'), 10) or TODAY, t=clip(x.get('t'), 140), s=clip(x.get('s'), 20) or '출처', u=clip(x.get('u'), 300))
+        for x in (R.get('memo') or [])[:3] if isinstance(x, dict) and clip(x.get('t'), 140) and isu(x)]
+rec.update(dam=dam, memo=memo)
+
 # ---------- 4) 지도에 얹고 기록 ----------
-A = dict(id=f['id'], d=TODAY, verdict=verdict, sum=rec['sum'])
+A = dict(id=f['id'], d=TODAY, verdict=verdict, sum=rec['sum'], dam=dam, memo=memo)
 if verdict == 'found':
     A.update(why=rec['why'], wrong=rec['wrong'], flow=clip(R.get('flow'), 20), short=clip(R.get('short'), 6), tk=newtk,
              br=[dict(n=b['n'], sub=b['sub'], note=b['note'], cos=b['cos']) for b in chain if b['cos']])
@@ -399,5 +427,5 @@ F = rd(P_FL)   # 그사이 다른 작업이 고쳤을 수 있어 다시 읽음
 n_new = apply(F, A); rec['applied'] = verdict == 'found'
 ST = [r for r in ST if not (r.get('id') == f['id'] and r.get('d') == TODAY)] + [rec]
 wr(P_FL, F); wr(P_ST, ST[-60:], compact=False)
-status(True, rec['how'], f"{f.get('k')} 공부: {VERD[verdict]}" + (f" · 새 갈래 {n_new}" if n_new else '') + (f" · 문제: {'; '.join(ERR)[:100]}" if ERR else ''), id=f['id'], verdict=verdict, sum=rec['sum'], add=A, use=[*U0, *usage()])
+status(True, rec['how'], f"{f.get('k')} 공부: {VERD[verdict]}" + (f" · 새 갈래 {n_new}" if n_new else '') + (f" · 반대 의견 {len(dam)}" if dam else '') + (f" · 공부한 내용 {len(memo)}" if memo else '') + (f" · 문제: {'; '.join(ERR)[:100]}" if ERR else ''), id=f['id'], verdict=verdict, sum=rec['sum'], add=A, use=[*U0, *usage()])
 print('flow_study:', f['id'], VERD[verdict], '|', rec['sum'][:120]); print('  가설', [(h['t'][:30], h['conf'], len(h['for']), len(h['against'])) for h in hyp]); print('  갈래', [(b['n'], b['cos']) for b in chain], '| 출처', len(src))
