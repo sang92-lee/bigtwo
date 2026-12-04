@@ -11,10 +11,14 @@ on:
     # GitHub 예약은 가끔 늦거나 빠짐(12/04 아침 7:17이 안 돎) → 8:47·10:47에 한 번 더. 오늘 이미 돌았으면 바로 끝냄
     - cron: "47 23 * * *"
     - cron: "47 1 * * *"
+  # 맥에서 깨우기(해기 2026-12-04 "맥에서 깨워서"): GitHub 예약이 자주 빠져서, 맥의 launchd가 scan/kick.sh로
+  # 지금 main에 'kick-flows-날짜' 표를 올리면 돈다. 다 돌면 그 표는 지움
+  push:
+    tags: ["kick-flows-*"]
   workflow_dispatch:
     inputs:
       auto:
-        description: "서버 예약이 부름(1이면 오늘 이미 돌았을 때 건너뜀)"
+        description: "1이면 오늘 이미 돌았을 때 건너뜀"
         required: false
         default: ""
 permissions:
@@ -25,15 +29,17 @@ jobs:
     timeout-minutes: 180   # 물길 만들기(두 번 물음) + 물길 공부(한 번) + 물 높이까지 넉넉히
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 깨우기 표로 불려도 main에서 돌고 main에 올림
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       # 스캔과 같은 판으로 고정 (pandas 3은 .values가 읽기 전용이라 다르게 돎)
       - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
-      - name: 오늘 이미 돌았나 (예약·서버 예약으로 불렸을 때만)
+      - name: 오늘 이미 돌았나 (예약·맥 깨우기로 불렸을 때만)
         id: g
         run: |
-          if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.auto }}" = "1" ]; } && python -c "import json,datetime;r=json.load(open('public/trend/flows_make_run.json'));k=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat();raise SystemExit(0 if str(r.get('t',''))[:10]==k else 1)"; then echo "오늘 이미 돌았어요 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          if { [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.auto }}" = "1" ]; } && python -c "import json,datetime;r=json.load(open('public/trend/flows_make_run.json'));k=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat();raise SystemExit(0 if str(r.get('t',''))[:10]==k else 1)"; then echo "오늘 이미 돌았어요 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - name: 물길 만들기 · 새 회사 숫자 · 물 높이
         if: steps.g.outputs.skip != '1'
         env:
@@ -52,3 +58,6 @@ jobs:
           git config user.email "trend-scan-bot@users.noreply.github.com"
           git add public/trend/flows.json public/trend/flows_make_run.json public/trend/flows_seen.json public/trend/flows_cand.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json public/trend/flows_study.json public/trend/flows_study_run.json
           git diff --cached --quiet || (git commit -m "물길 만들기 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))
+      - name: 깨우기 표 지우기
+        if: always() && github.event_name == 'push'
+        run: git push -q origin ":refs/tags/${{ github.ref_name }}" || true

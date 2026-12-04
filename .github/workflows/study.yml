@@ -8,6 +8,10 @@ on:
   # 5시간 한도 50%·한 주 한도 70%를 넘었으면 쉼(flow_study.py) → 해기가 쓸 몫은 남음. 공개 저장소라 Actions 시간은 무료
   schedule:
     - cron: "27 3,5,7,9,11,13,15,17,19 * * *"
+  # 맥에서 깨우기(해기 2026-12-04 "맥에서 깨워서"): GitHub 예약이 자주 빠져서, 맥의 launchd가 scan/kick.sh로
+  # 지금 main에 'kick-study-날짜' 표를 올리면 돈다. 다 돌면 그 표는 지움
+  push:
+    tags: ["kick-study-*"]
   workflow_dispatch:
     inputs:
       id:
@@ -26,6 +30,8 @@ jobs:
     timeout-minutes: 350   # 물길 하나에 15~25분 · 전부(12개쯤)면 4~5시간. 하나 끝날 때마다 올리므로 중간에 끊겨도 한 데까지는 남음(다시 돌리면 남은 것만 함)
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 깨우기 표로 불려도 main에서 돌고 main에 올림
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -57,3 +63,6 @@ jobs:
           python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
           python scan/flow_judge.py || echo "물 높이 실패 (flows_run.json 확인)"
           save "물길 공부 뒤 숫자·물 높이 $(date -u +%Y-%m-%d)"
+      - name: 깨우기 표 지우기
+        if: always() && github.event_name == 'push'
+        run: git push -q origin ":refs/tags/${{ github.ref_name }}" || true
