@@ -5,6 +5,10 @@ on:
     # 정각은 GitHub 예약이 몰려 2~12시간씩 밀림(12/1 실행은 12시간 늦음) → 정각을 피하고 예비로 한 번 더. 바뀐 게 없으면 두 번째는 커밋하지 않음
     - cron: "37 21 * * 1-5"
     - cron: "37 23 * * 1-5"
+  # 맥에서 깨우기(2026-12-05): GitHub 예약이 늦게 돌아서(12/04 장 시작 체결이 13시간 늦게 22:26에 돌아 미국 장 전이라 체결 못 함),
+  # 맥의 launchd가 scan/kick.sh scan로 main에 'kick-scan-날짜' 표를 올리면 돈다. 다 돌면 그 표는 지움
+  push:
+    tags: ["kick-scan-*"]
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -14,6 +18,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 깨우기 표로 불려도 main에서 돌고 main에 올림
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -55,3 +61,6 @@ jobs:
       # 앱이 쓸 종목의 가격 요청을 미리 한 번씩 불러 둠: 서버가 실적 발표일을 기억해 둬서, 앱에서 처음 여는 종목도 빨리 뜸 (실패해도 무시)
       - name: 가격 요청 미리 불러 두기
         run: python scan/warm_api.py || echo "미리 불러 두기 실패 (무시)"
+      - name: 깨우기 표 지우기
+        if: always() && github.event_name == 'push'
+        run: git push -q origin ":refs/tags/${{ github.ref_name }}" || true
