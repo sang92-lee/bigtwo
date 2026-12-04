@@ -1605,8 +1605,9 @@ function realCard(PF){const fx=fxNow(),b=loadBal(),E=loadEng(),kf=x=>/\.K[SQ]$/.
   const man=v=>{const m=Math.round(Math.abs(v)/1e4),e=Math.floor(m/1e4),r=m%1e4;return e?`${e}억${r?' '+r.toLocaleString()+'만':''}원`:m?m.toLocaleString()+'만원':Math.round(Math.abs(v)).toLocaleString()+'원'};
   const usd=v=>'$'+Math.round(Math.abs(v)).toLocaleString(),mo=v=>m0?man(v):usd(v/fx),sg=v=>Math.abs(v)<(m0?5e3:fx/2)?mo(0):(v<0?'-':'+')+mo(v);
   let big,dlEl=null,sub,note='',stBox=null;
-  if(m0){const now=H.reduce((a,h)=>a+h.qty*h.px*kf(h),0)+(b.cash||0)-(b.loan||0),r=now/m0-1,miss=loadMine().filter(h=>+h.qty>0).length>H.length;
-    if(!(now>0)){big='–';sub='보유 수량과 현금을 넣으면 '+md(sd)+'부터 수익률이 나와요';note=''}else{big=man(now);dlEl=el('span',{class:'dl '+sgnc(r)},[chg(r),tx(' · '+sg(now-m0))]);sub=`${md(sd)} ${man(m0)}에서 · 겨루기 '나'와 같은 숫자예요`;note=miss?'값을 못 불러온 종목이 있어 금액이 모자랄 수 있어요':''}}
+  // 12/05 해기 "내 주식 평가금액이랑 성적표 금액이 다른데": 평가금액은 주식만, 여기는 주식 + 현금 − 빌린 돈 → 밑줄에 풀어서 적음
+  if(m0){const stk=H.reduce((a,h)=>a+h.qty*h.px*kf(h),0),now=stk+(b.cash||0)-(b.loan||0),r=now/m0-1,miss=loadMine().filter(h=>+h.qty>0).length>H.length;
+    if(!(now>0)){big='–';sub='보유 수량과 현금을 넣으면 '+md(sd)+'부터 수익률이 나와요';note=''}else{big=man(now);dlEl=el('span',{class:'dl '+sgnc(r)},[chg(r),tx(' · '+sg(now-m0))]);sub=`주식 ${man(stk)}(내 주식 평가금액) + 현금 ${man(b.cash||0)}${b.loan?` − 빌린 돈 ${man(b.loan)}`:''} · ${md(sd)} ${man(m0)}에서 · 겨루기 '나'와 같은 숫자예요`;note=miss?'값을 못 불러온 종목이 있어 금액이 모자랄 수 있어요':''}}
   else{const A=loadAcct(),tot=real+open;if(!ST.eq&&A.eq){ST={eq:Math.round(A.eq-tot/fx),d:today()};try{localStorage.setItem('tt-start',JSON.stringify(ST))}catch(e){}}
     const base=ST.eq||0;big=usd(base+tot/fx);if(base)dlEl=el('span',{class:'dl '+sgnc(tot/fx/base)},[chg(tot/fx/base),tx(' · '+sg(tot))]);sub=`시작 ${usd(base)}${ST.d?' ('+md(ST.d)+')':''}`;
     const stIn=el('input',{type:'number',step:'100',class:'field','aria-label':'시작 금액 달러',value:base?String(base):''});stIn.addEventListener('change',()=>{const v=+stIn.value;if(v>0){try{localStorage.setItem('tt-start',JSON.stringify({eq:v,d:ST.d||today()}))}catch(e){}mine($('view'))}});
