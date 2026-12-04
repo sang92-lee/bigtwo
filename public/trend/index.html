@@ -1851,14 +1851,18 @@ let FLL=null;const loadLvlog=()=>FLL||(FLL=fetch('flows_lvlog.json?d='+new Date(
 function lvBase(LG,cur){const H={};for(const e of (LG||[]).slice().sort((a,b)=>a.t<b.t?-1:1)){const d=String(e.d||'').split('/')[0];if(!d)continue;for(const k in e.lv||{})if(e.lv[k][0]>0)(H[k]=H[k]||{})[d]=e.lv[k][0]}
   const ago=cur?new Date(new Date(cur+'T00:00:00Z')-7*864e5).toISOString().slice(0,10):'';return k=>{const h=H[k];if(!h||!cur)return null;const ds=Object.keys(h).filter(d=>d<cur).sort();if(!ds.length)return null;const w=ds.filter(d=>d<=ago),d=w.length?w[w.length-1]:ds[0];return{d,pw:h[d]}}}
 const FLO=['new','run','known','dry','unk'],FST={ride:'타는 중',turn:'돌아서는 중',wait:'지켜봄',out:'빠지는 중'},FSC={ride:'ok',turn:'run',wait:'',out:'bad'};
-const flowSeen=()=>{let v=0;try{v=+localStorage.getItem('tt-flow-ver')||0}catch(e){}return v||1},flowNew=F=>{const sn=flowSeen(),o=[];for(const f of F.flows){if((f.v||1)>sn)o.push([f.since,f.id,null,`${f.k} · ${f.flow}`]);for(const b of f.br)if((b.v||1)>sn&&!((f.v||1)>sn))o.push([b.since,f.id,b.n,`${f.k} › ${b.n}`])}return o};
+// 새 물길 표시는 하나씩 지움 (해기 12/04 '1개만 봤으면 나머지는 그대로'): 물길을 열면 그 물길(새 물길이면 갈래까지), 갈래를 열면 그 갈래만 본 것으로. tt-flow-ver는 옛 기준선
+const flowSeen=()=>{let v=0;try{v=+localStorage.getItem('tt-flow-ver')||0}catch(e){}return v||1},flowSeenSet=()=>{try{return new Set(JSON.parse(localStorage.getItem('tt-flow-seen')||'[]'))}catch(e){return new Set()}},
+  fKey=f=>'f|'+f.id+'|'+(f.v||1),bKey=(f,b)=>'b|'+f.id+'|'+b.n+'|'+(b.v||1),oKey=f=>'o|'+f.id+'|'+Math.max(f.v||1,...f.br.map(b=>b.v||1)),
+  flowNew=F=>{const sn=flowSeen(),ss=flowSeenSet(),o=[];for(const f of F.flows){const fn=(f.v||1)>sn&&!ss.has(fKey(f));if(fn)o.push([f.since,f.id,null,`${f.k} · ${f.flow}`]);for(const b of f.br)if((b.v||1)>sn&&!fn&&!ss.has(bKey(f,b)))o.push([b.since,f.id,b.n,`${f.k} › ${b.n}`])}return o},
+  flowMarkSeen=ks=>{try{const ss=flowSeenSet();ks.forEach(k=>ss.add(k));localStorage.setItem('tt-flow-seen',JSON.stringify([...ss].slice(-400)))}catch(e){}};
 // 종목 → 물길 (물이 흐르는 곳: 새로 생김·흐르는 중이고, 강도 2 이상이며 빠지는 중이 아닌 물길·갈래)
 let FLT={};const flowOn=s=>FLT[s]&&FLT[s].on?1:0,flowTag=s=>FLT[s]?` · 물길 ${FLT[s].k}${FLT[s].on?'':'(약함)'}`:'';
 async function flowIndex(){const F=await loadFlows();if(!F||!F.flows)return;const TK=F.tk||{},ok=x=>['new','run'].includes(x.st)&&(x.pw||0)>=2&&x.tr!=='down',M={};
   for(const f of F.flows){const put=(c,b)=>{const k=TK[c];if(!k)return;const on=b?(ok(b)||(!(b.pw>0)&&ok(f))):ok(f),o=M[k.s];if(!o||(on&&!o.on))M[k.s]={k:f.k,b:b?b.n:null,on}};for(const b of f.br)for(const c of b.cos)put(c,b);for(const c of f.big||[])put(c,null)}FLT=M}
 // 새 공부(12/04 해기 '새로운 공부 내용 추가하면 빨간 점 같은 표시 있어?'): 일주일 안의 공부 중 아직 물길 탭에서 안 본 것 → 탭 점·지도 칸 점·'새 공부' 알약
 const studySeen=()=>{try{return new Set(JSON.parse(localStorage.getItem('tt-study-seen')||'[]'))}catch(e){return new Set()}},studyNew=SD=>{const sn=studySeen(),t0=new Date(Date.now()-7*864e5).toISOString().slice(0,10);return new Set((SD||[]).filter(r=>r.d>=t0&&!sn.has(r.id+'|'+r.d)).map(r=>r.id))},
-  studyMark=SD=>{try{const sn=studySeen();(SD||[]).forEach(r=>sn.add(r.id+'|'+r.d));localStorage.setItem('tt-study-seen',JSON.stringify([...sn].slice(-200)))}catch(e){}};
+  studyMark=(SD,id)=>{try{const sn=studySeen();(SD||[]).filter(r=>r.id===id).forEach(r=>sn.add(r.id+'|'+r.d));localStorage.setItem('tt-study-seen',JSON.stringify([...sn].slice(-200)))}catch(e){}};
 function flowBadge(){Promise.all([loadFlows(),loadStudy()]).then(([F,SD])=>{if(F&&F.flows)$('tFlow').classList.toggle('nw',flowNew(F).length>0||studyNew(SD).size>0)}).catch(()=>{})}
 function flowMap(root,kids,sel,pick){const W=320,CW=98,GX=13,RH=52,RG=22,X=i=>(i%3)*(CW+GX),rows=Math.ceil(kids.length/3),Y=r=>74+r*(RH+RG),H=kids.length?Y(rows-1)+RH+2:50,cx=i=>X(i)+CW/2,gut=[CW+GX/2,2*CW+GX*1.5];
   const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),fs=(t,m)=>Math.max(11,Math.min(m&&t.length>=6?12:13,Math.floor((m?80:92)/Math.max(1,t.length))));
@@ -1876,7 +1880,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
   const B0=lvBase(LG,String((F.lv&&F.lv.d)||(PX&&PX.us)||'').split('/')[0]),chg=(k,now)=>{const b=now>0&&B0(k);if(!b)return'';const d=(now||0)-(b.pw||0);return' · '+md(b.d)+(d>0?'보다 +'+d:d<0?'보다 '+d:'부터 그대로')},
     FA=(fid,bn)=>{const o=PX&&PX.f&&PX.f[fid];return o?(bn?(o.br||{})[bn]:o.all):null},a50t=a=>a&&a.a50h?'50일선 위 종목: 한 달 전 '+a.a50h[0]+' → 1주 전 '+a.a50h[1]+' → 지금 '+a.a50h[2]+'개 ('+a.n+'개 중)':'';
   let cur=null,bsel=null;try{cur=localStorage.getItem('tt-flow')}catch(e){}
-  const NW=flowNew(F),NS=studyNew(SD);try{localStorage.setItem('tt-flow-ver',String(F.ver||1))}catch(e){}studyMark(SD);$('tFlow').classList.remove('nw');
+  let NW=flowNew(F),NS=studyNew(SD);const seen=ks=>{flowMarkSeen(ks);NW=flowNew(F);NS=studyNew(SD);$('tFlow').classList.toggle('nw',NW.length>0||NS.size>0)};
   const nwBox=NW.length?el('div',{class:'verdict info'},[el('b',{text:`새로 뜬 물길 ${NW.length}개`}),...NW.slice(0,6).map(x=>el('span',{class:'why',text:`${md(x[0])} · ${x[3]}`})),NW.length>6?el('span',{class:'why',text:`외 ${NW.length-6}개 · 지도에서 주황 점이 붙은 칸이에요`}):el('span',{class:'why',text:'지도에서 주황 점이 붙은 칸이에요'})]):null;
   const MV=L.map(f=>{const b=f.pw>0&&B0(f.id);return b?{f,b,d:(f.pw||0)-(b.pw||0)}:null}).filter(Boolean),UP=MV.filter(x=>x.d>0).sort((a,b)=>b.d-a.d),DN=MV.filter(x=>x.d<0).sort((a,b)=>a.d-b.d),
     mvs=a=>a.slice(0,4).map(x=>x.f.k+' '+(x.b.pw||0)+'→'+(x.f.pw||0)).join(', ')+(a.length>4?' 외 '+(a.length-4)+'곳':''),
@@ -1901,8 +1905,8 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
           el('p',{class:'sub',text:(r.how||'')+' · 숫자는 앱이 정리한 것만 썼어요. 공부용이고 사라는 뜻이 아니에요.'})])])])},
     coWhy=(f,b)=>{const r=stOf(f.id),c=r&&(r.chain||[]).find(x=>x.n===b.n);return c&&(c.why||[]).length?el('div',{class:'dlist'},c.why.map(x=>el('div',{class:'dsec'},[el('b',{text:x.nm.replace(/ [A-Z][A-Z-]{0,5}$/,'')}),el('p',{class:'t15',text:x.why})]))):null};
   const who=a=>a&&a.length?el('div',{class:'dlist'},a.map(x=>el('div',{class:'dsec'},[el('b',{text:[x.n,/t\.me\//.test(x.u||'')?'텔레그램':/blog\.naver/.test(x.u||'')?'블로그':'',md(x.d)].filter(Boolean).join(' · ')}),el('p',{class:'t15',text:x.t}),x.u?el('a',{class:'linkbtn',href:x.u,target:'_blank',rel:'noopener',text:'글 보기'}):null]))):null;
-  const draw=()=>{const ix=L.findIndex(f=>f.id===cur);
-    top.replaceChildren(flowMap(['지금의 물길','물 높이 높은 것부터'],L.map(f=>({t:f.k,sub:f.short,st:f.st,pw:f.pw,tr:f.tr,nw:NW.some(x=>x[1]===f.id)||NS.has(f.id),pw0:(f.pw>0&&B0(f.id)||{}).pw})),ix,i=>{cur=L[i].id===cur?null:L[i].id;bsel=null;try{cur?localStorage.setItem('tt-flow',cur):localStorage.removeItem('tt-flow')}catch(e){}draw();if(cur)requestAnimationFrame(()=>det.scrollIntoView({behavior:'smooth',block:'start'}))}),leg(),...(mvBox?[mvBox]:[]));
+  const draw=()=>{const ix=L.findIndex(f=>f.id===cur),SS=flowSeenSet();
+    top.replaceChildren(flowMap(['지금의 물길','물 높이 높은 것부터'],L.map(f=>({t:f.k,sub:f.short,st:f.st,pw:f.pw,tr:f.tr,nw:NW.some(x=>x[1]===f.id)&&!SS.has(oKey(f))||NS.has(f.id),pw0:(f.pw>0&&B0(f.id)||{}).pw})),ix,i=>{cur=L[i].id===cur?null:L[i].id;bsel=null;if(cur){const f=L[i];studyMark(SD,f.id);seen([fKey(f),oKey(f),...(NW.some(x=>x[1]===f.id&&x[2]===null)?f.br.map(b=>bKey(f,b)):[])])}try{cur?localStorage.setItem('tt-flow',cur):localStorage.removeItem('tt-flow')}catch(e){}draw();if(cur)requestAnimationFrame(()=>det.scrollIntoView({behavior:'smooth',block:'start'}))}),leg(),...(mvBox?[mvBox]:[]));
     det.replaceChildren();const f=L[ix];if(!f)return;
     const cnt={};for(const b of f.br)for(const c of b.cos)cnt[c]=(cnt[c]||0)+1;
     const b=bsel!=null?f.br[bsel]:null;
@@ -1913,7 +1917,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
       el('p',{class:'t15',cx:'m0',text:f.why}),
       el('div',{class:'verdict meh'},[el('b',{class:'dots',text:pwT(f)+chg(f.id,f.pw)}),el('span',{class:'why',text:f.pwn}),a50t(FA(f.id))?el('span',{class:'why',text:a50t(FA(f.id))}):null]),
       studyBox(f),
-      f.br.length?flowMap([f.short,'갈래를 눌러 봐요'],f.br.map(x=>({t:x.n,sub:x.sub,st:x.st,pw:x.pw,tr:x.tr,nw:NW.some(y=>y[1]===f.id&&(y[2]===x.n||y[2]===null)),pw0:(x.pw>0&&B0(f.id+'|'+x.n)||{}).pw})),bsel,i=>{bsel=bsel===i?null:i;draw()}):null,
+      f.br.length?flowMap([f.short,'갈래를 눌러 봐요'],f.br.map(x=>({t:x.n,sub:x.sub,st:x.st,pw:x.pw,tr:x.tr,nw:NW.some(y=>y[1]===f.id&&(y[2]===x.n||y[2]===null)),pw0:(x.pw>0&&B0(f.id+'|'+x.n)||{}).pw})),bsel,i=>{bsel=bsel===i?null:i;if(bsel!=null)seen([bKey(f,f.br[i])]);draw()}):null,
       b?el('div',{class:'verdict info'},[el('b',{text:`${b.n} · ${ST[b.st]}`}),el('span',{class:'why',text:b.note}),el('span',{class:'why',text:pwT(b)+chg(f.id+'|'+b.n,b.pw)+(b.pwn?'\n'+b.pwn:'')+(a50t(FA(f.id,b.n))?'\n'+a50t(FA(f.id,b.n)):'')})]):null,
       b&&b.cos.length?el('div',{cx:'st8'},[el('div',{class:'sub',text:'걸린 회사 (깊이 공부하기 전의 후보예요)'}),el('div',{class:'tags'},b.cos.map(c=>el('span',{class:'tg'},[el('span',{class:'mk',cx:cnt[c]>1?'ok':'info',text:cnt[c]>1?String(cnt[c]):'·'}),tx(c)]))),Object.values(cnt).some(n=>n>1)?el('div',{class:'sub',text:'숫자는 이 물길에서 그 회사가 걸린 갈래 수예요. 두 갈래 이상이면 더 볼 만해요.'}):null]):null,
       b?coWhy(f,b):null,
@@ -1947,8 +1951,8 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
         x.wrong?el('div',{class:'dsec'},[el('b',{text:'틀렸다면'}),el('p',{class:'t15',text:x.wrong})]):null,
         (x.src||[]).length?el('p',{class:'sub',text:'근거: '+x.src.join(' · ')}):null])]);if(i===0)d.open=true;return d}))]):null;
   // 지도 밖 후보 공부(flow_study.py가 지도 물길과 하루씩 번갈아 봄): 아직 지도에 안 올라간 것만, 새것부터. 이유를 찾으면 지도로 올라가서 여기서 빠짐
-  const outG=()=>{const ids=new Set(F.flows.map(f=>f.id)),seen=new Set(),L2=SD.slice().reverse().filter(r=>/^[gi]-/.test(r.id||'')&&!ids.has(r.id)&&!seen.has(r.id)&&seen.add(r.id)).slice(0,8);if(!L2.length)return null;
-    return grp('지도 밖 후보',L2.length,'Claude가 지도에 없는 물길을 하루씩 공부해요 · 누르면 펼쳐져요',[el('div',{class:'card'},L2.map(r=>el('details',{class:'addbox more'},[el('summary',{text:`${r.k} · ${(VD[r.verdict]||VD.unknown)[0]}`}),studyBox({id:r.id})])))])};
+  const outG=()=>{const ids=new Set(F.flows.map(f=>f.id)),seen=new Set(),L2=SD.slice().reverse().filter(r=>/^[gij]-/.test(r.id||'')&&!ids.has(r.id)&&!seen.has(r.id)&&seen.add(r.id)).slice(0,8);if(!L2.length)return null;
+    return grp('지도 밖 후보',L2.length,'Claude가 지도에 없는 물길을 하루씩 공부해요 · 누르면 펼쳐져요',[el('div',{class:'card'},L2.map(r=>el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open&&NS.has(r.id)){studyMark(SD,r.id);seen([])}}},[el('summary',{},[`${r.k} · ${(VD[r.verdict]||VD.unknown)[0]}`,NS.has(r.id)?el('span',{class:'chip',cx:'new',text:'새 공부'}):null]),studyBox({id:r.id})])))])};
   draw();return el('div',{},[grp('지금의 물길',L.length,`${md(F.asof)} 기준 · 산업을 누르면 갈래가 펼쳐져요`,[nwBox,relBox(),top,det,el('details',{class:'addbox more'},[el('summary',{text:'물 높이와 이 지도 읽는 법'}),el('p',{class:'sub',cx:'mt8',text:F.pwnote}),b0d?el('p',{class:'sub',cx:'mt8',text:'지도 칸의 점선이 '+md(b0d)+' 물 높이예요. 점선 위 진한 물은 그 뒤 차오른 만큼, 점선 아래 빗금은 빠진 자리예요.'}):null,el('p',{class:'sub',cx:'mt8',text:F.note})])]),insG,bothG,rideG,outG()])}
 async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub loading',text:'불러오는 중…'}));const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}))}
 const spClose=(q,d)=>{let i=q.T.length-1;while(i>0&&new Date(q.T[i]*1000).toISOString().slice(0,10)>d)i--;return q.bars[i][3]},spRet=(q,d0,d1)=>spClose(q,d1)/spClose(q,d0)-1;
