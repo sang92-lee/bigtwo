@@ -1,17 +1,17 @@
 name: flow-study
-# 물길 하나를 지금 공부시키기 (손으로 돌림, 해기 2026-12-03 "공부해 보는 것도 좋은 것 같아, 분석"):
-# Claude가 숫자와 웹 검색으로 그 물길에 왜 돈이 오는지 따져 보고(flow_study.py), 이유를 찾으면 지도를 고친 뒤
+# 돈길 하나를 지금 공부시키기 (손으로 돌림, 해기 2026-12-03 "공부해 보는 것도 좋은 것 같아, 분석"):
+# Claude가 숫자와 웹 검색으로 그 돈길에 왜 돈이 오는지 따져 보고(flow_study.py), 이유를 찾으면 지도를 고친 뒤
 # 새로 넣은 회사 숫자(flows_px.py)와 새 갈래 물 높이(flow_judge.py)까지 채운다. 매일 아침에는 flow-make 안에서 하나씩 저절로 돈다.
 on:
   # 사용량 안에서 최대로(해기 2026-12-04 "사용량 안에서 공부 자유롭게 최대치"): 2시간마다 하나씩, 한국 12:27~4:27 아홉 번.
-  # 아침 물길 만들기(7:17, 늦으면 8:47·10:47)와 겹치지 않게 그 사이는 비움. 공부 전에 구독 사용량을 보고
+  # 아침 돈길 만들기(7:17, 늦으면 8:47·10:47)와 겹치지 않게 그 사이는 비움. 공부 전에 구독 사용량을 보고
   # 5시간 한도 50%·한 주 한도 70%를 넘었으면 쉼(flow_study.py) → 해기가 쓸 몫은 남음. 공개 저장소라 Actions 시간은 무료
   schedule:
     - cron: "27 3,5,7,9,11,13,15,17,19 * * *"
   workflow_dispatch:
     inputs:
       id:
-        description: "공부할 물길 id (비우면 알아서 하나 · all 이면 아직 공부 안 한 물길을 전부 차례로)"
+        description: "공부할 돈길 id (비우면 알아서 하나 · all 이면 아직 공부 안 한 돈길을 전부 차례로)"
         required: false
         default: ""
 permissions:
@@ -23,14 +23,14 @@ concurrency:
 jobs:
   study:
     runs-on: ubuntu-latest
-    timeout-minutes: 350   # 물길 하나에 15~25분 · 전부(12개쯤)면 4~5시간. 하나 끝날 때마다 올리므로 중간에 끊겨도 한 데까지는 남음(다시 돌리면 남은 것만 함)
+    timeout-minutes: 350   # 돈길 하나에 15~25분 · 전부(12개쯤)면 4~5시간. 하나 끝날 때마다 올리므로 중간에 끊겨도 한 데까지는 남음(다시 돌리면 남은 것만 함)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
-      - name: 물길 공부 (하나 끝날 때마다 올림) · 새 회사 숫자 · 물 높이
+      - name: 돈길 공부 (하나 끝날 때마다 올림) · 새 회사 숫자 · 물 높이
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           WANT: ${{ github.event.inputs.id }}
@@ -41,19 +41,19 @@ jobs:
           FILES="public/trend/flows.json public/trend/flows_study.json public/trend/flows_study_run.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json"
           save() { git add $FILES; git diff --cached --quiet || (git commit -q -m "$1" && (git pull -q --rebase || python scan/rebase_fix.py) && (git push -q || ((git pull -q --rebase || python scan/rebase_fix.py) && git push -q))); }
           if [ "$WANT" = "all" ]; then IDS=$(python scan/flow_study.py --list); else IDS="${WANT:-_auto_}"; fi
-          echo "공부할 물길: $IDS"
+          echo "공부할 돈길: $IDS"
           fails=0
           for id in $IDS; do
-            echo "::group::물길 공부 $id"
-            if [ "$id" = "_auto_" ]; then python scan/flow_study.py || echo "물길 공부 실패 (flows_study_run.json 확인)"
-            else FLOW_STUDY="$id" python scan/flow_study.py || echo "물길 공부 실패 (flows_study_run.json 확인)"; fi
+            echo "::group::돈길 공부 $id"
+            if [ "$id" = "_auto_" ]; then python scan/flow_study.py || echo "돈길 공부 실패 (flows_study_run.json 확인)"
+            else FLOW_STUDY="$id" python scan/flow_study.py || echo "돈길 공부 실패 (flows_study_run.json 확인)"; fi
             ok=$(python -c "import json;r=json.load(open('public/trend/flows_study_run.json'));print(1 if r.get('ok') and r.get('how') not in ('skip','none') else 0)" 2>/dev/null || echo 0)
-            save "물길 공부 $id $(date -u +%Y-%m-%d)"
+            save "돈길 공부 $id $(date -u +%Y-%m-%d)"
             echo "::endgroup::"
             if [ "$ok" = "1" ]; then fails=0; else fails=$((fails+1)); fi
-            # 두 번 잇달아 실패하면 멈춤(구독 한도에 걸렸을 수 있음). 남은 물길은 다시 돌리거나 매일 아침 하나씩 이어짐
+            # 두 번 잇달아 실패하면 멈춤(구독 한도에 걸렸을 수 있음). 남은 돈길은 다시 돌리거나 매일 아침 하나씩 이어짐
             if [ "$fails" -ge 2 ]; then echo "두 번 잇달아 실패해서 멈춰요"; break; fi
           done
           python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
           python scan/flow_judge.py || echo "물 높이 실패 (flows_run.json 확인)"
-          save "물길 공부 뒤 숫자·물 높이 $(date -u +%Y-%m-%d)"
+          save "돈길 공부 뒤 숫자·물 높이 $(date -u +%Y-%m-%d)"

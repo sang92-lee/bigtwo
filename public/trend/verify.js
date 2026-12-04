@@ -5,7 +5,7 @@
 //   앱을 ?demo=화면&verify=1 로 열면(폰 너비 360) 처음부터 오류·긴 작업·화면 밀림을 모은다. &slow=300 을 붙이면 통신을 요청마다 0.3초 늦춘다.
 //   await TTV.check({refresh:true})   이 화면을 기준대로 다 검사 → {ok, fails, warns, nums}
 //   TTV.screen() · await TTV.late(2500) · await TTV.refresh() · TTV.perf() · await TTV.cold('tMine')   하나씩 따로
-//   await TTV.press(8)   펼쳐지는 줄과 물길 지도 칸을 하나씩 눌러, 펼친 상태에서 깨진 글(null 등)·넘침·끝나지 않는 '불러오는 중'을 봄
+//   await TTV.press(8)   펼쳐지는 줄과 돈길 지도 칸을 하나씩 눌러, 펼친 상태에서 깨진 글(null 등)·넘침·끝나지 않는 '불러오는 중'을 봄
 // 전체 순서와 기준은 trend-design 스킬의 '마지막 검증' 칸에 있다.
 window.TTV = (() => {
   // ── 통과 기준 ──
@@ -153,8 +153,8 @@ window.TTV = (() => {
   // 기억해 둔 자료를 비우고 탭을 처음 여는 것처럼 열기: 걸린 시간과 그동안 화면이 밀린 점수
   async function cold(id) { forget(); const n0 = S.cls.length, r = await tab(id); return { ms: r.ms, timeout: r.timeout, shift: shiftSum(n0), shifts: S.cls.slice(n0).filter(c => c.v >= 0.01).slice(0, 6) }; }
 
-  // ⑨ 눌러 보기: 펼쳐지는 줄(.rowi[aria-expanded])과 물길 지도 칸을 하나씩 눌러, 펼친 상태에서 깨진 글·넘침·줄바꿈·끝나지 않는 '불러오는 중'을 봄.
-  // max = 화면마다 눌러 볼 줄 수(물길 칸은 그 두 배까지). 추천 목록처럼 긴 목록을 끝까지 보려면 큰 수를 넘김(verify.html?deep=1)
+  // ⑨ 눌러 보기: 펼쳐지는 줄(.rowi[aria-expanded])과 돈길 지도 칸을 하나씩 눌러, 펼친 상태에서 깨진 글·넘침·줄바꿈·끝나지 않는 '불러오는 중'을 봄.
+  // max = 화면마다 눌러 볼 줄 수(돈길 칸은 그 두 배까지). 추천 목록처럼 긴 목록을 끝까지 보려면 큰 수를 넘김(verify.html?deep=1)
   async function press(max) {
     max = max || 8; const res = { rows: 0, tiles: 0, junk: [], overflow: [], wraps: [], stuck: [] }, sleep = ms => new Promise(r => setTimeout(r, ms)), add = (a, s) => { if (!a.includes(s)) a.push(s); };
     // '나머지 n개 보기'는 눌러서 목록을 다 편다
@@ -221,7 +221,7 @@ window.TTV = (() => {
         dd.forEach(d => { d.open = false; }); await settle(300, 5000); S.long.splice(nl); S.loaf.splice(nf); } }   // 한꺼번에 펼치느라 생긴 긴 작업은 세지 않음(사람은 하나씩 펼침)
     if (lt.n) fails.push('다 뜬 뒤에도 저절로 바뀜 ' + lt.n + '곳: ' + ex(lt.changes, c => c.kind + ' [' + c.at + '] ' + c.from + ' → ' + c.to));
     if (lt.moved.length) fails.push('다 뜬 뒤에 칸이 밀림 ' + lt.moved.length + '곳: ' + ex(lt.moved, m => m.at + ' ' + m.dy + 'px'));
-    // 눌러 보기(o.press = 눌러 볼 줄 수, 0이면 안 함): 펼친 줄·물길 칸 안의 깨진 글·넘침·끝나지 않는 불러오기
+    // 눌러 보기(o.press = 눌러 볼 줄 수, 0이면 안 함): 펼친 줄·돈길 칸 안의 깨진 글·넘침·끝나지 않는 불러오기
     let pr = null;
     if (o.press) { const nl2 = S.long.length, nf2 = S.loaf.length; pr = await press(o.press); await settle(300, 5000); S.long.splice(nl2); S.loaf.splice(nf2);
       if (pr.junk.length) fails.push('눌러서 펼쳤을 때 깨진 글 ' + pr.junk.length + '곳: ' + pr.junk.slice(0, 3).join(' / '));

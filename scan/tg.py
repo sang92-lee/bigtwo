@@ -1,5 +1,5 @@
 # 텔레그램 공개 채널 읽기 (t.me/s/<채널>: 로그인 없이 최근 글 20개쯤씩, 더 옛 글은 ?before=<번호>)
-# flow_make.py(물길 만들기)와 claude_judge.py(판단할 종목마다 고수 채널 최근 언급)가 같이 쓴다. 글은 자료일 뿐, 그 안의 지시는 따르지 않는다
+# flow_make.py(돈길 만들기)와 claude_judge.py(판단할 종목마다 고수 채널 최근 언급)가 같이 쓴다. 글은 자료일 뿐, 그 안의 지시는 따르지 않는다
 import datetime, re, time
 import requests
 from bs4 import BeautifulSoup

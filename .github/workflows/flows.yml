@@ -1,8 +1,8 @@
 name: flow-make
-# 물길 만들기 (매일 아침, 해기 2026-12-03 "물길 만들자 매일"): 정해 둔 블로그·텔레그램 채널(scan/flow_sources.json)의 새 글을 읽고
-# 서로 다른 곳 둘 이상이 겹치는 이야기를 물길 지도에 넣고(flow_make.py, Claude Max 구독), 새 회사 숫자를 받고(flows_px.py),
-# 새로 넣은 물길·갈래의 물 높이를 정한다(flow_judge.py). 한 곳만 말한 이야기는 후보(flows_cand.json)로 쌓아 둔다.
-# 그 사이에 '아직 모름' 같은 물길 하나를 Claude가 스스로 공부한다(flow_study.py, 해기 2026-12-03 "물길 자체 분석 메커니즘도 만들어 볼래?"):
+# 돈길 만들기 (매일 아침, 해기 2026-12-03 "돈길 만들자 매일"): 정해 둔 블로그·텔레그램 채널(scan/flow_sources.json)의 새 글을 읽고
+# 서로 다른 곳 둘 이상이 겹치는 이야기를 돈길 지도에 넣고(flow_make.py, Claude Max 구독), 새 회사 숫자를 받고(flows_px.py),
+# 새로 넣은 돈길·갈래의 물 높이를 정한다(flow_judge.py). 한 곳만 말한 이야기는 후보(flows_cand.json)로 쌓아 둔다.
+# 그 사이에 '아직 모름' 같은 돈길 하나를 Claude가 스스로 공부한다(flow_study.py, 해기 2026-12-03 "돈길 자체 분석 메커니즘도 만들어 볼래?"):
 # 숫자(가격·수급·실적·업종 순위)와 웹 검색으로 왜 돈이 오는지 가설·근거·반대 근거를 따지고, 이유를 찾았을 때만 지도를 고친다. 기록은 flows_study.json.
 on:
   schedule:
@@ -17,7 +17,7 @@ permissions:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 180   # 물길 만들기(두 번 물음) + 물길 공부(한 번) + 물 높이까지 넉넉히
+    timeout-minutes: 180   # 돈길 만들기(두 번 물음) + 돈길 공부(한 번) + 물 높이까지 넉넉히
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,14 +29,14 @@ jobs:
         id: g
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] && python -c "import json,datetime;r=json.load(open('public/trend/flows_make_run.json'));k=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat();raise SystemExit(0 if str(r.get('t',''))[:10]==k else 1)"; then echo "오늘 이미 돌았어요 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
-      - name: 물길 만들기 · 새 회사 숫자 · 물 높이
+      - name: 돈길 만들기 · 새 회사 숫자 · 물 높이
         if: steps.g.outputs.skip != '1'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
-          python scan/flow_make.py || echo "물길 만들기 실패 (flows_make_run.json 확인)"
-          python scan/flow_study.py || echo "물길 공부 실패 (flows_study_run.json 확인)"
+          python scan/flow_make.py || echo "돈길 만들기 실패 (flows_make_run.json 확인)"
+          python scan/flow_study.py || echo "돈길 공부 실패 (flows_study_run.json 확인)"
           python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
           python scan/flow_judge.py || echo "물 높이 실패 (flows_run.json 확인)"
       # 스캔이나 맥 작업이 같은 파일을 먼저 올렸으면 rebase_fix.py가 합쳐서 올림
@@ -46,4 +46,4 @@ jobs:
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
           git add public/trend/flows.json public/trend/flows_make_run.json public/trend/flows_seen.json public/trend/flows_cand.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json public/trend/flows_study.json public/trend/flows_study_run.json
-          git diff --cached --quiet || (git commit -m "물길 만들기 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))
+          git diff --cached --quiet || (git commit -m "돈길 만들기 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))

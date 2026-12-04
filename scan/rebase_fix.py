@@ -1,5 +1,5 @@
 # 스캔·판단 결과를 올릴 때, 다른 곳(맥 아침 작업·해기 요청 때의 Claude)이 같은 파일을 먼저 올려서 git pull --rebase가 부딪히면 푼다.
-# - public/trend/flows.json: 먼저 올라간 지도(물길·갈래를 고쳤을 수 있음)를 받고, 이번 실행이 넣은 물길·갈래(flow_make.py --reapply)·공부 결과(flow_study.py --reapply)·물 높이(flow_judge.py --reapply)만 다시 얹음
+# - public/trend/flows.json: 먼저 올라간 지도(돈길·갈래를 고쳤을 수 있음)를 받고, 이번 실행이 넣은 돈길·갈래(flow_make.py --reapply)·공부 결과(flow_study.py --reapply)·물 높이(flow_judge.py --reapply)만 다시 얹음
 # - flows_lvlog.json·flows_cand.json·flows_study.json(목록)은 두 쪽을 합치고, flows_seen.json(블로그별 읽은 글)도 합침
 # - public/trend/claude.json: 두 쪽 판단을 합침 (같은 종목이 같은 칸에 있으면 t가 나중인 것, log는 합침)
 # - 그 밖의 파일(스캔 결과): 이번 실행 것을 씀

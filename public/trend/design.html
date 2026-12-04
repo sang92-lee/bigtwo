@@ -25,7 +25,7 @@ iframe{width:370px;height:824px;border:0;transform:scale(var(--z));transform-ori
 <div class="grid" id="grid"></div>
 <div id="bar"><span class="sub">집은 요소 (복사됐어요 · 채팅에 붙여 넣고 "이거 이렇게 고쳐" 하면 돼요)</span><code id="out"></code></div>
 <script>
-const S=[['today','오늘','첫 화면'],['today-eng','오늘','겨루기 계좌 있음'],['flow','물길',''],['home','단련장',''],['prac','연습',''],['replay','연습','실전 리플레이 250일'],['trade','연습','매매 한 판'],['drill','연습','차트 한 장 통째로'],['mkt','시장',''],['watch','관심','목록'],['watch-open','관심','종목 펼침'],['watch-empty','관심','빈 상태'],['mine','내 주식','목록'],['mine-open','내 주식','종목 펼침'],['mine-empty','내 주식','빈 상태'],['lib','규칙','']];
+const S=[['today','오늘','첫 화면'],['today-eng','오늘','겨루기 계좌 있음'],['flow','돈길',''],['home','단련장',''],['prac','연습',''],['replay','연습','실전 리플레이 250일'],['trade','연습','매매 한 판'],['drill','연습','차트 한 장 통째로'],['mkt','시장',''],['watch','관심','목록'],['watch-open','관심','종목 펼침'],['watch-empty','관심','빈 상태'],['mine','내 주식','목록'],['mine-open','내 주식','종목 펼침'],['mine-empty','내 주식','빈 상태'],['lib','규칙','']];
 let z=.62,pick=false;const G=document.getElementById('grid'),out=document.getElementById('out'),bar=document.getElementById('bar');
 document.documentElement.style.setProperty('--z',z);
 function label(n,name){const parts=[];for(let e=n;e&&e.id!=='view'&&e.tagName!=='BODY';e=e.parentElement){let t=e.tagName.toLowerCase();if(e.classList.length)t+='.'+[...e.classList].join('.');parts.unshift(t)}

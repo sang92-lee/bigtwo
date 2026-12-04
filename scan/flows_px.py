@@ -1,6 +1,6 @@
-# 물길 지도(public/trend/flows.json)에 걸린 미국·한국 종목의 가격과 수급을 매일 받아 flows_px.json으로 쓴다.
-# 물길 이름·갈래·강도 판단은 사람이(Claude가 글을 읽고) 정하고, 이 파일은 숫자만 갱신한다.
-# 상태: ride 물길 타는 중(50일선·200일선 위 + 한 달 오름 + 큰 거래량 상승일 ≥ 하락일) / turn 돌아서는 중(50일선 위 + 한 달 오름) / out 빠지는 중(50일선 아래 + 한 달 내림) / wait 그 사이
+# 돈길 지도(public/trend/flows.json)에 걸린 미국·한국 종목의 가격과 수급을 매일 받아 flows_px.json으로 쓴다.
+# 돈길 이름·갈래·강도 판단은 사람이(Claude가 글을 읽고) 정하고, 이 파일은 숫자만 갱신한다.
+# 상태: ride 돈길 타는 중(50일선·200일선 위 + 한 달 오름 + 큰 거래량 상승일 ≥ 하락일) / turn 돌아서는 중(50일선 위 + 한 달 오름) / out 빠지는 중(50일선 아래 + 한 달 내림) / wait 그 사이
 import json, os, sys
 import numpy as np, pandas as pd, yfinance as yf
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'public', 'trend')
@@ -63,7 +63,7 @@ for s in syms:
                         break
             if sp is None and tight(t+1) <= 0.12 and 0 <= piv(t+1)/cv[t]-1 <= 0.03: sp = '피벗 코앞'
     except Exception: pass
-    # 손절(스캔과 같은 식): 10일 저점 아래 1%, 단 산 값의 -8%보다 깊지 않고 -3%보다 얕지 않게 — Claude 계좌가 물길 종목(한국 포함)을 살 때 씀
+    # 손절(스캔과 같은 식): 10일 저점 아래 1%, 단 산 값의 -8%보다 깊지 않고 -3%보다 얕지 않게 — Claude 계좌가 돈길 종목(한국 포함)을 살 때 씀
     stp = round(min(max(float(x['Low'].tail(10).min())*0.99, px*0.92), px*0.97), 2) if sp else None
     T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, h50=h50, acc=acc, dis=dis, st=st, **({'sp': sp, 'stop': stp} if sp else {}))
     last[s] = str(x.index[-1].date())
@@ -76,7 +76,7 @@ FL = {}
 for f in F['flows']:
     names = list(dict.fromkeys(list(f.get('big', [])) + [c for b in f['br'] for c in b['cos']]))
     FL[f['id']] = dict(all=agg(names), br={b['n']: agg(b['cos']) for b in f['br']})
-# 물길 + 미너비니: 엔진이 낸 사는 신호(agrade.json brk)를 날마다 적어 두고, 물길에 있던 것과 없던 것의 그 뒤 수익을 견준다 (flows_hits.json에 쌓임)
+# 돈길 + 미너비니: 엔진이 낸 사는 신호(agrade.json brk)를 날마다 적어 두고, 돈길에 있던 것과 없던 것의 그 뒤 수익을 견준다 (flows_hits.json에 쌓임)
 HITS = []
 try:
     HP = os.path.join(OUT, 'flows_hits.json')

@@ -23,22 +23,22 @@ jobs:
       - run: python scan/daily_scan.py
       # 종목 이름표(검색용): 새로 상장한 종목·바뀐 이름을 반영. 못 받으면 앞선 파일을 그대로 둠
       - run: python scan/names_index.py || echo "이름표 갱신 실패 (앞선 파일 유지)"
-      # 스캔하는 사이 물길 만들기(flow-make)·맥 작업이 올린 새 지도를 받아서 판단 (그쪽이 먼저 끝난 날엔 가장 새 지도로). 스캔 결과 파일과 안 겹침
+      # 스캔하는 사이 돈길 만들기(flow-make)·맥 작업이 올린 새 지도를 받아서 판단 (그쪽이 먼저 끝난 날엔 가장 새 지도로). 스캔 결과 파일과 안 겹침
       - name: 새 지도 받기
         run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
           git pull -q --rebase --autostash || echo "새 지도 받기 실패 (받아 둔 지도로 계속)"
-      - name: 물길 종목 가격·수급
+      - name: 돈길 종목 가격·수급
         run: python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
-      # 물길 물 높이·방향을 그날 숫자로 다시 정한 뒤(flows.json), 그 지도를 보고 새 신호를 판단(claude.json)
-      - name: 물길 물 높이·Claude 판단 (Max 토큰 또는 API 키가 있을 때만)
+      # 돈길 물 높이·방향을 그날 숫자로 다시 정한 뒤(flows.json), 그 지도를 보고 새 신호를 판단(claude.json)
+      - name: 돈길 물 높이·Claude 판단 (Max 토큰 또는 API 키가 있을 때만)
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
-          python scan/flow_judge.py || echo "물길 물 높이 실패 (앞선 지도 유지)"
+          python scan/flow_judge.py || echo "돈길 물 높이 실패 (앞선 지도 유지)"
           pip install --quiet anthropic && python scan/claude_judge.py || echo "Claude 판단 실패 (앞선 판단 유지)"
       # 미너비니·Claude 계좌 하루 운용 (2026-12-04): 그날 종가로 주문을 내고, 전에 낸 주문은 다음 장 시작가로 체결 → acct.json
       - name: 두 계좌 사고팔기
