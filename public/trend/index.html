@@ -2033,7 +2033,8 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   // 고른 칸은 engCard.sel에 기억해서 화면을 다시 그려도 그대로(앱을 새로 켜면 접힌 채로)
   const pane=el('div',{class:'engp',hidden:true});
   const DC={'미너비니':'bl','나':'or','S&P500':'gr','Claude':'pu'},tile=(k,r,sm,t,id)=>el(id?'button':'div',id?{type:'button','aria-expanded':'false','data-k':id,onclick:()=>pick(engCard.sel===id?null:id)}:{},[el('span',{},[el('i',{class:'dot '+DC[k]}),tx(k)]),el('b',{},[t!=null?tx(t):r!=null?chg(r):tx('-')]),sm?el('small',{text:sm}):null]);
-  const kv=el('div',{class:'kv'},[tile('미너비니',ev/e0-1,amt(ev),null,'e'),tile('나',mr,mv>0?amt(mv):'현금 안 넣음',null,'m'),tile('S&P500',sr,'지수'),tile('Claude',cv/c0-1,amt(cv),null,'c')]);
+  // 순서는 앱 어디서나 나 · 미너비니 · Claude · S&P500 (12/05 해기 "나가 맨 앞으로 통일")
+  const kv=el('div',{class:'kv'},[tile('나',mr,mv>0?amt(mv):'현금 안 넣음',null,'m'),tile('미너비니',ev/e0-1,amt(ev),null,'e'),tile('Claude',cv/c0-1,amt(cv),null,'c'),tile('S&P500',sr,'지수')]);
   // 오늘 한 일: 미너비니와 Claude를 이름표 칸 두 줄로 (긴 건 3개까지, 나머지는 일지)
   const fxx=fxNow(),last=E.tl.at(-1),lastC=C&&C.tl.at(-1),lines=a=>a.slice(0,3).join('\n')+(a.length>3?`\n외 ${a.length-3}개 · 투자 일지에서 다 봐요`:'');
   // 폰 홈 화면 겨루기 위젯(안드로이드 앱)에 숫자를 넘김: 11/30부터 넷의 수익률·시장 날씨·오늘 한 일 한 줄 (앱 밖 브라우저면 아무 일 없음)
@@ -2090,14 +2091,14 @@ function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=
     myV=h=>{const p=PK[h.s+'|'+h.d];return p?p.v:iBought(h)?'y':null},eff=h=>h.ret==null?null:(h.hit&&h.stop?(h.stop/h.px-1)*100:h.ret),last=H.reduce((a,h)=>h.d>a?h.d:a,'');
   const rows=H.map(h=>{const k=h.s+'|'+h.d,cj=clJ(J,h.s,h.d),me=myV(h),hide=h.d===last&&!me,r=eff(h),pick=v=>{const P=loadPick();P[k]={v,t:new Date().toISOString()};savePick(P);redraw()};
     return el('div',{class:'dsec'},[el('b',{cx:'dots',text:`${h.s} · ${md(h.d)} 신호 · ${r==null?'결과 아직':pct(r/100)+(h.hit?' (손절에 닿음)':'')}`}),
-      el('p',{class:'t15',cx:'dots',text:`물길 ${h.on?h.fl:h.fl?h.fl+'(약함)':'없음'} · 모델 ${MB.has(k)?'샀음':'안 삼'} · 나 ${me==='y'?'산다':me==='n'?'넘김':'아직'} · ${hide?'Claude는 내가 고른 뒤 보여요':'Claude '+(cj?(cj.v==='yes'?'산다':'안 산다'):'판단 없음')}`}),
+      el('p',{class:'t15',cx:'dots',text:`나 ${me==='y'?'산다':me==='n'?'넘김':'아직'} · 모델 ${MB.has(k)?'샀음':'안 삼'} · ${hide?'Claude는 내가 고른 뒤 보여요':'Claude '+(cj?(cj.v==='yes'?'산다':'안 산다'):'판단 없음')} · 물길 ${h.on?h.fl:h.fl?h.fl+'(약함)':'없음'}`}),
       hide?el('div',{class:'row'},[el('button',{type:'button',class:'btn ghost',text:'나도 산다',onclick:()=>pick('y')}),el('button',{type:'button',class:'btn ghost',text:'넘긴다',onclick:()=>pick('n')})]):null])});
   const avg=f=>{const a=H.filter(h=>eff(h)!=null&&f(h));return a.length?[a.reduce((x,h)=>x+eff(h),0)/a.length,a.length]:null},fmt=v=>v?`${pct(v[0]/100)} (${v[1]}건)`:'아직 없음',nDone=H.filter(h=>eff(h)!=null).length;
   const sM=avg(h=>MB.has(h.s+'|'+h.d)),sC=avg(h=>{const c=clJ(J,h.s,h.d);return c&&c.v==='yes'}),sI=avg(h=>myV(h)==='y'),sA=avg(()=>true),sF=avg(h=>h.on),
     ln=(a,v,t)=>el('div',{class:'sec'},[el('span',{text:a}),el('span',{cx:'dots',text:fmt(v)+' · '+t})]);
   return el('details',{class:'addbox more'},[el('summary',{text:`신호마다 누가 골랐나 · ${H.length}개`}),el('div',{class:'dlist',cx:'mt8'},[
     el('div',{class:'dsec'},[el('b',{text:'고른 것의 평균 결과 (신호 값에서 지금까지)'}),
-      el('div',{class:'fb',cx:'mt8'},[ln('신호 전부',sA,'고르지 않고 다 샀다면'),ln('물길만',sF,'물길 지도에 있던 것만'),ln('모델',sM,'미너비니 순서로 산 것'),ln('Claude',sC,'물길 + 생각으로 고른 것'),ln('나',sI,'내가 고른 것')]),
+      el('div',{class:'fb',cx:'mt8'},[ln('나',sI,'내가 고른 것'),ln('모델',sM,'미너비니 순서로 산 것'),ln('Claude',sC,'물길 + 생각으로 고른 것'),ln('물길만',sF,'물길 지도에 있던 것만'),ln('신호 전부',sA,'고르지 않고 다 샀다면')]),
       el('p',{class:'sub',cx:'mt8',text:'물길만 − 신호 전부 = 고수들 의견의 힘\nClaude − 물길만 = Claude 생각의 힘\n손절에 닿은 건 손절 값으로 쳐요.'+(nDone<20?`\n결과가 나온 신호가 아직 ${nDone}건이에요. 20건은 쌓여야 견줄 만해요.`:'')})]),...rows])])}
 // Claude 계좌 시작 금액(고정): 정해 둔 금액(2억) → 처음 돈 → 첫 기록
 const clBase=(C,cv)=>C.start.base||C.start.c0||(C.hist[0]||[])[1]||cv;
@@ -2149,8 +2150,8 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
   const drawDet=()=>{const J=loadJ(),x=day.get(cur)||{eng:[],me:[],cl:[]},sec=(t,a)=>el('div',{class:'dsec'},[el('b',{text:t}),...(a.length?a:['없음']).map(v=>typeof v==='string'?el('p',{class:'t15',text:'· '+v}):tradeRow(v.h,v.i,()=>journal(cur),'trow',x=>`${nmBig(v.h.s)} ${x[1]}`))]);
     const ta=el('textarea',{class:'field',rows:'3','aria-label':md(cur)+' 일지',placeholder:cur===T?'오늘 내 판단과 이유, 미너비니와 다르게 한 것, 배운 것 (한두 줄)':'이 날의 판단과 이유, 배운 것',value:J[cur]||''}),sv=el('div',{class:'sub',text:J[cur]?'저장돼 있어요. 고치면 바로 저장돼요':'쓰면 바로 저장돼요'});ta.value=J[cur]||'';
     ta.addEventListener('input',()=>{const j=loadJ();if(ta.value.trim())j[cur]=ta.value;else delete j[cur];saveJ(j);sv.textContent='저장됨';pushDone();const b=calBox.querySelector(`[data-d="${cur}"]`);if(b)b.classList.toggle('memo',!!ta.value.trim())});
-    det.replaceChildren(grp(cur===T?`${md(cur)} 오늘`:md(cur),null,x.r?`미너비니 ${pct(x.r.e)}${x.r.m!=null?' · 나 '+pct(x.r.m):''}${x.r.s!=null?' · S&P500 '+pct(x.r.s):''}${x.r.c!=null?' · Claude '+pct(x.r.c):''} (${md(E.start.d)}부터)`:null,[el('div',{class:'card',cx:'st8'},[el('b',{text:'내 한 줄'}),ta,sv]),
-      el('div',{class:'card'},[el('div',{class:'dlist'},[sec('미너비니가 한 것',x.eng),C?sec('Claude가 한 것',x.cl):null,sec('내가 한 것',x.me)])])]))};
+    det.replaceChildren(grp(cur===T?`${md(cur)} 오늘`:md(cur),null,x.r?`${x.r.m!=null?'나 '+pct(x.r.m)+' · ':''}미너비니 ${pct(x.r.e)}${x.r.c!=null?' · Claude '+pct(x.r.c):''}${x.r.s!=null?' · S&P500 '+pct(x.r.s):''} (${md(E.start.d)}부터)`:null,[el('div',{class:'card',cx:'st8'},[el('b',{text:'내 한 줄'}),ta,sv]),
+      el('div',{class:'card'},[el('div',{class:'dlist'},[sec('내가 한 것',x.me),sec('미너비니가 한 것',x.eng),C?sec('Claude가 한 것',x.cl):null])])]))};
   const drawCal=()=>{const J=loadJ(),[y,m]=ym.split('-').map(Number),first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),mv=k=>{const d=new Date(y,m-1+k,1);ym=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;drawCal()};
     const cells=[...'일월화수목금토'].map(w=>el('span',{class:'wk',text:w}));for(let i=0;i<first;i++)cells.push(el('span'));
     for(let d=1;d<=n;d++){const k=`${ym}-${pad(d)}`,x=day.get(k),has=x&&(x.eng.length||x.me.length||x.r);
@@ -2159,7 +2160,7 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
       el('div',{class:'cal'},cells),el('p',{class:'sub',cx:'m0',text:'점 = 한 줄 쓴 날 · 테두리 = 기록이 있는 날 · 날짜를 누르면 아래에 나와요'}))};
   drawCal();drawDet();V.append(calBox,det);
   {const cp=el('button',{type:'button',class:'btn ghost',text:'일지 전체 복사 (분석용)',onclick:async()=>{const J=loadJ(),ks=[...new Set([...day.keys(),...Object.keys(J)])].sort();
-     const txt=ks.map(k=>{const x=day.get(k)||{eng:[],me:[]};return[`[${k}]`+(x.r?` 미너비니 ${pct(x.r.e)}${x.r.m!=null?' · 나 '+pct(x.r.m):''}`:''),...x.eng.map(t=>'미너비니: '+t),...(x.cl||[]).map(t=>'Claude: '+t),...x.me.map(t=>'나: '+(typeof t==='string'?t:t.t)),J[k]?'한 줄: '+J[k]:null].filter(Boolean).join('\n')}).join('\n\n')||'기록 없음';
+     const txt=ks.map(k=>{const x=day.get(k)||{eng:[],me:[]};return[`[${k}]`+(x.r?` ${x.r.m!=null?'나 '+pct(x.r.m)+' · ':''}미너비니 ${pct(x.r.e)}`:''),...x.me.map(t=>'나: '+(typeof t==='string'?t:t.t)),...x.eng.map(t=>'미너비니: '+t),...(x.cl||[]).map(t=>'Claude: '+t),J[k]?'한 줄: '+J[k]:null].filter(Boolean).join('\n')}).join('\n\n')||'기록 없음';
      try{await navigator.clipboard.writeText(txt);cp.textContent='복사했어요 · 대화창에 붙여 넣어요'}catch(e){prompt('아래를 복사해요',txt)}}});
    V.append(el('div',{class:'row'},[cp]),el('p',{class:'sub',cx:'m0',text:'복사한 글에는 종목·수량·가격이 들어 있어요. 믿을 수 있는 곳에만 붙여 넣어요.'}))}
   // 일지 맨 아래 같은 그래프를 한 번 더 그리던 것은 뺌 (12/05 해기 "두 번째도 있고 순서도 달라"): 그래프는 겨루기 카드 하나. S&P500 값만 받아 날짜 칸을 다시 그림
