@@ -2031,11 +2031,11 @@ function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=
 const clBase=(C,cv)=>C.start.base||C.start.c0||(C.hist[0]||[])[1]||cv;
 // 그날 종가로 계좌 값 (같은 날 견주기 기준값)
 // Claude: 미너비니·나와 같은 틀 — 들고 있는 것, 판단(왜·틀렸다면)
-function clJudge(J){const cf={'높음':0,'중간':1,'낮음':2},yes=Object.entries(J&&J.yes||{}).sort((a,b)=>a[1].t<b[1].t?1:a[1].t>b[1].t?-1:(cf[a[1].conf]??3)-(cf[b[1].conf]??3)),no=Object.entries(J&&J.no||{});
+function clJudge(J){const cf={'높음':0,'중간':1,'낮음':2},yes=Object.entries(J&&J.yes||{}).sort((a,b)=>a[1].t<b[1].t?1:a[1].t>b[1].t?-1:(cf[a[1].conf]??3)-(cf[b[1].conf]??3)),no=Object.entries(J&&J.no||{}).sort((a,b)=>(b[1].t||'')<(a[1].t||'')?-1:(b[1].t||'')>(a[1].t||'')?1:0);   // 안 산다도 새 판단이 위로, 날짜와 함께 (12/04)
   const jd=el('details',{class:'addbox more'},[el('summary',{text:`Claude 판단 · 산다 ${yes.length} · 안 산다 ${no.length}`}),el('div',{class:'dlist',cx:'mt8'},[
     el('div',{class:'dsec'},[el('p',{class:'sub',text:'돈·손절·크기·파는 법은 미너비니와 똑같고, 무엇을 살지만 Claude가 물길로 골라요. 판단은 다음 장이 열리기 전에 적은 것만 써요.'})]),
     ...yes.map(([s,y])=>el('div',{class:'dsec'},[el('b',{text:`${y.nm||nmBig(s)} · 산다 · ${y.fl}`}),el('p',{class:'t15',text:y.why}),el('p',{class:'sub',text:`틀렸다면: ${y.wrong} · ${md(y.t.slice(0,10))} 판단 · 확신 ${y.conf}`})])),
-    no.length?el('div',{class:'dsec'},[el('b',{text:'안 산다'}),...no.map(([s,y])=>el('p',{class:'t15',text:`· ${y.nm||nmBig(s)}: ${y.why}`}))]):null])]);
+    no.length?el('div',{class:'dsec'},[el('b',{text:'안 산다'}),...no.map(([s,y])=>el('p',{class:'t15',text:`· ${y.nm||nmBig(s)}${y.t?' · '+md(y.t.slice(0,10)):''}: ${y.why}`}))]):null])]);
   return jd}
 const GSK='tt-guess',loadGuess=()=>{try{return JSON.parse(localStorage.getItem(GSK)||'{}')}catch(e){return{}}},saveGuess=g=>{try{localStorage.setItem(GSK,JSON.stringify(g))}catch(e){}syncPush();pushDone()};
 // 저녁 9시 공부 알림(안드로이드 앱): 오늘 먼저 맞히기·일지·수련을 했는지 앱에 넘겨준다
