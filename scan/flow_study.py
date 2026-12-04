@@ -102,7 +102,13 @@ def usage():
         return g('five_hour'), g('seven_day')
     except Exception as e: print('사용량 못 읽음', repr(e)[:150]); return None, None
 U0 = usage(); print('사용량 (5시간, 한 주):', U0)
-if os.environ.get('FLOW_STUDY', '').strip() == 'probe': sys.exit(0)
+if os.environ.get('FLOW_STUDY', '').strip() == 'probe':   # 시험: 아주 짧게 물어 Claude Code가 주는 한도 정보를 찍어 봄
+    import subprocess, shutil
+    o = subprocess.run([shutil.which('claude') or 'claude', '-p', '--model', 'claude-haiku-5-5', '--output-format', 'stream-json', '--verbose', '--no-session-persistence'],
+                       input='1+1=? 숫자만', capture_output=True, text=True, timeout=120, env={**os.environ, 'CLAUDE_CODE_OAUTH_TOKEN': re.sub(r'\s+', '', TOKEN)})
+    for ln in o.stdout.splitlines():
+        if '"assistant"' not in ln[:40] and '"user"' not in ln[:40]: print('EV', ln[:600])
+    print('ERR', o.stderr[-300:]); sys.exit(0)
 LIM = (float(os.environ.get('STUDY_MAX5') or 50), float(os.environ.get('STUDY_MAX7') or 70))
 if not DRY and not FAKE and ((U0[0] or 0) >= LIM[0] or (U0[1] or 0) >= LIM[1]):
     status(True, 'skip', f'사용량 아껴 쉼: 5시간 {U0[0]}% · 한 주 {U0[1]}% (기준 {LIM[0]:g}·{LIM[1]:g}%)'); sys.exit(0)
