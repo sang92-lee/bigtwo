@@ -29,7 +29,7 @@ export default {
         return new Response(body, {headers: fh});
       } catch (e) { return json({items: [], error: 'find'}); }
     }
-    if (url.pathname === '/api/ver') return json({v: 'kv4', kv: !!env.TT, kis: !!(env.KIS_APPKEY && env.KIS_CODE)});
+    if (url.pathname === '/api/ver') return json({v: 'kv4', kv: !!env.TT, kis: !!(env.KIS_APPKEY && env.KIS_CODE), gh: !!env.GH_DISPATCH});
     // /api/list?k=개인코드 : 관심·내 주식 목록 저장/불러오기 (코드 = 열쇠, 코드는 해시로만 저장)
     if (url.pathname === '/api/list') {
       const k = url.searchParams.get('k') || '';
@@ -120,6 +120,17 @@ export default {
       return new Response(res.body, {status: res.status, headers: h});
     }
     return res;
+  },
+  // 서버 예약(해기 2026-12-04 "공부예약 서버 가능하면 하자"): GitHub 예약 실행이 자주 빠져서(12/04 물길 공부 세 번·아침 물길 만들기 모두 안 돎)
+  // 클라우드플레어가 정해진 시간(wrangler.toml의 crons, 세계 표준시)에 GitHub에 '지금 돌아'를 보냄.
+  // 비밀값 GH_DISPATCH(이 저장소의 Actions 쓰기만 되는 토큰, 해기가 넣음)가 없으면 아무것도 안 함. 사용량은 물길 공부가 스스로 봄(5시간 50%·한 주 70% 넘으면 쉼)
+  async scheduled(ev, env, ctx) {
+    const wf = {'27 3,5,7,9,11,13,15,17,19 * * *': 'study.yml', '17 22 * * *': 'flows.yml'}[ev.cron];
+    if (!wf || !env.GH_DISPATCH) return;
+    const body = wf === 'flows.yml' ? {ref: 'main', inputs: {auto: '1'}} : {ref: 'main'};
+    ctx.waitUntil(fetch('https://api.github.com/repos/sang92-lee/bigtwo/actions/workflows/' + wf + '/dispatches', {method: 'POST',
+      headers: {authorization: 'Bearer ' + env.GH_DISPATCH, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'bigtwo-cron'},
+      body: JSON.stringify(body)}).then(r => console.log('dispatch', wf, r.status)).catch(e => console.log('dispatch fail', wf, String(e))));
   },
 };
 // 가격 저장 시간(초): 장이 열려 있을 수 있는 시간에는 10분, 닫혀 있으면 다음 장이 열릴 때까지(최대 2시간). 환율은 늘 10분.

@@ -2,6 +2,10 @@ name = "bigtwo"
 compatibility_date = "2026-09-01"
 main = "worker.js"
 
+# 서버 예약 (세계 표준시): 물길 공부 2시간마다(한국 12:27~4:27), 아침 물길 만들기(한국 7:17). worker.js의 scheduled가 GitHub에 실행 신호를 보냄
+[triggers]
+crons = ["27 3,5,7,9,11,13,15,17,19 * * *", "17 22 * * *"]
+
 # 해기 상황판 데이터 (public/market.json)
 [assets]
 directory = "./public"

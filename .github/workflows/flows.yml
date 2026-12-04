@@ -11,7 +11,12 @@ on:
     # GitHub 예약은 가끔 늦거나 빠짐(12/04 아침 7:17이 안 돎) → 8:47·10:47에 한 번 더. 오늘 이미 돌았으면 바로 끝냄
     - cron: "47 23 * * *"
     - cron: "47 1 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      auto:
+        description: "서버 예약이 부름(1이면 오늘 이미 돌았을 때 건너뜀)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -25,10 +30,10 @@ jobs:
           python-version: "3.12"
       # 스캔과 같은 판으로 고정 (pandas 3은 .values가 읽기 전용이라 다르게 돎)
       - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
-      - name: 오늘 이미 돌았나 (예약으로 불렸을 때만)
+      - name: 오늘 이미 돌았나 (예약·서버 예약으로 불렸을 때만)
         id: g
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && python -c "import json,datetime;r=json.load(open('public/trend/flows_make_run.json'));k=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat();raise SystemExit(0 if str(r.get('t',''))[:10]==k else 1)"; then echo "오늘 이미 돌았어요 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.auto }}" = "1" ]; } && python -c "import json,datetime;r=json.load(open('public/trend/flows_make_run.json'));k=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat();raise SystemExit(0 if str(r.get('t',''))[:10]==k else 1)"; then echo "오늘 이미 돌았어요 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - name: 물길 만들기 · 새 회사 숫자 · 물 높이
         if: steps.g.outputs.skip != '1'
         env:
