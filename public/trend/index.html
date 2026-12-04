@@ -1787,7 +1787,9 @@ async function acctFills(A,did,k,q,upto){const cu=s=>({s,cur:isKR(s)?'KRW':'USD'
     if(A.pos.some(x=>x.s===o.s))continue;
     if(o.piv&&op>o.piv*1.05){did.push(`${o.nm||nmBig(o.s)} 안 샀어요 · 장 시작가 ${mnyOf(cu(o.s),op)}가 피벗보다 ${pct(op/o.piv-1)} 위라 쫓지 않아요`);continue}
     if(op<=o.stop){did.push(`${o.nm||nmBig(o.s)} 안 샀어요 · 손절선 아래에서 장이 열렸어요`);continue}
-    const n=Math.min(o.n,Math.floor(o.n*(o.px-o.stop)/(op-o.stop)),Math.floor(A.cash/(op*k(o.s))));if(n<1){did.push(`${o.nm||nmBig(o.s)} 안 샀어요 · 현금이 모자라요`);continue}
+    // 시작가가 주문 때 종가보다 높으면 손절까지 잃는 돈이 같게 수량을 줄임 → 0주가 될 수 있음 (12/04 CVLT 1주 주문이 0주가 됐는데 '현금이 모자라요'로 잘못 적혀서 이유를 나눔)
+    const nR=Math.floor(o.n*(o.px-o.stop)/(op-o.stop)),nC=Math.floor(A.cash/(op*k(o.s))),n=Math.min(o.n,nR,nC);
+    if(n<1){did.push(`${o.nm||nmBig(o.s)} 안 샀어요 · `+(nC<1?'현금이 모자라요':`시작가 ${mnyOf(cu(o.s),op)}가 주문 때 ${mnyOf(cu(o.s),o.px)}보다 높아, 손절 때 잃는 돈을 같게 맞추니 0주가 됐어요`));continue}
     A.cash-=n*op*k(o.s);A.pos.push({s:o.s,nm:o.nm,cost:op,qty:n,stop:o.stop,log:[[dd,null,o.stop,'처음 손절선']],trades:[[dd,'매수',n,op,o.who]],cur:isKR(o.s)?'KRW':'USD',date:dd,sig:o.d});
     (A.buys=A.buys||[]).push([o.s,o.d]);did.push(`${o.nm||nmBig(o.s)} ${n}주 샀어요 · 시작가 ${mnyOf(cu(o.s),op)} · 손절 ${mnyOf(cu(o.s),o.stop)}`)}
   A.pos=A.pos.filter(p=>p.qty>0);return keep}
@@ -1958,7 +1960,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
         x.wrong?el('div',{class:'dsec'},[el('b',{text:'틀렸다면'}),el('p',{class:'t15',text:x.wrong})]):null,
         (x.src||[]).length?el('p',{class:'sub',text:'근거: '+x.src.join(' · ')}):null])]);if(i===0)d.open=true;return d}))]):null;
   // 지도 밖 후보 공부(flow_study.py가 지도 물길과 하루씩 번갈아 봄): 아직 지도에 안 올라간 것만, 새것부터. 이유를 찾으면 지도로 올라가서 여기서 빠짐
-  const outG=()=>{const ids=new Set(F.flows.map(f=>f.id)),seen=new Set(),L2=SD.slice().reverse().filter(r=>/^[gij]-/.test(r.id||'')&&!ids.has(r.id)&&!seen.has(r.id)&&seen.add(r.id)).slice(0,8);if(!L2.length)return null;
+  const outG=()=>{const ids=new Set(F.flows.map(f=>f.id)),got=new Set(),L2=SD.slice().reverse().filter(r=>/^[gij]-/.test(r.id||'')&&!ids.has(r.id)&&!got.has(r.id)&&got.add(r.id)).slice(0,8);if(!L2.length)return null;
     return grp('지도 밖 후보',L2.length,'Claude가 지도에 없는 물길을 하루씩 공부해요 · 누르면 펼쳐져요',[el('div',{class:'card'},L2.map(r=>el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open&&NS.has(r.id)){studyMark(SD,r.id);seen([])}}},[el('summary',{},[`${r.k} · ${(VD[r.verdict]||VD.unknown)[0]}`,NS.has(r.id)?el('span',{class:'chip',cx:'new',text:'새 공부'}):null]),studyBox({id:r.id})])))])};
   draw();return el('div',{},[grp('지금의 물길',L.length,`${md(F.asof)} 기준 · 산업을 누르면 갈래가 펼쳐져요`,[nwBox,relBox(),top,det,el('details',{class:'addbox more'},[el('summary',{text:'물 높이와 이 지도 읽는 법'}),el('p',{class:'sub',cx:'mt8',text:F.pwnote}),b0d?el('p',{class:'sub',cx:'mt8',text:'지도 칸의 점선이 '+md(b0d)+' 물 높이예요. 점선 위 진한 물은 그 뒤 차오른 만큼, 점선 아래 빗금은 빠진 자리예요.'}):null,el('p',{class:'sub',cx:'mt8',text:F.note})])]),insG,bothG,rideG,outG()])}
 async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub loading',text:'불러오는 중…'}));const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}))}
@@ -2020,10 +2022,16 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   // '나'의 출발 값이 어떻게 셈해졌나 (12/04 해기 '24.9%는 안 맞아' — 직접 맞춰 볼 수 있게)
   const myStart=()=>{const X=E.start.myL;if(!X||!E.start.my)return null;const fx=fxNow(),ln=X.L.map(([s,n,p])=>`${(isKR(s)&&KO[s])||nmBig(s)} ${n}주 × ${isKR(s)?Math.round(p).toLocaleString()+'원':'$'+p.toFixed(2)} = ${won(n*p*(isKR(s)?1:fx))}`);
     if(X.cash)ln.push(`현금 ${won(X.cash)} (그 뒤 사고판 돈을 되돌린 값)`);return el('div',{class:'dlist'},[el('div',{class:'dsec'},[el('b',{text:`출발 값 ${won(E.start.my)} · ${md(S.start.asof)} 종가`}),el('p',{class:'t15',text:ln.join('\n')})])])};
+  // '나' 칸 금액 풀이 (12/05 해기 "내 주식 평가금액이랑 성적표 금액이 다른데"): 내 주식 탭 평가금액은 주식만, 여기는 주식 + 현금 − 빌린 돈.
+  // 가격을 다 못 받았을 땐 어제 적어 둔 값을 보여 주니 그것도 밝힘
+  const myNow=()=>{const b=loadBal(),fx=fxNow(),st=R.filter(x=>+x.h.qty>0).reduce((a,x)=>a+x.h.qty*x.q.price*(isKR(x.s)?1:fx),0);
+    return el('div',{class:'dlist'},[el('div',{class:'dsec'},[el('b',{text:`'나' 금액 ${won(mv)}${mOk?' · 지금 가격':' · 가격을 다 못 받아 어제 값'}`}),
+      el('p',{class:'t15',text:`주식 ${won(st)} · 내 주식 탭 평가금액`}),el('p',{class:'t15',text:`+ 현금 ${won(b.cash||0)}${b.cash?'':' · 내 주식 탭 평가금액 카드에서 넣어요'}`}),
+      b.loan?el('p',{class:'t15',text:`− 빌린 돈 ${won(b.loan)}`}):null])])};
   const BLm=loadBal(),myA={pos:R.filter(x=>+x.h.qty>0).map(x=>({s:x.s,qty:+x.h.qty,cost:x.h.cost,last:x.q.price,stop:x.h.stop,nm:KO[x.s]}))},cashM=BLm.cash>0&&mv>0?Math.round(BLm.cash/mv*100)+'%':'안 넣음';
   const myDid=(()=>{const T0=today(),a=[];try{[...loadMine(),...loadClosed()].forEach(x=>(x.trades||[]).forEach(t=>{if(t[0]===T0&&(t[1]==='매수'||t[1]==='매도'))a.push(`${nmBig(x.s)} ${t[2]}주 ${t[1]==='매수'?'샀어요':'팔았어요'}${t[4]?' · '+t[4]:''}`)}))}catch(e){}return a})();
   const PANE={e:()=>[didS(last,doE,'한 일이 없어요'),holdS(E,ev,cashP),past(E)],
-    m:()=>[didS(null,myDid,'오늘 기록한 매매가 없어요'),holdS(myA,mv,cashM),myStart(),sigEl],
+    m:()=>[didS(null,myDid,'오늘 기록한 매매가 없어요'),holdS(myA,mv,cashM),myNow(),myStart(),sigEl],
     c:()=>[didS(lastC,doC,'한 일이 없어요'),holdS(C,cv,cv>0?Math.round(C.cash/cv*100)+'%':''),past(C),cJ]};
   function pick(id){engCard.sel=id&&PANE[id]?id:null;kv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.k===engCard.sel)));pane.hidden=!engCard.sel;pane.replaceChildren(...(engCard.sel?PANE[engCard.sel]().filter(x=>x!=null&&x!==false):[]))}
   if(engCard.sel)pick(engCard.sel==='c'&&!C?null:engCard.sel);
