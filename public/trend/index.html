@@ -1894,6 +1894,8 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
     relBox=()=>{const c={};L.forEach(f=>{const k=relOf(f)[0];c[k]=(c[k]||0)+1});return el('div',{class:'verdict info'},[el('b',{text:'믿을 만함'}),el('span',{class:'why',text:['확인됨','근거 부족','공부 전','한 곳만'].filter(k=>c[k]).map(k=>`${k} ${c[k]}`).join(' · ')}),el('span',{class:'why',text:'산업을 누르면 그 물길이 어느 쪽인지 보여요'}),NS.size?el('span',{class:'why',text:`새 공부 ${NS.size}개 · 지도에서 주황 점이 붙은 칸이에요`}):null])};
   const VD={found:['이유를 찾음','ok'],partial:['근거 부족','meh'],unknown:['아직 모름','meh']},stOf=id=>SD.filter(x=>x.id===id).slice(-1)[0]||null,marks=(a,k)=>el('ul',{class:'chain'},a.map(t=>el('li',{},[mk(k),el('span',{text:t})]))),
     damBox=o=>o.dam&&o.dam.length?el('div',{class:'verdict bad'},[el('b',{text:'반대 의견 '+o.dam.length}),...o.dam.slice().reverse().map(x=>el('div',{class:'dsec'},[el('b',{cx:'dots',text:md(x.d)+' · '+x.t}),x.hit?el('span',{class:'why',text:x.hit}):null,...(x.who||[]).map(w=>w.u?el('a',{class:'linkbtn',href:w.u,target:'_blank',rel:'noopener',text:w.n+(w.t?': '+w.t:'')}):null)]))]):null,
+    // 공부한 내용(12/04 해기 '공부한 내용이라고 넣어줘'): Claude와 대화하며 같이 공부한 것을 물길·갈래에 붙임. 근거 링크와 함께
+    memoBox=o=>o.memo&&o.memo.length?el('div',{class:'verdict info'},[el('b',{text:'공부한 내용 '+o.memo.length}),...o.memo.slice().reverse().map(x=>el('div',{class:'dsec'},[el('p',{class:'t15',text:x.t}),x.u?el('a',{class:'linkbtn',href:x.u,target:'_blank',rel:'noopener',text:(x.d?md(x.d)+' · ':'')+x.s}):null]))]):null,
     studyBox=f=>{const r=stOf(f.id);if(!r)return null;const v=VD[r.verdict]||VD.unknown;
       return el('div',{class:'verdict '+v[1]},[NS.has(f.id)?el('div',{},[el('span',{class:'chip',cx:'new',text:'새 공부'})]):null,el('span',{class:'sub',text:`Claude가 따로 공부했어요 · ${md(r.d)}`}),el('b',{cx:'vbig',text:v[0]}),el('span',{class:'why',text:r.sum}),
         el('details',{class:'addbox more'},[el('summary',{text:'가설과 근거 보기'}),el('div',{class:'dlist',cx:'mt8'},[
@@ -1923,11 +1925,13 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
       b&&b.cos.length?el('div',{cx:'st8'},[el('div',{class:'sub',text:'걸린 회사 (깊이 공부하기 전의 후보예요)'}),el('div',{class:'tags'},b.cos.map(c=>el('span',{class:'tg'},[el('span',{class:'mk',cx:cnt[c]>1?'ok':'info',text:cnt[c]>1?String(cnt[c]):'·'}),tx(c)]))),Object.values(cnt).some(n=>n>1)?el('div',{class:'sub',text:'숫자는 이 물길에서 그 회사가 걸린 갈래 수예요. 두 갈래 이상이면 더 볼 만해요.'}):null]):null,
       b?coWhy(f,b):null,
       b?damBox(b):null,
+      b?memoBox(b):null,
       b?who(b.who):null,
       f.who.length?el('div',{cx:'st8'},[el('b',{text:'누가 짚었나'}),who(f.who)]):null,
       f.big&&f.big.length?el('div',{cx:'st8'},[el('b',{text:'이 물길의 큰 주식'}),el('div',{class:'rows'},f.big.map(c=>stockRow(c,(TK[c]&&TK[c].m==='kr'?'한국':'미국')+(pxOf(c)?` · 고점 대비 ${pc(pxOf(c).off)}`:''))))]):null,
       f.cal&&f.cal.length?el('div',{cx:'st8'},[el('b',{text:'다가오는 날'}),el('div',{class:'dlist'},f.cal.map(x=>el('div',{class:'dsec'},[el('b',{text:x.d}),el('p',{class:'t15',text:x.t})])))]):null,
       damBox(f),
+      memoBox(f),
       f.wrong&&f.wrong!=='—'?el('div',{class:'verdict meh'},[el('b',{text:'틀렸다면 이걸 보고 알아요'}),el('span',{class:'why',text:f.wrong})]):null,
       f.read&&f.read.length?el('div',{cx:'st8'},[el('b',{text:'읽을 글'}),...f.read.map(r=>el('div',{},[el('a',{class:'linkbtn',href:r.u,target:'_blank',rel:'noopener',text:r.t})]))]):null]))};
   const ALLS=[];{const seen=new Set();for(const f of L){const add=(c,b)=>{const k=TK[c],x=pxOf(c);if(!k||!x||seen.has(k.s))return;seen.add(k.s);ALLS.push({c,k,x,f,b})};for(const b of f.br)for(const c of b.cos)add(c,b.n);for(const c of f.big||[])add(c,null)}}
