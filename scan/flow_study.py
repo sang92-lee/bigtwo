@@ -118,9 +118,23 @@ def mismatch(f):
     if st == 'new' and tr == 'down' and pw <= 1: return "'새로 생김'인데 숫자는 빠지는 중"
     if st in ('dry', 'known') and tr == 'up' and pw >= 3: return f"'{F['states'].get(st, st)}'인데 숫자는 세지는 중"
     return ''
+# Claude 계좌 판단(claude.json)이 '새 갈래'·'새 물길'로 붙였는데 지도엔 없는 것 (해기 2026-12-04 "공부 느리네"):
+# 돈이 실제로 걸린 이야기라 다른 공부보다 먼저 본다. 새 갈래는 그 물길을 공부할 때 같이 따지고, 새 물길은 후보 맨 앞에 둔다.
+CJ = rd(os.path.join(OUT, 'claude.json'), {}) or {}
+def jparts(v): return [re.sub(r'\(새 [^)]*\)', '', p).strip() for p in str(v.get('fl') or '').split('›')]
+def jnew(f):
+    out = []
+    for s_, v in (CJ.get('yes') or {}).items():
+        if '(새 ' not in str(v.get('fl') or ''): continue
+        ps = jparts(v); b = ps[1] if len(ps) > 1 else ''
+        if ps[0] not in (f.get('k'), f.get('ind')) or not b or any(x.get('n') == b for x in f.get('br') or []): continue
+        out.append(dict(s=s_, nm=v.get('nm') or s_, b=b, why=clip(v.get('why'), 140), wrong=clip(v.get('wrong'), 120), d=str(v.get('t') or '')[:10]))
+    return out
 def rank(f):
     d = last.get(f['id']); age = days(d) if d else 999
     if f.get('st') == 'unk' and not d: return (0, 0, '아직 모르는 물길이고 공부한 적이 없음')
+    J = jnew(f)
+    if J and (not d or days(d) >= 1 and d < max(j['d'] for j in J)): return (0.5, -age, 'Claude 계좌가 고른 종목의 갈래가 지도에 없음: ' + ', '.join(f"{j['b']}({j['s']})" for j in J))
     if f.get('st') == 'unk' and age >= 7: return (1, -age, f'아직 모르는 물길 · 지난 공부 {age}일 전')
     m = mismatch(f)
     if m and age >= 7: return (2, -age, m)
@@ -137,13 +151,19 @@ def cands():
         if c.get('idea'):
             import hashlib
             out.append(dict(id='i-' + hashlib.md5(c['idea'].encode()).hexdigest()[:8], kind='idea', idea=c['idea'], n=c.get('n'), u=c.get('u'), d=c.get('d')))
+    fk = {x.get('k') for x in F['flows']} | {x.get('ind') for x in F['flows']}
+    for s_, v in (CJ.get('yes') or {}).items():
+        ps = jparts(v)
+        if '(새 물길)' in str(v.get('fl') or '') and ps[0] not in fk:
+            out.insert(0, dict(id='j-' + slug(s_ + '-' + ps[0].encode().hex()[:10]), kind='idea', idea=f"{ps[0]}{' › ' + ps[1] if len(ps) > 1 else ''}: {v.get('why') or ''}",
+                               n='Claude 판단', u=None, d=str(v.get('t') or '')[:10], s=s_))
     return [c for c in out if days(last.get(c['id'], '')) > 30]
 CAND = None
 pick = os.environ.get('FLOW_STUDY', '').strip()
 if not pick:
     mc = sorted(((rank(x), i, x) for i, x in enumerate(F['flows'])), key=lambda z: (z[0][0], z[0][1], z[1]))[0]
-    CL = cands(); was_c = bool(ST) and str(ST[-1].get('id', '')).startswith(('g-', 'i-'))
-    if CL and (mc[0][0] == 9 or (not was_c and mc[0][0] != 0)):   # 지도에 '공부한 적 없는 아직 모름'이 있으면 그게 먼저
+    CL = cands(); was_c = bool(ST) and str(ST[-1].get('id', '')).startswith(('g-', 'i-', 'j-'))
+    if CL and (mc[0][0] == 9 or CL[0]['id'].startswith('j-') and mc[0][0] >= 1 or (not was_c and mc[0][0] >= 1)):   # 지도에 '공부한 적 없는 아직 모름'이 있으면 그게 먼저
         CAND = CL[0]
 if CAND:
     c = CAND
@@ -210,12 +230,16 @@ PACK = (
     + f"\n\n## 스캔 후보 {len(F2)}종목의 섹터 분포\n{sec_cnt or '없음'}"
     + "\n\n## 이 물길의 지난 공부\n" + ('\n'.join(f"- {r['d']} [{VERD.get(r.get('verdict'), r.get('verdict'))}] {r.get('sum')} / 다음에 확인: {r.get('next')}" for r in prev) or '없음'))
 
+JN = [] if CAND else jnew(f)
+if JN:
+    PACK += ("\n\n## Claude 계좌 판단이 이 물길에 붙인 갈래 (지도엔 아직 없음)\n" + '\n'.join(f"- {j['b']} · {j['nm']} {j['s']} ({j['d']}): {j['why']} / 틀렸다면: {j['wrong']}" for j in JN)
+             + "\n이 갈래도 숫자와 검색으로 직접 따져요. 이유가 확인되면 chain에 같은 이름으로 넣고, 아니면 sum에 왜 아닌지 한 줄 적어요.")
 if CAND:
     if CAND['kind'] == 'num':
         PACK += (f"\n\n## 이 후보는 아직 지도에 없어요\n업종 그룹 '{CAND['grp']}'이 130개 중 {CAND['rank']}위({CAND['score']}점)인데, 지도에 없는 이 업종 종목이 추천 목록에 있어요:\n"
                  + '\n'.join(f"  - {x['s']} | 등급 {x.get('cg')} | 이익 {x.get('eh')} 매출 {x.get('rh')} | RS {x.get('rs')} | 유형 {x.get('ty', '')}" for x in CAND['xs']))
     else:
-        PACK += f"\n\n## 이 후보는 아직 지도에 없어요\n{CAND.get('n')}({CAND.get('d')}): {CAND['idea']}\n주소: {CAND.get('u')}\n숫자는 아직 없어요. 관련 상장사를 찾아 검색으로 실적·주가를 확인해요."
+        PACK += f"\n\n## 이 후보는 아직 지도에 없어요\n{CAND.get('n')}({CAND.get('d')}): {CAND['idea']}\n" + (f"주소: {CAND.get('u')}\n" if CAND.get('u') else f"Claude 계좌가 이 이야기로 {CAND.get('s')}를 골랐어요.\n") + "숫자는 아직 없어요. 관련 상장사를 찾아 검색으로 실적·주가를 확인해요."
     PACK += "\n지금 지도의 물길: " + ' / '.join(f"{x['k']}({x.get('ind')})" for x in F['flows']) + ". 이 후보가 이미 있는 물길의 한 갈래일 뿐이면 새 물길이 아니에요: verdict는 partial로 두고 sum에 어느 물길에 붙는지 적어요."
     PACK += "\n이유가 확인되면(found) 새 물길로 지도에 올라가요. 판정과 상관없이 JSON에 \"k\"(이 후보를 부를 쉬운 한국어 이름, 6자 안)와 \"ind\"(산업 이름, 12자 안)도 넣어요."
 SYSTEM = """너는 해기의 앱 '불기둥 챔피언'의 물길 지도에서, 아직 이유를 모르는 물길 하나를 스스로 공부하는 분석가다.
