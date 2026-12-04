@@ -1685,7 +1685,7 @@ function coachHolding(h,q){
 팔 때: ${h.stop?'장중 '+$m(h.stop)+' (스톱 주문)':'손절선부터 정해요'}`;
    out.unshift([tone,'오늘 할 일: '+act+(ns?` → $${ns}`:''),why]);out.ns=ns;}
   const bad=out.filter(o=>o[0]==='bad').length,meh=out.filter(o=>o[0]==='meh').length;
-  const word=bad?`위험 신호 ${bad}개가 켜져 있어요. 책 기준으로는 손절선과 파는 쪽을 먼저 생각할 자리예요. 정하는 건 해기예요.`:meh?`큰 문제는 없지만 챙길 게 ${meh}개 있어요. 책 기준으로는 들고 가며 지켜볼 자리예요.`:'책 기준으로 건강한 흐름이에요. 들고 가면서 손절선만 지켜요.';
+  const word=bad?`위험 신호 ${bad}개가 켜져 있어요. 책 기준으로는 손절선과 파는 쪽을 먼저 생각할 자리예요. 정하는 건 나예요.`:meh?`큰 문제는 없지만 챙길 게 ${meh}개 있어요. 책 기준으로는 들고 가며 지켜볼 자리예요.`:'책 기준으로 건강한 흐름이에요. 들고 가면서 손절선만 지켜요.';
   return{out,g,word,stage,ns:out.ns};
 }
 // 손절선 자동 관리: 처음엔 평단 -5.5%, 그 뒤엔 규칙이 올리라고 할 때만 올린다(절대 내리지 않음). 바뀔 때마다 기록.
@@ -3014,7 +3014,7 @@ function kisCard(redraw){
     catch(e){msg.classList.remove('loading');btn.disabled=false;const d=e.d||{};msg.textContent=e.message==='nocode'?'먼저 위의 "기기 연결"에 코드를 넣어주세요.':d.error==='setup'?'아직 키가 설정되지 않았어요. 아래 순서대로 넣어주세요. (빠진 것: '+(d.need||[]).join(', ')+')':d.error==='code'?'기기 연결 코드와 클라우드플레어의 KIS_CODE가 달라요.':d.error==='token'?'접근 토큰을 못 받았어요: '+(d.msg||'')+' (키를 다시 확인해주세요. 토큰은 1분에 한 번만 받을 수 있어요)':d.error==='balance'?'잔고 조회 실패: '+(d.msg||''):'불러오지 못했어요. 인터넷을 확인해주세요.';if(d.error==='setup')g.open=true}}});
   const g=el('details',{},[el('summary',{class:'sub',cx:'tap',text:'처음 설정하는 방법'}),el('div',{cx:'mt8'},[guide])]);
   return el('details',{class:'card addbox'},[el('summary',{text:st.at?`한국투자 계좌 연결됨 · ${hm(st.at)} 불러옴`:'한국투자 계좌 불러오기 (조회 전용)'}),el('div',{cx:'st10 mt10'},[
-    el('p',{class:'sub',cx:'m0',text:'실제 계좌의 해외주식 보유 종목·평단·수량을 내 주식에 채워요. 손절선은 해기가 정한 값을 그대로 둬요. 주문 기능은 없어요.'}),btn,msg,g])]);
+    el('p',{class:'sub',cx:'m0',text:'실제 계좌의 해외주식 보유 종목·평단·수량을 내 주식에 채워요. 손절선은 내가 정한 값을 그대로 둬요. 주문 기능은 없어요.'}),btn,msg,g])]);
 }
 
 /* ================= rule library ================= */
