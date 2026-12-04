@@ -56,7 +56,7 @@ jobs:
         run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
-          git add public/trend/flows.json public/trend/flows_make_run.json public/trend/flows_seen.json public/trend/flows_cand.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json public/trend/flows_study.json public/trend/flows_study_run.json
+          git add public/trend/flows.json public/trend/flows_make_run.json public/trend/flows_seen.json public/trend/flows_cand.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json public/trend/flows_study.json public/trend/flows_study_run.json public/trend/flows_usage.json
           git diff --cached --quiet || (git commit -m "물길 만들기 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))
       - name: 깨우기 표 지우기
         if: always() && github.event_name == 'push'

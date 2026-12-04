@@ -125,6 +125,18 @@ if os.environ.get('FLOW_STUDY', '').strip() == 'probe': sys.exit(0)   # 시험: 
 LIM = (float(os.environ.get('STUDY_MAX5') or 50), float(os.environ.get('STUDY_MAX7') or 70))
 if not DRY and not FAKE and ((U0[0] or 0) >= LIM[0] or (U0[1] or 0) >= LIM[1]):
     status(True, 'skip', f'사용량 아껴 쉼: 5시간 {U0[0]}% · 한 주 {U0[1]}% (기준 {LIM[0]:g}·{LIM[1]:g}%)'); sys.exit(0)
+# 하루 몫(해기 2026-12-04 "사용량 보고 적절하게 하루 무료량에 안 넘치게"): 한 주 한도를 7일로 나눈 만큼(STUDY_DAY, 기본 14%)이 하루 몫.
+# 한국 날짜가 바뀐 뒤 처음 읽은 한 주 %를 그날의 출발점으로 적어 두고(flows_usage.json), 오늘 늘어난 양이 하루 몫을 넘으면 쉼.
+# 해기가 쓴 것과 공부가 쓴 것을 같이 셈 → 해기가 많이 쓴 날은 공부가 덜 함. 한 주 한도가 새로 시작돼 %가 줄면 출발점도 다시 잡음
+P_US = os.path.join(OUT, 'flows_usage.json'); DAY = float(os.environ.get('STUDY_DAY') or 14)
+if U0[1] is not None and not DRY and not FAKE:
+    US = rd(P_US, {}) or {}
+    if US.get('d') != TODAY or U0[1] < (US.get('w0') or 0): US.update(d=TODAY, w0=U0[1])
+    US['log'] = (US.get('log') or [])[-40:] + [[NOW.isoformat()[:16], U0[0], U0[1]]]
+    used = round(U0[1] - US['w0'], 1); US.update(used=used, day=DAY); wr(P_US, US, compact=False)
+    print(f'오늘 쓴 양: 한 주 한도의 {used}% (하루 몫 {DAY:g}%)')
+    if used >= DAY:
+        status(True, 'skip', f'오늘 몫을 다 써서 쉼: 오늘 한 주 한도의 {used}% 씀 (하루 몫 {DAY:g}%) · 5시간 {U0[0]}% · 한 주 {U0[1]}%'); sys.exit(0)
 F = rd(P_FL); ST = rd(P_ST, []) or []
 PX = rd(os.path.join(OUT, 'flows_px.json'), {}) or {}; T = PX.get('t') or {}
 if not F or not F.get('flows'): print('flow_study: 지도 없음'); status(False, 'skip', 'flows.json 없음'); sys.exit(0)
