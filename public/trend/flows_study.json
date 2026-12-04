@@ -2286,5 +2286,143 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-05",
+  "id": "g-diversified-commercial-s",
+  "k": "장비임대",
+  "new": true,
+  "q": "장비 임대·상업 서비스 업종(URI·SUNB·ABM)이 왜 업종 순위 9위까지 올라왔나?",
+  "reason": "지도에 없는 후보 · 업종 그룹 9위(82점)인데 지도 밖 추천 종목 3개",
+  "flowing": "mixed",
+  "flow_note": "업종 그룹 130개 중 9위(82점), URI·ABM 주가 힘 85, URI 매출 성장 6→3→7→16%로 빨라짐. 하지만 산업재 ETF는 3달 -1%·200일선 아래, SUNB 주가 힘 58. 종목 가격·50일선 자료는 없어요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "초대형 공사(데이터센터·에너지·공장)가 장비 임대 수요를 키움",
+    "for": [
+     "URI 3분기 매출 48.9억 달러 약 16%↑, 올해 매출 전망 180~182억 달러로 올림 (URI 8-K, 2026-10-21)",
+     "Herc 3분기 장비 임대 매출 12.5억 달러 12%↑, 초대형 공사 물량 늘어 전망 올림 (RER 등, 2026-10-27)",
+     "SUNB 7월 끝난 분기 임대 매출 29.3억 달러 12.5%↑, 특수 장비 부문 25%↑, 연간 전망 올림 (Quartr 요약, 2026-09)"
+    ],
+    "against": [
+     "건설 계획 지수(다지 모멘텀) 10월 9%↓(286→260), 데이터센터·창고 계획 약해짐 (Construction Dive, 2026-11-06)",
+     "Herc: 금리에 민감한 지역 상업 건설은 아직 약함, 회복하려면 금리 인하 필요 (2026-10-27 실적 발표)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "기술주에서 빠진 돈이 경기 덜 타는 서비스 업종으로 옮겨 옴",
+    "for": [
+     "3달 반도체 ETF -15%, 기술 ETF -10%, 필수소비재 ETF +8% (아래 숫자, 2026-12-03)"
+    ],
+    "against": [
+     "산업재 ETF도 3달 -1%·200일선 아래라 산업 서비스 전체로 돈이 온 건 아님",
+     "SUNB 주가 힘 58로 같은 업종 안에서도 갈림"
+    ],
+    "conf": "낮음"
+   },
+   {
+    "t": "금리 인하 기대로 지역 건설이 살아남",
+    "for": [],
+    "against": [
+     "Herc가 지역 상업 건설은 약하고 안정적인 정도라고 함 (2026-10-27)",
+     "SUNB도 2025년 지역 건설 약세로 전망을 깎은 적 있음"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "장비 임대 1~3위(URI·SUNB·Herc)가 모두 초대형 공사 덕에 임대 매출 12~16% 증가와 전망 상향을 발표해 근거는 충분해요. 다만 데이터센터·공장 건설이라는 같은 이야기라 새 물길보다 '건설' 물길의 '장비 임대' 갈래로 붙는 게 맞아요(데이터센터 물길과도 겹쳐요).",
+  "why": "",
+  "wrong": "SUNB·URI 다음 실적에서 특수 장비·대형 공사 임대 성장이 한 자릿수 초반으로 꺾이거나, 다지 지수가 계속 떨어지고 URI가 장비 구매 계획을 줄이면 틀린 거예요.",
+  "next": "12/8 SUNB 실적(매출 기대 약 32.4억 달러, 특수 장비 20%+ 유지?), 12월 중 ABM 4분기, 12월 초 다지 11월 지수(260.4 밑?), 1월 말 URI 2027 전망",
+  "chain": [],
+  "chk": [
+   "지도에 적힌 근거가 없어서 확인할 게 없어요."
+  ],
+  "src": [
+   {
+    "t": "United Rentals 3분기 2026 실적 보도자료 (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001067701/000106770126000036/uri-9302026xex991.htm",
+    "d": "2026-10-21"
+   },
+   {
+    "t": "Larger average fleet, increased volume on mega projects boost Herc Rentals in third quarte",
+    "u": "https://www.rermag.com/news-analysis/headline-news/article/55414837/larger-average-fleet-increased-volume-on-mega-projects-and-acquisition-revenue-synergies-boost-herc-rentals-in-third-quartet",
+    "d": "2026-10-27"
+   },
+   {
+    "t": "Sunbelt Rentals Holdings (SUNB) Q1 FY2027 earnings summary",
+    "u": "https://quartr.com/events/sunbelt-rentals-holdings-inc-sunb-q4-2026_3YZTblve",
+    "d": "2026-09"
+   },
+   {
+    "t": "Sunbelt Rentals to Announce Second Quarter Fiscal Year 2027 Results on December 8, 2026",
+    "u": "https://ir.sunbeltrentals.com/news-events/press-releases/detail/171/sunbelt-rentals-to-announce-second-quarter-fiscal-year-2027-results-on-december-8-2026",
+    "d": "2026-11-11"
+   },
+   {
+    "t": "Commercial pullback lowers construction planning in October (Dodge Momentum Index)",
+    "u": "https://constructiondive.com/news/commercial-pullback-lower-construction-planning-october/874146",
+    "d": "2026-11-06"
+   },
+   {
+    "t": "ABM Industries Q3 earnings call highlights",
+    "u": "https://www.marketbeat.com/instant-alerts/transcript-abm-industries-q3-earnings-call-highlights-2026-09-08/",
+    "d": "2026-09-08"
+   },
+   {
+    "t": "ABM Reports Fiscal Third Quarter 2026 Results",
+    "u": "https://finviz.com/news/389364/abm-reports-fiscal-third-quarter-2026-results",
+    "d": "2026-09-08"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-09-08",
+    "t": "ABM 기술 솔루션 공사 약 1,500만 달러가 3분기에서 4분기·다음 해로 미뤄짐",
+    "hit": "ABM 분기 매출 약 23억 달러 중 일부, 대부분 4분기로 옮겨진다고 함",
+    "who": [
+     {
+      "n": "MarketBeat (ABM 3분기 ",
+      "d": "2026-09-08",
+      "t": "ABM 기술 솔루션 공사 약 1,500만 달러가 3분기에서 4분기·다음 해로 미뤄짐",
+      "u": "https://www.marketbeat.com/instant-alerts/transcript-abm-industries-q3-earnings-call-highlights-2026-09-08/"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-10-21",
+    "t": "URI는 장비 가동률이 역대급으로 높아서 올해 장비 구매(설비 투자) 계획을 52~55억 달러로 올렸어요. 빌려줄 장비가 모자랄 만큼 수요가 세다는 뜻이에요.",
+    "s": "United Rentals 8-K",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001067701/000106770126000036/uri-9302026xex991.htm"
+   },
+   {
+    "b": "",
+    "d": "2026-10-27",
+    "t": "Herc는 초대형 공사 임대 시장의 20%를 가져가는 게 목표예요. 전국 단위 큰 고객 비중이 45%까지 올랐어요(지역 고객 55%).",
+    "s": "Rental Equipment Reg",
+    "u": "https://www.rermag.com/news-analysis/headline-news/article/55414837/larger-average-fleet-increased-volume-on-mega-projects-and-acquisition-revenue-synergies-boost-herc-rentals-in-third-quartet"
+   },
+   {
+    "b": "",
+    "d": "2026-09-08",
+    "t": "ABM은 9개월 동안 마이크로그리드(작은 자체 전력망) 매출 17%, 데이터센터 매출 8%가 늘었어요(기존 사업 기준). 대기 물량은 2027~28년에 매출로 바뀐다고 해요.",
+    "s": "MarketBeat (ABM 3분기 ",
+    "u": "https://www.marketbeat.com/instant-alerts/transcript-abm-industries-q3-earnings-call-highlights-2026-09-08/"
+   }
+  ],
+  "applied": false
  }
 ]

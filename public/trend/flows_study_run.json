@@ -1,74 +1,60 @@
 {
- "t": "2026-12-05T04:27:29+09:00",
+ "t": "2026-12-05T07:40:30+09:00",
  "ok": true,
  "how": "Claude Code·Max 구독",
- "msg": "우주 공부: 근거 부족 · 반대 의견 2 · 공부한 내용 3",
- "id": "space",
+ "msg": "Diversified Commercial Services 공부: 근거 부족 · 반대 의견 1 · 공부한 내용 3",
+ "id": "g-diversified-commercial-s",
  "verdict": "partial",
- "sum": "허가(11/25)와 텍사스 연료전지 계획(11/13 신청)은 사실이에요. 그런데 우주 회사 주가는 석 달 -17%로 아직 바닥이에요. 돈은 땅의 전력 회사인 블룸 쪽에 먼저 들어갔어요. 우주 데이터센터의 경제성과 시간표(2033년 기한)가 반대 근거로 팽팽해서 판정은 '부분적'이에요.",
+ "sum": "장비 임대 1~3위(URI·SUNB·Herc)가 모두 초대형 공사 덕에 임대 매출 12~16% 증가와 전망 상향을 발표해 근거는 충분해요. 다만 데이터센터·공장 건설이라는 같은 이야기라 새 물길보다 '건설' 물길의 '장비 임대' 갈래로 붙는 게 맞아요(데이터센터 물길과도 겹쳐요).",
  "add": {
-  "id": "space",
+  "id": "g-diversified-commercial-s",
   "d": "2026-12-05",
   "verdict": "partial",
-  "sum": "허가(11/25)와 텍사스 연료전지 계획(11/13 신청)은 사실이에요. 그런데 우주 회사 주가는 석 달 -17%로 아직 바닥이에요. 돈은 땅의 전력 회사인 블룸 쪽에 먼저 들어갔어요. 우주 데이터센터의 경제성과 시간표(2033년 기한)가 반대 근거로 팽팽해서 판정은 '부분적'이에요.",
+  "sum": "장비 임대 1~3위(URI·SUNB·Herc)가 모두 초대형 공사 덕에 임대 매출 12~16% 증가와 전망 상향을 발표해 근거는 충분해요. 다만 데이터센터·공장 건설이라는 같은 이야기라 새 물길보다 '건설' 물길의 '장비 임대' 갈래로 붙는 게 맞아요(데이터센터 물길과도 겹쳐요).",
   "dam": [
    {
-    "b": "발사",
-    "d": "2026-11-09",
-    "t": "로켓랩 대형 로켓 뉴트론 첫 발사가 2027년 이후로 밀림",
-    "hit": "뉴트론 계약 16건(5억 1,500만 달러 이상)의 매출 인식이 늦어져요. 4분기 조정 영업손실 1,400만~2,000만 달러 예상",
-    "who": [
-     {
-      "n": "Rocket Lab 8-K",
-      "d": "2026-11-09",
-      "t": "로켓랩 대형 로켓 뉴트론 첫 발사가 2027년 이후로 밀림",
-      "u": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000073/rklb-11092026ex991.htm"
-     }
-    ]
-   },
-   {
     "b": "",
-    "d": "2026-11-25",
-    "t": "연방통신위원회가 600km 위 위성의 쓰레기 처리 계획과 면제 요청을 보류",
-    "hit": "허가 고도가 2,000km에서 500~1,002km로 줄었고, 600km 위 운용은 아직 막혀 있어요",
+    "d": "2026-09-08",
+    "t": "ABM 기술 솔루션 공사 약 1,500만 달러가 3분기에서 4분기·다음 해로 미뤄짐",
+    "hit": "ABM 분기 매출 약 23억 달러 중 일부, 대부분 4분기로 옮겨진다고 함",
     "who": [
      {
-      "n": "TechCrunch",
-      "d": "2026-11-25",
-      "t": "연방통신위원회가 600km 위 위성의 쓰레기 처리 계획과 면제 요청을 보류",
-      "u": "https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/"
+      "n": "MarketBeat (ABM 3분기 ",
+      "d": "2026-09-08",
+      "t": "ABM 기술 솔루션 공사 약 1,500만 달러가 3분기에서 4분기·다음 해로 미뤄짐",
+      "u": "https://www.marketbeat.com/instant-alerts/transcript-abm-industries-q3-earnings-call-highlights-2026-09-08/"
      }
     ]
    }
   ],
   "memo": [
    {
-    "b": "방열·전력",
-    "d": "2026-11-13",
-    "t": "스페이스X가 텍사스 스타베이스 AI 데이터센터에 블룸 연료전지 약 4.3기가와트를 쓰겠다고 대기 허가를 신청했어요. 단지 규모는 약 240억 달러로 보도됐어요(확정 아님).",
-    "s": "Power Magazine",
-    "u": "https://www.powermag.com/spacex-seeks-texas-air-permit-for-fuel-cells-to-power-planned-starbase-supercomputing-center/"
-   },
-   {
-    "b": "발사",
-    "d": "2026-11-09",
-    "t": "로켓랩 3분기 매출이 +73%, 수주잔고가 한 분기에 +52% 늘어 35억 7천만 달러예요. 발사 예약은 117건이에요.",
-    "s": "Rocket Lab 8-K",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000073/rklb-11092026ex991.htm"
+    "b": "",
+    "d": "2026-10-21",
+    "t": "URI는 장비 가동률이 역대급으로 높아서 올해 장비 구매(설비 투자) 계획을 52~55억 달러로 올렸어요. 빌려줄 장비가 모자랄 만큼 수요가 세다는 뜻이에요.",
+    "s": "United Rentals 8-K",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001067701/000106770126000036/uri-9302026xex991.htm"
    },
    {
     "b": "",
-    "d": "2026-12-04",
-    "t": "경제성의 열쇠는 발사비예요. 지금 팰컨9은 1kg에 약 2,700달러인데, 땅과 비슷해지려면 50~100달러까지 내려가야 한다고 봐요(Bain).",
-    "s": "Bain & Company",
-    "u": "https://www.bain.com/insights/orbital-data-centers-beyond-the-grid"
+    "d": "2026-10-27",
+    "t": "Herc는 초대형 공사 임대 시장의 20%를 가져가는 게 목표예요. 전국 단위 큰 고객 비중이 45%까지 올랐어요(지역 고객 55%).",
+    "s": "Rental Equipment Reg",
+    "u": "https://www.rermag.com/news-analysis/headline-news/article/55414837/larger-average-fleet-increased-volume-on-mega-projects-and-acquisition-revenue-synergies-boost-herc-rentals-in-third-quartet"
+   },
+   {
+    "b": "",
+    "d": "2026-09-08",
+    "t": "ABM은 9개월 동안 마이크로그리드(작은 자체 전력망) 매출 17%, 데이터센터 매출 8%가 늘었어요(기존 사업 기준). 대기 물량은 2027~28년에 매출로 바뀐다고 해요.",
+    "s": "MarketBeat (ABM 3분기 ",
+    "u": "https://www.marketbeat.com/instant-alerts/transcript-abm-industries-q3-earnings-call-highlights-2026-09-08/"
    }
   ]
  },
  "use": [
-  1.0,
-  31.0,
-  2.0,
+  9.0,
+  32.0,
+  10.0,
   32.0
  ]
 }
