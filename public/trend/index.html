@@ -73,7 +73,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .card{background:var(--card);border:0;border-radius:var(--r-card);padding:var(--pad);box-shadow:var(--shadow)}.grp>.dlist,.grp>.mm{box-shadow:var(--shadow)}:is(.card,.rows,.dlist,.mm,.rowd,.hcard,.tools) :is(.card,.rows,.hcard,.mm,.dlist){box-shadow:none}
 .grp{display:grid;gap:8px;margin-top:10px}.grp>.card{margin:0}
 .gh{display:flex;align-items:center;gap:8px;padding:4px 16px 0}.gh .ghn{margin-left:auto;font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}
-.gn{margin:-4px 16px 2px;font-size:15px;color:var(--muted);line-height:1.4}
+.gn{margin:-4px 16px 2px;font-size:15px;color:var(--muted);line-height:1.4;white-space:pre-line}
 .cnt{font-size:14px;font-weight:600;color:var(--brand-text);background:var(--brand-soft);border-radius:999px;padding:1px 9px;letter-spacing:0}
 
 /* 접는 칸 (addbox) — 설정 앱 줄 */
@@ -2078,7 +2078,9 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   function pick(id){engCard.sel=id&&PANE[id]?id:null;kv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.k===engCard.sel)));pane.hidden=!engCard.sel;pane.replaceChildren(...(engCard.sel?PANE[engCard.sel]().filter(x=>x!=null&&x!==false):[]))}
   if(engCard.sel)pick(engCard.sel==='c'&&!C?null:engCard.sel);
   const H0=vsHist(E,C),gph=el('div',{class:'vsbox',cx:H0.length>1?'on':''});{const H=H0;if(H.length>1)vsGraph(E,H).then(G=>gph.replaceChildren(G.g)).catch(()=>{})}
-  return grp(T,null,`${md(E.start.d)}부터 · ${md(E.asof)} 종가 · 칸을 누르면 펼쳐져요`,[el('div',{class:'mm'},[kv,gph,el('div',{class:'row',cx:'vsjb'},[jb]),pane])])}
+  // 언제 돌았나 (12/05 해기 "기록이 없어서 안 움직인 줄"): 종가로 판단한 시각과 장 시작가로 체결한 시각을 제목 밑에
+  const at=iso=>{if(!iso)return'';const d=new Date(iso),p=n=>String(n).padStart(2,'0');return`${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+  return grp(T,null,`${md(E.start.d)}부터 · ${md(E.asof)} 종가로 판단 ${at(S.t)}`+(S.ft&&S.ft>(S.t||'')?`\n장 시작가로 체결 ${at(S.ft)}`:''),[el('div',{class:'mm'},[kv,gph,el('div',{class:'row',cx:'vsjb'},[jb]),pane])])}
 // ===== 신호마다 누가 골랐나: 같은 그물(SEPA 신호)에서 모델 · Claude · 나의 선택과 그 뒤 결과. 오늘 신호는 내가 먼저 고르기 전엔 Claude 답을 가린다 =====
 const PKK='tt-pick',loadPick=()=>{try{return JSON.parse(localStorage.getItem(PKK)||'{}')}catch(e){return{}}},savePick=p=>{try{localStorage.setItem(PKK,JSON.stringify(p))}catch(e){}syncPush()};
 function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.s<b.s?-1:1).slice(0,40);if(!H.length)return null;
