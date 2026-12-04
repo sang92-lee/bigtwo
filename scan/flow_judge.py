@@ -1,8 +1,8 @@
-# 돈길 물 높이 아침 판단 (GitHub Actions, 스캔·flows_px.py 바로 뒤, 종목 판단 전): 지도에 있는 돈길·갈래마다
+# 물길 물 높이 아침 판단 (GitHub Actions, 스캔·flows_px.py 바로 뒤, 종목 판단 전): 지도에 있는 물길·갈래마다
 # 물 높이(pw 0~5)와 방향(tr up/flat/down)을 그날 종가 숫자로 Claude가 다시 정해 public/trend/flows.json에 쓴다.
-# - 바꾸는 것: 있는 돈길·갈래의 pw·tr·pwn(근거 한 줄)과 파일의 asof·pwnote·lv뿐. 돈길 이름·갈래·상태(st)·회사·새 돈길은 안 건드림
+# - 바꾸는 것: 있는 물길·갈래의 pw·tr·pwn(근거 한 줄)과 파일의 asof·pwnote·lv뿐. 물길 이름·갈래·상태(st)·회사·새 물길은 안 건드림
 #   (그건 글을 읽어야 해서 맥 아침 작업이나 해기 요청 때 Claude가 함)
-# - 숫자가 없는 돈길·갈래(종목 0개)는 그대로 둠. 같은 종가로 이미 봤으면 건너뜀(FLOW_FORCE=1이면 다시)
+# - 숫자가 없는 물길·갈래(종목 0개)는 그대로 둠. 같은 종가로 이미 봤으면 건너뜀(FLOW_FORCE=1이면 다시)
 # - 결정은 flows_run.json에도 남김 → 커밋 때 다른 곳에서 flows.json을 먼저 고쳤으면 그 위에 다시 얹음(--reapply)
 # - 하루치 물 높이는 flows_lvlog.json에 쌓음(나중에 물 높이가 맞았나 채점용)
 import json, os, re, sys, datetime
@@ -34,7 +34,7 @@ def md(d):
 
 
 def apply(F, ch, d, sm, add=False):
-    """결정(ch: {'id' 또는 'id|갈래': [pw, tr, pwn]})을 flows.json에 얹는다. 없는 돈길·갈래는 무시. 바뀐 개수를 돌려줌"""
+    """결정(ch: {'id' 또는 'id|갈래': [pw, tr, pwn]})을 flows.json에 얹는다. 없는 물길·갈래는 무시. 바뀐 개수를 돌려줌"""
     n = 0
     for f in F.get('flows', []):
         for key, o in [(f['id'], f)] + [(f['id'] + '|' + b['n'], b) for b in f.get('br', [])]:
@@ -45,9 +45,9 @@ def apply(F, ch, d, sm, add=False):
             o['pw'], o['tr'] = pw, tr
             if pwn: o['pwn'] = pwn
     F['asof'] = NOW.date().isoformat()
-    if add: F.setdefault('lv', {})['add'] = dict(t=NOW.isoformat(), n=n, sum=sm); return n   # 같은 종가에 새로 넣은 돈길·갈래만 채운 때: 아침 판단 기록은 그대로
+    if add: F.setdefault('lv', {})['add'] = dict(t=NOW.isoformat(), n=n, sum=sm); return n   # 같은 종가에 새로 넣은 물길·갈래만 채운 때: 아침 판단 기록은 그대로
     F['lv'] = dict(d=d, t=NOW.isoformat(), n=n, sum=sm)
-    F['pwnote'] = ('물 높이는 Claude가 매일 아침 그날 숫자로 다시 정해요. 그 돈길 종목들의 한 달·석 달 수익, 50·200일선 위에 있는지, '
+    F['pwnote'] = ('물 높이는 Claude가 매일 아침 그날 숫자로 다시 정해요. 그 물길 종목들의 한 달·석 달 수익, 50·200일선 위에 있는지, '
                    f'큰 거래량으로 오른 날과 내린 날을 봐요 ({md(d)} 종가).')
     return n
 
@@ -64,10 +64,10 @@ if not (TOKEN or LOCAL): print('flow_judge: 토큰 없음 → 건너뜀'); statu
 F = rd(P_FL); PX = rd(os.path.join(OUT, 'flows_px.json'), {}) or {}
 if not F or not PX.get('t'): print('flow_judge: 자료 없음'); status(False, 'skip', 'flows.json 또는 flows_px.json 없음'); sys.exit(0)
 D = f"{PX.get('us')}/{PX.get('kr')}"   # 이번 숫자가 어느 종가인지 (미국/한국)
-# 같은 종가로 이미 봤으면, 그 뒤 새로 넣은 돈길·갈래(물 높이 0, 숫자 있음)만 채운다 (FLOW_FORCE=1이면 전부 다시)
+# 같은 종가로 이미 봤으면, 그 뒤 새로 넣은 물길·갈래(물 높이 0, 숫자 있음)만 채운다 (FLOW_FORCE=1이면 전부 다시)
 ADD = (F.get('lv') or {}).get('d') == D and os.environ.get('FLOW_FORCE') != '1'
 
-# 1) 돈길·갈래마다 숫자 묶기 (flows_px.json의 종목 숫자를 지도에 걸린 회사로 모음)
+# 1) 물길·갈래마다 숫자 묶기 (flows_px.json의 종목 숫자를 지도에 걸린 회사로 모음)
 TK = F.get('tk', {}); T = PX['t']
 def med(a):
     a = sorted(a); n = len(a)
@@ -94,7 +94,7 @@ for f in F['flows']:
         if s and ADD and int(b.get('pw') or 0) > 0: s = None
         if s: k = f['id'] + '|' + b['n']; rows.append(line(k, f"{f.get('k')} › {b['n']}", b, s)); keys[k] = b
 if not rows and ADD: print('flow_judge: 이 종가로 이미 봄', D); status(True, 'skip', f'{D} 종가로 이미 봤어요', d=D); sys.exit(0)
-if not rows: print('flow_judge: 숫자 있는 돈길 없음'); status(False, 'skip', '숫자 있는 돈길 없음', d=D); sys.exit(0)
+if not rows: print('flow_judge: 숫자 있는 물길 없음'); status(False, 'skip', '숫자 있는 물길 없음', d=D); sys.exit(0)
 
 # 시장 바탕 (물 높이는 시장보다 센가로 봄)
 AG = rd(os.path.join(OUT, 'agrade.json'), {}) or {}; KM = PX.get('krmk') or {}
@@ -104,8 +104,8 @@ mkt = (f"미국 시장 판단: {(AG.get('mk') or {}).get('sit', '모름')}. 한�
        f" / 코스닥 1년 고점에서 {(KM.get('kq') or {}).get('off')}% (한국 시장 톤 {KM.get('tone', '모름')}). "
        f"지도에 걸린 종목 전체 {len(allx)}개의 한 달 가운데 값 {med([x['r1m'] for x in allx])}%, 석 달 {med([x['r3m'] for x in allx])}%.")
 
-SYSTEM = """너는 마크 미너비니 방식으로 공부하는 해기의 앱 '불기둥 챔피언'의 돈길 지도에서, 돈길과 갈래마다 '물 높이'와 '방향'을 그날 종가 숫자로 다시 정한다.
-돈길 = 돈이 몰려 흐르는 산업 이야기. 물 높이 = 그 돈길 종목들로 지금 돈이 얼마나 세게 흐르나. 이야기가 맞는지는 판단하지 않는다(그건 따로 함). 숫자만 본다.
+SYSTEM = """너는 마크 미너비니 방식으로 공부하는 해기의 앱 '불기둥 챔피언'의 물길 지도에서, 물길과 갈래마다 '물 높이'와 '방향'을 그날 종가 숫자로 다시 정한다.
+물길 = 돈이 몰려 흐르는 산업 이야기. 물 높이 = 그 물길 종목들로 지금 돈이 얼마나 세게 흐르나. 이야기가 맞는지는 판단하지 않는다(그건 따로 함). 숫자만 본다.
 
 물 높이 (0~5):
 0 아직 모름(숫자로 판단할 수 없음) · 1 얕음(대부분 50일선 아래, 한 달·석 달 마이너스, 하락일이 많음) · 2 고이는 중(바닥을 다지거나 섞임) ·
@@ -114,7 +114,7 @@ SYSTEM = """너는 마크 미너비니 방식으로 공부하는 해기의 앱 '
 방향: up 세지는 중 / flat 제자리 / down 빠지는 중 — 같은 종목의 50일선 위 개수가 1주 전·한 달 전보다 늘었는지(물이 느는지)를 먼저 보고, 한 달 흐름이 석 달 흐름보다 나아지는지, 큰 거래량 상승일과 하락일, 타는 중·빠지는 중 개수로 본다.
 
 규칙:
-- 시장과 견준다(시장 전체가 빠질 때 덜 빠지고 먼저 버티는 돈길이 강함). 미너비니가 보는 건 시장보다 강한 주식이 몰려 있는 곳이다.
+- 시장과 견준다(시장 전체가 빠질 때 덜 빠지고 먼저 버티는 물길이 강함). 미너비니가 보는 건 시장보다 강한 주식이 몰려 있는 곳이다.
 - 하루에 한 칸 넘게 바꾸려면 숫자로 분명한 이유가 있어야 한다(예: 절반이 50일선 아래로 빠짐). 숫자가 그대로면 그대로 둔다.
 - 종목이 1~2개뿐인 갈래는 조심스럽게(0~3 안에서).
 - 근거(pwn)는 해기가 바로 알아듣게 쉬운 한국어 "~요"체 한두 문장, 숫자 한두 개를 넣어 80자 안. 영어 약어 쓰지 않는다.
@@ -123,7 +123,7 @@ SYSTEM = """너는 마크 미너비니 방식으로 공부하는 해기의 앱 '
 답은 마지막에 ```json 블록 하나만:
 {"sum": "오늘 크게 바뀐 곳 한 줄", "lv": {"<키>": {"pw": 0~5 정수, "tr": "up|flat|down", "pwn": "근거"}}}
 <키>는 받은 목록의 키를 그대로 쓰고, 받은 키 전부에 답한다."""
-USER = f"오늘 숫자 ({D} 종가, 미국/한국)\n시장: {mkt}\n\n돈길·갈래 목록 (키 | 이름 | 지금 값 | 숫자):\n" + "\n".join(rows)
+USER = f"오늘 숫자 ({D} 종가, 미국/한국)\n시장: {mkt}\n\n물길·갈래 목록 (키 | 이름 | 지금 값 | 숫자):\n" + "\n".join(rows)
 
 
 def via_cli():
@@ -162,7 +162,7 @@ if not ch: status(False, 'cli', '쓸 수 있는 답이 없음', d=D); print('flo
 sm = re.sub(r'\s+', ' ', str(R.get('sum') or ''))[:160]
 before = {k: (int(o.get('pw') or 0), o.get('tr')) for k, o in keys.items()}
 n = apply(F, ch, D, sm, add=ADD); wr(P_FL, F)
-status(True, 'Claude Code·Max 구독', ('새로 넣은 ' if ADD else '') + f'돈길·갈래 {len(ch)}곳 봄, {n}곳 바뀜', n=n, d=D, ch=ch, sm=sm)
+status(True, 'Claude Code·Max 구독', ('새로 넣은 ' if ADD else '') + f'물길·갈래 {len(ch)}곳 봄, {n}곳 바뀜', n=n, d=D, ch=ch, sm=sm)
 if ADD:
     try: R0 = rd(P_RUN, {}); R0['add'] = True; wr(P_RUN, R0)
     except Exception: pass

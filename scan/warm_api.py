@@ -5,7 +5,7 @@
 한 번 찾은 날짜는 서버가 이틀 기억하므로, 아침에 미리 불러 두면 앱에서 처음 여는 종목도 0.5초 안에 뜬다.
 (2026-12-03 마지막 검증에서 관심 탭 가격 요청이 4초 넘게 걸리는 게 잡혀서 만듦)
 
-대상: 미너비니 추천(agrade.json의 focus·near·brk) + 돈길 지도 종목(flows.json tk) + Claude 계좌 종목(claude.json) + 모든 목록의 관심·보유 종목(/api/track)
+대상: 미너비니 추천(agrade.json의 focus·near·brk) + 물길 지도 종목(flows.json tk) + Claude 계좌 종목(claude.json) + 모든 목록의 관심·보유 종목(/api/track)
 실패해도 스캔 결과에는 영향이 없다.
 """
 import concurrent.futures

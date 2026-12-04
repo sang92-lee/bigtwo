@@ -1,5 +1,5 @@
 name: claude-judge
-# Claude 판단만 따로 (스캔은 안 함): 이미 올라간 스캔·돈길 자료로 돈길 물 높이를 다시 정하고(flows.json) 새 신호를 판단해 claude.json에 덧붙인다. 손으로만 돌림.
+# Claude 판단만 따로 (스캔은 안 함): 이미 올라간 스캔·물길 자료로 물길 물 높이를 다시 정하고(flows.json) 새 신호를 판단해 claude.json에 덧붙인다. 손으로만 돌림.
 # 장중에 전체 스캔을 돌리면 장중 가격이 섞이므로, 판단만 다시 할 때는 이걸 쓴다.
 on:
   workflow_dispatch:
@@ -27,7 +27,7 @@ jobs:
           FLOW_FORCE: ${{ inputs.force && '1' || '' }}
         run: |
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
-          python scan/flow_judge.py || echo "돈길 물 높이 실패 (flows_run.json 확인)"
+          python scan/flow_judge.py || echo "물길 물 높이 실패 (flows_run.json 확인)"
           # 판단할 종목마다 텔레그램 고수 채널 최근 언급을 읽음(scan/tg.py)
           pip install --quiet anthropic requests beautifulsoup4 lxml && python scan/claude_judge.py || echo "판단 실패 (claude_run.json 확인)"
       # 미너비니·Claude 계좌 하루 운용 (2026-12-04): 그날 종가로 주문을 내고, 전에 낸 주문은 다음 장 시작가로 체결 → acct.json
