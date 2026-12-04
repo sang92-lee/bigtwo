@@ -94,21 +94,22 @@ if not (TOKEN or LOCAL or FAKE or DRY): print('flow_study: 토큰 없음 → 건
 # 사용량 지킴이 (해기 2026-12-04 "사용량 안에서 공부 자유롭게 최대치"): 공부 전에 구독 사용량을 보고 해기가 쓸 몫을 남긴다.
 # 5시간 한도가 STUDY_MAX5(50)% 넘었거나 한 주 한도가 STUDY_MAX7(70)% 넘었으면 이번 공부는 쉼. 못 읽으면 그냥 공부(한도에 걸리면 바로 거절돼 손해 없음)
 def usage():
+    """구독 사용량(%) (5시간, 한 주). 구독 토큰으로는 사용량 주소가 막혀서(403) 아주 짧게 한 번 물어 Claude Code가 주는 한도 정보를 읽음(약 0.2원)"""
     if not TOKEN: return None, None
     try:
-        import urllib.request
-        rq = urllib.request.Request('https://api.anthropic.com/api/oauth/usage', headers={'Authorization': 'Bearer ' + re.sub(r'\s+', '', TOKEN), 'anthropic-beta': 'oauth-2025-04-20', 'Content-Type': 'application/json'})
-        j = json.load(urllib.request.urlopen(rq, timeout=15)); g = lambda k: (j.get(k) or {}).get('utilization')
-        return g('five_hour'), g('seven_day')
-    except Exception as e: print('사용량 못 읽음', repr(e)[:150]); return None, None
+        import subprocess, shutil
+        o = subprocess.run([shutil.which('claude') or 'claude', '-p', '--model', 'claude-haiku-5-5', '--output-format', 'stream-json', '--verbose', '--no-session-persistence'],
+                           input='1', capture_output=True, text=True, timeout=120, env={**os.environ, 'CLAUDE_CODE_OAUTH_TOKEN': re.sub(r'\s+', '', TOKEN)})
+        for ln in o.stdout.splitlines():
+            if '"rate_limit_event"' in ln:
+                w = (json.loads(ln).get('rate_limit_info') or {}).get('unifiedWindows') or {}
+                g = lambda k: round((w.get(k) or {}).get('utilization') * 100, 1) if isinstance((w.get(k) or {}).get('utilization'), (int, float)) else None
+                return g('five_hour'), g('seven_day')
+        print('사용량 정보 없음', o.stderr[-200:])
+    except Exception as e: print('사용량 못 읽음', repr(e)[:150])
+    return None, None
 U0 = usage(); print('사용량 (5시간, 한 주):', U0)
-if os.environ.get('FLOW_STUDY', '').strip() == 'probe':   # 시험: 아주 짧게 물어 Claude Code가 주는 한도 정보를 찍어 봄
-    import subprocess, shutil
-    o = subprocess.run([shutil.which('claude') or 'claude', '-p', '--model', 'claude-haiku-5-5', '--output-format', 'stream-json', '--verbose', '--no-session-persistence'],
-                       input='1+1=? 숫자만', capture_output=True, text=True, timeout=120, env={**os.environ, 'CLAUDE_CODE_OAUTH_TOKEN': re.sub(r'\s+', '', TOKEN)})
-    for ln in o.stdout.splitlines():
-        if '"assistant"' not in ln[:40] and '"user"' not in ln[:40]: print('EV', ln[:600])
-    print('ERR', o.stderr[-300:]); sys.exit(0)
+if os.environ.get('FLOW_STUDY', '').strip() == 'probe': sys.exit(0)   # 시험: 사용량만 찍고 끝
 LIM = (float(os.environ.get('STUDY_MAX5') or 50), float(os.environ.get('STUDY_MAX7') or 70))
 if not DRY and not FAKE and ((U0[0] or 0) >= LIM[0] or (U0[1] or 0) >= LIM[1]):
     status(True, 'skip', f'사용량 아껴 쉼: 5시간 {U0[0]}% · 한 주 {U0[1]}% (기준 {LIM[0]:g}·{LIM[1]:g}%)'); sys.exit(0)
