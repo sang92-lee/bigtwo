@@ -462,8 +462,9 @@ const RULE=Object.fromEntries(RULES.map(r=>[r.id,r]));
 
 /* ================= state & spaced repetition ================= */
 let Q=[], BUYS=[], db=null, P=null, tab='home';
-// QREADY: 연습 문제 데이터(data.json)를 다 받았는지. 문제를 풀 때(step)만 기다림. BOOTSYNC: 앱을 켤 때 한 번 하는 목록 동기화(오늘 탭이 종목을 읽기 전에 기다림)
+// QREADY: 연습 문제 데이터(data.json)를 다 받았는지. 단련장·연습·규칙을 열 때 qLoad()가 받기 시작하고, 문제를 풀 때(step)만 기다림. BOOTSYNC: 앱을 켤 때 한 번 하는 목록 동기화(오늘 탭이 종목을 읽기 전에 기다림)
 let QREADY=null, QOK=false, BOOTSYNC=null;
+function qLoad(){return QREADY||(QREADY=(async()=>{try{Q=await (await fetch('data.json')).json();BUYS=Q.filter(q=>q.kind==='buy');QOK=true;return true}catch(e){QREADY=null;return false}})())}
 const blank=()=>({items:{},days:{},streak:{last:'',n:0},trades:[],tot:{n:0,ok:0}});
 // item: {box,due,seen,last}
 const STEP=[0,1,3,7,16,35,80];
@@ -601,7 +602,7 @@ let NAVD=false,NAVI=false;
 function navDeep(){if(!NAVD){NAVD=true;try{history.pushState({deep:1},'')}catch(e){}}}
 function navRoot(){if(NAVD){NAVD=false;NAVI=true;try{history.back()}catch(e){NAVI=false}}}
 window.addEventListener('popstate',()=>{if(NAVI){NAVI=false;return}if(!NAVD)return;NAVD=false;if(S&&S.play){try{clearInterval(S.play)}catch(e){}}window.scrollTo(0,0);if(tab==='today')todayTab();else home()});
-function home(){navRoot();
+function home(){navRoot();qLoad();
   tab='home';setTabs();header();const V=$('view');V.replaceChildren();
   if(false)V.append(el('div',{class:'card intro'},[el('h2',{text:'처음 왔다면'}),el('ol',{},[el('li',{text:'하루 3개씩 미너비니 규칙을 배워요.'}),el('li',{text:'잊을 때쯤 실제 차트 문제로 다시 나와요.'}),el('li',{text:'마지막엔 과거 차트로 매매 한 판을 해요.'})])]));
   const plan=buildSession(),dueN=plan.filter(x=>x!=='trade'&&x!=='replay'&&it(x)).length,newN=plan.filter(x=>x!=='trade'&&x!=='replay'&&!it(x)).length;
@@ -629,7 +630,7 @@ function home(){navRoot();
 }
 function start(){S={list:buildSession(),i:0,ok:0,n:0,retry:new Set()};step()}
 function step(){navDeep();
-  if(!QOK){$('view').replaceChildren(el('div',{class:'card sub',text:'문제를 불러오는 중…'}));(QREADY||Promise.resolve(false)).then(ok=>{if(ok)step();else $('view').replaceChildren(el('div',{class:'card sub',text:'문제 데이터를 못 불러왔어요. 새로고침해 주세요.'}))});return}
+  if(!QOK){$('view').replaceChildren(el('div',{class:'card sub',text:'문제를 불러오는 중…'}));qLoad().then(ok=>{if(ok)step();else $('view').replaceChildren(el('div',{class:'card sub',text:'문제 데이터를 못 불러왔어요. 새로고침해 주세요.'}))});return}
   const V=$('view');V.replaceChildren();header();
   if(S.i>=S.list.length){return sessionEnd()}
   const id=S.list[S.i];
@@ -1267,7 +1268,7 @@ function learn(V,r){
   const d=DEEP[r.id]||{},sec=(t,v,cls)=>v?el('div',{class:'dsec'+(cls?' '+cls:'')},[el('b',{text:t}),el('p',{text:v})]):null;
   const box=el('div',{class:'card',cx:'st14'},[el('div',{class:'kicker',cx:'p0',text:`${r.cat} · 새로 배우기`}),el('h2',{cx:r.text.length>24?'lt':'t22',text:r.text}),pic(e[0]),
     el('div',{class:'dlist'},[sec('쉽게 말하면',e[1]),sec('숫자로 예를 들면',d.ex),sec('차트에서 보는 법',d.see),sec('왜 중요해',d.why||e[2]),sec('자주 하는 실수',d.miss,'warn')]),
-    LINK[r.id]?el('button',{class:'btn ghost',type:'button',text:'실제 차트로 바로 해보기',onclick:()=>{P.items[r.id]={box:0,seen:1,due:addDays(today(),1),last:today()};save();const V2=$('view');V2.replaceChildren();V2.append(el('div',{class:'top'},[el('button',{class:'linkbtn',type:'button',text:'그만하기',onclick:()=>S&&S.free?prac():home()})]));drill(V2,LINK[r.id]);window.scrollTo({top:0})}}):null,
+    LINK[r.id]?el('button',{class:'btn ghost',type:'button',text:'실제 차트로 바로 해보기',onclick:()=>{P.items[r.id]={box:0,seen:1,due:addDays(today(),1),last:today()};save();const V2=$('view');V2.replaceChildren();V2.append(el('div',{class:'top'},[el('button',{class:'linkbtn',type:'button',text:'그만하기',onclick:()=>S&&S.free?prac():home()})]));qLoad().then(ok=>{if(ok)drill(V2,LINK[r.id])});window.scrollTo({top:0})}}):null,
     el('p',{class:'sub',cx:'m0',text:'오늘은 읽기만 해요. 내일 퀴즈로 한 번 더 나와요.'}),
     el('div',{class:'row'},[el('button',{class:'btn ghost',type:'button',text:'잘 모르겠어요',onclick:()=>{P.items[r.id]={box:0,seen:1,due:today(),last:today()};requeue(r.id);save();nextStep()}}),
       el('button',{class:'btn',type:'button',text:'이해했어요',onclick:()=>{P.items[r.id]={box:0,seen:1,due:addDays(today(),1),last:today()};save();nextStep()}})])]);
@@ -1518,7 +1519,7 @@ function pushStops(m){try{const N=window.TrendNative;if(N&&N.setStops)N.setStops
 setTimeout(()=>pushStops(),3000);
 // 다 판 종목은 '지난 매매'로 옮겨 기록을 남긴다(자동 복기)
 const CKEY='tt-closed',loadClosed=()=>{try{return JSON.parse(localStorage.getItem(CKEY)||'[]')}catch(e){return[]}},saveClosed=c=>{try{localStorage.setItem(CKEY,JSON.stringify(c))}catch(e){}syncPush()};
-const md=d=>(d||'').slice(5).replace('-','/');
+const md=d=>(d||'').slice(5).replace('-','/'),hl=t=>String(t||'').replace(/\s*(\.{3}|…)\s*/g,'… ').trim();
 function trades0(h){return h.trades||(h.qty?[[h.date||today(),'매수',h.qty,h.cost,'처음 넣은 보유']]:[])}
 function applyTrade(s,kind,qty,px,d,note,stop){
   const M=loadMine();let h=M.find(x=>x.s===s);
@@ -1961,7 +1962,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
     relBox=()=>{const c={};L.forEach(f=>{const k=relOf(f)[0];c[k]=(c[k]||0)+1});return el('div',{class:'verdict info'},[el('b',{text:'믿을 만함'}),el('span',{class:'why',text:['확인됨','근거 부족','공부 전','한 곳만'].filter(k=>c[k]).map(k=>`${k} ${c[k]}`).join(' · ')}),el('span',{class:'why',text:'산업을 누르면 그 물길이 어느 쪽인지 보여요'}),...(()=>{if(!NS.size)return[];const onM=L.filter(f=>NS.has(f.id)).map(f=>f.k);
       return[onM.length?el('span',{class:'why',text:`새 공부 ${onM.join(', ')} · 지도에서 주황 점이 붙은 칸이에요`}):null]})()])};
   const VD={found:['이유를 찾음','ok'],partial:['근거 부족','meh'],unknown:['아직 모름','meh']},stOf=id=>SD.filter(x=>x.id===id).slice(-1)[0]||null,marks=(a,k)=>el('ul',{class:'chain'},a.map(t=>el('li',{},[mk(k),el('span',{text:t})]))),
-    damBox=o=>o.dam&&o.dam.length?el('div',{class:'verdict bad'},[el('b',{text:'반대 의견 '+o.dam.length}),...o.dam.slice().reverse().map(x=>el('div',{class:'dsec'},[el('b',{cx:'dots',text:md(x.d)+' · '+x.t}),x.hit?el('span',{class:'why',text:x.hit}):null,...(x.who||[]).map(w=>w.u?el('a',{class:'linkbtn',href:w.u,target:'_blank',rel:'noopener',text:w.n+(w.t?': '+w.t:'')}):null)]))]):null,
+    damBox=o=>o.dam&&o.dam.length?el('div',{class:'verdict bad'},[el('b',{text:'반대 의견 '+o.dam.length}),...o.dam.slice().reverse().map(x=>el('div',{class:'dsec'},[el('b',{cx:'dots',text:md(x.d)+' · '+x.t}),x.hit?el('span',{class:'why',text:x.hit}):null,...(x.who||[]).map(w=>w.u?el('a',{class:'linkbtn',href:w.u,target:'_blank',rel:'noopener',text:w.n+(w.t?': '+hl(w.t):'')}):null)]))]):null,
     // 공부한 내용(12/04 해기 '공부한 내용이라고 넣어줘'): Claude와 대화하며 같이 공부한 것을 물길·갈래에 붙임. 근거 링크와 함께
     memoBox=o=>o.memo&&o.memo.length?el('div',{class:'verdict info'},[el('b',{text:'공부한 내용 '+o.memo.length}),...o.memo.slice().reverse().map(x=>el('div',{class:'dsec'},[el('p',{class:'t15',text:x.t}),x.u?el('a',{class:'linkbtn',href:x.u,target:'_blank',rel:'noopener',text:(x.d?md(x.d)+' · ':'')+x.s}):null]))]):null,
     studyBox=f=>{const r=stOf(f.id);if(!r)return null;const v=VD[r.verdict]||VD.unknown;
@@ -1972,7 +1973,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
             (h.for||[]).length?el('span',{class:'sub',text:'근거'}):null,(h.for||[]).length?marks(h.for,'ok'):null,(h.against||[]).length?el('span',{class:'sub',text:'반대 근거'}):null,(h.against||[]).length?marks(h.against,'bad'):null])),
           (r.chk||[]).length?el('div',{class:'dsec'},[el('b',{text:'지도에 적혀 있던 말 확인'}),el('ul',{class:'chain'},r.chk.map(t=>el('li',{},[mk(/: *맞음/.test(t)?'ok':/확인 못 함/.test(t)&&!/숫자가 다름/.test(t)?'info':'meh'),el('span',{text:t})])))]):null,
           r.next?el('div',{class:'dsec'},[el('b',{text:'다음에 확인할 것'}),el('p',{class:'t15',text:r.next})]):null,
-          (r.src||[]).length?el('div',{class:'dsec'},[el('b',{text:'읽은 자료'}),...r.src.map(x=>el('div',{},[el('a',{class:'linkbtn',href:x.u,target:'_blank',rel:'noopener',text:(x.d&&x.d.length>=10?md(x.d)+' · ':'')+x.t})]))]):null,
+          (r.src||[]).length?el('div',{class:'dsec'},[el('b',{text:'읽은 자료'}),...r.src.map(x=>el('div',{},[el('a',{class:'linkbtn',href:x.u,target:'_blank',rel:'noopener',text:(x.d&&x.d.length>=10?md(x.d)+' · ':'')+hl(x.t)})]))]):null,
           el('p',{class:'sub',text:(r.how||'')+' · 숫자는 앱이 정리한 것만 썼어요. 공부용이고 사라는 뜻이 아니에요.'})])])])},
     coWhy=(f,b)=>{const r=stOf(f.id),c=r&&(r.chain||[]).find(x=>x.n===b.n);return c&&(c.why||[]).length?el('div',{class:'dlist'},c.why.map(x=>el('div',{class:'dsec'},[el('b',{text:x.nm.replace(/ [A-Z][A-Z-]{0,5}$/,'')}),el('p',{class:'t15',text:x.why})]))):null};
   const who=a=>a&&a.length?el('div',{class:'dlist'},a.map(x=>el('div',{class:'dsec'},[el('b',{text:[x.n,/t\.me\//.test(x.u||'')?'텔레그램':/blog\.naver/.test(x.u||'')?'블로그':'',md(x.d)].filter(Boolean).join(' · ')}),el('p',{class:'t15',text:x.t}),x.u?el('a',{class:'linkbtn',href:x.u,target:'_blank',rel:'noopener',text:'글 보기'}):null]))):null;
@@ -2001,7 +2002,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
       damBox(f),
       memoBox(f),
       f.wrong&&f.wrong!=='—'?el('div',{class:'verdict meh'},[el('b',{text:'틀렸다면 이걸 보고 알아요'}),el('span',{class:'why',text:f.wrong})]):null,
-      f.read&&f.read.length?el('div',{cx:'st8'},[el('b',{text:'읽을 글'}),...f.read.map(r=>el('div',{},[el('a',{class:'linkbtn',href:r.u,target:'_blank',rel:'noopener',text:r.t})]))]):null]));
+      f.read&&f.read.length?el('div',{cx:'st8'},[el('b',{text:'읽을 글'}),...f.read.map(r=>el('div',{},[el('a',{class:'linkbtn',href:r.u,target:'_blank',rel:'noopener',text:hl(r.t)})]))]):null]));
     if(op&&op.size)for(const[d,k]of dk())if(op.has(k))d.open=true};
   const ALLS=[];{const seen=new Set();for(const f of L){const add=(c,b)=>{const k=TK[c],x=pxOf(c);if(!k||!x||seen.has(k.s))return;seen.add(k.s);ALLS.push({c,k,x,f,b})};for(const b of f.br)for(const c of b.cos)add(c,b.n);for(const c of f.big||[])add(c,null)}}
   let MK='us';try{MK=localStorage.getItem('tt-flow-mk')||'us'}catch(e){}
@@ -2055,6 +2056,8 @@ const GHR='https://api.github.com/repos/sang92-lee/bigtwo/actions/runs?per_page=
 async function ghRuns(){try{const c=JSON.parse(sessionStorage.getItem('ghr')||'null');if(c&&Date.now()-c.t<6e4)return c.r}catch(e){}
   const r=await fetch(GHR).then(x=>x.ok?x.json():null).catch(()=>null);const R=r?(r.workflow_runs||[]).filter(x=>x.status!=='completed').map(x=>[x.name,x.status,x.run_started_at||x.created_at]):null;
   try{if(R)sessionStorage.setItem('ghr',JSON.stringify({t:Date.now(),r:R}))}catch(e){}return R}
+// 아침 판단이 늦었나: 미국 장의 끝난 마지막 종가(SPY 봉, UTC 날짜가 바뀐 뒤 = 한국 9시 뒤)보다 계좌 종가 날짜가 뒤처지면 그 종가 날짜를 돌려줌. 휴장일은 SPY에 봉이 없어 저절로 빠짐
+function acctLate(asof,T,now){const t0=new Date(now||Date.now()).toISOString().slice(0,10);for(let i=T.length-1;i>=0&&i>T.length-8;i--){const d=new Date(T[i]*(T[i]<1e11?1000:1)).toISOString().slice(0,10);if(d<t0)return asof&&d>asof?d:null}return null}
 function claudeNow(S){const row=el('div',{class:'ar'}),hm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`,
     put=(k,cx,b,sm)=>row.replaceChildren(el('span',{class:'chip',cx,text:k}),el('span',{},[el('b',{text:'Claude · '+b}),sm?el('small',{cx:'dots dotl',text:sm}):null]));
   const plan=st=>{const now=new Date(),buy=((S.cl&&S.cl.pend)||[]).filter(o=>o.side==='buy');
@@ -2069,6 +2072,7 @@ function claudeNow(S){const row=el('div',{class:'ar'}),hm=d=>`${String(d.getHour
     return put(nx[1]==='판단'?'판단 예정':'공부 예정','',lbl,st&&st.t?`지난 공부 ${hm(new Date(st.t))} · ${String(st.msg||'').split(':')[0]}`:null)};
   plan(null);
   (async()=>{const st=await fetch('flows_study_run.json?n='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);plan(st);if(window.__DEMO)return;
+    const sq=await quote('SPY').catch(()=>null),late=sq&&sq.T?acctLate(S.asof,sq.T):null;if(late)put('판단 늦음','bad',`${md(late)} 종가 판단이 아직 안 돌았어요`,`지금은 ${md(S.asof)} 종가까지 · 평소엔 아침 7시쯤 돌아요`);
     const R=await ghRuns();if(!R||!R.length)return;const M={'flow-study':['공부 중','물길 하나를 깊이 공부하고 있어요'],'flow-make':['공부 중','블로그·채널 글을 읽고 물길 지도를 고치고 있어요'],'trend-scan':['판단 중','오늘 신호를 찾고 Claude가 살지 판단하고 있어요'],
       'claude-judge':['판단 중','새 신호를 판단하고 있어요'],'preopen':['판단 중','장 전 가격으로 언제 살지 고르고 있어요'],'acct-fill':['체결 중','주문을 장 시작가로 채우고 있어요']};
     const x=R.map(r=>[M[r[0]],r]).find(y=>y[0]);if(!x)return;const[[k,b],r]=x;put(k,'run',b,r[1]==='queued'?'곧 시작해요':`${hm(new Date(r[2]))}부터`)})();
@@ -2598,7 +2602,7 @@ function agRow(D,have,x,kind){const PV=prevOf(x.s);const setOn=()=>{add.classNam
       d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(el('div',{class:'sub',text:/short/.test(String(e&&e.message))?`상장한 지 1년이 안 돼서 차트 점검은 아직 못 해요. 미너비니가 본 자리는 피벗 $${x.piv} · 손절 $${x.stop}예요.`:'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:koShort(KO[x.s])}):'']),
       el('span',{class:'mini',text:kind==='brk'?(gapNote(x)||`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`):(x.f?`${x.f==='N'?'실적 자료 없음':epsTxt(x)+(x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':'')}${x.fw?' · '+fwLab(x):''}\n${zoneTxt(x)}${PV?' · '+PV.tag:''}`:`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`)}),tyLine(x)?el('span',{class:'mini',text:tyLine(x)}):null]),
-     el('span',{class:'r'},[(()=>{if(x.cg==='A')return el('span',{class:'chip ok',text:'A · 살 후보'});if((x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'투기형 · 실적 없음'});if(x.cg==='B')return el('span',{class:'chip',text:'B · 지켜봄'});if(x.cg==='L')return el('span',{class:'chip',text:'차트 대장'});if(x.cg==='C'&&!(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'안 삼'});if(x.co===false)return el('span',{class:'chip',text:'회사 기준 밖'});if(x.co&&x.fw==='bad')return el('span',{class:'chip',text:'전망 꺾임'});const G=x.co?x.g:x.f!=null||x.eps!=null?sepaG(x,kind):x.g;return el('span',{class:'chip'+(G==='A'?' ok':''),text:(x.sure?'크게 · ':'')+G+'등급'})})(),add])]);
+     el('span',{class:'r'},[(()=>{if(x.cg==='A')return MKV0&&MKV0.tone==='bad'?el('span',{class:'chip',text:'A · 장 풀리면'}):el('span',{class:'chip ok',text:'A · 살 후보'});if((x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'투기형 · 실적 없음'});if(x.cg==='B')return el('span',{class:'chip',text:'B · 지켜봄'});if(x.cg==='L')return el('span',{class:'chip',text:'차트 대장'});if(x.cg==='C'&&!(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'안 삼'});if(x.co===false)return el('span',{class:'chip',text:'회사 기준 밖'});if(x.co&&x.fw==='bad')return el('span',{class:'chip',text:'전망 꺾임'});const G=x.co?x.g:x.f!=null||x.eps!=null?sepaG(x,kind):x.g;return el('span',{class:'chip'+(G==='A'?' ok':''),text:(x.sure?'크게 · ':'')+G+'등급'})})(),add])]);
   w.append(b);return w}
 // 차트 · 금액 계산 (접힌 상자): 관심 줄·추천 줄·검색 줄이 같이 씀 (12/03 해기 "관심에 넣어야만 차트 자세히 보는 게 나와 — 보고 관심 넣으려고").
 // top·end: 앞뒤에 끼울 것(메모·기록·단추). 그림은 상자를 펼칠 때 그림(같은 종목이 화면 여러 곳에 있어도 되게 id 없이 canvas를 직접 넘김)
@@ -2669,7 +2673,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
     // 살 준비: 아직 피벗을 넘지 않았고(3% 안) 실적까지 통과한 종목. 미너비니처럼 전날 밤에 피벗과 손절을 정해 두는 목록
     const hasCo=(D.near||[]).some(x=>x.co!=null),fwR=x=>({good:0,ok:1,bad:3})[x.fw]??2,hasCg=(D.near||[]).some(x=>x.cg),FC=D.focus&&D.focus.length?D.focus:null,RDY=FC?FC.filter(x=>x.cg==='A').concat(FC.filter(x=>x.cg==='B').sort((a,b)=>(a.nl||1)-(b.nl||1)||b.rs-a.rs).slice(0,8)).sort((a,b)=>(a.cg>b.cg)-(a.cg<b.cg)||zoneR(a)-zoneR(b)||b.rs-a.rs):hasCg?(D.near||[]).filter(x=>x.cg==='A'||x.cg==='B').sort((a,b)=>(a.cg>b.cg)-(a.cg<b.cg)||b.rs-a.rs).slice(0,10):(D.near||[]).filter(x=>hasCo?x.co&&x.fw!=='bad':nearG(x)==='A').sort((a,b)=>fwR(a)-fwR(b)||sepaSc(b,'near')-sepaSc(a,'near')||b.rs-a.rs).slice(0,8),bad=D.mk&&D.mk.bad;
     if(!RDY.length)buy.append(grp('살 준비 · SEPA 회사 돌파 직전',0,'좋은 회사 · 피벗 3% 안',[el('div',{class:'card sub',text:(()=>{const nb=(D.near||[]).filter(x=>isLead(x)&&['A','B'].includes(x.f));return '오늘은 SEPA 회사 목록에 든 돌파 직전 종목이 없어요. 기다려요.'})()})]));
-    if(RDY.length)buy.append(grp(FC?'미너비니 추천 종목':'살 준비 · 돌파 직전',RDY.length,`${FC?'A는 살 후보 · B는 지켜봄':hasCg?'이익 +25%↑(가속) · 매출이 받쳐 줌 · 전망 안 꺾임 · RS 85↑. 하나가 모자라면 지켜봄':'좋은 회사(1년 평균 매출 +15%↑ · 최근 +10%↑ · 이익 안 줄음 · 전망 안 꺾임)'}${FC?'':' · 피벗 3% 안'} · ${D.asof.slice(5).replace('-','/')} 종가`,[foldRows(RDY,5,x=>agRow(D,have,x,'near'),r=>`나머지 ${r.length}개 보기 (A ${r.filter(x=>x.cg==='A').length} · B ${r.filter(x=>x.cg!=='A').length})`),
+    if(RDY.length)buy.append(grp(FC?'미너비니 추천 종목':'살 준비 · 돌파 직전',RDY.length,`${FC?(MKV0&&MKV0.tone==='bad'?'조정장이라 A도 장이 풀리면 사요\nB는 지켜봄':'A는 살 후보 · B는 지켜봄'):hasCg?'이익 +25%↑(가속) · 매출이 받쳐 줌 · 전망 안 꺾임 · RS 85↑. 하나가 모자라면 지켜봄':'좋은 회사(1년 평균 매출 +15%↑ · 최근 +10%↑ · 이익 안 줄음 · 전망 안 꺾임)'}${FC?'':' · 피벗 3% 안'} · ${D.asof.slice(5).replace('-','/')} 종가`,[foldRows(RDY,5,x=>agRow(D,have,x,'near'),r=>`나머지 ${r.length}개 보기 (A ${r.filter(x=>x.cg==='A').length} · B ${r.filter(x=>x.cg!=='A').length})`),
       FC?el('details',{class:'addbox more'},[el('summary',{text:'고르는 기준과 사는 날'}),el('p',{class:'sub',cx:'mt8',text:'추세가 살아 있음 · 이익 +25%↑(가속) · 매출이 받쳐 줌 · 전망 안 꺾임 · RS 85↑'}),el('p',{class:'sub',cx:'mt8',text:'다 맞으면 A(살 후보), 하나가 모자라면 B(지켜봄). 완벽한 종목은 없어요. 여기서 내가 골라요.'}),el('p',{class:'sub',cx:'mt8',text:bad?'이 안에서 골라 관심에 넣고 길게 지켜봐요. 지금은 조정장이라 사지 않아요.':'이 안에서 골라 관심에 넣고 길게 지켜봐요. 사는 날은 피벗을 평소 1.4배 이상 거래량으로 넘는 날이에요. 베이스 만드는 중인 종목은 기다리고, 피벗보다 5% 넘게 오른 종목은 쫓지 않아요.'})]):el('p',{class:'sub',cx:'m0',text:bad?'좋은 회사가 사는 자리 바로 아래에 있어요. 사라는 뜻이 아니라 지켜볼 종목이에요. 지금은 조정장이라 사지 않아요. 시장이 돌아설 때 가장 먼저 봐요.':'좋은 회사가 사는 자리 바로 아래에 있어요. 피벗을 평소 1.4배 이상 거래량으로 넘으면(장중이나 마감 뒤 확인) 사요. 피벗보다 5% 넘게 오르면 쫓아 사지 않아요.'})]));
     buy.append(el('div',{class:'rows'},[lrow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개 전부 · 관심 탭에서 보기`,()=>watch($('view')))]))}
   const H=loadMine(),L=[],R=[];
@@ -3387,7 +3391,7 @@ function usage(){navDeep();tab='lib';setTabs();header();{const h=document.queryS
   V.append(hcard({tag:'div',ic:'train',col:'var(--brand)',name:'최근 14일',val:String(S.days),unit:'일 사용',note:`앱 연 횟수 ${S.opens}번 · 오늘 순서 누름 ${S.todo}번 · 기록 ${S.n}개`}));
   V.append(L('많이 본 탭',S.tabs),L('보는 시간대',S.when),L('많이 펼친 줄',S.rows),L('많이 누른 버튼',S.btns),L('열어 본 접힌 칸',S.folds));
   V.append(el('div',{class:'row'},[el('button',{type:'button',class:'btn',text:'기록 복사',onclick:async e=>{try{await navigator.clipboard.writeText(txt);e.currentTarget.textContent='복사했어요'}catch(_){prompt('아래를 복사해요',txt)}}}),el('button',{type:'button',class:'btn',text:'기록 지우기',onclick:()=>{if(confirm('사용 기록을 지울까요?')){try{localStorage.removeItem(ULK)}catch(_){}usage()}}})]))}
-function lib(){navDeep();
+function lib(){navDeep();qLoad();
   tab='lib';setTabs();header();const V=$('view');V.replaceChildren(backStudy());
   V.append(el('p',{class:'sub',text:'미너비니 책 요점을 제 말로 옮긴 거예요. 책을 읽다가 다르면 책이 맞아요.'}));
   const L=el('div',{class:'lib'});let cat='';
@@ -3415,7 +3419,7 @@ function practiceCard(){
       el('div',{class:'fbar'},[25,50,100].map(g=>el('button',{type:'button','aria-pressed':String(GOAL===g),onclick:()=>{P.goal=g;save();prac()}},[tx(`주 ${g}문제`)])))]})]);
 }
 const backStudy=()=>el('button',{type:'button',class:'linkbtn back',text:'‹ 단련장',onclick:home});
-function prac(){navDeep();
+function prac(){navDeep();qLoad();
   tab='prac';setTabs();header();const V=$('view');V.replaceChildren(backStudy());
   const pcd=practiceCard();
   const WR=(P.wrong||[]).filter(w=>DRILLS.includes(w.kind));const wrongBtn=WR.length?el('button',{type:'button',class:'btn ghost',text:`오답노트 ${WR.length}개 다시 풀기`,onclick:()=>{S={list:WR.slice(-10).map(w=>'d:'+w.kind),i:0,ok:0,n:0,retry:new Set(),free:true};step()}}):null;
@@ -3496,8 +3500,7 @@ new MutationObserver(()=>{const hd=document.querySelector('header'),f=$('view').
   try{const l=localStorage.getItem('tt3');P=l?JSON.parse(l):blank()}catch(e){P=blank()}
   P={...blank(),...P};
   // 2026-12-03 마지막 검증: 전에는 연습 문제 데이터(2MB) → 목록 동기화 → 첫 화면 순서로 하나씩 기다려서, 통신이 느리면 첫 화면이 한참 뒤에 떴음.
-  // 이제 셋을 한꺼번에 시작함. 연습 문제 데이터는 문제를 풀 때만 필요해서 뒤에서 받고(step이 기다림), 동기화는 오늘 탭이 종목을 읽기 직전에만 기다림
-  QREADY=(async()=>{try{Q=await (await fetch('data.json')).json();BUYS=Q.filter(q=>q.kind==='buy');QOK=true;return true}catch(e){return false}})();
+  // 연습 문제 데이터는 문제를 풀 때만 필요해서 단련장·연습·규칙을 열 때 받고(qLoad, step이 기다림), 동기화는 오늘 탭이 종목을 읽기 직전에만 기다림
   if(syncCode())BOOTSYNC=syncPull().catch(()=>false);
   if(!window.__DEMO)BOOTSYNC=Promise.resolve(BOOTSYNC).then(r=>{fix1205();fix1205b();try{fixReview()}catch(e){}cjPush();return r});   // 동기화로 받은 목록에 한 번 바로잡기
   if(window.__DEMO==='acctrun'){window.__ACCT=await acctRun().catch(e=>({error:String(e&&e.stack||e)}));return}
