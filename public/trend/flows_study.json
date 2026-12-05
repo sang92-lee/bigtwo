@@ -3627,5 +3627,238 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-05",
+  "id": "trans",
+  "k": "운송",
+  "new": false,
+  "q": "트럭 운송·철도 물길에 돈이 정말 오나, 온다면 왜 오나",
+  "reason": "공부 뒤 큰 소식 2건: Union Pacific Volumes Jump 10% as Merger Finances Strengthen / Union Pacific CEO looking to make deals to help advance rail",
+  "flowing": "mixed",
+  "flow_note": "8종목 중 7개가 50일선 위(1주 전 4개)로 늘었어요. 하지만 트럭 4종목은 모두 200일선 아래이고 업종 점수 33점이에요. 철도(70점)·임대(라이더 주가 힘 90)에 돈이 더 몰려요.",
+  "num": {
+   "n": 8,
+   "r1m": 1.2,
+   "r3m": -0.6,
+   "a50": 7,
+   "a200": 4,
+   "a50h": [
+    5,
+    4,
+    7
+   ],
+   "acc": 8,
+   "dis": 8,
+   "pw": 3,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "몇 년 불황으로 트럭이 줄어 운임이 오른다",
+    "for": [
+     "스팟 운임 지수 1년 전보다 약 +49%, 거절률 12.85%로 두 배, 트럭 약 10만 대 감소 (FreightWaves·2026-11)",
+     "나이트스위프트 3분기 마일당 운임 +9.7%, 트럭 영업비용률 96.2→89.2% (회사 공시·2026-10-21)"
+    ],
+    "against": [
+     "실어 나르는 짐은 1년 전과 거의 같아요. 수요는 안 늘었어요 (FreightWaves·2026-11)",
+     "경유 $5.70로 1년 전보다 약 49% 비싸요. 매출이 커 보이게 하면서 비용도 키워요 (EIA 인용·2026-11-23)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "외국인 상업운전면허 단속·영어 시험이 운전기사를 줄였다",
+    "for": [
+     "외국인 상업운전면허를 막는 규칙 확정(2026-02), 잘못 발급된 면허 2만8천 건 넘게 취소 (미국 교통부 자료·2026)",
+     "운송사 임원들이 공급 감소가 운임을 올렸다고 말해요 (Transport Topics·2026)"
+    ],
+    "against": [
+     "영어 시험만으로는 공급이 크게 줄지 않는다는 회의론이 있어요 (FTR 애버리 바이스·HDT)",
+     "실제로 빠진 기사 수는 추정치뿐이에요. 확인 못 함"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "트럭이 비싸져 짐이 철도·인터모달로 옮겨 간다",
+    "for": [
+     "유니언퍼시픽 3분기 화물칸 수 +6%, 4분기 초 물량 강함 (Railway Age·2026-10)",
+     "CSX 이익 증가율 3→26→23→54%로 빨라지고 주가 힘 79 (지도 숫자)"
+    ],
+    "against": [
+     "물량 10% 증가 기사는 확인 못 함, 유니언퍼시픽 주가 한 달 -1.6%",
+     "철도 뉴스의 중심은 운임보다 유니언퍼시픽·노퍽서던 합병 심사예요"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "트럭이 줄어 운임이 오르는 건 운임 지수와 나이트스위프트 공시가 서로 따로 보여줘서 확인됐어요. 다만 짐은 늘지 않았고 경유가 비싸요. 그래서 트럭 회사 주가는 아직 200일선 아래이고, 돈은 철도·임대처럼 실적이 이미 빨라진 곳에 먼저 들어오고 있어요.",
+  "why": "3년 불황과 외국인 면허 단속으로 트럭이 약 10만 대 줄었어요. 짐은 그대로인데 거절률이 두 배가 되고 스팟 운임이 1년 전보다 약 49% 올랐어요. 나이트스위프트도 마일당 운임 +9.7%예요. 다만 짐 자체는 늘지 않아서 주가는 철도·트럭 임대가 먼저 반응하고 있어요.",
+  "wrong": "거절률이 7% 아래로 떨어지고 스팟 운임 상승폭이 줄어요. 2027년 계약 운임이 한 자릿수 초반에 그치거나, 운송사들이 트럭을 다시 늘리면 이 이유는 약해져요.",
+  "next": "2027년 1월 하순 나이트스위프트 4분기: 트럭 매출 두 자릿수 초반 증가, 비용률 6.5~7.5%p 개선, 주당이익 $0.78~0.84인지. 1월 초 올드도미니언 물량 발표.",
+  "chain": [
+   {
+    "n": "트럭 운송",
+    "sub": "계약 운임",
+    "note": "트럭 수가 병목이에요. 남은 트럭 회사가 계약 운임을 올리며 돈을 벌지만, 경유값과 늘지 않는 짐이 걸림돌이에요.",
+    "cos": [
+     "나이트스위프트 KNX",
+     "랜드스타 LSTR",
+     "올드도미니언 ODFL",
+     "사이아 SAIA"
+    ],
+    "why": [
+     {
+      "nm": "나이트스위프트 KNX",
+      "why": "미국 최대 트럭 회사예요. 3분기 마일당 운임 +9.7%, 인터모달 매출 +30.6%. 주가는 200일선 아래예요."
+     },
+     {
+      "nm": "랜드스타 LSTR",
+      "why": "트럭을 적게 가진 중개형이라 스팟 운임 상승에 걸려요. 실적 숫자는 확인 못 함, 고점보다 -30%예요."
+     },
+     {
+      "nm": "올드도미니언 ODFL",
+      "why": "소량 화물(LTL) 1위예요. 물량이 9월에 2년 만에 +1.6%로 돌아섰어요. 고점보다 -27.6%예요."
+     },
+     {
+      "nm": "사이아 SAIA",
+      "why": "소량 화물 회사예요. 2026년 물량은 확인 못 함, 50일선 아래로 빠지는 중이에요."
+     }
+    ]
+   },
+   {
+    "n": "철도",
+    "sub": "짐이 옮겨옴",
+    "note": "트럭이 비싸지면 먼 거리 짐이 철도·인터모달로 옮겨 가요. 철로를 가진 회사와 철도 장비 회사가 벌어요.",
+    "cos": [
+     "CSX",
+     "유니언퍼시픽 UNP",
+     "웹텍 WAB"
+    ],
+    "why": [
+     {
+      "nm": "CSX",
+      "why": "이익 증가율 3→26→23→54%로 빨라지고 주가 힘 79, 미너비니 목록에 있어요."
+     },
+     {
+      "nm": "유니언퍼시픽 UNP",
+      "why": "3분기 화물칸 수 +6%예요. 노퍽서던 합병 심사는 2027-08-28이 결정 기한이에요."
+     },
+     {
+      "nm": "웹텍 WAB",
+      "why": "기관차·철도 장비 회사예요. 이익 증가율 -5→13→19→34%, 미너비니 목록에 있어요."
+     }
+    ]
+   },
+   {
+    "n": "트럭 임대",
+    "sub": "트럭 빌려줌",
+    "note": "트럭을 직접 사기 어려운 화주와 운송사가 빌려 쓰면 임대 회사가 벌어요. 지금 주가가 가장 센 갈래예요.",
+    "cos": [
+     "라이더 R"
+    ],
+    "why": [
+     {
+      "nm": "라이더 R",
+      "why": "이익 증가율 4→3→8→25%, 매출 0→8%, 주가 힘 90, 석 달 +21.8%예요."
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "나이트스위프트 경영진 '회복이 왔다'(2026-10): 맞음. 3분기 주당이익 $0.83(1년 전 $0.32), 매출 +14.2%예요.",
+   "'2027년 운임 5~8% 인상': 숫자가 달라요. 나이트스위프트 대표는 최소 10%대 중반, C.H. 로빈슨은 두 자릿수를 말해요.",
+   "'미국 트럭 회사 7곳 매출 모두 플러스 전환': 확인 못 함. 나이트스위프트(+14.2%)만 확인했어요.",
+   "크레이그 풀러 '슈퍼 사이클 문턱': 발언 자체는 확인 못 함. 다만 FreightWaves 숫자(트럭 약 10만 대 감소)는 같은 방향이에요.",
+   "미너비니 CSX 보유: 추천 목록에 CSX(주도주, 주가 힘 79)가 있어서 맞음. 실제 보유 비중은 확인 못 함."
+  ],
+  "src": [
+   {
+    "t": "The Lag Effect: Trucking Capacity Declines as Rates Recover",
+    "u": "https://www.freightwaves.com/news/the-lag-effect-trucking-capacity-declines-as-rates-recover",
+    "d": "2026-11-13"
+   },
+   {
+    "t": "Knight-Swift Q3 2026 earnings release (8-K Ex 99.1)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001492691/000149269126000065/exhibit99109302026.htm",
+    "d": "2026-10-21"
+   },
+   {
+    "t": "Knight-Swift's Miller: double-digit increases this bid season",
+    "u": "https://www.fleetowner.com/news/news/55414145/knight-swifts-miller-says-decreased-capacity-could-lead-to-at-least-double-digit-increases-this-bid-season",
+    "d": "2026-10"
+   },
+   {
+    "t": "Key trends for truckload and LTL shipping in 2027",
+    "u": "https://www.chrobinson.com/resources/blog/2027-trucking-market-outlook-rates-capacity-rfp-strategies/",
+    "d": "2026-11"
+   },
+   {
+    "t": "UP reports 16% increase in 3Q26 earnings",
+    "u": "https://www.railwayage.com/news/up-reports-16-increase-in-3q26-earnings/?RAchannel=news",
+    "d": "2026-10"
+   },
+   {
+    "t": "Old Dominion's tonnage turns positive; recovery needs demand inflection",
+    "u": "https://www.freightwaves.com/?p=584414",
+    "d": "2026-10"
+   },
+   {
+    "t": "Will FMCSA's driver-oriented enforcement initiatives affect capacity",
+    "u": "https://www.truckinginfo.com/articles/will-fmcsas-driver-oriented-enforcement-initiatives-affect-capacity",
+    "d": "2026"
+   },
+   {
+    "t": "FMCSA Executive Order Fact Sheet",
+    "u": "https://www.transportation.gov/sites/dot.gov/files/2026-05/FMCSA%20EO%20Fact%20Sheet%20%281%29.pdf",
+    "d": "2026-05"
+   },
+   {
+    "t": "STB to Prepare EIS as Part of UP-NS Merger Proceeding",
+    "u": "https://www.railwayage.com/regulatory/stb-to-prepare-eis-as-part-of-up-ns-merger-proceeding/?RAchannel=freight",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "DOE diesel down 4 straight weeks to 5.695",
+    "u": "https://buttondown.com/mondaydiesel/archive/doe-diesel-down-4-straight-weeks-to-5695-off-103/",
+    "d": "2026-11-23"
+   }
+  ],
+  "px": {
+   "UNP": 302.24,
+   "CSX": 52.36,
+   "FDX": 324.28,
+   "ODFL": 181.92,
+   "KNX": 63.8,
+   "SAIA": 336.44,
+   "LSTR": 159.19,
+   "R": 301.59
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "철도",
+    "d": "2026-12-04",
+    "t": "미국 철도 규제기관(STB)이 유니언퍼시픽·노퍽서던 합병의 환경영향 평가를 결정했어요. 1월에 공청회가 열리고, 결정 기한은 2027-08-28이에요.",
+    "s": "Railway Age",
+    "u": "https://www.railwayage.com/regulatory/stb-to-prepare-eis-as-part-of-up-ns-merger-proceeding/?RAchannel=freight"
+   },
+   {
+    "b": "트럭 운송",
+    "d": "2026-11-23",
+    "t": "경유값이 4주 연속 내려 $5.695예요. 10월 26일 $6.352보다 10.3% 싸요. 운송사 비용 부담이 조금씩 줄어요.",
+    "s": "Monday Diesel (EIA 인",
+    "u": "https://buttondown.com/mondaydiesel/archive/doe-diesel-down-4-straight-weeks-to-5695-off-103/"
+   },
+   {
+    "b": "트럭 운송",
+    "d": "2026-10-21",
+    "t": "나이트스위프트 트럭 수는 4% 줄었는데 트럭 한 대당 매출은 약 11% 늘었어요. 적은 트럭으로 더 벌어요.",
+    "s": "Knight-Swift 3분기 공시",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001492691/000149269126000065/exhibit99109302026.htm"
+   }
+  ],
+  "applied": true
  }
 ]

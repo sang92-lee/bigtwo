@@ -1,8 +1,8 @@
 {
- "t": "2026-12-05T20:27:38+09:00",
- "n": 128,
+ "t": "2026-12-05T21:24:13+09:00",
+ "n": 129,
  "new": 1,
- "fails": 9,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -1877,6 +1877,20 @@
    "b": "송전망",
    "t": "GE Vernova Raises Gas Contract Outlook, Sees $250 Billion Backlog by 2027",
    "u": "https://www.marketbeat.com/instant-alerts/event-ge-vernova-raises-gas-contract-outlook-sees-250-billion-backlog-by-2027-2026-12-05/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-05 20:05",
+   "s": "GOOGL",
+   "nm": "알파벳 GOOGL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Waymo Shareholders May Get to Sell at a $140 Billion Valuation. Here’s What That Means for Alphabet",
+   "u": "https://www.tikr.com/blog/waymo-shareholders-may-get-to-sell-at-a-140-billion-valuation-heres-what-that-means-for-alphabet?ref=yahoofinance&tlnk=yf-261205-r3v26mwx&.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
