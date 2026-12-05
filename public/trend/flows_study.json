@@ -3168,5 +3168,249 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-05",
+  "id": "exp",
+  "k": "공연·여행",
+  "new": false,
+  "q": "공연·여행 같은 '경험'에 정말 돈이 오나, 온다면 왜 오나",
+  "reason": "공부 뒤 큰 소식 6건: 대한항공, 아시아나 영구전환사채 4750억원 합병 후 소각키로 - 토요경제 / 대한항공 합병 앞 차입금 25조 육박…아시아나 적자 확대 - 스페셜경제",
+  "flowing": "mixed",
+  "flow_note": "라이브네이션은 1년 고점 -0.7%·주가 힘 80, 얼리전트 한 달 +13.6%로 세요. 그런데 부킹 석 달 -21.9%·유나이티드 200일선 아래, 50일선 위 6→4개로 갈라졌어요.",
+  "num": {
+   "n": 6,
+   "r1m": -2.8,
+   "r3m": 5.2,
+   "a50": 4,
+   "a200": 4,
+   "a50h": [
+    6,
+    5,
+    4
+   ],
+   "acc": 16,
+   "dis": 4,
+   "pw": 3,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "공연 수요가 실적으로 커지고 있어요",
+    "for": [
+     "라이브네이션 3분기 매출 +19% 101억달러, 관객 6110만명 +19% (분기 보고서, 2026-11-05)",
+     "다가올 공연 표 판매 10/19 기준 +13% 앞서 감, 선수금 38억달러 +8% (실적 발표, 2026-11-05)",
+     "숫자: 라이브네이션 매출 증가 9%→19%로 빨라짐, 놀이·오락 업종 22위/130, 영화·엔터 그룹 88점"
+    ],
+    "against": [
+     "미리 받은 표값(선수금)은 +8%로 매출(+19%)보다 덜 늘어요 (실적 발표, 2026-11-05)",
+     "4월 미국 배심원이 라이브네이션·티켓마스터 독점을 인정 (Music Business Worldwide, 2026-11)",
+     "'12/1 돌파' 보도는 확인 못 함"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "공연뿐 아니라 여행 전체로도 돈이 와요",
+    "for": [
+     "추수감사절 비행기 이용객 '거의 최대' (포브스, 2026-12-01)",
+     "얼리전트 한 달 +13.6%, 큰 거래량 상승일 4/하락일 0 (12/4 종가)"
+    ],
+    "against": [
+     "부킹 3분기 매출 -1%, 주가 8/25~11/23 -32%, 익스피디아 -28% (Trefis, 2026-11-24)",
+     "제트유 10월 평균 갤런당 4.64달러로 최고 (포브스, 2026-12-01)",
+     "메타의 AI 여행 도구 걱정에 여행주 급락 (Motley Fool, 2026-09-23)"
+    ],
+    "conf": "낮음"
+   },
+   {
+    "t": "대한항공은 아시아나 합병으로 덩치·신용이 커져요",
+    "for": [
+     "12/17 통합 대한항공 출범, 6/25 최종 인가 (한국경제, 2026-06-25)",
+     "한진 3사 신용 전망 '안정적'으로 상향 (신아일보 제목, 2026-12-03, 본문 확인 못 함)"
+    ],
+    "against": [
+     "합병 앞 차입금 25조 원 가까이, 아시아나 적자 확대 (스페셜경제 제목, 2026-12-03)",
+     "주가는 석 달 +6.1%로 크게 반기지 않았어요"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "경험 소비는 공연에서 또렷해요. 라이브네이션 관객·매출이 +19%이고 주가도 1년 고점 바로 아래예요. 여행은 갈려요. 부킹 매출이 줄고 연료값이 최고라 대형 항공사·예약 사이트는 약하고, 합병하는 대한항공과 얼리전트만 버텨요.",
+  "why": "물건보다 경험에 쓰는 돈은 공연에서 실적으로 보여요. 라이브네이션 3분기 관객 +19%·매출 +19%, 다가올 공연 표 판매 +13%예요(11/5). 여행은 부킹 매출 -1%·주가 -32%, 제트유 최고가로 약하고, 합병하는 대한항공·얼리전트만 버텨요.",
+  "wrong": "라이브네이션 4분기(2월 발표)에 관객·선수금이 꺾이거나, 50일선을 깨고 큰 거래량 하락일이 늘면 공연 쪽도 식는 신호예요. 반독점 처벌 소식도 봐요.",
+  "next": "12/17 통합 대한항공 출범 뒤 주가, 12월 얼리전트 애널리스트 데이 목표, 2월 라이브네이션 선수금(3분기 38억달러 +8%) 비교.",
+  "chain": [
+   {
+    "n": "공연",
+    "sub": "표·공연장",
+    "note": "인기 공연과 큰 경기장 자리가 모자라요. 표 파는 곳과 공연장을 함께 쥔 회사가 관객이 늘수록 돈을 벌어요.",
+    "cos": [
+     "라이브네이션 LYV",
+     "리버티 라이브 LLYVA",
+     "디즈니 DIS"
+    ],
+    "why": [
+     {
+      "nm": "라이브네이션 LYV",
+      "why": "3분기 매출 +19%, 관객 6110만명 +19%, 남의 경기장 관객 +40%, 1년 고점 -0.7%"
+     },
+     {
+      "nm": "리버티 라이브 LLYVA",
+      "why": "라이브네이션 지분 보유. 추천 목록 주가 힘 82, 최근 분기 매출 +72%(목록 숫자)"
+     },
+     {
+      "nm": "디즈니 DIS",
+      "why": "놀이·오락 업종, 추천 목록 주가 힘 84, 최근 분기 매출 +16%(목록 숫자)"
+     }
+    ]
+   },
+   {
+    "n": "항공",
+    "sub": "합병·저가",
+    "note": "제트유가 최고라 대형 항공사는 남는 돈이 줄어요. 합병으로 덩치를 키우거나 비용이 낮은 항공사가 버텨요.",
+    "cos": [
+     "얼리전트 ALGT",
+     "대한항공",
+     "델타 DAL"
+    ],
+    "why": [
+     {
+      "nm": "얼리전트 ALGT",
+      "why": "5월 선컨트리 인수 마무리(MarketBeat), 한 달 +13.6%, 큰 거래량 상승일 4/하락일 0"
+     },
+     {
+      "nm": "대한항공",
+      "why": "12/17 아시아나 흡수합병, 석 달 +6.1%, 50일선·200일선 위"
+     },
+     {
+      "nm": "델타 DAL",
+      "why": "50일선 위, 석 달 +4.3%, 연료값에 올해 이익 전망 낮춤(한 출처)"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "시트리니 6/24 'AI 사각지대 다섯 곳: 항공·공연·노인 주거·거래소·핀테크' — 맞음 (citriniresearch, 2026-06-24)",
+   "'12/1 라이브네이션 돌파' — 보도로는 확인 못 함. 숫자상 1년 고점 -0.7%·50일선 위라 고점 근처는 맞음",
+   "50일선 위 6→4개, 한 달 -2.8% — 위 숫자와 맞음",
+   "아시아나 전환사채 4750억 원 소각 — 금액은 맞음. 여러 매체 제목은 '소각'인데 다른 기사엔 '인수·차환'으로 나와 공시 확인 필요",
+   "차입금 25조·아시아나 적자 확대 — 확인 못 함 (제목만)"
+  ],
+  "src": [
+   {
+    "t": "Live Nation Form 10-Q 2026년 3분기",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Live Nation 3분기 실적 발표(8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000052/lyv-2026q3xex991er.htm",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Live Nation generated $10.1B in Q3, up 19% YoY",
+    "u": "https://musicbusinessworldwide.com/live-nation-generated-10-1b-in-q3-up-19-yoy-as-international-markets-overtook-the-us-in-fan-attendance-this-year",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "What Just Happened To Booking Holdings Stock?",
+    "u": "https://www.trefis.com/stock/bkng/articles/628361/what-just-happened-to-booking-holdings-stock/2026-11-24",
+    "d": "2026-11-24"
+   },
+   {
+    "t": "Booking reports sales below analyst estimates in Q3 2026",
+    "u": "https://stockstory.org/us/stocks/nasdaq/bkng/news/earnings/booking-nasdaqbkng-reports-sales-below-analyst-estimates-in-q3-2026-earnings",
+    "d": "2026-11-03"
+   },
+   {
+    "t": "Why Booking Holdings Stock Was Sliding Today",
+    "u": "https://www.fool.com/investing/2026/09/23/why-booking-holdings-stock-was-sliding-today/",
+    "d": "2026-09-23"
+   },
+   {
+    "t": "Cheaper Jet Fuel Could Give Airlines A Lift In 2027",
+    "u": "https://www.forbes.com/sites/frankholmes/2026/12/01/cheaper-jet-fuel-could-give-airlines-a-lift-in-2027/",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Citrini Research Small Themes: June 2026",
+    "u": "https://citriniresearch.com/p/small-themes-june-2026",
+    "d": "2026-06-24"
+   },
+   {
+    "t": "Clearance to Climb: Why Allegiant Has Room to Fly",
+    "u": "https://www.marketbeat.com/articles/clearance-to-climb-why-allegiant-has-room-to-fly/",
+    "d": ""
+   },
+   {
+    "t": "대한항공-아시아나 합병 최종 인가…12월17일 '통합 대한항공' 출범",
+    "u": "https://www.hankyung.com/article/202606258615i",
+    "d": "2026-06-25"
+   }
+  ],
+  "px": {
+   "LYV": 191.65,
+   "BKNG": 150.5,
+   "DAL": 83.38,
+   "UAL": 106.96,
+   "003490.KS": 30650.0,
+   "ALGT": 92.58
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-11-03",
+    "t": "부킹 3분기 매출 -1%로 예상(+4~6%)에 못 미침, 여행 수요 식는 신호",
+    "hit": "부킹 8/25~11/23 -32%, 익스피디아 -28%. 지금 부킹 석 달 -21.9%, 200일선 아래",
+    "who": [
+     {
+      "n": "StockStory",
+      "d": "2026-11-03",
+      "t": "부킹 3분기 매출 -1%로 예상(+4~6%)에 못 미침, 여행 수요 식는 신호",
+      "u": "https://stockstory.org/us/stocks/nasdaq/bkng/news/earnings/booking-nasdaqbkng-reports-sales-below-analyst-estimates-in-q3-2026-earnings"
+     }
+    ]
+   },
+   {
+    "b": "항공",
+    "d": "2026-12-01",
+    "t": "제트유 10월 평균 갤런당 4.64달러 최고, 항공사 이익을 깎음",
+    "hit": "연료·인건비가 항공사 비용의 약 55%. 델타 올해 이익 전망 약 4분의 1 낮춤(한 출처)",
+    "who": [
+     {
+      "n": "Forbes",
+      "d": "2026-12-01",
+      "t": "제트유 10월 평균 갤런당 4.64달러 최고, 항공사 이익을 깎음",
+      "u": "https://www.forbes.com/sites/frankholmes/2026/12/01/cheaper-jet-fuel-could-give-airlines-a-lift-in-2027/"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "공연",
+    "d": "2026-11-05",
+    "t": "라이브네이션 늘어난 관객의 절반 넘게가 남의 큰 경기장에서 나왔어요(관객 +40% 넘게). 해외 관객 +29%로 북미(+13%)보다 빨라요",
+    "s": "Music Business World",
+    "u": "https://musicbusinessworldwide.com/live-nation-generated-10-1b-in-q3-up-19-yoy-as-international-markets-overtook-the-us-in-fan-attendance-this-year"
+   },
+   {
+    "b": "공연",
+    "d": "2026-11-05",
+    "t": "라이브네이션은 올해 관객 약 1억 8천만 명을 예상해요",
+    "s": "Music Business World",
+    "u": "https://musicbusinessworldwide.com/live-nation-generated-10-1b-in-q3-up-19-yoy-as-international-markets-overtook-the-us-in-fan-attendance-this-year"
+   },
+   {
+    "b": "항공",
+    "d": "2026-06-25",
+    "t": "대한항공·아시아나 합병 최종 인가, 12/17 통합 대한항공 출범(아시아나는 사라지는 흡수합병)",
+    "s": "한국경제",
+    "u": "https://www.hankyung.com/article/202606258615i"
+   }
+  ],
+  "applied": true
  }
 ]
