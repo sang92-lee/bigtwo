@@ -23,6 +23,11 @@ on:
         default: ""
 permissions:
   contents: write
+# 물길 공부(study.yml)와 한 번에 하나만 (2026-12-05: 12:27 공부와 늦게 돈 아침 만들기가 같은 업종을 두 번 공부해 사용량 낭비).
+# 뒤에 선 작업은 앞 작업이 올린 공부 기록을 받고 시작하므로 같은 걸 고르지 않음
+concurrency:
+  group: flow-study
+  cancel-in-progress: false
 jobs:
   make:
     runs-on: ubuntu-latest

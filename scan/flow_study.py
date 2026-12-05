@@ -176,14 +176,32 @@ def jnew(f):
         if ps[0] not in (f.get('k'), f.get('ind')) or not b or any(x.get('n') == b for x in f.get('br') or []): continue
         out.append(dict(s=s_, nm=v.get('nm') or s_, b=b, why=clip(v.get('why'), 140), wrong=clip(v.get('wrong'), 120), d=str(v.get('t') or '')[:10]))
     return out
+# 큰 소식 (flow_news.py가 2시간마다 무료 뉴스 목록에서 모음, 해기 2026-12-05 "삼성전자 모덱서스 인수했던데 왜 공부에 안 나왔지"):
+# 지난 공부 뒤에 나온 인수·합병·실적 경고 소식이 있으면 그 물길을 맨 먼저. 오늘 이미 공부했으면 내일로
+NEWS = [x for x in ((rd(os.path.join(OUT, 'flows_news.json'), {}) or {}).get('items') or []) if x.get('ma') or x.get('warn')]
+def news_of(fid, after=''): return [x for x in NEWS if x.get('f') == fid and x.get('d', '')[:10] > (after or '')]
+# 두 계좌(미너비니·Claude)가 들고 있는 종목의 물길 (해기 2026-12-05 "고쳐": 들고 있는 것부터 공부)
+try:
+    _A = rd(os.path.join(OUT, 'acct.json'), {}) or {}
+    HELD = {p['s'] for k in ('mm', 'cl') for p in ((_A.get(k) or {}).get('pos') or [])}
+except Exception: HELD = set()
+def held_of(f):
+    cs = [c for b in f.get('br') or [] for c in b.get('cos') or []] + list(f.get('big') or [])
+    return sorted({TK[c]['s'] for c in cs if c in TK and TK[c].get('s') in HELD})
 def rank(f):
     d = last.get(f['id']); age = days(d) if d else 999
+    N = news_of(f['id'], d)
+    if N and age >= 1: return (-1, -len(N), f"공부 뒤 큰 소식 {len(N)}건: " + ' / '.join(x['t'][:60] for x in N[-2:]))
     if f.get('st') == 'unk' and not d: return (0, 0, '아직 모르는 물길이고 공부한 적이 없음')
+    H = held_of(f)
+    if H and age >= 7: return (0.7, -age, f"두 계좌가 들고 있는 종목({', '.join(H)})의 물길 · 지난 공부 {age if d else '없음'}{'일 전' if d else ''}")
     J = jnew(f)
     if J and (not d or days(d) >= 1 and d < max(j['d'] for j in J)): return (0.5, -age, 'Claude 계좌가 고른 종목의 갈래가 지도에 없음: ' + ', '.join(f"{j['b']}({j['s']})" for j in J))
     if f.get('st') == 'unk' and age >= 7: return (1, -age, f'아직 모르는 물길 · 지난 공부 {age}일 전')
     m = mismatch(f)
     if m and age >= 7: return (2, -age, m)
+    if int(f.get('pw') or 0) >= 3 and age >= 7 and not any(o.get('dam') for o in [f] + (f.get('br') or [])):
+        return (2.5, -age, f"물 높이 {f.get('pw')}로 센데 반대 의견이 하나도 없음 · 지난 공부 {age}일 전")
     if age >= 14: return (3, -age, '2주 넘게 안 봄' if d else '공부한 적 없음')
     return (9, 0, '')
 def slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:24]
@@ -209,7 +227,7 @@ pick = os.environ.get('FLOW_STUDY', '').strip()
 if not pick:
     mc = sorted(((rank(x), i, x) for i, x in enumerate(F['flows'])), key=lambda z: (z[0][0], z[0][1], z[1]))[0]
     CL = cands(); was_c = bool(ST) and str(ST[-1].get('id', '')).startswith(('g-', 'i-', 'j-'))
-    if CL and (mc[0][0] == 9 or CL[0]['id'].startswith('j-') and mc[0][0] >= 1 or (not was_c and mc[0][0] >= 1)):   # 지도에 '공부한 적 없는 아직 모름'이 있으면 그게 먼저
+    if CL and mc[0][0] > 0.7 and (mc[0][0] == 9 or CL[0]['id'].startswith('j-') and mc[0][0] >= 1 or (not was_c and mc[0][0] >= 1)):   # 지도에 '공부한 적 없는 아직 모름'이 있으면 그게 먼저
         CAND = CL[0]
 if CAND:
     c = CAND
@@ -264,6 +282,7 @@ PACK = (
     f"## 공부할 물길\n- id {f['id']} | {f.get('k')} · {f.get('flow')} | 산업 {f.get('ind')} | 상태 {F['states'].get(f.get('st'), f.get('st'))}"
     f" | 물 높이 {num['pw']}({F['pw'][min(max(num['pw'], 0), 5)]}), 방향 {num['tr']}\n- 지금 지도에 적힌 이유: {f.get('why')}\n- 물 높이 근거: {f.get('pwn')}\n"
     f"- 고른 까닭: {reason}\n- 반대 의견(돈을 막는 사건): " + ('; '.join(f"{x.get('d')} {x.get('t')} ({x.get('hit')})" for o in [f] + f.get('br', []) for x in o.get('dam', [])) or '없음') + "\n- 공부한 내용(해기·Claude 대화에서 같이 공부한 것): " + ('; '.join(f"{x.get('t')} ({x.get('s')})" for o in [f] + f.get('br', []) for x in o.get('memo', [])) or '없음') + "\n- 지금까지 근거를 낸 곳:\n" + ('\n'.join(f"  - {w.get('n')} ({w.get('d')}): {w.get('t')}" for w in f.get('who', [])) or '  없음')
+    + "\n- 새 소식 (뉴스 제목만 · 사실은 출처 둘 이상으로 확인한 뒤에 써요): " + ('; '.join(f"{x['d'][:10]} {x.get('nm')}: {x['t'][:110]} ({x.get('src') or ''} {x.get('u')})" for x in news_of(f['id'])[-8:]) or '없음')
     + "\n- 갈래: " + (' / '.join(f"{b['n']}({', '.join(b.get('cos') or [])})" for b in f.get('br', [])) or '없음')
     + "\n\n## 지도에 걸린 회사 숫자 (" + f"{PX.get('us')} 미국 · {PX.get('kr')} 한국 종가)\n" + ('\n'.join(co_line(c) for c in names) or '  없음')
     + (f"\n  → 묶어 보면: 종목 {num['n']}개 · 한 달 가운데 값 {num['r1m']}% · 석 달 {num['r3m']}% · 50일선 위 {num['a50']}개(같은 종목이 한 달 전 {num['a50h'][0]}개 → 1주 전 {num['a50h'][1]}개 → 지금 {num['a50h'][2]}개)"

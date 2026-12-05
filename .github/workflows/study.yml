@@ -44,8 +44,10 @@ jobs:
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
-          FILES="public/trend/flows.json public/trend/flows_study.json public/trend/flows_study_run.json public/trend/flows_usage.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json"
+          FILES="public/trend/flows_news.json public/trend/flows.json public/trend/flows_study.json public/trend/flows_study_run.json public/trend/flows_usage.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_run.json public/trend/flows_lvlog.json"
           save() { git add $FILES; git diff --cached --quiet || (git commit -q -m "$1" && (git pull -q --rebase || python scan/rebase_fix.py) && (git push -q || ((git pull -q --rebase || python scan/rebase_fix.py) && git push -q))); }
+          # 큰 소식 훑기 (2026-12-05 해기 "왜 공부에 안 나왔지 · 고쳐"): 무료 뉴스 목록만 읽음(Claude 사용량 0). 공부 뒤 인수·실적 경고 소식이 난 물길이 다음 공부 맨 앞
+          python scan/flow_news.py || echo "소식 훑기 실패 (공부는 그대로)"
           if [ "$WANT" = "all" ]; then IDS=$(python scan/flow_study.py --list); else IDS="${WANT:-_auto_}"; fi
           echo "공부할 물길: $IDS"
           fails=0
