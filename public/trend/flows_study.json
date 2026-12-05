@@ -5109,5 +5109,155 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-06",
+  "id": "g-computer-communications-",
+  "k": "AI네트워크",
+  "new": true,
+  "q": "컴퓨터 통신장비(아리스타·시스코) 업종이 반도체 약세 속에서 11위로 센 이유는 무엇이고, 새 물길인가요?",
+  "reason": "지도에 없는 후보 · 업종 그룹 11위(82점)인데 지도 밖 추천 종목 2개",
+  "flowing": "mixed",
+  "flow_note": "업종 그룹 130개 중 11위(82점)에 추천 2종목(ANET 주가 힘 84, CSCO 72)이에요. 기술(XLK) 석 달 -14%, 반도체(SMH) -22%로 둘 다 50·200일선 아래라 둘레 흐름은 약해요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "AI 데이터센터용 이더넷 네트워크 투자가 크게 늘어요",
+    "for": [
+     "아리스타 3분기 매출 36.6억 달러로 58.5% 늘어 상장 뒤 가장 빨라요. 4분기 전망 39~40억 달러 (Business Wire 2026-11-03)",
+     "시스코 대형 클라우드 회사 AI 매출 전망 75억→90억 달러, 네트워크 주문 28% 늘어요 (시스코 발표 2026-11-12)"
+    ],
+    "against": [
+     "아리스타 2025년 큰 고객 두 곳이 매출의 42%예요. 한 곳이 주문을 줄이면 흔들려요 (2025년 연간 보고서 인용 분석)",
+     "아리스타 이연 매출이 약 69억→68억 달러로 2023년 뒤 처음 줄었어요 (finviz·fourweekmba 2026-11-04)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "반도체가 팔릴 때 실적 받쳐주는 네트워크 쪽으로 돈이 옮겨요",
+    "for": [
+     "24/7 Wall St.는 선거 뒤 AI 부품 회사 대부분이 내릴 때 아리스타만 올랐다고 했어요 (2026-11월)",
+     "반도체 석 달 -22%인데 이 업종 그룹은 82점으로 11위예요 (위 숫자)"
+    ],
+    "against": [
+     "11월 24일 필라델피아 반도체 지수 약 7.9% 하락으로 AI 하드웨어 전반이 흔들렸어요 (MarketWatch 2026-11-20·24)",
+     "아리스타는 8월 실적 뒤 21.9% 빠졌다가 회복 중이라 혼자 센 흐름이라고 하기 어려워요 (finviz 2026-11-04)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "회사 사무실 네트워크(캠퍼스) 교체 주기가 시작돼요",
+    "for": [
+     "시스코 캠퍼스 주문 14%, 기업 주문 15%, 대형 클라우드 회사 뺀 주문 14% 늘어요 (시스코 실적 발표 2026-11-12)"
+    ],
+    "against": [
+     "시스코 제품 이익률이 메모리값 탓에 3.5%포인트 떨어졌어요. 교체는 이제 10%도 안 돼 초기예요 (실적 발표 통화 2026-11-12)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "AI 데이터센터 네트워크 투자라는 이유는 아리스타(+58.5%)와 시스코(AI 매출 전망 90억 달러) 실적으로 굳게 확인돼요. 다만 이건 이미 있는 '데이터센터' 물길의 네트워크 갈래라 새 물길은 아니에요. 그쪽 갈래로 붙이는 게 맞아요.",
+  "why": "",
+  "wrong": "아리스타 4분기 매출이 39억 달러 아래로 나오거나 2027년 목표를 낮추면 틀린 거예요. 시스코 대형 클라우드 AI 주문이 줄거나 이연 매출이 또 줄어도 마찬가지예요. 업종 순위가 50점 아래로 내려가도 그래요.",
+  "next": "12월 중순 시에나 4분기 실적(전망 17.5억 달러, 1년 전 13.5억), 2월 아리스타 4분기(39~40억 달러), 시스코 2분기(180~182억 달러)를 확인해요.",
+  "chain": [],
+  "chk": [
+   "지도에 이미 적힌 근거가 없어 확인할 것이 없었어요",
+   "추천 목록의 시스코 매출 증가율(-2·3·4·6%)은 실제 1분기 발표 +24%와 크게 달라요. 목록 숫자가 늦게 반영됐을 수 있어요"
+  ],
+  "src": [
+   {
+    "t": "Arista Networks, Inc. Reports Third Quarter 2026 Financial Results",
+    "u": "https://www.morningstar.com/news/business-wire/20261103862513/arista-networks-inc-reports-third-quarter-2026-financial-results",
+    "d": "2026-11-03"
+   },
+   {
+    "t": "Cisco Reports First Quarter Earnings",
+    "u": "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx",
+    "d": "2026-11-12"
+   },
+   {
+    "t": "Cisco posts strongest revenue growth in 15 years as AI demand fuels networking rebound",
+    "u": "https://www.fierce-network.com/broadband/cisco-posts-strongest-revenue-growth-15-years-ai-demand-fuels-networking-rebound",
+    "d": "2026-11-12"
+   },
+   {
+    "t": "Cisco forecasts $9 billion in AI infrastructure revenue in FY27",
+    "u": "https://www.networkworld.com/article/4248551/cisco-forecasts-9-billion-in-ai-infrastructure-revenue-in-fy27.html",
+    "d": "2026-11-12"
+   },
+   {
+    "t": "Arista Networks posts its fastest growth since the IPO and sets a $18.5B 2027 target",
+    "u": "https://finviz.com/news/415038/arista-networks-posts-its-fastest-growth-since-the-ipo-and-sets-a-185b-2027-target-but-stalled-deferred-revenue-and-a-bruised-stock-complicate-the-setup",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Arista Networks Blows Out Earnings and Rises While Most AI Suppliers Fall After Midterms",
+    "u": "https://247wallst.com/videos/arista-networks-blows-out-earnings-and-rises-while-most-ai-suppliers-fall-after-midterms/",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Chip stocks see $2.3 trillion weekly wipeout as panic grips the AI trade",
+    "u": "https://morningstar.com/news/marketwatch/20261120526/chip-stocks-see-23-trillion-weekly-wipeout-as-panic-grips-the-ai-trade",
+    "d": "2026-11-20"
+   },
+   {
+    "t": "Arista's Deferred Revenue Dips for First Time Since 2023",
+    "u": "https://fourweekmba.com/ai-aristas-deferred-revenue-dips-for-first-time-since-2023/",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Ciena FY2026 Q3 earnings press release (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000936395/000162828026060245/ex9912026q3earningspressre.htm",
+    "d": "2026-09-03"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-11-12",
+    "t": "광부품(옵틱스) 공급이 가장 빡빡하고 메모리값이 올라 출하와 이익률을 눌러요",
+    "hit": "시스코 제품 이익률 63.7%로 1년 전보다 3.5%포인트 떨어졌어요. 최고경영자는 옵틱스가 다음 분기에 나아질 거라 했어요",
+    "who": [
+     {
+      "n": "Fierce Network",
+      "d": "2026-11-12",
+      "t": "광부품(옵틱스) 공급이 가장 빡빡하고 메모리값이 올라 출하와 이익률을 눌러요",
+      "u": "https://www.fierce-network.com/broadband/cisco-posts-strongest-revenue-growth-15-years-ai-demand-fuels-networking-rebound"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-11-04",
+    "t": "아리스타가 처음 낸 2027년 매출 목표가 약 185억 달러예요. 시장 예상 164억 달러보다 높아 발표 뒤 시간외에 약 9% 올랐어요",
+    "s": "finviz",
+    "u": "https://finviz.com/news/415038/arista-networks-posts-its-fastest-growth-since-the-ipo-and-sets-a-185b-2027-target-but-stalled-deferred-revenue-and-a-bruised-stock-complicate-the-setup"
+   },
+   {
+    "b": "",
+    "d": "2026-11-12",
+    "t": "시스코 새 캠퍼스 스위치는 캠퍼스 스위치 판매의 약 9%뿐이에요. 회사도 교체가 10%도 안 된 아주 초기라고 했어요",
+    "s": "Network World",
+    "u": "https://www.networkworld.com/article/4248551/cisco-forecasts-9-billion-in-ai-infrastructure-revenue-in-fy27.html"
+   },
+   {
+    "b": "",
+    "d": "2026-09-03",
+    "t": "시에나(광통신 장비) 4분기 매출 전망 17.5억 달러로 1년 전 13.5억보다 약 30% 많아요. 데이터센터끼리 잇는 광 연결 수요를 볼 수 있어요",
+    "s": "SEC 8-K 시에나 3분기 발표",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000936395/000162828026060245/ex9912026q3earningspressre.htm"
+   }
+  ],
+  "applied": false
  }
 ]
