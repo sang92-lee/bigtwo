@@ -2783,5 +2783,168 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-05",
+  "id": "g-medical-specialities",
+  "k": "의료서비스",
+  "new": true,
+  "q": "Medical Specialities(검사·진료·영상 서비스) 업종이 7위인 건 새 물길인가, 이유는 무엇인가",
+  "reason": "지도에 없는 후보 · 업종 그룹 7위(83점)인데 지도 밖 추천 종목 2개",
+  "flowing": "yes",
+  "flow_note": "업종 그룹 130개 중 7위(83점), 헬스케어 ETF 석 달 +8.5%로 50일·200일선 위. 추천 목록에 이 업종 4종목(CON·LMRI·DGX·ACHC). 다만 시장은 조정장이에요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "기술주에서 빠진 돈이 방어주인 헬스케어로 옮겨옴",
+    "for": [
+     "헬스케어 ETF 10월 한 달 +9.53%, 기술주 이탈 때문 (토큰포스트, 2026-10월 집계)",
+     "10~11월 기술주 약 -15%, 헬스케어 +10~11% (빅고 파이낸스 등, 2026-11)",
+     "숫자: 헬스케어 ETF 3달 +8.5%, 반도체 ETF -22.3%"
+    ],
+    "against": [
+     "업종 전체 흐름이라 의료 전문 서비스만의 이유는 아님",
+     "헬스케어 할인 25%가 1년 만에 사라짐, 앞으로 12개월 이익 대비 주가 19.3배 (빅고 파이낸스)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "검사·진료 건수가 늘어 실적 예상 상회·전망 상향이 이어짐",
+    "for": [
+     "퀘스트 3분기 검사 의뢰 +14.5%, 매출 +10%, 연간 주당순이익 전망 11.25~11.35달러로 올림 (SEC 8-K, 2026-10-22)",
+     "콘센트라 3분기 매출 +8.6%, 상각 전 이익 +17.9%, 세 분기 연속 전망 올림 (SEC 8-K, 2026-11-05)",
+     "루멕사 기존 센터 고급 영상 건수 +6.6%, 흑자 전환 (24/7월스트리트, 2026-11-10)"
+    ],
+    "against": [
+     "퀘스트 건수 증가 일부는 인수 효과, 건당 매출 -4.2% (SEC 8-K, 2026-10-22)",
+     "아카디아 조정 주당순이익 작년보다 -16.7%, 주 정부 일회성 지급 포함 (어닝스위스퍼스, 2026-11)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "검사비 삭감(PAMA)이 또 미뤄질 거라는 기대",
+    "for": [
+     "TD코웬은 의회가 2027년 삭감을 또 미룰 가능성이 높다고 봄 (메드테크다이브, 2026)"
+    ],
+    "against": [
+     "연기 확정은 확인 못 함. 정부안(예비안)대로면 775개 검사가 2027년 최대 15% 깎임 (HFMA, 2026)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "돈은 들어오고 있어요. 이유는 기술주에서 빠진 돈의 방어주 이동과 검사·진료 건수 증가에 따른 실적 상향이에요. 둘 다 지금 지도의 '헬스케어' 물길로 설명돼서, 새 물길이 아니라 그 물길의 '의료 서비스' 갈래로 붙이는 게 맞아요.",
+  "why": "",
+  "wrong": "기술주가 반등할 때 헬스케어 ETF가 50일선 아래로 내려가거나, 검사비 15% 삭감이 2027년 1월 그대로 시행되거나, 4분기에 건수 증가가 꺾이면 틀린 거예요.",
+  "next": "12월 말 의회의 검사비 삭감 연기 여부, 2027년 2월 퀘스트 2027년 전망, 2027-02-24 아카디아 실적, 헬스케어 ETF 50일선 유지",
+  "chain": [],
+  "chk": [],
+  "src": [
+   {
+    "t": "Quest Diagnostics Q3 2026 결과 (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001022079/000102207926000097/dgx093020268-kex991.htm",
+    "d": "2026-10-22"
+   },
+   {
+    "t": "Concentra Q3 2026 결과 (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0002014596/000201459626000070/cghpearningsrelease-9302026.htm",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Acadia Healthcare Q3 2026: EPS Beats by 29%, Guidance Raised",
+    "u": "https://247wallst.com/cards/acadia-healthcare-q3-2026-earnings-achc-01m6m83qn2r969z4nvceeqb0vq",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Lumexa Imaging (LMRI) Q3 2026: EPS Beats by 43%",
+    "u": "https://247wallst.com/cards/lumexa-imaging-holdings-q3-2026-earnings-lmri-01m73nwxnqafmftvvq2mvhwqjn",
+    "d": "2026-11-10"
+   },
+   {
+    "t": "Health Care ETF XLV Gains 9.53% in October Amid Tech Rotation",
+    "u": "https://www.tokenpost.com/news/investing/45546",
+    "d": ""
+   },
+   {
+    "t": "Healthcare Stocks Erase 25% Valuation Discount in a Year",
+    "u": "https://finance.biggo.com/news/e6ee1dfa-c0e7-4a11-813b-cba85e368c14",
+    "d": ""
+   },
+   {
+    "t": "2027 Medicare lab fee schedule cuts",
+    "u": "https://www.hfma.org/payment-reimbursement-and-managed-care/2027-medicare-lab-fee-schedule-cuts/",
+    "d": ""
+   },
+   {
+    "t": "Labcorp, Quest urge RESULTS Act passage as lab payment cuts loom",
+    "u": "https://www.medtechdive.com/news/labcorp-quest-urge-results-act-passage-as-lab-payment-cuts-loom/873315/",
+    "d": ""
+   },
+   {
+    "t": "Quest Diagnostics confirms data breach exposed patient records",
+    "u": "https://bleepingcomputer.com/news/security/quest-diagnostics-confirms-data-breach-exposed-patient-records",
+    "d": ""
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2027-01-01",
+    "t": "메디케어 검사비 삭감 시행 예정, 검사 회사 매출단가 하락(예정된 날짜)",
+    "hit": "약 1,200개 검사 깎임, 775개는 최대 15%, 2028·2029년에도 추가. 퀘스트·랩코프 등 검사 회사",
+    "who": [
+     {
+      "n": "HFMA",
+      "d": "2027-01-01",
+      "t": "메디케어 검사비 삭감 시행 예정, 검사 회사 매출단가 하락(예정된 날짜)",
+      "u": "https://www.hfma.org/payment-reimbursement-and-managed-care/2027-medicare-lab-fee-schedule-cuts/"
+     }
+    ]
+   },
+   {
+    "b": "",
+    "d": "2026-10-21",
+    "t": "퀘스트 검사 주문 플랫폼에 외부 침입, 환자 기록 접근됨",
+    "hit": "회사는 영업에 큰 차질 없다고 함. 돈 영향은 아직 안 밝힘",
+    "who": [
+     {
+      "n": "블리핑컴퓨터",
+      "d": "2026-10-21",
+      "t": "퀘스트 검사 주문 플랫폼에 외부 침입, 환자 기록 접근됨",
+      "u": "https://bleepingcomputer.com/news/security/quest-diagnostics-confirms-data-breach-exposed-patient-records"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-11-05",
+    "t": "콘센트라(직장인 산재·검진 클리닉) 연간 상각 전 이익 전망을 4.5~4.7억→4.85~4.95억→5.05~5.1억 달러로 세 번 올렸어요. 다만 현금흐름 전망은 그대로예요.",
+    "s": "콘센트라 실적 발표(SEC 8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0002014596/000201459626000070/cghpearningsrelease-9302026.htm"
+   },
+   {
+    "b": "",
+    "d": "2026-11-10",
+    "t": "루멕사 이미징은 상장 뒤 빚을 줄여 분기 이자비용이 3,060만→1,570만 달러로 반이 됐어요. 이익이 좋아진 큰 이유예요.",
+    "s": "핀시 실적 정리",
+    "u": "https://finsee.ai/earnings/lmri/2026/q3/en/"
+   },
+   {
+    "b": "",
+    "d": "2026-11-18",
+    "t": "아카디아 헬스케어 주가는 1년 새 14.34→37.59달러(+162%), 연중 최저는 1월 16일 11.68달러였어요.",
+    "s": "벤징가",
+    "u": "https://www.benzinga.com/quote/ACHC/charts"
+   }
+  ],
+  "applied": false
  }
 ]
