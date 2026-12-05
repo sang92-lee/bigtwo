@@ -112,6 +112,42 @@ try:
                 if h['s'] == x['s'] and h['d'] == AG['asof'] and 'prof' not in h: h['prof'] = prof(x, m)
             continue
         HITS.append(dict(s=x['s'], d=AG['asof'], px=x['px'], stop=x.get('stop'), g=x.get('cg') or x.get('g'), why=(x.get('pr') or [''])[0], fl=m.get('fl'), br=m.get('br'), on=bool(m.get('on')), prof=prof(x, m)))
+    # 그날의 선택을 굳혀 적기: claude.json은 종목마다 판단을 하나만 들고 있어서 같은 종목을 다시 판단하면 옛 신호의 판단이 사라지고,
+    # 계좌의 '한 일'(tl)도 60줄만 남는다 → 판단 마감(신호 다음 장 시작 전, 앱 clDL과 같음)이 지나면 신호 줄에 한 번 적고 다시 안 바꾼다
+    try:
+        import re, datetime as dt
+        KST = dt.timezone(dt.timedelta(hours=9)); now = dt.datetime.now(KST)
+        CJ = json.load(open(os.path.join(OUT, 'claude.json'))); AC = json.load(open(os.path.join(OUT, 'acct.json')))
+        tm = lambda x: dt.datetime.fromisoformat(str(x['t']).replace('Z', '+00:00'))
+        def cjudge(sym, d):
+            y, m, dd = map(int, d.split('-')); nx = dt.date(y, m, dd) + dt.timedelta(days=1); kr = sym[:6].isdigit()
+            dl = dt.datetime(nx.year, nx.month, nx.day, 9 if kr else 23, 0 if kr else 30, tzinfo=KST)
+            if now < dl + dt.timedelta(hours=2): return None   # 아직 판단이 들어올 수 있음 → 굳히지 않음
+            def ok(x):
+                try: return x if (x and dl - dt.timedelta(days=30) <= tm(x) < dl) else None
+                except Exception: return None
+            Y, N = ok((CJ.get('yes') or {}).get(sym)), ok((CJ.get('no') or {}).get(sym))
+            return ('yes', Y) if (Y and (not N or tm(N) <= tm(Y))) else ('no', N) if N else ('', None)
+        def acts(k, pat):
+            A = AC.get(k) or {}; S = set()
+            for r in A.get('tl') or []:
+                for t in (r[1] or []):
+                    m = re.match(r'^([A-Z][A-Z0-9.\-]*) \d+주 ' + pat, str(t))
+                    if m: S.add((m.group(1), r[0]))
+            return S
+        MB = {tuple(b) for b in (AC.get('mm') or {}).get('buys') or []}; MO = acts('mm', '살 주문')   # buys = [종목, 신호 날]
+        CB = {tuple(b) for b in (AC.get('cl') or {}).get('buys') or []}
+        for h in HITS:
+            k = (h['s'], h['d'])
+            if 'cl' not in h:
+                j = cjudge(*k)
+                if j:
+                    h['cl'] = j[0]
+                    if j[1] and j[1].get('conf'): h['clc'] = j[1]['conf']
+            if k in MB: h['mm'] = 1
+            if k in MO: h['mmo'] = 1
+            if k in CB: h['clb'] = 1
+    except Exception as e: print('hits freeze fail', e)
     HITS = HITS[-5000:]   # 배우려고 쌓는 기록이라 지우지 않는다 (1건 0.4KB, 5000건 = 약 2MB)
     json.dump(HITS, open(HP, 'w'), ensure_ascii=False, separators=(',', ':'))
     need = sorted({h['s'] for h in HITS} - set(D))
@@ -131,6 +167,39 @@ try:
             lo = float(x['Low'][x.index > h['d']].min())
             if h.get('stop') and lo <= h['stop']: h['hit'] = 1   # 손절선에 닿은 적 있음
 except Exception as e: print('hits fail', e)
+# 지도 장부(flows_track.json): 종목이 물길·갈래에 처음 보인 날과 그때 마지막 종가를 적어 둔다 — flows.json엔 종목별 올린 날이 없어서,
+# 나중에 '지도에 올린 날부터 어느 물길이 잘됐나'를 보려면 지금부터 적어야 한다. 장부를 시작한 날 이미 있던 종목은 seed=1 (그날 새로 올린 게 아님).
+# 지도에서 빠지면 out(빠진 날)·opx(그때 종가)를 적고 줄은 남긴다. 갈래 이름이 바뀌면 새 줄로 다시 시작한다
+try:
+    import datetime as _d2
+    TP = os.path.join(OUT, 'flows_track.json'); today = str(_d2.datetime.now(_d2.timezone(_d2.timedelta(hours=9))).date())
+    try: TR = json.load(open(TP)); seed = False
+    except Exception: TR = []; seed = True
+    cur = {}
+    for f in F['flows']:
+        inbr = set()
+        for b in f['br']:
+            for c in b['cos']: cur[(c, f['id'], b['n'])] = (f, b); inbr.add(c)
+        for c in f.get('big', []):
+            if c not in inbr: cur[(c, f['id'], None)] = (f, None)
+    def lastpx(sym):
+        x = D.get(sym)
+        return (round(float(x['Close'].iloc[-1]), 2), str(x.index[-1].date())) if x is not None and len(x) else None
+    opened = {(r['nm'], r['fid'], r.get('br')): r for r in TR if not r.get('out')}
+    for k, r in opened.items():
+        if k not in cur:
+            p = lastpx(r['s']); r['out'] = today
+            if p: r['opx'], r['od'] = p
+    for k, (f, b) in cur.items():
+        if k in opened: continue
+        tk = TK.get(k[0]); p = lastpx(tk['s']) if tk else None
+        if not p: continue   # 가격을 못 받은 종목은 받는 날 적는다
+        b = b or {}
+        TR.append(dict(nm=k[0], s=tk['s'], m=tk['m'], fid=f['id'], fl=f['k'], br=k[2], at=today, d=p[1], px=p[0], fst=f.get('st'), fpw=f.get('pw'), ftr=f.get('tr'),
+                       bst=b.get('st'), bpw=b.get('pw'), btr=b.get('tr'), who=len((f.get('who') or []) + (b.get('who') or [])), **({'seed': 1} if seed else {})))
+    json.dump(TR, open(TP, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('flows_track', len(TR), 'open', sum(not r.get('out') for r in TR))
+except Exception as e: print('track fail', e)
 us = [last[v['s']] for v in TK.values() if v['m'] == 'us' and v['s'] in last]; kr = [last[v['s']] for v in TK.values() if v['m'] == 'kr' and v['s'] in last]
 out = dict(us=max(us) if us else None, kr=max(kr) if kr else None, t=T, f=FL, hits=HITS, krmk=KRM)
 json.dump(out, open(os.path.join(OUT, 'flows_px.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
