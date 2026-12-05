@@ -1,7 +1,7 @@
 {
- "t": "2026-12-05T15:39:32+09:00",
- "n": 125,
- "new": 125,
+ "t": "2026-12-05T16:27:23+09:00",
+ "n": 126,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1837,6 +1837,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-05 16:12",
+   "s": "GEV",
+   "nm": "GE버노바 GEV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "GE Vernova Raises Gas Contract Outlook, Sees $250 Billion Backlog by 2027",
+   "u": "https://www.marketbeat.com/instant-alerts/event-ge-vernova-raises-gas-contract-outlook-sees-250-billion-backlog-by-2027-2026-12-05/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }
