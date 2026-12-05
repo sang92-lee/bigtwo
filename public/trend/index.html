@@ -243,7 +243,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .rule{font-size:15px;background:var(--soft);border-radius:10px;padding:10px 12px;line-height:1.6}.rule b{font-weight:700;color:var(--muted)}
 .empty{font-size:15px;color:var(--muted);background:var(--soft);border-radius:14px;padding:14px;line-height:1.6}
 .fb{display:grid;gap:8px}.res{display:grid;gap:10px;margin-top:12px}
-.fb .sec{display:grid;grid-template-columns:68px 1fr;gap:8px;font-size:15px;line-height:1.6}.fb .sec span:first-child{font-size:15px;font-weight:500;color:var(--muted);padding-top:2px}.fb .sec>span+span{white-space:pre-line;text-wrap:pretty}
+.fb .sec{display:grid;grid-template-columns:68px 1fr;gap:8px;font-size:15px;line-height:1.6}.fb.wide .sec{grid-template-columns:104px 1fr}.fb .sec span:first-child{font-size:15px;font-weight:500;color:var(--muted);padding-top:2px}.fb .sec>span+span{white-space:pre-line;text-wrap:pretty}
 .chain{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}.chain li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}.chain .d{font-size:15px;color:var(--muted)}
 .intro ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:i;display:grid;gap:10px}
 .intro li{counter-increment:i;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:baseline;font-size:15px}
@@ -2159,7 +2159,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   return grp(T,null,`매일 아침 7시쯤 판단 → 밤 장 시작에 체결\n판단 ${at(S.t)} · ${md(E.asof)} 종가로`+(S.pt&&S.pt>(S.t||'')?`\n장 전 ${at(S.pt)} · Claude가 언제 살지 고름`:'')+(S.ft&&S.ft>(S.t||'')?`\n체결 ${at(S.ft)} · 장 시작 뒤`:''),[el('div',{class:'mm'},[claudeNow(S),kv,gph,el('div',{class:'row',cx:'vsjb'},[jb]),pane])])}
 // ===== 신호마다 누가 골랐나: 같은 그물(SEPA 신호)에서 모델 · Claude · 나의 선택과 그 뒤 결과. 오늘 신호는 내가 먼저 고르기 전엔 Claude 답을 가린다 =====
 const PKK='tt-pick',loadPick=()=>{try{return JSON.parse(localStorage.getItem(PKK)||'{}')}catch(e){return{}}},savePick=p=>{try{localStorage.setItem(PKK,JSON.stringify(p))}catch(e){}syncPush()};
-function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.s<b.s?-1:1).slice(0,40);if(!H.length)return null;
+function sigBox(E,C,J,PX,redraw){const ALL=((PX&&PX.hits)||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.s<b.s?-1:1),H=ALL.slice(0,40);if(!H.length)return null;
   const bought=A=>{const S=new Set();if(A&&A.buys){A.buys.forEach(([s,d])=>S.add(s+'|'+d));return S}((A&&A.tl)||[]).forEach(([d,acts])=>(acts||[]).forEach(t=>{const m=String(t).match(/^([A-Z][A-Z0-9.\-]*) \d+주 샀어요/);if(m)S.add(m[1]+'|'+d)}));return S},MB=bought(E),ORD=new Set(),PK=loadPick(),mine=new Set();((E&&E.tl)||[]).forEach(([d,acts])=>(acts||[]).forEach(t=>{const m=String(t).match(/^([A-Z][A-Z0-9.\-]*) \d+주 살 주문/);if(m)ORD.add(m[1]+'|'+d)}));
   try{[...loadMine(),...loadClosed()].forEach(h=>(h.trades||[]).forEach(t=>{if(t[1]==='매수')mine.add(h.s+'|'+t[0])}))}catch(e){}
   const iBought=h=>{for(let i=0;i<6;i++){const d=new Date(h.d+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i);if(mine.has(h.s+'|'+d.toISOString().slice(0,10)))return true}return false},
@@ -2172,13 +2172,20 @@ function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=
       el('p',{class:'t15',text:`${r==null?'결과 아직':'신호 값에서 '+pct(r/100)+(h.hit?' (손절에 닿음)':'')} · `+(SR.on||SR.chip==='물길 약함'?'물길 ':'')+SR.fl}),
       el('p',{class:'t15',text:`나 ${me==='y'?'산다':me==='n'?'넘김':'아직'} · 미너비니 ${MB.has(k)?'샀음':ORD.has(k)?'주문했지만 못 삼':'안 삼'} · ${hide?'Claude는 내가 고른 뒤 보여요':'Claude '+(cj?(cj.v==='yes'?'산다':'안 산다'):'판단 없음')}`}),
       hide?el('div',{class:'row'},[el('button',{type:'button',class:'btn ghost',text:'나도 산다',onclick:()=>pick('y')}),el('button',{type:'button',class:'btn ghost',text:'넘긴다',onclick:()=>pick('n')})]):null])});
-  const avg=f=>{const a=H.filter(h=>eff(h)!=null&&f(h));return a.length?[a.reduce((x,h)=>x+eff(h),0)/a.length,a.length]:null},fmt=v=>v?`${pct(v[0]/100)} (${v[1]}건)`:'아직 없음',nDone=H.filter(h=>eff(h)!=null).length;
+  const avg=f=>{const a=ALL.filter(h=>eff(h)!=null&&f(h));return a.length?[a.reduce((x,h)=>x+eff(h),0)/a.length,a.length]:null},fmt=v=>v?`${pct(v[0]/100)} (${v[1]}건)`:'아직 없음',nDone=ALL.filter(h=>eff(h)!=null).length;
+  // 어디가 잘됐나: 신호가 난 날의 모습(그날 물길·유형·등급·시장)으로 나눠 전부·나·Claude가 고른 것의 평균. 뒤에 안 것은 안 섞음
+  const isC=h=>{const c=clJ(J,h.s,h.d);return !!(c&&c.v==='yes')},one=(t,v)=>v?`${t} ${pct(v[0]/100)} (${v[1]}건)`:null,
+    where=(ttl,key)=>{const G={};ALL.forEach(h=>{const k=key(h);if(k)(G[k]=G[k]||[]).push(h)});
+      const R=Object.entries(G).map(([k,a])=>{const S=new Set(a);return[k,a.length,avg(h=>S.has(h)),avg(h=>S.has(h)&&myV(h)==='y'),avg(h=>S.has(h)&&isC(h))]}).sort((x,y)=>y[1]-x[1]||(y[2]?y[2][0]:-99)-(x[2]?x[2][0]:-99));
+      return R.length?el('div',{class:'dsec'},[el('b',{text:ttl}),el('div',{class:'fb',cx:'wide mt8'},R.map(([k,n,a,i,c])=>el('div',{class:'sec'},[el('span',{text:k}),el('span',{cx:'dots',text:a?[one('전부',a),one('나',i),one('Claude',c)].filter(Boolean).join(' · '):`결과 아직 (${n}건)`})])))]):null};
   const sM=avg(h=>MB.has(h.s+'|'+h.d)),sC=avg(h=>{const c=clJ(J,h.s,h.d);return c&&c.v==='yes'}),sI=avg(h=>myV(h)==='y'),sA=avg(()=>true),sF=avg(h=>h.on),
     ln=(a,v,t)=>el('div',{class:'sec'},[el('span',{text:a}),el('span',{cx:'dots',text:fmt(v)+' · '+t})]);
-  return el('details',{class:'addbox more'},[el('summary',{text:`신호마다 누가 골랐나 · ${H.length}개`}),el('div',{class:'dlist',cx:'mt8'},[
+  return el('details',{class:'addbox more'},[el('summary',{text:`신호마다 누가 골랐나 · ${ALL.length}개`}),el('div',{class:'dlist',cx:'mt8'},[
     el('div',{class:'dsec'},[el('b',{text:'고른 것의 평균 결과 (신호 값에서 지금까지)'}),
       el('div',{class:'fb',cx:'mt8'},[ln('나',sI,'내가 고른 것'),ln('미너비니',sM,'미너비니 계좌가 산 것'),ln('Claude',sC,'물길 + 생각으로 고른 것'),ln('물길만',sF,'물길 지도에 있던 것만'),ln('신호 전부',sA,'고르지 않고 다 샀다면')]),
-      el('p',{class:'sub',cx:'mt8',text:'물길만 − 신호 전부 = 고수들 의견의 힘\nClaude − 물길만 = Claude 생각의 힘\n손절에 닿은 건 손절 값으로 쳐요.'+(nDone<20?`\n결과가 나온 신호가 아직 ${nDone}건이에요. 20건은 쌓여야 견줄 만해요.`:'')})]),...rows])])}
+      el('p',{class:'sub',cx:'mt8',text:'물길만 − 신호 전부 = 고수들 의견의 힘\nClaude − 물길만 = Claude 생각의 힘\n손절에 닿은 건 손절 값으로 쳐요.'+(nDone<20?`\n결과가 나온 신호가 아직 ${nDone}건이에요. 20건은 쌓여야 견줄 만해요.`:'')})]),
+    where('어디가 잘됐나 · 물길별',h=>h.on?h.fl:h.fl?'물길 약함':'물길 없음'),where('어디가 잘됐나 · 유형별',h=>h.prof&&TYS[h.prof.ty]),where('어디가 잘됐나 · 등급별',h=>h.g?h.g+'등급':null),where('어디가 잘됐나 · 시장 상태별',h=>h.prof&&h.prof.mk),
+    el('div',{class:'dsec'},[el('p',{class:'sub',cx:'m0',text:'신호가 난 날의 모습으로 나눠요. 뒤에 알게 된 것은 안 섞어요.\n5건이 안 되는 칸은 아직 참고만 해요.'})]),...rows])])}
 // Claude 계좌 시작 금액(고정): 정해 둔 금액(2억) → 처음 돈 → 첫 기록
 const clBase=(C,cv)=>C.start.base||C.start.c0||(C.hist[0]||[])[1]||cv;
 // 그날 종가로 계좌 값 (같은 날 견주기 기준값)
