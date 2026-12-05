@@ -1978,7 +1978,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
   const who=a=>a&&a.length?el('div',{class:'dlist'},a.map(x=>el('div',{class:'dsec'},[el('b',{text:[x.n,/t\.me\//.test(x.u||'')?'텔레그램':/blog\.naver/.test(x.u||'')?'블로그':'',md(x.d)].filter(Boolean).join(' · ')}),el('p',{class:'t15',text:x.t}),x.u?el('a',{class:'linkbtn',href:x.u,target:'_blank',rel:'noopener',text:'글 보기'}):null]))):null;
   const draw=()=>{const ix=L.findIndex(f=>f.id===cur),SS=flowSeenSet();
     top.replaceChildren(flowMap(['지금의 물길','물 높이 높은 것부터'],[...L.map(f=>({t:f.k,sub:f.short,st:f.st,pw:f.pw,tr:f.tr,nw:NW.some(x=>x[1]===f.id)&&!SS.has(oKey(f))||NS.has(f.id),pw0:(f.pw>0&&B0(f.id)||{}).pw})),],ix,i=>{if(i>=L.length){goOut();return}cur=L[i].id===cur?null:L[i].id;bsel=null;if(cur){const f=L[i];studyMark(SD,f.id);seen([fKey(f),oKey(f),...(NW.some(x=>x[1]===f.id&&x[2]===null)?f.br.map(b=>bKey(f,b)):[])])}try{cur?localStorage.setItem('tt-flow',cur):localStorage.removeItem('tt-flow')}catch(e){}draw();if(cur)requestAnimationFrame(()=>det.scrollIntoView({behavior:'smooth',block:'start'}))},OG?{t:'물길 밖',sub:`후보 ${OG.querySelectorAll('details[data-sid]').length}개 ↓`,nw:offR.length>0}:null),leg(),...(mvBox?[mvBox]:[]));
-    det.replaceChildren();const f=L[ix];if(!f)return;
+    const dk=()=>{const c={};return[...det.querySelectorAll('details')].map(d=>{const t=(d.querySelector(':scope>summary')||{}).textContent||'';c[t]=(c[t]||0)+1;return[d,t+'#'+c[t]]})},op=det.dataset.f===String(cur)?new Set(dk().filter(x=>x[0].open).map(x=>x[1])):null;det.replaceChildren();det.dataset.f=String(cur);const f=L[ix];if(!f)return;
     const cnt={};for(const b of f.br)for(const c of b.cos)cnt[c]=(cnt[c]||0)+1;
     const b=bsel!=null?f.br[bsel]:null;
     det.append(el('div',{class:'card',cx:'st8'},[
@@ -2001,7 +2001,8 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
       damBox(f),
       memoBox(f),
       f.wrong&&f.wrong!=='—'?el('div',{class:'verdict meh'},[el('b',{text:'틀렸다면 이걸 보고 알아요'}),el('span',{class:'why',text:f.wrong})]):null,
-      f.read&&f.read.length?el('div',{cx:'st8'},[el('b',{text:'읽을 글'}),...f.read.map(r=>el('div',{},[el('a',{class:'linkbtn',href:r.u,target:'_blank',rel:'noopener',text:r.t})]))]):null]))};
+      f.read&&f.read.length?el('div',{cx:'st8'},[el('b',{text:'읽을 글'}),...f.read.map(r=>el('div',{},[el('a',{class:'linkbtn',href:r.u,target:'_blank',rel:'noopener',text:r.t})]))]):null]));
+    if(op&&op.size)for(const[d,k]of dk())if(op.has(k))d.open=true};
   const ALLS=[];{const seen=new Set();for(const f of L){const add=(c,b)=>{const k=TK[c],x=pxOf(c);if(!k||!x||seen.has(k.s))return;seen.add(k.s);ALLS.push({c,k,x,f,b})};for(const b of f.br)for(const c of b.cos)add(c,b.n);for(const c of f.big||[])add(c,null)}}
   let MK='us';try{MK=localStorage.getItem('tt-flow-mk')||'us'}catch(e){}
   const KM=PX&&PX.krmk,krN=KM?el('div',{class:'verdict '+(KM.tone==='bad'?'bad':KM.tone==='ok'?'ok':'meh')},[el('b',{text:'한국 시장: '+({bad:'하락 추세',meh:'보통',ok:'상승 추세'})[KM.tone]}),el('span',{class:'why',text:`코스피 ${KM.ks.a200?'200일선 위':'200일선 아래'}·고점 ${KM.ks.off}% · 코스닥 ${KM.kq.a200?'200일선 위':'200일선 아래'}·고점 ${KM.kq.off}%`+(KM.tone==='bad'?'. 미너비니라면 한국 종목은 새로 사지 않는 때예요':'')})]):null;
