@@ -91,6 +91,20 @@ export default {
     if (url.pathname === '/api/chart') {
       const s = (url.searchParams.get('s') || '').toUpperCase();
       if (!/^[A-Z0-9.\-^=]{1,12}$/.test(s)) return json({error: 'bad symbol'}, 400);
+      // 30분 봉 (2026-12-05 해기 "시작 30분 뒤 살 수도 있고"): Claude 계좌가 '30분 뒤 산다'고 한 주문을 그 장 첫 30분 봉 종가로 채움.
+      //   gmt = 거래소 시간 차(초) → 앱이 막대 날짜를 거래소 날짜로 셈. 실적 발표일은 안 찾음
+      if (url.searchParams.get('i') === '30m') {
+        const c30 = caches.default, k30 = new Request(`https://cache.local/chart30/${s}`), h30 = await c30.match(k30); if (h30) return h30;
+        const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=1mo&interval=30m`, {headers: {'User-Agent': 'Mozilla/5.0'}});
+        if (!r.ok) return json({error: 'upstream ' + r.status}, 502);
+        const d = await r.json(), res0 = d.chart && d.chart.result && d.chart.result[0];
+        if (!res0) return json({error: 'no data'}, 404);
+        const q = res0.indicators.quote[0], t = res0.timestamp || [], bars = [];
+        for (let i = 0; i < t.length; i++) { if (q.close[i] == null || q.open[i] == null) continue;
+          bars.push([t[i], +q.open[i].toFixed(4), +q.high[i].toFixed(4), +q.low[i].toFixed(4), +q.close[i].toFixed(4), q.volume[i] || 0]); }
+        const out = json({s, i: '30m', gmt: res0.meta.gmtoffset || 0, cur: res0.meta.currency, bars});
+        out.headers.set('Cache-Control', 'public, max-age=600'); ctx.waitUntil(c30.put(k30, out.clone())); return out;
+      }
       const cache = caches.default, key = new Request(`https://cache.local/chart/${s}`);
       let hit = await cache.match(key); if (hit) return hit;
       // 2026-12-03 빠르게: 전에는 야후(가격) → 나스닥(실적 발표일) → 나스닥(지난 발표일)을 차례로 기다려서 처음 여는 종목은 2~5.6초 걸렸음.

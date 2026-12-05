@@ -1,0 +1,47 @@
+name: preopen
+# Claude 계좌 장 전 판단 (2026-12-05 해기 "장 직전 가격으로 판단 · 기다려 볼지 · 시작 30분 뒤 · 시작하자마자"):
+# 살 주문이 있을 때만 Claude를 부른다(없으면 사용량 0). 장 시작 10~70분 전일 때만 판단하고, 늦게 돌면 건너뛴다(평소대로 시작가).
+# 미너비니 계좌는 안 건드림.
+on:
+  schedule:
+    - cron: "40 12 * * 1-5"   # 한국 21:40 = 뉴욕 7:40(겨울)·8:40(서머타임) → 서머타임 때 미국 장 전
+    - cron: "40 13 * * 1-5"   # 한국 22:40 = 뉴욕 8:40(겨울) → 겨울 미국 장 전
+    - cron: "20 23 * * 0-4"   # 한국 8:20 (월~금) → 한국 장 전
+  # 맥에서 깨우기: scan/kick.sh preopen → 'kick-preopen-날짜' 표. 다 돌면 표를 지움
+  push:
+    tags: ["kick-preopen-*"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: acct
+  cancel-in-progress: false
+jobs:
+  preopen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Claude 장 전 판단 (살 주문이 있을 때만)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if python -c "import json,sys;sys.exit(0 if any(o.get('side')=='buy' for o in json.load(open('public/trend/acct.json'))['cl'].get('pend') or []) else 1)"; then
+            if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
+          fi
+          python scan/claude_preopen.py us || echo "미국 장 전 판단 실패"
+          python scan/claude_preopen.py kr || echo "한국 장 전 판단 실패"
+      - name: commit
+        run: |
+          git config user.name "trend-scan-bot"
+          git config user.email "trend-scan-bot@users.noreply.github.com"
+          git add public/trend/acct.json public/trend/preopen_run.json
+          git diff --cached --quiet || (git commit -m "Claude 장 전 판단 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))
+      - name: 깨우기 표 지우기
+        if: always() && github.event_name == 'push'
+        run: git push -q origin ":refs/tags/${{ github.ref_name }}" || true
