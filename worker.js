@@ -30,6 +30,27 @@ export default {
       } catch (e) { return json({items: [], error: 'find'}); }
     }
     if (url.pathname === '/api/ver') return json({v: 'kv4', kv: !!env.TT, kis: !!(env.KIS_APPKEY && env.KIS_CODE)});
+    // /api/cj?id= : Claude가 읽는 일지 사본 (2026-12-05). 앱이 해기 맥의 공개 열쇠로 잠가 올림 → 서버는 못 읽음. GET은 잠긴 글자 목록만, 90일 지나면 사라짐
+    if (url.pathname === '/api/cj') {
+      if (req.method === 'GET') {
+        const out = []; let cur;
+        do { const r = await env.TT.list({prefix: 'cj:', cursor: cur}); for (const key of r.keys) { const v = await env.TT.get(key.name); if (v) out.push(JSON.parse(v)); } cur = r.list_complete ? null : r.cursor; } while (cur);
+        return new Response(JSON.stringify(out), {headers: {'content-type': 'application/json', 'cache-control': 'no-store'}});
+      }
+      const id = url.searchParams.get('id') || '';
+      if (!/^[0-9a-f]{18}$/.test(id)) return json({error: 'id'}, 400);
+      if (req.method === 'DELETE') { await env.TT.delete('cj:' + id); return json({ok: true}); }
+      if (req.method === 'PUT') {
+        const body = await req.text();
+        if (body.length > 1500000) return json({error: 'too big'}, 413);
+        let d; try { d = JSON.parse(body); } catch (e) { return json({error: 'bad json'}, 400); }
+        if (!d || d.v !== 1 || typeof d.ek !== 'string' || typeof d.iv !== 'string' || typeof d.ct !== 'string') return json({error: 'shape'}, 400);
+        const ts = Date.now();
+        await env.TT.put('cj:' + id, JSON.stringify({id, ts, ek: d.ek.slice(0, 1024), iv: d.iv.slice(0, 64), ct: d.ct}), {expirationTtl: 90 * 86400});
+        return json({ok: true, ts});
+      }
+      return json({error: 'method'}, 405);
+    }
     // /api/list?k=개인코드 : 관심·내 주식 목록 저장/불러오기 (코드 = 열쇠, 코드는 해시로만 저장)
     if (url.pathname === '/api/list') {
       const k = url.searchParams.get('k') || '';

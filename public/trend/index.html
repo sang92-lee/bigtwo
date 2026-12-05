@@ -2869,7 +2869,7 @@ async function mine(V){navRoot();
   const LB=el('div',{cx:'st8'});V.append(grp('보유 종목',M.length,null,[det,LB]));
   {const cs=closedSection();if(cs)V.append(cs)}
   {const os=ovrSection();if(os)V.append(os)}
-  {const [BG,BB]=toolBox('내 기록 지키기');BB.append(syncCard(()=>mine(V)));V.append(BG)}
+  {const [BG,BB]=toolBox('내 기록 지키기');BB.append(syncCard(()=>mine(V)),cjCard(()=>mine(V)));V.append(BG)}
   if(!M.length)det.open=true;
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
   const SW=stage(V);warm(M.map(h=>h.s),1);quote('KRW=X').catch(()=>{});   // 목록·평가금액 카드가 다 준비되면 한 번에 엶. 가격·환율·시장 자료는 한꺼번에 미리 받음
@@ -3100,7 +3100,21 @@ function syncTake(d){
   if(d.paper&&pn(d.paper)>pn(lp)){try{localStorage.setItem(PKEY,JSON.stringify(d.paper))}catch(e){}}
   if(d.acct){try{localStorage.setItem(AKEY,JSON.stringify(d.acct))}catch(e){}}
 }
-function syncPush(){const k=syncCode();if(!k)return;clearTimeout(syncTimer);syncTimer=setTimeout(async()=>{try{const r=await fetch('/api/list?k='+encodeURIComponent(k),{method:'PUT',body:JSON.stringify(await seal(k,syncBody()))});const d=await r.json();if(d.ts){localStorage.setItem(STS,String(d.ts));syncMsg='저장됨'}}catch(e){syncMsg='저장 실패(인터넷 확인)'}},600)}
+// Claude가 내 일지 읽기 (12/05 해기 "내가 기록하는 로컬을 니가 봐야 의미 있어 · 맥 못 해, 대신해 줘"):
+// 해기 맥에만 있는 열쇠로만 풀리는 자물쇠(공개 열쇠, RSA-OAEP)로 한 벌 더 잠가 올림. 서버·다른 사람은 못 풀고, 동기화 코드도 필요 없음. 켠 기기만, 5분에 한 번까지
+const CJK='tt-cj',CJPUB='MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArJ5senyMciU4D1m44/g0M7CTWLipw4qAtzk0eMskkOvJzypi/xAV3ZVmKsj86t6KLjohf6GCHDQUZ6JPlRe16eriZU3Ry0iJKRpgD3dQeR+Q3jwpk3S0ohxRuBCO/79mJ6K1LHxm4De+pWlbdcGif3OcUXimQuv3VXmBi9La0F46J5wV0disHAJHBS59huMPf+58hzkRPmakVhj3OOxaUgnl9yyrlzRNJVXWuZdr/o9PmaZEe5KyxQq7zPfMKRbmD1zTFNJJT6oIP8Lz/5k4qCoQfZlSpCpSVOBSSwdwowPDalbED6ZZRfs2+vnlF0EgSzdtSPF/s5IhgPA72Izk0o/Z1G6oMDBLxAtQBUp2jgR1LzXYkxZWGVlwLe0/qumX7mq7ebxq7YebAKdd0H0OuvWOF7RFcZQYFTY+Wmh9DTCjLtESy40l1mzTeWeicXPJsHl0+8MmB7T+//Htn3xtjB61SksSU30+9OfbeyEhPxuowv3g5AMZnzSvtyg4h4HXAgMBAAE=';let cjT=0,cjTimer=null,cjMsg='';
+const cjId=()=>{try{return localStorage.getItem(CJK)||''}catch(e){return''}};
+async function cjSeal(o){const pub=await crypto.subtle.importKey('spki',b64d(CJPUB),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']),raw=crypto.getRandomValues(new Uint8Array(32)),ak=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+  return{v:1,ek:b64e(new Uint8Array(await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw))),iv:b64e(iv),ct:b64e(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(o)))))}}
+function cjBody(){const b=syncBody();delete b.watch;delete b.prog;delete b.paper;delete b.bowl;b.at=new Date().toISOString();return b}
+async function cjSend(){const id=cjId();if(!id||window.__DEMO)return;try{const r=await (await fetch('/api/cj?id='+id,{method:'PUT',body:JSON.stringify(await cjSeal(cjBody()))})).json();if(r.ts){cjT=Date.now();cjMsg='마지막으로 보낸 때 '+new Date(r.ts).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}else cjMsg='못 보냈어요: '+(r.error||'')}catch(e){cjMsg='못 보냈어요 (인터넷 확인)'}}
+function cjPush(){if(!cjId()||cjTimer||window.__DEMO)return;cjTimer=setTimeout(()=>{cjTimer=null;cjSend()},Math.max(3000,cjT+300e3-Date.now()))}
+function cjCard(redraw){const on=!!cjId();
+  return el('details',{class:'card addbox'},[el('summary',{text:on?'Claude가 내 일지 읽기 켜짐':'Claude가 내 일지 읽기 (꺼짐)'}),el('div',{cx:'st8 mt10'},[
+    el('p',{class:'sub',cx:'m0',text:'켜면 내 종목·매매·일지·먼저 맞히기가 해기 맥에만 있는 열쇠로 잠겨서 올라가요. 서버와 다른 사람은 못 풀어요. Claude가 맥에서 풀어 미너비니와 맞게 하고 있는지 봐요.\n동기화 코드는 필요 없어요.'+(cjMsg?'\n'+cjMsg:'')}),
+    on?el('button',{class:'btn ghost',type:'button',text:'끄기 (올린 것도 지움)',onclick:async()=>{const id=cjId();try{localStorage.removeItem(CJK)}catch(e){}try{await fetch('/api/cj?id='+id,{method:'DELETE'})}catch(e){}cjMsg='';redraw()}})
+      :el('button',{class:'btn ghost',type:'button',text:'켜기',onclick:async()=>{try{localStorage.setItem(CJK,[...crypto.getRandomValues(new Uint8Array(9))].map(b=>b.toString(16).padStart(2,'0')).join(''))}catch(e){return}cjMsg='보내는 중…';await cjSend();redraw()}})])])}
+function syncPush(){cjPush();const k=syncCode();if(!k)return;clearTimeout(syncTimer);syncTimer=setTimeout(async()=>{try{const r=await fetch('/api/list?k='+encodeURIComponent(k),{method:'PUT',body:JSON.stringify(await seal(k,syncBody()))});const d=await r.json();if(d.ts){localStorage.setItem(STS,String(d.ts));syncMsg='저장됨'}}catch(e){syncMsg='저장 실패(인터넷 확인)'}},600)}
 async function syncPull(){const k=syncCode();if(!k)return;try{const d=await unseal(k,await (await fetch('/api/list?k='+encodeURIComponent(k),{cache:'no-store'})).json());const mine=+(localStorage.getItem(STS)||0);
   if(d.ts&&d.ts>mine){localStorage.setItem(WKEY,JSON.stringify(d.watch||[]));localStorage.setItem(MKEY,JSON.stringify(d.mine||[]));syncTake(d);localStorage.setItem(STS,String(d.ts));return true}}catch(e){}return false}
 async function syncConnect(k){
@@ -3485,7 +3499,7 @@ new MutationObserver(()=>{const hd=document.querySelector('header'),f=$('view').
   // 이제 셋을 한꺼번에 시작함. 연습 문제 데이터는 문제를 풀 때만 필요해서 뒤에서 받고(step이 기다림), 동기화는 오늘 탭이 종목을 읽기 직전에만 기다림
   QREADY=(async()=>{try{Q=await (await fetch('data.json')).json();BUYS=Q.filter(q=>q.kind==='buy');QOK=true;return true}catch(e){return false}})();
   if(syncCode())BOOTSYNC=syncPull().catch(()=>false);
-  if(!window.__DEMO)BOOTSYNC=Promise.resolve(BOOTSYNC).then(r=>{fix1205();fix1205b();try{fixReview()}catch(e){}return r});   // 동기화로 받은 목록에 한 번 바로잡기
+  if(!window.__DEMO)BOOTSYNC=Promise.resolve(BOOTSYNC).then(r=>{fix1205();fix1205b();try{fixReview()}catch(e){}cjPush();return r});   // 동기화로 받은 목록에 한 번 바로잡기
   if(window.__DEMO==='acctrun'){window.__ACCT=await acctRun().catch(e=>({error:String(e&&e.stack||e)}));return}
   if(window.__DEMO){const D=__DEMO,t='2026-11-20',W=['ANET','META','PLTR','RS'].map(x=>({s:x,pivot:null,earn:null,why:'',added:t}));
     if(!/empty/.test(D)){saveW(W);saveMine([{s:'META',cost:600,stop:540,date:t},{s:'ANET',cost:150,stop:138,date:t}]);try{localStorage.setItem('tt-bowl',JSON.stringify([{s:'CRDF',ko:'카디프 온콜로지',d:t,px:0.9}]))}catch(e){}}
