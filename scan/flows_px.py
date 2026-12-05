@@ -170,6 +170,7 @@ except Exception as e: print('hits fail', e)
 # 지도 장부(flows_track.json): 종목이 물길·갈래에 처음 보인 날과 그때 마지막 종가를 적어 둔다 — flows.json엔 종목별 올린 날이 없어서,
 # 나중에 '지도에 올린 날부터 어느 물길이 잘됐나'를 보려면 지금부터 적어야 한다. 장부를 시작한 날 이미 있던 종목은 seed=1 (그날 새로 올린 게 아님).
 # 지도에서 빠지면 out(빠진 날)·opx(그때 종가)를 적고 줄은 남긴다. 갈래 이름이 바뀌면 새 줄로 다시 시작한다
+TRK = None
 try:
     import datetime as _d2
     TP = os.path.join(OUT, 'flows_track.json'); today = str(_d2.datetime.now(_d2.timezone(_d2.timedelta(hours=9))).date())
@@ -199,8 +200,20 @@ try:
                        bst=b.get('st'), bpw=b.get('pw'), btr=b.get('tr'), who=len((f.get('who') or []) + (b.get('who') or [])), **({'seed': 1} if seed else {})))
     json.dump(TR, open(TP, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('flows_track', len(TR), 'open', sum(not r.get('out') for r in TR))
+    # 돌아보기(앱 물길 탭 '지도에 올린 뒤 어디가 잘됐나'): 올린 날 값에서 지금까지(빠진 종목은 빠진 날까지), 올린 다음 장부터만 셈
+    def rret(r):
+        if r.get('out'): return (r['opx']/r['px']-1)*100 if r.get('opx') and r.get('od', '') > r['d'] else None
+        p = lastpx(r['s']); return (p[0]/r['px']-1)*100 if p and p[1] > r['d'] else None
+    G = {}
+    for r in TR:
+        v = rret(r); g = G.setdefault(r['fid'], dict(id=r['fid'], n=0, a=[], w=[])); g['n'] += 1; g['k'] = r['fl']
+        if v is not None:
+            g['a'].append(v)
+            if not r.get('seed'): g['w'].append(v)
+    mean = lambda a: [round(sum(a)/len(a), 1), len(a)] if a else None
+    TRK = dict(n=len(TR), since=min(r['at'] for r in TR) if TR else None, f=[dict(id=g['id'], k=g['k'], n=g['n'], all=mean(g['a']), new=mean(g['w'])) for g in G.values()])
 except Exception as e: print('track fail', e)
 us = [last[v['s']] for v in TK.values() if v['m'] == 'us' and v['s'] in last]; kr = [last[v['s']] for v in TK.values() if v['m'] == 'kr' and v['s'] in last]
-out = dict(us=max(us) if us else None, kr=max(kr) if kr else None, t=T, f=FL, hits=HITS, krmk=KRM)
+out = dict(us=max(us) if us else None, kr=max(kr) if kr else None, t=T, f=FL, hits=HITS, krmk=KRM, trk=TRK)
 json.dump(out, open(os.path.join(OUT, 'flows_px.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('flows_px', len(T), '/', len(syms), 'us', out['us'], 'kr', out['kr'], {k: (v['all'] or {}).get('ride') for k, v in FL.items()})
