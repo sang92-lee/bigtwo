@@ -2043,6 +2043,30 @@ async function myAt(R,D){const fx=fxNow(),b=loadBal(),k=s=>isKR(s)?1:fx,c0=(b.ca
     for(const p of P){if(p.end<=d0)continue;let n=p.q0;for(const[d,kd,q,px,nt]of p.tr)if(d>d0&&nt!=='처음 넣은 보유'){cash+=(kd==='매수'?1:-1)*q*px*k(p.s);n-=kd==='매수'?q:-q}
       if(n>0){const c=close(p.s,d0);if(!(c>0))return null;v+=n*c*k(p.s);L.push([p.s,n,c])}}
     return{v:Math.round(cash+v),L,cash:Math.round(cash)}})}
+// Claude 지금 (12/05 해기 "공부 중 · 판단 중 · 곧 구매 예정 · 공부 예정 · 쉬는 중 이런 것도 알려 줄 수 있어?"): 한 단어 꼬리표 + 설명 한 줄.
+// 도는 중인지는 GitHub 공개 실행 목록(무료, Claude 사용량 0, 1분 기억)으로, 아니면 예약 시각·살 주문·지난 공부 기록(사용량 아껴 쉼)으로 셈
+const GHR='https://api.github.com/repos/sang92-lee/bigtwo/actions/runs?per_page=8';
+async function ghRuns(){try{const c=JSON.parse(sessionStorage.getItem('ghr')||'null');if(c&&Date.now()-c.t<6e4)return c.r}catch(e){}
+  const r=await fetch(GHR).then(x=>x.ok?x.json():null).catch(()=>null);const R=r?(r.workflow_runs||[]).filter(x=>x.status!=='completed').map(x=>[x.name,x.status,x.run_started_at||x.created_at]):null;
+  try{if(R)sessionStorage.setItem('ghr',JSON.stringify({t:Date.now(),r:R}))}catch(e){}return R}
+function claudeNow(S){const row=el('div',{class:'ar'}),hm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`,
+    put=(k,cx,b,sm)=>row.replaceChildren(el('span',{class:'chip',cx,text:k}),el('span',{},[el('b',{text:'Claude · '+b}),sm?el('small',{cx:'dots dotl',text:sm}):null]));
+  const plan=st=>{const now=new Date(),buy=((S.cl&&S.cl.pend)||[]).filter(o=>o.side==='buy');
+    if(buy.length){const w=buy.map(o=>o.nm||nmBig(o.s)).join(', '),pd=buy.filter(o=>o.when).map(o=>({open:'바로 사기',m30:'30분 뒤',wait:'기다림'})[o.when]);
+      return put('살 예정','new',`${w} · 다음 장 시작에`,pd.length?`장 전 판단: ${pd.join(', ')}`:'장 직전에 장 전 가격을 보고 언제 살지 한 번 더 골라요')}
+    // 예약 (한국 시각): 공부 0·2·4·12·14·16·18·20·22시 27분(맥이 깨움) · 물길 만들기 7:17 · 아침 판단 화~토 6:37
+    const ev=[];for(let i=0;i<2;i++){const d0=new Date(now);d0.setDate(d0.getDate()+i);const at=(h,m)=>{const x=new Date(d0);x.setHours(h,m,0,0);return x};
+      [0,2,4,12,14,16,18,20,22].forEach(h=>ev.push([at(h,27),'공부']));ev.push([at(7,17),'물길 만들기']);if(d0.getDay()>=2&&d0.getDay()<=6)ev.push([at(6,37),'판단'])}
+    const nx=ev.filter(e=>e[0]>now).sort((a,b)=>a[0]-b[0])[0],gap=(nx[0]-now)/36e5,lbl=`${nx[0].getDate()!==now.getDate()?'내일 ':''}${hm(nx[0])} ${nx[1]}`;
+    if(st&&/사용량 아껴 쉼/.test(st.msg||'')&&now-new Date(st.t)<3*36e5)return put('쉬는 중','',`사용량을 아끼는 중이에요`,`${String(st.msg).replace(/^사용량 아껴 쉼:\s*/,'')} · 다음 ${lbl}`);
+    if(gap>2.5)return put('쉬는 중','',`다음은 ${lbl}`,st&&st.t?`지난 공부 ${hm(new Date(st.t))} · ${String(st.msg||'').split(':')[0]}`:null);
+    return put(nx[1]==='판단'?'판단 예정':'공부 예정','',lbl,st&&st.t?`지난 공부 ${hm(new Date(st.t))} · ${String(st.msg||'').split(':')[0]}`:null)};
+  plan(null);
+  (async()=>{const st=await fetch('flows_study_run.json?n='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);plan(st);if(window.__DEMO)return;
+    const R=await ghRuns();if(!R||!R.length)return;const M={'flow-study':['공부 중','물길 하나를 깊이 공부하고 있어요'],'flow-make':['공부 중','블로그·채널 글을 읽고 물길 지도를 고치고 있어요'],'trend-scan':['판단 중','오늘 신호를 찾고 Claude가 살지 판단하고 있어요'],
+      'claude-judge':['판단 중','새 신호를 판단하고 있어요'],'preopen':['판단 중','장 전 가격으로 언제 살지 고르고 있어요'],'acct-fill':['체결 중','주문을 장 시작가로 채우고 있어요']};
+    const x=R.map(r=>[M[r[0]],r]).find(y=>y[0]);if(!x)return;const[[k,b],r]=x;put(k,'run',b,r[1]==='queued'?'곧 시작해요':`${hm(new Date(r[2]))}부터`)})();
+  return row}
 async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
   const T='겨루기';
   // 2026-12-04: 미너비니·Claude 계좌는 서버가 매일 아침 운용(acct.json). 폰은 보여 주기만 하고, 나의 값만 폰에서 셈
@@ -2122,7 +2146,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const H0=vsHist(E,C),gph=el('div',{class:'vsbox',cx:H0.length>1?'on':''});{const H=H0;if(H.length>1)vsGraph(E,H).then(G=>gph.replaceChildren(G.g)).catch(()=>{})}
   // 언제 돌았나 (12/05 해기 "기록이 없어서 안 움직인 줄"): 종가로 판단한 시각과 장 시작가로 체결한 시각을 제목 밑에
   const at=iso=>{if(!iso)return'';const d=new Date(iso),p=n=>String(n).padStart(2,'0');return`${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
-  return grp(T,null,`매일 아침 7시쯤 판단 → 밤 장 시작에 체결\n판단 ${at(S.t)} · ${md(E.asof)} 종가로`+(S.pt&&S.pt>(S.t||'')?`\n장 전 ${at(S.pt)} · Claude가 언제 살지 고름`:'')+(S.ft&&S.ft>(S.t||'')?`\n체결 ${at(S.ft)} · 장 시작 뒤`:''),[el('div',{class:'mm'},[kv,gph,el('div',{class:'row',cx:'vsjb'},[jb]),pane])])}
+  return grp(T,null,`매일 아침 7시쯤 판단 → 밤 장 시작에 체결\n판단 ${at(S.t)} · ${md(E.asof)} 종가로`+(S.pt&&S.pt>(S.t||'')?`\n장 전 ${at(S.pt)} · Claude가 언제 살지 고름`:'')+(S.ft&&S.ft>(S.t||'')?`\n체결 ${at(S.ft)} · 장 시작 뒤`:''),[el('div',{class:'mm'},[claudeNow(S),kv,gph,el('div',{class:'row',cx:'vsjb'},[jb]),pane])])}
 // ===== 신호마다 누가 골랐나: 같은 그물(SEPA 신호)에서 모델 · Claude · 나의 선택과 그 뒤 결과. 오늘 신호는 내가 먼저 고르기 전엔 Claude 답을 가린다 =====
 const PKK='tt-pick',loadPick=()=>{try{return JSON.parse(localStorage.getItem(PKK)||'{}')}catch(e){return{}}},savePick=p=>{try{localStorage.setItem(PKK,JSON.stringify(p))}catch(e){}syncPush()};
 function sigBox(E,C,J,PX,redraw){const H=((PX&&PX.hits)||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.s<b.s?-1:1).slice(0,40);if(!H.length)return null;
