@@ -169,7 +169,8 @@ try:
 except Exception as e: print('hits fail', e)
 # 지도 장부(flows_track.json): 종목이 물길·갈래에 처음 보인 날과 그때 마지막 종가를 적어 둔다 — flows.json엔 종목별 올린 날이 없어서,
 # 나중에 '지도에 올린 날부터 어느 물길이 잘됐나'를 보려면 지금부터 적어야 한다. 장부를 시작한 날 이미 있던 종목은 seed=1 (그날 새로 올린 게 아님).
-# 지도에서 빠지면 out(빠진 날)·opx(그때 종가)를 적고 줄은 남긴다. 갈래 이름이 바뀌면 새 줄로 다시 시작한다
+# 한 물길 안에서는 종목마다 한 줄(같은 물길의 갈래만 바뀌면 새 줄이 아님 — br를 고치고 옛 갈래는 brs에 남김. 12/06 K뷰티 갈래가 둘로 나뉘며 5종목이 '새로 올린 것'으로 잘못 적혀 고침).
+# 물길에서 빠지면 out(빠진 날)·opx(그때 종가)를 적고 줄은 남긴다
 TRK = None
 try:
     import datetime as _d2
@@ -178,25 +179,27 @@ try:
     except Exception: TR = []; seed = True
     cur = {}
     for f in F['flows']:
-        inbr = set()
         for b in f['br']:
-            for c in b['cos']: cur[(c, f['id'], b['n'])] = (f, b); inbr.add(c)
-        for c in f.get('big', []):
-            if c not in inbr: cur[(c, f['id'], None)] = (f, None)
+            for c in b['cos']: cur.setdefault((c, f['id']), (f, b))
+        for c in f.get('big', []): cur.setdefault((c, f['id']), (f, None))
     def lastpx(sym):
         x = D.get(sym)
         return (round(float(x['Close'].iloc[-1]), 2), str(x.index[-1].date())) if x is not None and len(x) else None
-    opened = {(r['nm'], r['fid'], r.get('br')): r for r in TR if not r.get('out')}
+    opened = {(r['nm'], r['fid']): r for r in TR if not r.get('out')}
     for k, r in opened.items():
         if k not in cur:
             p = lastpx(r['s']); r['out'] = today
             if p: r['opx'], r['od'] = p
+        else:
+            inb = [b['n'] for b in cur[k][0]['br'] if k[0] in b['cos']]
+            if r.get('br') not in inb and (inb[0] if inb else None) != r.get('br'):   # 적힌 갈래에 더는 없음 → 지금 갈래로 고치고 옛 갈래를 남김
+                r.setdefault('brs', []).append([today, r.get('br')]); r['br'] = inb[0] if inb else None
     for k, (f, b) in cur.items():
         if k in opened: continue
         tk = TK.get(k[0]); p = lastpx(tk['s']) if tk else None
         if not p: continue   # 가격을 못 받은 종목은 받는 날 적는다
         b = b or {}
-        TR.append(dict(nm=k[0], s=tk['s'], m=tk['m'], fid=f['id'], fl=f['k'], br=k[2], at=today, d=p[1], px=p[0], fst=f.get('st'), fpw=f.get('pw'), ftr=f.get('tr'),
+        TR.append(dict(nm=k[0], s=tk['s'], m=tk['m'], fid=f['id'], fl=f['k'], br=b.get('n'), at=today, d=p[1], px=p[0], fst=f.get('st'), fpw=f.get('pw'), ftr=f.get('tr'),
                        bst=b.get('st'), bpw=b.get('pw'), btr=b.get('tr'), who=len((f.get('who') or []) + (b.get('who') or [])), **({'seed': 1} if seed else {})))
     json.dump(TR, open(TP, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('flows_track', len(TR), 'open', sum(not r.get('out') for r in TR))
