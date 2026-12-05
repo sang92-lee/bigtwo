@@ -1,7 +1,7 @@
 {
- "t": "2026-12-05T22:27:33+09:00",
- "n": 129,
- "new": 0,
+ "t": "2026-12-06T00:27:32+09:00",
+ "n": 132,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1894,6 +1894,48 @@
    "u": "https://www.tikr.com/blog/waymo-shareholders-may-get-to-sell-at-a-140-billion-valuation-heres-what-that-means-for-alphabet?ref=yahoofinance&tlnk=yf-261205-r3v26mwx&.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-05 22:20",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Cathie Wood of Ark Invest Is Selling Nvidia and Loading Up on Crypto Stocks. Here's What to Buy Right Now.",
+   "u": "https://www.fool.com/investing/2026/12/05/cathie-wood-of-ark-invest-is-selling-nvidia-and-loading-up-on-crypto-stocks-heres-what-to-buy-right-now/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-05 23:42",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "Micron Is Down 11% in a Month. Goldman Sachs Just Upgraded It to Buy With a $1,100 Target. Can MU Get Back to $800?",
+   "u": "https://247wallst.com/investing/2026/12/05/micron-is-down-11-in-a-month-goldman-sachs-just-upgraded-it-to-buy-with-a-1100-target-can-mu-get-back-to-800/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-06 00:26",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, 역대 최대 '빅딜' 임박…데이터센터 냉각업체 현금 인수 - 머니투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5QUzg3QlJJVlp5S1ItdHNWNmtSaUFDNDFtalZrMmFaVllJNk1qc1lvelY3OHdiSV90c1VWSGpDcGw2MmhZNjVnNFpDaVhXRmxxenRJOEZSMjBHTVlHRWZzclZONlhaOE9ZNktsbNIBckFVX3lxTE83bEJRR05vazJ4ZGMxX0I0YzY0amNjYnJxdnpuaXh5SUY5WWRzOWxRcGdSSW4xbUFQbE9pMTVaYkxqbWQzWkwtNzFiUkJFVnYySGpOVU1Fck5sMlJrSS1SY3MtYVd4c0ZwaElYZEViTjBVQQ?oc=5",
+   "src": "머니투데이",
+   "ma": true,
    "warn": false,
    "big": true
   }
