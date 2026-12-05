@@ -4882,5 +4882,232 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-06",
+  "id": "war",
+  "k": "에너지·해운",
+  "new": false,
+  "q": "전쟁으로 뛴 에너지·해운·화학 물길이 왜 말라 가나, 아직 남은 갈래는 있나",
+  "reason": "공부 뒤 큰 소식 1건: Valero Completes Previously Announced Acquisition of Lyondel",
+  "flowing": "mixed",
+  "flow_note": "6종목 중 50일선 위 1개(한 달 전 5개), 한 달 가운데 -4.8%로 지도 전체(+2.5%)보다 약해요. 에너지 ETF도 50일선 아래예요. 셰니어만 고점 -1.6%로 버텨요.",
+  "num": {
+   "n": 6,
+   "r1m": -4.8,
+   "r3m": 1.8,
+   "a50": 1,
+   "a200": 3,
+   "a50h": [
+    5,
+    1,
+    1
+   ],
+   "acc": 10,
+   "dis": 9,
+   "pw": 2,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "전쟁 웃돈이 빠지는 중: 공급 회복·내년 공급 과잉 걱정이 더 커요",
+    "for": [
+     "브렌트 12/1 94.79달러→12/4 92달러 아래, 12/3엔 미국 재고·공급 과잉 걱정에 -2.5% (CNBC 12/2·political.org 12/3)",
+     "11월 한 달 브렌트 약 -20%, 중동 공급이 전쟁 전 근처로 회복 (BigGo 2026-11월 말, 출처 하나라 약함)",
+     "ING는 2027년 공급 과잉 확대, Rystad는 2027년 최대 하루 500만 배럴 과잉 경고 (검색 요약, 12월 초)",
+     "XOM 한 달 -3.5%·50일선 아래, 에너지 ETF 50일선 아래·내림, 정유 23점·오일 서비스 26점"
+    ],
+    "against": [
+     "호르무즈 통행은 11월 중순에도 전쟁 전보다 약 65% 적음 (UKMTO, 2026-11-21 보도)",
+     "12/1 기뢰 공격 소식에 브렌트 하루 +4.8%, 위험이 아직 살아 있음 (CNBC 2026-12-02)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "LNG만 오래 감: 카타르 설비 복구가 2029년까지 걸려요",
+    "for": [
+     "카타르 장관: 부서진 LNG 생산설비 2개 2029년 중후반 복구, 불가항력 선언 계속 연장 (CNBC 인터뷰 보도 2026-12-05)",
+     "셰니어 올해 이익 전망 87.5~92.5억 달러로 3분기 연속 상향, 수출 188척 역대 최대 (SEC 8-K, 10월 말)",
+     "셰니어 석 달 +11.4%, 1년 고점 -1.6%, 업종 안 1등/10"
+    ],
+    "against": [
+     "셰니어 3분기 조정 주당이익 3.62달러, 예상 4.20달러에 못 미침 (Zacks)",
+     "한국가스공사는 50일·200일선 모두 아래, 사는 쪽은 손해"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "화학은 전쟁 덕이 아니라 원가 부담·수요 부진 쪽이에요",
+    "for": [
+     "라이온델바젤 3분기 주당이익 2.54달러(예상 2.73달러), 유럽 공장 4분기 60%만 가동 예정 (회사 발표 2026-10-30)",
+     "주요 화학 업종 42점·87위, 다우·라이온델바젤 모두 200일선 아래"
+    ],
+    "against": [
+     "다우 3분기 주당이익 0.71달러로 예상보다 0.07달러 높음 (Seeking Alpha 요약, 확인 한 곳)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "호르무즈 차질은 남았지만 공급 회복과 2027년 과잉 걱정으로 유가 웃돈이 빠지고 있어요. 유가·운임·화학 쪽은 힘이 빠졌고, 카타르 설비 복구가 2029년까지 걸리는 LNG만 이익 전망이 오르며 버텨요.",
+  "why": "호르무즈 통행은 아직 전쟁 전보다 약 65% 적지만, 중동 공급 회복과 2027년 공급 과잉 전망으로 브렌트유가 11월 크게 빠졌어요(12/4 92달러 아래). 유조선·화학은 힘이 빠졌고, 카타르 LNG 설비 복구가 2029년까지 걸려 셰니어처럼 LNG를 수출하는 곳만 이익 전망이 오르고 있어요.",
+  "wrong": "호르무즈 공격이 커져 브렌트가 다시 100달러를 넘고 엑슨모빌·인터내셔널 시웨이즈가 50일선을 되찾으면, 웃돈이 빠진다는 판단이 틀린 거예요. 셰니어가 50일선을 깨면 LNG 갈래도 약해진 거예요.",
+  "next": "OPEC+ 내년 생산 결정, 브렌트 90달러 지지, UKMTO 주간 통행 수(11월 263척), VLCC 하루 운임 17.5만 달러, 셰니어 4분기 실적(2027년 2월)",
+  "chain": [
+   {
+    "n": "LNG",
+    "sub": "카타르 공백",
+    "note": "카타르 생산능력 17%가 2029년까지 멈춰 있어요. 그 빈자리를 장기 계약을 가진 미국 LNG 수출업체가 메우고, 셰니어는 전망을 세 번 올렸어요.",
+    "cos": [
+     "셰니어 LNG"
+    ],
+    "why": [
+     {
+      "nm": "셰니어 LNG",
+      "why": "올해 이익 전망 87.5~92.5억 달러로 상향, 3분기 188척 역대 최대, 배당 12%↑, 1년 고점 -1.6%"
+     }
+    ]
+   },
+   {
+    "n": "유조선",
+    "sub": "운임 식는 중",
+    "note": "길이 막혀 운임이 뛰었지만 11월부터 꺾였어요. 신규 발주도 수십 년 만에 가장 많아 공급이 풀리면 빠르게 식을 수 있어요.",
+    "cos": [
+     "인터내셔널 시웨이즈 INSW"
+    ],
+    "why": [
+     {
+      "nm": "인터내셔널 시웨이즈 INSW",
+      "why": "한 달 +6.5%지만 50일선 아래·고점 -16.2%, 대형 유조선 운임 하루 17.5만 달러로 내림세(Fearnleys 12/2)"
+     }
+    ]
+   },
+   {
+    "n": "화학",
+    "sub": "피해 쪽",
+    "note": "원료값이 오르고 유럽 수요가 약해 돈을 버는 자리가 아니에요. 라이온델바젤은 정유공장을 팔고 유럽 설비를 줄이는 중이에요.",
+    "cos": [
+     "다우 DOW",
+     "라이온델바젤 LYB"
+    ],
+    "why": [
+     {
+      "nm": "다우 DOW",
+      "why": "3분기 주당이익 0.71달러로 예상 소폭 상회, 그러나 고점 -28.8%·200일선 아래"
+     },
+     {
+      "nm": "라이온델바젤 LYB",
+      "why": "3분기 주당이익 2.54달러로 예상 하회, 유럽 공장 60% 가동, 석 달 -11.8%"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "메르(11/09) 카타르 LNG 기지 피격: 피격은 3월 18~19일로 확인, 11월 새 피격은 확인 못 함. '호르무즈 정상화 안 됨'은 맞음(UKMTO 11월 중순 65% 적음)",
+   "양파농장(11/17) 2027년 에너지 위기: 반대 전망이 많음. ING·Rystad는 2027년 공급 과잉을 전망하고, 해양 시추 사이클은 확인 못 함(오일 서비스 업종 26점)",
+   "양파농장(12/01) 주식 대부분 에너지로 바꿈: 개인 포지션이라 확인 못 함",
+   "새 소식 발레로 인수 완료(12/04): 10/30 계약(3억 2,050만 달러)과 연말 마무리 예정은 맞음, 완료 자체는 제목 하나뿐이라 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "Oil extends rally as mounting attacks on Gulf shipping raise supply concerns",
+    "u": "https://www.cnbc.com/2026/12/02/oil-price-shipping-hormuz-wti-brent.html",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "Oil Edges Higher After Sharp Drop as Hormuz Tanker Attacks Collide With Supply-Glut Fears",
+    "u": "https://political.org/2026/12/03/oil-edges-higher-after-sharp-drop-as-hormuz-tanker-attacks-collide-with-supply-glut-fears/",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Oil Falls as Hormuz Attack Claims Stir Doubts",
+    "u": "https://wisevoter.com/world/2026/12/04/oil-falls-hormuz-attack-claims",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "Oil Set for First Monthly Drop Since June, Plunging 20% on Supply Recovery",
+    "u": "https://finance.biggo.com/news/a1e570b4-3beb-4ebb-aacb-2554c66671f6",
+    "d": "2026-11-30"
+   },
+   {
+    "t": "Strait of Hormuz shipping 65% below pre-war levels in mid-November, UKMTO says",
+    "u": "https://www.iranintl.com/en/202611215184",
+    "d": "2026-11-21"
+   },
+   {
+    "t": "Iran attack wipes out 17% of Qatar's LNG capacity",
+    "u": "https://www.cnbc.com/2026/03/19/iran-attack-qatar-lng-capacity.html",
+    "d": "2026-03-19"
+   },
+   {
+    "t": "Hormuz disruption costs Qatar 'billions of dollars': Energy minister",
+    "u": "https://whistlebuzz.com/world/2026/12/05/hormuz-disruption-costs-qatar-billions-of-dollars-energy-minister/",
+    "d": "2026-12-05"
+   },
+   {
+    "t": "Cheniere 3분기 2026 실적 (SEC 8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000003570/000000357026000040/cei20263rdqtrerex991.htm",
+    "d": "2026-10-30"
+   },
+   {
+    "t": "LyondellBasell reports third quarter 2026 earnings",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001489393/000148939326000067/a2026q3ex991_pressrelease.htm",
+    "d": "2026-10-30"
+   },
+   {
+    "t": "Dow reports third quarter 2026 results",
+    "u": "https://seekingalpha.com/pr/20695747",
+    "d": "2026-10-23"
+   }
+  ],
+  "px": {
+   "XOM": 162.3,
+   "LNG": 324.61,
+   "INSW": 105.8,
+   "036460.KS": 35250.0,
+   "DOW": 29.44,
+   "LYB": 55.38
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "화학",
+    "d": "2026-10-30",
+    "t": "라이온델바젤 3분기 이익이 예상에 못 미치고 유럽 설비를 닫음",
+    "hit": "주당이익 2.54달러(예상 2.73달러), 유럽 공장 4분기 가동률 60% 예정, 유럽 합작 설비 폐쇄 비용 주당 0.22달러",
+    "who": [
+     {
+      "n": "LyondellBasell 실적 발표",
+      "d": "2026-10-30",
+      "t": "라이온델바젤 3분기 이익이 예상에 못 미치고 유럽 설비를 닫음",
+      "u": "https://www.sec.gov/Archives/edgar/data/0001489393/000148939326000067/a2026q3ex991_pressrelease.htm"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "LNG",
+    "d": "2026-12-05",
+    "t": "카타르 에너지 장관: 부서진 LNG 생산설비 2개는 2029년 중후반에야 복구, LNG 불가항력 선언은 호르무즈 통행에 따라 계속 연장해요",
+    "s": "whistlebuzz(CNBC 인터뷰",
+    "u": "https://whistlebuzz.com/world/2026/12/05/hormuz-disruption-costs-qatar-billions-of-dollars-energy-minister/"
+   },
+   {
+    "b": "유조선",
+    "d": "2026-12-02",
+    "t": "대형 유조선(VLCC) 운임 하루 17.5만 달러로 한 주에 5천 달러 내림, 중동에서 30일 안에 쓸 수 있는 배 45척이에요",
+    "s": "Fearnleys Weekly Rep",
+    "u": "https://fearnpulse.com/"
+   },
+   {
+    "b": "",
+    "d": "2026-10-30",
+    "t": "발레로가 라이온델바젤의 멈춘 휴스턴 정유공장을 3억 2,050만 달러에 사서, 2027년 말까지 하루 16.5만 배럴을 다시 돌릴 계획이에요",
+    "s": "Oil & Gas Journal",
+    "u": "https://www.ogj.com/general-interest/companies/news/55415528/valero-to-acquire-former-lyondellbasell-houston-oil-refinery-restart-165000-b-d-by-end-2027"
+   }
+  ],
+  "applied": true
  }
 ]
