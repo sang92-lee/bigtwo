@@ -1,8 +1,8 @@
 {
- "t": "2026-12-05T18:27:34+09:00",
- "n": 127,
+ "t": "2026-12-05T20:27:38+09:00",
+ "n": 128,
  "new": 1,
- "fails": 0,
+ "fails": 9,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -85,7 +85,9 @@
   "CHKP": "Check",
   "FFIV": "F5",
   "EXLS": "ExlService",
-  "MOD": "Modexus"
+  "MOD": "Modexus",
+  "LLYVA": "Liberty",
+  "DIS": "Walt"
  },
  "items": [
   {
@@ -1837,6 +1839,20 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-05 10:33",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Tesla Stayed Quiet on SpaceX at Its Annual Meeting. Reports Say a Merger Could Come by Christmas",
+   "u": "https://www.tikr.com/blog/tesla-stayed-quiet-on-spacex-at-its-annual-meeting-reports-say-a-merger-could-come-by-christmas?ref=yahoofinance&tlnk=yf-261205-8qvvfmx8&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-05 14:00",
