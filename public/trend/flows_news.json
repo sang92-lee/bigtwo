@@ -1,7 +1,7 @@
 {
- "t": "2026-12-06T20:27:28+09:00",
- "n": 157,
- "new": 0,
+ "t": "2026-12-06T21:20:54+09:00",
+ "n": 158,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1187,14 +1187,14 @@
    "big": false
   },
   {
-   "d": "2026-12-04 08:28",
+   "d": "2026-12-04 08:15",
    "s": "010120.KS",
    "nm": "LS ELECTRIC",
    "f": "dc",
    "fk": "데이터센터",
    "b": "전력",
    "t": "[Hot 종목 체크] LS일렉트릭, 美 AIDC 단납기 배전 수주로 내년 실적 고성장할까 - 데일리인베스트",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE41R3FRcVF2UWJ2TFlpYXFDRXZGTXBJcGZ5UWM5NFJDTnN1TTBVNzF4MlpER29vVTNjNVFWRXh3a0dBcGZVM2dLT09kWFNYdWNZWEZZQXg1Sm9yRk4zWXBZWVc3Q0xXSUVueURLOS1KY9IBb0FVX3lxTE41R3FRcVF2UWJ2TFlpYXFDRXZGTXBJcGZ5UWM5NFJDTnN1TTBVNzF4MlpER29vVTNjNVFWRXh3a0dBcGZVM2dLT09kWFNYdWNZWEZZQXg1Sm9yRk4zWXBZWVc3Q0xXSUVueURLOS1KYw?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5PU1NXMl94UV9mclZ6T1o5V3pubGUxMHlqX0JpMGxYWEl4UW5sUkpfd2htbkpZSmdFaURjb3RCNmE4Z3dXWWpoS0ExQ2tYT3VwTFNaLVhCWDJEUzdCeEg3SW5ZQ1Q4WGRVVnpB0gFvQVVfeXFMTjVHcVFxUXZRYnZMWWlhcUNFdkZNcElwZnlRYzk0UkNOc3VNMFU3MXgyWkRHb29VM2M1UVZFeHdrR0FwZlUzZ0tPT2RYU1h1Y1lYRllBeDVKb3JGTjNZcFlZVzdDTFdJRW55REs5LUpj?oc=5",
    "src": "데일리인베스트",
    "ma": false,
    "warn": false,
@@ -2148,6 +2148,20 @@
    "t": "구자균 10년 공략…LS일렉트릭, 북미 데이터센터서 잇따른 수주 - 부산일보",
    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBaWU1ObFN2VkpNSU8tck9uVG55RGNqYUpQUENXM2o1NTYweDk1V1FoY0lKWGNCZXBKOEZRYXpNYW5iWHg4aHZqWHgxZnQ1MzlMMkEzOXAtOFpGNlhmb056NlQ5Wnd0S2NwSmdLVkhpMXBobFFr?oc=5",
    "src": "부산일보",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-06 12:23",
+   "s": "009540.KS",
+   "nm": "HD한국조선해양",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "HD한국조선해양, LNG선 1척 수주…367 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1hekxveHdDUnhIeEZ2SVRWa1c5bEdKY3dUaDA1aXNHUGk1V1lhd1JFc2hmbE5iWWZvZ21YaFhqQV9sS3dLb215U1hPRUpZdnB4cW9vWjEtSm1NWF9iRnFBR0xXU1gzeGIy?oc=5",
+   "src": "이투데이",
    "ma": false,
    "warn": false,
    "big": false

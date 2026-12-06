@@ -6209,5 +6209,165 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-06",
+  "id": "g-package-goods-cosmetics",
+  "k": "생활용품",
+  "new": true,
+  "q": "생활용품·화장품에 돈이 몰리는 건 새 산업 이야기일까, 기술주에서 빠진 돈의 피난일까?",
+  "reason": "지도에 없는 후보 · 업종 그룹 16위(79점)인데 지도 밖 추천 종목 4개",
+  "flowing": "mixed",
+  "flow_note": "필수소비재 ETF가 석 달 +10.2%로 1위, 50·200일선 위예요. 업종 16위(79점)에 추천 4종목. 그런데 이 업종의 50일선·거래량 숫자는 없고 4종목 이야기가 제각각이에요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "기술·인공지능 주식에서 빠진 돈이 필수소비재로 피난 왔어요",
+    "for": [
+     "필수소비재 ETF 석 달 +10.2% vs 기술 -14%·반도체 -22.3% (아래 숫자, 2026-12-04)",
+     "10월 필수소비재 +10.9%, 기술 -8.3%로 2001년 뒤 가장 큰 차이 (Zacks 등, 2026-11-30)",
+     "골드만삭스: 헤지펀드 주식 비중 몇 년 사이 최저, 방어주로 이동 (US News, 2026-11-23)"
+    ],
+    "against": [
+     "P&G 이익 증가율 -5·6·-15·1%로 이익이 늘지 않아요 (추천 목록 숫자)",
+     "11월 12일까지 한 주는 필수소비재에서 돈이 크게 빠졌어요 (골드만삭스 자료, 2차 보도)",
+     "기술주가 반등하면 필수소비재가 고점에서 밀리는 모습이 보도됐어요 (MarketBeat, 2026-11월)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "회사마다 실적이 따로 좋아졌어요(e.l.f.·스테판)",
+    "for": [
+     "e.l.f. 2분기 매출 +51%, 인수 효과 뺀 성장 +35%, 연간 전망 올림 (CNBC, 2026-11-04)",
+     "스테판 3분기 세제 원료 매출 +15%, 조정 주당이익 0.94달러로 거의 두 배 (회사 발표, 2026-10-28)"
+    ],
+    "against": [
+     "e.l.f.는 하반기 성장이 7~10%로 느려진다고 했어요 (CNBC, 2026-11-04)",
+     "에지웰은 매출이 네 분기 연속 -9~-12%예요. 업종 전체 이야기가 아니에요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "미국 소비자의 뷰티 소비가 다시 살아나요",
+    "for": [
+     "얼타 뷰티 3분기 매출 +7.8%, 같은 매장 매출 +5.8%, 주당이익 +14.8% (공시, 2026-12-03)"
+    ],
+    "against": [
+     "에스티로더·코티의 11월 흐름은 확인 못 함. 한국 화장품 11월 수출도 확인 못 함"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "기술주에서 빠진 돈이 필수소비재로 피난 왔다는 설명이 가장 그럴듯해요. 다만 대표 P&G의 이익이 늘지 않고 종목마다 이유가 달라 새 산업 이야기는 아니에요. 지금 지도의 '소비재' 물길에 '방어 피난처' 갈래로 붙는 후보예요.",
+  "why": "",
+  "wrong": "기술·반도체 ETF가 반등하고 필수소비재 ETF가 50일선 아래로 내려가요. 또는 e.l.f.·스테판의 다음 분기 매출 증가율이 한 자릿수로 꺾여요.",
+  "next": "필수소비재·기술 ETF 상대 강도(12월 중순). P&G 2분기 실적(2027-01 하순) 유기 매출 +1~3% 안인지. e.l.f. 3분기(2027-02 초) 성장 10% 넘는지.",
+  "chain": [],
+  "chk": [
+   "지도에 적힌 근거가 없어서 확인할 것이 없어요"
+  ],
+  "src": [
+   {
+    "t": "Consumer Staples ETFs Back in Favor Amid Growing Market Uncertainty",
+    "u": "https://www.zacks.com/stock/news/3034339/consumer-staples-etfs-back-in-favor-amid-growing-market-uncertainty",
+    "d": "2026-11-24"
+   },
+   {
+    "t": "Is AI Frenzy Pushing Investors Toward Consumer Staples?",
+    "u": "https://www.zacks.com/stock/news/3037304/is-ai-frenzy-pushing-investors-toward-consumer-staples-see-via-etf-lens",
+    "d": "2026-11-30"
+   },
+   {
+    "t": "Hedge Funds Post Worst Week Since April 2025, Sparks Defensive Shift",
+    "u": "https://money.usnews.com/investing/news/articles/2026-11-23/hedge-funds-post-worst-week-since-april-2025-sparks-defensive-shift",
+    "d": "2026-11-23"
+   },
+   {
+    "t": "E.l.f. Beauty posts 51% sales increase, raises full-year guidance",
+    "u": "https://www.cnbc.com/2026/11/04/elf-beauty-elf-q2-2027-earnings.html",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "P&G Announces Fiscal Year 2027 First Quarter Results",
+    "u": "https://www.pginvestor.com/news/news-details/2026/PG-Announces-Fiscal-Year-2027-First-Quarter-Results/default.aspx",
+    "d": "2026-10-22"
+   },
+   {
+    "t": "Stepan Reports Third Quarter 2026 Results",
+    "u": "https://finviz.com/news/409801/stepan-reports-third-quarter-2026-results",
+    "d": "2026-10-28"
+   },
+   {
+    "t": "Ulta Beauty Q3 FY2026 8-K",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001403568/000110465926134325/ulta-ex99d1.htm",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Tech Stocks Took a Beating in November—These 3 Consumer Staples Stocks Thrived",
+    "u": "https://www.marketbeat.com/articles/tech-stocks-took-a-beating-in-novemberthese-3-consumer-staples-stocks-thrived/",
+    "d": "2026-12-01"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-10-22",
+    "t": "P&G가 앞으로 몇 분기 원가 부담이 커진다고 경고했어요",
+    "hit": "P&G 핵심 주당이익 2.00달러로 +1%뿐. 유기 매출 전망 +1~3%로 그대로",
+    "who": [
+     {
+      "n": "P&G 회계연도 2027년 1분기 실",
+      "d": "2026-10-22",
+      "t": "P&G가 앞으로 몇 분기 원가 부담이 커진다고 경고했어요",
+      "u": "https://www.pginvestor.com/news/news-details/2026/PG-Announces-Fiscal-Year-2027-First-Quarter-Results/default.aspx"
+     }
+    ]
+   },
+   {
+    "b": "",
+    "d": "2026-11-04",
+    "t": "e.l.f. 하반기 매출 성장이 7~10%로 느려진다는 전망",
+    "hit": "2분기 +51%에서 하반기 7~10%로. 4분기는 그 범위보다 낮게 봐요",
+    "who": [
+     {
+      "n": "CNBC",
+      "d": "2026-11-04",
+      "t": "e.l.f. 하반기 매출 성장이 7~10%로 느려진다는 전망",
+      "u": "https://www.cnbc.com/2026/11/04/elf-beauty-elf-q2-2027-earnings.html"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-11-04",
+    "t": "e.l.f. 해외 매출이 2분기에 +165%. 로드는 세포라 유럽 역대 가장 큰 출시였어요",
+    "s": "CNBC·Cosmetics Busin",
+    "u": "https://www.cnbc.com/2026/11/04/elf-beauty-elf-q2-2027-earnings.html"
+   },
+   {
+    "b": "",
+    "d": "2026-10-28",
+    "t": "스테판 세제 원료 매출 +15%, 영업이익 +75%. 회사 전체 판매량 +7%, 비용 절감 분기 약 2,300만 달러",
+    "s": "Stepan 3분기 실적",
+    "u": "https://finviz.com/news/409801/stepan-reports-third-quarter-2026-results"
+   },
+   {
+    "b": "",
+    "d": "2026-12-03",
+    "t": "얼타 뷰티 3분기 같은 매장 매출 +5.8%, 연간 전망 올림. 미국 뷰티 소비는 아직 버티고 있어요",
+    "s": "Ulta 8-K 공시",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001403568/000110465926134325/ulta-ex99d1.htm"
+   }
+  ],
+  "applied": false
  }
 ]
