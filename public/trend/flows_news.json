@@ -1,7 +1,7 @@
 {
- "t": "2026-12-06T14:27:24+09:00",
- "n": 143,
- "new": 3,
+ "t": "2026-12-06T16:27:27+09:00",
+ "n": 150,
+ "new": 8,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1257,6 +1257,20 @@
    "big": true
   },
   {
+   "d": "2026-12-04 10:07",
+   "s": "281820.KS",
+   "nm": "케이씨텍",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "HBM 증설 기대에 반도체 밸류체인 들썩…케이씨텍·펨트론에 매수 봇물 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16N3owaFA5RW9TX20yRUZmSW5fMU5rTWNPNDF1ZUZVb001QUxLeHQ1UWRndjd4dFpRSmZvVUcycG43ZWZvSHRWbjg4WUFtdERoMDZZY1NDWFZRNnJKeTFiMy1jTHFjMkh5dUdYQkw5ZVlfbi04Mndr0gF3QVVfeXFMTXo3ejBoUDlFb1NfbTJFRmZJbl8xTmtNY080MXVlRlVvTTVBTEt4dDVRZGd2N3h0WlFKZm9VRzJwbjdlZm9IdFZuODhZQW10RGgwNlljU0NYVlE2ckp5MWIzLWNMcWMySHl1R1hCTDllWV9uLTgyd2s?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-04 10:25",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -1901,6 +1915,20 @@
    "big": true
   },
   {
+   "d": "2026-12-05 20:54",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "대한항공, 기내식 재인수…돌아온 7100억 차입 부담 - 토요경제",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA1TlpDQ09zT0llUmk3VlY1RUFoeFJQdk9IUGsxY2VYVHBHNHVaM1ltVnhqSU9GdVpVVzlzcENNVHlhREJoNGtPZ1RKSXdoQUhvRndPSURhU29idGY5dDZEN9IBb0FVX3lxTE5seWRVa1lqTExVdzFORGVybXl0Y1RDVktGUElpUzVDbHZTODZvNkc2eFZ3NVB6WnRzMUo1UFV1SmoxY2lsVW9DUkhZRk04M2tRb3VoOW1WZWo2TnZlU1Z4NE5yN09uWlJpc3J6RmthMA?oc=5",
+   "src": "토요경제",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-05 22:20",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -1925,6 +1953,20 @@
    "u": "https://247wallst.com/investing/2026/12/05/micron-is-down-11-in-a-month-goldman-sachs-just-upgraded-it-to-buy-with-a-1100-target-can-mu-get-back-to-800/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-06 07:10",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "[비즈 인사이트] 삼성전자, 美 냉각업체 모덱서스 인수 임박…구체적 인수가격은 확인되지 않아 - https://www.moneystorm.kr/",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4zc3F5cS1KbHZ1R0hyYUg0dnRDRG43alVBSE1LM3kxRmhZQVFEUHNxMjFFNlpPdERUZGhITWFKR0tGa2Q2empNUUlNdjRmcnkxYkU4Wk1KWTN0TUc2N0JXVlVtYzBGMFpIR0E?oc=5",
+   "src": "https://www.moneystorm.kr/",
+   "ma": true,
    "warn": false,
    "big": false
   },
@@ -2013,20 +2055,6 @@
    "big": false
   },
   {
-   "d": "2026-12-06 09:40",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 美 냉각 기업 모덱서스 인수 막바지···\"하만 이후 최대 규모 예상\" - 서울파이낸스",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1EUHRUaURIS3lGeUs3c1d2Y2tvQVZXQUg1QXFQeHczOEZGOUhnX0ZabmFjM2tQaUNFLWUySThLWVptY0NtT3lmVjk5cE8yeElSc29nWFFpaGFIc0lJWUNQWDJUU0pyaUttRFE?oc=5",
-   "src": "서울파이낸스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-06 10:25",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -2092,6 +2120,76 @@
    "t": "구자균 10년 공략…LS일렉트릭, 북미 데이터센터서 잇따른 수주 - 부산일보",
    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBaWU1ObFN2VkpNSU8tck9uVG55RGNqYUpQUENXM2o1NTYweDk1V1FoY0lKWGNCZXBKOEZRYXpNYW5iWHg4aHZqWHgxZnQ1MzlMMkEzOXAtOFpGNlhmb056NlQ5Wnd0S2NwSmdLVkhpMXBobFFr?oc=5",
    "src": "부산일보",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-06 13:30",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Will SpaceX Buy Tesla? Gary Black Sees a Year-End Deal, Warns SpaceX Stock Could Fall Up to 20%",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/spacex-buy-tesla-gary-black-043006436.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-06 14:27",
+   "s": "207940.KS",
+   "nm": "삼성바이오로직스",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "삼성바이오로직스, 알테오젠 ‘아이럭스비’ 원료의약품 생산 수주 - 메디컬투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0zekQ3LTVTZ05kVFp1VlY0T2J2c2FfZWx4QWlPanEwc2dmbTB0dDUyU3RtY1pRSlg3QWFTU09mS3FpOFdXS2F5bWhfTkpMZ0hzQVU3Q010SUNjQnlJeXNDZU9iWlRaNy1JSVJyeQ?oc=5",
+   "src": "메디컬투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-06 15:07",
+   "s": "RBRK",
+   "nm": "루브릭 RBRK",
+   "f": "sec",
+   "fk": "보안",
+   "b": "데이터 복구",
+   "t": "Rubrik (RBRK) Could Be 16% Overvalued As Guidance And Earnings Lift Sentiment",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/rubrik-rbrk-could-16-overvalued-060731612.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-06 15:09",
+   "s": "PANW",
+   "nm": "팔로알토 PANW",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "What Could The NSA Quantum Warning Mean For Palo Alto Networks (PANW)?",
+   "u": "https://finance.yahoo.com/technology/ai/articles/could-nsa-quantum-warning-mean-060924021.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-06 16:06",
+   "s": "RBRK",
+   "nm": "루브릭 RBRK",
+   "f": "sec",
+   "fk": "보안",
+   "b": "데이터 복구",
+   "t": "Should Raised Revenue Outlook Require Action From Rubrik (RBRK) Investors?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/raised-revenue-outlook-require-action-070615879.html?.tsrc=rss",
+   "src": "Yahoo",
    "ma": false,
    "warn": false,
    "big": false

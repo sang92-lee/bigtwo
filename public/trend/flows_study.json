@@ -5667,5 +5667,245 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-06",
+  "id": "sec",
+  "k": "보안",
+  "new": false,
+  "q": "보안주가 조정장에서도 홀로 강한 이유가 'AI가 지킬 곳을 늘렸다'로 여전히 설명되나, 암호 경고는 실적인가 계기인가",
+  "reason": "공부 뒤 큰 소식 1건: What Could The NSA Quantum Warning Mean For Palo Alto Networ",
+  "flowing": "yes",
+  "flow_note": "보안 14종목 모두 50·200일선 위(한 달 전 50일선 위 7개)이고 한 달 가운데 값 +33.2%예요. 지도 전체 +2.8%, 소프트웨어 ETF 50일선 아래와 대비돼요. 장비 업종 그룹 2위예요.",
+  "num": {
+   "n": 14,
+   "r1m": 33.2,
+   "r3m": 35.8,
+   "a50": 14,
+   "a200": 14,
+   "a50h": [
+    7,
+    8,
+    14
+   ],
+   "acc": 86,
+   "dis": 47,
+   "pw": 5,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "AI 공격·AI 에이전트로 지킬 곳이 늘어 반복 매출이 빨라졌다",
+    "for": [
+     "크라우드스트라이크 새 연간 반복 매출 4.19억 달러 +58%, 연간 목표 +45%로 올림 (FourWeekMBA·회사 발표, 2026-11-23)",
+     "센티넬원 3분기 매출 +22%, 3분기 기준 새 반복 매출 최대 5,800만 달러, 연간 전망 올림 (StockAnalysis, 2026-12-03)",
+     "팔로알토 AI 보안 연간 반복 매출 약 1.7억 달러, 석 달 새 +45% (247 Wall St., 2026-11-18)"
+    ],
+    "against": [
+     "팔로알토 +66%는 사이버아크·크로노스피어 인수분 포함이고, 인수분 뺀 성장률은 안 밝혔어요 (회사 8-K, 2026-11-18)",
+     "옥타 매출은 +12%에 그쳤고 4분기 이익 가이던스가 예상보다 낮았어요 (2026-12-01)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "12월 초 새 암호로 바꾸라는 경고가 교체 수요 기대를 키웠다",
+    "for": [
+     "국가안보국과 아마존·애플·구글·마이크로소프트 등 8곳이 '새 암호로 서둘러' 공동 경고 (CNBC·Al Jazeera, 2026-12-03)",
+     "영국 국가사이버보안센터도 동의하고 2031년까지 바꾸라고 함 (Al Jazeera, 2026-12-03)"
+    ],
+    "against": [
+     "국가안보국은 '지금 당장 널리 퍼진 위협은 아니다'라고 했어요 (Al Jazeera, 2026-12-03)",
+     "암호 교체 매출은 아직 어느 회사 실적에도 따로 안 보여요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "한국은 은행 해킹과 2027년 공시 확대로 보안 예산이 는다",
+    "for": [
+     "10월 초 5대 은행이 모두 공격받았고 3곳에서 고객정보 유출, AI 도구 흔적 (다음·SBS Biz, 2026-10)",
+     "2027-01-01부터 정보보호 공시 대상이 666곳에서 상장사 전체 2,673곳으로 넓어져요 (법률신문)"
+    ],
+    "against": [
+     "공시는 투자액을 공개하라는 의무이지 투자하라는 의무가 아니에요",
+     "한국 보안주 실적 숫자는 확인 못 했고, 석 달 +140~220%로 이미 크게 올랐어요"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 확실히 와요. 바탕은 AI로 지킬 곳이 늘어 크라우드스트라이크·센티넬원의 새 반복 매출이 기록을 낸 거예요. 12-03 암호 경고는 실적보다는 주가를 움직인 계기예요. 팔로알토 +66%에는 인수분이 섞여 있다는 점을 알고 봐야 해요.",
+  "why": "AI가 해킹을 돕고 회사 안에서 에이전트로 일하니 지킬 곳이 늘었어요. 크라우드스트라이크 새 반복 매출 +58%, 센티넬원도 3분기 최대치예요. 12-03 국가안보국·빅테크 8곳의 새 암호 경고가 불을 붙였어요. 한국은 10월 은행 해킹과 2027년 1월 공시 확대가 겹쳤어요.",
+  "wrong": "2~3월 실적에서 새 반복 매출 증가가 꺾이거나, 암호 경고로 오른 옥타·클라우드플레어가 50일선 아래로 내려가면 약해져요. 한국은 공시 시행 뒤에도 수주 숫자가 없으면요.",
+  "next": "2027-01-26 컴볼트 구독 반복 매출 12.05~12.15억 달러, 2월 팔로알토 차세대 보안 반복 매출 102.0~102.2억 달러, 3월 크라우드스트라이크 반복 매출 67.1억 달러",
+  "chain": [
+   {
+    "n": "위협 탐지",
+    "sub": "AI 공격 막",
+    "note": "AI 공격은 빠르고 많아서 AI로 막는 탐지 플랫폼이 병목이에요. 반복 매출이 실제로 빨라진 곳이 돈을 벌어요.",
+    "cos": [
+     "크라우드스트라이크 CRWD",
+     "팔로알토 PANW",
+     "안랩",
+     "지니언스"
+    ],
+    "why": [
+     {
+      "nm": "크라우드스트라이크 CRWD",
+      "why": "새 반복 매출 4.19억 달러 +58%, 매출 +28%, 연간 목표 +45%로 올림"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "차세대 보안 반복 매출 97.3억 달러 +66%(인수분 포함), AI 보안 1.7억 달러"
+     },
+     {
+      "nm": "안랩",
+      "why": "은행 해킹 뒤 국내 대표 백신·관제 업체예요. 석 달 +186%로 이미 크게 올랐고 실적은 확인 못 함"
+     },
+     {
+      "nm": "지니언스",
+      "why": "단말 탐지·네트워크 접근 통제 업체예요. 석 달 +221%로 이미 크게 올랐고 실적은 확인 못 함"
+     }
+    ]
+   },
+   {
+    "n": "신원·권한",
+    "sub": "에이전트 신원",
+    "note": "AI 에이전트마다 신원과 권한을 줘야 해서 로그인·권한 관리가 새 관문이에요.",
+    "cos": [
+     "옥타 OKTA",
+     "라온시큐어"
+    ],
+    "why": [
+     {
+      "nm": "옥타 OKTA",
+      "why": "3분기 매출 8.34억 달러 +12%, 연간 전망 올림. 4분기 이익 가이던스는 낮음"
+     },
+     {
+      "nm": "라온시큐어",
+      "why": "국내 인증·신원 업체예요. 석 달 +141%로 이미 크게 올랐고 실적은 확인 못 함"
+     }
+    ]
+   },
+   {
+    "n": "암호 바꾸기",
+    "sub": "새 암호 교체",
+    "note": "2031년까지 통신 암호를 바꿔야 해서 연결 길목을 쥔 곳이 먼저 수혜를 봐요. 다만 매출은 아직 안 보여요.",
+    "cos": [
+     "클라우드플레어 NET",
+     "팔로알토 PANW"
+    ],
+    "why": [
+     {
+      "nm": "클라우드플레어 NET",
+      "why": "빅테크 8곳 공동 경고에 참여했어요. 매출 증가율이 +34%에서 +39%로 빨라짐"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "방화벽·접속 장비 교체 길목이에요. 연간 매출 전망 145.2~145.7억 달러"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "크라우드스트라이크 새 반복 매출 +58%: 맞음 (4.19억 달러, 2026-11-23 발표)",
+   "팔로알토 차세대 보안 반복 매출 +66%: 맞음. 단 사이버아크·크로노스피어 인수분이 들어 있고, 인수분 뺀 성장률은 안 밝힘",
+   "12-02 국가안보국·빅테크 8곳 경고: 내용은 맞음. 확인한 기사 날짜는 12-03이고, '당장 널리 퍼진 위협은 아님'이라는 단서도 있어요",
+   "옥타 장 마감 후 -7%: 대체로 맞음. 확인한 숫자는 약 -8%, 4분기 주당순이익 가이던스 0.97~0.99달러 (예상 1.03달러)",
+   "한국 은행 해킹·2027년 1월 공시 확대: 맞음. 해킹은 10월 초 5대 은행, 공시 대상은 666곳에서 2,673곳으로"
+  ],
+  "src": [
+   {
+    "t": "'Do not ignore this': Tech giants urge post-quantum encryption after NSA cybersecurity war",
+    "u": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Tech giants urge shift to post-quantum encryption after US gov't warning",
+    "u": "https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "CrowdStrike Adds a Record $419M of ARR, Up 58%, Buys Zscaler",
+    "u": "https://fourweekmba.com/ai-crowdstrike-adds-a-record-419m-of-arr-up-58-buys-zscaler/",
+    "d": "2026-11-23"
+   },
+   {
+    "t": "Palo Alto Networks Fiscal First Quarter 2027 Results (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex991q127earningsrelease.htm",
+    "d": "2026-11-18"
+   },
+   {
+    "t": "Palo Alto Networks Posts Record Q1 and a Rare NGS ARR Beat",
+    "u": "https://247wallst.com/cards/arora-is-pointing-at-next-gen-security-arr-the-metric-that-panw-quote-01m7r7t18crdmhbrp5cf6kwxkg",
+    "d": "2026-11-18"
+   },
+   {
+    "t": "Okta Shares Fall After Q3 Revenue Rises 12%",
+    "u": "https://www.insiderfinance.io/news/okta-shares-fall-after-q3-revenue-rises-12",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "SentinelOne's Q3 revenue grows 22%, raises its outlook",
+    "u": "https://stockanalysis.com/news/sentinelone-q3-fy2027-earnings-outlook-raised/",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "정보보호 공시의무, 2027년부터 전체 상장사 등으로 확대",
+    "u": "https://www.lawtimes.co.kr/news/articleView.html?idxno=228727",
+    "d": "2026-10-20"
+   },
+   {
+    "t": "5대 은행 모두 뚫렸다…현실화 된 'AI 해킹' 당국 긴급회의",
+    "u": "https://v.daum.net/v/tUyUSqDgla?f=p",
+    "d": "2026-10-04"
+   },
+   {
+    "t": "금융권 AI 해킹에 공포 확산…들썩이는 '보안주'",
+    "u": "https://biz.sbs.co.kr/amp/article/20000338519",
+    "d": "2026-10-04"
+   }
+  ],
+  "px": {
+   "CRWD": 267.31,
+   "PANW": 466.61,
+   "ZS": 296.94,
+   "053800.KQ": 166400.0,
+   "CVLT": 180.26,
+   "OKTA": 228.41,
+   "042510.KQ": 20900.0,
+   "263860.KQ": 54400.0,
+   "NET": 384.01,
+   "LAES": 3.37,
+   "RBRK": 122.65,
+   "FTNT": 178.25,
+   "CHKP": 181.75,
+   "FFIV": 395.9
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "위협 탐지",
+    "d": "2026-12-03",
+    "t": "센티넬원 3분기 매출 3.15억 달러 +22%, 반복 매출 12.8억 달러 +21%, 3분기 기준 새 반복 매출 최대 5,800만 달러예요. 연간 전망을 올렸어요.",
+    "s": "StockAnalysis",
+    "u": "https://stockanalysis.com/news/sentinelone-q3-fy2027-earnings-outlook-raised/"
+   },
+   {
+    "b": "위협 탐지",
+    "d": "2026-11-23",
+    "t": "크라우드스트라이크 고객이 모듈을 골라 쓰는 '팰컨 플렉스' 반복 매출이 27.9억 달러, 1년에 2배가 됐어요. 고객이 더 많이 쓰고 있어요.",
+    "s": "CrowdStrike 실적 요약(Pu",
+    "u": "https://pulse2.com/crowdstrike-reports-record-arr-and-cash-flow-as-falcon-platform-adoption-accelerates/"
+   },
+   {
+    "b": "암호 바꾸기",
+    "d": "2026-12-03",
+    "t": "영국 국가사이버보안센터도 미국 경고에 동의했고, 2031년까지 새 암호로 바꾸라고 했어요. 교체가 몇 년에 걸친 일이라는 뜻이에요.",
+    "s": "Al Jazeera",
+    "u": "https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning"
+   }
+  ],
+  "applied": true
  }
 ]
