@@ -953,19 +953,19 @@ function drill(V,kind,asRule){
 
 /* ---- 산 뒤 경고 신호 찾기: 돌파 뒤 열흘을 보고, 책의 경고 신호 중 보이는 걸 모두 고른다 ---- */
 function warnSignals(q,D){const B=q.bars,L=q.look,m20=sma(B,20),m50=q.ma[0],c0=B[L][3];
-  let up=0,dn=0,good=0,bad=0,streak=0,best=0,below20=false,brk50=false,heavyDown=false,maxG=0;
+  let up=0,dn=0,good=0,bad=0,streak=0,best=0,bi=0,below20=false,brk50=false,heavyDown=false,maxG=0;
   for(let i=L+1;i<=L+D;i++){const b=B[i],p=B[i-1],rg=b[1]-b[2]||1e-9,pos=(b[3]-b[2])/rg,va=avgVol(q,i);
     if(b[3]>p[3])up++;else if(b[3]<p[3])dn++;
     if(pos>=0.6)good++;else if(pos<=0.4)bad++;
-    streak=b[2]<p[2]?streak+1:0;best=Math.max(best,streak);
+    streak=b[2]<p[2]?streak+1:0;if(streak>best){best=streak;bi=i}
     if(m20[i]&&b[3]<m20[i])below20=true;
     if(m50[i]&&b[3]<m50[i]&&b[4]>1.3*va)brk50=true;
     if(b[3]<p[3]&&b[4]>1.3*va)heavyDown=true;
     maxG=Math.max(maxG,b[1]/c0-1)}
-  const last=B[L+D][3]/c0-1;
+  const last=B[L+D][3]/c0-1,lw=[],at=[];for(let i=bi-best;best&&i<=bi;i++){lw.push(+B[i][2].toFixed(B[i][2]<100?2:1));if(i>bi-best)at.push(i)}
   return[
    {k:'vol',rule:'R41',t:'돌파 땐 거래량이 적고, 밀릴 땐 많다',on:q.bvol<1.2&&heavyDown,see:`돌파한 날 거래량은 평소의 ${q.bvol}배, 밀린 날 중 거래량이 1.3배 넘은 날이 ${heavyDown?'있어요':'없어요'}.`},
-   {k:'ll',rule:'R38',t:'저점이 3번 이상 연달아 낮아진다',on:best>=3,see:`저점이 연달아 낮아진 건 최대 ${best}번이에요.`},
+   {k:'ll',rule:'R38',t:'저점이 3번 이상 연달아 낮아진다',on:best>=3,at,see:best?`가장 길게 이어진 건 ${best}번이에요. 산 뒤 ${bi-best+1-L}${best>1?'~'+(bi-L):''}일째이고, 저점이 ${lw.join(' → ')} 순으로 내려갔어요. 앞 봉보다 낮아진 횟수를 세서, 봉 ${best+1}개가 내려가면 ${best}번이에요. 차트에 점으로 찍어 뒀어요.`:'앞 봉보다 저점이 낮아진 날이 없어요.'},
    {k:'dn',rule:'R20',t:'오른 날보다 내린 날이 많다',on:dn>up,see:`오른 날 ${up}일, 내린 날 ${dn}일이에요.`},
    {k:'cl',rule:'R39',t:'좋은 종가보다 나쁜 종가가 많다',on:bad>good,see:`범위 위쪽 마감 ${good}일, 아래쪽 마감 ${bad}일이에요.`},
    {k:'m20',rule:'R40',t:'20일선 아래에서 끝난 날이 있다',on:below20,see:below20?'약 한 달 평균(20일선)보다 낮게 마감한 날이 있어요.':'열흘 내내 20일선 위에서 마감했어요.'},
@@ -974,7 +974,7 @@ function warnSignals(q,D){const B=q.bars,L=q.look,m20=sma(B,20),m50=q.ma[0],c0=B
 function warnDrill(V,asRule){
   const kind='warn',fresh=!it('d:'+kind),D=10;let q,sig;
   for(let t=0;t<12;t++){q=pickFresh(BUYS.filter(x=>x.bars.length>x.look+D+2));sig=warnSignals(q,D);const n=sig.filter(x=>x.on).length;if(n>=1&&n<=4||t>8)break}
-  const cvId='cv'+Math.random().toString(36).slice(2,7),m20=sma(q.bars,20),base={end:q.look+D,anchor:q.look,before:50,pad:4,entry:true,pivot:true};
+  const cvId='cv'+Math.random().toString(36).slice(2,7),m20=sma(q.bars,20),base={end:q.look+D,anchor:q.look,before:20,pad:4,entry:true,pivot:true};
   const paint=()=>requestAnimationFrame(()=>{draw($(cvId),q,base);const cv=$(cvId),m=cv&&cv._m;if(!m||!m.x)return});
   V.append(el('div',{class:'kicker',text:`${DRILL_NAME[kind]} · ${fresh?'처음':'복습'}`}));
   V.append(chartCard(cvId,'세모가 산 날, 노란 점선이 문턱이에요'));
@@ -991,7 +991,7 @@ function warnDrill(V,asRule){
     schedule(asRule||'d:'+kind,ok?(hs.hint?1:2):meh?1:0,true);miss.forEach(g=>{if(it(g.rule))schedule(g.rule,0,true)});
     S.n++;if(ok||meh)S.ok++;logQ(1,ok||meh?1:0);hx(kind,ok||meh,hs.hint);(S.log||(S.log=[])).push({kind,rule:'R38',ok:ok||meh,meh});
     if(!(ok||meh)){P.wrong=(P.wrong||[]).filter(w=>w.kind!==kind);P.wrong.push({kind,rule:'R38',d:today()});P.wrong=P.wrong.slice(-40)}save();
-    const n=on.length;
+    const n=on.length,ll=sig.find(g=>g.k==='ll').at;if(ll.length)draw($(cvId),q,{...base,marks:ll.map((i,k)=>[i,k===ll.length-1?`${ll.length}번`:'',null,true])});
     box.append(el('div',{class:'res'},[el('div',{class:'verdict '+(ok?'ok':meh?'meh':'bad')},[el('b',{text:ok?'다 맞혔어요':meh?'하나만 달라요, 거의 맞았어요':`${miss.length}개가 달라요, 같이 볼게요`})]),
       el('div',{class:'fb'},sig.map(g=>el('div',{class:'sec'},[el('span',{text:g.on?'보임':'안 보임'}),el('span',{style:g.on!==pick.has(g.k)?'font-weight:600':'',text:g.t+'. '+g.see})]))),
       el('div',{class:'rule'},[el('b',{text:'책에서 · '}),tx(n>=3?`경고가 ${n}개나 겹쳤어요. 책은 이럴 때 실수를 의심하고 작게 끊으라고 해요.`:n?`경고 ${n}개예요. 하나둘은 흔해요. 여러 개가 겹칠 때 실수를 의심해요.`:'경고가 없어요. 건강한 출발이에요.')]),
