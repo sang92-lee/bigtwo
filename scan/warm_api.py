@@ -31,7 +31,7 @@ def load(name):
 def symbols():
     out = []
     a = load('agrade.json') or {}
-    for k in ('brk', 'focus', 'near'):
+    for k in ('brk', 'focus', 'near', 'st1'):
         for x in a.get(k) or []:
             if isinstance(x, dict) and x.get('s'):
                 out.append(x['s'])

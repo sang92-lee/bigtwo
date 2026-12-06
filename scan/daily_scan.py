@@ -544,7 +544,39 @@ try:
         if buy4_: brk3_ = brk_; brk_ = [x for x in focus_ if x.get('v4')]; print('v4 사는 종목', [(x['s'], x['cg'], x['pr'][0]) for x in brk_], '· v3 신호', [x['s'] for x in brk3_])
         print('미너비니 추천', [(x['s'], x['cg'], x['zone']) for x in focus_ if x['cg'] == 'A'], '지켜봄', sum(x['cg'] == 'B' for x in focus_), '차트 대장', sum(x['cg'] == 'L' for x in focus_)); print('유형별', {q: (sum(x.get('ty') == q for x in focus_), sum(x.get('ty') == q and x['cg'] == 'A' for x in focus_)) for q in ('lead', 'inst', 'cyc', 'turn', 'ipo')})
     except Exception as e: print('focus failed:', e)
-    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, brk3=brk3_, buy4=buy4_, near=near_[:60], focus=focus_, ppb=[], ppn=[],
+    # 주가의 네 단계(scan/stage.py). 2026-12-06 해기 "미너비니 추천에 1단계도 보고하고, 지금 종목이 1단계인지 2단계인지도 알려줘"
+    # sg = [단계, 모습]을 추천 줄마다 붙이고, st1 = 1단계에서 올라오는 종목(50일선 위 · 50일선 오름) 가운데 회사가 살 후보(A)·지켜봄(B)인 것.
+    # 미너비니는 1단계에서 사지 않는다(2단계 확인 뒤에 삼) → st1은 사는 목록이 아니라 지켜볼 목록. 모델 계좌의 사는 규칙은 그대로.
+    st1_ = []
+    try:
+        import stage, company, fwd_est
+        SGa = stage.run(frames)   # 모델 자료(배당을 넣어 고친 값)로 먼저 대강: 4단계는 실제 값으로도 4단계라 후보에서 뺌
+        _dv = lambda s: float((frames[s]['Close'].values[-50:] * frames[s]['Volume'].values[-50:]).mean())   # 최근 50일 하루 평균 거래대금
+        _in = {x['s'] for x in focus_} | {x['s'] for x in brk_}
+        rows = []
+        for s_, r in SGa.items():
+            if r['n'] == 4 or s_ not in ci_ or s_ in _in: continue
+            j = ci_[s_]
+            if not (np.isfinite(C_[j]) and np.isfinite(PV_[j]) and PV_[j] > 0) or peg_(j) or not _dv(s_) >= 5e6: continue   # 하루 거래대금 500만 달러↑(새내기주 기준과 같게)
+            rows.append(rw(j, 'near'))
+        company.attach(rows, SQ); rows = [x for x in rows if x['cg'] in 'AB']          # 이익 +25%↑인 회사만 (전망 없이 1차)
+        RECS = brk_ + brk3_ + near_ + focus_
+        SG_ = stage.run(stage.raw([x['s'] for x in rows] + [x['s'] for x in RECS]))     # 단계는 실제 값으로(앱과 같게)
+        for x in RECS:
+            r = SG_.get(x['s'])
+            if r: x['sg'] = [r['n'], r['sub']]
+        up1 = []
+        for x in rows:
+            r = SG_.get(x['s'])
+            if r and r['n'] == 1 and r['sub'] in ('thr', 'up'): x.update(sg=[1, r['sub']], tp=r['tp'], miss=r['miss'], d50=r['d50'], d200=r['d200']); up1.append(x)
+        fwd_est.attach(up1); company.attach(up1, SQ)                                    # 2차: 전망 넣고 다시
+        # 순서: 회사가 좋은 것 먼저(A → B는 모자란 게 적은 순) → 추세 조건이 많이 맞은 순 → RS. 많으면 40개까지
+        st1_ = sorted([x for x in up1 if x['cg'] in 'AB'], key=lambda x: ('AB'.index(x['cg']), x.get('nl', 0), -x['tp'], -x['rs']))[:40]
+        for x in st1_: x['why'] = '1단계에서 올라오는 중 · 추세 조건 %d/7' % x['tp']
+        print('단계: 회사 A·B', len(rows), '중 1단계에서 올라오는 종목', sum(1 for x in up1 if x['cg'] in 'AB'), '개 가운데', [(x['s'], x['cg'], x.get('nl', 0), x['sg'][1], x['tp']) for x in st1_], '· 추천 줄 단계', {q: sum(1 for x in focus_ if (x.get('sg') or [0])[0] == q) for q in (1, 2, 3, 4)})
+    except Exception as e:
+        import traceback; traceback.print_exc(); print('stage failed:', e)
+    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, brk3=brk3_, buy4=buy4_, near=near_[:60], focus=focus_, st1=st1_, ppb=[], ppn=[],
                    watch=sorted(cols_[j] for j in np.where(setup_)[0]), brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('model', MO['asof'], 'ok', MO['ok'], 'bad', MO['bad'], 'picks', len(brk_), 'near', len(near_), 'watch', int(setup_.sum()))
 except Exception as e:

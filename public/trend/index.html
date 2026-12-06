@@ -1443,7 +1443,18 @@ async function quote0(s,upto){const r=await fetch('/api/chart?s='+encodeURICompo
   const w0=L-251,hiI=w0+B.slice(w0).reduce((m,b,k,a)=>b[1]>a[m][1]?k:m,0),loI=w0+B.slice(w0).reduce((m,b,k,a)=>b[2]<a[m][2]?k:m,0);
   const q={s,name:d.name,bars:B,T,ma,look:L,cons:[],pivot:Math.max(...B.slice(L-60,L).map(b=>b[1])),hi52:[hiI,B[hiI][1]],lo52:[loI,B[loI][2]],price:B[L][3]};
   const c=B[L][3],m50=ma[0][L],m150=ma[1][L],m200=ma[2][L];q.tp=[c>m150&&c>m200,m150>m200,m200>ma[2][L-22],m50>m150&&m50>m200,c>m50,c>=1.3*q.lo52[1],c>=0.75*q.hi52[1]];
-  let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];q.vr=B[L][4]/(sm/50);q.earn=d.earn||null;q.earnEst=!!d.earnEst;q.dist=c/q.pivot-1;q.date=new Date(T[L]*1000).toISOString().slice(0,10);if(!upto)QC[s]=q;return q}
+  let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];q.vr=B[L][4]/(sm/50);q.earn=d.earn||null;q.earnEst=!!d.earnEst;q.dist=c/q.pivot-1;q.date=new Date(T[L]*1000).toISOString().slice(0,10);q.sg=stageOf(q);if(!upto)QC[s]=q;return q}
+// 주가의 네 단계 (미너비니 1권 5장). scan/stage.py 와 같은 규칙: 책에 숫자 기준이 있는 건 2단계(추세 조건 7개)뿐이고, 1·3·4단계는 책의 설명을 숫자로 옮긴 것.
+// 4단계 = 200일선 아래 · 200일선이 한 달 전보다 내림. 그 사이는 지난 200일 안에 마지막으로 뚜렷했던 쪽을 봄: 내리다 멈췄으면 1단계, 오르다 멈췄으면 2단계 쉬는 중(200일선 위 · 200일선 오름) 아니면 3단계
+function stageOf(q){const B=q.bars,ma=q.ma,L=q.look;if(!B||L<222||ma[2][L-22]==null)return null;
+  const tpAt=t=>{const c=B[t][3],m50=ma[0][t],m150=ma[1][t],m200=ma[2][t];let lo=1/0,hi=0;for(let k=Math.max(0,t-251);k<=t;k++){if(B[k][2]<lo)lo=B[k][2];if(B[k][1]>hi)hi=B[k][1]}
+      return [c>m150&&c>m200,m150>m200,m200>ma[2][t-22],m50>m150&&m50>m200,c>m50,c>=1.3*lo,c>=0.75*hi]},
+    dnAt=t=>{const m200=ma[2][t];return B[t][3]<m200&&m200<ma[2][t-22]};
+  const tp=tpAt(L),c=B[L][3],o={tp:tp.filter(Boolean).length,miss:tp.map((v,k)=>v?-1:k).filter(k=>k>=0),d50:c/ma[0][L]-1,d200:c/ma[2][L]-1,sub:null};
+  if(o.tp===7){o.n=2;return o}if(dnAt(L)){o.n=4;return o}
+  let last=0;for(let t=L-1;t>=Math.max(L-200,0);t--){if(ma[2][t-22]==null)break;if(tpAt(t).every(Boolean)){last=2;break}if(dnAt(t)){last=4;break}}
+  if(last===2){if(c>ma[2][L]&&ma[2][L]>=ma[2][L-22]){o.n=2;o.sub='rest'}else o.n=3;return o}
+  o.n=1;const up=c>ma[0][L]&&ma[0][L]>ma[0][L-10];o.sub=up&&c>ma[2][L]?'thr':up?'up':'base';return o}
 const usd=v=>'$'+Math.round(v).toLocaleString();
 async function paper(V){navDeep();
   rtMark('paper');
@@ -2284,7 +2295,7 @@ function mmVoice(x,kind,D){const mk=D.mk||{},pr=x.pr||[],P=[],piv=x.piv,risk=piv
 // out: 아직 관심 목록에 없는 종목(검색 결과·추천 펼침) → '관심에서 빼' 대신 '관심에 넣지 마'
 function wCmds(r,out){const P=r.pivot?'$'+r.pivot.toFixed(2):null,B5=r.pivot?'$'+(r.pivot*1.05).toFixed(2):null,S=r.stop?'$'+r.stop.toFixed(2):null,C=[];
   const bear=MKV0&&MKV0.tone==='bad',V3=!!(MKV0&&MKV0.v3),MAXP=(MKV0&&MKV0.maxpos)||8;let FULLROT=false,SUBOV=null;
-  const now={'필수 다 맞음':['지금 사','ok'],'발표 대기':['발표 끝나고 사','meh'],'돌파 뒤 경고':['새로 사지 마','bad'],'돌파 확인 필요':['아직 사지 마','meh'],'피벗 코앞':['아직 사지 마','meh'],'기다림':['아직 사지 마','meh'],'늦음':['쫓아 사지 마','bad'],'조건 깨짐':['관심에서 빼','bad']}[r.st]||['기다려','meh'];
+  const now={'필수 다 맞음':['지금 사','ok'],'발표 대기':['발표 끝나고 사','meh'],'돌파 뒤 경고':['새로 사지 마','bad'],'돌파 확인 필요':['아직 사지 마','meh'],'피벗 코앞':['아직 사지 마','meh'],'기다림':['아직 사지 마','meh'],'늦음':['쫓아 사지 마','bad'],'조건 깨짐':['관심에서 빼','bad'],'1단계':['지켜봐, 아직 사지 마','meh']}[r.st]||['기다려','meh'];
   const miss=r.must.filter(m=>m[0]!=='ok').map(m=>m[1].replace(/^\d+\.\s*/,''));
   if(r.st==='돌파 확인 필요')now[0]='돌파는 했어, 아직 사지 마';if(out&&r.st==='조건 깨짐')now[0]='관심에 넣지 마';
   const PPX=ppOf(r.s);if(PPX){if(PPX.kind==='brk'){now[0]='파워 플레이 돌파, 지금 사';now[1]='ok'}else{now[0]=`깃발 고점 $${PPX.piv} 돌파 때 사`;now[1]='meh'}}
@@ -2292,15 +2303,17 @@ function wCmds(r,out){const P=r.pivot?'$'+r.pivot.toFixed(2):null,B5=r.pivot?'$'
   const nHeld=loadMine().filter(x=>+x.qty>0||!x.qty).length;if(GD.g!=='C'&&(r.st==='필수 다 맞음'||(PPX&&PPX.kind==='brk'))&&nHeld>=MAXP){now[0]=`자리 없음 (${MAXP}종목 꽉 참)`;now[1]='meh';if(V3&&GD.g==='A'&&MKV0&&MKV0.tone!=='ok')FULLROT=true}
   if(V3&&bear&&GD.g!=='C'&&(r.st==='필수 다 맞음'||(PPX&&PPX.kind==='brk'))&&!FULLROT&&now[1]==='ok'){now[0]='조정장이라 새로 사지 마';now[1]='meh'}
   C.push(['now','지금',now[0],now[1],(!SUBOV&&mmVoice.parts&&mmVoice.parts[r.s]&&r.mdl&&['필수 다 맞음','피벗 코앞'].includes(r.st))?'¶'+r.s:SUBOV||(w=>out?w.replace('에서 벗어났어요','가 아니에요'):w)(String(r.word||'').replace(/^(사요|아직 안 사요|안 사요|쫓아 사지 않아요|관심에서 빼요)\.\s*/,''))]);
-  if(!['조건 깨짐','늦음'].includes(r.st))C.push(['',`미너비니 등급|${String(GD.txt).replace(/^[ABC]등급( 후보)? · /,'')}`,GD.g+'등급',GD.g==='A'?'ok':GD.g==='B'?'info':'meh']);
+  if(r.sg)C.push(sgRow(r.sg));
+  if(r.st==='1단계')C.push(['',`2단계가 되려면|빠진 것: ${r.sg.miss.slice(0,3).map(k=>TPn[k]).join(', ')}${r.sg.miss.length>3?' 등':''}`,`${r.sg.tp}/7`,'meh']);
+  if(!['조건 깨짐','늦음','1단계'].includes(r.st))C.push(['',`미너비니 등급|${String(GD.txt).replace(/^[ABC]등급( 후보)? · /,'')}`,GD.g+'등급',GD.g==='A'?'ok':GD.g==='B'?'info':'meh']);
   if(FULLROT)C.push(['','들고 있는 것 중 가장 부진한 종목이 +5% 이하면','팔고 갈아타','info']);
   if(r.st==='돌파 확인 필요'){C.push(['',`피벗 ${P}는 이미 넘었어 (${r.dist>=0?'+':''}${pp(r.dist)})`,'돌파 ✓','ok']);C.push(['',`빠진 것: ${miss.join(', ')}`,'그래서 대기','meh']);C.push(['','다시 박스를 만들고 거래량 실려 넘는 날','사','ok'])}
-  else if(P&&!['필수 다 맞음','늦음','조건 깨짐','돌파 뒤 경고'].includes(r.st)&&!(r.dist>=0))C.push(['',`${P} 돌파 (거래량 평소 1.4배↑)`,'사','ok']);
+  else if(P&&!['필수 다 맞음','늦음','조건 깨짐','돌파 뒤 경고','1단계'].includes(r.st)&&!(r.dist>=0))C.push(['',`${P} 돌파 (거래량 평소 1.4배↑)`,'사','ok']);
   const waitUp=r.st==='기다림'&&r.dist>=0;
-  if(B5&&r.st!=='조건 깨짐'&&!waitUp)C.push(['',`${B5} 넘어가면`,'쫓아 사지 마','meh']);
-  if(S&&r.st!=='조건 깨짐'&&!waitUp)C.push(['','사면 손절선',S,'bad']);
+  if(B5&&!['조건 깨짐','1단계'].includes(r.st)&&!waitUp)C.push(['',`${B5} 넘어가면`,'쫓아 사지 마','meh']);
+  if(S&&!['조건 깨짐','1단계'].includes(r.st)&&!waitUp)C.push(['','사면 손절선',S,'bad']);
   {const pv=PPX?PPX.piv:r.pivot,sp=PPX?PPX.stop:r.stop;
-  if(GD.g!=='C'&&pv&&sp&&pv>sp&&(PPX||!['조건 깨짐','늦음'].includes(r.st))&&!(r.st==='기다림'&&r.dist>=0)){const A=loadAcct(),big=!!((PPX||GD.pp)&&MKV0&&MKV0.tone==='ok'),rk=big?0.035:(MKV0&&MKV0.rk!=null?MKV0.rk:0.02)*GD.k,mw=big?0.5:0.25,sh=Math.min(Math.floor(A.eq*rk/(pv-sp)),Math.floor(A.eq*mw/pv));
+  if(GD.g!=='C'&&pv&&sp&&pv>sp&&(PPX||!['조건 깨짐','늦음','1단계'].includes(r.st))&&!(r.st==='기다림'&&r.dist>=0)){const A=loadAcct(),big=!!((PPX||GD.pp)&&MKV0&&MKV0.tone==='ok'),rk=big?0.035:(MKV0&&MKV0.rk!=null?MKV0.rk:0.02)*GD.k,mw=big?0.5:0.25,sh=Math.min(Math.floor(A.eq*rk/(pv-sp)),Math.floor(A.eq*mw/pv));
     if(PPX)C.push(['','파워 플레이 손절선',`$${sp}`,'bad']);
     if(sh>0&&C[0][3]==='ok'&&/지금 사/.test(C[0][2]))C[0][2]=`${sh}주 사 · $${Math.round(sh*pv).toLocaleString()}${FXV?' (약 '+wonOf(sh*pv)+')':''}`+(bear?' · 나쁜 장이라 작게':'');
     if(sh>0)C.push(['',`살 수량|손절되면 $${Math.round(A.eq*rk).toLocaleString()} 잃는 크기${big?' · 크게 사는 자리':''}`,`${sh}주 · $${Math.round(sh*pv).toLocaleString()}`,'info'])}}
@@ -2378,7 +2391,7 @@ let MKV0=null;
 function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean).length,m50=q.ma[0][L],m200=q.ma[2][L],hi=q.hi52[1],off=c/hi-1;
   const stage=n===7?'2단계 상승':(c<m200&&m200<=q.ma[2][L-22])||(n<=4&&c<m50&&c<m200)?'4단계 하락':'옆으로·애매';
   const old=!h.trades||!h.trades.length||(Date.now()-new Date(h.trades[0][0]))/864e5>180;
-  const sn=stage==='2단계 상승'?2:stage==='4단계 하락'?4:(off>-0.25?3:1);
+  const sn=q.sg?q.sg.n:stage==='2단계 상승'?2:stage==='4단계 하락'?4:(off>-0.25?3:1);   // 단계는 stageOf 하나로(관심·추천과 같은 답). 자료가 짧아 못 재면 전의 어림
   const stg=el('div',{class:'stg'},['① 바닥','② 상승','③ 꼭대기','④ 하락'].map((t,i)=>el('span',{class:i+1===sn?'on s'+sn:'',text:t})));
   const diag=`템플릿 ${n}/7 · 고점 대비 ${pct(off)} · 50일선 ${c>m50?'위':'아래'} · 200일선 ${c>m200?'위':'아래'}`+(MKV0?` · 시장 ${MKV0.word}`:'')+(indOf(h.s)?` · ${indOf(h.s).txt}`:'');
   // 종목마다 그 종목 숫자로 말한다 (같은 격언 반복 금지)
@@ -2395,7 +2408,7 @@ function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean
     else if(g<0.2)say.push(`다음: ${$(h.cost*1.2)}(+20%) 넘으면 손절선을 산 뒤 최고가 -20%로 따라 올림`)}
 
   if(!/팔기|절반/.test(a)){
-    if(stage==='4단계 하락')say.push('판단이 필요해: ④ 하락 단계예요. 미너비니는 이 단계의 종목을 새로 사지 않고, 들고 있지도 않아요. 모델은 손절선만 보기 때문에 위에서 "들고 가"라고 해요. 손절선이 가까우니, 지금 정리할지 손절선에 맡길지는 네가 정해.');
+    if(sn===4)say.push('판단이 필요해: ④ 하락 단계예요. 미너비니는 이 단계의 종목을 새로 사지 않고, 들고 있지도 않아요. 모델은 손절선만 보기 때문에 위에서 "들고 가"라고 해요. 손절선이 가까우니, 지금 정리할지 손절선에 맡길지는 네가 정해.');
     if(c<m50&&n>=5&&n<7)say.push(`판단이 필요해: 50일선 아래 · 템플릿 ${n}/7. 규칙은 보유. 더 강한 자리가 나오면 먼저 바꿀 후보예요.`);
     if(c/m50-1>=0.25)say.push(`판단이 필요해: 50일선보다 ${pct(c/m50-1)} 위. 규칙은 보유. 일부 챙길지는 선택이에요.`);
     if(g>=0.2&&st&&st<h.cost)say.push(`판단이 필요해: 수익 ${pct(g)}인데 손절선이 본전 아래예요.`);
@@ -2433,7 +2446,7 @@ const WOUT='tt-wout',loadWout=()=>{try{return JSON.parse(localStorage.getItem(WO
 const PRUNE={broken:[0,'추세가 꺾임(조건 깨짐)'],late:[7,'늦음(피벗 +5% 넘음)'],C:[14,'C등급']};
 function pruneW(S2,key){const W=loadW(),held=new Set(loadMine().filter(x=>+x.qty>0||!x.qty).map(x=>x.s)),out=[],keep=[],td=today();
   for(const h of W){const x=S2[key(h)];if(!x){keep.push(h);continue}
-    const k=x.st==='조건 깨짐'?'broken':x.st==='늦음'?'late':x.g==='C'?'C':null;
+    const k=x.st==='1단계'?null:x.st==='조건 깨짐'?'broken':x.st==='늦음'?'late':x.g==='C'?'C':null;
     if(!k){delete h.bad;keep.push(h);continue}
     if(!h.bad||h.bad.k!==k)h.bad={k,since:td};
     const days=(new Date(td)-new Date(h.bad.since))/864e5,reW=h.re&&(Date.now()-new Date(h.re.d))/864e5<=60;
@@ -2441,7 +2454,7 @@ function pruneW(S2,key){const W=loadW(),held=new Set(loadMine().filter(x=>+x.qty
   saveW(keep);if(out.length)saveWout(loadWout().filter(o=>!out.some(n=>n.s===o.s)).concat(out));return out}
 function woutBox(){const L=loadWout();if(!L.length)return null;
   return el('details',{class:'card addbox'},[el('summary',{},[el('span',{text:'자동으로 뺀 종목'}),el('span',{class:'cnt',text:String(L.length)})]),el('div',{cx:'st8 mt10'},[
-    el('p',{class:'sub',cx:'m0',text:'추세가 꺾이면(조건 깨짐) 바로, 피벗을 5% 넘게 지나쳐 늦으면 7일, C등급이면 14일 뒤에 관심에서 자동으로 빼요. 들고 있는 종목과 손절 뒤 60일 안 재진입 대기는 빼지 않아요.'}),
+    el('p',{class:'sub',cx:'m0',text:'추세가 꺾이면(조건 깨짐) 바로, 피벗을 5% 넘게 지나쳐 늦으면 7일, C등급이면 14일 뒤에 관심에서 자동으로 빼요. 들고 있는 종목, 손절 뒤 60일 안 재진입 대기, 1단계에서 지켜보는 종목은 빼지 않아요.'}),
     ...L.slice().reverse().map(o=>el('div',{class:'pen'},[el('b',{text:(KO[o.s]?KO[o.s]+' ':'')+o.s}),el('button',{class:'linkbtn',type:'button',text:'다시 넣기',onclick:e=>{const W=loadW();if(!W.some(y=>y.s===o.s))saveW(W.concat([{...o.item,added:today()}]));saveWout(loadWout().filter(y=>y.s!==o.s));e.currentTarget.replaceWith(el('em',{class:'sub',text:'넣었어요'}))}}),el('small',{text:`${o.d.slice(5).replace('-','/')} 뺌 · ${o.why}`})]))])])}
 let FUND2=null;
 function loadFund2(){if(FUND2)return Promise.resolve(FUND2);return loadFund2.p||(loadFund2.p=(async()=>{try{const r=await fetch('fund2.json');FUND2=r.ok?await r.json():{d:{}}}catch(e){FUND2={d:{}}}return FUND2})().finally(()=>{loadFund2.p=null}))}
@@ -2538,6 +2551,8 @@ function watchCheck(h,q,spy,F){
     else if(nr){st='피벗 코앞';tone='meh';mw=mmVoice(nr,'near',D)}
     else if((D.watch||[]).includes(h.s)){if(dist>0.05){st='늦음';tone='bad'}else{st='기다림';tone='meh';mw=dist>=0?'안 사요. 피벗은 넘었지만 거래량이 터진 돌파 날이 아니었어요. 다음 박스를 기다려요.':'안 사요. 박스가 더 조여지고 피벗에 가까워질 때까지 기다려요.'}}
     else{st='조건 깨짐';tone='bad';mw='관심에서 빼요. 미너비니 후보(추세 템플릿 + RS 70 + 박스 35% 안)에서 벗어났어요.'}}}
+  // 1단계: 미너비니는 사지 않지만 2단계로 넘어가는지 지켜보는 종목. 관심에서 자동으로 빼지 않음 (12/06 해기 "미너비니 추천에 1단계도 보고하고")
+  const sg=q.sg||null;if(st==='조건 깨짐'&&sg&&sg.n===1){st='1단계';tone='meh';mw=null}
   const $p=v=>v!=null?'$'+(+v).toFixed(2):'?',P=$p(pivot),S=$p(stop),B5=$p(pivot*1.05),sw=pivot&&stop?pp(1-stop/pivot):'?';
   const word={
     '필수 다 맞음':`사요. ${P}~${B5} 안에서 사고, 손절은 ${S}(-${sw}). 수량은 위 "살 수량"대로(시장이 나쁠수록 작게).`,
@@ -2547,8 +2562,9 @@ function watchCheck(h,q,spy,F){
     '기다림':n<7?`안 사요. 추세 템플릿이 ${n}/7이에요. 7/7이 될 때까지 관심만 둬요.`:last&&last[2]>0.12?`안 사요. 박스 흔들림이 ${pp(last[2])}예요. 10% 안으로 줄어들 때까지 기다려요.`:`안 사요. 피벗 ${P} 아래예요. 넘는 날 거래량을 보고 사요.`,
     '늦음':`쫓아 사지 않아요. 피벗 ${P}에서 ${pp(dist)} 올라 5%를 넘었어요. 새 박스가 생기면 다시 봐요.`,
     '조건 깨짐':`관심에서 빼요. 추세 템플릿이 ${n}/7로 무너졌어요.`,
+    '1단계':`아직 안 사요. 지금은 1단계(${sg?sgWhy(sg).replace('바닥 · ',''):'바닥'})예요. 미너비니는 2단계가 확인된 뒤에 사요. 추세 조건이 ${n}/7이에요. 7/7이 될 때까지 지켜만 봐요.`,
     '발표 대기':`발표(${ed}일 뒤)가 지나고 사요. 지금 사면 발표 하루에 손절선이 뚫릴 수 있어요.`}[st];
-  return{must,bonus,okM,okB,nB:cntB.length,st,tone,word:mw||word,mdl,pivot:mp||pivot,stop:ms||stop,cons:C,dist,rr:RR,vcp:C.length>=2&&shrink&&!!last&&last[2]<=0.15,s:h.s}
+  return{must,bonus,okM,okB,nB:cntB.length,st,tone,word:mw||word,mdl,pivot:mp||pivot,stop:ms||stop,cons:C,dist,rr:RR,vcp:C.length>=2&&shrink&&!!last&&last[2]<=0.15,s:h.s,sg}
 }
 // 미너비니 등급 (2021~2026 미국 2,700종목 검증, 2010~2026 15년 계좌로 다시 확인, 매도는 미너비니 2 규칙)
 // A: RS 90 + VCP(거래당 +5.6%) 또는 주도 업종 상위 20% 안 1~2등(+5.0%) · B: RS 90 또는 주도 업종(+3.8~4.3%) · C: 기본 조건만(+3.3%)
@@ -2562,7 +2578,7 @@ function mmGrade(r){const I=indOf(r.s),rs9=r.rr!=null&&r.rr>=90,MDL=MKT&&MKT.ag&
   if(rs9&&r.vcp)return{g:'A',k:1,txt:'RS 90↑ + VCP',bt:'+5.6%'};
   if(rs9||(I&&I.top)||r.vcp)return{g:'B',k:0.66,txt:rs9?'RS 90↑':I&&I.top&&I.lead?'주도 업종 1~2등':I&&I.top?'주도 업종':'VCP',bt:rs9?'+4.3%':I&&I.top?'+3.8%':'+3.8%'};
   return{g:'C',k:0.5,txt:'기본 조건만',bt:'+3.3%'}}
-const WORDER={'필수 다 맞음':0,'발표 대기':1,'돌파 뒤 경고':2,'돌파 확인 필요':2,'피벗 코앞':3,'기다림':4,'늦음':5,'조건 깨짐':6};
+const WORDER={'필수 다 맞음':0,'발표 대기':1,'돌파 뒤 경고':2,'돌파 확인 필요':2,'피벗 코앞':3,'기다림':4,'1단계':4,'늦음':5,'조건 깨짐':6};
 const chkList=L=>el('ul',{class:'chain'},L.map(([k,t,d])=>{const sp=el('span',{cx:'pre'}),full=glue(t+' · '+d);
   if(dotOK(full)){dotsInto(sp,full);const f=sp.querySelector('.ds');if(f){const b=document.createElement('b');b.textContent=f.textContent;f.replaceChildren(b)}}else sp.append(el('b',{text:t+' · '}),tx(d));
   return el('li',{},[mk(k),sp])}));
@@ -2574,7 +2590,7 @@ const WSUM='tt-wsum';
 const loadSum=()=>{try{return JSON.parse(localStorage.getItem(WSUM)||'{}')}catch(e){return{}}};
 const saveSum=o=>{try{localStorage.setItem(WSUM,JSON.stringify(o))}catch(e){}};
 let WDEP=null;const wDeps=()=>WDEP||(WDEP=Promise.all([quote('SPY').catch(()=>null),loadFund2(),loadHist()]));
-const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 다 맞음','돌파 뒤 경고':'늦음·깨짐','돌파 확인 필요':'돌파·코앞','피벗 코앞':'돌파·코앞','기다림':'기다림','늦음':'늦음·깨짐','조건 깨짐':'늦음·깨짐'};
+const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 다 맞음','돌파 뒤 경고':'늦음·깨짐','돌파 확인 필요':'돌파·코앞','피벗 코앞':'돌파·코앞','기다림':'기다림','1단계':'기다림','늦음':'늦음·깨짐','조건 깨짐':'늦음·깨짐'};
 // 고른 종목 한 줄: 누르면 아래로 상세(미너비니 한마디·수량)가 열림. 관심 목록 줄과 같은 모양
 const epsV=(v,r)=>v==null?'비교 없음':r===false?(v>0?'흑자 전환':'적자'):(r==null&&v===-100)?'적자':(v>=0?'+':'')+v+'%',epsTxt=x=>x.eps==null?'이익 비교 없음':(t=>/^[+\-]/.test(t)?'EPS '+t:t)(epsV(x.eps,x.ehr&&x.ehr.length?x.ehr[x.ehr.length-1]:null));
 const fundTxt=x=>x.f==null?'':x.f==='N'?'실적 자료 없음':epsTxt(x)+(x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':''),fundLab=x=>({A:'실적 ✓✓',B:'실적 ✓',C:'실적 약함',N:'실적 ?'})[x.f]||'';
@@ -2586,7 +2602,11 @@ const fwTxt=x=>x.fw==null?'':`예상: 다음 분기 매출 ${(v=>v==null?'?':(v>
   coTxt=x=>x.cg?({A:'살 후보: ',B:'지켜봄: ',L:'차트 대장: ',C:'안 삼: '})[x.cg]+x.cw:x.co==null?'':x.co?`SEPA 회사 ✓ (1년 평균 매출 ${x.rev4>=0?'+':''}${x.rev4}%)`:`SEPA 회사 목록 밖 (1년 평균 매출 ${x.rev4==null?'자료 없음':(x.rev4>=0?'+':'')+x.rev4+'%'} · 기준 +15%)`,mmNo=x=>x.co&&x.fw==='bad'?'전망 꺾임 ('+fwTxt(x)+')':x.co!=null?coTxt(x):x.eps!=null||x.f!=null?`SEPA 0점 (${sepaTxt(x,'brk')})`:[x.f&&!['A','B'].includes(x.f)?(x.f==='N'?'실적 자료 없음':'실적이 약함'):null,x.far!=null&&x.far<-0.05?`전날 종가가 피벗보다 ${pct(x.far)}라 돌파 직전이 아니었음(갭)`:null].filter(Boolean).join(' · ');
 const INDK=[[/Biotech|Biological/i,'바이오'],[/Pharmaceutical/i,'제약'],[/Semiconductor/i,'반도체'],[/Software|EDP Services|Programming|Data Processing/i,'소프트웨어·IT'],[/Computer|peripheral/i,'컴퓨터·하드웨어'],[/Medical|Dental|Hospital|Nursing|Health/i,'의료'],[/Bank|Savings/i,'은행'],[/Insur/i,'보험'],[/Real Estate/i,'리츠·부동산'],[/Investment|Finance|Brokers|Financial/i,'금융'],[/Oil|Gas|Petroleum|Coal|Energy/i,'에너지'],[/Electric Util|Power Generation|Utilit|Water Supply/i,'전력·유틸리티'],[/Retail|Stores|Catalog|Department/i,'소매'],[/Restaurant|Food|Beverage|Meat|Packaged Foods/i,'식품·외식'],[/Apparel|Shoe|Clothing|Textile/i,'의류·신발'],[/Auto|Motor Vehicle/i,'자동차'],[/Aerospace|Military|Defense/i,'항공우주·방산'],[/Freight|Logistics|Trucking|Railroad|Marine|Transportation|Airline/i,'운송'],[/Hotel|Resort|Movies|Entertainment|Recreation|Amusement/i,'레저·엔터'],[/Telecom|Radio|Television|Cable|Broadcast|Publishing/i,'통신·미디어'],[/Metal|Steel|Mining|Aluminum|Precious/i,'금속·광업'],[/Chemical|Plastic|Paints/i,'화학'],[/Home|Building|Construction|Engineering/i,'건설·주택'],[/Industrial|Machinery|Tools|Electrical Products|Electronic Components/i,'산업재·부품'],[/Advertising/i,'광고'],[/Business Services|Professional Services|Consumer Services|Diversified Commercial|Other Consumer Services/i,'서비스'],[/Package Goods|Cosmetic|Consumer Specialties|Consumer Electronics/i,'소비재'],[/Blank Check|Trusts/i,'기타']];
 const indKo=n=>{if(!n)return'';const m=INDK.find(([r])=>r.test(n));return m?m[1]:n.split(/[:\/(]/)[0].trim()};
-const TYK={lead:'주도주',inst:'기관 선호주',cyc:'경기순환주',turn:'턴어라운드',ipo:'새내기주'},TYS={lead:'주도주',inst:'기관 선호',cyc:'경기순환',turn:'턴어라운드',ipo:'새내기'},TYW={inst:'기관 선호주는 성장률이나 RS보다, 긴 추세 위에서 쉬다가 다시 돌아서는 때를 봐요.',cyc:'경기순환주는 업황이 돌아설 때 이익이 적자에서 크게 튀어요. 작년 숫자가 나빴던 걸 흠으로 보지 않아요.',turn:'턴어라운드는 과거 실적보다 최근 두세 분기가 크게 좋아졌는지를 봐요.',ipo:'새내기주는 1년 기준을 잴 수 없어서 50일선과 상장 뒤 고점으로 봐요.'},tyLine=x=>[x.ty&&TYK[x.ty]&&TYK[x.ty]+(x.ty==='ipo'&&x.age?' · 상장 '+Math.max(1,Math.round(x.age/21))+'달':''),indLine(x.s,x.ind)].filter(Boolean).join(' · ');
+// 단계 글자: sg = [단계, 모습](스캔이 붙인 것) 또는 {n, sub, tp}(앱이 잰 것)
+const SGS={thr:'바닥 · 2단계 문턱',up:'바닥 · 올라오는 중',base:'바닥 · 다지는 중',rest:'상승 · 쉬는 중'},SGD={1:'바닥',2:'상승',3:'꼭대기 · 오르다 꺾임',4:'하락'},
+  sgTone=n=>n===2?'ok':n===4?'bad':'meh',sgLab=g=>g&&g[0]?g[0]+'단계'+(g[0]===2&&g[1]==='rest'?' 쉬는 중':''):'',sgWhy=g=>SGS[g.sub]||SGD[g.n],
+  sgRow=g=>['',`지금 단계|${sgWhy(g)} · 추세 조건 ${g.tp}/7`,g.n+'단계',sgTone(g.n)];
+const TYK={lead:'주도주',inst:'기관 선호주',cyc:'경기순환주',turn:'턴어라운드',ipo:'새내기주'},TYS={lead:'주도주',inst:'기관 선호',cyc:'경기순환',turn:'턴어라운드',ipo:'새내기'},TYW={inst:'기관 선호주는 성장률이나 RS보다, 긴 추세 위에서 쉬다가 다시 돌아서는 때를 봐요.',cyc:'경기순환주는 업황이 돌아설 때 이익이 적자에서 크게 튀어요. 작년 숫자가 나빴던 걸 흠으로 보지 않아요.',turn:'턴어라운드는 과거 실적보다 최근 두세 분기가 크게 좋아졌는지를 봐요.',ipo:'새내기주는 1년 기준을 잴 수 없어서 50일선과 상장 뒤 고점으로 봐요.'},tyLine=x=>[sgLab(x.sg),x.ty&&TYK[x.ty]&&TYK[x.ty]+(x.ty==='ipo'&&x.age?' · 상장 '+Math.max(1,Math.round(x.age/21))+'달':''),indLine(x.s,x.ind)].filter(Boolean).join(' · ');
 const indLine=(s,fb,short)=>{const I=indOf(s);if(!I)return fb?indKo(fb):'';return `${indKo(I.i)} · 업종 ${I.gr}위/${I.gn}${I.top?'(주도)':''}`+(short?'':` · 업종 안 ${I.r}등`)};
 const isLead=x=>{const I=indOf(x.s);return !!(I&&I.top&&I.r<=3&&x.rs>=90)},leadNo=x=>{const I=indOf(x.s),m=[];if(x.rs<90)m.push(`RS ${x.rs}(90 미만)`);if(!I)m.push('업종 자료 없음');else{if(!I.top)m.push(`업종 ${I.gr}위(주도 업종 아님)`);if(I.r>3)m.push(`업종 안 ${I.r}등`)}return m.join(' · ')};
 const sepaPts=(x,kind)=>[isLead(x),x.eps!=null&&x.eps>=25,x.rev!=null&&x.rev>=20,kind==='near'?true:(x.far==null||x.far>=-0.05)],
@@ -2598,6 +2618,14 @@ const gapNote=x=>x&&x.gap>=0.05?`갭 +${Math.round(x.gap*100)}%로 돌파 · 뉴
 const prevOf=s=>{const C=loadClosed().filter(y=>y.s===s);if(!C.length)return null;const n=C.length,c=C[0],r=c.ret||0,d=(c.end||'').slice(5).replace('-','/'),hist=C.slice(0,4).reverse().map(y=>pct(y.ret||0)).join(' → ');return{n,tag:`↻ ${n}번 사고팔았음`,head:`${n}번 사고판 종목 · 사면 ${n+1}번째`,txt:`지난 결과 ${hist} (마지막 ${d}). 회사와 추세가 그대로라 다시 추천에 있어요. 미너비니는 같은 종목을 여러 번 사고팔아요. 판 종목도 새 자리를 만들고 피벗을 거래량으로 넘으면 다시 사요. 지난 결과 때문에 피하거나 쫓지 않고, 이번 자리만 봐요.`}};
 const foldRows=(L,n,mk,lab)=>{const box=el('div',{class:'rows'},L.slice(0,n).map(mk)),rest=L.slice(n);if(rest.length){const m=el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{m.replaceWith(...rest.map(mk))}},[el('span',{class:'more',text:lab(rest)}),el('span')])]);box.append(m)}return box};
 const FPIL="<i class='fpil' aria-hidden='true'></i>";
+// 1단계에서 올라오는 종목 (12/06 해기 "미너비니 추천에 1단계도 보고하고"): 사는 목록이 아니라 지켜볼 목록. 스캔(scan/stage.py)이 50일선 위 · 50일선 오름 · 회사 A·B 인 1단계 종목을 st1 으로 줌
+const st1Fold=(D,have)=>foldRows(D.st1,3,x=>agRow(D,have,x,'st1'),r=>`나머지 ${r.length}개 보기`),
+  st1Help=D=>el('details',{class:'addbox more'},[el('summary',{text:'단계가 뭐고 어떻게 정하나'}),
+    el('p',{class:'sub',cx:'mt8',text:'1단계 바닥 · 2단계 상승\n3단계 꼭대기 · 4단계 하락'}),
+    el('p',{class:'sub',cx:'mt8',text:'미너비니는 2단계에서만 사요. 바닥을 맞히려 하지 않고, 오르는 게 확인된 뒤에 사요.'}),
+    el('p',{class:'sub',cx:'mt8',text:'여기는 50일선 위로 올라오고 50일선도 오르는 1단계 종목 가운데, 이익이 +25% 넘게 늘었거나 흑자로 돌아선 회사만 모았어요. 추세 조건 7개가 다 맞으면 2단계가 되고, 그때부터 사는 자리를 봐요. 많으면 회사가 좋은 순서로 40개까지만 보여 줘요.'}),
+    el('p',{class:'sub',cx:'mt8',text:'책에 숫자 기준이 있는 건 2단계뿐이에요. 1·3·4단계는 책의 설명을 숫자로 옮긴 거라 책 그대로는 아니에요.'})]),
+  st1Grp=(D,have)=>D&&D.st1&&D.st1.length?grp('1단계에서 올라오는 종목',D.st1.length,`이익이 먼저 좋아진 회사 · 차트는 아직 2단계 전\n미너비니는 2단계가 된 뒤에 사요 · ${D.asof.slice(5).replace('-','/')} 종가`,[st1Fold(D,have),st1Help(D)]):null;
 function agRow(D,have,x,kind){const PV=prevOf(x.s);const setOn=()=>{add.className='chip on';add.innerHTML=FPIL+'<span>관심 중</span>';add.removeAttribute('role')},add=el('span',{class:'chip add',text:'＋ 관심',role:'button','aria-label':x.s+' 관심에 넣기',onclick:e=>{if(have.has(x.s))return;e.stopPropagation();e.preventDefault();put()}});if(have.has(x.s))setOn();
   const w=el('div',{class:'rowwrap'});let open=false,det=null;
   const put=()=>{if(have.has(x.s))return;const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[미너비니 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));have.add(x.s);setOn();if(tab==='watch'){if(watch.q)wFind.dirty=1;else setTimeout(()=>{if(tab!=='watch'||watch.q)return;const y=scrollY;watch($('view')).then(()=>scrollTo(0,y)).catch(()=>{})},900)}};
@@ -2605,23 +2633,23 @@ function agRow(D,have,x,kind){const PV=prevOf(x.s);const setOn=()=>{add.classNam
     const d0=det=el('div',{class:'rowd'},[el('div',{class:'sub loading',text:'불러오는 중…'})]);w.append(d0);
     (async()=>{try{const [spy,F]=await wDeps(),q=await quote(x.s),r=watchCheck({s:x.s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
       const ab=el('button',{class:'btn',type:'button',text:have.has(x.s)?'관심에 있어요':'＋ 관심에 넣기',onclick:()=>{put();ab.textContent='관심에 넣었어요';ab.disabled=true}});ab.disabled=have.has(x.s);
-      d0.replaceChildren(wCmds(r,!have.has(x.s)),chartBox(x.s,q,r),(x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이')?el('div',{class:'verdict bad'},[el('b',{text:'실적 없이 차트 힘만으로 오르는 종목이에요 (파워 플레이)'}),el('span',{class:'why',text:`회사 판정: ${x.cw}. ${ehTxt(x)}. 미너비니는 RS가 최상위면 실적 없이도 사지만, 기대만으로 오르는 투기형이라 틀리면 빠르게 빠져요. 산다면 평소보다 작게, 손절은 그대로 지켜요. 회사가 좋은 종목을 원하면 건너뛰어요.`})]):null,PV?el('div',{class:'verdict info'},[el('b',{text:PV.head}),el('span',{class:'why',text:PV.txt})]):null,kind==='brk'&&!mmOK(x)?el('div',{class:'verdict bad'},[el('b',{text:'미너비니 기준 밖이라 안 사요'}),el('span',{class:'why',text:(mmNo(x)||'기준 밖')+'. 미너비니는 실적이 느는 종목이, 피벗 바로 아래에서 조이다가 넘을 때 사요.'})]):null,gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,x.fw!=null?el('div',{class:'verdict '+({good:'ok',ok:'info',bad:'bad'}[x.fw])},[el('b',{text:x.fw==='bad'?'전망이 꺾여서 안 사요':x.fw==='good'?'앞으로도 성장이 이어져요':'앞으로 전망은 보통이에요'}),el('span',{class:'why',text:fwTxt(x)+'. 애널리스트 예상치(작년 같은 때 대비)예요. 미너비니는 지난 실적만이 아니라 앞으로의 전망을 봐요. 과거 예상치 자료는 없어서 이 규칙은 백테스트에 들어 있지 않아요.'})]):null,
+      d0.replaceChildren(wCmds(r,!have.has(x.s)),chartBox(x.s,q,r),kind==='st1'?el('div',{class:'verdict info'},[el('b',{text:'1단계예요 · 미너비니는 아직 사지 않아요'}),el('span',{class:'why',text:'미너비니는 바닥을 맞히려 하지 않고, 오르는 추세(2단계)가 확인된 뒤에 사요. 여기는 이익이 먼저 좋아진 회사가 차트로도 올라오는지 미리 지켜보는 자리예요. 다시 주저앉거나 몇 달씩 옆으로 가는 일도 이 단계에서 가장 많아요.'})]):null,(x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이')?el('div',{class:'verdict bad'},[el('b',{text:'실적 없이 차트 힘만으로 오르는 종목이에요 (파워 플레이)'}),el('span',{class:'why',text:`회사 판정: ${x.cw}. ${ehTxt(x)}. 미너비니는 RS가 최상위면 실적 없이도 사지만, 기대만으로 오르는 투기형이라 틀리면 빠르게 빠져요. 산다면 평소보다 작게, 손절은 그대로 지켜요. 회사가 좋은 종목을 원하면 건너뛰어요.`})]):null,PV?el('div',{class:'verdict info'},[el('b',{text:PV.head}),el('span',{class:'why',text:PV.txt})]):null,kind==='brk'&&!mmOK(x)?el('div',{class:'verdict bad'},[el('b',{text:'미너비니 기준 밖이라 안 사요'}),el('span',{class:'why',text:(mmNo(x)||'기준 밖')+'. 미너비니는 실적이 느는 종목이, 피벗 바로 아래에서 조이다가 넘을 때 사요.'})]):null,gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,x.fw!=null?el('div',{class:'verdict '+({good:'ok',ok:'info',bad:'bad'}[x.fw])},[el('b',{text:x.fw==='bad'?'전망이 꺾여서 안 사요':x.fw==='good'?'앞으로도 성장이 이어져요':'앞으로 전망은 보통이에요'}),el('span',{class:'why',text:fwTxt(x)+'. 애널리스트 예상치(작년 같은 때 대비)예요. 미너비니는 지난 실적만이 아니라 앞으로의 전망을 봐요. 과거 예상치 자료는 없어서 이 규칙은 백테스트에 들어 있지 않아요.'})]):null,
         x.cg?el('div',{class:'verdict '+({A:'ok',B:'info',L:'info',C:'bad'}[x.cg])},[el('b',{text:({A:'회사: 살 후보 (다 맞아요)',B:'회사: 지켜봄 (이익은 느는데 모자란 게 있어요)',L:'차트 대장 (실적은 약해요)',C:'회사: 안 사요'})[x.cg]+(x.ty&&x.ty!=='lead'?' · '+TYK[x.ty]:'')}),el('span',{class:'why',text:x.cw+'. 최근 4분기(작년 같은 분기 대비) '+ehTxt(x)+'. '+(TYW[x.ty]||'미너비니는 이익이 먼저고(+25%↑, 가속), 매출은 그 이익이 진짜인지 확인해요.')})]):x.co!=null?el('div',{class:'verdict '+(x.co?'ok':'bad')},[el('b',{text:x.co?'SEPA 회사 목록 안':'SEPA 회사 목록 밖이라 안 사요'}),el('span',{class:'why',text:coTxt(x)+'. 미너비니 순서대로 좋은 회사를 먼저 고르고, 그 안에서 차트가 사는 자리를 만들 때 사요.'})]):null,
-        x.f!=null||x.eps!=null?el('div',{class:'verdict '+({A:'ok',B:'info',C:'bad'}[sepaG(x,kind)])},[el('b',{text:`SEPA ${sepaSc(x,kind)}점 · ${sepaG(x,kind)}등급${isPP(x)?' (파워 플레이)':''}`}),el('span',{class:'why',text:sepaTxt(x,kind)+'. 3~4점은 정상 크기, 1~2점은 절반, 0점은 안 사요.'})]):null,
+        kind!=='st1'&&(x.f!=null||x.eps!=null)?el('div',{class:'verdict '+({A:'ok',B:'info',C:'bad'}[sepaG(x,kind)])},[el('b',{text:`SEPA ${sepaSc(x,kind)}점 · ${sepaG(x,kind)}등급${isPP(x)?' (파워 플레이)':''}`}),el('span',{class:'why',text:sepaTxt(x,kind)+'. 3~4점은 정상 크기, 1~2점은 절반, 0점은 안 사요.'})]):null,
         kind==='near'&&['A','B'].includes(x.f)?el('div',{class:'verdict '+(isLead(x)?'ok':'bad')},[el('b',{text:isLead(x)?'대장주 조건 통과':'대장주가 아니에요'}),el('span',{class:'why',text:isLead(x)?'RS 90 이상, 주도 업종 안 1~3등이에요. 미너비니는 업종 안에서 가장 강한 1~2등을 사요.':leadNo(x)+'. 미너비니는 주도 업종(상위 20%) 안에서 가장 강한 종목만 사요.'})]):null,
         x.f?el('div',{class:'verdict '+(x.f==='A'?'ok':x.f==='B'?'info':'bad')},[el('b',{text:x.f==='A'?'실적도 통과 (SEPA)':x.f==='B'?'이익은 늘었지만 매출이 약해요':x.f==='N'?'실적 자료가 없어요':'실적이 약해요 · 차트만 좋은 종목'}),el('span',{class:'why',text:`최근 분기, 전년 같은 분기 대비 ${fundTxt(x)}. 미너비니 기준은 분기 이익 +25~30% 이상, 매출도 같이 늘 것.${x.f==='C'?' 차트가 좋아도 실적이 받쳐 주지 않으면 대장주가 아니에요.':''}${Math.abs(x.eps||0)>=300?' (이익 숫자가 너무 크면 일회성일 수 있어요)':''}`})]):null,
-        el('p',{class:'sub',cx:'m0',text:(kind==='brk'?`돌파 거래량 평소 ${x.vol}배 · 피벗 $${x.piv}`:`피벗 $${x.piv} · RS ${x.rs}`)+(x.ind?` · ${x.ind}`:'')}),ab,tossBtn({s:x.s}));
+        el('p',{class:'sub',cx:'m0',text:(kind==='brk'?`돌파 거래량 평소 ${x.vol}배 · 피벗 $${x.piv}`:kind==='st1'?`RS ${x.rs}`:`피벗 $${x.piv} · RS ${x.rs}`)+(x.ind?` · ${x.ind}`:'')}),ab,tossBtn({s:x.s}));
       d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(el('div',{class:'sub',text:/short/.test(String(e&&e.message))?`상장한 지 1년이 안 돼서 차트 점검은 아직 못 해요. 미너비니가 본 자리는 피벗 $${x.piv} · 손절 $${x.stop}예요.`:'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),KO[x.s]?el('span',{class:'ko',text:koShort(KO[x.s])}):'']),
-      el('span',{class:'mini',text:kind==='brk'?(gapNote(x)||`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`):(x.f?`${x.f==='N'?'실적 자료 없음':epsTxt(x)+(x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':'')}${x.fw?' · '+fwLab(x):''}\n${zoneTxt(x)}${PV?' · '+PV.tag:''}`:`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`)}),tyLine(x)?el('span',{class:'mini',text:tyLine(x)}):null]),
-     el('span',{class:'r'},[(()=>{if(x.cg==='A')return MKV0&&MKV0.tone==='bad'?el('span',{class:'chip',text:'A · 장 풀리면'}):el('span',{class:'chip ok',text:'A · 살 후보'});if((x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'투기형 · 실적 없음'});if(x.cg==='B')return el('span',{class:'chip',text:'B · 지켜봄'});if(x.cg==='L')return el('span',{class:'chip',text:'차트 대장'});if(x.cg==='C'&&!(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'안 삼'});if(x.co===false)return el('span',{class:'chip',text:'회사 기준 밖'});if(x.co&&x.fw==='bad')return el('span',{class:'chip',text:'전망 꺾임'});const G=x.co?x.g:x.f!=null||x.eps!=null?sepaG(x,kind):x.g;return el('span',{class:'chip'+(G==='A'?' ok':''),text:(x.sure?'크게 · ':'')+G+'등급'})})(),add])]);
+      el('span',{class:'mini',text:kind==='brk'?(gapNote(x)||`${(x.pr||[]).join(' · ')||x.why} · 손절 $${x.stop}`):kind==='st1'?`${x.f==='N'?'실적 자료 없음':epsTxt(x)+(x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':'')}\n${SGS[x.sg[1]].replace('바닥 · ','')} · 추세 조건 ${x.tp}/7 · 200일선 ${x.d200>=0?'위':'아래'} ${pp(Math.abs(x.d200))}`:(x.f?`${x.f==='N'?'실적 자료 없음':epsTxt(x)+(x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':'')}${x.fw?' · '+fwLab(x):''}\n${zoneTxt(x)}${PV?' · '+PV.tag:''}`:`피벗 $${x.piv}까지 ${pp(-x.dist)} · 손절 $${x.stop}`)}),tyLine(x)?el('span',{class:'mini',text:tyLine(x)}):null]),
+     el('span',{class:'r'},[(()=>{if(kind==='st1')return el('span',{class:'chip',text:`회사 ${x.cg} · 지켜봄`});if(x.cg==='A')return MKV0&&MKV0.tone==='bad'?el('span',{class:'chip',text:'A · 장 풀리면'}):el('span',{class:'chip ok',text:'A · 살 후보'});if((x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'투기형 · 실적 없음'});if(x.cg==='B')return el('span',{class:'chip',text:'B · 지켜봄'});if(x.cg==='L')return el('span',{class:'chip',text:'차트 대장'});if(x.cg==='C'&&!(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'안 삼'});if(x.co===false)return el('span',{class:'chip',text:'회사 기준 밖'});if(x.co&&x.fw==='bad')return el('span',{class:'chip',text:'전망 꺾임'});const G=x.co?x.g:x.f!=null||x.eps!=null?sepaG(x,kind):x.g;return el('span',{class:'chip'+(G==='A'?' ok':''),text:(x.sure?'크게 · ':'')+G+'등급'})})(),add])]);
   w.append(b);return w}
 // 차트 · 금액 계산 (접힌 상자): 관심 줄·추천 줄·검색 줄이 같이 씀 (12/03 해기 "관심에 넣어야만 차트 자세히 보는 게 나와 — 보고 관심 넣으려고").
 // top·end: 앞뒤에 끼울 것(메모·기록·단추). 그림은 상자를 펼칠 때 그림(같은 종목이 화면 여러 곳에 있어도 되게 id 없이 canvas를 직접 넘김)
-function chartBox(s,q,r,top,end){const cv=el('canvas',{width:640,height:410,role:'img','aria-label':s+' 차트, 피벗과 손절 후보 표시'}),w={...q,cons:r.cons,pivot:r.pivot},
-    drawW=()=>draw(cv,w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:true,stopPx:r.stop,...(r.cons.length?{pivotFrom:r.cons[r.cons.length-1][0]}:{})});
-  return el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(drawW)}},[el('summary',{text:'차트 · 금액 계산'}),el('div',{cx:'st12 mt8'},[...(top||[]),cv,
-    ...(r.mdl?[]:[el('b',{text:'필수 (하나라도 ✗면 책 기준 아님)'}),chkList(r.must),el('b',{text:'가산점 (많을수록 좋음)'}),chkList(r.bonus)]),isFinite(r.pivot)&&isFinite(r.stop)?sizeCalc(r.dist>=0?q.price:r.pivot,r.stop):null,...(end||[])])])}
+function chartBox(s,q,r,top,end){const s1=r.st==='1단계',cv=el('canvas',{width:640,height:410,role:'img','aria-label':s+(s1?' 차트':' 차트, 피벗과 손절 후보 표시')}),w={...q,cons:r.cons,pivot:r.pivot},
+    drawW=()=>draw(cv,w,{before:Math.max(120,Math.min(220,q.look-r.cons.reduce((m,x)=>Math.min(m,x[0]),q.look)+40)),base:true,pivot:!s1,stopPx:s1?null:r.stop,...(r.cons.length?{pivotFrom:r.cons[r.cons.length-1][0]}:{})});
+  return el('details',{class:'addbox more',ontoggle:e=>{if(e.currentTarget.open)requestAnimationFrame(drawW)}},[el('summary',{text:s1?'차트':'차트 · 금액 계산'}),el('div',{cx:'st12 mt8'},[...(top||[]),cv,
+    ...(r.mdl?[]:[el('b',{text:'필수 (하나라도 ✗면 책 기준 아님)'}),chkList(r.must),el('b',{text:'가산점 (많을수록 좋음)'}),chkList(r.bonus)]),!s1&&isFinite(r.pivot)&&isFinite(r.stop)?sizeCalc(r.dist>=0?q.price:r.pivot,r.stop):null,...(end||[])])])}
 // 관심 탭 맨 위 검색 (12/03 해기 "관심종목에 검색기능"): 치는 대로 내 관심 · 미너비니 추천 · 다른 종목(네이버 증권)을 한 번에 보여 줌.
 // 한글 이름·티커 둘 다. 줄은 누르면 그 자리에서 펼치고 ＋ 관심으로 바로 담음. 검색어(watch.q)는 같은 탭에서 다시 그려도 이어짐
 function wFind(V,box,mode,getW){
@@ -2687,6 +2715,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
     if(!RDY.length)buy.append(grp('살 준비 · SEPA 회사 돌파 직전',0,'좋은 회사 · 피벗 3% 안',[el('div',{class:'card sub',text:(()=>{const nb=(D.near||[]).filter(x=>isLead(x)&&['A','B'].includes(x.f));return '오늘은 SEPA 회사 목록에 든 돌파 직전 종목이 없어요. 기다려요.'})()})]));
     if(RDY.length)buy.append(grp(FC?'미너비니 추천 종목':'살 준비 · 돌파 직전',RDY.length,`${FC?(MKV0&&MKV0.tone==='bad'?'조정장이라 A도 장이 풀리면 사요\nB는 지켜봄':'A는 살 후보 · B는 지켜봄'):hasCg?'이익 +25%↑(가속) · 매출이 받쳐 줌 · 전망 안 꺾임 · RS 85↑. 하나가 모자라면 지켜봄':'좋은 회사(1년 평균 매출 +15%↑ · 최근 +10%↑ · 이익 안 줄음 · 전망 안 꺾임)'}${FC?'':' · 피벗 3% 안'} · ${D.asof.slice(5).replace('-','/')} 종가`,[foldRows(RDY,5,x=>agRow(D,have,x,'near'),r=>`나머지 ${r.length}개 보기 (A ${r.filter(x=>x.cg==='A').length} · B ${r.filter(x=>x.cg!=='A').length})`),
       FC?el('details',{class:'addbox more'},[el('summary',{text:'고르는 기준과 사는 날'}),el('p',{class:'sub',cx:'mt8',text:'추세가 살아 있음 · 이익 +25%↑(가속) · 매출이 받쳐 줌 · 전망 안 꺾임 · RS 85↑'}),el('p',{class:'sub',cx:'mt8',text:'다 맞으면 A(살 후보), 하나가 모자라면 B(지켜봄). 완벽한 종목은 없어요. 여기서 내가 골라요.'}),el('p',{class:'sub',cx:'mt8',text:bad?'이 안에서 골라 관심에 넣고 길게 지켜봐요. 지금은 조정장이라 사지 않아요.':'이 안에서 골라 관심에 넣고 길게 지켜봐요. 사는 날은 피벗을 평소 1.4배 이상 거래량으로 넘는 날이에요. 베이스 만드는 중인 종목은 기다리고, 피벗보다 5% 넘게 오른 종목은 쫓지 않아요.'})]):el('p',{class:'sub',cx:'m0',text:bad?'좋은 회사가 사는 자리 바로 아래에 있어요. 사라는 뜻이 아니라 지켜볼 종목이에요. 지금은 조정장이라 사지 않아요. 시장이 돌아설 때 가장 먼저 봐요.':'좋은 회사가 사는 자리 바로 아래에 있어요. 피벗을 평소 1.4배 이상 거래량으로 넘으면(장중이나 마감 뒤 확인) 사요. 피벗보다 5% 넘게 오르면 쫓아 사지 않아요.'})]));
+    buy.append(st1Grp(D,have));
     buy.append(el('div',{class:'rows'},[lrow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개 전부 · 관심 탭에서 보기`,()=>watch($('view')))]))}
   const H=loadMine(),L=[],R=[];
   await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);L.push({s:h.s,d:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,qty:+h.qty||0,px:q.price,cost:h.cost});
@@ -2779,7 +2808,8 @@ async function agradeCard(V){const D=await loadAG();await KOP;if(!D)return null;
   return grp(T,D.brk.length+N.length,sub,[
     (()=>{const OKb=D.brk.filter(mmOK),NOb=D.brk.filter(x=>!mmOK(x));return el('div',{},[el('div',{class:'pacct',text:OKb.length?(D.mk&&D.mk.bad?`미너비니 기준으로 돌파한 종목 ${OKb.length} · 조정장이라 지금은 안 사요`:`사는 자리 ${OKb.length} (미너비니 기준 통과)`):'미너비니 기준으로 사는 자리 없음 · 오늘은 기다려요'}),OKb.length?el('div',{class:'rows'},OKb.map(x=>row(x,'brk'))):null,
       ])})(),
-    N.length?el('div',{class:'pacct',text:hasF?(hasCo?(hasCg?`미너비니 추천 · A 살 후보 ${NA.length} · B 지켜봄 ${NB.length}${NL.length?' · 차트 대장 '+NL.length:''}`:`돌파 직전 ${N.length} · SEPA 회사 ${NA.length} · 회사 기준 밖·전망 꺾임 ${NC.length}`):`돌파 직전 ${N.length} · A(SEPA 3~4점, 정상 크기) ${NA.length} · B(1~2점, 절반) ${NB.length} · C(0점, 안 삼) ${NC.length}`):`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,tyBar,N.length?nearBox:null])}
+    N.length?el('div',{class:'pacct',text:hasF?(hasCo?(hasCg?`미너비니 추천 · A 살 후보 ${NA.length} · B 지켜봄 ${NB.length}${NL.length?' · 차트 대장 '+NL.length:''}`:`돌파 직전 ${N.length} · SEPA 회사 ${NA.length} · 회사 기준 밖·전망 꺾임 ${NC.length}`):`돌파 직전 ${N.length} · A(SEPA 3~4점, 정상 크기) ${NA.length} · B(1~2점, 절반) ${NB.length} · C(0점, 안 삼) ${NC.length}`):`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,tyBar,N.length?nearBox:null,
+    ...(D.st1&&D.st1.length?[el('div',{class:'pacct',text:`1단계에서 올라오는 종목 ${D.st1.length} · 사지 않고 지켜봐요`}),st1Fold(D,have),st1Help(D)]:[])])}
 async function watch(V){wFind.f=document.activeElement?.closest?.('.srch')?1:0;if(tab!=='watch')watch.q='';navRoot();
   if(!MKV0)loadMkt().then(M=>{MKV0=mktVerdict(M)}).catch(()=>{});
   rtMark('watch');
@@ -2843,7 +2873,7 @@ async function watch(V){wFind.f=document.activeElement?.closest?.('.srch')?1:0;i
   wItems=hs=>{const S2=loadSum();return hs.map(h=>S2[key(h)]?mkItem(h,S2[key(h)]):{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}})};
   const render=()=>{const S2=loadSum();return compactList('watch',M.map(h=>S2[key(h)]?mkItem(h,S2[key(h)]):{s:h.s,group:'늦음·깨짐',ord:9,chip:el('span',{class:'chip',text:'못 불러옴'}),mini:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}).sort((a,b)=>a.ord-b.ord||a.s.localeCompare(b.s)),['전체','A등급','B등급','C등급'],1)};
   // 피벗 돌파 알림(안드로이드 앱)에 관심 종목의 피벗을 넘김: 추세가 살아 있고 아직 늦지 않은 종목만
-  const pushPiv=()=>{try{const N=window.TrendNative;if(!N||!N.setPivots)return;const S3=loadSum();N.setPivots(JSON.stringify(loadW().map(h=>{const x=S3[key(h)];return x&&x.piv&&!['조건 깨짐','늦음'].includes(x.st)?{s:h.s,piv:x.piv,name:KO[h.s]||h.s}:null}).filter(Boolean)))}catch(e){}};
+  const pushPiv=()=>{try{const N=window.TrendNative;if(!N||!N.setPivots)return;const S3=loadSum();N.setPivots(JSON.stringify(loadW().map(h=>{const x=S3[key(h)];return x&&x.piv&&!['조건 깨짐','늦음','1단계'].includes(x.st)?{s:h.s,piv:x.piv,name:KO[h.s]||h.s}:null}).filter(Boolean)))}catch(e){}};
   const refresh=async()=>{M.forEach(h=>quote(h.s).catch(()=>{}));const [spy,F]=await wDeps(),S2=loadSum();await Promise.all(M.map(async h=>{try{const q=await quote(h.s),r=watchCheck(h,q,spy,F);const G=mmGrade(r);S2[key(h)]={t:Date.now(),g:G.g,gt:G.txt,st:r.st,tone:r.tone,okM:r.okM,okB:r.okB,nB:r.nB,dist:r.dist,price:q.price,date:q.date,piv:r.pivot?+(+r.pivot).toFixed(2):null}}catch(e){}}));saveSum(S2);pushPiv();
     {const out=pruneW(S2,key);if(out.length){const keepS=new Set(loadW().map(x=>x.s));for(let i=M.length-1;i>=0;i--)if(!keepS.has(M[i].s))M.splice(i,1)}}};
   if(haveSum){if(pre0){pre0.remove();TG.classList.remove('pend')}let listEl=render();LB.append(listEl);
