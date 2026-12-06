@@ -21,6 +21,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..'
 KST = datetime.timezone(datetime.timedelta(hours=9)); NOW = datetime.datetime.now(KST).replace(microsecond=0); TODAY = NOW.date().isoformat()
 P_FL, P_ST, P_RUN = (os.path.join(OUT, f) for f in ('flows.json', 'flows_study.json', 'flows_study_run.json'))
 WHO = 'Claude 분석'
+
+
+def short(t, n=100):
+    """요약을 짧게: n자를 넘긴 첫 문장 끝에서 끊는다(문장 가운데서 자르지 않음). 앱이 앞 100자로 같은 글인지 알아보니 n은 100 그대로."""
+    for m in re.finditer(r'(?<=[.!?])\s+', t):
+        if m.start() >= n: return t[:m.start()]
+    return t
 VERD = {'found': '이유를 찾음', 'partial': '근거 부족', 'unknown': '아직 모름'}
 STK = {'ride': '타는 중', 'turn': '돌아서는 중', 'wait': '지켜봄', 'out': '빠지는 중'}
 ERR = []
@@ -73,7 +80,7 @@ def apply(F, A):
     if A.get('flow'): f['flow'] = A['flow']
     if A.get('short'): f['short'] = A['short']
     if f.get('st') == 'unk': f['st'] = 'new'
-    w = dict(n=WHO, d=A['d'], t=A.get('sum', '')[:100])
+    w = dict(n=WHO, d=A['d'], t=short(A.get('sum', '')))
     L = f.setdefault('who', [])
     if not any(y.get('n') == WHO and y.get('d') == A['d'] for y in L): L.append(w); del L[:-12]
     for b in A.get('br') or []:
