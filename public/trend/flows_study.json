@@ -7390,5 +7390,161 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-07",
+  "id": "g-computer-software-prepac",
+  "k": "소프트웨어",
+  "new": true,
+  "q": "패키지 소프트웨어 업종이 28위인데 추천 목록에 12종목 — 업종 전체로 돈이 오나, 아니면 몇 종목만 센가?",
+  "reason": "지도에 없는 후보 · 업종 그룹 28위(72점)인데 지도 밖 추천 종목 8개",
+  "flowing": "mixed",
+  "flow_note": "업종 그룹 28위(72점), 추천 183개 중 12개가 이 업종이에요. 그런데 소프트웨어 펀드(IGV)는 석 달 -3.5%, 50일선 아래, 50일선 내림이에요. 반도체(-22%)보다 덜 빠졌을 뿐이에요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "AI로 실제 돈 버는 소프트웨어만 골라 산다(나머지는 버림)",
+    "for": [
+     "유니티 3분기 매출 +32%, AI 광고 도구 Vector 매출 +126%, 첫 회계 흑자 1억2200만달러 (mobilegamer.biz·2026-11, 정확한 날짜 확인 못 함)",
+     "옥타 3분기 매출 8억3400만달러(+12%), AI 고객 두 배 넘게, 남은 계약 50억달러 넘음 (SiliconANGLE·CNBC 2026-12-01)",
+     "세일즈포스는 다음 분기 매출 전망이 기대보다 낮아 -10.5%, 'AI로 돈 버나' 의심이 커짐 (Longbridge·rallies.ai 2026-12-03)"
+    ],
+    "against": [
+     "옥타도 다음 분기 전망이 약해서 -8% (CNBC 2026-12-01)",
+     "제타·페이컴도 실적은 기대보다 좋았는데 주가는 내림 (StockStory 2026-11)",
+     "IGV가 50일선 아래, 50일선 내림"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "반도체에서 빠진 돈이 덜 빠진 소프트웨어로 피했다",
+    "for": [
+     "석 달 수익: 반도체 -22.3%, 기술 -14.0%, 소프트웨어 IGV -3.5% (위 숫자)"
+    ],
+    "against": [
+     "시장에서 가장 센 곳은 필수소비재 +10.2%·헬스케어 +8.5% 같은 방어 업종이에요. IGV는 여전히 마이너스예요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "'AI가 소프트웨어를 망친다'는 걱정이 풀려 업종 전체가 반등",
+    "for": [
+     "IGV가 4월 바닥 대비 46% 반등했다는 글 (Archyde·Cardano Capital, 날짜 확인 못 함)",
+     "IGV 20일 +1.9%"
+    ],
+    "against": [
+     "IGV 올해 -3.3%, 11월 초 대비 약 -3% (Benzinga·BigGo 2026-12)",
+     "12-03 세일즈포스 여파로 워크데이·오토데스크·인튜이트 각각 -5% 넘게"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "업종 전체로 돈이 오는 건 아니에요(IGV 50일선 아래). 센 종목은 각자 다른 이야기를 따라요. 옥타·크라우드스트라이크·클라우드플레어는 '보안', 블랙베리(QNX)는 '자율주행·로봇', 제타·유니티는 'AI 에이전트·광고' 물길의 갈래에 가까워요.",
+  "why": "",
+  "wrong": "AI로 돈 버는 회사들(유니티·옥타)이 다음 실적에서 성장이 꺾이고 주가 힘이 70 아래로 떨어지면 가설 1이 틀린 거예요. IGV가 4월 바닥을 다시 깨도 마찬가지예요.",
+  "next": "IGV가 50일선을 되찾는지 봐요. 12월 중순 오라클·어도비 실적(날짜 확인 필요), 2027년 2월 유니티 Vector 성장률(분기 대비 20% 넘나), 3월 옥타 4분기 매출 8억4100만달러를 넘나 확인해요.",
+  "chain": [],
+  "chk": [
+   "지도에 적힌 근거는 없었어요. 추천 목록 숫자를 대신 확인했어요: 옥타 매출 +12%, 유니티 +32%는 발표와 맞음.",
+   "페이컴은 숫자가 달라요: 목록에는 매출 +29~32%, 회사 3분기 발표는 5억4380만달러로 약 +10%예요 (StockStory 2026-11-04)."
+  ],
+  "src": [
+   {
+    "t": "Okta sinks 8% as Q3 earnings beat but guidance comes in light",
+    "u": "https://www.cnbc.com/2026/12/01/okta-okta-earnings-q3-2027-.html",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Okta shares fall as soft fourth-quarter profit forecast overshadows third-quarter beat",
+    "u": "https://siliconangle.com/2026/12/01/okta-shares-fall-as-soft-fourth-quarter-profit-forecast-overshadows-third-quarter-beat/",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Salesforce Earnings Weigh on US Software Stocks",
+    "u": "https://longbridge.com/en/news/307670146",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Unity posts first profit since its IPO as Vector grows 126%",
+    "u": "https://mobilegamer.biz/unity-posts-first-profit-since-its-ipo-as-vector-grows-126/",
+    "d": ""
+   },
+   {
+    "t": "Paycom (NYSE:PAYC) exceeds Q3 2026 expectations",
+    "u": "https://www.financialcontent.com/article/stockstory-2026-11-4-paycom-nysepayc-exceeds-q3-2026-expectations",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "BlackBerry Stock Rallies 40%, Leaving Software Giants Far Behind",
+    "u": "https://www.benzinga.com/trading-ideas/movers/26/12/63813545/blackberry-stock-rallies-40-leaving-software-giants-far-behind",
+    "d": ""
+   },
+   {
+    "t": "Software Stocks (IGV) Rebound as AI Disruption Fears Easing",
+    "u": "https://www.archyde.com/software-stocks-igv-rebound-as-ai-disruption-fears-easing/",
+    "d": ""
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-12-03",
+    "t": "세일즈포스가 다음 분기 매출 전망을 기대보다 낮게 내 소프트웨어 전체를 끌어내림",
+    "hit": "세일즈포스 -10.5%(4개월 최저), 워크데이·오토데스크·인튜이트 각각 -5% 넘게",
+    "who": [
+     {
+      "n": "Longbridge",
+      "d": "2026-12-03",
+      "t": "세일즈포스가 다음 분기 매출 전망을 기대보다 낮게 내 소프트웨어 전체를 끌어내림",
+      "u": "https://longbridge.com/en/news/307670146"
+     }
+    ]
+   },
+   {
+    "b": "",
+    "d": "2026-12-01",
+    "t": "옥타가 4분기 이익·매출 전망을 기대보다 낮게 냄",
+    "hit": "4분기 매출 전망 8억3700만~8억4100만달러로 기대 미달, 시간외 -8%",
+    "who": [
+     {
+      "n": "CNBC",
+      "d": "2026-12-01",
+      "t": "옥타가 4분기 이익·매출 전망을 기대보다 낮게 냄",
+      "u": "https://www.cnbc.com/2026/12/01/okta-okta-earnings-q3-2027-.html"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-10-20",
+    "t": "블랙베리의 차량용 소프트웨어 QNX는 앞으로 받을 사용료가 12억달러를 넘어 최고예요. 주가 힘은 자동차·로봇 쪽 이야기예요.",
+    "s": "24/7 Wall St.",
+    "u": "https://247wallst.com/investing/2026/10/20/blackberry-climbs-6-as-qnx-royalty-backlog-tops-1-2b-aptiv-edges-higher-mobileye-global-holds-steady/"
+   },
+   {
+    "b": "",
+    "d": "2026-12-04",
+    "t": "스노우플레이크는 3분기 매출이 43% 늘어 17억4000만달러인데도 주가는 5% 빠졌어요. 업종 분위기가 좋은 숫자까지 누르는 때예요.",
+    "s": "JournalArta",
+    "u": "https://journalarta.com/en/2026/12/04/snowflake-falls-5-07-to-283-61-as-earnings-miss-weighs/"
+   },
+   {
+    "b": "",
+    "d": "2026-12-01",
+    "t": "옥타는 회사 역사상 가장 큰 계약 두 건을 따냈어요. 그중 하나에 'AI 에이전트용 옥타'가 들어갔어요.",
+    "s": "BigGo Finance",
+    "u": "https://finance.biggo.com/news/US_OKTA_2026-12-01"
+   }
+  ],
+  "applied": false
  }
 ]
