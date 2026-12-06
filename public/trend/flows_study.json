@@ -5907,5 +5907,166 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-06",
+  "id": "g-medical-nursing-services",
+  "k": "재택의료",
+  "new": true,
+  "q": "요양·간호 서비스 업종이 조정장에서 15위로 센 이유가 하나의 '○○가 온다'인가요?",
+  "reason": "지도에 없는 후보 · 업종 그룹 15위(80점)인데 지도 밖 추천 종목 2개",
+  "flowing": "yes",
+  "flow_note": "조정장인데 업종 그룹 130개 중 15위(80점), 추천 목록 3종목(BTSG 상대강도 92·AVAH 91·LFST 96). 헬스케어 ETF 석 달 +8.5%, 반도체 -22.3%. 회사별 50일선은 자료 없음.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "회사마다 실적이 빨라짐(전문의약품 약국·정신건강·재택간호)",
+    "for": [
+     "BTSG 3분기 매출 +26% 42.1억 달러, 전문의약품·주사제 +34%, 올해 전망 상향 (SEC 8-K·Zacks, 2026-11)",
+     "LFST 3분기 매출 +25% 4.56억 달러, 올해 전망 상향 (SEC 8-K, 2026-11-05)",
+     "AVAH 3분기 매출 +11.8%, 영업 이익 지표 +25% 1억 달러, 전망 세 번째 상향 (SEC 8-K, 2026-11-12)"
+    ],
+    "against": [
+     "세 회사 성장 이유가 신약 유통·정신건강·소아 간호로 달라 한 물길로 안 묶임",
+     "AVAH 매출 성장률이 15.9→13.7→11.8%로 분기마다 느려짐 (Earnings Whispers, 2026-11)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "기술주에서 빠진 돈이 헬스케어로 이동",
+    "for": [
+     "헬스케어 ETF 석 달 +8.5%·50일선 위, 반도체 -22.3% (받은 숫자, 2026-12-04)",
+     "RBC가 10월 헬스케어 비중 확대, 기술은 중립으로 내림 (Advisor Perspectives, 2026-10-27)"
+    ],
+    "against": [
+     "헬스케어 전체 이야기라 지도의 '헬스케어' 물길과 겹침",
+     "2022년에도 비슷한 이동이 금방 식었다는 지적 (Reuters via Kitco, 2026-08-05)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "재택 돌봄 정책 순풍",
+    "for": [
+     "메디케어 2027년 재택 건강관리 지급 +2.4% 확정 (CMS, 2026-11-04)"
+    ],
+    "against": [
+     "같은 규정에 기본 단가 -3.0% 임시 조정 포함 (CMS, 2026-11-04)",
+     "주 정부들이 재택·지역 돌봄 단가와 혜택을 줄임 (CBPP·KFF, 2026)",
+     "AVAH 캘리포니아 단가 인상은 아직 임시"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "업종 주가 힘은 분명하지만 세 회사의 이유(신약 유통·정신건강·재택간호)가 달라 하나의 물길이 아니에요. 돈의 큰 흐름은 기술주에서 헬스케어로의 이동이라 지도의 '헬스케어(헬스케어·제약)' 물길에 붙는 갈래(의료 서비스)로 봐요.",
+  "why": "",
+  "wrong": "BTSG·LFST가 전망을 내리거나 신약 유통 성장이 20%대 아래로 꺾이면 틀린 거예요. 헬스케어 ETF가 50일선 아래로 가고 기술주가 다시 앞서면 이동 가설도 약해져요.",
+  "next": "2027년 2~3월 4분기 실적: BTSG 올해 매출 159~161억 달러 달성, AVAH 성장률 11.8% 유지, LFST 2027년 전망. 2027년 1월 주 예산안 볼 것.",
+  "chain": [],
+  "chk": [
+   "지도에 적힌 근거가 없어 확인할 것이 없었어요"
+  ],
+  "src": [
+   {
+    "t": "BrightSpring Q3 2026 results and raised guidance (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001865782/000119312526326654/btsg-ex99_1.htm",
+    "d": ""
+   },
+   {
+    "t": "Aveanna Q3 2026 results (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001832332/000119312526456864/avah-ex99_1.htm",
+    "d": "2026-11-12"
+   },
+   {
+    "t": "Aveanna clears consensus... slowing revenue growth (Earnings Whispers)",
+    "u": "https://finviz.com/news/422012/aveanna-clears-consensus-but-falls-short-of-the-whisper-as-a-record-ebitda-quarter-meets-slowing-revenue-growth-and-a-temporary-california-rate-win",
+    "d": ""
+   },
+   {
+    "t": "LifeStance Q3 2026 results (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001845257/000119312526447943/lfst-ex99_2.htm",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "CY 2027 Home Health PPS Final Rule fact sheet",
+    "u": "https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-home-health-prospective-payment-system-final-rule-cms-1844-f",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Healthcare stocks as anti-AI bet (Bloomberg via Advisor Perspectives)",
+    "u": "https://www.advisorperspectives.com/articles/2026/10/27/healthcare-stocks-anti-ai-bet-investors-defensive",
+    "d": "2026-10-27"
+   },
+   {
+    "t": "State legislative sessions after federal Medicaid cuts (CBPP)",
+    "u": "https://www.cbpp.org/research/health/state-legislative-sessions-highlight-choice-between-protecting-coverage-and",
+    "d": "2026"
+   },
+   {
+    "t": "Nebraska Medicaid waiver changes affecting in-home care",
+    "u": "https://www.wowt.com/2026/11/23/nebraska-announces-medicaid-waiver-changes-affecting-families-who-care-disabled-relatives-home/?outputType=amp",
+    "d": "2026-11-23"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-11-23",
+    "t": "네브래스카 발달장애 돌봄 회사 단가 인하·대기자 명단",
+    "hit": "2027-01-01부터 단가 -4%, 2028년에 -4% 더. 재택·지역 돌봄 회사 매출 단가 하락",
+    "who": [
+     {
+      "n": "WOWT",
+      "d": "2026-11-23",
+      "t": "네브래스카 발달장애 돌봄 회사 단가 인하·대기자 명단",
+      "u": "https://www.wowt.com/2026/11/23/nebraska-announces-medicaid-waiver-changes-affecting-families-who-care-disabled-relatives-home/?outputType=amp"
+     }
+    ]
+   },
+   {
+    "b": "",
+    "d": "2026-11-04",
+    "t": "메디케어 2027년 재택 건강관리 기본 단가 -3.0% 임시 조정",
+    "hit": "전체 지급은 +2.4%(약 4.15억 달러)지만 기본 단가 -3.0% 조정이 같이 들어감",
+    "who": [
+     {
+      "n": "CMS",
+      "d": "2026-11-04",
+      "t": "메디케어 2027년 재택 건강관리 기본 단가 -3.0% 임시 조정",
+      "u": "https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-home-health-prospective-payment-system-final-rule-cms-1844-f"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-12-06",
+    "t": "BTSG는 소수 약국만 유통하는 신약을 3분기에 7개 새로 받아(올해 19개) 모두 162개를 다뤄요. 전문의약품·주사제 매출 31.8억 달러(+34%), 동네 약국 쪽은 -6.3%",
+    "s": "Zacks",
+    "u": "https://zacks.com/stock/news/3020993/brightspring-q3-earnings-beat-on-specialty-growth-26-view-raised"
+   },
+   {
+    "b": "",
+    "d": "2026-11-05",
+    "t": "LFST 임상의 8,863명(분기에 순 321명 늘어남), 올해 매출 전망 17.41~17.61억 달러로 상향. 2027년엔 전자의무기록 교체 비용 부담",
+    "s": "SEC 8-K",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001845257/000119312526447943/lfst-ex99_2.htm"
+   },
+   {
+    "b": "",
+    "d": "2026-08-05",
+    "t": "2026년 7월 펀드매니저 조사에서 헬스케어 '비중 확대'가 순 32%로 6월 14%에서 크게 늘었어요",
+    "s": "Reuters via Kitco",
+    "u": "https://www.kitco.com/news/off-the-wire/2026-08-05/wall-street-warms-healthcare-stocks-tech-trade-faces-turbulence"
+   }
+  ],
+  "applied": false
  }
 ]
