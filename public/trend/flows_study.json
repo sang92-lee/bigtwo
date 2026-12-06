@@ -6599,5 +6599,137 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-07",
+  "id": "g-integrated-freight-logis",
+  "k": "국제물류",
+  "new": true,
+  "q": "통합 화물·물류 업종이 왜 업종 순위 17위까지 올라왔고, 새 물길인가요?",
+  "reason": "지도에 없는 후보 · 업종 그룹 17위(78점)인데 지도 밖 추천 종목 2개",
+  "flowing": "mixed",
+  "flow_note": "업종 그룹 130개 중 17위(78점), 추천 목록 RLGT·EXPD는 이익·매출이 빨라져요. 하지만 산업재 ETF 3달 -2.4%·200일선 아래, 항공화물 47점·트럭 33점이라 운송 전체는 약해요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "AI 서버·반도체 장비를 비행기로 실어 나르는 수요가 늘었다",
+    "for": [
+     "EXPD 3분기 매출 +42%(41억1천만 달러), 항공 매출 +51%, 항공 톤수 +13%, 하이퍼스케일러 수요가 큰 동력 (회사 발표 2026-11-03)",
+     "대만·한국·일본·동남아발 서버·칩 장비가 태평양 항공 수요를 이끈다 (C.H. Robinson 11월 시장 보고 2026-11-05)",
+     "45주차 아시아→미국 항공 운임 작년보다 +44%, 대만 AI 수출로 미국행 물량 +7% (WorldACD, 2026-11 초)"
+    ],
+    "against": [
+     "11월 북미행 항공 물량은 10월보다 약 -4%로, 물량보다 운임이 오른 것 (Xeneta 11월 자료, 2026-11)",
+     "추천 목록의 EXPD 매출 +16%와 회사 발표 +42%가 달라 데이터 점검이 필요해요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "태풍·홍해·호르무즈 우회로 운임이 올라 주선사 마진이 커졌다",
+    "for": [
+     "아시아 항만에 태풍이 세 번 이어져 혼잡, 연말까지 이어질 것 (EXPD 발표 2026-11-03)",
+     "홍해·호르무즈 차질로 해상 운임이 높게 유지, 태풍 전세기가 영업이익에 100만~200만 달러 더함 (RLGT 실적 발표 2026-11-09)"
+    ],
+    "against": [
+     "RLGT 스스로 길이 정상화되면 해상·항공 마진이 줄 수 있다고 경고 (2026-11-09)",
+     "선사들이 수에즈 통항을 늘려 선복이 늘 전망 (Drewry, 날짜 확인 못 함)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "관세 복잡성·관세 환급 업무로 통관 대행 수요가 늘었다",
+    "for": [
+     "EXPD 통관 대행 매출 +29.4%(14억6천만 달러), 3분기 연속 두 자릿수 (2026-11-03)",
+     "대법원이 국제비상경제권법 관세 무효 판결(2026-02-20), 환급 대상 1,600억 달러 넘음 (SupplyChainBrain 등)"
+    ],
+    "against": [
+     "관세가 안정되면 통관 부서가 한가해질 것이라는 업계 전망, 환급 업무 매출 숫자는 확인 못 함"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "AI 서버 항공 화물과 태풍·우회 운임 덕에 국제 주선사 실적이 빨라진 건 출처 둘 이상으로 확인돼요. 다만 지도에 이미 있는 '운송' 물길의 한 갈래(국제 주선·항공 화물)이고, AI 화물 쪽은 '데이터센터'에도 닿아요. 운임 효과가 일시적일 수 있어 partial로 둬요.",
+  "why": "",
+  "wrong": "1~2월 아시아→미국 항공 운임과 물량이 함께 꺾이고, EXPD 항공 톤수 증가가 멈추면 태풍·우회가 만든 일시적인 반짝 효과였다는 뜻이에요.",
+  "next": "2027년 2월 RLGT 2분기·EXPD 4분기 실적에서 항공 톤수와 하이퍼스케일러 언급, WorldACD 아시아→미국 운임 +44%가 유지되는지",
+  "chain": [],
+  "chk": [
+   "지도에 적힌 근거가 없어 확인할 것이 없음",
+   "추천 목록 EXPD 최근 분기 매출 +16%는 회사 발표 +42%(2026-11-03)와 숫자가 다름"
+  ],
+  "src": [
+   {
+    "t": "Expeditors Reports Third Quarter 2026 EPS of $2.65",
+    "u": "https://www.nasdaq.com/press-release/expeditors-reports-third-quarter-2026-eps-265-2026-11-03",
+    "d": "2026-11-03"
+   },
+   {
+    "t": "Expeditors Q3 2026 profit rises 55% (8-K)",
+    "u": "https://www.stocktitan.net/sec-filings/EXPD/8-k-expeditors-international-of-washington-inc-reports-material-event-8dc67312ba79.html",
+    "d": "2026-11-03"
+   },
+   {
+    "t": "Radiant Logistics results for first fiscal quarter ended Sep 30, 2026",
+    "u": "https://finviz.com/news/419422/radiant-logistics-announces-results-for-the-first-fiscal-quarter-ended-september-30-2026",
+    "d": "2026-11-09"
+   },
+   {
+    "t": "Radiant (RLGT) Q1 2027 Earnings Call Transcript",
+    "u": "https://nasdaq.com/articles/radiant-rlgt-q1-2027-earnings-call-transcript",
+    "d": "2026-11-09"
+   },
+   {
+    "t": "C.H. Robinson Edge Report Nov 2026 Air",
+    "u": "https://www.chrobinson.com/en-us/resources/insights-and-advisories/north-america-freight-insights/nov-2026-freight-market-update/air/",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "C.H. Robinson Q3 2026 earnings summary",
+    "u": "https://www.chrobinson.com/about-us/newsroom/news/2026/q3-2026-earnings-summary",
+    "d": "2026-10-28"
+   },
+   {
+    "t": "Post-IEEPA, Practical Steps for Importers and Customs Brokers",
+    "u": "https://www.supplychainbrain.com/technology/sc-finance-revenue-management/blog/15882118/post-ieepa-practical-steps-for-importers-and-customs-brokers",
+    "d": "2026-03-01"
+   },
+   {
+    "t": "Global air cargo traffic falls 2% as rates continue to increase",
+    "u": "https://www.stattimes.com/amp/air-cargo/global-air-cargo-traffic-falls-2-as-rates-continue-to-increase-1361323",
+    "d": "2026-11-15"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-10-28",
+    "t": "C.H. Robinson 3분기 매출 +29.5%(53억6천만 달러), 북미 물량 +3.5%로 업계 지수(-0.3%)보다 14분기 연속 셈. 다만 비용이 늘어 주가는 떨어졌어요",
+    "s": "C.H. Robinson 실적 요약",
+    "u": "https://www.chrobinson.com/about-us/newsroom/news/2026/q3-2026-earnings-summary"
+   },
+   {
+    "b": "",
+    "d": "2026-11-09",
+    "t": "Radiant 매출 +23.4%(2억8천만 달러), 영업이익(EBITDA) +79%, 데이터센터 관련 고객 10곳 넘음. 빚을 빼면 순부채 0",
+    "s": "Radiant 실적 발표",
+    "u": "https://finviz.com/news/419422/radiant-logistics-announces-results-for-the-first-fiscal-quarter-ended-september-30-2026"
+   },
+   {
+    "b": "",
+    "d": "2026-11-30",
+    "t": "데이터센터 관련 세계 항공 화물은 한 달 약 10만7천 톤으로 추정돼요(Aevean 추정)",
+    "s": "shattered.io",
+    "u": "https://shattered.io/ai-data-centre-airfreight-boom-107000-tonnes-a-month-nov-30/"
+   }
+  ],
+  "applied": false
  }
 ]
