@@ -6731,5 +6731,199 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-07",
+  "id": "g-food-distributors",
+  "k": "식자재유통",
+  "new": true,
+  "q": "식자재 유통 업종이 업종 그룹 18위로 센데, 이게 새 물길인가요, 방어주 쏠림인가요?",
+  "reason": "지도에 없는 후보 · 업종 그룹 18위(78점)인데 지도 밖 추천 종목 2개",
+  "flowing": "mixed",
+  "flow_note": "업종 그룹 130개 중 18위(78점)이고 추천 목록에 CHEF(RS 90)·USFD(RS 84)가 있어요. 필수소비재 ETF는 3달 +10.2%로 1위예요. 그런데 CHEF는 10월 고점 118.5달러에서 11월 말 101달러대로 내려왔고, 종목별 50일선·거래량 숫자는 없어요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "매출은 느려도 독립 식당 비중·생산성으로 이익이 빨라짐",
+    "for": [
+     "USFD 3분기 조정 주당이익 +17.8%, 이익률 +0.38%p, 독립 식당 물량 +5% (회사 발표·2026-11-05)",
+     "CHEF 3분기 매출 +11.2%, 조정 EBITDA 6,510만→8,220만 달러, 연간 전망 올림 (SEC 8-K·2026-10-28)",
+     "PFGC 독립 식당 물량 +7.8%, 조정 주당이익 +11.9% (회사 발표·2026-11-04)"
+    ],
+    "against": [
+     "USFD 매출이 예상보다 적었고 수요 약화·기름값 때문에 매출 전망을 4~6%에서 4~5%로 낮춤 (2026-11-05)",
+     "USFD 이익 증가분 중 4,900만 달러는 회계상 후입선출 효과 (2026-11-05)",
+     "CHEF 자체 성장률이 2분기보다 느려짐, 전망 중간값이 예상치보다 약간 낮음"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "기술주 조정 때 방어주로 돈이 옮겨감",
+    "for": [
+     "필수소비재 ETF 3달 +10.2%로 1위, 반도체 ETF -22.3% (위 숫자)",
+     "10월 세계 필수소비재 지수 +10.6%, 1998년 뒤 최고 달이라는 보도 (Zacks·2026-11, 원자료 확인 못 함)"
+    ],
+    "against": [
+     "같은 필수소비재 안에서 포장식품 47점, 식료품 체인 43점으로 약함",
+     "식자재 유통은 외식 손님 수에 흔들려서 순수 방어주가 아님. CHEF는 고점에서 약 14% 내려옴"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "업계 재편(합병) 기대",
+    "for": [
+     "USFD·PFGC가 2025년에 합병 협상을 함 (FreightWaves·2025-11)"
+    ],
+    "against": [
+     "2025-11-24 협상이 끝났고, 2026년에 다시 시작했다는 소식은 못 찾음"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "식자재 유통 회사들의 이익이 빨라지는 건 세 회사 실적으로 확인돼요. 하지만 매출 전망은 낮아지고 주가는 고점에서 내려와서 돈이 꾸준히 오는지 확실하지 않아요. 새 물길보다는 '소비재' 물길의 외식 공급망 갈래나 방어주 쏠림의 일부로 보는 게 맞아요.",
+  "why": "",
+  "wrong": "이 해석이 틀렸다면 독립 식당 물량이 2%대로 떨어지거나, 전망을 또 낮추거나, 기술주가 반등할 때 CHEF·USFD가 50일선 아래로 밀리는 모습이 보일 거예요.",
+  "next": "2월 초 USFD 4분기 실적(독립 식당 물량 +4% 넘나), 1월 말 시스코 2분기(동네 식당 물량 2.5% 지키나), CHEF가 118.5달러 고점을 다시 넘나 확인해요.",
+  "chain": [
+   {
+    "n": "독립식당 공급",
+    "sub": "식당 직배송",
+    "note": "체인 식당보다 이윤이 높은 독립 식당 물량을 누가 더 가져가나가 이익을 가름. 자체 브랜드와 배송 효율이 강점이에요.",
+    "cos": [
+     "US Foods USFD",
+     "Performance Food PFGC",
+     "Sysco SYY"
+    ],
+    "why": [
+     {
+      "nm": "US Foods USFD",
+      "why": "3분기 조정 주당이익 +17.8%, 독립 식당 물량 +5%, 이익률 5.3%"
+     },
+     {
+      "nm": "Performance Food PFGC",
+      "why": "1분기 매출 +5.5%(180억 달러), 독립 식당 물량 +7.8%"
+     },
+     {
+      "nm": "Sysco SYY",
+      "why": "동네 식당 물량 +2.7%, 자체 브랜드 비중 46.6%"
+     }
+    ]
+   },
+   {
+    "n": "고급 식재료",
+    "sub": "고급 식당",
+    "note": "고급 식당·호텔용 특수 식재료는 경쟁이 적어 이익률이 높아요.",
+    "cos": [
+     "Chefs' Warehouse CHEF"
+    ],
+    "why": [
+     {
+      "nm": "Chefs' Warehouse CHEF",
+      "why": "3분기 매출 +11.2%, 조정 EBITDA +26%, 연간 전망 올림"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "지도에 적혀 있던 근거가 없어서 확인할 것이 없었어요."
+  ],
+  "src": [
+   {
+    "t": "US Foods Reports Third Quarter Fiscal Year 2026 Earnings (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001665918/000166591826000053/usfd09262026ex991.htm",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "The Chefs' Warehouse Reports Third Quarter 2026 Financial Results (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001517175/000151717526000034/pressreleaseex99109252026.htm",
+    "d": "2026-10-28"
+   },
+   {
+    "t": "Performance Food Group Reports First-Quarter Fiscal 2027 Results",
+    "u": "https://www.morningstar.com/news/business-wire/20261104581022/performance-food-group-company-reports-first-quarter-fiscal-2027-results",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "What Sysco said on its Q1 earnings call",
+    "u": "https://marketbeat.com/instant-alerts/transcript-what-sysco-syy-said-on-its-q1-earnings-call-2026-11-04",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Is AI frenzy pushing investors toward consumer staples",
+    "u": "https://www.zacks.com/stock/news/3037304/is-ai-frenzy-pushing-investors-toward-consumer-staples",
+    "d": "2026-11"
+   },
+   {
+    "t": "Chefs' Warehouse stock lifted to Buy by Wall Street Zen",
+    "u": "https://www.defenseworld.net/2026/11/29/chefs-warehouse-nasdaqchef-stock-lifted-to-buy-by-wall-street-zen.html",
+    "d": "2026-11-29"
+   },
+   {
+    "t": "Performance Food Group, US Foods end merger talks",
+    "u": "https://www.freightwaves.com/news/performance-food-group-us-foods-end-merger-talks",
+    "d": "2025-11-24"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-11-05",
+    "t": "US Foods가 수요 약화·기름값 상승으로 매출 전망을 낮춤",
+    "hit": "USFD 연간 매출 성장 4~6%→4~5%, 3분기 매출 104억 달러로 예상치 105.6억~106.1억 달러보다 적음",
+    "who": [
+     {
+      "n": "247 Wall St.",
+      "d": "2026-11-05",
+      "t": "US Foods가 수요 약화·기름값 상승으로 매출 전망을 낮춤",
+      "u": "https://247wallst.com/cards/us-foods-q3-2026-earnings-usfd-01m6ntragn75brxrg42xpyjz39"
+     }
+    ]
+   },
+   {
+    "b": "",
+    "d": "2026-11-04",
+    "t": "시스코가 연간 매출 성장을 전망 범위 아래쪽으로 봄(물가 상승 둔화), 8월 식중독 여파",
+    "hit": "시스코 2027회계연도 매출 성장 6~7% 중 아래쪽 예상",
+    "who": [
+     {
+      "n": "Zacks",
+      "d": "2026-11-04",
+      "t": "시스코가 연간 매출 성장을 전망 범위 아래쪽으로 봄(물가 상승 둔화), 8월 식중독 여파",
+      "u": "https://www.zacks.com/stock/news/3021954/sysco-q1-earnings-beat-estimates-sales-miss-despite-volume-growth"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-10-28",
+    "t": "CHEF 새 EBITDA 전망 3.17억~3.21억 달러는 이익률 약 7%로, 2028년 목표를 2년 일찍 채우는 수준이라는 분석",
+    "s": "Finviz",
+    "u": "https://finviz.com/news/410151/chefs-warehouse-beats-and-raises-again-as-margin-gains-outrun-a-cooling-top-line"
+   },
+   {
+    "b": "",
+    "d": "2026-11-04",
+    "t": "PFGC는 2분기 매출 170억~172억 달러, 조정 EBITDA 4.9억~5.1억 달러를 전망했고, 식재료 원가 상승률은 약 3.4%",
+    "s": "Business Wire(Mornin",
+    "u": "https://www.morningstar.com/news/business-wire/20261104581022/performance-food-group-company-reports-first-quarter-fiscal-2027-results"
+   },
+   {
+    "b": "",
+    "d": "2025-11-24",
+    "t": "USFD·PFGC 합병 협상이 끝남. 합쳤다면 연 매출 1,000억 달러가 넘는 미국 최대 식자재 유통사가 될 뻔했어요",
+    "s": "FreightWaves",
+    "u": "https://www.freightwaves.com/news/performance-food-group-us-foods-end-merger-talks"
+   }
+  ],
+  "applied": false
  }
 ]
