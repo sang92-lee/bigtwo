@@ -1,74 +1,38 @@
 {
- "t": "2026-12-07T02:28:13+09:00",
+ "t": "2026-12-07T04:28:17+09:00",
  "ok": true,
  "how": "Claude Code·Max 구독",
- "msg": "Food Distributors 공부: 근거 부족 · 반대 의견 2 · 공부한 내용 3",
- "id": "g-food-distributors",
+ "msg": "데이터센터 공부: 근거 부족 · 공부한 내용 2",
+ "id": "dc",
  "verdict": "partial",
- "sum": "식자재 유통 회사들의 이익이 빨라지는 건 세 회사 실적으로 확인돼요. 하지만 매출 전망은 낮아지고 주가는 고점에서 내려와서 돈이 꾸준히 오는지 확실하지 않아요. 새 물길보다는 '소비재' 물길의 외식 공급망 갈래나 방어주 쏠림의 일부로 보는 게 맞아요.",
+ "sum": "전력망·냉각·네트워크는 실적(아리스타 +58.5%, 한국 전력기기 영업이익 +30%대)과 삼성 인수 보도라는 근거가 있어요. 하지만 같은 자리 미국 회사가 따라오지 않고 수급이 섞였고 인수도 계약 전이에요. 근거가 팽팽해서 지도는 고치지 않아요.",
  "add": {
-  "id": "g-food-distributors",
+  "id": "dc",
   "d": "2026-12-07",
   "verdict": "partial",
-  "sum": "식자재 유통 회사들의 이익이 빨라지는 건 세 회사 실적으로 확인돼요. 하지만 매출 전망은 낮아지고 주가는 고점에서 내려와서 돈이 꾸준히 오는지 확실하지 않아요. 새 물길보다는 '소비재' 물길의 외식 공급망 갈래나 방어주 쏠림의 일부로 보는 게 맞아요.",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-11-05",
-    "t": "US Foods가 수요 약화·기름값 상승으로 매출 전망을 낮춤",
-    "hit": "USFD 연간 매출 성장 4~6%→4~5%, 3분기 매출 104억 달러로 예상치 105.6억~106.1억 달러보다 적음",
-    "who": [
-     {
-      "n": "247 Wall St.",
-      "d": "2026-11-05",
-      "t": "US Foods가 수요 약화·기름값 상승으로 매출 전망을 낮춤",
-      "u": "https://247wallst.com/cards/us-foods-q3-2026-earnings-usfd-01m6ntragn75brxrg42xpyjz39"
-     }
-    ]
-   },
-   {
-    "b": "",
-    "d": "2026-11-04",
-    "t": "시스코가 연간 매출 성장을 전망 범위 아래쪽으로 봄(물가 상승 둔화), 8월 식중독 여파",
-    "hit": "시스코 2027회계연도 매출 성장 6~7% 중 아래쪽 예상",
-    "who": [
-     {
-      "n": "Zacks",
-      "d": "2026-11-04",
-      "t": "시스코가 연간 매출 성장을 전망 범위 아래쪽으로 봄(물가 상승 둔화), 8월 식중독 여파",
-      "u": "https://www.zacks.com/stock/news/3021954/sysco-q1-earnings-beat-estimates-sales-miss-despite-volume-growth"
-     }
-    ]
-   }
-  ],
+  "sum": "전력망·냉각·네트워크는 실적(아리스타 +58.5%, 한국 전력기기 영업이익 +30%대)과 삼성 인수 보도라는 근거가 있어요. 하지만 같은 자리 미국 회사가 따라오지 않고 수급이 섞였고 인수도 계약 전이에요. 근거가 팽팽해서 지도는 고치지 않아요.",
+  "dam": [],
   "memo": [
    {
-    "b": "",
-    "d": "2026-10-28",
-    "t": "CHEF 새 EBITDA 전망 3.17억~3.21억 달러는 이익률 약 7%로, 2028년 목표를 2년 일찍 채우는 수준이라는 분석",
-    "s": "Finviz",
-    "u": "https://finviz.com/news/410151/chefs-warehouse-beats-and-raises-again-as-margin-gains-outrun-a-cooling-top-line"
+    "b": "통신 연결",
+    "d": "2026-11-03",
+    "t": "아리스타 3분기 매출 36.6억 달러(+58.5%)로 상장 뒤 가장 빠르게 늘었어요. 2027년 매출 38~40% 성장, AI 네트워크 매출은 35억→70억 달러를 목표로 해요",
+    "s": "Crypto Briefing",
+    "u": "https://cryptobriefing.com/arista-networks-58-percent-revenue-growth/"
    },
    {
-    "b": "",
-    "d": "2026-11-04",
-    "t": "PFGC는 2분기 매출 170억~172억 달러, 조정 EBITDA 4.9억~5.1억 달러를 전망했고, 식재료 원가 상승률은 약 3.4%",
-    "s": "Business Wire(Mornin",
-    "u": "https://www.morningstar.com/news/business-wire/20261104581022/performance-food-group-company-reports-first-quarter-fiscal-2027-results"
-   },
-   {
-    "b": "",
-    "d": "2025-11-24",
-    "t": "USFD·PFGC 합병 협상이 끝남. 합쳤다면 연 매출 1,000억 달러가 넘는 미국 최대 식자재 유통사가 될 뻔했어요",
-    "s": "FreightWaves",
-    "u": "https://www.freightwaves.com/news/performance-food-group-us-foods-end-merger-talks"
+    "b": "자본",
+    "d": "2026-12-04",
+    "t": "코어위브가 메타 계약 칩을 담보로 43억 달러를 빌리는데 주문이 100억 달러 넘게 몰려 금리를 0.25%포인트 낮췄어요. 메타가 뒤에 있으면 돈은 아직 모여요. 그래도 주가는 하루 약 -11%였어요",
+    "s": "Business Upturn",
+    "u": "https://businessupturn.com/usa/money/us-markets/coreweave-stock-drops-11-despite-10-billion-loan-demand-as-ai-debt-concerns-deepen/"
    }
   ]
  },
  "use": [
-  0,
-  49.0,
-  1.0,
-  49.0
+  3.0,
+  50.0,
+  3.0,
+  50.0
  ]
 }
