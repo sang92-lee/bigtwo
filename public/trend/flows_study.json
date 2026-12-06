@@ -6068,5 +6068,146 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-06",
+  "id": "robotaxi",
+  "k": "자율주행",
+  "new": false,
+  "q": "자율주행 소식(중국 판매·유럽 표결·라스베이거스 무인 택시)이 쏟아지는데 왜 숫자는 빠지나, 돈은 정말 이 물길로 오나",
+  "reason": "'새로 생김'인데 숫자는 빠지는 중",
+  "flowing": "mixed",
+  "flow_note": "3개 중 테슬라만 50일선 위(석 달 +16%)예요. 우버·현대차는 200일선 아래, 한 달 가운데 값 -7.3%로 지도 전체(+2.8%)보다 약하고 큰 거래량 상승 2/하락 5예요.",
+  "num": {
+   "n": 3,
+   "r1m": -7.3,
+   "r3m": -14.8,
+   "a50": 1,
+   "a200": 1,
+   "a50h": [
+    1,
+    1,
+    1
+   ],
+   "acc": 2,
+   "dis": 5,
+   "pw": 1,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "운전 소프트웨어 판매가 열리며 돈이 테슬라로만 간다",
+    "for": [
+     "중국 당국이 12월 4일 테슬라 운전 보조 확대를 일부 승인, 6만4천 위안에 차례로 배포 (로이터 전재 The Standard·2026-12-04)",
+     "프랑스 교통장관이 15일 유럽 표결에 찬성하겠다고 발표 (Drive Tesla·Tesla Mag·2026-12-04~05)",
+     "테슬라 석 달 +16%로 지도 전체(-4.0%)보다 세고 50일선·200일선 위 (지도 숫자·2026-12-04)"
+    ],
+    "against": [
+     "유럽 승인엔 15개국·인구 65% 필요한데 찬성 아직 13개국, 15일 표결 여부도 불확실 (fsdtracker.eu·2026-12)",
+     "중국 실제 사용은 2~6주 뒤, 2023년 이전 차는 못 씀. 테슬라 큰 거래량 상승일 0·하락일 2, 고점서 -17.7%"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "무인 택시가 늘수록 중개 앱(우버)은 밀려날까 걱정을 산다",
+    "for": [
+     "우버는 예약액이 20% 늘었는데도 올해 주가가 20%쯤 빠져 1년 최저 근처 (Yahoo Finance·2026-12)",
+     "테슬라 무인 택시·죽스 소식 날마다 우버가 2.9~4% 하락 (Yahoo Finance·2026)"
+    ],
+    "against": [
+     "우버는 모셔널·죽스와 손잡고 라스베이거스에서 무인 택시 두 곳을 앱에 올린 첫 도시를 만듦 (Review-Journal·2026-12-02)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "현대차 하락은 무인 택시와 상관없는 자체 문제다",
+    "for": [
+     "최고가 78만3천 원에서 27만7천5백 원, 65% 넘게 하락. 국내 수입 전기차 비중 25%→44.4% (뷰어스·2026-12-01)"
+    ],
+    "against": [
+     "12월 초 하루하루 하락엔 뚜렷한 공시·악재가 확인되지 않음 (재경일보·2026-12)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "소식은 진짜예요. 중국 일부 승인, 프랑스 찬성, 모셔널 무인 영업 모두 확인했어요. 그런데 돈은 물길 전체가 아니라 테슬라에만 조금 들어오고, 그것도 큰 거래량 매수 흔적이 없어요. 우버는 오히려 무인 택시 걱정에 빠지고 현대차는 자기 문제로 빠져요. 15일 표결과 중국 실제 사용 전까지는 판단을 미뤄요.",
+  "why": "",
+  "wrong": "15일 표결이 미뤄지거나 부결되고, 중국 실제 사용이 또 늦어지고, 테슬라가 50일선 아래로 내려가며 큰 거래량 하락일이 늘면 '소프트웨어로 돈이 온다'는 틀린 거예요.",
+  "next": "12월 15일 유럽연합 위원회 표결(찬성 15개국·인구 65% 넘나), 중국 실제 사용 시작(12월 중순~1월 중순), 테슬라 50일선 유지·큰 거래량 상승일, 우버 200일선 회복.",
+  "chain": [],
+  "chk": [
+   "테슬라 중국 6만4천 위안: 맞음. 다만 '실제로 풀기'보단 12월 4일 일부 승인·차례 배포, 실제 사용은 2~6주 뒤, 신형 컴퓨터 탑재 차만 돼요.",
+   "프랑스 15일 표결 찬성: 맞음(12월 4일 교통장관 발표). 다만 찬성 13개국으로 아직 15개국 기준에 못 미쳐요.",
+   "모셔널·우버 12월 2일부터 안전요원 없이 유료 운행: 맞음. 요금은 일반 우버와 비슷하고, 차 대수는 매체마다 12대 안팎~24대로 달라요."
+  ],
+  "src": [
+   {
+    "t": "Tesla rolls out assisted driving upgrade in China in regulatory breakthrough",
+    "u": "https://www.thestandard.com.hk/finance/article/350516/Tesla-rolls-out-assisted-driving-upgrade-in-China-in-regulatory-breakthrough",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "France says it will vote yes on EU-wide Tesla Assisted Driving approval",
+    "u": "https://driveteslacanada.ca/news/france-vote-yes-eu-tesla-assisted-driving/",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "France will vote for Tesla Assisted Driving at the EU's 15 December vote",
+    "u": "https://fsdtracker.eu/blog/france-will-vote-for-tesla-assisted-driving-at-the-eu-s-15-december-vote",
+    "d": "2026-12-05"
+   },
+   {
+    "t": "Uber partners with Motional on fully driverless Las Vegas robotaxi service",
+    "u": "https://www.reviewjournal.com/local/traffic/motional-uber-launch-latest-las-vegas-robotaxi-service-3921776/",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "Uber Stock Is Down 20% in 2026 Despite 20% Bookings Growth. Is the Robotaxi Fear Overdone?",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/uber-stock-down-20-2026-141646608.html",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "\"안방마저 다 뺏겼나\" 현대차 주가 -65% 폭락 후 나온 초대형 악재",
+    "u": "https://feed.viewus.co.kr/ai/article/379895/",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Pony AI Inc. Reports Third Quarter 2026 Financial Results",
+    "u": "https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-third-quarter-2026-financial-results-total",
+    "d": "2026-11-18"
+   }
+  ],
+  "px": {
+   "TSLA": 410.65,
+   "UBER": 64.56,
+   "005380.KS": 269500.0
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-11-18",
+    "t": "중국 무인 택시 회사 포니에이아이 3분기 무인 택시 매출 1천780만 달러, 1년 전보다 165% 늘었어요. 전체 매출은 4천460만 달러(+75%)예요.",
+    "s": "Pony.ai 실적 발표",
+    "u": "https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-third-quarter-2026-financial-results-total"
+   },
+   {
+    "b": "",
+    "d": "2026-12-02",
+    "t": "라스베이거스는 우버 앱으로 무인 택시 두 곳(모셔널·죽스)을 부를 수 있는 미국 첫 도시가 됐어요. 웨이모는 따로 자기 앱으로 달려요.",
+    "s": "Las Vegas Review-Jou",
+    "u": "https://www.reviewjournal.com/local/traffic/motional-uber-launch-latest-las-vegas-robotaxi-service-3921776/"
+   },
+   {
+    "b": "",
+    "d": "2026-12-04",
+    "t": "테슬라 중국 운전 보조는 2023년 이전 차에선 안 되고, 최신 컴퓨터(AI4)를 단 10개 차종만 쓸 수 있어요. 처음에 사 갈 수 있는 차가 한정돼요.",
+    "s": "The Standard(로이터)",
+    "u": "https://www.thestandard.com.hk/finance/article/350516/Tesla-rolls-out-assisted-driving-upgrade-in-China-in-regulatory-breakthrough"
+   }
+  ],
+  "applied": false
  }
 ]

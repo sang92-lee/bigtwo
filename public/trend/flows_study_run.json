@@ -1,74 +1,45 @@
 {
- "t": "2026-12-06T18:28:19+09:00",
+ "t": "2026-12-06T20:28:41+09:00",
  "ok": true,
  "how": "Claude Code·Max 구독",
- "msg": "Medical/Nursing Services 공부: 근거 부족 · 반대 의견 2 · 공부한 내용 3",
- "id": "g-medical-nursing-services",
+ "msg": "자율주행 공부: 근거 부족 · 공부한 내용 3",
+ "id": "robotaxi",
  "verdict": "partial",
- "sum": "업종 주가 힘은 분명하지만 세 회사의 이유(신약 유통·정신건강·재택간호)가 달라 하나의 물길이 아니에요. 돈의 큰 흐름은 기술주에서 헬스케어로의 이동이라 지도의 '헬스케어(헬스케어·제약)' 물길에 붙는 갈래(의료 서비스)로 봐요.",
+ "sum": "소식은 진짜예요. 중국 일부 승인, 프랑스 찬성, 모셔널 무인 영업 모두 확인했어요. 그런데 돈은 물길 전체가 아니라 테슬라에만 조금 들어오고, 그것도 큰 거래량 매수 흔적이 없어요. 우버는 오히려 무인 택시 걱정에 빠지고 현대차는 자기 문제로 빠져요. 15일 표결과 중국 실제 사용 전까지는 판단을 미뤄요.",
  "add": {
-  "id": "g-medical-nursing-services",
+  "id": "robotaxi",
   "d": "2026-12-06",
   "verdict": "partial",
-  "sum": "업종 주가 힘은 분명하지만 세 회사의 이유(신약 유통·정신건강·재택간호)가 달라 하나의 물길이 아니에요. 돈의 큰 흐름은 기술주에서 헬스케어로의 이동이라 지도의 '헬스케어(헬스케어·제약)' 물길에 붙는 갈래(의료 서비스)로 봐요.",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-11-23",
-    "t": "네브래스카 발달장애 돌봄 회사 단가 인하·대기자 명단",
-    "hit": "2027-01-01부터 단가 -4%, 2028년에 -4% 더. 재택·지역 돌봄 회사 매출 단가 하락",
-    "who": [
-     {
-      "n": "WOWT",
-      "d": "2026-11-23",
-      "t": "네브래스카 발달장애 돌봄 회사 단가 인하·대기자 명단",
-      "u": "https://www.wowt.com/2026/11/23/nebraska-announces-medicaid-waiver-changes-affecting-families-who-care-disabled-relatives-home/?outputType=amp"
-     }
-    ]
-   },
-   {
-    "b": "",
-    "d": "2026-11-04",
-    "t": "메디케어 2027년 재택 건강관리 기본 단가 -3.0% 임시 조정",
-    "hit": "전체 지급은 +2.4%(약 4.15억 달러)지만 기본 단가 -3.0% 조정이 같이 들어감",
-    "who": [
-     {
-      "n": "CMS",
-      "d": "2026-11-04",
-      "t": "메디케어 2027년 재택 건강관리 기본 단가 -3.0% 임시 조정",
-      "u": "https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-home-health-prospective-payment-system-final-rule-cms-1844-f"
-     }
-    ]
-   }
-  ],
+  "sum": "소식은 진짜예요. 중국 일부 승인, 프랑스 찬성, 모셔널 무인 영업 모두 확인했어요. 그런데 돈은 물길 전체가 아니라 테슬라에만 조금 들어오고, 그것도 큰 거래량 매수 흔적이 없어요. 우버는 오히려 무인 택시 걱정에 빠지고 현대차는 자기 문제로 빠져요. 15일 표결과 중국 실제 사용 전까지는 판단을 미뤄요.",
+  "dam": [],
   "memo": [
    {
     "b": "",
-    "d": "2026-12-06",
-    "t": "BTSG는 소수 약국만 유통하는 신약을 3분기에 7개 새로 받아(올해 19개) 모두 162개를 다뤄요. 전문의약품·주사제 매출 31.8억 달러(+34%), 동네 약국 쪽은 -6.3%",
-    "s": "Zacks",
-    "u": "https://zacks.com/stock/news/3020993/brightspring-q3-earnings-beat-on-specialty-growth-26-view-raised"
+    "d": "2026-11-18",
+    "t": "중국 무인 택시 회사 포니에이아이 3분기 무인 택시 매출 1천780만 달러, 1년 전보다 165% 늘었어요. 전체 매출은 4천460만 달러(+75%)예요.",
+    "s": "Pony.ai 실적 발표",
+    "u": "https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-third-quarter-2026-financial-results-total"
    },
    {
     "b": "",
-    "d": "2026-11-05",
-    "t": "LFST 임상의 8,863명(분기에 순 321명 늘어남), 올해 매출 전망 17.41~17.61억 달러로 상향. 2027년엔 전자의무기록 교체 비용 부담",
-    "s": "SEC 8-K",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001845257/000119312526447943/lfst-ex99_2.htm"
+    "d": "2026-12-02",
+    "t": "라스베이거스는 우버 앱으로 무인 택시 두 곳(모셔널·죽스)을 부를 수 있는 미국 첫 도시가 됐어요. 웨이모는 따로 자기 앱으로 달려요.",
+    "s": "Las Vegas Review-Jou",
+    "u": "https://www.reviewjournal.com/local/traffic/motional-uber-launch-latest-las-vegas-robotaxi-service-3921776/"
    },
    {
     "b": "",
-    "d": "2026-08-05",
-    "t": "2026년 7월 펀드매니저 조사에서 헬스케어 '비중 확대'가 순 32%로 6월 14%에서 크게 늘었어요",
-    "s": "Reuters via Kitco",
-    "u": "https://www.kitco.com/news/off-the-wire/2026-08-05/wall-street-warms-healthcare-stocks-tech-trade-faces-turbulence"
+    "d": "2026-12-04",
+    "t": "테슬라 중국 운전 보조는 2023년 이전 차에선 안 되고, 최신 컴퓨터(AI4)를 단 10개 차종만 쓸 수 있어요. 처음에 사 갈 수 있는 차가 한정돼요.",
+    "s": "The Standard(로이터)",
+    "u": "https://www.thestandard.com.hk/finance/article/350516/Tesla-rolls-out-assisted-driving-upgrade-in-China-in-regulatory-breakthrough"
    }
   ]
  },
  "use": [
-  11.0,
-  47.0,
-  11.0,
-  47.0
+  16.0,
+  48.0,
+  17.0,
+  48.0
  ]
 }
