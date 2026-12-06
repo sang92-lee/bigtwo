@@ -7183,5 +7183,212 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-07",
+  "id": "g-restaurants",
+  "k": "캐주얼외식",
+  "new": true,
+  "q": "레스토랑 업종이 19위로 올라온 건 어떤 돈의 흐름 때문인가요?",
+  "reason": "지도에 없는 후보 · 업종 그룹 19위(75점)인데 지도 밖 추천 종목 3개",
+  "flowing": "mixed",
+  "flow_note": "업종 그룹이 130개 중 19위(75점)이고, 경기소비재(XLY)는 3달 +4.6%로 50일선 위예요. 그래도 추천 183종목 중 이 업종은 3개뿐(BJRI 주가 힘 93, ARMK 86)이라 넓게 몰리진 않았어요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "패스트푸드값이 올라 손님이 캐주얼 식당으로 옮겨 감",
+    "for": [
+     "치즈케이크팩토리 3분기 비교매출 +15.2%, 손님 +9.5%(업계 지수보다 9.4%p 높음) (회사 발표·2026-10)",
+     "칠리스 비교매출 +10.1%(손님 +6.4%), 22분기 연속 증가 (브링커 발표·2026-10-28)",
+     "BJ's 비교매출 +8.1%, 손님 +8.3%, 평균 결제액 -0.2% (회사 발표·2026-11-05)",
+     "맥도날드 미국 -0.2%, 패스트푸드 손님 -2.6% (AP·2026-11-04). 블랙박스·서카나도 캐주얼이 몫을 가져간다고 함 (Franchise Times·2026-12)"
+    ],
+    "against": [
+     "BJ's 연간 전망 상향은 3분기 몫뿐이고, 작년 3분기가 +0.5%라 비교 기준이 낮았어요 (finviz·2026-11)",
+     "텍사스 로드하우스 4분기 첫 5주 비교매출 +1.5%로 3분기 +4.3%보다 둔화 (247wallst·2026-11)",
+     "같은 회사 안에서도 North Italia -3%, Maggiano's -3.4%라 모든 캐주얼 식당이 좋은 건 아니에요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "단체급식 외주화와 데이터센터 급식이 아라마크를 끌어올림",
+    "for": [
+     "아라마크 4분기 자체 매출 +12%(작년 53주차 효과 2%p 포함), 회계연도 +10% (SEC 8-K·2026-11-16)",
+     "데이터센터용 급식 사업(넥서스)이 4분기 성장에 약 1%p 보탬, 2027회계연도 전망 +9~10% (같은 발표)"
+    ],
+    "against": [
+     "식당 손님 흐름과는 다른 이야기라 '레스토랑' 물길로 묶기 어려워요",
+     "53주차 효과를 빼면 4분기 성장은 약 10%예요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "식재료값 오름세가 느려져 식당 이익이 좋아짐",
+    "for": [
+     "텍사스 로드하우스 3분기 식재료 물가 +2%(예상 범위 하단), 2027년 전망 약 4% (실적 발표 통화·2026-10)",
+     "치즈케이크팩토리 매장 이익률 +2.4%p 올라 18.7% (회사 발표·2026-10)"
+    ],
+    "against": [
+     "2026년 전체 식재료 물가는 여전히 약 5%이고 그 절반이 소고기값",
+     "텍사스 로드하우스는 3분기 예상치를 못 맞췄어요 (247wallst)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "패스트푸드값이 올라 캐주얼 식당과의 값 차이가 줄었고, 손님이 칠리스·치즈케이크·BJ's로 옮겨 가요. 회사 실적 셋과 블랙박스·서카나 자료가 같은 방향이에요. 다만 외식 전체 손님은 줄고 있고 4분기 둔화 신호도 있어요. 아라마크는 이유가 다른 별개 이야기예요.",
+  "why": "패스트푸드값이 많이 올라 캐주얼 식당과의 값 차이가 줄자 손님이 옮겨 가요. 맥도날드 미국 비교매출은 -0.2%(11/4)인데 칠리스 +10.1%, 치즈케이크팩토리 +15.2%, BJ's 손님 +8.3%예요. 블랙박스·서카나 자료도 캐주얼이 몫을 가져간다고 해요.",
+  "wrong": "맥도날드 묶음 할인이 내년 초 전국으로 퍼지면 손님이 패스트푸드로 돌아가고, 캐주얼 식당 비교매출이 한 자릿수 초반으로 꺾여요. 손님 증가 없이 값 인상으로만 매출이 늘어요.",
+  "next": "2027년 1월 말 칠리스 2분기 비교매출(회사는 한 자릿수 중후반을 말함), 2월 BJ's·치즈케이크 4분기 손님 수, 맥도날드 묶음 할인 전국 출시 시점.",
+  "chain": [
+   {
+    "n": "캐주얼다이닝",
+    "sub": "손님 이동",
+    "note": "값 차이가 줄어든 덕을 보는 곳은 가성비 좋은 대형 캐주얼 체인이에요. 매장 수가 그대로인데 손님이 늘면 고정비가 나뉘어 이익률이 크게 올라요.",
+    "cos": [
+     "치즈케이크팩토리 CAKE",
+     "브링커 인터내셔널 EAT",
+     "BJ's 레스토랑 BJRI"
+    ],
+    "why": [
+     {
+      "nm": "치즈케이크팩토리 CAKE",
+      "why": "3분기 비교매출 +15.2%, 손님 +9.5%, 매장 이익률 18.7%(+2.4%p). 1년에 주가 약 두 배(보드룸알파·10월)"
+     },
+     {
+      "nm": "브링커 인터내셔널 EAT",
+      "why": "칠리스 비교매출 +10.1%(손님 +6.4%), 22분기 연속 증가. 2분기 시작도 한 자릿수 중후반"
+     },
+     {
+      "nm": "BJ's 레스토랑 BJRI",
+      "why": "3분기 매출 +8.6%, 손님 +8.3%, 매장 수 219개 그대로. 1년에 주가 약 두 배(보드룸알파·10월)"
+     }
+    ]
+   },
+   {
+    "n": "단체급식",
+    "sub": "외주·데이터센",
+    "note": "식당 손님과는 별개로 회사·학교·데이터센터 급식 외주가 늘어요. 이유가 다른 갈래라 따로 지켜봐야 해요.",
+    "cos": [
+     "아라마크 ARMK"
+    ],
+    "why": [
+     {
+      "nm": "아라마크 ARMK",
+      "why": "4분기 자체 매출 +12%, 회계연도 +10%, 2027회계연도 전망 +9~10%. 데이터센터 급식이 약 1%p 보탬"
+     }
+    ]
+   },
+   {
+    "n": "식자재유통",
+    "sub": "식당 납품",
+    "note": "식당에 식재료를 대는 곳이에요. 업종 순위 18위(78점)지만, 캐주얼 손님 증가와의 연결은 확인 못 했어요.",
+    "cos": [
+     "셰프스웨어하우스 CHEF",
+     "US 푸즈 USFD"
+    ],
+    "why": [
+     {
+      "nm": "셰프스웨어하우스 CHEF",
+      "why": "최근 4분기 이익 +60·+55·+52%, 매출 +5~14%, 주가 힘 90(목록 숫자)"
+     },
+     {
+      "nm": "US 푸즈 USFD",
+      "why": "매출 +2~4%로 느리지만 이익 +29·+49%, 주가 힘 84(목록 숫자)"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "지도에 적힌 근거가 없어서 확인할 것도 없었어요."
+  ],
+  "src": [
+   {
+    "t": "The Cheesecake Factory Q3 FY2026 결과(8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000887596/000110465926119176/tm2628239d1_ex99-1.htm",
+    "d": "2026-10-28"
+   },
+   {
+    "t": "Brinker International Q1 FY2027 결과",
+    "u": "https://www.franchising.com/news/20261028_brinker_international_reports_first_quarter_fiscal_2027_results_and_updates.html",
+    "d": "2026-10-28"
+   },
+   {
+    "t": "BJ's Restaurants Q3 2026 분석",
+    "u": "https://finviz.com/news/418010/bjs-restaurants-delivers-its-best-quarter-of-the-turnaround-but-the-guidance-raise-mostly-banks-q3-ahead-of-a-thinner-q4",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Aramark Q4 FY2026 결과(8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001584509/000158450926000152/ex991armkq4fy2026.htm",
+    "d": "2026-11-16"
+   },
+   {
+    "t": "McDonald's US sales fall (AP)",
+    "u": "https://www.wcax.com/2026/11/04/mcdonalds-us-sales-fall-more-customers-struggle-with-high-cost-living/?outputType=amp",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Breakfast, Catering Provide Growth... (Franchise Times)",
+    "u": "https://www.franchisetimes.com/franchise_news/breakfast-catering-provide-growth-during-otherwise-forgettable-year-for-restaurants/article_5ebe6697-8334-4dc8-8f05-34cbafc90a48.html",
+    "d": "2026-12"
+   },
+   {
+    "t": "Texas Roadhouse Misses Q3 2026 Estimates as Traffic Fades",
+    "u": "https://247wallst.com/cards/texas-roadhouse-q3-2026-earnings-txrh-01m6pytrqxtpvd6rzhpkpbnbf3",
+    "d": "2026-11"
+   },
+   {
+    "t": "Restaurant Sector Review, October 2026",
+    "u": "https://www.boardroomalpha.com/research/restaurant-sector-review-2026-10",
+    "d": "2026-10"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-12-04",
+    "t": "외식 전체 손님 수가 줄고 있어요",
+    "hit": "블랙박스 집계에서 11월 첫 주까지 손님 -1.9%, 같은 매장 매출은 +1.7%. 값 인상이 매출을 받치는 중",
+    "who": [
+     {
+      "n": "Vinetur(블랙박스 인텔리전스 자",
+      "d": "2026-12-04",
+      "t": "외식 전체 손님 수가 줄고 있어요",
+      "u": "https://www.vinetur.com/en/20261204112635/us-restaurant-visits-fell-19-through-early-november-black-box-intelligence-found.html"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-11-04",
+    "t": "맥도날드가 1,900개 매장에서 묶음 할인을 8주 시험 중이고 내년 초 전국 출시가 목표예요. 손님을 되찾으려는 반격이에요.",
+    "s": "AP(WCAX)",
+    "u": "https://www.wcax.com/2026/11/04/mcdonalds-us-sales-fall-more-customers-struggle-with-high-cost-living/?outputType=amp"
+   },
+   {
+    "b": "",
+    "d": "2026-10",
+    "t": "텍사스 로드하우스는 2027년 식재료 물가를 약 4%로 봐요. 올해 약 5% 중 절반이 소고기값이에요.",
+    "s": "실적 발표 통화(StatementDo",
+    "u": "https://statementdog.com/analysis/TXRH/earnings_calls/320889"
+   },
+   {
+    "b": "",
+    "d": "2026-10",
+    "t": "지난 1년 주가 가운데 값이 캐주얼 식당은 +13%, 패스트푸드는 -23%였어요. 업종 안에서 갈림이 커요.",
+    "s": "Boardroom Alpha",
+    "u": "https://www.boardroomalpha.com/research/restaurant-sector-review-2026-10"
+   }
+  ],
+  "applied": true
  }
 ]
