@@ -1,8 +1,8 @@
 {
- "t": "2026-12-08T00:27:29+09:00",
- "n": 226,
- "new": 10,
- "fails": 1,
+ "t": "2026-12-08T02:27:41+09:00",
+ "n": 230,
+ "new": 4,
+ "fails": 9,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -3268,6 +3268,62 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-08 00:22",
+   "s": "MOD",
+   "nm": "모덱서스 MOD",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "냉각",
+   "t": "Modexus shares surge 37% on report of $15 billion Samsung takeover talks",
+   "u": "https://www.proactiveinvestors.com/companies/news/1103076/modexus-shares-surge-37-on-report-of-15-billion-samsung-takeover-talks-1103076.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-08 01:00",
+   "s": "DIS",
+   "nm": "디즈니 DIS",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "Disney (DIS) Upgraded to Buy: Here's Why",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/disney-dis-upgraded-buy-heres-160008821.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 02:03",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Jim Cramer Says Nvidia Isn’t the Next Fannie Mae. The Financial Crisis of 2008 Offers Investors a Warning Anyway.",
+   "u": "https://247wallst.com/investing/2026/12/07/jim-cramer-says-nvidia-isnt-the-next-fannie-mae-the-financial-crisis-of-2008-offers-investors-a-warning-anyway/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 02:05",
+   "s": "MOD",
+   "nm": "모덱서스 MOD",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "냉각",
+   "t": "Samsung Nears $15 Billion Acquisition Of Modexus; Stock Soars",
+   "u": "https://finance.yahoo.com/m/7395f2ac-5353-30b6-9bbb-4fbad3bdd48a/samsung-nears-%2415-billion.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
   }
  ]
 }
