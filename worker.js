@@ -163,7 +163,7 @@ function chartTtl(s, now = Date.now()) {
   if (/=/.test(s)) return 600;
   const kr = /\.K[SQ]$|^\^K[SQ]/.test(s);
   const open = ms => { const d = new Date(ms + (kr ? 9 * 3600e3 : 0)), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); return day >= 1 && day <= 5 && (kr ? m >= 535 && m <= 945 : m >= 805 && m <= 1290); };
-  if (open(now)) return 600;
+  if (open(now)) return 60;   // 2026-12-08 해기 "실시간으로 보여주면 좋잖아 장중에": 장중에는 1분만 기억(전에는 10분). 앱이 겨루기를 1분마다 새로 받음
   for (let k = 1; k <= 24; k++) if (open(now + k * 300e3)) return Math.max(300, k * 300);
   return 7200;
 }

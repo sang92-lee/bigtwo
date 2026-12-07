@@ -1774,7 +1774,8 @@ function dlogPut(h,q,r){try{const D=loadDL(),a=r.out[0][1].replace('오늘 할 �
 function dlogBox(h){const L=(loadDL()[h.s]||[]).slice(-10).reverse();if(!L.length)return null;
   return el('div',{cx:'st8'},[el('b',{text:'미너비니 판단 기록 (앱을 연 날마다)'}),el('div',{class:'dlist'},L.map(([d,qd,a,px,st])=>el('div',{class:'dsec'},[el('b',{text:`${md(d)} · ${a}`}),el('p',{class:'t15',text:`가격 ${mnyOf(h,px)}${st?' · 손절선 '+mnyOf(h,st):''}`})])))])}
 // ===== 미너비니 계좌(그림자): 시작한 날 내 총자산·내 종목 그대로에서 출발해, 앱이 매일 말하는 대로 기계적으로 운용 → 내 계좌와 수익률 비교 =====
-const ENK='tt-eng',loadEng=()=>{try{return JSON.parse(localStorage.getItem(ENK)||'null')}catch(e){return null}},saveEng=e=>{try{localStorage.setItem(ENK,JSON.stringify(e))}catch(_){}syncPush()};
+// 12/08: 장중에 1분마다 다시 그리면서 저장도 1분마다 돌지 않게 — 안 바뀌었으면 저장·기기 맞춤을 건너뜀. 지금 값(live)은 분마다 바뀌니 이 기기에만(tt-live) 따로 둠
+const ENK='tt-eng',LVK='tt-live',loadEng=()=>{try{const e=JSON.parse(localStorage.getItem(ENK)||'null');if(e)try{e.live=JSON.parse(localStorage.getItem(LVK)||'null')}catch(_){}return e}catch(e){return null}},saveEng=e=>{try{localStorage.setItem(LVK,JSON.stringify(e.live||null));const s=JSON.stringify({...e,live:undefined});if(localStorage.getItem(ENK)===s)return;localStorage.setItem(ENK,s)}catch(_){}syncPush()};
 const isKR=s=>/\.K[SQ]$/.test(s),fxNow=()=>FXV||loadBal().fx||1350;
 function myTotal(R){const b=loadBal(),fx=fxNow();return R.filter(x=>+x.h.qty>0).reduce((a,x)=>a+x.h.qty*x.q.price*(isKR(x.s)?1:fx),0)+(b.cash||0)-(b.loan||0)}
 async function engValue(E){const fx=fxNow();let v=E.cash-(E.loan||0);for(const p of E.pos){let px=p.last||p.cost;try{px=(await quote(p.s)).price}catch(e){}p.last=px;v+=p.qty*px*(isKR(p.s)?1:fx)}return v}
@@ -1890,14 +1891,20 @@ async function acctRun(){if(/[?&]fill=1/.test(location.search)){let S=null;try{c
   const r1=await acctDay(S.mm,D,null,fx),cW=clWait(S.cl,D,J);S.cl.wait=cW;const r2=cW?false:await acctDay(S.cl,D,clPick,fx);
   S.asof=D.asof;S.fx=Math.round(fx*100)/100;S.t=new Date().toISOString();S.ran=[r1,r2];return S}
 let ACP=null;const loadAcctS=()=>ACP||(ACP=fetch('acct.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null));
+// 지금 값 (12/08 해기 "오늘자 수익률이 없어"): 서버는 아침에 종가로만 적어서 밤 장중에는 그래프가 지난 종가에서 멈춰 있었고, '나'만 지금 값이라 같은 날끼리 견주지 못했음.
+// 서버 기록(asof) 뒤에 새 장(a)이 있으면 그 장의 지금 가격으로 계좌 값을 폰에서 셈. 서버 계좌는 안 건드리고(보여 주기만), 아침 판단이 오면 그 값으로 바뀜.
+// 아침 운용과 같게: 그 장에서 손절선에 닿은 종목은 손절 값(시작가가 더 낮으면 시작가)으로 셈
+async function acctLive(A,a,fx){let v=A.cash;const hit=[],pos=await Promise.all((A.pos||[]).map(async p=>{let px=p.last||p.cost;try{const q=await quote(p.s);let i=q.T.length-1;while(i>0&&bD(q,i)>a)i--;px=q.bars[i][3];
+    if(p.stop){let j=i;while(j>0&&(p.chk?bD(q,j-1)>p.chk:bD(q,j-1)>=p.date))j--;for(;j<=i&&(p.chk?bD(q,j)>p.chk:bD(q,j)>=p.date);j++)if(q.bars[j][2]<=p.stop){px=Math.min(q.bars[j][0],p.stop);hit.push(acNm(p));break}}}catch(e){}
+    v+=p.qty*px*(isKR(p.s)?1:fx);return{...p,last:px}}));return{v:Math.round(v),pos,hit}}
 // 앱에 비추기: 겨루기·일지·진척이 쓰는 모양(tt-eng, tt-cl) 그대로 서버 계좌를 옮겨 둠. '나'의 값(hist[2])만 폰에서 채움
-function mirE(E,S,mv){const st=S.start,A=S.mm;if(!E||E.srv!==st.d){let my=mv;const o=E&&E.hist&&E.hist.find(x=>x[0]===st.asof);if(o&&o[2]>0)my=o[2];E={srv:st.d,start:{d:st.d,my,e0:st.cash},hist:[]}}
+function mirE(E,S,mv,lv){const st=S.start,A=S.mm;if(!E||E.srv!==st.d){let my=mv;const o=E&&E.hist&&E.hist.find(x=>x[0]===st.asof);if(o&&o[2]>0)my=o[2];E={srv:st.d,start:{d:st.d,my,e0:st.cash},hist:[]}}
   const old=new Map((E.hist||[]).map(x=>[x[0],x])),L=A.hist.length-1;
   Object.assign(E,{cash:A.cash,loan:0,pos:A.pos,pend:A.pend||[],tl:A.tl,asof:A.asof,buys:A.buys||[]});
-  E.hist=A.hist.map(([a,v,ld],i)=>{const o=old.get(a);return[a,v,o&&o[2]>0&&i<L?o[2]:i===0?E.start.my:mv,(o&&o[3])||ld||today()]});saveEng(E);return E}
+  E.hist=A.hist.map(([a,v,ld],i)=>{const o=old.get(a);return[a,v,o&&o[2]>0&&(i<L||lv)?o[2]:i===0?E.start.my:mv,(o&&o[3])||ld||today()]});E.live=lv?{...lv,m:Math.round(mv)}:null;saveEng(E);return E}
 function mirC(S){const A=S.cl,C={start:{d:S.start.d,asof:S.start.asof,base:S.start.cash,c0:S.start.cash},cash:A.cash,loan:0,pos:A.pos,pend:A.pend||[],tl:A.tl,asof:A.asof,buys:A.buys||[],hist:A.hist,wait:A.wait||0};saveCl(C);return C}
 // ===== Claude 계좌: 같은 돈·같은 미너비니 규칙(한 번 위험·손절·팔기·하루 2종목). 다른 건 '무엇을 사나'뿐 — Claude가 claude.json에 날짜와 함께 미리 적은 판단 =====
-const CLK='tt-cl',loadCl=()=>{try{return JSON.parse(localStorage.getItem(CLK)||'null')}catch(e){return null}},saveCl=e=>{try{localStorage.setItem(CLK,JSON.stringify(e))}catch(_){}syncPush()};
+const CLK='tt-cl',loadCl=()=>{try{return JSON.parse(localStorage.getItem(CLK)||'null')}catch(e){return null}},saveCl=e=>{try{const s=JSON.stringify(e);if(localStorage.getItem(CLK)===s)return;localStorage.setItem(CLK,s)}catch(_){}syncPush()};
 let CJP=null;const loadCJ=()=>CJP||(CJP=fetch('claude.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null));
 // 판단은 그 신호 다음 장이 열리기 전(미국 밤 11:30, 한국 아침 9시)에 적힌 것만 쓴다 — 결과를 보고 고르지 않게
 function clDL(s,sd){const[a,b,c]=sd.split('-').map(Number),nx=new Date(Date.UTC(a,b-1,c+1)).toISOString().slice(0,10);return new Date(nx+(isKR(s)?'T09:00:00+09:00':'T23:30:00+09:00'))}
@@ -2124,15 +2131,20 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const S=await loadAcctS();
   if(!S||!S.mm)return grp(T,null,null,[el('div',{class:'card sub',text:'미너비니·Claude 계좌는 매일 아침 스캔 뒤 서버가 사고팔아요. 첫 운용이 올라오면 여기에 보여요.'})]);
   loadCJ();quote('SPY').catch(()=>{});
-  let mv=myTotal(R);const mOk=full&&mv>0;if(!mOk)mv=(E&&E.hist&&(E.hist.at(-1)||[])[2])||(E&&E.start&&E.start.my)||mv;
-  E=mirE(E,S,mv);
-  if(mOk){const sig='v3|'+S.start.asof+'|'+JSON.stringify(R.map(x=>trades0(x.h)))+'|'+loadClosed().length+'|'+(loadBal().cash||0);if(E.start.mySig!==sig){try{
+  // 환율을 먼저 받음: 전에는 환율이 늦게 오면 어림값(1,350원)으로 셈해서 같은 화면이 열 때마다 1%쯤 달라졌음 (12/08)
+  try{FXV=(await quote('KRW=X')).price}catch(e){}
+  let mv=myTotal(R);const mOk=full&&mv>0;if(!mOk)mv=(E&&E.live&&E.live.m)||(E&&E.hist&&(E.hist.at(-1)||[])[2])||(E&&E.start&&E.start.my)||mv;
+  // 지금 값: 서버가 적은 종가(asof) 뒤에 새 장이 있으면 그 장의 지금 가격으로 두 계좌를 셈 (acctLive)
+  let SQ=null,LV=null;try{SQ=await quote('SPY')}catch(e){}
+  {const a=SQ?bD(SQ,SQ.T.length-1):'';if(a>(S.mm.asof||'')){try{const fx=fxNow(),[e,c]=await Promise.all([acctLive(S.mm,a,fx),S.cl?acctLive(S.cl,a,fx):null]);LV={a,d:addDays(a,1),E:e,C:c}}catch(e){}}}
+  E=mirE(E,S,mv,LV?{a:LV.a,d:LV.d,e:LV.E.v,c:LV.C?LV.C.v:null}:null);
+  if(mOk){const sig='v3|'+S.start.asof+'|'+JSON.stringify(R.map(x=>trades0(x.h)))+'|'+loadClosed().length+'|'+(loadBal().cash||0)+(LV?'|'+LV.a:'');if(E.start.mySig!==sig){try{
     // 출발 값과 지난 날의 '나' 점을 매매일지로 함께 다시 셈 (12/05 해기 "한번 입력 잘못돼서 그래프도 개판": 그날 적어 둔 값은 기록을 고쳐도 안 바뀌었음). 맨 끝 점은 지금 값
-    const mid=E.hist.slice(1,-1),A=await myAt(R,[S.start.asof,...mid.map(x=>x[0])]),m=A[0]&&A[0].v;
+    const mid=LV?E.hist.slice(1):E.hist.slice(1,-1),A=await myAt(R,[S.start.asof,...mid.map(x=>x[0])]),m=A[0]&&A[0].v;
     if(m>0){E.start.my=m;E.start.mySig=sig;E.start.myL={L:A[0].L,cash:A[0].cash};if(E.hist[0])E.hist[0][2]=m;mid.forEach((x,i)=>{const o=A[i+1];if(o&&o.v>0)x[2]=o.v});saveEng(E)}}catch(e){}}}
-  const h=E.hist,ev=(h.at(-1)||[])[1]||S.start.cash;
-  let J=null;try{J=await loadCJ()}catch(e){}const C=mirC(S),cv=(C.hist.at(-1)||[])[1]||S.start.cash,cW=C.wait||0;
-  const e0=E.start.e0,m0=E.start.my,er=ev/e0-1,mr=m0>0&&mv>0?mv/m0-1:null;let sr=null;try{const SQ=await quote('SPY');sr=spRet(SQ,h[0][0],E.asof)}catch(e){}
+  const h=E.hist,ev=LV?LV.E.v:(h.at(-1)||[])[1]||S.start.cash;
+  let J=null;try{J=await loadCJ()}catch(e){}const C=mirC(S),cv=LV&&LV.C?LV.C.v:(C.hist.at(-1)||[])[1]||S.start.cash,cW=C.wait||0;
+  const e0=E.start.e0,m0=E.start.my,er=ev/e0-1,mr=m0>0&&mv>0?mv/m0-1:null;let sr=null;try{if(SQ)sr=spRet(SQ,h[0][0],LV?LV.a:E.asof)}catch(e){}
   // 숫자 칸: 넷 다 겨루기를 시작한 날(11/30)부터 지금까지 수익률. Claude는 12/02에 들어왔지만 11/30에 시작한 걸로 침(그 전은 현금 = 0%). 칸마다 지금 금액
   const c0=C?clBase(C,cv):null,amt=v=>won(v).replace(/원$/,'');
   // 2026-12-03 해기 "수익률만 나오고, 나·미너비니·Claude를 클릭하면 정보가 아래 나오게": 처음엔 수익률 네 칸만. 칸(id가 있는 것)을 누르면 그 계좌가 바로 아래(pane)에 펼쳐지고, 다시 누르면 접힘.
@@ -2145,7 +2157,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const fxx=fxNow(),last=E.tl.at(-1),lastC=C&&C.tl.at(-1),lines=a=>a.slice(0,3).join('\n')+(a.length>3?`\n외 ${a.length-3}개 · 투자 일지에서 다 봐요`:'');
   // 폰 홈 화면 겨루기 위젯(안드로이드 앱)에 숫자를 넘김: 11/30부터 넷의 수익률·시장 날씨·오늘 한 일 한 줄 (앱 밖 브라우저면 아무 일 없음)
   try{if(window.TrendNative&&TrendNative.setWidget){const got=(t,re)=>((t&&t[1])||[]).map(x=>(String(x).match(re)||[])[1]).filter(Boolean),say=(nm,t)=>{const b=got(t,/^(.+?) \d+주 샀어요/),s=got(t,/^(.+?) \d+주 팔았어요/);return nm+' '+(b.length?b.slice(0,2).join('·')+' 샀어요':s.length?s.slice(0,2).join('·')+' 팔았어요':'쉼')};
-    TrendNative.setWidget(JSON.stringify({start:md(E.start.d),asof:md(E.asof)+' 종가',e:ev/e0-1,m:mr,s:sr,c:C?cv/c0-1:null,mk:MKV0?(MKV0.big||MKV0.word||''):'',note:say('미너비니',last)+(C?' · '+say('Claude',lastC):'')}))}}catch(e){}
+    TrendNative.setWidget(JSON.stringify({start:md(E.start.d),asof:LV?md(LV.a)+' 지금':md(E.asof)+' 종가',e:ev/e0-1,m:mr,s:sr,c:C?cv/c0-1:null,mk:MKV0?(MKV0.big||MKV0.word||''):'',note:say('미너비니',last)+(C?' · '+say('Claude',lastC):'')}))}}catch(e){}
   const doE=last?last[1].map(t=>t.replace(/엔진/g,'미너비니')):[],doC=C?(cW?[`새 신호 ${cW}개를 판단하는 중이에요 · 판단이 오면 서버가 주문을 내요`]:lastC?lastC[1]:[]):[];
   // 펼친 칸의 형식: 세 계좌가 같은 순서·같은 모양 — ① 한 일 ② 들고 있는 것 ③ 더 보기(접는 줄) ④ 단추. 묶음마다 회색 이름표 한 줄 + 내용, 모두 왼쪽 끝을 맞춤
   // (2026-12-03 해기 "아래 정보들 순서 정렬이 다 애매한데, 딱 형식 정리되어 나오게": 전에는 이름표 칸·굵은 제목·안쪽 상자·파란 줄이 섞여 왼쪽 끝이 제각각이었음)
@@ -2172,7 +2184,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
       el('span',{text:(pnl>=0?'+':'')+won(pnl).replace(/원$/,'')}),el('b',{class:g>0?'pos':g<0?'neg':'',text:pct(g)})]);
     return [b,more]};
   const cashP=ev>0?((E.cash-(E.loan||0))/ev*100).toFixed(0)+'%':'';
-  const holdS=(A,av,cash)=>sec(`들고 있는 것 · ${A.pos.length}종목 · 현금 ${cash}`,A.pos.length?el('div',{class:'eht'},[el('div',{class:'ehh'},[el('span',{text:'종목 · 비중'}),el('span',{text:'수익'}),el('span',{text:'수익률'})]),...A.pos.slice().sort((a,b)=>((b.last||b.cost)/b.cost)-((a.last||a.cost)/a.cost)).flatMap(p=>posRow(p,av))]):el('p',{class:'ev',text:'종목 없음 · 전부 현금'}));
+  const holdS=(A,av,cash)=>sec(`들고 있는 것 · ${A.pos.length}종목 · 현금 ${cash}`,A.pos.length?[el('div',{class:'eht'},[el('div',{class:'ehh'},[el('span',{text:'종목 · 비중'}),el('span',{text:'수익'}),el('span',{text:'수익률'})]),...A.pos.slice().sort((a,b)=>((b.last||b.cost)/b.cost)-((a.last||a.cost)/a.cost)).flatMap(p=>posRow(p,av))]),A.hit&&A.hit.length?el('p',{class:'sub',cx:'m0',text:`${A.hit.join(', ')} · 손절선에 닿아 그 값으로 셌어요. 아침 판단 때 팔아요`}):null]:el('p',{class:'ev',text:'종목 없음 · 전부 현금'}));
   const past=A=>A.tl.length>1?el('details',{class:'addbox more'},[el('summary',{text:'지난 한 일'}),el('div',{class:'dlist',cx:'mt8'},A.tl.slice(-8).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',cx:'dots',text:'· '+t}))])))]):null;
   const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'투자 일지 보기':'투자 일지 · 오늘 한 줄 쓰기'),onclick:()=>journal()});
   const cJ=C?clJudge(J):null;let PXs=null;try{PXs=await loadFlowPx();await flowIndex()}catch(e){}
@@ -2189,15 +2201,15 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
       b.loan?el('p',{class:'t15',text:`− 빌린 돈 ${won(b.loan)}`}):null])])};
   const BLm=loadBal(),myA={pos:R.filter(x=>+x.h.qty>0).map(x=>({s:x.s,qty:+x.h.qty,cost:x.h.cost,last:x.q.price,stop:x.h.stop,nm:KO[x.s]}))},cashM=BLm.cash>0&&mv>0?Math.round(BLm.cash/mv*100)+'%':'안 넣음';
   const myDid=(()=>{const T0=today(),a=[];try{[...loadMine(),...loadClosed()].forEach(x=>(x.trades||[]).forEach(t=>{if(t[0]===T0&&(t[1]==='매수'||t[1]==='매도'))a.push(`${nmBig(x.s)} ${t[2]}주 ${t[1]==='매수'?'샀어요':'팔았어요'}${t[4]?' · '+t[4]:''}`)}))}catch(e){}return a})();
-  const PANE={e:()=>[didS(last,doE,'한 일이 없어요'),holdS(E,ev,cashP),past(E),feeS(acT(S.mm))],
+  const PANE={e:()=>[didS(last,doE,'한 일이 없어요'),holdS(LV?LV.E:E,ev,cashP),past(E),feeS(acT(S.mm))],
     m:()=>[didS(null,myDid,'오늘 기록한 매매가 없어요'),holdS(myA,mv,cashM),myNow(),myStart(),feeS(myT()),sigEl],
-    c:()=>[didS(lastC,doC,'한 일이 없어요'),holdS(C,cv,cv>0?Math.round(C.cash/cv*100)+'%':''),past(C),feeS(acT(S.cl)),cJ]};
+    c:()=>[didS(lastC,doC,'한 일이 없어요'),holdS(LV&&LV.C?LV.C:C,cv,cv>0?Math.round(C.cash/cv*100)+'%':''),past(C),feeS(acT(S.cl)),cJ]};
   function pick(id){engCard.sel=id&&PANE[id]?id:null;kv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.k===engCard.sel)));pane.hidden=!engCard.sel;pane.replaceChildren(...(engCard.sel?PANE[engCard.sel]().filter(x=>x!=null&&x!==false):[]))}
   if(engCard.sel)pick(engCard.sel==='c'&&!C?null:engCard.sel);
   const H0=vsHist(E,C),gph=el('div',{class:'vsbox',cx:H0.length>1?'on':''});{const H=H0;if(H.length>1)vsGraph(E,H).then(G=>gph.replaceChildren(G.g)).catch(()=>{})}
   // 언제 돌았나 (12/05 해기 "기록이 없어서 안 움직인 줄"): 종가로 판단한 시각과 장 시작가로 체결한 시각을 제목 밑에
   const at=iso=>{if(!iso)return'';const d=new Date(iso),p=n=>String(n).padStart(2,'0');return`${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
-  return grp(T,null,`매일 아침 7시쯤 판단 → 밤 장 시작에 체결\n판단 ${at(S.t)} · ${md(E.asof)} 종가로`+(S.pt&&S.pt>(S.t||'')?`\n장 전 ${at(S.pt)} · Claude가 언제 살지 고름`:'')+(S.ft&&S.ft>(S.t||'')?`\n체결 ${at(S.ft)} · 장 시작 뒤`:''),[el('div',{class:'mm'},[claudeNow(S),kv,gph,el('div',{class:'row',cx:'vsjb'},[jb]),pane])])}
+  return grp(T,null,`매일 아침 7시쯤 판단 → 밤 장 시작에 체결\n판단 ${at(S.t)} · ${md(E.asof)} 종가로`+(S.pt&&S.pt>(S.t||'')?`\n장 전 ${at(S.pt)} · Claude가 언제 살지 고름`:'')+(S.ft&&S.ft>(S.t||'')?`\n체결 ${at(S.ft)} · 장 시작 뒤`:'')+(LV?`\n지금 ${at(Date.now()).slice(6)} · ${md(LV.a)} 장 값 · 아침에 굳어요`:''),[el('div',{class:'mm'},[claudeNow(S),kv,gph,el('div',{class:'row',cx:'vsjb'},[jb]),pane])])}
 // ===== 신호마다 누가 골랐나: 같은 그물(SEPA 신호)에서 모델 · Claude · 나의 선택과 그 뒤 결과. 오늘 신호는 내가 먼저 고르기 전엔 Claude 답을 가린다 =====
 const PKK='tt-pick',loadPick=()=>{try{return JSON.parse(localStorage.getItem(PKK)||'{}')}catch(e){return{}}},savePick=p=>{try{localStorage.setItem(PKK,JSON.stringify(p))}catch(e){}syncPush()};
 function sigBox(E,C,J,PX,redraw){const ALL=((PX&&PX.hits)||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.s<b.s?-1:1),H=ALL.slice(0,40);if(!H.length)return null;
@@ -2247,16 +2259,18 @@ const JNK='tt-jnl',loadJ=()=>{try{return JSON.parse(localStorage.getItem(JNK)||'
 // 겨루기 수익률 줄(날마다 미너비니·나·Claude, 시작한 날 0%): 매일 일지와 겨루기 카드가 같이 씀
 function vsHist(E,C){const e0=E.start.e0||E.start.my||(E.hist[0]||[])[1]||1,m0=E.start.my||(E.hist[0]||[])[2]||1,cm={};
   if(C&&C.hist.length){const cb=clBase(C,C.hist[0][1]);C.hist.forEach((y,i)=>{cm[y[0]]=i||C.hist.length===1?y[1]/cb-1:0})}   // 기록이 하루뿐이면 그날 값(겨루기 카드와 같게)
-  const c1=C&&C.hist.length?C.hist[0][0]:null;return E.hist.map((x,i)=>({d:x[3]||x[0],a:x[0],e:i?x[1]/e0-1:0,m:!(m0>0&&x[2]>0)?undefined:i?x[2]/m0-1:0,c:cm[x[0]]??(c1&&x[0]<c1?0:undefined)}))}   // Claude도 11/30에 시작한 걸로: 들어오기 전 날은 현금(0%)   // 시작한 날은 0% (첫 기록은 그날 여러 번 덮어써져서 값이 흔들렸음)
+  const c1=C&&C.hist.length?C.hist[0][0]:null,H=E.hist.map((x,i)=>({d:x[3]||x[0],a:x[0],e:i?x[1]/e0-1:0,m:!(m0>0&&x[2]>0)?undefined:i?x[2]/m0-1:0,c:cm[x[0]]??(c1&&x[0]<c1?0:undefined)}));
+  // 지금 값 점(E.live, engCard가 적어 둠): 서버가 아직 안 적은 장. 서버 기록이 그 장까지 오면 안 붙임
+  const lv=E.live;if(lv&&H.length&&lv.a>E.hist.at(-1)[0])H.push({d:lv.d,a:lv.a,live:1,e:lv.e/e0-1,m:m0>0&&lv.m>0?lv.m/m0-1:undefined,c:C&&C.hist.length&&lv.c?lv.c/clBase(C,C.hist[0][1])-1:undefined});return H}   // Claude도 11/30에 시작한 걸로: 들어오기 전 날은 현금(0%)   // 시작한 날은 0% (첫 기록은 그날 여러 번 덮어써져서 값이 흔들렸음)
 // 겨루기 그래프 (2026-12-04 해기 '그래프 있던 달력 어떻게 가, 불편해': 카드에도 바로 보이게). S&P500은 SPY로 H에 채움. {tiles:이름·수익률 칸, g:그래프}
-async function vsGraph(E,H){let SQ=null;try{SQ=await quote('SPY')}catch(e){}if(SQ)E.hist.forEach((x,i)=>{H[i].s=i?spRet(SQ,E.hist[0][0],x[0]):0});
+async function vsGraph(E,H){let SQ=null;try{SQ=await quote('SPY')}catch(e){}if(SQ)H.forEach((x,i)=>{x.s=i?spRet(SQ,H[0].a,x.a):0});
   // 겨루기 그래프: 이름과 숫자는 위 칸에, 그래프에는 눈금(%)과 날짜만. 선 끝 글자는 겹쳐서 뺌
   const SER=[...(H.some(x=>x.m!=null)?[['m','나','or']]:[]),['e','미너비니','bl']];if(H.some(x=>x.c!=null))SER.push(['c','Claude','pu']);if(SQ)SER.push(['s','S&P500','gr']);const COL={or:'--orange',bl:'--blue',gr:'--green',pu:'--purple'},lastI=k=>{for(let i=H.length-1;i>=0;i--)if(H[i][k]!=null)return i;return H.length-1},val=k=>H[lastI(k)][k]||0;
   const W=340,Hh=176,PL=38,PR=10,PT=10,PB=22,vs=H.flatMap(x=>SER.map(([k])=>x[k]||0)),lo0=Math.min(0,...vs),hi0=Math.max(0,...vs),rg=(hi0-lo0)||0.01,st=[0.0025,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1].find(t=>rg/t<=4)||1,lo=Math.floor(lo0/st-1e-9)*st,hi=Math.ceil(hi0/st+1e-9)*st,sp=(hi-lo)||st;
   const X=i=>PL+i*(W-PL-PR)/(H.length-1),Y=v=>PT+(hi-v)*(Hh-PT-PB)/sp,pl=k=>H.map((x,i)=>x[k]==null?null:X(i).toFixed(1)+','+Y(x[k]||0).toFixed(1)).filter(Boolean).join(' '),tk=[];for(let v=lo;v<=hi+1e-9;v+=st)tk.push(Math.abs(v)<1e-9?0:v);
   const lab=v=>(v>0?'+':'')+(st<0.01?(v*100).toFixed(1):Math.round(v*100))+'%',Z=H.at(-1),g=el('div',{class:'vschart'});
   g.innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="나, 미너비니, Claude, S&amp;P500 수익률 그래프">'+tk.map(v=>'<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="'+(v===0?'z':'g')+'"/><text x="'+(PL-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+lab(v)+'</text>').join('')
-    +'<text x="'+PL+'" y="'+(Hh-5)+'">'+md(H[0].d)+'</text><text x="'+(W-PR)+'" y="'+(Hh-5)+'" text-anchor="end">'+md(H.at(-1).d)+'</text>'
+    +'<text x="'+PL+'" y="'+(Hh-5)+'">'+md(H[0].d)+'</text><text x="'+(W-PR)+'" y="'+(Hh-5)+'" text-anchor="end">'+(H.at(-1).live?'지금':md(H.at(-1).d))+'</text>'
     +SER.slice().reverse().map(([k,n,c])=>'<polyline points="'+pl(k)+'" fill="none" stroke="var('+COL[c]+')" stroke-width="'+(k==='s'?2:2.5)+'" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+X(lastI(k)).toFixed(1)+'" cy="'+Y(val(k)).toFixed(1)+'" r="3.5" fill="var('+COL[c]+')"/>').join('')+'</svg>';
   const tiles=el('div',{class:'kv',cx:'vs'+SER.length},SER.map(([k,n,c])=>el('div',{},[el('span',{},[el('i',{class:'dot '+c}),tx(n)]),el('b',{},[chg(val(k))])])));
   return{tiles,g}}
@@ -2278,7 +2292,7 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
   const drawDet=()=>{const J=loadJ(),x=day.get(cur)||{eng:[],me:[],cl:[]},sec=(t,a)=>el('div',{class:'dsec'},[el('b',{text:t}),...(a.length?a:['없음']).map(v=>typeof v==='string'?el('p',{class:'t15',text:'· '+v}):tradeRow(v.h,v.i,()=>journal(cur),'trow',x=>`${nmBig(v.h.s)} ${x[1]}`))]);
     const ta=el('textarea',{class:'field',rows:'3','aria-label':md(cur)+' 일지',placeholder:cur===T?'오늘 내 판단과 이유, 미너비니와 다르게 한 것, 배운 것 (한두 줄)':'이 날의 판단과 이유, 배운 것',value:J[cur]||''}),sv=el('div',{class:'sub',text:J[cur]?'저장돼 있어요. 고치면 바로 저장돼요':'쓰면 바로 저장돼요'});ta.value=J[cur]||'';
     ta.addEventListener('input',()=>{const j=loadJ();if(ta.value.trim())j[cur]=ta.value;else delete j[cur];saveJ(j);sv.textContent='저장됨';pushDone();const b=calBox.querySelector(`[data-d="${cur}"]`);if(b)b.classList.toggle('memo',!!ta.value.trim())});
-    det.replaceChildren(grp(cur===T?`${md(cur)} 오늘`:md(cur),null,x.r?`${x.r.m!=null?'나 '+pct(x.r.m)+' · ':''}미너비니 ${pct(x.r.e)}${x.r.c!=null?' · Claude '+pct(x.r.c):''}${x.r.s!=null?' · S&P500 '+pct(x.r.s):''} (${md(E.start.d)}부터)`:null,[el('div',{class:'card',cx:'st8'},[el('b',{text:'내 한 줄'}),ta,sv]),
+    det.replaceChildren(grp(cur===T?`${md(cur)} 오늘`:md(cur),null,x.r?`${x.r.m!=null?'나 '+pct(x.r.m)+' · ':''}미너비니 ${pct(x.r.e)}${x.r.c!=null?' · Claude '+pct(x.r.c):''}${x.r.s!=null?' · S&P500 '+pct(x.r.s):''} (${md(E.start.d)}부터${x.r.live?' · 지금 값':''})`:null,[el('div',{class:'card',cx:'st8'},[el('b',{text:'내 한 줄'}),ta,sv]),
       el('div',{class:'card'},[el('div',{class:'dlist'},[sec('내가 한 것',x.me),sec('미너비니가 한 것',x.eng),C?sec('Claude가 한 것',x.cl):null])])]))};
   const drawCal=()=>{const J=loadJ(),[y,m]=ym.split('-').map(Number),first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),mv=k=>{const d=new Date(y,m-1+k,1);ym=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;drawCal()};
     const cells=[...'일월화수목금토'].map(w=>el('span',{class:'wk',text:w}));for(let i=0;i<first;i++)cells.push(el('span'));
@@ -2767,7 +2781,13 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
    if(H.length&&tot>0){todo.before(el('div',{class:'mm'},[el('div',{class:'kv'},[['총자산',won(tot)+'원'],['주식',(stk/tot*100).toFixed(0)+'%'],['현금',cash?(cash/tot*100).toFixed(0)+'%':'안 넣음'],['빈자리',`${Math.max(0,mxp-nh)}/${mxp}`]].map(([k,v])=>el('div',{},[el('span',{text:k}),el('b',{text:v})])))]));
      todo.after(el('p',{class:'gn',text:(LS?`손절이 다 맞으면 ${won(LS)}원(총자산의 ${(LS/tot*100).toFixed(1)}%)을 잃어요.`:'손절선이 다 본전 위예요.')+(cash?'':' 현금은 내 주식 탭 평가금액 카드에 넣으면 비중이 맞게 나와요.')}))}
    G1.querySelector('.gh').append(el('span',{class:'cnt',text:String(nh||R.length)}))}
-  let engP=null;if(D&&MKV0){const ph=holdH(grp('미너비니와 겨루기',null,null,[el('div',{class:'card sub',cx:'loading',text:'조회 중… 종목 가격을 불러와 계산하고 있어요'})]),'eng'+(engCard.sel||''));ph.classList.add('gz');if(!ph.classList.contains('hold'))ph.classList.add('hold0','eng');ph.hidden=!!todayTab.blind;G1.before(ph);engP=engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c);keepH(c,'eng'+(engCard.sel||''))}else ph.remove()}).catch(e=>{console.error(e);if(ph.isConnected)ph.replaceWith(grp('미너비니와 겨루기',null,null,[el('div',{class:'card sub',text:'겨루기를 불러오지 못했어요 ('+String(e&&e.message||e).slice(0,80)+'). 새로고침해 보고, 그래도 안 되면 이 화면을 보내 주세요.'})]))})}
+  let engP=null,engEl=null;
+  // 장중 실시간 (12/08 해기 "실시간으로 보여주면 좋잖아 장중에"): 겨루기 카드만 새 가격으로 다시 그려 바꿔 끼움(liveTick이 1분마다 부름). 펼친 칸 안에서 무언가 열어 보는 중이면 건너뜀
+  todayTab.live=async()=>{if(stale()||!engEl||!engEl.isConnected||todayTab.busy)return;const open=()=>engEl.querySelector('.engp details[open],.engp .ehr[aria-expanded="true"]');if(open())return;
+    todayTab.busy=1;try{ACP=null;const S=await loadAcctS(),syms=new Set(['SPY','KRW=X',...R.map(x=>x.s),...(S&&S.mm?[...S.mm.pos,...((S.cl&&S.cl.pos)||[])].map(p=>p.s):[])]);syms.forEach(k=>{delete QC[k]});
+      await Promise.all(R.map(async x=>{try{x.q=await quote(x.s)}catch(e){}}));const c=await engCard(D,R,R.length===H.length);
+      if(c&&!stale()&&engEl.isConnected&&!open()){c.classList.add('gz');c.hidden=engEl.hidden;engEl.replaceWith(c);engEl=c}}catch(e){}todayTab.busy=0};
+  if(D&&MKV0){const ph=holdH(grp('미너비니와 겨루기',null,null,[el('div',{class:'card sub',cx:'loading',text:'조회 중… 종목 가격을 불러와 계산하고 있어요'})]),'eng'+(engCard.sel||''));ph.classList.add('gz');if(!ph.classList.contains('hold'))ph.classList.add('hold0','eng');ph.hidden=!!todayTab.blind;G1.before(ph);engP=engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c);keepH(c,'eng'+(engCard.sel||''));engEl=c}else ph.remove()}).catch(e=>{console.error(e);if(ph.isConnected)ph.replaceWith(grp('미너비니와 겨루기',null,null,[el('div',{class:'card sub',text:'겨루기를 불러오지 못했어요 ('+String(e&&e.message||e).slice(0,80)+'). 새로고침해 보고, 그래도 안 되면 이 화면을 보내 주세요.'})]))})}
 
   // 오늘 순서: 시장 → 팔 것 → 스톱 주문 → 살 것 → 기록. 누르면 지워지고 그날 동안 기억
   {const K='tt-todo-'+today(),done=(()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}})(),IT=[],SQ={},nm=x=>nmBig(x.s),v=MKV0;
@@ -3514,6 +3534,10 @@ const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',warn:'돌파 �
 // 12/03 해기 "전체 화면이 깜빡하는데, 그대로 있으면서 정보만 자연스럽게 바뀌게": 전에는 화면을 비우고 처음부터 다시 그려서 비었다 차는 게 보였음.
 // → softRefresh: 지금 화면은 그대로 두고, 같은 자리·같은 너비의 안 보이는 상자에 새 화면을 다 그린 뒤(불러오는 중 표시가 없어질 때까지) 한 번에 바꿔 끼움.
 //   새 상자를 앞에 끼워 두면 $('view')가 새 상자를 집어서 탭 그리는 함수는 그대로 씀. 도중에 다른 탭을 누르면 바로 바꿔 끼움
+// 장중 실시간: 미국 장(뉴욕 평일 9:30~16:05)이나 한국 장(평일 9:00~15:35)이 열려 있고, 오늘 탭 첫 화면이 켜져 있을 때만 1분마다. 휴장일은 안 가림(값이 안 바뀔 뿐)
+const mktLive=()=>{const z=tz=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:tz})),w=d.getDay();return w>=1&&w<=5?d.getHours()*60+d.getMinutes():-1},n=z('America/New_York'),k=z('Asia/Seoul');return(n>=570&&n<=965)||(k>=540&&k<=935)};
+const liveTick=()=>{if(document.hidden||tab!=='today'||NAVD||!todayTab.live||!mktLive()||Date.now()-(liveTick.t||0)<55000)return;liveTick.t=Date.now();todayTab.live()};
+setInterval(liveTick,60000);addEventListener('visibilitychange',liveTick);
 const softRefresh=async()=>{const RUN={today:()=>todayTab(),watch:()=>watch($('view')),mine:()=>mine($('view')),mkt:()=>market($('view')),flow:()=>flowTab()},t0=tab,run=RUN[t0];if(!run)return;
   const old=$('view'),r=old.getBoundingClientRect(),nv=old.cloneNode(false),st0=old.getAttribute('style');
   nv.style.cssText=`position:fixed;left:${r.left}px;top:${Math.max(0,r.top)}px;width:${r.width}px;visibility:hidden;pointer-events:none`;old.parentNode.insertBefore(nv,old);
