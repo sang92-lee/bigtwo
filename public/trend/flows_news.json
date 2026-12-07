@@ -1,8 +1,8 @@
 {
- "t": "2026-12-07T22:27:24+09:00",
- "n": 214,
- "new": 3,
- "fails": 1,
+ "t": "2026-12-07T22:58:11+09:00",
+ "n": 216,
+ "new": 2,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -2920,6 +2920,20 @@
    "big": false
   },
   {
+   "d": "2026-12-07 16:10",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ제일제당 핵심소재 대표 김대현 '전분당 매각' 속도 내나, '피드앤케어 매각' 경험으로 돌파구 찾는다 - 비즈니스포스트",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE92ZzBaVjVzaUF0OXNDVE5VUVhrUHZJRHU4czMxc1Y5aVZjZ0diQTNSZ1pINlR3Sjl6VFNuSmdOanlhcFhKT3kyWG8zNGpuemNfTE1jZlZLdjZDZ29udDctMm1sSGI3dkVDcDJFQ1JCUVRCOEU?oc=5",
+   "src": "비즈니스포스트",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-07 16:29",
    "s": "000660.KS",
    "nm": "SK하이닉스",
@@ -3096,6 +3110,20 @@
    "b": "완성 로봇",
    "t": "Tesla and SpaceX call off merger talks after failing to agree to terms",
    "u": "https://finance.yahoo.com/markets/stocks/articles/tesla-spacex-call-off-merger-121838226.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-07 22:41",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Stock Market Today: Dow Flat, Nasdaq Falls As Tesla, SpaceX End Merger Talks; Nvidia Plunges (Live Coverage)",
+   "u": "https://finance.yahoo.com/m/090cd144-8c47-3db5-9ba5-d9ee03843c8f/stock-market-today%3A-dow-flat%2C.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": true,
    "warn": false,
