@@ -37,6 +37,29 @@ for f in F['flows']:
             if c in TK: where.setdefault(TK[c]['s'], f"{f['k']} › {b['n']}")
     for c in f.get('big', []):
         if c in TK: where.setdefault(TK[c]['s'], f['k'])
+# 판단 뒤에 그 물길 공부가 새로 나오면 다시 판단한다 (2026-12-07 해기 "금요일 판단이 월요일 물길 공부 내용으로 달라져야 할 거 아냐"):
+# 12/05에 도큐사인을 'AI 에이전트 › 계약 자동화(새 갈래)'로 산다고 했는데 12/07 공부는 '에이전트와의 연결이 약해 갈래엔 안 넣었어요'였다.
+# 그런데 30일 동안 다시 안 물어서 옛 판단이 그대로 남았다. → 판단한 날보다 뒤 날짜의 공부가 그 물길에 있으면 '판단함'에서 빼고, 후보로 다시 나올 때 묻는다.
+# 그 물길 = 산다고 했으면 그때 붙인 물길, 안 산다고 했으면 지금 지도에서 이 종목이 있는 물길. 지도에 없는 물길·공부가 없는 물길은 그대로 둔다.
+# 지난 신호의 선택은 flows_px.py가 신호 줄(flows_hits.json)에 굳혀 두므로 안 바뀐다. 옛 판단은 새 판단의 prev에 남긴다(다섯 개까지).
+def _latest(s):
+    y, n = (CJ.get('yes') or {}).get(s), (CJ.get('no') or {}).get(s)
+    return ('yes', y) if y and (not n or str(n.get('t', '')) <= str(y.get('t', ''))) else ('no', n) if n else (None, None)
+try: _ST = rd('flows_study.json')
+except Exception: _ST = []
+_SL = {}
+for r in _ST if isinstance(_ST, list) else []:
+    if r.get('id') and r.get('d', '') >= _SL.get(r['id'], {}).get('d', ''): _SL[r['id']] = r
+_fid = {f['k']: f.get('id') for f in F['flows']}
+AGAIN = {}
+for _s in sorted(done):
+    _v, _e = _latest(_s)
+    if not _e: continue
+    _k = str(_e.get('fl') or where.get(_s) or '').split(' › ')[0]; _r = _SL.get(_fid.get(_k))
+    if _r and str(_r.get('d', '')) > str(_e.get('t', ''))[:10]:
+        AGAIN[_s] = dict(지난판단='산다' if _v == 'yes' else '안 산다', 판단한날=str(_e.get('t', ''))[:10], 그때물길=_e.get('fl') or '', 그때이유=_e.get('why') or '', 그때_틀렸다면=_e.get('wrong') or '',
+                         그뒤공부=f"{_r.get('d')} {_k}: {str(_r.get('sum', ''))[:300]}")
+        done.discard(_s)
 cand = []
 for x in (AG.get('brk') or []) if AG.get('model') else []:
     if x['s'] in done: continue
@@ -53,6 +76,8 @@ for x in (AG.get('near') or []) if AG.get('model') else []:
                      eps=x.get('eps'), rev=x.get('rev'), eps4=x.get('eh'), rev4=x.get('rh'),
                      est=dict(next_q_eps=x.get('nqe'), next_y_eps=x.get('nye'), next_q_rev=x.get('nqr'), next_y_rev=x.get('nyr')),
                      engine=x.get('cw') or '', ind=x.get('ind') or '', flow=where.get(x['s']))); _nn += 1
+for c in cand:
+    if c['s'] in AGAIN: c['again'] = AGAIN[c['s']]
 # Claude 계좌는 모델과 같은 그물(SEPA 신호) 안에서만 고른다 (2026-12-03 해기: 그물은 같게, 고르기만 비교). 물길 종목만 따로 판단하지 않음
 # 고수 채널 최근 언급 (2026-12-03 해기: "더 빨리 잘 아는 사람들 넣어 보자"): 텔레그램 증권사·고수 채널 15곳(flow_sources.json t='tg')의
 # 최근 7일 글에서 이 종목이 나온 조각 3개까지(chat). 물길 지도는 하루 한 번 만들어져 늦을 수 있으니 판단할 때 바로 읽는다
@@ -143,6 +168,7 @@ SYSTEM = """너는 '불기둥 챔피언' 앱 겨루기의 Claude 계좌 판단�
 4. 확신(conf): 높음 = 물길·진짜 이유·숫자 가속 셋 다 / 중간 = 둘 / 낮음 = 하나. 같은 날 사는 신호가 여럿이면 앱이 확신 높은 것부터 산다(하루 2종목). 그러니 줄 세우듯 신중하게.
 '피벗 코앞' 후보는 아직 사는 신호가 아니다. 피벗을 넘으면 살지 미리 판단해 두는 것이고, 앱은 넘는 날에만 산다.
 후보에 'chat'이 있으면: 텔레그램 증권사·고수 채널의 최근 7일 글에서 이 종목이 나온 조각이다(물길 지도보다 빠르다). 퍼 온 글·소문이 섞이고 틀릴 수 있으니, 같은 소식은 한 번으로 치고 숫자는 검색으로 확인한 뒤에 근거로 쓴다. 'chat'이 없다고 나쁜 건 아니다(아직 아무도 안 보는 곳일 수 있다 — ④).
+후보에 'again'이 있으면: 전에 판단했는데 그 뒤에 그 물길 공부가 새로 나온 종목이다. 지난 판단과 그때 이유를 보고, 새 공부가 그 이유를 받쳐 주는지 깨는지 따져서 처음부터 다시 판단한다. 판단이 바뀌면 why 앞머리에 무엇 때문에 바뀌었는지 적는다. 새 공부가 그때 이유와 상관없으면 지난 판단을 그대로 둔다(억지로 바꾸지 않는다).
 턴어라운드·인수 대상·물길 없는 안정 독점은 no. 테마(사고 날 때만 오름)와 신사업(예산·반복 매출이 늚)을 가른다.
 
 물길 지도의 '※ 공부' 줄은 네가 그 물길을 따로 깊이 조사해 둔 기록이다(서로 다른 출처 둘 이상으로 확인한 것). 판단은 이 기록 위에서 한다:
@@ -209,7 +235,9 @@ if not cand:
     if not (TOKEN or LOCAL): status(True, 'skip', '새로 판단할 종목 없음 (확인은 토큰 있을 때만)'); sys.exit(0)
     SYSTEM, USER = '짧게 답한다.', '연결 확인이에요. "연결됨"이라고만 답해 주세요.'
     out = via_cli(); print('probe:', out[:80]); status(True, 'cli', '연결 확인: ' + out[:80]); sys.exit(0)
-if TOKEN or LOCAL: HOW = 'Claude Code·Max 구독'; text = via_cli()
+FAKE = os.environ.get('JUDGE_FAKE')   # 시험용: Claude 대신 이 답(JSON)을 씀
+if FAKE: HOW = '시험'; text = '```json\n' + FAKE + '\n```'
+elif TOKEN or LOCAL: HOW = 'Claude Code·Max 구독'; text = via_cli()
 else: HOW = 'API'; text = via_api()
 print('claude_judge:', HOW, 'usage', use)
 m = re.findall(r'```json\s*(\{.*?\})\s*```', text, re.S) or re.findall(r'(\{\s*"items".*\})', text, re.S)
@@ -220,18 +248,22 @@ except Exception as e: print('JSON 파싱 실패', e); status(False, HOW, 'JSON 
 # 3) 확인 뒤 덧붙이기 (물어본 종목만, 글자 수 제한)
 ok = {c['s'] for c in cand}; now = datetime.datetime.now(KST).replace(microsecond=0).isoformat()
 cl = lambda v, n: str(v or '')[:n]
-ny = nn = 0
+ny = nn = na = nc = 0
 for it in R.get('items', []):
     s = str(it.get('s', '')).strip()
     if s not in ok or s in done: continue
+    ov, oe = _latest(s) if s in AGAIN else (None, None); v = 'yes' if it.get('v') == 'yes' else 'no'
+    prev = ([dict(v=ov, t=oe.get('t'), fl=oe.get('fl') or '', conf=oe.get('conf') or '', why=oe.get('why') or '')] + list(oe.get('prev') or []))[:5] if oe else None
     if it.get('v') == 'yes':
         CJ.setdefault('yes', {})[s] = dict(nm=cl(it.get('nm'), 20) or s, t=now, fl=cl(it.get('fl'), 30), conf=it.get('conf') if it.get('conf') in ('높음', '중간', '낮음') else '낮음', why=cl(it.get('why'), 160), wrong=cl(it.get('wrong'), 160), by='cli' if HOW.startswith('Claude Code') else 'api'); ny += 1
     else:
         CJ.setdefault('no', {})[s] = dict(nm=cl(it.get('nm'), 20) or s, t=now, why=cl(it.get('why'), 160), by='cli' if HOW.startswith('Claude Code') else 'api'); nn += 1
+    if prev:   # 다시 판단: 옛 판단은 prev로, 반대 칸에 남은 옛 줄은 지움(앱 목록에 산다·안 산다 둘 다 뜨지 않게)
+        CJ[v][s]['prev'] = prev; (CJ.get('no' if v == 'yes' else 'yes') or {}).pop(s, None); na += 1; nc += ov != v
     done.add(s)
 cost = 0.0 if HOW.startswith('Claude Code') else use['in'] / 1e6 * 4 + use['out'] / 1e6 * 20 + use['search'] * 0.01   # 구독이면 추가 비용 없음 (검색 값은 대략)
 CJ['asof'] = now[:10]
-CJ.setdefault('log', []).append(dict(d=now[:10], t=f"{HOW} 판단 ({MODEL}): 산다 {ny} · 안 산다 {nn} · {cl(R.get('summary'), 120)}", use=use, usd=round(cost, 3)))
+CJ.setdefault('log', []).append(dict(d=now[:10], t=f"{HOW} 판단 ({MODEL}): 산다 {ny} · 안 산다 {nn}{f' · 다시 판단 {na}(바뀜 {nc})' if na else ''} · {cl(R.get('summary'), 120)}", use=use, usd=round(cost, 3)))
 json.dump(CJ, open(os.path.join(OUT, 'claude.json'), 'w'), ensure_ascii=False, indent=2)
 print(f'claude_judge: 산다 {ny} · 안 산다 {nn} · 약 ${cost:.2f}')
-status(True, HOW, f'산다 {ny} · 안 산다 {nn}', n=len(cand))
+status(True, HOW, f'산다 {ny} · 안 산다 {nn}' + (f' · 다시 판단 {na}(바뀜 {nc})' if na else ''), n=len(cand))
