@@ -1,7 +1,7 @@
 {
- "t": "2026-12-07T18:27:34+09:00",
- "n": 208,
- "new": 10,
+ "t": "2026-12-07T20:27:25+09:00",
+ "n": 211,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -2752,6 +2752,20 @@
    "big": false
   },
   {
+   "d": "2026-12-07 14:05",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "최태원 SK하이닉스 장기 보유 권유 뒤 주가 최고점 대비 62.7% 하락…SK㈜ 지분 9,440억원 매각 - 한국원자력신문",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ZSFhZV0JVVFhfdWh4LVNwby1IMTI4WFNGYWRRWmhaYUpDUDVMbDZ5ZVJzUGMxMWViOXhqR2xUTXBFZWQ4NW1kLWdWejhha1lhSXlPYzNRSTRKTDRXZ2JCS29oTWdKZzjSAWtBVV95cUxQTlRXZ2M3OFYzZmhSTDJYbUFtSEZfRldFQkNqd0ZxQkZhNjRFTmpidjhqd3dWdE5ILUlpbmVBX2wxVFVjWENCRk56WGJlWHRLWGYzMFI1cXpOcm50ekljTUwzeldWYXZ2UWd0Zw?oc=5",
+   "src": "한국원자력신문",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-07 14:12",
    "s": "LYB",
    "nm": "라이온델바젤 LYB",
@@ -3015,6 +3029,34 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-07 18:56",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Nvidia stock warning: Citi cuts price target 20% on governance worries and AI chip curbs",
+   "u": "https://finance.yahoo.com/markets/stocks/article/nvidia-stock-warning-citi-cuts-price-target-20-on-governance-worries-and-ai-chip-curbs-095636674.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-07 19:43",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "‘Senior Management Failed to Set an Appropriate Tone at the Top’: Jensen Huang’s Nvidia Just Sent Shareholders a Warning in Its Own Words. What It Means for a 6",
+   "u": "https://247wallst.com/investing/2026/12/07/senior-management-failed-to-set-an-appropriate-tone-at-the-top-jensen-huangs-nvidia-just-sent-shareholders-a-warning-in-its-own-words-what-it-means-for-a-62-year-old-with-580000-in-the-stock/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]

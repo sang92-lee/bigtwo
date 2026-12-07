@@ -8406,5 +8406,218 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-07",
+  "id": "agent",
+  "k": "AI 에이전트",
+  "new": false,
+  "q": "에이전트 길목(엣지 클라우드·보안 신원)으로 돈이 정말 오고, 그 이유가 숫자와 사실로 맞나?",
+  "reason": "공부 뒤 큰 소식 1건: Goldman Warns of “Not Enough Data Center Shells” by 2028. Mi",
+  "flowing": "mixed",
+  "flow_note": "길목 4곳(NET·PANW·OKTA·EXLS)은 모두 50일선 위이고 NET 한 달 +44%, PANW +34%예요. 메모리 4종목은 석 달 -21~-53%이고 소프트웨어 펀드(IGV)도 50일선 아래라 물길 전체는 섞여 있어요.",
+  "num": {
+   "n": 9,
+   "r1m": 6.6,
+   "r3m": 2.1,
+   "a50": 4,
+   "a200": 5,
+   "a50h": [
+    1,
+    3,
+    4
+   ],
+   "acc": 20,
+   "dis": 20,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "에이전트가 지나는 길목(엣지·보안) 매출이 실제로 빨라졌다",
+    "for": [
+     "클라우드플레어 3분기 매출 7억8250만 달러 +39%, 약 4년 만에 가장 빠름. 에이전트 일을 들어 연간 안내 3번째 올림 (회사 발표·ppc.land, 2026-11-05)",
+     "팔로알토: 보안망을 지나는 에이전트 트래픽 약 9배, AI 보안 제품(Prisma AIRS) 연간 반복매출 약 1억7000만 달러 (1분기 발표 통화, 2026-11-18)",
+     "주가: NET RS 95·1년 고점에서 -1.3%, PANW RS 98·업종 그룹 2위/130 (아래 숫자)"
+    ],
+    "against": [
+     "옥타: AI 고객은 두 배 넘게 늘었지만 에이전트 제품은 아직 매출에 거의 안 보탬 (Motley Fool·Zacks, 2026-12-01~02)",
+     "팔로알토: 트래픽으로 돈을 받는 건 6~9달 뒤라고 함. 매출 +39%엔 사이버아크 인수분이 섞였을 수 있음(검색 확인 못 함)",
+     "소프트웨어 펀드(IGV) 50일선 아래, 석 달 -3.5%로 업종 전체엔 아직 돈이 안 옴"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "메모리는 오픈AI 정체·값 꼭지 걱정으로 돈이 빠진다",
+    "for": [
+     "오픈AI 연 환산 매출 약 500억 달러로 두 달째 제자리, 내부 목표보다 약 20% 낮음 (월스트리트저널 보도, 2026-12-03)",
+     "골드만이 2028년 디램 값 -19%, 낸드 -21%로 하락 전망을 키웠다고 함 (TIKR 등 2차 요약, 날짜 확인 못 함)"
+    ],
+    "against": [
+     "마이크론: 2027년 물량 75%가 이미 팔렸고 2028년 물량을 협의 중 (최고경영자 발언, 2026-11-18)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "AI 돈은 줄지 않고 오픈AI에서 다른 곳으로 옮겨 간다",
+    "for": [
+     "11월에 상장한 앤트로픽은 오픈AI 정체 보도 뒤에도 상장가보다 꽤 높게 거래됨 (Fortune, 2026-12-04)"
+    ],
+    "against": [
+     "오픈AI 보도 뒤 전 세계 AI 주식이 함께 빠짐 (Bloomberg Government, 2026-12). 앤트로픽 연 환산 650억 달러는 확인 못 함"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 에이전트 길목(클라우드플레어·팔로알토·옥타)으로 오고 메모리에선 빠져요. 실적 숫자와 에이전트 트래픽 발표가 따로 맞아요. 다만 에이전트 매출은 아직 작아요. 도큐사인은 AI 계약관리가 반복매출의 17.4%로 크지만 매출 +9.6%이고 에이전트와의 연결이 약해 갈래엔 안 넣었어요.",
+  "why": "에이전트가 일을 하면 오가는 길(엣지 클라우드)과 '누가 허락했나'를 지키는 보안·신원이 먼저 바빠져요. 클라우드플레어 매출은 +39%로 약 4년 만에 가장 빠르고, 에이전트 일을 들어 연간 안내를 세 번 올렸어요. 팔로알토 보안망의 에이전트 트래픽은 1년 새 약 9배예요. 메모리는 오픈AI 정체 보도로 빠지는 중이에요.",
+  "wrong": "클라우드플레어 4분기 매출이 8억4500만 달러에 못 미치거나 성장이 35% 아래로 꺾이면 틀린 거예요. NET·PANW가 큰 거래량으로 50일선 아래로 내려가고 IGV 약세가 이어져도 마찬가지예요.",
+  "next": "12/17 마이크론 1분기(메모리 값 유지 여부), 2027년 2월 NET 4분기(안내 8억4500만~8억4600만)·PANW 2분기, 3월 OKTA 4분기(이익률 24~25%)",
+  "chain": [
+   {
+    "n": "에이전트 길",
+    "sub": "엣지 클라우드",
+    "note": "에이전트가 웹을 돌며 일하면 요청이 엣지 클라우드를 지나요. 길을 깔아 둔 곳이 트래픽·계산 값을 받아요.",
+    "cos": [
+     "클라우드플레어 NET"
+    ],
+    "why": [
+     {
+      "nm": "클라우드플레어 NET",
+      "why": "3분기 매출 7억8250만 달러 +39%, 연간 반복매출 30억 달러 넘음. 에이전트 일로 안내 상향"
+     }
+    ]
+   },
+   {
+    "n": "에이전트 신원",
+    "sub": "보안·허락",
+    "note": "에이전트가 사람 대신 접속하면 '누가 무엇을 허락했나'를 지켜야 해요. 보안망·신원 관리가 돈을 받아요.",
+    "cos": [
+     "팔로알토 PANW",
+     "옥타 OKTA"
+    ],
+    "why": [
+     {
+      "nm": "팔로알토 PANW",
+      "why": "에이전트 트래픽 약 9배, AI 보안 반복매출 약 1억7000만 달러. 연간 매출 안내 145억2000만~145억7000만"
+     },
+     {
+      "nm": "옥타 OKTA",
+      "why": "3분기 매출 8억3400만 달러 +12%, AI 고객 두 배 넘게 늘었으나 에이전트 매출은 아직 작음"
+     }
+    ]
+   },
+   {
+    "n": "기업 AI 도입",
+    "sub": "데이터·AI",
+    "note": "기업이 에이전트·모델을 쓰려면 데이터 정리와 모델 학습 일이 필요해요. 이 일을 맡는 서비스 회사가 매출을 받아요.",
+    "cos": [
+     "EXL 서비스 EXLS"
+    ],
+    "why": [
+     {
+      "nm": "EXL 서비스 EXLS",
+      "why": "3분기 매출 6억3400만 달러 +19.7%, 데이터·AI 부문 자체 성장 31%로 매출의 약 3분의 2"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "클라우드플레어 매출 +39%, 약 4년 만에 가장 빠름: 맞음 (3분기 7억8250만 달러)",
+   "팔로알토 에이전트 트래픽 1년 새 약 9배: 맞음 (11/18 발표 통화). 다만 이 트래픽으로 돈 받는 건 6~9달 뒤라고 함",
+   "오픈AI 매출 두 달째 제자리(월스트리트저널): 맞음. 연 환산 약 500억 달러, 내부 4분기 목표보다 약 20% 낮음",
+   "오크타 4분기 주당이익 안내 0.97~0.99달러 vs 예상 1.03, 매출 8억3700만~8억4100만: 맞음",
+   "EXL 아이메릿 매출 1530만 달러, 연간 안내 24억3000만~24억4000만, 데이터·AI 자체 성장 31%: 맞음"
+  ],
+  "src": [
+   {
+    "t": "Cloudflare revenue gains 39% to $782.5M, fastest growth in nearly four years",
+    "u": "https://ppc.land/cloudflare-revenue-gains-39-to-782-5m-fastest-growth-in-nearly-four-years/",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Cloudflare Lifts Full-Year Outlook After a $782.5 Million Quarter",
+    "u": "https://www.webpronews.com/cloudflare-q3-2026-782-million-lifts-outlook/",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Palo Alto Networks Reports Fiscal First Quarter 2027 Financial Results",
+    "u": "https://investingnews.com/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results/",
+    "d": "2026-11-18"
+   },
+   {
+    "t": "Palo Alto Networks bets $4.5B on enterprise AI with Applied Compute acquisition",
+    "u": "https://csoonline.com/article/4250669/palo-alto-networks-bets-4-5b-on-enterprise-ai-with-applied-compute-acquisition.html",
+    "d": "2026-11-18"
+   },
+   {
+    "t": "Okta Q3 earnings beat estimates, strong enterprise demand lifts sales",
+    "u": "https://www.zacks.com/stock/news/3038736/okta-q3-earnings-beat-estimates-strong-enterprise-demand-lifts-sales",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "Docusign Q3 profit rises 32%, raises FY27 outlook",
+    "u": "https://www.rttnews.com/3720389/docusign-q3-profit-rises-32-raises-fy27-outlook.aspx",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "EXL Reports 2026 Third Quarter Results",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001297989/000129798926000028/exlq326pressrelease.htm",
+    "d": "2026-10-27"
+   },
+   {
+    "t": "OpenAI’s Run-Rate Stalls at $50B, 20% Below Plan: WSJ",
+    "u": "https://fourweekmba.com/ai-openais-run-rate-stalls-at-50b-20-below-plan-wsj/",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "OpenAI revenue stagnates (report), GPT-6.2 model",
+    "u": "https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model/",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "Goldman Sees Memory Taking Nearly 40% of Hyperscaler Capex in 2028",
+    "u": "https://www.tikr.com/blog/goldman-sees-memory-taking-nearly-40-of-hyperscaler-capex-in-2028-thats-good-news-for-micron",
+    "d": "2026-12"
+   }
+  ],
+  "px": {
+   "000660.KS": 1234000.0,
+   "SNDK": 102.46,
+   "005930.KS": 185500.0,
+   "MU": 727.08,
+   "NET": 384.01,
+   "OKTA": 228.41,
+   "PANW": 466.61,
+   "PLTR": 177.92,
+   "EXLS": 45.97
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "에이전트 길",
+    "d": "2026-11-05",
+    "t": "클라우드플레어 4분기 매출 안내 8억4500만~8억4600만 달러, 연간 29억6300만~29억6400만으로 올해 세 번째 상향. 에이전트 일을 이유로 듦",
+    "s": "webpronews",
+    "u": "https://www.webpronews.com/cloudflare-q3-2026-782-million-lifts-outlook/"
+   },
+   {
+    "b": "에이전트 신원",
+    "d": "2026-11-18",
+    "t": "팔로알토 AI 보안 제품 Prisma AIRS: 출시 5분기 만에 고객 1000곳 넘고 연간 반복매출 약 1억7000만 달러, 회사 역사상 가장 빨리 크는 제품",
+    "s": "Palo Alto Networks 1",
+    "u": "https://investingnews.com/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results/"
+   },
+   {
+    "b": "에이전트 신원",
+    "d": "2026-12-01",
+    "t": "옥타가 다른 신원 회사를 쓰던 고객과 첫 AI 에이전트 보안 계약을 맺었고 AI 고객이 두 배 넘게 늘었어요. 다만 에이전트 매출은 아직 작아요",
+    "s": "Motley Fool",
+    "u": "https://fool.com/investing/2026/12/02/okta-s-record-deals-highlight-accelerating-growth"
+   }
+  ],
+  "applied": true
  }
 ]
