@@ -8619,5 +8619,211 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-07",
+  "id": "trans",
+  "k": "운송",
+  "new": false,
+  "q": "트럭이 줄어 운임이 오르는 게 사실이고, 그 돈이 어디로 먼저 가나요?",
+  "reason": "공부 뒤 큰 소식 1건: DOJ delays comment on high-stakes Union Pacific-Norfolk Sout",
+  "flowing": "mixed",
+  "flow_note": "8개 중 7개가 50일선 위(1주 전 4개)지만 한 달 가운데 값 +1.2%로 지도 전체 +4.6%보다 약해요. 트럭 업종은 104위/130, 철도는 33위예요. 200일선 위는 4개뿐이에요.",
+  "num": {
+   "n": 8,
+   "r1m": 1.2,
+   "r3m": -0.6,
+   "a50": 7,
+   "a200": 4,
+   "a50h": [
+    5,
+    4,
+    7
+   ],
+   "acc": 8,
+   "dis": 8,
+   "pw": 3,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "트럭·운전자가 줄어 운임과 거절률이 크게 올랐다",
+    "for": [
+     "11월 16일 스팟 운임 마일당 $3.56, 1년 전 $2.32보다 약 53% 높음 (FreightWaves, 2026-11)",
+     "거절률 12.9%로 1년 전 6.2%의 약 두 배 (TRAFFIX·AJOT, 2026-11)",
+     "영어 미달 운행 정지 2만6천 명+, 외국인 면허 2만8천 건+ 취소 (미국 교통부, 2026)",
+     "나이트스위프트 3분기 마일당 운임 +9.7%, 주당이익 $0.83로 예상 넘음 (10-Q, 2026-10)"
+    ],
+    "against": [
+     "나이트스위프트 짐 싣고 달린 거리 -3%: 짐 자체는 안 늘어요 (10-Q, 2026-10)",
+     "트리니티 자료는 11월 거절률 10.6%로 오히려 낮게 봐요 (Trinity, 2026-11)",
+     "FTR은 영어 단속만으로는 공급 효과가 크지 않다고 봐요 (Trucking Info)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "트럭이 귀하니 돈은 철도·트럭 임대로 먼저 간다",
+    "for": [
+     "라이더 임대 가동률 77%(작년 70%), 임대 투자 2억→5억 달러, 올해 이익 전망 상향 (3분기, 2026-10-22)",
+     "CSX 3분기 매출 +12%, 주당이익 +54%, 컨테이너 열차 매출 +20% (8-K, 2026-10-21)",
+     "유니언퍼시픽 4분기 들어 물량 약 +10%, 해외 컨테이너 +35% (MarketBeat, 2026-12-03)"
+    ],
+    "against": [
+     "CSX 매출 증가의 절반은 경유 할증료 덕이라는 분석 (Railway Age, 2026-10)",
+     "해외 컨테이너는 차량 1대당 매출이 평균보다 40~45% 낮고, 수입이 늘어난 영향일 수도 있어요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "유니언퍼시픽·노퍽서던 합병 기대가 철도를 끈다",
+    "for": [
+     "유니언퍼시픽 사장이 합병을 위해 거래할 뜻을 밝힘 (Yahoo, 2026-12-04)"
+    ],
+    "against": [
+     "유니언퍼시픽 한 달 -1.6%로 시장보다 약해요",
+     "법무부 의견 1월 15일 연기는 제목만 있고 검색으로 확인 못 함"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "트럭이 줄어 운임이 오르는 건 운임 지수, 거절률, 나이트스위프트 공시, 라이더 가동률이 서로 따로 보여줘서 확인됐어요. 다만 짐은 늘지 않았어요. 그래서 실적이 이미 빨라진 라이더·CSX에만 돈이 먼저 붙었고, 트럭 회사 주가는 아직 200일선 아래예요.",
+  "why": "외국인 면허 단속(면허 2만8천 건 취소, 영어 미달 2만6천 명 운행 정지)과 긴 불황으로 트럭이 줄었어요. 11월 스팟 운임은 1년 전보다 약 50% 높고, 거절률은 두 배(12.9% 대 6.2%)예요. 나이트스위프트 운임 +9.7%, 라이더 임대 가동률 77%, 유니언퍼시픽 4분기 물량 +10%예요.",
+  "wrong": "연말 성수기 뒤 1월에 스팟 운임이 $3.0 아래로, 거절률이 8% 아래로 내려가요. 유니언퍼시픽 물량 증가가 꺾이고 라이더 가동률이 70%대 초반으로 내려가요.",
+  "next": "1월 15일 법무부 합병 의견, 1월 하순 CSX·유니언퍼시픽 4분기 물량(+10% 유지?), 나이트스위프트 주당이익 $0.78~0.84, 1월 스팟 $3.3·거절률 10% 이상 유지인지.",
+  "chain": [
+   {
+    "n": "트럭 임대",
+    "sub": "트럭 빌려줌",
+    "note": "새 트럭을 사기 어렵고 운임이 오르니 화주와 운송사가 빌려 써요. 임대가 바로 가동률과 이익으로 이어져 돈이 가장 먼저 붙었어요.",
+    "cos": [
+     "라이더 R"
+    ],
+    "why": [
+     {
+      "nm": "라이더 R",
+      "why": "임대 가동률 77%(작년 70%), 임대 투자 5억 달러로 상향, 올해 주당이익 $14.85~15.05로 상향, 석 달 +21.8%"
+     }
+    ]
+   },
+   {
+    "n": "철도",
+    "sub": "짐이 레일로",
+    "note": "트럭이 귀해지면 먼 거리 컨테이너 짐이 철도로 옮겨 가요. 선로는 새로 깔기 어려워 철도가 값을 받아요.",
+    "cos": [
+     "CSX",
+     "유니언퍼시픽 UNP"
+    ],
+    "why": [
+     {
+      "nm": "CSX",
+      "why": "3분기 매출 +12%, 주당이익 +54%, 영업이익률 39.1%, 컨테이너 열차 매출 +20%"
+     },
+     {
+      "nm": "유니언퍼시픽 UNP",
+      "why": "4분기 들어 물량 약 +10%, 고급 화물 +17%. 합병 심사가 걸려 있어요"
+     }
+    ]
+   },
+   {
+    "n": "트럭 운송",
+    "sub": "운임 인상",
+    "note": "트럭이 남은 큰 회사는 운임을 올려 받아요. 다만 짐이 늘지 않아 이익 회복이 늦고 주가도 아직 약해요.",
+    "cos": [
+     "나이트스위프트 KNX"
+    ],
+    "why": [
+     {
+      "nm": "나이트스위프트 KNX",
+      "why": "3분기 마일당 운임 +9.7%, 주당이익 $0.83로 예상 넘음, 4분기 $0.78~0.84 전망. 석 달 -11.4%"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "스팟 운임 1년 전보다 약 49% 상승: 맞음 (FreightWaves +53%, TRAFFIX 약 48%)",
+   "거절률 두 배: 맞음 (12.9% 대 6.2%, TRAFFIX)",
+   "트럭 약 10만 대 감소: 확인 못 함 (교통부 숫자는 운전자 기준 2만6천 명 정지, 면허 2만8천 건 취소)",
+   "나이트스위프트 마일당 운임 +9.7%: 맞음 (3분기 10-Q)",
+   "나이트스위프트 트럭 수 -4%, 대당 매출 +11%: 확인 못 함 (확인된 건 짐 싣고 달린 거리 -3%)"
+  ],
+  "src": [
+   {
+    "t": "50% Spike: Spot Rates SOAR Earlier Than Expected",
+    "u": "https://www.freightwaves.com/news/50-spike-spot-rates-soar-earlier-than-expected",
+    "d": "2026-11-16"
+   },
+   {
+    "t": "TRAFFIX data: Spot rates hold at $3.47 a mile",
+    "u": "https://www.ajot.com/news/traffix-data-spot-rates-hold-at-3.47-a-mile-but-peak-freight-is-meeting-tight-capacity",
+    "d": "2026-11"
+   },
+   {
+    "t": "Knight-Swift Form 10-Q 3분기 2026",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001492691/000149269126000069/knx-20260930.htm",
+    "d": "2026-10"
+   },
+   {
+    "t": "Ryder to boost tractor rental fleet by 10% in Q4",
+    "u": "https://ttnews.com/articles/ryder-earnings-q3-2026",
+    "d": "2026-10-22"
+   },
+   {
+    "t": "CSX Corp Announces Third Quarter 2026 Results",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000277948/000027794826000039/pressrelease_q32026.htm",
+    "d": "2026-10-21"
+   },
+   {
+    "t": "Union Pacific Volumes Jump 10% as Merger Finances Strengthen",
+    "u": "https://marketbeat.com/instant-alerts/event-union-pacific-volumes-jump-10-as-merger-finances-strengthen-2026-12-03/",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "After sidelining 26,000 truck drivers, FMCSA seeks to lock in English rules",
+    "u": "https://freightwaves.com/news/after-sidelining-26000-truck-drivers-fmcsa-seeks-to-lock-in-english-rules",
+    "d": "2026"
+   },
+   {
+    "t": "Duffy finalizes rule to stop non-domiciled CDLs",
+    "u": "https://www.transportation.gov/briefing-room/trumps-transportation-secretary-sean-p-duffy-puts-safety-first-finalizes-rule-stop",
+    "d": "2026-02"
+   }
+  ],
+  "px": {
+   "UNP": 302.24,
+   "CSX": 52.36,
+   "FDX": 324.28,
+   "ODFL": 181.92,
+   "KNX": 63.8,
+   "SAIA": 336.44,
+   "LSTR": 159.19,
+   "R": 301.59
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "트럭 임대",
+    "d": "2026-10-22",
+    "t": "라이더는 임대 트럭 수가 1년 전보다 12% 적은데도 가동률이 77%로 올랐어요. 4분기에 트랙터 임대 차량을 10% 늘린대요.",
+    "s": "Transport Topics",
+    "u": "https://ttnews.com/articles/ryder-earnings-q3-2026"
+   },
+   {
+    "b": "철도",
+    "d": "2026-12-03",
+    "t": "유니언퍼시픽 해외 컨테이너 물량이 10~11월 +35%였어요. 다만 차량 1대당 매출이 평균보다 40~45% 낮아 4분기 매출 구성이 나빠질 수 있어요.",
+    "s": "MarketBeat",
+    "u": "https://marketbeat.com/instant-alerts/event-union-pacific-volumes-jump-10-as-merger-finances-strengthen-2026-12-03/"
+   },
+   {
+    "b": "철도",
+    "d": "2026-10-21",
+    "t": "CSX 3분기 매출 +12% 가운데 절반은 경유값이 올라 붙은 할증료 덕이라는 분석이 있어요. 경유가 내리면 매출 증가가 작아 보일 수 있어요.",
+    "s": "Railway Age",
+    "u": "https://www.railwayage.com/freight/class-i/csx-posts-30-adjusted-eps-growth-on-record-3q26-revenue/"
+   }
+  ],
+  "applied": true
  }
 ]

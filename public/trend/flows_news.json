@@ -1,8 +1,8 @@
 {
- "t": "2026-12-07T20:27:25+09:00",
- "n": 211,
+ "t": "2026-12-07T22:27:24+09:00",
+ "n": 214,
  "new": 3,
- "fails": 0,
+ "fails": 1,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -3057,6 +3057,48 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-07 21:00",
+   "s": "UNP",
+   "nm": "유니언퍼시픽 UNP",
+   "f": "trans",
+   "fk": "운송",
+   "b": "",
+   "t": "DOJ delays comment on high-stakes Union Pacific-Norfolk Southern railroad merger until January 15",
+   "u": "https://finance.yahoo.com/economy/policy/articles/doj-delays-high-stakes-union-120000705.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-07 21:12",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Tesla and SpaceX call off merger talks",
+   "u": "https://finance.yahoo.com/markets/stocks/article/tesla-and-spacex-call-off-merger-talks-121204937.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-07 21:18",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Tesla and SpaceX call off merger talks after failing to agree to terms",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/tesla-spacex-call-off-merger-121838226.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
    "big": false
   }
  ]
