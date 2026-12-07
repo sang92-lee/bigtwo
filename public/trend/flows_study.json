@@ -8972,5 +8972,245 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-08",
+  "id": "dc",
+  "k": "데이터센터",
+  "new": false,
+  "q": "칩이 빠지는 동안 50일선 위가 2→5→9개로 는 건 물길 전체로 돈이 돌아오는 건가, 전력망 쪽으로만 옮겨 가는 건가?",
+  "reason": "공부 뒤 큰 소식 3건: Tesla-SpaceX merger off, more issues for Nvidia, OpenAI slow / Tesla-SpaceX merger off, more issues for Nvidia, OpenAI slow",
+  "flowing": "mixed",
+  "flow_note": "50일선 위가 2→5→9개로 늘었지만 50개 중 9개뿐이에요. 한 달 가운데 값 -0.2%로 지도 전체(+4.6%)보다 약하고, 반도체 ETF 석 달 -22.3%, 반도체 업종 130개 중 120위예요.",
+  "num": {
+   "n": 50,
+   "r1m": -0.2,
+   "r3m": -19.9,
+   "a50": 9,
+   "a200": 11,
+   "a50h": [
+    2,
+    5,
+    9
+   ],
+   "acc": 155,
+   "dis": 218,
+   "pw": 1,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "돈이 칩에서 빠져 전력망·전력기기 쪽으로만 옮겨 가요",
+    "for": [
+     "11월 한국 전기기기 수출 19.6억 달러, 1년 전보다 +53%로 11월 기준 최대예요 (산업부·잡포스트, 2026-12-01)",
+     "3분기 누적 수주 효성중공업 10.7조 원 +89.6%, HD현대일렉 42.2억 달러 +19% (머니투데이, 2026-12-03)",
+     "50일선 위 9개 대부분이 HD현대일렉·효성·가온전선·콴타·윌리엄스·킨더모건 같은 전력·가스 쪽이에요 (지도 숫자)"
+    ],
+    "against": [
+     "같은 자리 미국 회사 버티브·이튼·GE버노바는 50일선 아래고, 업종 점수는 44점이에요 (지도 숫자)",
+     "12/03 HD현대일렉 +20% 날 공매도가 몰렸고 12/11 ETF 정기변경 매수 수요도 섞여 있어요 (톱스타뉴스, 2026-12-03)",
+     "HD현대일렉은 1년 고점보다 -60.9%, 200일선 아래라 깊게 빠진 뒤의 반등일 수 있어요 (지도 숫자)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "칩 쪽 하락은 엔비디아 자체 문제와 금리 5%가 겹친 탓이에요",
+    "for": [
+     "엔비디아가 분기 보고서를 늦게 내고 내부통제 중대한 약점과 '경영진 기강' 문제를 밝혔어요. 12/04 -7.8% (IBTimes, 2026-12-07)",
+     "씨티 목표가 240→190달러, 2027년 이익 배수 15→12배로 낮췄어요 (Investing.com, 2026-12-07)",
+     "10년 금리 12/01 5.06%, 12/09 0.25%포인트 인상 확률 95~100% (서울경제 영문, 2026-12-02)"
+    ],
+    "against": [
+     "TSMC·브로드컴·어플라이드·램리서치도 석 달 -11~-36%라 엔비디아만의 문제가 아니에요 (지도 숫자)",
+     "오픈AI 매출 정체는 금리·지배구조가 아니라 수요 쪽 신호예요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "큰손 오픈AI가 식어 AI 투자 자체가 꺾이는 중이에요",
+    "for": [
+     "오픈AI 연 환산 매출이 약 500억 달러로 두 달째 제자리, 목표보다 약 20% 낮대요 (월스트리트저널 인용, 2026-12-04)",
+     "마이크로소프트 한 주 -8.7%. 클라우드 성장이 최대 2%포인트 깎일 수 있대요 (스티펠, Yahoo, 2026-12-05)"
+    ],
+    "against": [
+     "스티펠은 클라우드 성장 목표 49~50%는 지킨다고 보고, 오픈AI는 3분기 기업 판매가 두 배라고 반박했어요 (2026-12-05)",
+     "모건스탠리 2027년 클라우드 투자 1.2조 달러(+29%), 아마존은 매주 데이터센터 방을 20개 넘게 켜요 (2026-12-04)",
+     "아리스타 매출 증가율이 +29→35→38→58%로 빨라졌고 미너비니 목록에 있어요 (지도 숫자)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "돈은 물길 전체가 아니라 한국 전력기기·전선·가스관 쪽에만 와요. 수출 +53%, 수주 증가라는 실적 근거는 있지만 미국 같은 자리 회사가 따라오지 않고 수급·공매도가 섞였어요. 칩 쪽은 엔비디아 내부통제, 금리 5%, 오픈AI 정체가 겹쳐 이유가 하나로 모이지 않아요. 지도는 고치지 않아요.",
+  "why": "",
+  "wrong": "전력 쪽 이야기가 틀렸다면 12/11 ETF 정기변경 뒤 HD현대일렉·효성이 다시 50일선 아래로 내려가고, 12월 전기기기 수출 증가율이 +53%에서 크게 줄고, 버티브·이튼은 계속 50일선 아래에 있을 거예요.",
+  "next": "12/09 연준 결정과 엔비디아 분기 보고서 제출, 삼성·모덱서스 공식 발표, 12/11 뒤 HD현대일렉 50일선, 2027-01-01 12월 수출(전기기기 +50%대인지), 1월 말 마이크로소프트 클라우드 성장 49~50%.",
+  "chain": [],
+  "chk": [
+   "모건스탠리 2027년 클라우드 투자 약 1.2조 달러(+29%): 맞음. 다른 노트는 범위를 넓혀 1.6조 달러라 숫자 범위가 서로 달라요",
+   "루팡의 아마존 '매주 데이터센터 방 20개, 공장에서 설비 제작': 맞음. 리인벤트 발표 내용이고 회사 주장이라 외부 검증은 없어요",
+   "삼성의 모덱서스 약 150억 달러 현금 인수: 막바지 협상 보도는 맞음. 12/07 주 발표 가능이라는데, 계약 발표는 확인 못 함",
+   "10년 금리 5.06%, 12/09 인상 확률 97%: 5.06%는 맞음. 확률은 보도마다 95~100%로 달라요",
+   "오픈AI 연 환산 매출 약 500억 달러, 목표보다 약 20% 낮음: 맞음(월스트리트저널 인용). 오픈AI는 기업 판매가 두 배라고 반박했어요"
+  ],
+  "src": [
+   {
+    "t": "Nvidia Stock Sinks 7% After Delayed 10-Q Filing Reveals Material Weaknesses as Citi Cuts P",
+    "u": "https://www.ibtimes.com.au/nvidia-shares-fall-control-weaknesses-delayed-filing-1879982",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "Nvidia stock target cut at Citi on stricter U.S. export control",
+    "u": "https://www.investing.com/news/stock-market-news/nvidia-stock-target-cut-at-citi-on-stricter-us-export-control-5070330",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "Samsung Nears $15 Billion Acquisition of Modexus Solutions",
+    "u": "https://www.bloomberg.com/news/articles/2026-12-04/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "Microsoft stock is getting crushed. OpenAI's slowdown may be to blame",
+    "u": "https://finance.yahoo.com/markets/article/microsoft-stock-is-getting-crushed-openais-slowdown-may-be-to-blame-105251901.html",
+    "d": "2026-12-05"
+   },
+   {
+    "t": "Microsoft Stock Just Lost $320 Billion in a Week",
+    "u": "https://www.fool.com/investing/2026/12/05/microsoft-stock-just-lost-usd320-billion-in-a-week-more-than-nvidia-here-s-what-investors-should-do/",
+    "d": "2026-12-05"
+   },
+   {
+    "t": "韓수출 새 효자 전력기기..영업익 1조 시대 눈앞",
+    "u": "https://mt.co.kr/amp/industry/2026/12/03/2026120214030655914",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "HD현대일렉트릭·효성중공업 주가 급등…공매도까지 몰렸다",
+    "u": "https://www.topstarnews.net/news/articleView.html?idxno=16292559",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "11월 전기기기 수출 19억6000만달러…전년 대비 53% 급증",
+    "u": "https://www.job-post.co.kr/news/articleView.html?idxno=243175",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "韓 전력기기 수출 5년새 2배…美 변전ㆍ송전 수입시장서 2위",
+    "u": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612011856198700544",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Cloud capex forecast calls for 29% jump in 2027 as compute demand exceeds capacity: MS",
+    "u": "https://seekingalpha.com/news/4629570-cloud-capex-forecast-calls-for-29-jump-in-2027-as-compute-demand-exceeds-capacity-ms",
+    "d": "2026-12-01"
+   }
+  ],
+  "px": {
+   "NVDA": 138.81,
+   "TSM": 358.41,
+   "AVGO": 317.18,
+   "MSFT": 450.0,
+   "AMZN": 254.52,
+   "GOOGL": 285.39,
+   "005930.KS": 185500.0,
+   "000660.KS": 1234000.0,
+   "VRT": 191.54,
+   "ETN": 342.78,
+   "267260.KS": 556000.0,
+   "010120.KS": 153000.0,
+   "CARR": 56.04,
+   "MOD": 142.59,
+   "MRVL": 151.91,
+   "COHR": 244.3,
+   "LITE": 577.87,
+   "FN": 323.13,
+   "MTSI": 226.35,
+   "009150.KS": 959000.0,
+   "AMKR": 33.31,
+   "222800.KQ": 105900.0,
+   "353200.KS": 81800.0,
+   "042700.KS": 167500.0,
+   "AMAT": 321.6,
+   "TER": 235.6,
+   "058470.KQ": 52300.0,
+   "095340.KQ": 118000.0,
+   "CRWV": 47.94,
+   "BE": 215.51,
+   "WMB": 73.1,
+   "KMI": 33.23,
+   "ET": 19.22,
+   "126340.KQ": 104000.0,
+   "089890.KQ": 30300.0,
+   "006400.KS": 441500.0,
+   "373220.KS": 302000.0,
+   "000500.KS": 260500.0,
+   "001440.KS": 21200.0,
+   "298040.KS": 2198000.0,
+   "062040.KS": 133400.0,
+   "GEV": 785.17,
+   "PWR": 654.85,
+   "LRCX": 196.5,
+   "KLAC": 145.65,
+   "ASML": 1323.35,
+   "240810.KQ": 70100.0,
+   "084370.KQ": 76000.0,
+   "281820.KS": 97900.0,
+   "FLNC": 5.19
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-12-04",
+    "t": "엔비디아가 분기 보고서를 늦게 내고 내부통제 중대한 약점을 스스로 밝혔어요",
+    "hit": "주가 12/04 -7.8%, 138.81달러. 씨티가 목표가를 240→190달러로 낮췄어요. 보고서는 12/09까지 낸다고 했어요",
+    "who": [
+     {
+      "n": "IBTimes Australia",
+      "d": "2026-12-04",
+      "t": "엔비디아가 분기 보고서를 늦게 내고 내부통제 중대한 약점을 스스로 밝혔어요",
+      "u": "https://www.ibtimes.com.au/nvidia-shares-fall-control-weaknesses-delayed-filing-1879982"
+     }
+    ]
+   },
+   {
+    "b": "자본",
+    "d": "2026-12-05",
+    "t": "오픈AI 정체로 마이크로소프트 클라우드 성장이 깎일 수 있어요",
+    "hit": "스티펠 추정 12월 분기 클라우드 매출 약 5억 달러, 성장률 최대 2%포인트 감소. 마이크로소프트 한 주 -8.7%",
+    "who": [
+     {
+      "n": "Yahoo Finance",
+      "d": "2026-12-05",
+      "t": "오픈AI 정체로 마이크로소프트 클라우드 성장이 깎일 수 있어요",
+      "u": "https://finance.yahoo.com/markets/article/microsoft-stock-is-getting-crushed-openais-slowdown-may-be-to-blame-105251901.html"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "송전망",
+    "d": "2026-12-01",
+    "t": "11월 한국 전기기기 수출이 19.6억 달러로 1년 전보다 +53%, 11월 기준 가장 많아요. 발전기·변압기·전선 수요가 늘었대요(산업부)",
+    "s": "잡포스트",
+    "u": "https://www.job-post.co.kr/news/articleView.html?idxno=243175"
+   },
+   {
+    "b": "송전망",
+    "d": "2026-12-01",
+    "t": "한국 변압기 등 변전 수출이 5년 새 8.7억→33.9억 달러(연 +31%)로 늘었고, 전력기기 미국행은 34억 달러로 전체의 36%예요(무역협회)",
+    "s": "대한경제",
+    "u": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612011856198700544"
+   },
+   {
+    "b": "전력",
+    "d": "2026-12-04",
+    "t": "아마존은 데이터센터를 약 5메가와트 방 단위로 나눠 켜고, 전기·기계 공사 절반을 공장에서 해요. 계약부터 가동까지 30→12개월로 줄었대요(회사 주장)",
+    "s": "TechTimes",
+    "u": "https://www.techtimes.com/articles/332232/20261204/aws-says-room-room-activation-cut-data-center-lease-service-time-30-months-12-months.htm"
+   }
+  ],
+  "applied": false
  }
 ]
