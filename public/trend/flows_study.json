@@ -10466,5 +10466,232 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-08",
+  "id": "exp",
+  "k": "공연·여행",
+  "new": false,
+  "q": "물 높이가 내려가는 건 공연이 식어서인가, 여행이 빠져서인가 — 연료값이 내려온 지금 항공은 어떤가",
+  "reason": "공부 뒤 큰 소식 1건: [흔들리는 내부통제_호반 오너십 검증]③대한항공 인수 선봉 '1조실탄' 토대는 공공택지 2조6203억 - 알",
+  "flowing": "mixed",
+  "flow_note": "6개 중 50일선 위가 3개(한 달 전 6개)예요. 라이브네이션·대한항공·얼리전트는 위, 부킹·델타·유나이티드는 아래예요. 놀이·오락 업종 76점(21위/130), 항공 업종 44점(79위)이에요.",
+  "num": {
+   "n": 6,
+   "r1m": -2.7,
+   "r3m": 3.2,
+   "a50": 3,
+   "a200": 4,
+   "a50h": [
+    6,
+    4,
+    3
+   ],
+   "acc": 15,
+   "dis": 4,
+   "pw": 2,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "공연은 관객·해외·공연장이 함께 늘어 돈이 계속 와요",
+    "for": [
+     "라이브네이션 3분기 매출 101.1억달러, 예상 95.9억 넘음. 12/1 사상 최고가 (Investing.com·2026-12)",
+     "11/10 투자자 발표: 2027 표 판매 이미 앞섬, 공연장 이익 125백만→2031년 850백만달러 목표 (Music Business Worldwide·2026-11)",
+     "숫자: 1년 고점 -1.3%, 50일선 위, 매출 +19%, RS 78, 업종 21위/130"
+    ],
+    "against": [
+     "30여 개 주 소송에서 독점 판결(2026-04-15), 구제 재판이 남아 있어요 (Axios)",
+     "모닝스타는 주가가 적정값보다 비싸다고 봐요 (Morningstar·2026-12)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "큰 항공사·예약 사이트 약세는 연료비보다 수요 둔화·시장 조정 탓",
+    "for": [
+     "제트유 10/30 4.69달러→12/1 3.34달러로 내렸는데도 델타·유나이티드 50일선 아래 (nomadlawyer·EIA 인용, 2026-12)",
+     "부킹 4분기 객실 박수 +1~3%로 둔화 전망. 미국 시장은 조정장, 기술 업종도 약해요"
+    ],
+    "against": [
+     "추수감사절 공항 보안검색 1,780만 명으로 예상 1,760만 명 넘음, 수요는 남아 있어요 (HSToday·2026-11)",
+     "항공사 연료 구매는 시세보다 늦게 반영돼요. 연료값 하락이 아직 실적에 안 보일 수 있어요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "항공은 합병 효과가 있는 회사만 버텨요(얼리전트·대한항공)",
+    "for": [
+     "얼리전트 12/7: 2027 주당이익 10달러 넘게(2026년 6.25), 선컨트리 합병 효과 연 1.4억→1.8억달러 (Skift·SEC 8-K)",
+     "대한항공 3분기 매출 +25.9%, 주가 1년 고점 -4.7%, 50일선 위"
+    ],
+    "against": [
+     "얼리전트 목표는 2027년 연료 갤런당 3.75달러를 가정해요. 주가는 아직 1년 고점 -29%예요",
+     "대한항공 합병 앞 차입금 25조 원 육박 보도(스페셜경제 12/3, 제목만 봄)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "물 높이가 내려간 건 여행 쪽 큰 회사들(부킹·델타·유나이티드) 탓이에요. 공연은 실적·사상 최고가·내년 표 판매로 받쳐져요. 연료값이 내려왔다는 보도에도 큰 항공사는 약해서 '연료 탓' 설명은 약해졌어요. 합병 효과가 있는 얼리전트·대한항공만 버텨요.",
+  "why": "라이브네이션 3분기 매출 101억달러로 예상을 넘었고 12/1 사상 최고가를 냈어요. 2027 표 판매도 앞서요(11/10). 여행은 갈려요. 제트유가 10월 4.69달러에서 12/1 3.34달러로 내렸다는 보도에도 델타·유나이티드·부킹은 50일선 아래예요. 합병 효과가 있는 얼리전트(2027 주당이익 10달러 넘게 목표)와 대한항공만 버텨요.",
+  "wrong": "공연: 라이브네이션이 큰 거래량으로 50일선 아래로 빠지거나 주 소송 구제 재판에서 수수료 제한이 나오면 틀린 거예요. 여행: 연료값이 내렸는데도 항공사가 이익 전망을 또 낮추면 연료가 아니라 수요 문제예요.",
+  "next": "12/17 통합 대한항공 출범 뒤 주가, 1월 중순 델타 4분기 실적(연료 4.25달러 가정 대비), 2월 라이브네이션 선수금(3분기 38억달러)과 부킹 박수 +1~3%",
+  "chain": [
+   {
+    "n": "공연",
+    "sub": "표·공연장",
+    "note": "큰 공연장과 표 판매를 함께 쥔 곳이 병목이에요. 관객이 늘면 표·후원 이익이 같이 늘어요.",
+    "cos": [
+     "라이브네이션 LYV"
+    ],
+    "why": [
+     {
+      "nm": "라이브네이션 LYV",
+      "why": "3분기 매출 101억달러(+19%), 12/1 사상 최고가, 2031년 공연장 이익 8.5억달러 목표"
+     }
+    ]
+   },
+   {
+    "n": "항공",
+    "sub": "합병·연료",
+    "note": "연료가 비용을 정해요. 연료값이 내리고 합병 효과가 있는 곳이 이익을 더 남겨요.",
+    "cos": [
+     "대한항공",
+     "얼리전트 ALGT",
+     "유나이티드 UAL"
+    ],
+    "why": [
+     {
+      "nm": "대한항공",
+      "why": "3분기 매출 5조448억(+25.9%), 아시아나 흡수합병, 1년 고점 -4.7%"
+     },
+     {
+      "nm": "얼리전트 ALGT",
+      "why": "2027 주당이익 10달러 넘게 목표(올해 6.25), 합병 효과 1.8억달러, 석 달 +15.4%"
+     },
+     {
+      "nm": "유나이티드 UAL",
+      "why": "연료값 하락 덕을 볼 자리지만 아직 50일선·200일선 아래, 1년 고점 -26.5%"
+     }
+    ]
+   },
+   {
+    "n": "호텔",
+    "sub": "객실값",
+    "note": "방값이 오르고 점유율이 높은 곳은 수수료 수입이 늘어요. 예약 사이트보다 버텨요.",
+    "cos": [
+     "힐튼 HLT"
+    ],
+    "why": [
+     {
+      "nm": "힐튼 HLT",
+      "why": "3분기 객실당 매출 +5.8%, 올해 전망 4~4.5%로 올림, RS 81"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "라이브네이션 3분기 매출 +19%: 맞음(매출 101.1억달러, 예상 95.9억 넘음). 관객 +19%는 이번에 따로 확인 못 함",
+   "제트유 10/23 4.90달러: 맞음(Forbes 10/23, 배럴당 206달러)",
+   "10월 평균 4.64달러: 비슷함(10/30 걸프만 시세 4.686달러, 블로그 인용). 지금은 12/1 3.34달러로 내려옴",
+   "델타 이익 전망 약 24% 낮춤: 확인 못 함",
+   "12/17 통합 대한항공 출범: 12/3 신아일보 제목과 맞음. 5월 기사는 12/16·12/26으로 엇갈려 확인 일부"
+  ],
+  "src": [
+   {
+    "t": "Allegiant Targets More Credit Card Revenue, Says Expedia Deal Added $15 Million",
+    "u": "https://skift.com/2026/12/07/allegiant-targets-more-credit-card-revenue-says-expedia-deal-added-15-million/",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "Allegiant Sets 2027 Outlook and 2029 Targets, Raises Sun Country Synergies",
+    "u": "https://wiseek.ai/ticker/algt/allegiant-sets-2027-outlook-and-2029-targets-raises-sun-country-synergies-to-180m-000136246826000067/",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "US Airlines Face Fuel Shocks Before Christmas 2026",
+    "u": "https://www.nomadlawyer.org/american-airlines-us-carriers-fuel-price-shocks-christmas-2026",
+    "d": "2026-12"
+   },
+   {
+    "t": "Jet Fuel Hits $206 A Barrel",
+    "u": "https://www.forbes.com/sites/suzannerowankelleher/2026/10/23/jet-fuel-hits-206-a-barrel-highest-price-since-iran-war-began/",
+    "d": "2026-10-23"
+   },
+   {
+    "t": "Live Nation Entertainment stock hits all-time high",
+    "u": "https://www.investing.com/news/company-news/live-nation-entertainment-stock-hits-alltime-high-of-18927-usd-93CH-5059323",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Rapino talks Live Nation's 2026 investor presentation",
+    "u": "https://www.musicbusinessworldwide.com/michael-rapino-talks-live-nations-ai-strategy-subscription-ambitions-for-14m-member-all-access-program-plus-3-other-things-to-know-from-the-firms-2026-investor-presentatio/",
+    "d": "2026-11-10"
+   },
+   {
+    "t": "Live Nation and Ticketmaster lose antitrust case",
+    "u": "https://www.axios.com/2026/04/15/live-nation-ticketmaster-lose-antitrust-case",
+    "d": "2026-04-15"
+   },
+   {
+    "t": "TSA Screens 17.8 Million Travelers Over Thanksgiving",
+    "u": "https://www.hstoday.us/subject-matter-areas/transportation/tsa-screens-17-8-million-travelers-over-thanksgiving-as-sunday-ranks-fifth-busiest-day-in-agency-history/",
+    "d": "2026-11-30"
+   },
+   {
+    "t": "LYV Stock Price & Analyst Rating",
+    "u": "https://www.morningstar.com/stocks/xnys/lyv/quote",
+    "d": "2026-12-07"
+   }
+  ],
+  "px": {
+   "LYV": 191.37,
+   "BKNG": 148.69,
+   "DAL": 80.61,
+   "UAL": 102.0,
+   "003490.KS": 31400.0,
+   "ALGT": 87.74
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "공연",
+    "d": "2026-04-15",
+    "t": "주 정부 독점 소송 패소, 구제 재판에서 수수료·공연장 제한이 나올 수 있어요",
+    "hit": "표 1장에 1.72달러 과다 청구 판단(22개 주), 수억 달러 배상 가능. 연방과는 수수료 15% 상한에 합의",
+    "who": [
+     {
+      "n": "Axios",
+      "d": "2026-04-15",
+      "t": "주 정부 독점 소송 패소, 구제 재판에서 수수료·공연장 제한이 나올 수 있어요",
+      "u": "https://www.axios.com/2026/04/15/live-nation-ticketmaster-lose-antitrust-case"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "항공",
+    "d": "2026-12-07",
+    "t": "얼리전트 투자자의 날: 2027 영업이익률 11.5% 넘게, 2029년엔 10%대 중반 목표. 2027년 연료 갤런당 3.75달러 가정",
+    "s": "Skift",
+    "u": "https://skift.com/2026/12/07/allegiant-targets-more-credit-card-revenue-says-expedia-deal-added-15-million/"
+   },
+   {
+    "b": "",
+    "d": "2026-11-30",
+    "t": "추수감사절 주간(11/24~30) 공항 보안검색 1,780만 명으로 예상 넘음. 11/25는 추수감사절 전날 기준 최다 282만 명",
+    "s": "HSToday",
+    "u": "https://www.hstoday.us/subject-matter-areas/transportation/tsa-screens-17-8-million-travelers-over-thanksgiving-as-sunday-ranks-fifth-busiest-day-in-agency-history/"
+   },
+   {
+    "b": "공연",
+    "d": "2026-11-10",
+    "t": "라이브네이션 큰 공연장 38곳에 56억달러를 들여요(자기 돈 19억). 세계 공연 시장은 연 8%, 해외는 10~12% 자란대요",
+    "s": "Music Business World",
+    "u": "https://www.musicbusinessworldwide.com/michael-rapino-talks-live-nations-ai-strategy-subscription-ambitions-for-14m-member-all-access-program-plus-3-other-things-to-know-from-the-firms-2026-investor-presentatio/"
+   }
+  ],
+  "applied": true
  }
 ]
