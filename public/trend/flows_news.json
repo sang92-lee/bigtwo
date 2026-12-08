@@ -1,7 +1,7 @@
 {
- "t": "2026-12-09T02:27:29+09:00",
- "n": 328,
- "new": 2,
+ "t": "2026-12-09T04:27:39+09:00",
+ "n": 331,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -4697,6 +4697,48 @@
    "src": "아이뉴스24",
    "ma": true,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 03:40",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "BNP Paribas Sends Brutal Warning on Tesla Stock",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/bnp-paribas-sends-brutal-warning-184039354.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 04:04",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "‘It Is Such a Buy Here,’ Says Jim Cramer of AMD as He Tells Investors to Sell NVIDIA. Here’s What It Means for a 65-Year-Old With $100,000 in AMD",
+   "u": "https://247wallst.com/investing/2026/12/08/it-is-such-a-buy-here-says-jim-cramer-of-amd-as-he-tells-investors-to-sell-nvidia-heres-what-it-means-for-a-65-year-old-with-100000-in-amd/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 04:05",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "SanDisk Stocks Sink 11.35% as Bernstein Warns NAND Prices Peak Within Six Months",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/sandisk-stocks-sink-11-35-190543993.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]

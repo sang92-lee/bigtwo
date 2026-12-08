@@ -11216,5 +11216,218 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-09",
+  "id": "dc",
+  "k": "데이터센터",
+  "new": false,
+  "q": "칩이 빠지는데 왜 한국 전력기기·냉각만 돌아서나, 물길 전체로 돈이 다시 오나?",
+  "reason": "공부 뒤 큰 소식 3건: Forget Tesla: Alphabet’s $83.7 Billion SpaceX Stake Is the R / SK하이닉스 \"中 충칭법인 지분 매각 계획 없다\" - 아이뉴스24",
+  "flowing": "mixed",
+  "flow_note": "50종목 중 50일선 위 9개(한 달 전 2개)뿐이고 큰 거래량 하락일 218이 상승일 156보다 많아요. 반도체 ETF 석 달 -26.2%, 반도체 그룹 124위/130. 한국 전력기기·모덱서스만 돌아섰어요.",
+  "num": {
+   "n": 50,
+   "r1m": 6.6,
+   "r3m": -21.1,
+   "a50": 9,
+   "a200": 9,
+   "a50h": [
+    2,
+    6,
+    9
+   ],
+   "acc": 156,
+   "dis": 218,
+   "pw": 1,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "칩·서버 쪽은 규제와 돈줄 문제로 눌려 돈이 안 와요",
+    "for": [
+     "엔비디아가 3분기 보고서를 늦추고 내부통제 중대한 약점을 밝혔어요(StockAnalysis, 2026-12-04)",
+     "엔비디아가 동남아 4개국 서버 출하를 멈췄다는 FT 보도, 12월 재개 소식은 못 찾음(TechRepublic, 2026-11-26)",
+     "반도체 ETF 석 달 -26.2%, 반도체 그룹 124위/130, 엔비디아 큰 거래량 하락일 12 대 상승일 3(지도 숫자)",
+     "10년 금리 약 4.98~5.04%, 12/09 0.25%포인트 인상 확률 약 95%(CNBC, 2026-12-08)"
+    ],
+    "against": [
+     "브로드컴은 4분기 AI 매출 217억 달러, 2027 회계연도 약 1,150억 달러를 내다봐요. 수요 자체는 안 꺾였어요(Crypto Briefing)",
+     "브로드컴·마벨은 한 달 +6.4%·+9.9%로 바닥에서 조금 올라왔어요(지도 숫자)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "전력기기·냉각은 칩과 따로 가는 실물 병목이라 먼저 돌아서요",
+    "for": [
+     "HD현대일렉 한 달 +52.3%·50일선 위, 효성중공업 +39.4%·50일선 위, 모덱서스 +106.9%(지도 숫자)",
+     "삼성전자가 모덱서스를 약 150억 달러 현금에 사는 막바지 협상, 삼성 해외 인수 중 최대(블룸버그·코리아헤럴드, 2026-12-04)"
+    ],
+    "against": [
+     "버티브 석 달 -39.9%, 이튼 -22.0%로 둘 다 50일선 아래. 송전선 공사 그룹은 4점으로 꼴찌예요(지도 숫자)",
+     "삼성은 협상을 확인해 주지 않았고 깨질 수도 있어요. 12/11 지수 변경 매수 수요도 섞였어요(블룸버그, 2026-12-04)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "칩끼리 잇는 연결이 이더넷 쪽으로 모여요",
+    "for": [
+     "마벨 최고경영자가 전용 UALink 스위치 시장은 없어졌고 고객이 이더넷으로 옮겼다고 했어요(TIKR, 2026-12-03)",
+     "아리스타 매출 증가율 29→35→38→58%로 빨라지고 상대강도 80, 컴퓨터 통신장비 그룹 80점(추천 목록)"
+    ],
+    "against": [
+     "아리스타는 지도에 없고, 지도의 통신 갈래(마벨·루멘텀·패브리넷)는 모두 50일선 아래, 통신장비 그룹 26점이에요"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "물길 전체로 돈이 돌아오진 않았어요. 칩 쪽은 엔비디아 출하 중단·내부통제 문제와 금리 5%에 눌려 있고, 한국 전력기기와 모덱서스만 돌아섰어요. 수출 숫자와 삼성 인수 보도는 근거지만, 미국 같은 자리 회사가 따라오지 않고 인수도 확정 전이라 근거가 팽팽해요. 지도는 고치지 않아요.",
+  "why": "",
+  "wrong": "전력·냉각 쪽이 진짜라면 버티브·이튼도 50일선 위로 올라와야 해요. 12/11 지수 변경 뒤 HD현대일렉이 다시 50일선 아래로 빠지거나 삼성 인수가 깨지면, 이번 오름은 수급과 인수 기대였던 거예요.",
+  "next": "12/09 연준 결정과 10년 금리 5% 위·아래, 12/09 장 마감 뒤 브로드컴 4분기 AI 매출 217억 달러 달성 여부, 엔비디아 보고서 제출, 삼성·모덱서스 공식 발표, 12/11 뒤 HD현대일렉 50일선",
+  "chain": [],
+  "chk": [
+   "50일선 위 2개→9개: 지도 숫자와 맞음(한 달 전 2개→1주 전 6개→지금 9개)",
+   "10년 금리 5.06%·인상 확률 97%: 숫자가 조금 다름. 12/07 약 5.04%, 12/08 약 4.98~5.00%, 확률 약 95%(CNBC 12/08)",
+   "엔비디아 출하 중단: 맞음. FT 11/26 보도는 말레이시아·싱가포르·태국·인도네시아 4개국, 브라질은 규칙엔 있지만 중단 보도엔 없음",
+   "엔비디아 보고서 지연·내부통제 중대한 약점: 맞음. 이사회 조사는 11/8 시작, 이미 낸 재무제표엔 오류가 없다고 함. 12/09 제출 여부는 확인 못 함",
+   "삼성-모덱서스 약 150억 달러 협상: 맞음. 다만 계약 전이고 삼성은 확인해 주지 않음(블룸버그·코리아헤럴드 12/04)"
+  ],
+  "src": [
+   {
+    "t": "Nvidia delays its 10-Q and reports material weaknesses in its financial controls",
+    "u": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses/",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "Treasury yields are little changed ahead of Fed's December meeting",
+    "u": "https://www.cnbc.com/2026/12/08/treasury-yields-fed-rate-decision-december.html",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "Marvell's CEO Says There's No Longer a Market for Dedicated UAL Switches",
+    "u": "https://www.tikr.com/blog/marvells-ceo-says-theres-no-longer-a-market-for-dedicated-ual-switches-thats-a-warning-for-astera-labs",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Nvidia Reportedly Halts AI Server Shipments to 4 Southeast Asian Countries",
+    "u": "https://www.techrepublic.com/article/nvidia-ai-server-shipments-southeast-asia-apac/",
+    "d": "2026-11-26"
+   },
+   {
+    "t": "Samsung Nears $15 Billion Acquisition of Modexus Solutions",
+    "u": "https://www.bloomberg.com/news/articles/2026-12-04/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "Samsung nears record $15b deal for US cooling firm Modexus",
+    "u": "https://www.koreaherald.com/article/10960428",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "What to Watch When Broadcom Reports on Dec. 9",
+    "u": "https://fool.com/investing/2026/12/02/what-to-watch-when-broadcom-reports-on-dec-9",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "Broadcom $115 billion AI chip revenue 2027",
+    "u": "https://cryptobriefing.com/broadcom-115-billion-ai-chip-revenue-2027/",
+    "d": ""
+   }
+  ],
+  "px": {
+   "NVDA": 130.87,
+   "TSM": 340.8,
+   "AVGO": 310.22,
+   "MSFT": 458.57,
+   "AMZN": 255.26,
+   "GOOGL": 287.75,
+   "005930.KS": 185500.0,
+   "000660.KS": 1234000.0,
+   "VRT": 174.77,
+   "ETN": 328.21,
+   "267260.KS": 556000.0,
+   "010120.KS": 153000.0,
+   "CARR": 53.84,
+   "MOD": 189.06,
+   "MRVL": 146.71,
+   "COHR": 238.95,
+   "LITE": 552.29,
+   "FN": 312.71,
+   "MTSI": 219.99,
+   "009150.KS": 959000.0,
+   "AMKR": 31.63,
+   "222800.KQ": 105900.0,
+   "353200.KS": 81800.0,
+   "042700.KS": 167500.0,
+   "AMAT": 312.06,
+   "TER": 221.81,
+   "058470.KQ": 52300.0,
+   "095340.KQ": 118000.0,
+   "CRWV": 45.23,
+   "BE": 195.27,
+   "WMB": 72.59,
+   "KMI": 33.03,
+   "ET": 18.89,
+   "126340.KQ": 104000.0,
+   "089890.KQ": 30300.0,
+   "006400.KS": 441500.0,
+   "373220.KS": 302000.0,
+   "000500.KS": 260500.0,
+   "001440.KS": 21200.0,
+   "298040.KS": 2198000.0,
+   "062040.KS": 133400.0,
+   "GEV": 731.42,
+   "PWR": 622.69,
+   "LRCX": 190.42,
+   "KLAC": 140.18,
+   "ASML": 1333.57,
+   "240810.KQ": 70100.0,
+   "084370.KQ": 76000.0,
+   "281820.KS": 97900.0,
+   "FLNC": 5.08
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "통신 연결",
+    "d": "2026-12-03",
+    "t": "마벨 최고경영자 '전용 UALink 스위치 시장은 없다'… 2027년용 UALink 스위치 계획이 흔들려요",
+    "hit": "아스테라랩스 하루 약 -8~11%(매체마다 다름). 한 고객이 지난 분기 매출의 53%라 타격이 커요",
+    "who": [
+     {
+      "n": "TIKR",
+      "d": "2026-12-03",
+      "t": "마벨 최고경영자 '전용 UALink 스위치 시장은 없다'… 2027년용 UALink 스위치 계획이 흔들려요",
+      "u": "https://www.tikr.com/blog/marvells-ceo-says-theres-no-longer-a-market-for-dedicated-ual-switches-thats-a-warning-for-astera-labs"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "냉각",
+    "d": "2026-12-04",
+    "t": "삼성의 모덱서스 인수가 성사되면 삼성 해외 인수 중 가장 커요. 이전 기록은 2017년 하만 80억 달러예요. 새 거래는 그 2배 가까이 돼요",
+    "s": "코리아헤럴드",
+    "u": "https://www.koreaherald.com/article/10960428"
+   },
+   {
+    "b": "",
+    "d": "2026-12-04",
+    "t": "엔비디아 이사회 조사는 11/8 시작됐고, 젠슨 황과 메가스피드 전 임원의 관계, 수출 규정 위반 가능성을 봐요. 회사는 이미 낸 재무제표에 오류는 없다고 했어요",
+    "s": "StockAnalysis",
+    "u": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses/"
+   },
+   {
+    "b": "맞춤형 칩",
+    "d": "2026-12-02",
+    "t": "브로드컴은 12/09 장 마감 뒤 실적을 내요. 3분기 AI 반도체 매출 167억 달러(+221%), 4분기 안내 217억 달러예요. 칩 수요를 직접 보는 첫 숫자예요",
+    "s": "Motley Fool·Crypto B",
+    "u": "https://fool.com/investing/2026/12/02/what-to-watch-when-broadcom-reports-on-dec-9"
+   }
+  ],
+  "applied": false
  }
 ]
