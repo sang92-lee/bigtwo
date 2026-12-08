@@ -1546,25 +1546,6 @@ function applyTrade(s,kind,qty,px,d,note,stop){
   saveClosed(C.slice(0,300));saveMine(M.filter(x=>x!==h));
   // 다 팔면 관심 목록으로: 미너비니는 판 종목도 새 박스를 만들고 피벗을 다시 넘으면 또 산다
   try{const W=loadW();if(!W.some(x=>x.s===s))saveW(W.concat([{s,pivot:null,earn:null,re:{d:d||today(),ret:C[0].ret},why:`[재진입 대기] ${md(d||today())} 다 팔았어요 (${pct(C[0].ret)}). 새 박스를 만들고 피벗을 거래량과 함께 다시 넘으면 그때 다시 봐요.`,added:today()}]))}catch(e){}}
-// 12/05 해기 "잘못 매수매도한 기록 없애줘"(한 번만, 그 숫자 그대로일 때만): MRVL '589주 매도'+'389주 매수'(둘 다 $148.53) → 실제로 한 '200주 매도' 하나로.
-// 두 줄이 현금에 준 합은 200주 판 돈과 같아 현금은 그대로. CVLT '처음 넣은 보유' 176주(12/04 뒤에 넣음)는 그날 산 것으로 → 산 돈만큼 현금에서 뺌(0 아래로는 안 감)
-function fix1205(){const F='tt-fix1205';try{if(localStorage.getItem(F))return;const M=loadMine();let ch=0;
-  const mv=M.find(x=>x.s==='MRVL');if(mv&&mv.trades){const i=mv.trades.findIndex(t=>t[1]==='매도'&&+t[2]===589&&+t[3]===148.53),j=mv.trades.findIndex(t=>t[1]==='매수'&&+t[2]===389&&+t[3]===148.53);
-    if(i>=0&&j>i){mv.trades[i]=[mv.trades[i][0],'매도',200,148.53,mv.trades[i][4]||''];mv.trades.splice(j,1);rebuild(mv);ch=1}}
-  const cv=M.find(x=>x.s==='CVLT'),t0=cv&&cv.trades&&cv.trades[0];
-  if(t0&&cv.trades.length===1&&+t0[2]===176&&t0[4]==='처음 넣은 보유'&&t0[0]>='2026-12-04'){t0[4]='';const b=loadBal();b.cash=Math.max(0,Math.round((b.cash||0)+tradeCash('CVLT',t0)));saveBal(b);ch=1}
-  if(ch)saveMine(M);localStorage.setItem(F,'1')}catch(e){}}
-// 12/05 해기 "마벨 평단 124.8이야 · 마벨 200주 매도가 없어 · 현금이 지금 없다니까"(한 번만): MRVL을 원래 있던 789주(평단 $124.8)와
-// 12/05 200주 매도($148.53) 두 줄로 → 남은 589주·평단 $124.8. 손절선이 비었거나 잘못된 평단으로 잡힌 $125.87이면 전에 쓰던 $133.51로.
-// 잘못 판 것으로 '지난 매매'·관심(재진입 대기)에 들어간 MRVL은 뺌. 현금은 해기 말대로 0원
-function fix1205b(){const F='tt-fix1205b';try{if(localStorage.getItem(F))return;const M=loadMine(),h=M.find(x=>x.s==='MRVL');
-  const T0=h&&trades0(h);if(h&&+h.qty===589&&T0.length===1&&Math.abs(T0[0][3]-139.86)<0.01){const T=T0;   // 해기가 직접 고친 뒤면(줄이 늘었거나 평단이 바뀜) 건드리지 않음
-    h.trades=[[(T[0]&&T[0][0])||h.date||'2026-11-29','매수',789,124.8,'처음 넣은 보유'],['2026-12-05','매도',200,148.53,'200주 매도']];rebuild(h);
-    if(!h.stop||Math.abs(h.stop-125.87)<0.02)h.stop=133.51;saveMine(M);
-    saveClosed(loadClosed().filter(c=>!(c.s==='MRVL'&&(c.end||'')>='2026-12-04')));
-    try{saveW(loadW().filter(w=>!(w.s==='MRVL'&&w.re&&(w.re.d||'')>='2026-12-04')))}catch(e){}
-    const b=loadBal();b.cash=0;saveBal(b)}
-  localStorage.setItem(F,'1')}catch(e){}}
 // 12/09 해기 "돈이 또 늘어났어"(한 번만): 12/08 뒤에 '＋ 종목 추가'로 넣어 '처음 넣은 보유' 한 줄뿐인 종목은 그날 산 것으로 → 산 돈만큼 현금에서 뺌.
 // 먼저 '고치기'로 바꿨으면(메모가 비었으면) 건드리지 않음. 환율은 어림값 말고 지금 값을 먼저 받아서 셈. 현금은 0 아래로 안 감
 async function fix1209(){const F='tt-fix1209';try{{const b=loadBal();if(b.cash<0){b.cash=0;saveBal(b)}}   // 먼저 나간 판이 현금을 0 아래로 내렸으면 0으로(이건 매번 봄)
@@ -1663,7 +1644,7 @@ function fixReview(){const R=loadRev();if(!R.length)return;const M=loadMine(),J=
   saveMine(M);saveJ(J);saveRev([])}
 // 실전 성적표: 한 달 실전을 v3 백테스트(승률 51%, 이기면 +26%, 지면 -7%, 1회 +10%. 2R 절반 매도도 한 번으로 셈)와 나란히.
 // 맨 위 금액·수익률은 겨루기 '나'와 같은 숫자: 겨루기를 시작한 날(11/30) 총자산에서 지금까지, 원으로. 다 판 매매·승률도 그날부터.
-// (2026-12-03 해기 화면: 전에는 산 값에서의 손익 +20.4%를 '시작 (11/30)' 옆에 써서 겨루기 '나 +6.1%'와 달랐고, 다 판 매매는 11/29부터라 시작일도 둘이었음)
+// (2026-12-03 해기 화면: 전에는 산 값에서의 손익을 '시작 (11/30)' 옆에 써서 겨루기 '나'와 숫자가 달랐고, 다 판 매매는 11/29부터라 시작일도 둘이었음)
 // 겨루기가 없으면 예전처럼 시작 금액($)에서
 function realCard(PF){const fx=fxNow(),b=loadBal(),E=loadEng(),kf=x=>/\.K[SQ]$/.test(x.s)||x.cur==='KRW'?1:fx;
   let ST={};try{ST=JSON.parse(localStorage.getItem('tt-start')||'{}')}catch(e){}
@@ -3615,7 +3596,7 @@ new MutationObserver(()=>{const hd=document.querySelector('header'),f=$('view').
   // 2026-12-03 마지막 검증: 전에는 연습 문제 데이터(2MB) → 목록 동기화 → 첫 화면 순서로 하나씩 기다려서, 통신이 느리면 첫 화면이 한참 뒤에 떴음.
   // 연습 문제 데이터는 문제를 풀 때만 필요해서 단련장·연습·규칙을 열 때 받고(qLoad, step이 기다림), 동기화는 오늘 탭이 종목을 읽기 직전에만 기다림
   if(syncCode())BOOTSYNC=syncPull().catch(()=>false);
-  if(!window.__DEMO)BOOTSYNC=Promise.resolve(BOOTSYNC).then(async r=>{fix1205();fix1205b();await fix1209();try{fixReview()}catch(e){}cjPush();return r});   // 동기화로 받은 목록에 한 번 바로잡기
+  if(!window.__DEMO)BOOTSYNC=Promise.resolve(BOOTSYNC).then(async r=>{await fix1209();try{fixReview()}catch(e){}cjPush();return r});   // 동기화로 받은 목록에 한 번 바로잡기
   if(window.__DEMO==='acctrun'){window.__ACCT=await acctRun().catch(e=>({error:String(e&&e.stack||e)}));return}
   if(window.__DEMO){const D=__DEMO,t='2026-11-20',W=['ANET','META','PLTR','RS'].map(x=>({s:x,pivot:null,earn:null,why:'',added:t}));
     if(!/empty/.test(D)){saveW(W);saveMine([{s:'META',cost:600,stop:540,date:t},{s:'ANET',cost:150,stop:138,date:t}]);try{localStorage.setItem('tt-bowl',JSON.stringify([{s:'CRDF',ko:'카디프 온콜로지',d:t,px:0.9}]))}catch(e){}}
