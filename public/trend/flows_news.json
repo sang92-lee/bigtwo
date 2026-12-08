@@ -1,7 +1,7 @@
 {
- "t": "2026-12-08T13:31:35+09:00",
- "n": 288,
- "new": 12,
+ "t": "2026-12-08T14:27:29+09:00",
+ "n": 289,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -2402,15 +2402,15 @@
    "big": false
   },
   {
-   "d": "2026-12-06 17:10",
+   "d": "2026-12-06 17:09",
    "s": "078930.KS",
    "nm": "GS",
    "f": "valueup",
    "fk": "지배구조",
-   "b": "",
-   "t": "GS건설, 여의도 삼익·은하 등 이틀간 1.6조 수주 - https://www.2news.co.kr/",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5sYko2XzlxU2ZRc2NyQ0pDLW9uS0VPai1NN2VKd3U1TFliVWkwYm9DcDJGYmxUUWVaX3FZcTJhZFFDdXBDOS03ZDJXWnlmVUFCd2N1bU90UTF0S0M0eWF0S2ZVN0wtOXFu?oc=5",
-   "src": "https://www.2news.co.kr/",
+   "b": "저PBR지주",
+   "t": "GS건설, 이틀 새 1.6조 쓸어 담았다…도시정비 수주 10조 돌파 눈앞 - 뉴스1",
+   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MVWlZQ1VEZ3hEbWpVX0s2VFZ6QnptVHZUZWNWbF9EMjBDRzJkaTZ2YWpRMExrYThjaHNJbFhfdzRKU21hTjlmbTJqZW1GOUp5bzFyaTVjdTc2eEE?oc=5",
+   "src": "뉴스1",
    "ma": false,
    "warn": false,
    "big": true
@@ -2584,20 +2584,6 @@
    "big": false
   },
   {
-   "d": "2026-12-07 07:24",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "",
-   "t": "GS건설, 이틀 새 1.6조 쓸어 담았다…도시정비 수주 10조 돌파 눈앞 - 시티타임스 CityTimes",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00RlpTOGo4YmI4ZWNWQ2V1NGZDZG1MZzZjZllidHBCWmxkS1B3Qm1pMEdQM2ctSFlIWUtxdG5xd1liSFRrT2R2eHdOeW12X1lSOWs3dkw2SkJEeWVZSTFjdldCVkhhMHZya3RTTGhB0gFyQVVfeXFMUHNFdFlMNEpYaEVuQ0Zob3dta0R2TkJZLXY4Rk9ZUm51NzVDczgtOFdCRE1sLWxzS25hU0xFYjRKWVRSc18yNzlhLS1pYkEtNWFtZVUybXRQNUtsblhxOEI3ajgxTFJHNzFnbFRwWDNaRHBR?oc=5",
-   "src": "시티타임스 CityTimes",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-07 07:25",
    "s": "278470.KS",
    "nm": "에이피알",
@@ -2666,6 +2652,20 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-07 08:19",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 이틀 새 1조6208억원 정비사업 수주…11년 만에 최대 실적 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5XOXBUYzRpbFJ0YS1QTzlzT3ZpNFBRRDFDT1JBdW9TQy1MdjdDdi1rbUVBNVpELVFVa0xxQWhXcWZELVNJcjhRRjNsNUs5RnVsT1kxVUMxM0tzZkYzU0NXcDRWNUozYmdodkIzWi16aUlJU0nSAXdBVV95cUxQSVVyYVoxY1JjaDFLelVEV1YzLUFKNk5GS2pSQzdIaTkzU3pQbG1JcWFPQ1I3Z2p0ZlZ2dUxvTGI5VUtERW42MW9oYjZOSVhRRE5taFVLVzRiVHR3S1VySGduY080RmpfVzFpRHNTeUxUY1RFRlJ1MA?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-07 08:24",
@@ -4133,6 +4133,20 @@
    "t": "한화오션 제친 독일 TKMS, 수주잔고 35조 원 돌파...'이익률 7% 시대' 1년 앞당겼다 - 글로벌이코노믹",
    "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaFZQa0pDMng2aFpVeVlKZ1lQSkozaVg4U29ZeUNNdU9pVldCNUhvVGdsdkE0U1lBNnBQLTU1LTMxYVdROWV6aEpCOGNvQ2RvOWxJR2s1S2JOT3NEWTBtUFNPZ0laQXdZSUx2WTZRa0hTY25XY2ctNjlXUEFyVHhwWg?oc=5",
    "src": "글로벌이코노믹",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-08 13:55",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "현대·삼성·GS, 정비사업 수주 나란히 역대 최대…GS도 첫 10조 눈앞 - 더팩트",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBwamFhdURQMnJ5Q08xYVpGM2k0SmNGSGs2M0lFNmVyYUt2TlYzSU1XNmE3Mi1aZTVwZW15MXlXWWVXNlJsTXpqVnBteHc5TmdYQVBlN0RhNnQ1d9IBVEFVX3lxTE9tMlQ5NGhsT2ltNVpsSVN3Y19NNlhoMVRobmVwUHMyUGY4QlRETXZGZDkyVUhVUFVESElPa2Mxd01TaXRFVk81b2xwbUdsSk5RU2lCeQ?oc=5",
+   "src": "더팩트",
    "ma": false,
    "warn": false,
    "big": true
