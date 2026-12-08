@@ -1,7 +1,7 @@
 {
- "t": "2026-12-08T12:27:32+09:00",
- "n": 276,
- "new": 46,
+ "t": "2026-12-08T13:31:35+09:00",
+ "n": 288,
+ "new": 12,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -2206,6 +2206,20 @@
    "big": false
   },
   {
+   "d": "2026-12-06 09:40",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[힘내라 K산업]⑤ 석 달 새 누적 수주액 약 5배…LG전자, AI 데이터센터 '냉각 강자'로 - 아시아타임즈",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0yQTltUkFhaXNmLTljMF9WM25Fck1vZ2ZReEVONTRGYzJjTTh4bUlmRTRyNEttaGxVOEUyVHZKaXZNNHE0N3FiWUN0WlhQb3FFVnpOekUtRkpPUHYtaWc?oc=5",
+   "src": "아시아타임즈",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-06 10:14",
    "s": "078930.KS",
    "nm": "GS",
@@ -2724,6 +2738,20 @@
    "big": false
   },
   {
+   "d": "2026-12-07 08:46",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "美 6GW 거인 출범···LG엔솔·한화큐셀 ‘수주 기회 vs 마진 압박’ - 뉴스프리존",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE92dFZodzZnS1pPQjBZVDFQbHZJTXhWUFNqSU1tbGFMcHc3eEs1YkZxWDFOS2Y2ZEgtN2VFS2ZBbWM2dzZrYjM0VGw5bktKMWV1UmhZek1MZDR3WUhTdmFtTUYtTjRkalBoMzlibzFJWTB4Rm_SAXdBVV95cUxQdWl2dzJKWFRkeEFudnJoZ3pwMVY4LUQtZy1sYTUyZ0RyU3BMZUtleTE2ay1NY3hxOGhLbjhwNEhsNUdkTklhOTJSbVlwZ09yYWhKblRIM1hPUU9MNnRTMkR6RWswRmpnRU1qWHF1REZIWXpSWkkwbw?oc=5",
+   "src": "뉴스프리존",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-07 08:50",
    "s": "267250.KS",
    "nm": "HD현대",
@@ -2976,6 +3004,34 @@
    "big": false
   },
   {
+   "d": "2026-12-07 14:16",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG씨엔에스, 엘지경영개발원과 2349억원 규모 공급계약 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFByQTE1NFFrTTEtdmNybVhZS0plUmpVWEZyM1F6eDUyZWZHZ0x6V1d5WnFXazBOZmZxaEs3ZlR1NWlrVkxXdHpMOEw0dlplalBSNkxleTFRekpNVmsxSmhPVURxbHF1TnVHaTRvaXgxUkRSZDQ?oc=5",
+   "src": "데이터투자",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-07 14:17",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "M&A·R&D 승부수…삼성·LG전자, 'AI 인프라' HVAC 영토 확장 속도 - 매일일보",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9lUGRBTXRDRW1nZEpyLVU3X1dwTGtXMWFKZVZnWlpXSDRVd0hDT19kdnJkV2ZqbG40SzlYQ294RG1rZXNNS1QzNFJPTDAzbmduV2sxZzl4cl84MXhiMTI0S19fc1A?oc=5",
+   "src": "매일일보",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-07 14:25",
    "s": "042660.KS",
    "nm": "한화오션",
@@ -2988,6 +3044,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-07 14:26",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG씨엔에스 수주 2349억원, 매출 대비 3.83% - 데일리인베스트",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE95bmtXYjdTOFhjR3BTX2xCMUktamdIMzBrcWFhWm80Ri0tWEwwR2k3SHJEQmFjekZvU01WOXJKRVotRDZsX2ZjR0JDc0VVUlB5cTdNcTl1WEcxWnBvX2JoNTI2aHpKM25pemJmdNIBb0FVX3lxTE9wQmdVWmJZRmtRYkxyT20zTmxJOUZxR3pnVW56c1NoYUFWaGVKYnZJa2d4V29lejNTcTBWbnVQNnVLdjhtZVJ0azZiNlY2ZFhoLXRKVnNyR1RWMW9ZNjhwVmRjSkIzV09rNEhmU2dwcw?oc=5",
+   "src": "데일리인베스트",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-07 14:46",
@@ -3098,6 +3168,20 @@
    "u": "https://finance.yahoo.com/markets/stocks/articles/taiwan-stocks-slide-nvidia-reviews-062338674.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-07 15:43",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG 계열사 사이버 침해와 유진증권의 다올증권 인수까지 이시각 주요뉴스 - 연합인포맥스",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE81N3Nid0FNOVo0TnA5cFhtc1BtMEdXNU02TV9xdzBhLVdwdHNNVmNNMXFySlMwbnFqX2tEbGVITE1jZ1FRWmszOXd2Q0pZX1hfOGR6VWV2VmtjckdmWTFmVWZZRDdHQ1dYclNLZTNLekfSAXRBVV95cUxOUFFfMmJ6SkdidDNNUFQzcFlzZUFtV1M1TDFHVlU5VnBWbGc3TE9pdHFTcm9zTC0zQmRuN2h5V3FKd2ZYbEp0Z201M1RHMUtjamE0X1haT1JfTmdwd25JdnZONmtUbnlaMDRqSGtIdEY2Q3BmQg?oc=5",
+   "src": "연합인포맥스",
+   "ma": true,
    "warn": false,
    "big": false
   },
@@ -3676,6 +3760,20 @@
    "big": false
   },
   {
+   "d": "2026-12-08 06:40",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "해킹에 15개 공장 ‘STOP’…LG엔솔, 보안 사고에 수주 행진 막히나 [biz-플러스] - 서울경제",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4wdWgyXzhwZmpjS1JoLURTRWRWdkg2SWtuNzVVeHhOa0traHAwaHRJdG9QVkxfSW0tcUZVaTVPZkpRd3QtNUJDYndnTk8tUllJcGfSAVNBVV95cUxNdXQxeFVoUjVONEFSYUlXUEhKWmx3SGZtS0FxZ0gtMjBBT29Pdm1NOC1ma1ZXWjlDb3pYdEpKbTBUZVVrQUw1M2tPM2VOemJyYzl5dw?oc=5",
+   "src": "서울경제",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 07:10",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -3752,6 +3850,20 @@
    "f": "dc",
    "fk": "데이터센터",
    "b": "현장 발전",
+   "t": "테슬라 10% 폭락에 합병 무산까지…LG에너지솔루션·삼성SDI도 부담 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9nMS1aZDdrMGlJVnplcTBTOGd2UDQyMkN3NkYyMmZqbmo2LVdjaVpkc3hnSGJ4a0VtTHJpQkZQLUZUcHB5bm5TckFlVm9wT1RCUUJRYzNCMUg1bW1hVWdMZFBsX2lDNURvVm9ZbGdNN3NXZWPSAXdBVV95cUxOakVNMzd3U3hGOTRXNDRwd1RNWERlWFotM3piT2RhVmlRaXgydTlnYlhBRXJPOGt3WlYyUUlPREh4bW5CcWt2UUJ6ckRrRlk2blBXcGV0ejFtYTA0a0JMOEpSS2pyVHhIbUo0SjBhOG1fRFZaLXg1bw?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 08:09",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
    "t": "테슬라 10% 폭락에 합병 무산까지…LG에너지솔루션·삼성SDI도 부담 - 핀포인트뉴스",
    "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9nMS1aZDdrMGlJVnplcTBTOGd2UDQyMkN3NkYyMmZqbmo2LVdjaVpkc3hnSGJ4a0VtTHJpQkZQLUZUcHB5bm5TckFlVm9wT1RCUUJRYzNCMUg1bW1hVWdMZFBsX2lDNURvVm9ZbGdNN3NXZWPSAXdBVV95cUxOakVNMzd3U3hGOTRXNDRwd1RNWERlWFotM3piT2RhVmlRaXgydTlnYlhBRXJPOGt3WlYyUUlPREh4bW5CcWt2UUJ6ckRrRlk2blBXcGV0ejFtYTA0a0JMOEpSS2pyVHhIbUo0SjBhOG1fRFZaLXg1bw?oc=5",
    "src": "핀포인트뉴스",
@@ -3886,6 +3998,20 @@
    "big": false
   },
   {
+   "d": "2026-12-08 10:18",
+   "s": "001440.KS",
+   "nm": "대한전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "대한전선, 정보보호·지속가능조달 국제표준 확보로 해외 수주 경쟁력 강화 - Traders Union",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZktJeF83dFZpb3BVMXY0WVEyQUJ0NVp4b2NaYVFQUnBIT2sxd2VuWDNyLTV0QVVZTDcxRXUzOWduRGNHbzkzU3diUjV3a3FUNWo0RU4yeEtRczE1d09STzlYVnhyU0VaSXNYU2N6Qzg3WFZwU19DSjFVRC0ycVI5RGFsMUc4cmd1M1A3OUdBM0MwTkhQd2ZqbXFGODFOODJrTnVYSWxNeVlsOUtoX0lLWUlWYlQ?oc=5",
+   "src": "Traders Union",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 10:22",
    "s": "267250.KS",
    "nm": "HD현대",
@@ -3968,6 +4094,48 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-08 12:00",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "中 BOE \"LG전자 TV 인수 소통조차 없었다\" 매각설 정면 일축 - 한국신용신문",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91RDFyMTN1SGNUelh1U3hPNXpMajB2c3N1WHdRNExSVkNUc2xLb0I5V25DQk9hZzl1X3kzZkpKR3FQQUdKTmlZcWItaXgyX2dSOFBuTzRtS0hGWnVLUWlrR2pxQkpadGg3ZThV?oc=5",
+   "src": "한국신용신문",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 13:21",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Shenzhen Camsense, 삼성전자 로봇용 센서 수주에 주가 급등 - Investing.com 한국어",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9aTTJfRVlHdnhBY1VpSzdfZlkxbTBEZEx5WTlHdGdMUHBvWUxDR2MtUXhGOUZhc3oxRnlTVVVSakdGWTkyQVJQdFBwQWpScl9USDBBc3FtQWo4V1BOYXljcm90NXd6ZW5qTUx2dnh5bzI?oc=5",
+   "src": "Investing.com 한국어",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 13:25",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션 제친 독일 TKMS, 수주잔고 35조 원 돌파...'이익률 7% 시대' 1년 앞당겼다 - 글로벌이코노믹",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaFZQa0pDMng2aFpVeVlKZ1lQSkozaVg4U29ZeUNNdU9pVldCNUhvVGdsdkE0U1lBNnBQLTU1LTMxYVdROWV6aEpCOGNvQ2RvOWxJR2s1S2JOT3NEWTBtUFNPZ0laQXdZSUx2WTZRa0hTY25XY2ctNjlXUEFyVHhwWg?oc=5",
+   "src": "글로벌이코노믹",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }

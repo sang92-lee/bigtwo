@@ -9805,5 +9805,226 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-08",
+  "id": "agent",
+  "k": "AI 에이전트",
+  "new": false,
+  "q": "에이전트 물길의 돈은 정말 길목(엣지 클라우드·신원 보안)으로 오고, 메모리에서는 빠지는 중인가요?",
+  "reason": "공부 뒤 큰 소식 2건: SanDisk Shares Tumble as Wall Street Warns NAND Prices Could / A 65-Year-Old Who Bought 1,000 SanDisk Shares at $228 a Year",
+  "flowing": "mixed",
+  "flow_note": "길목 4곳(클라우드플레어·팔로알토·옥타·EXL)은 50일선 위이고 한 달 +4~48%로 지도 가운데 값 6.5%보다 세요. 메모리 4곳과 소프트웨어 ETF는 50일선 아래라 섞여 있어요.",
+  "num": {
+   "n": 9,
+   "r1m": 11.1,
+   "r3m": 4.3,
+   "a50": 4,
+   "a200": 5,
+   "a50h": [
+    1,
+    4,
+    4
+   ],
+   "acc": 20,
+   "dis": 20,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "에이전트 트래픽이 길목(엣지·보안·신원) 회사 실적을 끌어올려요",
+    "for": [
+     "클라우드플레어 3분기 매출 7억8250만 달러, +39%로 약 4년 새 최고, 연간 안내 29억6300만~29억6400만으로 올림 (TheNextWeb·회사 발표, 2026-11)",
+     "팔로알토: 보안망 에이전트 트래픽 1년 새 약 9배, 차세대 보안 반복매출 +66% 97억3000만 달러 (실적 발표, 2026-11-18)",
+     "옥타: AI 고객 두 배 넘게, 다른 신원 회사 고객과 첫 에이전트 보안 계약 (Zacks·Motley Fool, 2026-12-01~02)",
+     "주가 힘: NET 한 달 +48%, PANW +45%, OKTA +22%, 업종 RS 94~98 (지도 숫자 12-07)"
+    ],
+    "against": [
+     "옥타: 에이전트 제품 매출은 아직 작다고 회사가 말함, 4분기 주당이익 안내 0.97~0.99로 예상 1.03 아래 (2026-12-01)",
+     "팔로알토: 트래픽으로 돈 받는 건 6~9개월 뒤, 인수로 이익률 최대 1~2%p 깎임 (실적 통화, 2026-11-18)",
+     "소프트웨어 ETF(IGV)는 50일선 아래, 석 달 -3.8%라 업종 전체로 돈이 오는 건 아님"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "AI 돈이 하드웨어(메모리)에서 소프트웨어 길목으로 옮겨 가요",
+    "for": [
+     "오픈AI 연 환산 매출 약 500억 달러로 두 달째 제자리, 내부 목표보다 약 20% 낮음 (월스트리트저널 보도, Fortune 2026-12-04)",
+     "낸드 512Gb 웨이퍼 현물값 12.66달러, 6주 새 -31.9% (트렌드포스, 2026-12-02), 반도체 ETF 석 달 -26.2%"
+    ],
+    "against": [
+     "트렌드포스 12/1 메모: 11월 낸드 웨이퍼 공급이 빡빡해 12월 계약값은 더 오를 것",
+     "메모리 하락은 자체 공급 사이클 탓일 수 있어 에이전트와 꼭 이어지진 않아요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "에이전트와 상관없이 보안·소프트웨어가 그냥 반등하는 것",
+    "for": [
+     "보안 업종(Computer peripheral equipment) 그룹 1위 93점"
+    ],
+    "against": [
+     "소프트웨어 ETF는 50일선 아래이고 팔란티어도 50일선 아래, 같은 업종 안에서도 길목 회사만 셈",
+     "실적 발표에서 회사들이 에이전트를 직접 이유로 들었어요"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 에이전트 길목(클라우드플레어·팔로알토·옥타)으로 와요. 실적 숫자와 에이전트 트래픽 발표가 따로따로 맞아요. 다만 에이전트 매출은 아직 작고 팔로알토 수익화는 6~9개월 뒤예요. 도큐사인은 AI 계약관리 비중이 17.4%이고 목표가 19~20%지만, 매출 +9.6%에 에이전트와 연결이 약해 갈래에 안 넣었어요.",
+  "why": "에이전트가 일하면 오가는 길(클라우드플레어)과 신원·보안(팔로알토·옥타)이 먼저 바빠져요. 클라우드플레어 3분기 매출은 +39%로 약 4년 새 가장 빠르고, 팔로알토 보안망의 에이전트 트래픽은 1년 새 약 9배예요. 주가도 한 달 +22~48%로 시장보다 세요. 다만 에이전트 매출은 아직 작아요.",
+  "wrong": "클라우드플레어 4분기 매출이 안내(8억4500만 달러)에 못 미치고 성장이 30%대 초로 꺾이거나, NET·PANW가 큰 거래량으로 50일선을 깨면 틀린 거예요.",
+  "next": "12/17 마이크론 1분기(메모리 값). 2027년 2월 NET 4분기 8억4600만 달러를 넘나, PANW 에이전트 트래픽 과금 시작. 3월 OKTA 4분기 매출 8억3700만~8억4100만.",
+  "chain": [
+   {
+    "n": "에이전트 길",
+    "sub": "엣지 클라우드",
+    "note": "에이전트 요청은 사람보다 훨씬 자주 오가서 가까운 곳에서 처리하는 엣지망이 먼저 바빠져요. 매출이 빨라지는 곳이 돈을 벌어요.",
+    "cos": [
+     "클라우드플레어 NET"
+    ],
+    "why": [
+     {
+      "nm": "클라우드플레어 NET",
+      "why": "3분기 매출 +39%(34→34→36→39 가속), 1년 안 받을 계약 +37%. 아직 회계상 적자예요"
+     }
+    ]
+   },
+   {
+    "n": "에이전트 신원",
+    "sub": "보안·신원",
+    "note": "'누가 이 에이전트에게 허락했나'를 지키는 자리라 피할 수 없는 문이에요. 트래픽 과금이 붙으면 쓴 만큼 돈을 받아요.",
+    "cos": [
+     "팔로알토 PANW",
+     "옥타 OKTA"
+    ],
+    "why": [
+     {
+      "nm": "팔로알토 PANW",
+      "why": "에이전트 트래픽 약 9배, 차세대 보안 반복매출 +66%. 1년 고점에서 -4%예요"
+     },
+     {
+      "nm": "옥타 OKTA",
+      "why": "매출 +12%, 이익 +179%, AI 고객 2배. 에이전트 매출은 아직 작아요"
+     }
+    ]
+   },
+   {
+    "n": "기업 AI 도입",
+    "sub": "데이터·학습",
+    "note": "기업이 에이전트를 쓰려면 데이터 정리와 모델 학습을 해야 해요. 이 일을 대신하는 회사가 일감을 받아요.",
+    "cos": [
+     "EXL 서비스 EXLS"
+    ],
+    "why": [
+     {
+      "nm": "EXL 서비스 EXLS",
+      "why": "3분기 매출 +19.7%, 아이메릿 인수, 연간 안내 24억3000만~24억4000만 달러로 올림"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "클라우드플레어 매출 +39%, 약 4년 새 최고, 연간 29억6300만~29억6400만: 맞음. '세 번째 상향'은 확인 못 함",
+   "팔로알토 에이전트 트래픽 약 9배: 맞음(11/18 실적 통화). 트래픽 수익화는 6~9개월 뒤라고 함",
+   "팔로알토 Applied Compute 주식 45억 달러, 2029 회계연도까지 반복매출 10억 달러 추가: 맞음",
+   "옥타 4분기 주당이익 안내 0.97~0.99 vs 예상 1.03, 매출 8억3700만~8억4100만: 맞음",
+   "옥타 첫 에이전트 보안 계약·AI 고객 2배 넘게: 맞음(Zacks·Motley Fool)"
+  ],
+  "src": [
+   {
+    "t": "Cloudflare posts its fastest growth in nearly 4 years and lifts its outlook",
+    "u": "https://thenextweb.com/news/cloudflare-q3-2026-earnings-39-percent-growth-raises-outlook",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Palo Alto Networks Reports Fiscal First Quarter 2027 Financial Results",
+    "u": "https://www.benzinga.com/node/63413814",
+    "d": "2026-11-18"
+   },
+   {
+    "t": "Okta Q3 earnings beat estimates, strong enterprise demand lifts sales",
+    "u": "https://www.zacks.com/stock/news/3038736/okta-q3-earnings-beat-estimates-strong-enterprise-demand-lifts-sales",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "Okta's Record Deals Highlight Accelerating Growth",
+    "u": "https://fool.com/investing/2026/12/02/okta-s-record-deals-highlight-accelerating-growth",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "OpenAI revenue stagnates (WSJ report)",
+    "u": "https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model/",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "Memory spot price update: 512Gb TLC wafer spot prices fall 8.18%",
+    "u": "https://www.trendforce.com/news/2026/12/02/insights-memory-spot-price-update-512gb-tlc-wafer-spot-prices-fall-8-18-on-weak-nand-demand-outlook-for-the-coming-quarter/",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "DocuSign Q3 FY2027 results, raises IAM share of ARR guidance",
+    "u": "https://finviz.com/news/429938/docusign-announces-third-quarter-fiscal-2027-financial-results-company-increases-fiscal-year-2027-guidance-for-revenue-arr-and-iams-percentage-of-total-arr",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "EXL Reports 2026 Third Quarter Results (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001297989/000129798926000028/exlq326pressrelease.htm",
+    "d": "2026-10-27"
+   }
+  ],
+  "px": {
+   "000660.KS": 1234000.0,
+   "SNDK": 90.83,
+   "005930.KS": 185500.0,
+   "MU": 678.12,
+   "NET": 362.3,
+   "OKTA": 208.74,
+   "PANW": 455.14,
+   "PLTR": 177.56,
+   "EXLS": 45.47
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "메모리",
+    "d": "2026-11-19",
+    "t": "트렌드포스가 낸드 계약값 전망을 낮춤: 2027년 1분기 보합~-5%, 2분기부터 모든 제품 하락",
+    "hit": "샌디스크는 낸드만 하고, 2027 회계연도 물량의 약 절반만 장기계약으로 묶였어요. 이날 주가 약 -14%",
+    "who": [
+     {
+      "n": "KitGuru",
+      "d": "2026-11-19",
+      "t": "트렌드포스가 낸드 계약값 전망을 낮춤: 2027년 1분기 보합~-5%, 2분기부터 모든 제품 하락",
+      "u": "https://www.kitguru.net/components/memory/joao-silva/trendforce-forecasts-nand-flash-price-fall-starting-in-q1-2027/"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "에이전트 신원",
+    "d": "2026-11-18",
+    "t": "팔로알토 1분기 차세대 보안 반복매출이 +66%, 97억3000만 달러예요. 사람 수 대신 쓴 만큼 받는 과금으로 바꿀 수 있다고 봤어요",
+    "s": "Benzinga(회사 발표)",
+    "u": "https://www.benzinga.com/node/63413814"
+   },
+   {
+    "b": "에이전트 길",
+    "d": "2026-11-05",
+    "t": "클라우드플레어의 1년 안에 받을 계약 잔고가 +37% 늘어 매출 +39%를 뒷받침해요. 영업이익률(일회성 빼고)은 17.5%예요",
+    "s": "TheNextWeb",
+    "u": "https://thenextweb.com/news/cloudflare-q3-2026-earnings-39-percent-growth-raises-outlook"
+   },
+   {
+    "b": "",
+    "d": "2026-12-03",
+    "t": "도큐사인 AI 계약관리가 반복매출의 15.1%에서 17.4%로 늘었고 4분기 끝 19~20%가 목표예요. 하지만 전체 매출은 +9.6%예요",
+    "s": "Finviz(회사 발표)",
+    "u": "https://finviz.com/news/429938/docusign-announces-third-quarter-fiscal-2027-financial-results-company-increases-fiscal-year-2027-guidance-for-revenue-arr-and-iams-percentage-of-total-arr"
+   }
+  ],
+  "applied": true
  }
 ]
