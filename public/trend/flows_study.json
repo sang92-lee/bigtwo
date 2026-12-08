@@ -10853,5 +10853,148 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-08",
+  "id": "g-office-equipment-supplie",
+  "k": "사무가구",
+  "new": true,
+  "q": "사무용품 업종이 25위까지 오른 건 하나의 돈 흐름(사무실 복귀 등) 때문인가요?",
+  "reason": "지도에 없는 후보 · 업종 그룹 25위(74점)인데 지도 밖 추천 종목 3개",
+  "flowing": "mixed",
+  "flow_note": "업종 그룹 130개 중 25위(74점), 추천 3종목 주가 힘 74~84요. 하지만 이 업종 펀드는 없고 산업재 펀드는 3달 -4.0%, 50일선 아래예요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "사무실 복귀·임대 회복으로 사무가구 주문이 살아난다",
+    "for": [
+     "CBRE 3분기 임대 6,380만 제곱피트(+4%), 주 3일+ 출근 요구 89%(1년 전 78%) (CBRE, 2026-11)",
+     "HNI 3분기 인수 효과 뺀 매출 약 +6%, 주문 약 +6% (HNI 발표, 2026-11-03)"
+    ],
+    "against": [
+     "MillerKnoll 9~8월 분기 매출 -3.4%, 북미 기업 주문 -1.7%, 연간 매출 전망 낮춤 (2026-09-22)",
+     "HNI 매출 +133%는 대부분 Steelcase 인수 효과, 매출은 예상치 밑돎 (StockStory, 2026-11)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "Grainger 강세는 데이터센터·발전소 공사 수요 덕분",
+    "for": [
+     "3분기 순수 성장 14.9%, 10월 약 18%, 연간 전망 올림 (Grainger 발표, 2026-11-04)",
+     "대표가 데이터센터·발전 공사 업체 수요를 직접 언급 (Nasdaq 통화 요약, 2026-11)"
+    ],
+    "against": [
+     "데이터센터 몫을 회사가 숫자로 밝히지 않음, 4분기 둔화 예고"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "NCR Atleos는 Brink's 인수 가격을 따라 움직인다",
+    "for": [
+     "Brink's가 주당 30달러 현금+주식 0.1574주(약 50.40달러, 웃돈 20~24%)에 인수 발표 (2026-02-26)"
+    ],
+    "against": [
+     "3분기 매출 -2%라 업종 흐름이 아니라 인수 효과예요"
+    ],
+    "conf": "높음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "업종 순위는 서로 다른 세 이야기가 한 이름에 묶여서 높게 나왔어요. Grainger는 '데이터센터'(또는 '건설') 물길에 붙고, NCR Atleos는 인수 효과예요. 사무실 복귀 가설은 임대 숫자와 HNI 주문이 받쳐 주지만, MillerKnoll 부진이 팽팽하게 맞서요.",
+  "why": "",
+  "wrong": "MillerKnoll·HNI의 북미 주문이 다시 줄고, 사무실 임대 증가가 멈추면 사무실 복귀 가설은 틀린 거예요.",
+  "next": "12월 중순 MillerKnoll 발표의 북미 주문, 2027년 1월 CBRE 4분기 보고서(2억 3,800만 제곱피트 넘나), 2월 HNI 순수 주문 6%+ 유지",
+  "chain": [],
+  "chk": [
+   "지도에 적힌 근거가 없어 확인할 것이 없었어요."
+  ],
+  "src": [
+   {
+    "t": "HNI Corporation Reports Third Quarter 2026 Results",
+    "u": "https://www.morningstar.com/news/globe-newswire/9868229/hni-corporation-reports-third-quarter-2026-results",
+    "d": "2026-11-03"
+   },
+   {
+    "t": "HNI Q3 2026 sales below analyst estimates",
+    "u": "https://stockstory.org/us/stocks/nyse/hni/news/earnings/hni-nysehni-reports-sales-below-analyst-estimates-in-q3-2026-earnings",
+    "d": "2026-11-03"
+   },
+   {
+    "t": "Grainger Reports Results for the Third Quarter 2026",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000277135/000027713526000088/gww8kex991q32026.htm",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "W.W. Grainger Q3 Earnings Call Highlights",
+    "u": "https://www.nasdaq.com/articles/ww-grainger-q3-earnings-call-highlights",
+    "d": "2026-11"
+   },
+   {
+    "t": "NCR Atleos Q3 2026 earnings release",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001974138/000162828026069799/ex-991ncratleosearningsrel.htm",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Brink's to Acquire NCR Atleos for $6.6 Billion",
+    "u": "https://finviz.com/news/324237/brinks-to-acquire-ncr-atleos-for-66-billion-creating-leading-financial-technology-infrastructure-company",
+    "d": "2026-02-26"
+   },
+   {
+    "t": "Q3 2026 U.S. Office Market Report",
+    "u": "https://www.cbre.com/insights/figures/q3-2026-us-office-market-report",
+    "d": "2026-11"
+   },
+   {
+    "t": "Transcript: MillerKnoll Q1 earnings call highlights",
+    "u": "https://www.marketbeat.com/instant-alerts/transcript-millerknoll-q1-earnings-call-highlights-2026-09-22/",
+    "d": "2026-09-22"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-09-22",
+    "t": "MillerKnoll이 연간 매출 전망을 낮춤",
+    "hit": "9~8월 분기 매출 -3.4%, 북미 기업 주문 -1.7%, 연간 매출 38억 8천만~40억 3천만 달러로 낮춤",
+    "who": [
+     {
+      "n": "MarketBeat 통화 요약",
+      "d": "2026-09-22",
+      "t": "MillerKnoll이 연간 매출 전망을 낮춤",
+      "u": "https://www.marketbeat.com/instant-alerts/transcript-millerknoll-q1-earnings-call-highlights-2026-09-22/"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-11-03",
+    "t": "HNI는 Steelcase 인수로 생길 비용 절감 목표를 1억 3천만 달러 이상으로 올렸어요. 조정 주당순이익은 1.62달러로 47% 늘었어요.",
+    "s": "HNI 3분기 발표",
+    "u": "https://www.morningstar.com/news/globe-newswire/9868229/hni-corporation-reports-third-quarter-2026-results"
+   },
+   {
+    "b": "",
+    "d": "2026-11",
+    "t": "새로 지어지는 사무실이 3분기 350만 제곱피트로 거의 역대 최저예요. 좋은 사무실이 모자라서 회사들이 더 좋은 곳으로 옮기는 중이에요(새 임대 비중 61%).",
+    "s": "JLL·CBRE 3분기 사무실 보고서",
+    "u": "https://www.cbre.com/insights/figures/q3-2026-us-office-market-report"
+   },
+   {
+    "b": "",
+    "d": "2026-09-22",
+    "t": "MillerKnoll은 9월 첫 3주 주문이 9% 늘었고, 세 부문 모두 늘었다고 했어요. 사무가구 주문이 다시 살아나는지 볼 신호예요.",
+    "s": "MillerKnoll 통화 요약",
+    "u": "https://www.marketbeat.com/instant-alerts/transcript-millerknoll-q1-earnings-call-highlights-2026-09-22/"
+   }
+  ],
+  "applied": false
  }
 ]

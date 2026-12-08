@@ -1,7 +1,7 @@
 {
- "t": "2026-12-08T20:27:31+09:00",
- "n": 309,
- "new": 3,
+ "t": "2026-12-08T22:27:39+09:00",
+ "n": 313,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -102,7 +102,9 @@
   "EME": "EMCOR",
   "FIX": "Comfort",
   "NTSK": "Netskope",
-  "HLT": "Hilton"
+  "HLT": "Hilton",
+  "MGNI": "Magnite",
+  "PUBM": "PubMatic"
  },
  "items": [
   {
@@ -2080,6 +2082,20 @@
    "big": true
   },
   {
+   "d": "2026-12-06 05:48",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "[M&A] 삼성전자, 美 냉각업체 모덱서스 인수 임박...연내 빅딜 성사 주목 - 파이낸셜포스트",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE90LUhEWi0zTGE0WEdTdWtSRWdDaDdRVVlxUmFTQWprVFI3X3ZuWGxYSGVuV2pVdEgtZDJwSWZWM1E0RDVVcU53TWhlNUZ5SzVad0dEQnZFekNoZVZVUnRoVkZfZ0hTNWZpc3dYRXRIMUpGNV9L?oc=5",
+   "src": "파이낸셜포스트",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-06 07:00",
    "s": "001440.KS",
    "nm": "대한전선",
@@ -2148,20 +2164,6 @@
    "ma": true,
    "warn": false,
    "big": false
-  },
-  {
-   "d": "2026-12-06 08:47",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 美 데이터센터 냉각기업 모덱서스 인수 임박…역대 최대 M&A 되나 - 더퍼블릭",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBtX0NvblllOE50VVh0OTNHUW9JOHZDRHNNZUZ6U1dnSWQxSTBfMGlrMDNlTlRjTklxNEktdlZmbEFpaElSeFNPbUxmU1VTUEd0T2UweExPZk16SWg2RFppMWRibHBjQWRGSTJJ0gFvQVVfeXFMT213T004XzVvZXRjVmJhbkZ2dFJOMkRNSDg5X0pZcGY0QzJlZjh6V1ZFWFpRRXBpQUh4aFVyRXRHdXBrVnJRZ1QyU090N2xNYlVPMjV1amstZjlaYlhnTkxPSjY0NHE1Vmh2enVnZTE0?oc=5",
-   "src": "더퍼블릭",
-   "ma": true,
-   "warn": false,
-   "big": true
   },
   {
    "d": "2026-12-06 08:49",
@@ -4222,6 +4224,20 @@
    "big": true
   },
   {
+   "d": "2026-12-08 14:24",
+   "s": "MRVL",
+   "nm": "마벨 MRVL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Astera Labs Dropped 15% in a Week After Marvell’s UALink Warning. BMO Still Sees $375",
+   "u": "https://www.tikr.com/blog/astera-labs-dropped-15-in-a-week-after-marvells-ualink-warning-bmo-still-sees-375?ref=yahoofinance&tlnk=yf-261208-3jpcw4r9&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
    "d": "2026-12-08 15:24",
    "s": "267250.KS",
    "nm": "HD현대",
@@ -4418,6 +4434,20 @@
    "big": false
   },
   {
+   "d": "2026-12-08 18:30",
+   "s": "MGNI",
+   "nm": "매그나이트 MGNI",
+   "f": "j-mgni-ec8aa4ed8a",
+   "fk": "CTV광고",
+   "b": "광고 판매",
+   "t": "Magnite to Acquire Yospace, Adding Leading Dynamic Ad Insertion Technology to Its Full Stack CTV Platform",
+   "u": "https://finance.yahoo.com/media-advertising/articles/magnite-acquire-yospace-adding-leading-093000583.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 20:24",
    "s": "MU",
    "nm": "마이크론 MU",
@@ -4426,6 +4456,34 @@
    "b": "메모리",
    "t": "Micron Stock Plunged After Bernstein Downgrade. But AI Memory Demand Could Change the Outlook, AI Expert Says.",
    "u": "https://www.ibtimes.com/micron-shares-fall-bernstein-ai-memory-boom-3810612?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 21:44",
+   "s": "MGNI",
+   "nm": "매그나이트 MGNI",
+   "f": "j-mgni-ec8aa4ed8a",
+   "fk": "CTV광고",
+   "b": "광고 판매",
+   "t": "Magnite To Acquire Yospace, Expanding Its Connected TV Advertising Technology Capabilities",
+   "u": "https://stocktwits.com/news-articles/markets/equity/magnite-to-acquire-yospace-expanding-its-connected-tv-advertising-technology-capabilities/cN508lmR9HB?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 22:05",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Semiconductor Stocks Have Bottomed Out, and This Is the 1 to Buy Heading Into 2027, According to Select Wall Street Analysts (Hint: Not Nvidia)",
+   "u": "https://www.fool.com/investing/2026/12/08/semiconductor-stocks-have-bottomed-and-this-is-the-1-to-buy-according-to-wall-street-analysts/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
