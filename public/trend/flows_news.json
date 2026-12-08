@@ -1,7 +1,7 @@
 {
- "t": "2026-12-08T18:27:28+09:00",
- "n": 307,
- "new": 10,
+ "t": "2026-12-08T20:27:31+09:00",
+ "n": 309,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -4152,6 +4152,20 @@
    "big": false
   },
   {
+   "d": "2026-12-08 11:55",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "대한항공, 아시아나 합병 앞두고 9일까지 공동운항편 예약 정보 이관 - 토요경제",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1fMktVRWNlRTdQcW4wTzNGQnVzcTdKSzhVVlJoRkZGcERXMlprUVVVRU5NZzI4QU9KT3AtdTViOHk5YWRQYk9jM3o3bHJpR0lPMC00c1YyQUdyd0tsTnl6ZWZjNS1zeC1XbVZyX2RpNNIBb0FVX3lxTE1fMktVRWNlRTdQcW4wTzNGQnVzcTdKSzhVVlJoRkZGcERXMlprUVVVRU5NZzI4QU9KT3AtdTViOHk5YWRQYk9jM3o3bHJpR0lPMC00c1YyQUdyd0tsTnl6ZWZjNS1zeC1XbVZyX2RpNA?oc=5",
+   "src": "토요경제",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 12:00",
    "s": "003550.KS",
    "nm": "LG",
@@ -4334,18 +4348,32 @@
    "big": false
   },
   {
-   "d": "2026-12-08 16:49",
+   "d": "2026-12-08 16:44",
    "s": "267250.KS",
    "nm": "HD현대",
    "f": "valueup",
    "fk": "지배구조",
    "b": "저PBR지주",
    "t": "HD현대오일뱅크, 롯데케미칼 합병법인에 5000억 채무보증 - 한스경제",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE14ZzlNLVhuWWk4Vm9SMkpOQXh2aFJydF9ZSkI1V2xHYkl5WUU0Nkl2U0xtUzI5dkFxS09pS3hiek53YWk5OXJKM3RHUWF5OXBYYnRDTFlqYnRDYVdkNGVKZDJvTWZhelN3QmFkUkdBWdIBb0FVX3lxTE14ZzlNLVhuWWk4Vm9SMkpOQXh2aFJydF9ZSkI1V2xHYkl5WUU0Nkl2U0xtUzI5dkFxS09pS3hiek53YWk5OXJKM3RHUWF5OXBYYnRDTFlqYnRDYVdkNGVKZDJvTWZhelN3QmFkUkdBWQ?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE10SE5lX2lyX0pTaTE4blNGV2RHU2FOLXJBOXpzczA5aHJlV05mSnBYTGJHUVBMZ0tsSjVBQlhoWm5qZzJCX3p0LUI3VE5vRHhhZm8yXzNkdFhJNVB3RlpxbXlnZmUwcXZGWUZhb9IBb0FVX3lxTE14ZzlNLVhuWWk4Vm9SMkpOQXh2aFJydF9ZSkI1V2xHYkl5WUU0Nkl2U0xtUzI5dkFxS09pS3hiek53YWk5OXJKM3RHUWF5OXBYYnRDTFlqYnRDYVdkNGVKZDJvTWZhelN3QmFkUkdBWQ?oc=5",
    "src": "한스경제",
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-08 16:49",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "SK하이닉스 中 충칭공장 매각 계획 없다 - SBS Biz",
+   "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5DODd3NWI3b3Q5Wi1WVDczYy1jSkRIRVgtWkFJUzRUUkRjbklzTFdlbjU2UEdmME5HS2JrOGd2bUxQYUlZQ2dsMjdPY2FpTkVESDg40gFYQVVfeXFMUEstR0k2bnFNTXdWdWNoa0dveEV0LUpEdmEyYnNfdnpBSkxESUs0YS1EVDJXU0x6LWxGVGRjRDVCVWd2clR6Z1M0aURMczRYaThPY2J5U0d1aA?oc=5",
+   "src": "SBS Biz",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-08 16:53",
@@ -4357,20 +4385,6 @@
    "t": "SK하이닉스 \"中충칭공장 지분 매각 계획 없어\" | - 연합인포맥스",
    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5BaG15TzVqaDdITzd1UEU4Rnh1WXZTQ0o5blZsNy1QQi1qRkNkdl9vQXBPbDI5NWhxTEdFQy1hYnpVRUNESEl3U1lVTGY0bUZQYzB3bW15UzBtY3dfVWdnQW1wUGYtWTFTaFRINXkxVXdid2FS?oc=5",
    "src": "연합인포맥스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 16:55",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "SK하이닉스 \"中 충칭공장 지분 매각 계획 없어\" - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5GZ09NM3pndll6anJMR3NVSTdjenY4T3RfZ1pCQmtDV0NPek5ldVMtQ1NGcVljcmJXblZwMGRkQzc4dlhhbHA1TFVnX1hYaDBWRWVPMA?oc=5",
-   "src": "이투데이",
    "ma": true,
    "warn": false,
    "big": false
@@ -4400,6 +4414,20 @@
    "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9rTXRvcFlMWnZYTGduUi1PNlJBTkRhUVZqd0g5cmhJT2xXQWY4czd6SFJTd1dMU2I1ck11S2NyX2JxdUg2YjhYamt2dXhkOGRkRG4xUmhEdVFwWUh1?oc=5",
    "src": "뉴스핌",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 20:24",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "Micron Stock Plunged After Bernstein Downgrade. But AI Memory Demand Could Change the Outlook, AI Expert Says.",
+   "u": "https://www.ibtimes.com/micron-shares-fall-bernstein-ai-memory-boom-3810612?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
    "warn": false,
    "big": false
   }

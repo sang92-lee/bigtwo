@@ -10693,5 +10693,165 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-08",
+  "id": "j-mgni-ec8aa4ed8a",
+  "k": "CTV광고",
+  "new": true,
+  "q": "스트리밍 TV 광고 판매 플랫폼(매그나이트 등)에 돈이 몰리는 진짜 이유는 무엇이고, 정치 광고 일회성일 뿐인가?",
+  "reason": "지도에 없는 후보 · Claude 판단가 2026-12-08에 한 이야기",
+  "flowing": "mixed",
+  "flow_note": "매그나이트 주가 힘 97·12/7 1년 최고가(1년 약 +97%), 퍼브매틱 98, 광고 그룹 86점이에요. 통신·미디어 ETF는 석 달 -1.1%·200일선 아래라 업종 전체가 아니라 몇 곳에만 몰려요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "TV 광고 돈이 일반 방송에서 스트리밍으로 옮겨 가요",
+    "for": [
+     "매그나이트 3분기 스트리밍 순수익 +39%, 비중 45%→53% (회사 발표·2026-11-04)",
+     "퍼브매틱 미국 스트리밍 매출 +40%(2분기 +25%), 전체 매출 +17% 3분기 연속 빨라짐 (회사 발표·2026-11-09)",
+     "로쿠 3분기 플랫폼 매출 +23%, 광고 7.27억 달러 (SEC 8-K·2026-11-03)",
+     "IAB가 2026년 미국 스트리밍 광고 성장 전망을 +13.8%→+15.6%로 올림 (eMarketer·2026)"
+    ],
+    "against": [
+     "트레이드데스크 3분기 매출 -0.5%, 상장 뒤 첫 감소. 광고 사는 쪽은 약해요 (ppc.land·2026-11)",
+     "이마케터는 스트리밍 광고 성장이 2029년 약 11%까지 식는다고 봐요"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "중간선거 정치 광고가 만든 일회성 급증이에요",
+    "for": [
+     "매그나이트 3분기 정치 광고 약 1,200만 달러(순수익의 6%), 올해 4천만 달러 넘을 전망 (회사 발표·2026-11-04)",
+     "퍼브매틱 4분기 전망 +15%로 3분기 +17%보다 조금 느려짐 (2026-11-09)"
+    ],
+    "against": [
+     "정치 광고가 6%뿐인데 스트리밍 순수익은 +39%라 정치만으로는 설명이 안 돼요",
+     "정치 광고가 거의 없는 로쿠 광고도 9분기 연속 두 자릿수 성장 (2026-11-03)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "구글 광고기술 판결로 독립 광고 판매 회사에 기회가 생겨요",
+    "for": [
+     "법원이 구글에 경쟁 광고 서버에도 같은 조건으로 입찰을 열고 데이터를 넘기라고 명령 (TechCrunch·2026-09-02)"
+    ],
+    "against": [
+     "구글 광고 거래소는 팔지 않게 됐고 행동 명령뿐이라 효과가 약해요",
+     "효과가 숫자로 나타난 건 아직 확인 못 함"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "매그나이트·퍼브매틱·로쿠, 서로 다른 세 회사의 스트리밍 광고 숫자가 같이 빨라졌고 업계 전망도 올라갔어요. 정치 광고 몫은 6% 안팎이라 주된 이유는 스트리밍 이동이에요. 다만 광고를 사는 트레이드데스크는 매출이 줄어서 파는 쪽(매그나이트 등)에만 몰리는 흐름이에요.",
+  "why": "TV 광고 돈이 일반 방송에서 스트리밍으로 옮겨 가요. 2026년 3분기 매그나이트 스트리밍 순수익 +39%, 퍼브매틱 미국 스트리밍 매출 +40%, 로쿠 플랫폼 매출 +23%로 세 회사가 같이 빨라졌어요. 업계 단체 IAB도 올해 스트리밍 광고 전망을 +15.6%로 올렸어요. 중간선거 정치 광고가 일부 끼어 있어요.",
+  "wrong": "정치 광고가 빠지는 2027년 1분기에 매그나이트 스트리밍 순수익 증가율이 10%대 초반 아래로 떨어지거나, 퍼브매틱 스트리밍 증가율이 다시 10%대로 돌아오면 일회성이었다는 뜻이에요.",
+  "next": "2027년 2월 말 매그나이트 4분기 실적: 정치 광고 4천만 달러 넘었는지, 2027년 스트리밍 전망. 퍼브매틱 4분기 매출이 전망 9,100만~9,300만 달러에 드는지.",
+  "chain": [
+   {
+    "n": "광고 판매",
+    "sub": "SSP",
+    "note": "넷플릭스·디즈니·로쿠 같은 스트리밍 회사의 광고 자리를 여러 구매자에게 파는 길목이에요. 독점 계약이 쌓인 곳이 돈을 벌어요.",
+    "cos": [
+     "매그나이트 MGNI",
+     "퍼브매틱 PUBM"
+    ],
+    "why": [
+     {
+      "nm": "매그나이트 MGNI",
+      "why": "스트리밍 순수익 +39%, 비중 53%, 이익 2억50만 달러→ 조정 이익 +46%. 1년 약 +97%(석 달 숫자는 확인 못 함)"
+     },
+     {
+      "nm": "퍼브매틱 PUBM",
+      "why": "미국 스트리밍 매출 +40%, 전체 매출 +17%로 3분기 연속 빨라짐. 주가 힘 98"
+     }
+    ]
+   },
+   {
+    "n": "광고 자리",
+    "sub": "스트리밍",
+    "note": "시청자를 가진 스트리밍 회사가 광고 자리 주인이에요. 방송 광고가 줄어든 만큼 이쪽 광고 매출이 늘어요.",
+    "cos": [],
+    "why": []
+   }
+  ],
+  "chk": [
+   "'스트리밍 광고 수익 +39%' 맞음: 매그나이트 3분기 스트리밍 순수익 +39% (2026-11-04)",
+   "'정치 광고 빼도 약 +27%' 확인 못 함: 3분기 정치 광고가 약 1,200만 달러(전체 순수익의 6%)라는 것만 확인"
+  ],
+  "src": [
+   {
+    "t": "Magnite Reports Third Quarter 2026 Results",
+    "u": "https://www.morningstar.com/news/globe-newswire/9870532/magnite-reports-third-quarter-2026-results",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Magnite net income gains 70% to $34m as political ads near 3x forecast",
+    "u": "https://ppc.land/magnite-net-income-gains-70-to-34m-as-political-ads-near-3x-forecast/",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "PubMatic Announces Record Third Quarter 2026 Financial Results",
+    "u": "https://finviz.com/news/419491/pubmatic-announces-record-third-quarter-2026-financial-results-delivered-revenue-and-adjusted-ebitda-well-ahead-of-guidance",
+    "d": "2026-11-09"
+   },
+   {
+    "t": "Roku Form 8-K Q3 FY2026",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001428439/000162828026068877/a04fy2026q3exhibit991.htm",
+    "d": "2026-11-03"
+   },
+   {
+    "t": "The Trade Desk Reports Third Quarter 2026 Financial Results",
+    "u": "https://investors.thetradedesk.com/news-and-events/news/news-details/2026/The-Trade-Desk-Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+    "d": "2026-11"
+   },
+   {
+    "t": "IAB raises ad spending forecast for 2026, but marketers should brace for 2027 slowdown",
+    "u": "https://www.emarketer.com/content/iab-raises-ad-spending-forecast-2026-marketers-should-brace-2027-slowdown",
+    "d": "2026"
+   },
+   {
+    "t": "Google spared from ad business breakup but judge orders changes",
+    "u": "https://techcrunch.com/2026/09/02/google-spared-from-ad-business-breakup-but-judge-orders-changes-to-how-it-operates/",
+    "d": "2026-09-02"
+   },
+   {
+    "t": "Magnite stock hits 52-week high at 29.91 USD",
+    "u": "https://www.investing.com/news/company-news/magnite-stock-hits-52week-high-at-2991-usd-93CH-5071249",
+    "d": "2026-12-07"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-11-03",
+    "t": "폭스가 로쿠 인수를 추진 중이에요. 금액은 220억 달러라는 보도와 250억 달러라는 보도가 엇갈리고, 2027년 상반기에 마무리될 예정이라 로쿠는 실적 전망을 내지 않았어요.",
+    "s": "Advanced Television",
+    "u": "https://www.advanced-television.com/2026/11/03/roku-q3-revenue-up-24-ahead-of-fox-deal"
+   },
+   {
+    "b": "",
+    "d": "2026-09-02",
+    "t": "법원은 구글 광고 거래소 매각을 명령하지 않았어요. 대신 경쟁 광고 서버에도 구글과 같은 조건으로 입찰을 열어 주라고 했어요. 법무부가 항소할지는 확인 못 함이에요.",
+    "s": "TechCrunch",
+    "u": "https://techcrunch.com/2026/09/02/google-spared-from-ad-business-breakup-but-judge-orders-changes-to-how-it-operates/"
+   },
+   {
+    "b": "",
+    "d": "2026-11-09",
+    "t": "광고를 사는 쪽 트레이드데스크는 3분기 매출 7.36억 달러로 0.5% 줄었어요. 상장 뒤 처음 줄어든 거라, 같은 물길 안에서도 사는 쪽과 파는 쪽의 결과가 갈려요.",
+    "s": "ppc.land",
+    "u": "https://ppc.land/trade-desk-revenue-drops-0-5-its-first-decline-since-its-2016-ipo/"
+   }
+  ],
+  "applied": true
  }
 ]
