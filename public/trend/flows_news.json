@@ -1,7 +1,7 @@
 {
- "t": "2026-12-08T14:27:29+09:00",
- "n": 289,
- "new": 2,
+ "t": "2026-12-08T16:27:26+09:00",
+ "n": 297,
+ "new": 8,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -3774,6 +3774,20 @@
    "big": false
   },
   {
+   "d": "2026-12-08 07:05",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[투데이온] LG전자 인도법인, 글로벌 완성차 TCU 수주…B2B 비중 11%→15% 노린다 - https://www.the-today.com/",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9pS1drQlRlYVlpTDg5eTdkbXdQQTJPVjBWby03YmFoVm1Ed0RzU19yeWowcFFxa3d5ZmpMdkxodkZjYklKWkFNWGs0UExVVGl4S2kyTHdUUEN6Z1lPSzdmRk5JcTZVUG1kbWJF?oc=5",
+   "src": "",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 07:10",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -3814,6 +3828,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-08 08:00",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "[흔들리는 내부통제_호반 오너십 검증]③대한항공 인수 선봉 '1조실탄' 토대는 공공택지 2조6203억 - 알파경제",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5oZnVoQ09EajlWYmZJSEM3VFJMQzZQMHhJX1Y5d2tmN25ydHBxeTc1UlZZUTFBVS1HYUt2b096dGhyR2k2YlFuSkM1YjBUbHVEWlR1ZTBoY1ZBd0xOMlZTQU9xQ3hUWkxBQlhkMUV3?oc=5",
+   "src": "알파경제",
+   "ma": true,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-08 08:03",
@@ -3998,6 +4026,20 @@
    "big": false
   },
   {
+   "d": "2026-12-08 10:15",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "코오롱글로벌, 삼성전자 평택 P5 전력구공사 1110억원 수주 - 토요경제",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5Ib2Q3R0F4YkVVU0FYd0YtTExma2NIdklBdmdXNVdONTkzSHFiT1JWWDVYeVBWU3JXVGMzTzJ3dEVjUTNfSGhzTVo0bzNTTnVjVVRaX2xDN0ZUbjh0Zl9XUtIBb0FVX3lxTE42MmlieXoxMVljcE9LQWczNkxkZ1V5V3ZiS25XSTRza1NoWW1oLWN0LWdwQThNVXkyUlpnQTBacGJ0NGJId3N1SlBxOVFmZlBWcHNrZ0VtZjJacWRGUG42bHRTNk9aWmFpT3g5NGNEWQ?oc=5",
+   "src": "토요경제",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-08 10:18",
    "s": "001440.KS",
    "nm": "대한전선",
@@ -4150,6 +4192,76 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-08 15:30",
+   "s": "192820.KS",
+   "nm": "코스맥스",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "코스맥스, 인도 사무소 법인 전환…현지 화장품 수주 본격화 - 뉴스1",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB5Z1IzUHdpNlBGZ3Awam1VS3lNMXAwY2trcGF0NE1wbjNUeVdKX3p1cy1NdGhRVVprNGx5VUpYNV81SFp6alZYang1VHo3MklrQ3BKTmtYRkR0QVRKZndN?oc=5",
+   "src": "뉴스1",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 15:43",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "멜콘, SK하이닉스와 61억 원 공급계약…최근 매출액 대비 14.62% - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wYk52N3ZEX2hzbS1oSEc0SXVRUHNVVFpSSU02YmZDOE9yU2xVbjI4RlgybWo4cExKOGtFUmgzYU83cmdDSHNTMG11ZExhQ0dCQjE2RGpybzc4cDRyQnlZOHRzWEYwY3hzNmJHUw?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 16:00",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG전자, 인도 전장 사업 본격화…글로벌 완성차 TCU 수주 - 전자신문",
+   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1CM1h5R3JmNjBmangxS1pmd0VOZzAtY3hqWkdiUHRqcEJRaDRXRk5EOTNJb0RmckVEcU5NTkxReXBnaTJaR242SXFWN0ZlQQ?oc=5",
+   "src": "전자신문",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 16:09",
+   "s": "041510.KQ",
+   "nm": "에스엠",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "음악·공연",
+   "t": "디에스엠, 수성자산운용 보유비율 7.44%로…사모 전환사채 인수 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84ckZ6T0ZFQWtMV2hiY3o3MHlXemc0Ul9kRWFidVZPOGhIYUxOTi1pM3BrYTA4aXhLMk00aDZZcnRDZ3kyRDhzZjc4QmpyZktRQ1VudTRzU0U0Z2xsbWdNSXUweXhwc0ZzV0dEZg?oc=5",
+   "src": "파이낸스투데이",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 16:13",
+   "s": "041510.KQ",
+   "nm": "에스엠",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "음악·공연",
+   "t": "수성자산운용, 디에스엠 전환사채 인수로 보유비율 7.44%로 확대 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9TNC1NcEd6VERQanNWc3laM09DbDNEVTJBREtNVy1FdHVrc0o3MUpoX1UxTHlMUFdvRC1KSlRPdVdFTHo0enNGVkpFLVd3SHlJZ01TT1A3aUdtWkRMTlFRU0k5ZzhUdXVHcDZxS3VWNmpLc0k?oc=5",
+   "src": "데이터투자",
+   "ma": true,
+   "warn": false,
+   "big": false
   }
  ]
 }
