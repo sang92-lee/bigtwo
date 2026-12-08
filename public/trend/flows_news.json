@@ -1,7 +1,7 @@
 {
- "t": "2026-12-08T22:27:39+09:00",
- "n": 313,
- "new": 5,
+ "t": "2026-12-09T00:27:29+09:00",
+ "n": 319,
+ "new": 7,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -4098,6 +4098,20 @@
    "big": true
   },
   {
+   "d": "2026-12-08 11:10",
+   "s": "010120.KS",
+   "nm": "LS ELECTRIC",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "LS일렉트릭, 콜옵션에 592억 원…LB PE 잔여 지분 37.23% - 한국M&A경제신문",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBSVGNpMk5tZE1HTjRlZkxnaER2aVRDVmZYdEhVVlBkdThudDVHNVAwZVBNc2FlVXZxRTRnbV8zaUVibHhBdW9MeEQxRXFSV3RVUVdwbWpNNER4SnZoUjBJZ3Bxa2RjSC14Vmc?oc=5",
+   "src": "한국M&A경제신문",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-08 11:18",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -4378,6 +4392,20 @@
    "big": true
   },
   {
+   "d": "2026-12-08 16:48",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "SK하이닉스, 中 충칭공장 지분 매각 계획 없어 - 공시 - TradingView",
+   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE40VFpGUmpfa1IxWGdvZVE1MFRhSk5oYUc1M2J6c3luWWRDLXhuVDQ5d0tpT2ZSNHF4RzU1ejA4Rk95WC1QNUpCN25zU0YwRFpjeDVLY1N6eVR1UnRZeU4tUFpBQ1NUNU1ZWDlJejhCU1FQT2lqZWdxbQ?oc=5",
+   "src": "TradingView",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 16:49",
    "s": "000660.KS",
    "nm": "SK하이닉스",
@@ -4387,20 +4415,6 @@
    "t": "SK하이닉스 中 충칭공장 매각 계획 없다 - SBS Biz",
    "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5DODd3NWI3b3Q5Wi1WVDczYy1jSkRIRVgtWkFJUzRUUkRjbklzTFdlbjU2UEdmME5HS2JrOGd2bUxQYUlZQ2dsMjdPY2FpTkVESDg40gFYQVVfeXFMUEstR0k2bnFNTXdWdWNoa0dveEV0LUpEdmEyYnNfdnpBSkxESUs0YS1EVDJXU0x6LWxGVGRjRDVCVWd2clR6Z1M0aURMczRYaThPY2J5U0d1aA?oc=5",
    "src": "SBS Biz",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 16:53",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "SK하이닉스 \"中충칭공장 지분 매각 계획 없어\" | - 연합인포맥스",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5BaG15TzVqaDdITzd1UEU4Rnh1WXZTQ0o5blZsNy1QQi1qRkNkdl9vQXBPbDI5NWhxTEdFQy1hYnpVRUNESEl3U1lVTGY0bUZQYzB3bW15UzBtY3dfVWdnQW1wUGYtWTFTaFRINXkxVXdid2FS?oc=5",
-   "src": "연합인포맥스",
    "ma": true,
    "warn": false,
    "big": false
@@ -4486,6 +4500,76 @@
    "u": "https://www.fool.com/investing/2026/12/08/semiconductor-stocks-have-bottomed-and-this-is-the-1-to-buy-according-to-wall-street-analysts/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 00:03",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Cathie Wood makes a $7.8 million bet on SpaceX despite Tesla merger collapse",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-makes-7-8-150331123.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 00:04",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "‘Micron Just Needs to Buy Back the Whole Company,’ Says Gerber Kawasaki’s Ross Gerber. The Stock Has Soared 140% This Year. Here’s What It Means for a 65-Year-O",
+   "u": "https://247wallst.com/investing/2026/12/08/micron-just-needs-to-buy-back-the-whole-company-says-gerber-kawasakis-ross-gerber-the-stock-has-soared-140-this-year-heres-what-it-means-for-a-65-year-old-with-250000-in-micron/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 00:05",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자 모덱서스 인수 막바지…칠러 성장에 마진은 하락 - 자본시장뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE54T0huUmVFbUpuM1dOY19jVUZLZktHTG9sOGdQWWtBWTNQdEFDLU1XNG9nZ2lmUXlPR0RHak5XZjRZWVROZ081UHJDdmwzM0diZEQtTzBZVzd5WTdzQnV6YmZWTWRoaVE?oc=5",
+   "src": "자본시장뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 00:06",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Why Tesla's valuation may have been too hard to price for a SpaceX merger",
+   "u": "https://finance.yahoo.com/video/why-teslas-valuation-may-have-been-too-hard-to-price-for-a-spacex-merger-150640710.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 00:19",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "Musk Makes Merger Jokes. Space Force Taps SpaceX, Rocket Lab For Mission. ARK Buys SPCX Stock.",
+   "u": "https://finance.yahoo.com/m/484f3a21-4631-32a3-9a8b-23dcd9df5df3/musk-makes-merger-jokes..html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
    "warn": false,
    "big": false
   }
