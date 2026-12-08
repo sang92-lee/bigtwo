@@ -1539,7 +1539,7 @@ function applyTrade(s,kind,qty,px,d,note,stop){
   if(kind==='매수'){const q0=h.qty||0,nq=q0+qty;h.cost=+((h.cost*q0+px*qty)/nq).toFixed(2);h.qty=nq}
   else h.qty=Math.max(0,(h.qty||0)-qty);
   h.trades.push([d||today(),kind,qty,px,note||'']);
-  {const b=loadBal();if(b.cash!=null||kind==='매도'){b.cash=Math.round((b.cash||0)+(kind==='매도'?1:-1)*qty*px*(isKR(s)?1:fxNow()));saveBal(b)}}
+  {const b=loadBal();if(b.cash!=null||kind==='매도'){b.cash=Math.max(0,Math.round((b.cash||0)+(kind==='매도'?1:-1)*qty*px*(isKR(s)?1:fxNow())));saveBal(b)}}   // 현금은 0 아래로 안 감(기록 고치기와 같은 규칙): 모자란 만큼은 밖에서 넣은 돈이라 겨루기 '나' 출발 값에 더해짐
   if(h.qty>0){saveMine(M);return}
   const B=h.trades.filter(t=>t[1]==='매수'),S=h.trades.filter(t=>t[1]==='매도'),bA=B.reduce((a,t)=>a+t[2]*t[3],0),sA=S.reduce((a,t)=>a+t[2]*t[3],0);
   const C=loadClosed();C.unshift({s,trades:h.trades,log:h.log||[],start:B[0]?.[0]||h.date,end:d||today(),pnl:+(sA-bA).toFixed(2),ret:bA?sA/bA-1:0,lastStop:h.stop});
@@ -1566,9 +1566,10 @@ function fix1205b(){const F='tt-fix1205b';try{if(localStorage.getItem(F))return;
     const b=loadBal();b.cash=0;saveBal(b)}
   localStorage.setItem(F,'1')}catch(e){}}
 // 12/09 해기 "돈이 또 늘어났어"(한 번만): 12/08 뒤에 '＋ 종목 추가'로 넣어 '처음 넣은 보유' 한 줄뿐인 종목은 그날 산 것으로 → 산 돈만큼 현금에서 뺌.
-// 먼저 '고치기'로 바꿨으면(메모가 비었으면) 건드리지 않음. 환율은 어림값 말고 지금 값을 먼저 받아서 셈. 현금이 모자라면 0 아래로 내려감(매매 기록으로 살 때와 같음)
-async function fix1209(){const F='tt-fix1209';try{if(localStorage.getItem(F))return;const M=loadMine(),L=M.filter(h=>h.trades&&h.trades.length===1&&h.trades[0][4]==='처음 넣은 보유'&&h.trades[0][0]>='2026-12-08');
-  if(L.length){if(!FXV)try{FXV=(await quote('KRW=X')).price}catch(e){}const b=loadBal();for(const h of L){const t0=h.trades[0];t0[4]='';b.cash=Math.round((b.cash||0)+tradeCash(h.s,t0))}saveBal(b);saveMine(M)}
+// 먼저 '고치기'로 바꿨으면(메모가 비었으면) 건드리지 않음. 환율은 어림값 말고 지금 값을 먼저 받아서 셈. 현금은 0 아래로 안 감
+async function fix1209(){const F='tt-fix1209';try{{const b=loadBal();if(b.cash<0){b.cash=0;saveBal(b)}}   // 먼저 나간 판이 현금을 0 아래로 내렸으면 0으로(이건 매번 봄)
+  if(localStorage.getItem(F))return;const M=loadMine(),L=M.filter(h=>h.trades&&h.trades.length===1&&h.trades[0][4]==='처음 넣은 보유'&&h.trades[0][0]>='2026-12-08');
+  if(L.length){if(!FXV)try{FXV=(await quote('KRW=X')).price}catch(e){}const b=loadBal();for(const h of L){const t0=h.trades[0];t0[4]='';b.cash=Math.max(0,Math.round((b.cash||0)+tradeCash(h.s,t0)))}saveBal(b);saveMine(M)}
   localStorage.setItem(F,'1')}catch(e){}}
 function rebuild(h){let q=0,c=0;for(const[,k,n,px]of h.trades){if(k==='매수'){c=(c*q+px*n)/(q+n);q+=n}else q=Math.max(0,q-n)}h.qty=q;if(q)h.cost=+c.toFixed(2)}
 // 매매 한 줄이 현금에 준 영향(원): 판 건 +, 산 건 −. '처음 넣은 보유'는 원래 있던 것이라 현금과 상관없음 (applyTrade와 같은 규칙)
