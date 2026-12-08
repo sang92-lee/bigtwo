@@ -1,7 +1,7 @@
 {
- "t": "2026-12-09T01:59:31+09:00",
- "n": 327,
- "new": 8,
+ "t": "2026-12-09T02:27:29+09:00",
+ "n": 328,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -4350,6 +4350,34 @@
    "big": false
   },
   {
+   "d": "2026-12-08 16:39",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "대한항공 인수 선봉 '1조실탄' 토대는 공공택지 2조6203억 : 알파경제TV - 알파경제",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZdlNhUHNXZDF0ZU5nM1lSMHlzRXpiOThhWGNNR0pqRTlJbkNTUXA0M1laNk91T3RBU3ZrZk1lNVV1WEJWQlJzcWdDTm9wVU5nZk9RVUdzbFhuejQ3R0V0TXZReEh4alktWUREaHZR?oc=5",
+   "src": "알파경제",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-08 16:42",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "SK하이닉스, 충칭법인 지분 매각 계획 없어…패키지 사업 경쟁력 강화 방안 검토 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9tTUNDZTRKdk40NE16Y1lVOFlSVTd2eWdDbEFScENNb2Ywck1vOXZ6N0RIZkdNMVVfaHpHZFNCU1p2WnJ5bENzaEVRb2xiTlBtTDB6Y1J1V3huanI3YmFZR1VtaW1CSGluYVlnRQ?oc=5",
+   "src": "파이낸스투데이",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 16:43",
    "s": "278470.KS",
    "nm": "에이피알",
@@ -4415,20 +4443,6 @@
    "t": "SK하이닉스, 中 충칭공장 지분 매각 계획 없어 - 공시 - TradingView",
    "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE40VFpGUmpfa1IxWGdvZVE1MFRhSk5oYUc1M2J6c3luWWRDLXhuVDQ5d0tpT2ZSNHF4RzU1ejA4Rk95WC1QNUpCN25zU0YwRFpjeDVLY1N6eVR1UnRZeU4tUFpBQ1NUNU1ZWDlJejhCU1FQT2lqZWdxbQ?oc=5",
    "src": "TradingView",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 16:49",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "SK하이닉스 中 충칭공장 매각 계획 없다 - SBS Biz",
-   "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5DODd3NWI3b3Q5Wi1WVDczYy1jSkRIRVgtWkFJUzRUUkRjbklzTFdlbjU2UEdmME5HS2JrOGd2bUxQYUlZQ2dsMjdPY2FpTkVESDg40gFYQVVfeXFMUEstR0k2bnFNTXdWdWNoa0dveEV0LUpEdmEyYnNfdnpBSkxESUs0YS1EVDJXU0x6LWxGVGRjRDVCVWd2clR6Z1M0aURMczRYaThPY2J5U0d1aA?oc=5",
-   "src": "SBS Biz",
    "ma": true,
    "warn": false,
    "big": false
