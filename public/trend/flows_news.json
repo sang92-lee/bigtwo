@@ -1,7 +1,7 @@
 {
- "t": "2026-12-09T16:27:25+09:00",
- "n": 316,
- "new": 10,
+ "t": "2026-12-09T18:27:32+09:00",
+ "n": 323,
+ "new": 8,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1620,7 +1620,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-05 07:16",
@@ -1847,7 +1847,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-06 07:00",
@@ -1974,7 +1974,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-06 10:25",
@@ -1989,7 +1989,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-06 10:30",
@@ -2102,7 +2102,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-06 17:09",
@@ -2117,7 +2117,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-06 17:32",
@@ -2146,7 +2146,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 12
   },
   {
    "d": "2026-12-06 22:32",
@@ -2259,7 +2259,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-07 07:58",
@@ -2274,7 +2274,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
+  },
+  {
+   "d": "2026-12-07 07:58",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 여의도 은하·삼익 수주…11년 만에 최대 수주액 경신 - 아시아경제",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kUlpIVU01cUtkX3RLMmZpQkpiWlhiaGxJcnExTjJkY1RDWnJTeEM5LUtScXlQdE1jQnU0QnpYbTR3cUpwSnpiakFSZkdLWkUwNlNSNVFRM1JNck1FV2VTeg?oc=5",
+   "src": "아시아경제",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-07 08:04",
@@ -2304,7 +2318,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 42
   },
   {
    "d": "2026-12-07 08:24",
@@ -2375,7 +2389,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 25
   },
   {
    "d": "2026-12-07 08:45",
@@ -2432,7 +2446,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-07 09:58",
@@ -2534,20 +2548,6 @@
    "big": false
   },
   {
-   "d": "2026-12-07 10:25",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 주말 새 1.6조 수주…‘9조 클럽’ 눈앞 - 중소기업신문",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kTFRFenZxWGpBaEhvUVJCMHE5RGt1bkUzVzJOQkdQa29ZeV91QTEwVWVWQWVJbElxVXJGTENxT2dsVDNmZThmeHJmdzNaakNWN2gzRE5URkE4cjBRaVBMUzR1OVNic0Ryc1UyXw?oc=5",
-   "src": "중소기업신문",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-07 11:36",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -2630,7 +2630,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-07 14:17",
@@ -2701,7 +2701,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 11
   },
   {
    "d": "2026-12-07 14:55",
@@ -2744,7 +2744,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-07 15:23",
@@ -2801,7 +2801,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-07 16:29",
@@ -3029,7 +3029,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 12
   },
   {
    "d": "2026-12-07 23:44",
@@ -3058,7 +3058,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-08 00:11",
@@ -3143,7 +3143,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 8
   },
   {
    "d": "2026-12-08 02:03",
@@ -3270,7 +3270,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-08 07:43",
@@ -3313,7 +3313,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-08 08:09",
@@ -3737,7 +3737,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-08 16:33",
@@ -3752,7 +3752,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 58
   },
   {
    "d": "2026-12-08 16:42",
@@ -3852,7 +3852,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-08 19:42",
@@ -3965,7 +3965,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-09 00:35",
@@ -4148,7 +4148,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 91
   },
   {
    "d": "2026-12-09 07:58",
@@ -4191,7 +4191,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 11
   },
   {
    "d": "2026-12-09 08:08",
@@ -4206,7 +4206,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 08:14",
@@ -4250,7 +4250,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 56
   },
   {
    "d": "2026-12-09 09:23",
@@ -4265,7 +4265,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 8
   },
   {
    "d": "2026-12-09 09:27",
@@ -4280,7 +4280,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 74
+   "more": 113
   },
   {
    "d": "2026-12-09 09:32",
@@ -4309,7 +4309,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 09:41",
@@ -4323,7 +4323,8 @@
    "src": "통신일보",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-09 09:42",
@@ -4408,7 +4409,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 11:12",
@@ -4493,7 +4494,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-09 14:01",
@@ -4534,6 +4535,20 @@
    "u": "https://stocktwits.com/news-articles/markets/equity/modexus-stock-rockets-after-samsung-s-14-5-b-buyout/cN5jlFxR9vW?.tsrc=rss",
    "src": "Yahoo",
    "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-09 14:26",
+   "s": "298040.KS",
+   "nm": "효성중공업",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "영업익 두 배·수주잔고 19조원…효성중공업 노사 갈등 커진 이유 - 메가경제",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE53ZHJ6ODk3Y1Y3RlJlQlVjREpKcVZ0ZzlhSEIyQXdwR2dwQnliSkFNOU5TS0RjR2lndDBPbEd0ZFloT0UzZVYwWDB6Rzl1bnZVNU8tUU5Da0doXzVaaEdtTzZxX3NRWVI4OXFZQ0ZiVHJWUdIBckFVX3lxTE53ZHJ6ODk3Y1Y3RlJlQlVjREpKcVZ0ZzlhSEIyQXdwR2dwQnliSkFNOU5TS0RjR2lndDBPbEd0ZFloT0UzZVYwWDB6Rzl1bnZVNU8tUU5Da0doXzVaaEdtTzZxX3NRWVI4OXFZQ0ZiVHJWUQ?oc=5",
+   "src": "메가경제",
+   "ma": false,
    "warn": false,
    "big": true
   },
@@ -4591,7 +4606,93 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
+  },
+  {
+   "d": "2026-12-09 16:27",
+   "s": "012450.KS",
+   "nm": "한화에어로스페이스",
+   "f": "space",
+   "fk": "우주",
+   "b": "",
+   "t": "한화에어로스페이스, 오스탈 미국 사업부 인수 추진…가격·방식·시점 미확정 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9wMFB0aTQyXzRQeHVidFUwQWFMWlh3bGRvQi1PbV9ua3lQWllTa3AzaldOZDYtS1hEdmljTG5nNlNTdHVZcDB2SVotNDZsQlQzVm5qZTVuOUU3eDVJckZKMHh3X1pSNEdLMkJr?oc=5",
+   "src": "파이낸스투데이",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-09 16:45",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "램프 매각 추진 현대모비스, 기관에 경영전략 설명한다 - 한스경제",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBMWW4xYnN5ZW5vNVJuT1ozWkM0RGtxLWRLMkczQ21IMUdyT00wZ3lrYlBzTDJzOEg3c0NXUHRLUjdhbGxjeUJmRmlnSXB6S1U3dlh5ZTVkTks1NkZIdUVMU3pJQ3FnY3lxVGhGVdIBb0FVX3lxTE0taG1YVUx1b0xtWEVNMWRnVlE5WXdYTXRnRkxBSi1VbjNJUmF0aDZmcFRtbVNER0wzZkI0NVNoMFFJMDNGdnU1Vy03dFUxRWpwM1RYZ212eFFnS2xXbVlQY2JVMUE1VlJRdmotQjZqYw?oc=5",
+   "src": "한스경제",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 17:13",
+   "s": "LYB",
+   "nm": "라이온델바젤 LYB",
+   "f": "war",
+   "fk": "에너지·해운",
+   "b": "화학",
+   "t": "LyondellBasell (LYB) Stock Gets Fair Value Trim As Analysts Split On Outlook",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/lyondellbasell-lyb-stock-gets-fair-081332832.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 17:13",
+   "s": "EAT",
+   "nm": "브링커 인터내셔널 EAT",
+   "f": "g-restaurants",
+   "fk": "캐주얼외식",
+   "b": "캐주얼다이닝",
+   "t": "How Investors Are Reacting To Brinker International Stock On Stronger Earnings Outlook",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-brinker-international-stock-081324106.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 17:16",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "항공기 수주잔고 1만8100대…‘대한항공·KAI’ 부품 사업 ‘순풍’ - 아시아투데이",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1HMkZlOE9WWTliaWlfUlBLN2hqM0dxc1FlNmNwdHNpR0N6T05RR1pmSU9XN2p1Vkd0RkdmRmtKeDFCNnFTVXd4d2xRc1BiUFktTWRjUExRNkdPajM0SDVMUGpJYTdyaTFVVXJLSk9n?oc=5",
+   "src": "아시아투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 17:24",
+   "s": "012450.KS",
+   "nm": "한화에어로스페이스",
+   "f": "space",
+   "fk": "우주",
+   "b": "",
+   "t": "한화에어로스페이스, 오스탈USA 인수 실사 마무리·협상 진행 - 데일리바이트",
+   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNR0d5Y0F5c1lkVFY0ZERVYkY1YUxDZTFRYTNBdEhucV9La25ERFZYYjg1NzZ0YmcxdHlHVWRhcmFmZlpmRU5fTzJkZXgxMk91TllfMHVVWVY0Q2x4OXJyZ1lvRjlGV3lmbkhxMXliY1htc0tQXzlQWFlDUXdOYzMtZl9wSDRZSE5sREFRUGI1Sll3aXAtOEE?oc=5",
+   "src": "데일리바이트",
+   "ma": true,
+   "warn": false,
+   "big": false
   }
  ]
 }
