@@ -1,7 +1,7 @@
 {
- "t": "2026-12-10T02:27:43+09:00",
- "n": 345,
- "new": 2,
+ "t": "2026-12-10T04:27:32+09:00",
+ "n": 350,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1847,7 +1847,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-06 07:00",
@@ -1974,7 +1974,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-06 10:25",
@@ -2146,7 +2146,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 36
   },
   {
    "d": "2026-12-06 22:32",
@@ -2259,7 +2259,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-07 07:58",
@@ -2274,7 +2274,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-07 07:58",
@@ -2289,7 +2289,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-07 08:04",
@@ -2319,7 +2319,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 107
+   "more": 120
   },
   {
    "d": "2026-12-07 08:19",
@@ -2334,7 +2334,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 20
   },
   {
    "d": "2026-12-07 08:24",
@@ -2405,7 +2405,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 60
+   "more": 67
   },
   {
    "d": "2026-12-07 08:45",
@@ -2631,7 +2631,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-07 14:17",
@@ -2702,7 +2702,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 29
   },
   {
    "d": "2026-12-07 14:55",
@@ -2803,7 +2803,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-07 16:29",
@@ -2889,7 +2889,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-07 17:07",
@@ -2946,7 +2946,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-07 18:56",
@@ -3033,7 +3033,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-07 23:44",
@@ -3147,7 +3147,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 23
   },
   {
    "d": "2026-12-08 02:03",
@@ -3274,7 +3274,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-08 07:43",
@@ -3317,7 +3317,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-08 08:09",
@@ -3756,7 +3756,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 159
+   "more": 179
   },
   {
    "d": "2026-12-08 16:42",
@@ -3856,7 +3856,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-08 19:42",
@@ -3969,7 +3969,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-09 00:35",
@@ -4124,7 +4124,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-09 06:35",
@@ -4141,6 +4141,20 @@
    "big": true
   },
   {
+   "d": "2026-12-09 07:04",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "여의도 삼익·은하 1258가구 재건축, GS건설 1조원대 수주 - 데일리 이코노미",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8tUUVPZmFTQlFJam5wc0VkazJWWDhhVS16MzdGOXM2ZTdGa3NDSzhSX3pzSVpvLTZ4ZTByUXRZVnZMcEE0Q0psREpOUnhia3VaSTI0dnFycm1fSXhsZjU4bzNTQzl1djRMU3Vv?oc=5",
+   "src": "데일리 이코노미",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-09 07:56",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -4153,7 +4167,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 249
+   "more": 278
   },
   {
    "d": "2026-12-09 07:58",
@@ -4196,7 +4210,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 29
   },
   {
    "d": "2026-12-09 08:08",
@@ -4211,7 +4225,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-09 08:14",
@@ -4255,7 +4269,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 171
+   "more": 195
   },
   {
    "d": "2026-12-09 09:23",
@@ -4270,7 +4284,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-09 09:27",
@@ -4285,7 +4299,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 297
+   "more": 332
   },
   {
    "d": "2026-12-09 09:32",
@@ -4300,7 +4314,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-09 09:37",
@@ -4315,7 +4329,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-09 09:41",
@@ -4330,7 +4344,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-09 09:42",
@@ -4415,7 +4429,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-09 11:12",
@@ -4528,7 +4542,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-09 14:01",
@@ -4641,7 +4655,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-09 16:27",
@@ -4656,7 +4670,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-09 16:45",
@@ -4825,7 +4839,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-09 21:49",
@@ -5007,6 +5021,62 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 02:13",
+   "s": "PANW",
+   "nm": "팔로알토 PANW",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "Is Palo Alto Networks (PANW) Overvalued After The NSA Quantum Warning And Guidance Lift?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-panw-overvalued-171310423.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 02:14",
+   "s": "BE",
+   "nm": "블룸에너지 BE",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "Bloom Energy (BE) Stock Could Be Reasonable Given Its Cash Flow Outlook",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-stock-could-reasonable-171403852.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 02:18",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "SpaceX Wins Its “36th Mission” Under the Space Force’s Lane 1 Contract. Rocket Lab Builds the Satellites; SpaceX Flies Them",
+   "u": "https://www.tikr.com/blog/spacex-wins-its-36th-mission-under-the-space-forces-lane-1-contract-rocket-lab-builds-the-satellites-spacex-flies-them?ref=yahoofinance&tlnk=yf-261209-7qq34c89&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 02:38",
+   "s": "ASML",
+   "nm": "에이에스엠엘 ASML",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "ASML Drops Sobering Warning for Semiconductor Investors",
+   "u": "https://finance.yahoo.com/technology/articles/asml-drops-sobering-warning-semiconductor-173844735.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
