@@ -126,7 +126,7 @@ export default {
         const out = json({s, i: '30m', gmt: res0.meta.gmtoffset || 0, cur: res0.meta.currency, bars});
         out.headers.set('Cache-Control', 'public, max-age=600'); ctx.waitUntil(c30.put(k30, out.clone())); return out;
       }
-      const cache = caches.default, key = new Request(`https://cache.local/chart/${s}`);
+      const cache = caches.default, key = new Request(`https://cache.local/chart2/${s}`);   // chart2: 2026-12-09 미국 빈 일봉 고친 뒤 옛 저장본(최대 2시간)을 안 쓰려고 이름을 바꿈
       let hit = await cache.match(key); if (hit) return hit;
       // 2026-12-03 빠르게: 전에는 야후(가격) → 나스닥(실적 발표일) → 나스닥(지난 발표일)을 차례로 기다려서 처음 여는 종목은 2~5.6초 걸렸음.
       //   ① 실적 발표일은 가격과 동시에 찾고, 한 번 찾은 날짜는 하루 동안 KV에 기억(earnOf) ② 환율·지수·한국 종목은 나스닥에 묻지 않음
