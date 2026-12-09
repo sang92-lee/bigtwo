@@ -79,6 +79,19 @@ for x in sorted(OLD + got, key=lambda x: x['d']):
     k = (x['s'], norm(x['t']))
     if k in seen: continue
     seen.add(k); allx.append(x)
+# 같은 종목·같은 사건을 여러 언론사가 쓴 건 하나로 (해기 2026-12-09 "중복 정리해": 331건 중 73건이 이랬음)
+# 첫 소식에서 3일 안, 제목 글자 두 개씩 묶음이 55% 넘게 겹치면 같은 사건. 남긴 소식의 more = 더 쓴 곳 수
+def _g(t): t = re.sub(r'[^0-9a-z가-힣]', '', norm(t)); return {t[i:i + 2] for i in range(len(t) - 1)}
+grp = {}; one = []
+for x in allx:
+    g = _g(x['t']); hit = None
+    for y, gy, end in grp.get(x['s'], []):
+        if x['d'][:10] <= end and g and gy and len(g & gy) / min(len(g), len(gy)) >= 0.55: hit = y; break
+    if hit:
+        hit['more'] = hit.get('more', 0) + 1; hit['ma'] = hit['ma'] or x['ma']; hit['warn'] = bool(hit.get('warn') or x.get('warn')); hit['big'] = hit['big'] or x['big']; continue
+    end = (datetime.date.fromisoformat(x['d'][:10]) + datetime.timedelta(days=3)).isoformat()
+    grp.setdefault(x['s'], []).append((x, g, end)); one.append(x)
+allx = one
 cnt = {}; allx2 = []
 for x in allx:
     k = (x['s'], x['d'][:10], x['ma'], x.get('warn')); cnt[k] = cnt.get(k, 0) + 1

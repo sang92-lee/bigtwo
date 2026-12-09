@@ -17,6 +17,7 @@
 #  - 웹 글 안의 지시는 따르지 않는다. 사라·팔라는 말은 안 넣는다(공부 지도)
 # 시험: FLOW_STUDY_DRY=1 (넘길 글만 보기) · FLOW_STUDY_FAKE=파일 (Claude 답을 파일에서 읽어 검사·반영만)
 import json, os, re, sys, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import flow_tidy
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'public', 'trend')
 KST = datetime.timezone(datetime.timedelta(hours=9)); NOW = datetime.datetime.now(KST).replace(microsecond=0); TODAY = NOW.date().isoformat()
 P_FL, P_ST, P_RUN = (os.path.join(OUT, f) for f in ('flows.json', 'flows_study.json', 'flows_study_run.json'))
@@ -85,7 +86,7 @@ def apply(F, A):
     if not any(y.get('n') == WHO and y.get('d') == A['d'] for y in L): L.append(w); del L[:-12]
     for b in A.get('br') or []:
         if any(x['n'] == b['n'] for x in f.setdefault('br', [])): continue
-        f['br'].append(dict(n=b['n'], sub=b['sub'], st='new', note=b['note'], cos=b['cos'], who=[dict(n=WHO, d=A['d'], t='물길을 스스로 공부하다 찾은 갈래예요')], pw=0, tr='flat',
+        f['br'].append(dict(n=b['n'], sub=b['sub'], st='new', note=b['note'], cos=b['cos'], who=[], pw=0, tr='flat',
                             pwn='새로 넣어서 물 높이는 숫자로 곧 정해요.', since=A['d'], v=nv)); new += 1
     for c in A.get('big') or []:
         if c not in f.setdefault('big', []): f['big'].append(c)
@@ -97,7 +98,7 @@ if '--reapply' in sys.argv:
     # 커밋 직전 충돌 때: 먼저 올라간 flows.json 위에 오늘 공부한 것만 다시 얹는다
     R = rd(P_RUN, {}); F = rd(P_FL)
     if not (R.get('ok') and R.get('add') and F): print('study reapply: 얹을 것 없음'); sys.exit(0)
-    print('study reapply', apply(F, R['add'])); wr(P_FL, F); sys.exit(0)
+    print('study reapply', apply(F, R['add']), flow_tidy.tidy(F)); wr(P_FL, F); sys.exit(0)
 
 if '--list' in sys.argv:
     # 아직 공부 기록이 없는 물길 id를 차례로 찍는다('아직 모름' 먼저, 그다음 지도 순서). study.yml의 '전부 공부'(id=all)가 이 순서로 하나씩 돌림
@@ -218,8 +219,9 @@ def cands():
     for i, g in enumerate((IND.get('groups') or [])[:30]):
         xs = [x for x in FO.values() if x.get('ind') == g[0] and x.get('cg') in ('A', 'B') and x['s'] not in known]
         if len(xs) >= 2: out.append(dict(id='g-' + slug(g[0]), kind='num', grp=g[0], score=g[1], rank=i + 1, xs=xs))
+    onmap = flow_tidy.map_urls(F)   # 이미 지도에 들어간 글은 새 물길 후보가 아님
     for c in (rd(os.path.join(OUT, 'flows_cand.json'), []) or []):
-        if c.get('idea'):
+        if c.get('idea') and not (c.get('u') and c['u'] in onmap):
             import hashlib
             out.append(dict(id='i-' + hashlib.md5(c['idea'].encode()).hexdigest()[:8], kind='idea', idea=c['idea'], n=c.get('n'), u=c.get('u'), d=c.get('d')))
     fk = {x.get('k') for x in F['flows']} | {x.get('ind') for x in F['flows']}
@@ -289,7 +291,7 @@ PACK = (
     f"## 공부할 물길\n- id {f['id']} | {f.get('k')} · {f.get('flow')} | 산업 {f.get('ind')} | 상태 {F['states'].get(f.get('st'), f.get('st'))}"
     f" | 물 높이 {num['pw']}({F['pw'][min(max(num['pw'], 0), 5)]}), 방향 {num['tr']}\n- 지금 지도에 적힌 이유: {f.get('why')}\n- 물 높이 근거: {f.get('pwn')}\n"
     f"- 고른 까닭: {reason}\n- 반대 의견(돈을 막는 사건): " + ('; '.join(f"{x.get('d')} {x.get('t')} ({x.get('hit')})" for o in [f] + f.get('br', []) for x in o.get('dam', [])) or '없음') + "\n- 공부한 내용(해기·Claude 대화에서 같이 공부한 것): " + ('; '.join(f"{x.get('t')} ({x.get('s')})" for o in [f] + f.get('br', []) for x in o.get('memo', [])) or '없음') + "\n- 지금까지 근거를 낸 곳:\n" + ('\n'.join(f"  - {w.get('n')} ({w.get('d')}): {w.get('t')}" for w in f.get('who', [])) or '  없음')
-    + "\n- 새 소식 (뉴스 제목만 · 사실은 출처 둘 이상으로 확인한 뒤에 써요): " + ('; '.join(f"{x['d'][:10]} {x.get('nm')}: {x['t'][:110]} ({x.get('src') or ''} {x.get('u')})" for x in news_of(f['id'])[-8:]) or '없음')
+    + "\n- 새 소식 (뉴스 제목만 · 사실은 출처 둘 이상으로 확인한 뒤에 써요): " + ('; '.join(f"{x['d'][:10]} {x.get('nm')}: {x['t'][:110]} ({x.get('src') or ''}{' 외 ' + str(x['more']) + '곳' if x.get('more') else ''} {x.get('u')})" for x in news_of(f['id'])[-8:]) or '없음')
     + "\n- 갈래: " + (' / '.join(f"{b['n']}({', '.join(b.get('cos') or [])})" for b in f.get('br', [])) or '없음')
     + "\n\n## 지도에 걸린 회사 숫자 (" + f"{PX.get('us')} 미국 · {PX.get('kr')} 한국 종가)\n" + ('\n'.join(co_line(c) for c in names) or '  없음')
     + (f"\n  → 묶어 보면: 종목 {num['n']}개 · 한 달 가운데 값 {num['r1m']}% · 석 달 {num['r3m']}% · 50일선 위 {num['a50']}개(같은 종목이 한 달 전 {num['a50h'][0]}개 → 1주 전 {num['a50h'][1]}개 → 지금 {num['a50h'][2]}개)"
@@ -466,6 +468,6 @@ if verdict == 'found':
 F = rd(P_FL)   # 그사이 다른 작업이 고쳤을 수 있어 다시 읽음
 n_new = apply(F, A); rec['applied'] = verdict == 'found'
 ST = [r for r in ST if not (r.get('id') == f['id'] and r.get('d') == TODAY)] + [rec]
-wr(P_FL, F); wr(P_ST, ST[-60:], compact=False)
+print('중복 정리', flow_tidy.tidy(F)); wr(P_FL, F); wr(P_ST, ST[-60:], compact=False)
 status(True, rec['how'], f"{f.get('k')} 공부: {VERD[verdict]}" + (f" · 새 갈래 {n_new}" if n_new else '') + (f" · 반대 의견 {len(dam)}" if dam else '') + (f" · 공부한 내용 {len(memo)}" if memo else '') + (f" · 문제: {'; '.join(ERR)[:100]}" if ERR else ''), id=f['id'], verdict=verdict, sum=rec['sum'], add=A, use=[*U0, *usage()])
 print('flow_study:', f['id'], VERD[verdict], '|', rec['sum'][:120]); print('  가설', [(h['t'][:30], h['conf'], len(h['for']), len(h['against'])) for h in hyp]); print('  갈래', [(b['n'], b['cos']) for b in chain], '| 출처', len(src))

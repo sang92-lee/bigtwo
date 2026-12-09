@@ -1992,7 +1992,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
     b0d=(L.map(f=>B0(f.id)).find(Boolean)||{}).d;
   // 믿을 만함(12/04 해기 '물길 신뢰도'): 공부해서 이유 확인 → 확인됨 / 공부했지만 근거 모자람 → 근거 부족 / 공부 전 서로 다른 곳 둘 이상 → 공부 전 / 한 곳뿐 → 한 곳만
   const relOf=f=>{const r=SD.filter(x=>x.id===f.id).slice(-1)[0];if(r)return r.verdict==='found'?['확인됨','ok','Claude가 공부해서 서로 다른 근거 둘 이상으로 이유를 확인했어요']:['근거 부족','meh','Claude가 공부했지만 이유를 받칠 근거가 아직 모자라요'];
-    const n=new Set([...(f.who||[]),...f.br.flatMap(b=>b.who||[])].map(w=>w.n).filter(Boolean)).size;return n>=2?['공부 전','',`${n}곳이 짚었고, Claude는 아직 따로 확인 안 했어요`]:['한 곳만','bad','한 곳만 짚었어요. 가장 조심해서 봐요']},
+    const n=new Set([...(f.who||[]),...f.br.flatMap(b=>b.who||[])].map(w=>w.n).filter(x=>x&&x!=='Claude 분석')).size;return n>=2?['공부 전','',`${n}곳이 짚었고, Claude는 아직 따로 확인 안 했어요`]:['한 곳만','bad','한 곳만 짚었어요. 가장 조심해서 봐요']},
     relBox=()=>{const c={};L.forEach(f=>{const k=relOf(f)[0];c[k]=(c[k]||0)+1});return el('div',{class:'verdict info'},[el('b',{text:'믿을 만함'}),el('span',{class:'why',text:['확인됨','근거 부족','공부 전','한 곳만'].filter(k=>c[k]).map(k=>`${k} ${c[k]}`).join(' · ')}),el('span',{class:'why',text:'산업을 누르면 그 물길이 어느 쪽인지 보여요'}),...(()=>{if(!NS.size)return[];const onM=L.filter(f=>NS.has(f.id)).map(f=>f.k);
       return[onM.length?el('span',{class:'why',text:`새 공부 ${onM.join(', ')} · 지도에서 주황 점이 붙은 칸이에요`}):null]})()])};
   // 지도 바로 아래 소식 (12/08 해기 "물길이 제일 상단에": 지도가 맨 위, 소식은 그 아래): 전에는 '새로 뜬 물길 · 새로 공부된 내용 · 믿을 만함' 상자 셋이 지도 위에 화면 한 장 반을 차지했음 → 숫자 세 칸만 두고, 칸을 누르면 그 상자가 바로 아래 펼쳐짐(겨루기와 같은 모양). 안 읽은 새 공부가 있을 때만 '새 공부' 칸을 처음부터 펼쳐 둠
