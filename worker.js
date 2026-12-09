@@ -142,7 +142,7 @@ export default {
       const usP = /^[A-Z][A-Z\-]{0,6}$/.test(s) && res0.meta.currency === 'USD' ? nvExt(s + (/^(NMS|NGM|NCM|NAS)/.test(res0.meta.exchangeName || '') ? '.O' : '')) : null;
       const tY = Date.now() - t0, E = await earnP, tE = Date.now() - t0, nv = nvBar(bars, nvP && await nvP), ux = usP ? await usP : null, nu = nvBar(bars, nvPick(ux), -5), ext = extOf(ux, bars);
       const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: nv ? nv.c : nu ? nu.c : res0.meta.regularMarketPrice, live: nv ? nv.t : undefined, earn: E.earn, earnEst: !!E.earnEst, earnWhy: E.earnWhy || null, ext: ext || undefined, bars});
-      const ttl = chartTtl(s);
+      const ttl = usP && !ux ? Math.min(chartTtl(s), 10) : chartTtl(s);   // 네이버 값을 못 받았으면 10초만 기억
       out.headers.set('Cache-Control', 'public, max-age=' + ttl);
       out.headers.set('Server-Timing', `price;dur=${tY}, earn;dur=${tE};desc="${E.src || ''}"`);
       ctx.waitUntil(cache.put(key, out.clone()));
@@ -183,9 +183,9 @@ function nvBar(bars, nv, tz = 9) {
 }
 // 미국 종목의 장전·장후 값 (네이버). 2026-12-09 해기 "종가 말고 지금 시간 가격으로 바꿀 수도 있어?" → "오키"(보기만):
 //   화면 가격·수익률만 이 값으로 보여 주고, 손절·돌파·계좌 매매는 정규장 일봉 그대로(책은 정규장 값을 씀). 나스닥 종목은 '.O', 뉴욕 등은 그대로
-async function nvExt(code) {
-  try { const r = await fetch('https://polling.finance.naver.com/api/realtime/worldstock/stock/' + code, {headers: {'User-Agent': 'Mozilla/5.0'}, signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined}); if (!r.ok) return null;
-    const x = ((await r.json()).datas || [])[0]; return x || null; } catch (e) { return null; }
+async function nvExt(code, again = true) {   // 2026-12-09: 가끔 네이버가 응답을 못 줘 주간거래 값이 빠졌음 → 한 번 더 물음
+  try { const r = await fetch('https://polling.finance.naver.com/api/realtime/worldstock/stock/' + code, {headers: {'User-Agent': 'Mozilla/5.0'}, signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined}); if (!r.ok) return again ? nvExt(code, false) : null;
+    const x = ((await r.json()).datas || [])[0]; return x || (again ? nvExt(code, false) : null); } catch (e) { return again ? nvExt(code, false) : null; }
 }
 // 정규장이 닫혀 있고, 정규장 마감보다 뒤에 장전·장후·주간거래가 있으면 {p 값, k 장전/장후/주간거래, t 거래 시각(현지), on 지금 거래 중}.
 // 주간거래 = 네이버 OVERNIGHT(미국 동부 20:00~04:00, 한국 낮). 2026-12-09 해기 "미국장도 현재 시간 주간장 가격" 정규장 종가와 ±50% 넘게 다르면 안 씀
