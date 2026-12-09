@@ -1,7 +1,7 @@
 {
- "t": "2026-12-09T22:27:29+09:00",
- "n": 331,
- "new": 4,
+ "t": "2026-12-10T00:27:29+09:00",
+ "n": 336,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1847,7 +1847,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-06 07:00",
@@ -1974,7 +1974,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-06 10:25",
@@ -1989,7 +1989,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-06 10:30",
@@ -2117,7 +2117,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-06 17:32",
@@ -2146,7 +2146,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 24
   },
   {
    "d": "2026-12-06 22:32",
@@ -2259,7 +2259,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-07 07:58",
@@ -2274,7 +2274,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-07 07:58",
@@ -2289,7 +2289,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-07 08:04",
@@ -2319,7 +2319,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 69
+   "more": 81
   },
   {
    "d": "2026-12-07 08:19",
@@ -2334,7 +2334,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 8
   },
   {
    "d": "2026-12-07 08:24",
@@ -2405,7 +2405,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 39
+   "more": 46
   },
   {
    "d": "2026-12-07 08:45",
@@ -2631,7 +2631,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-07 14:17",
@@ -2702,7 +2702,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 20
   },
   {
    "d": "2026-12-07 14:55",
@@ -2803,7 +2803,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-07 16:29",
@@ -3032,7 +3032,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-07 23:44",
@@ -3061,7 +3061,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-08 00:11",
@@ -3146,7 +3146,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 17
   },
   {
    "d": "2026-12-08 02:03",
@@ -3273,7 +3273,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-08 07:43",
@@ -3316,7 +3316,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-08 08:09",
@@ -3755,7 +3755,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 99
+   "more": 119
   },
   {
    "d": "2026-12-08 16:42",
@@ -3855,7 +3855,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-08 19:42",
@@ -3968,7 +3968,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-09 00:35",
@@ -4151,7 +4151,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 150
+   "more": 184
   },
   {
    "d": "2026-12-09 07:58",
@@ -4194,7 +4194,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 20
   },
   {
    "d": "2026-12-09 08:08",
@@ -4209,7 +4209,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 08:14",
@@ -4253,7 +4253,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 101
+   "more": 123
   },
   {
    "d": "2026-12-09 09:23",
@@ -4283,7 +4283,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 187
+   "more": 225
   },
   {
    "d": "2026-12-09 09:32",
@@ -4312,7 +4312,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 09:41",
@@ -4327,7 +4327,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 5
   },
   {
    "d": "2026-12-09 09:42",
@@ -4412,7 +4412,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 11:12",
@@ -4525,7 +4525,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-09 14:01",
@@ -4638,7 +4638,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-09 16:27",
@@ -4653,7 +4653,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-09 16:45",
@@ -4768,6 +4768,20 @@
    "big": false
   },
   {
+   "d": "2026-12-09 20:12",
+   "s": "ASML",
+   "nm": "에이에스엠엘 ASML",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "ASML Warns Chip Industry to Face Knock-On Effect From US Curbs",
+   "u": "https://finance.yahoo.com/technology/articles/asml-warns-chip-industry-face-111249349.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
    "d": "2026-12-09 20:24",
    "s": "UBER",
    "nm": "우버 UBER",
@@ -4782,6 +4796,20 @@
    "big": false
   },
   {
+   "d": "2026-12-09 20:25",
+   "s": "UNP",
+   "nm": "유니언퍼시픽 UNP",
+   "f": "trans",
+   "fk": "운송",
+   "b": "",
+   "t": "STB slates January environmental review meetings for Union Pacific-Norfolk Southern rail merger",
+   "u": "https://finance.yahoo.com/economy/policy/articles/stb-slates-january-environmental-review-112500162.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-09 20:36",
    "s": "RKLB",
    "nm": "로켓랩 RKLB",
@@ -4793,7 +4821,8 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-09 21:49",
@@ -4804,6 +4833,48 @@
    "b": "자본",
    "t": "Microsoft's new workplace reality: Give 1,000% or take a buyout",
    "u": "https://finance.yahoo.com/markets/article/microsofts-new-workplace-reality-give-1000-or-take-a-buyout-124944770.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 23:06",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Elon Musk Must Wait Until June to Sell SpaceX Shares, but Tesla’s $2.9 Billion Stake Unlocks This Month. SpaceX Is Down 2% as BNP Paribas Exane Sees 25% Downsid",
+   "u": "https://247wallst.com/investing/2026/12/09/elon-musk-must-wait-until-june-to-sell-spacex-shares-but-teslas-2-9-billion-stake-unlocks-this-month-spacex-is-down-2-as-bnp-paribas-exane-sees-25-downside/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-09 23:36",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "Sandisk’s CFO: Contract Floors Deliver “At Least 80% Gross Margin for Every Single Year.” The Market Isn’t Buying It",
+   "u": "https://www.tikr.com/blog/sandisks-cfo-contract-floors-deliver-at-least-80-gross-margin-for-every-single-year-the-market-isnt-buying-it?ref=yahoofinance&tlnk=yf-261209-8f3j37rx&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 00:05",
+   "s": "MRK",
+   "nm": "머크 MRK",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "Merck Completes Acquisition of Rapid Micro Biosystems, Advancing Automation in Pharmaceutical Quality Control",
+   "u": "https://finance.yahoo.com/healthcare/articles/merck-completes-acquisition-rapid-micro-150500643.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": true,
    "warn": false,
