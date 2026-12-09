@@ -3539,12 +3539,9 @@ const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',warn:'돌파 �
 // 12/03 해기 "전체 화면이 깜빡하는데, 그대로 있으면서 정보만 자연스럽게 바뀌게": 전에는 화면을 비우고 처음부터 다시 그려서 비었다 차는 게 보였음.
 // → softRefresh: 지금 화면은 그대로 두고, 같은 자리·같은 너비의 안 보이는 상자에 새 화면을 다 그린 뒤(불러오는 중 표시가 없어질 때까지) 한 번에 바꿔 끼움.
 //   새 상자를 앞에 끼워 두면 $('view')가 새 상자를 집어서 탭 그리는 함수는 그대로 씀. 도중에 다른 탭을 누르면 바로 바꿔 끼움
-// 장중 실시간: 한국 장(평일 9:00~15:35)이나 미국 거래 시간(장전·정규·장후·주간거래 = 뉴욕 일 20:00 ~ 금 20:00)에, 오늘 탭 첫 화면이나 내 주식 탭이 켜져 있을 때만 1분마다. 휴장일은 안 가림(값이 안 바뀔 뿐)
-const mktLive=()=>{const z=tz=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:tz}));return[d.getDay(),d.getHours()*60+d.getMinutes()]},[nw,n]=z('America/New_York'),[kw,k]=z('Asia/Seoul');return(kw>=1&&kw<=5&&k>=540&&k<=935)||(nw>=1&&nw<=4)||(nw===0&&n>=1200)||(nw===5&&n<1200)};
-// 내 주식 (12/09 해기 "내 주식 실시간 되게 했어?"): 보유 종목 가격만 지우고 당겨서 새로고침과 같은 방법(다 그린 뒤 바꿔 끼움)으로 다시 그림. 접힌 칸을 열었거나 칸에 글을 쓰는 중이면 건너뜀
-mine.live=async()=>{const v=$('view'),ae=document.activeElement;if(mine.busy||v.querySelector('details[open]')||(ae&&v.contains(ae)&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))||[...v.querySelectorAll('.rowd input')].some(i=>i.value))return;
-  mine.busy=1;try{['KRW=X',...loadMine().map(h=>h.s)].forEach(k=>{delete QC[k]});mine.pt=Date.now();await softRefresh()}catch(e){}mine.busy=0};
-const liveTick=()=>{if(document.hidden||NAVD||!mktLive()||Date.now()-(liveTick.t||0)<55000)return;const go=tab==='today'?todayTab.live:tab==='mine'?mine.live:null;if(!go)return;liveTick.t=Date.now();go()};
+// 장중 실시간: 미국 장(뉴욕 평일 9:30~16:05)이나 한국 장(평일 9:00~15:35)이 열려 있고, 오늘 탭 첫 화면이 켜져 있을 때만 1분마다. 휴장일은 안 가림(값이 안 바뀔 뿐)
+const mktLive=()=>{const z=tz=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:tz})),w=d.getDay();return w>=1&&w<=5?d.getHours()*60+d.getMinutes():-1},n=z('America/New_York'),k=z('Asia/Seoul');return(n>=570&&n<=965)||(k>=540&&k<=935)};
+const liveTick=()=>{if(document.hidden||tab!=='today'||NAVD||!todayTab.live||!mktLive()||Date.now()-(liveTick.t||0)<55000)return;liveTick.t=Date.now();todayTab.live()};
 setInterval(liveTick,60000);addEventListener('visibilitychange',liveTick);
 const softRefresh=async()=>{const RUN={today:()=>todayTab(),watch:()=>watch($('view')),mine:()=>mine($('view')),mkt:()=>market($('view')),flow:()=>flowTab()},t0=tab,run=RUN[t0];if(!run)return;
   const old=$('view'),r=old.getBoundingClientRect(),nv=old.cloneNode(false),st0=old.getAttribute('style');
