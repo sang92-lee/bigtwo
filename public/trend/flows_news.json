@@ -1,7 +1,7 @@
 {
- "t": "2026-12-10T00:27:29+09:00",
- "n": 336,
- "new": 5,
+ "t": "2026-12-10T02:09:56+09:00",
+ "n": 343,
+ "new": 7,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1847,7 +1847,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-06 07:00",
@@ -1974,7 +1974,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-06 10:25",
@@ -1989,7 +1989,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-06 10:30",
@@ -2117,7 +2117,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-06 17:32",
@@ -2146,7 +2146,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 28
   },
   {
    "d": "2026-12-06 22:32",
@@ -2259,7 +2259,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-07 07:58",
@@ -2274,7 +2274,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-07 07:58",
@@ -2289,7 +2289,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-07 08:04",
@@ -2319,7 +2319,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 81
+   "more": 94
   },
   {
    "d": "2026-12-07 08:19",
@@ -2334,7 +2334,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 12
   },
   {
    "d": "2026-12-07 08:24",
@@ -2405,7 +2405,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 53
   },
   {
    "d": "2026-12-07 08:45",
@@ -2631,7 +2631,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-07 14:17",
@@ -2702,7 +2702,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 23
   },
   {
    "d": "2026-12-07 14:55",
@@ -2803,7 +2803,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-07 16:29",
@@ -2888,7 +2888,8 @@
    "src": "생생비즈플러스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-07 17:07",
@@ -3032,7 +3033,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-07 23:44",
@@ -3146,7 +3147,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-08 02:03",
@@ -3273,7 +3274,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-08 07:43",
@@ -3316,7 +3317,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-08 08:09",
@@ -3755,7 +3756,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 119
+   "more": 139
   },
   {
    "d": "2026-12-08 16:42",
@@ -3855,7 +3856,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-08 19:42",
@@ -3968,7 +3969,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-09 00:35",
@@ -4122,7 +4123,8 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-09 06:35",
@@ -4151,7 +4153,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 184
+   "more": 217
   },
   {
    "d": "2026-12-09 07:58",
@@ -4194,7 +4196,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 23
   },
   {
    "d": "2026-12-09 08:08",
@@ -4209,7 +4211,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-09 08:14",
@@ -4253,7 +4255,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 123
+   "more": 147
   },
   {
    "d": "2026-12-09 09:23",
@@ -4283,7 +4285,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 225
+   "more": 261
   },
   {
    "d": "2026-12-09 09:32",
@@ -4297,7 +4299,8 @@
    "src": "직썰",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-09 09:37",
@@ -4312,7 +4315,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-09 09:41",
@@ -4327,7 +4330,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-09 09:42",
@@ -4412,7 +4415,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-09 11:12",
@@ -4525,7 +4528,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-09 14:01",
@@ -4638,7 +4641,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 16:27",
@@ -4653,7 +4656,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 16:45",
@@ -4822,7 +4825,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 21:49",
@@ -4875,6 +4878,104 @@
    "b": "",
    "t": "Merck Completes Acquisition of Rapid Micro Biosystems, Advancing Automation in Pharmaceutical Quality Control",
    "u": "https://finance.yahoo.com/healthcare/articles/merck-completes-acquisition-rapid-micro-150500643.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 00:07",
+   "s": "PANW",
+   "nm": "팔로알토 PANW",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "Palo Alto Networks Soars 18% in a Week on the NSA’s Encryption Warning. Michael Burry Is Short It. Is He Right?",
+   "u": "https://www.tikr.com/blog/palo-alto-networks-soars-19-in-a-week-on-the-nsas-encryption-warning-michael-burry-is-short-it-is-he-right?ref=yahoofinance&tlnk=yf-261209-q8x5gg8p&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 00:36",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "OpenAI Reportedly Makes Its Chips Its Top Investment Priority for 2027 and Plans to Sell Them. Broadcom Reports December 9",
+   "u": "https://www.tikr.com/blog/openai-reportedly-makes-its-chips-its-top-investment-priority-for-2027-and-plans-to-sell-them-broadcom-reports-december-9?ref=yahoofinance&tlnk=yf-261209-q7w3643j&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 00:41",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "No Merger, No Problem: SpaceX Will Work With Tesla Even At 'Arm's Length,' CFO Says",
+   "u": "https://finance.yahoo.com/m/8c52b46f-3d0d-33f1-a4f3-72eba95462b1/no-merger%2C-no-problem%3A-spacex.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 00:45",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, 145억 달러에 모덱서스 인수…사상 최대 규모 - 데일리바이트",
+   "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUjhiZ08yOUNYYXl4ajh1S3pNaWtSQjNQVlZWRHFnc2N0cFlpNnc5ZUJVZHFYYW0wRnl3YWN3dVZNdE9CX3lHYnVCcWRlZmRSQnJZbXVBNnVQRHNUZXA0U2hqRDQxVU1CS3AtR1NLcTFqZ2MxcWpkbmhxSldmQ1FYQ0o1WURxZw?oc=5",
+   "src": "데일리바이트",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-10 01:04",
+   "s": "BE",
+   "nm": "블룸에너지 BE",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "Prediction: Bloom Energy Stock Could Have Another Big Year After 3 Guidance Raises",
+   "u": "https://247wallst.com/investing/2026/12/09/prediction-bloom-energy-stock-could-have-another-big-year-after-3-guidance-raises/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 01:15",
+   "s": "ODFL",
+   "nm": "올드도미니언 ODFL",
+   "f": "trans",
+   "fk": "운송",
+   "b": "트럭 운송",
+   "t": "Old Dominion, J.B. Hunt Seen Doing Better in 2027 Amid In-Line Outlook for Freight Transportation, Morgan Stanley Says",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/old-dominion-j-b-hunt-161527422.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 01:34",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Tesla Stock Slides Again. The SpaceX Merger Dream Is Dead",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-slides-again-spacex-163425015.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": true,
    "warn": false,
