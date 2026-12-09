@@ -52,7 +52,7 @@ def apply(F, A):
         o = next((b for b in f['br'] if b['n'] == bn), None) if bn else f
         if o is None: continue
         L = o.setdefault('who', [])
-        if any(y.get('u') == w['u'] for y in L): continue
+        if any(y.get('u') == w['u'] or any(a.get('u') == w['u'] for a in y.get('also') or []) for y in L): continue   # also = 같은 내용을 짚은 다른 곳(flow_tidy)
         L.append({k: w[k] for k in ('n', 'd', 't', 'u')}); del L[:-12]
         if not bn and w.get('u'):
             R = f.setdefault('read', [])

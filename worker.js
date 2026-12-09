@@ -187,18 +187,19 @@ async function nvExt(code) {
   try { const r = await fetch('https://polling.finance.naver.com/api/realtime/worldstock/stock/' + code, {headers: {'User-Agent': 'Mozilla/5.0'}, signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined}); if (!r.ok) return null;
     const x = ((await r.json()).datas || [])[0]; return x || null; } catch (e) { return null; }
 }
-// 정규장이 닫혀 있고, 정규장 마감보다 뒤에 장전·장후 거래가 있으면 {p 값, k 장전/장후, t 거래 시각(현지), on 지금 거래 중}. 정규장 종가와 ±50% 넘게 다르면 안 씀
+// 정규장이 닫혀 있고, 정규장 마감보다 뒤에 장전·장후·주간거래가 있으면 {p 값, k 장전/장후/주간거래, t 거래 시각(현지), on 지금 거래 중}.
+// 주간거래 = 네이버 OVERNIGHT(미국 동부 20:00~04:00, 한국 낮). 2026-12-09 해기 "미국장도 현재 시간 주간장 가격" 정규장 종가와 ±50% 넘게 다르면 안 씀
 function extOf(x, bars) {
   if (!x || !bars.length || x.marketStatus === 'OPEN') return null; const o = x.overMarketPriceInfo; if (!o) return null;
-  const k = {PRE_MARKET: '장전', AFTER_MARKET: '장후'}[o.tradingSessionType], p = +String(o.overPrice || '').replace(/,/g, ''), c = bars[bars.length - 1][4];
+  const k = {PRE_MARKET: '장전', AFTER_MARKET: '장후', OVERNIGHT: '주간거래'}[o.tradingSessionType], p = +String(o.overPrice || '').replace(/,/g, ''), c = bars[bars.length - 1][4];
   if (!k || !(p > 0) || Math.abs(p / c - 1) > 0.5 || !(String(o.localTradedAt || '') > String(x.localTradedAt || ''))) return null;
   return {p, k, t: String(o.localTradedAt), on: o.overMarketStatus === 'OPEN'};
 }
 function chartTtl(s, now = Date.now()) {
   if (/=/.test(s)) return 600;
   const kr = /\.K[SQ]$|^\^K[SQ]/.test(s), us = !kr && !/\^/.test(s);
-  // 미국 종목은 장전·장후(미국 동부 04:00~20:00)에도 1분만 기억: 그 사이 네이버의 장전·장후 값이 바뀜. 지수는 정규장만
-  const open = ms => { const d = new Date(ms + (kr ? 9 * 3600e3 : us ? -5 * 3600e3 : 0)), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); return day >= 1 && day <= 5 && (kr ? m >= 535 && m <= 945 : us ? m >= 180 && m <= 1200 : m >= 805 && m <= 1290); };
+  // 미국 종목은 장전·장후·주간거래에도 1분만 기억: 일요일 20:00 ~ 금요일 20:00(미국 동부) 내내 거래가 이어짐. 지수는 정규장만
+  const open = ms => { const d = new Date(ms + (kr ? 9 * 3600e3 : us ? -5 * 3600e3 : 0)), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (us) return day >= 1 && day <= 4 || day === 0 && m >= 1200 || day === 5 && m < 1200; return day >= 1 && day <= 5 && (kr ? m >= 535 && m <= 945 : m >= 805 && m <= 1290); };
   if (open(now)) return 60;   // 2026-12-08 해기 "실시간으로 보여주면 좋잖아 장중에": 장중에는 1분만 기억(전에는 10분). 앱이 겨루기를 1분마다 새로 받음
   for (let k = 1; k <= 24; k++) if (open(now + k * 300e3)) return Math.max(300, k * 300);
   return 7200;
