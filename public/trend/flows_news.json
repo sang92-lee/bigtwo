@@ -1,7 +1,7 @@
 {
- "t": "2026-12-09T12:27:38+09:00",
- "n": 290,
- "new": 0,
+ "t": "2026-12-09T14:27:27+09:00",
+ "n": 308,
+ "new": 20,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1620,7 +1620,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-05 07:16",
@@ -1831,7 +1831,8 @@
    "src": "더구루",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-06 05:48",
@@ -1846,7 +1847,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-06 07:00",
@@ -1972,7 +1973,8 @@
    "src": "뉴스1",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 2
   },
   {
    "d": "2026-12-06 10:25",
@@ -1987,7 +1989,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-06 10:30",
@@ -2099,7 +2101,8 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-06 17:09",
@@ -2114,7 +2117,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-06 17:32",
@@ -2142,7 +2145,8 @@
    "src": "증권플러스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 4
   },
   {
    "d": "2026-12-06 22:32",
@@ -2255,7 +2259,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-07 07:58",
@@ -2270,21 +2274,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
-  },
-  {
-   "d": "2026-12-07 07:58",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "",
-   "t": "GS건설, 여의도 은하·삼익 수주…11년 만에 최대 수주액 경신 - 아시아경제",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kUlpIVU01cUtkX3RLMmZpQkpiWlhiaGxJcnExTjJkY1RDWnJTeEM5LUtScXlQdE1jQnU0QnpYbTR3cUpwSnpiakFSZkdLWkUwNlNSNVFRM1JNck1FV2VTeg?oc=5",
-   "src": "아시아경제",
-   "ma": false,
-   "warn": false,
-   "big": false
+   "more": 4
   },
   {
    "d": "2026-12-07 08:04",
@@ -2298,7 +2288,8 @@
    "src": "이투데이",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-07 08:13",
@@ -2312,21 +2303,8 @@
    "src": "팝콘뉴스",
    "ma": true,
    "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 08:19",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 이틀 새 1조6208억원 정비사업 수주…11년 만에 최대 실적 - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5XOXBUYzRpbFJ0YS1QTzlzT3ZpNFBRRDFDT1JBdW9TQy1MdjdDdi1rbUVBNVpELVFVa0xxQWhXcWZELVNJcjhRRjNsNUs5RnVsT1kxVUMxM0tzZkYzU0NXcDRWNUozYmdodkIzWi16aUlJU0nSAXdBVV95cUxQSVVyYVoxY1JjaDFLelVEV1YzLUFKNk5GS2pSQzdIaTkzU3pQbG1JcWFPQ1I3Z2p0ZlZ2dUxvTGI5VUtERW42MW9oYjZOSVhRRE5taFVLVzRiVHR3S1VySGduY080RmpfVzFpRHNTeUxUY1RFRlJ1MA?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true
+   "big": true,
+   "more": 13
   },
   {
    "d": "2026-12-07 08:24",
@@ -2397,7 +2375,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 11
+  },
+  {
+   "d": "2026-12-07 08:45",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[코스피 현미경 분석] HD현대중공업, AIDC 발전엔진 수주로 주가 기지개? - 데일리인베스트",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9BYklva1p5NEZ5N3BuYXlUMDZzSXpyazIwQnI4dENvTVYzZTlYTTJ4QnhsUHMwcHMxeFRaRGpVaU5lQm93RXVTVy1Kbk83Rl9qbFV3b2dIX3pCeVVxU25iMkRxMDV4MmJtY3hj0gFvQVVfeXFMTnYtSmNFN0ZEMjZLdE1obWlkOEt0anJRY1lBOVpBaHdraTNkX2IyQmVkeFN5SnoxcWNLVm91b25DTUU3enNwX3BPOWx2WmFBUjhlSV9vS2tvQVZfTGZIY3RETGRXeGJmS1VNXzR6dGhN?oc=5",
+   "src": "데일리인베스트",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-07 08:46",
@@ -2414,18 +2406,33 @@
    "big": false
   },
   {
-   "d": "2026-12-07 08:50",
-   "s": "267250.KS",
-   "nm": "HD현대",
+   "d": "2026-12-07 08:53",
+   "s": "078930.KS",
+   "nm": "GS",
    "f": "valueup",
    "fk": "지배구조",
-   "b": "",
-   "t": "[코스피 현미경 분석] HD현대중공업, AIDC 발전엔진 수주로 주가 기지개? - 데일리인베스트",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE52LUpjRTdGRDI2S3RNaG1pZDhLdGpyUWNZQTlaQWh3a2kzZF9iMkJlZHhTeUp6MXFjS1ZvdW9uQ01FN3pzcF9wTzlsdlphQVI4ZUlfb0trb0FWX0xmSGN0RExkV3hiZktVTV80enRoTdIBb0FVX3lxTE52LUpjRTdGRDI2S3RNaG1pZDhLdGpyUWNZQTlaQWh3a2kzZF9iMkJlZHhTeUp6MXFjS1ZvdW9uQ01FN3pzcF9wTzlsdlphQVI4ZUlfb0trb0FWX0xmSGN0RExkV3hiZktVTV80enRoTQ?oc=5",
-   "src": "데일리인베스트",
+   "b": "저PBR지주",
+   "t": "GS건설, 도시정비 수주 8조9572억원…연내 11조원 도전 - 아시아타임즈",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAyMDlQeTNINVlEZTZKcmEyenBmS3ZUbDBHWUVSdW5OOHpxVXlIVm80eGVtRmdEUFVHazI1dTVyNGtnSjlURk9fOFVKajlCbVZCRm9VZFdBUU13UDBzWHc?oc=5",
+   "src": "아시아타임즈",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": true
+  },
+  {
+   "d": "2026-12-07 09:31",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, ‘1조6천억원 규모 정비사업’ 연이어 수주…올해 최대 실적 경신 - https://www.ppss.kr/",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ZZE91UGhqSkNKNHo5MGM2ODBOS2hvRlpOUEVvS092RjlDb0J4YlFRX0Jrdk9wUXJMNHB6UW9sYzZoRkRkbVdjdl9MeUhUTUx3ODg4Vy1SbmJaZE9YOEJfbFh6SlQ?oc=5",
+   "src": "https://www.ppss.kr/",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-07 09:58",
@@ -2527,6 +2534,20 @@
    "big": false
   },
   {
+   "d": "2026-12-07 10:25",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 주말 새 1.6조 수주…‘9조 클럽’ 눈앞 - 중소기업신문",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kTFRFenZxWGpBaEhvUVJCMHE5RGt1bkUzVzJOQkdQa29ZeV91QTEwVWVWQWVJbElxVXJGTENxT2dsVDNmZThmeHJmdzNaakNWN2gzRE5URkE4cjBRaVBMUzR1OVNic0Ryc1UyXw?oc=5",
+   "src": "중소기업신문",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-07 11:36",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -2608,7 +2629,8 @@
    "src": "데이터투자",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-07 14:17",
@@ -2621,6 +2643,20 @@
    "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9lUGRBTXRDRW1nZEpyLVU3X1dwTGtXMWFKZVZnWlpXSDRVd0hDT19kdnJkV2ZqbG40SzlYQ294RG1rZXNNS1QzNFJPTDAzbmduV2sxZzl4cl84MXhiMTI0S19fc1A?oc=5",
    "src": "매일일보",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-07 14:24",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스 34만3500원 보합…북미·유럽 핵심부품 수주 - 잡포스트",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9zVWFkdDcxbjJJbEVNZVcyOU5NLXpVdmdhYlloOFRLb3ktazV5TUpUTW5pY0RIWDAweUZBMUhvaU5meE13TFdYSGlDQXNOTmlBS0xfc0gySFVpcnpjWVl6eWw5MjlRYW95Y3JNb2hn0gFyQVVfeXFMT0pkSVdYOW1rbjdKa1ZPaGN3ajR2R0JOam1LOTlLRlphSVBCUFJBd1dQT2VndFR5eDRjaWFCQ19RTF9xYlREMU9GQVpCVVRYcnBibmZDa3JOckl2clVPLXQ5V2JZM3JzVnZBYUNnM3Q1RGN3?oc=5",
+   "src": "잡포스트",
+   "ma": false,
    "warn": false,
    "big": false
   },
@@ -2665,7 +2701,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 5
   },
   {
    "d": "2026-12-07 14:55",
@@ -2708,7 +2744,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-07 15:23",
@@ -2765,7 +2801,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-07 16:29",
@@ -2835,6 +2871,20 @@
    "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE0zQ1pFS2xXSkZhaUpQZXBlU0gzOGJjMXVfa256N1F5UVZzX1doNGl4bVY3aDVXV2JyVUpfeVk4NUN4TFItVlFjd2ZmWS1jMTNvOFR4UF9sTnVYWTYyd2FGcHNheGJFcDFlU0xKNEVlb0wzUQ?oc=5",
    "src": "톱스타뉴스",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-07 16:52",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "케이엔알시스템, 현대모비스 인도 공장 '핸들 품질' 검증 맡는다...94만달러 수주 - 생생비즈플러스",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ZWlRzMXdnZHJkX3BPd3IzSXlVZ0pfS3FVbFM5c080bk95VUJsaHZWRG1WaVNTR1MySVluc1huakZTMEM1SXNOckZGc3JCUkRWQklKMDU1Sk16alV2WEhJaEN1VEpVYkwxNDFFeQ?oc=5",
+   "src": "생생비즈플러스",
+   "ma": false,
    "warn": false,
    "big": false
   },
@@ -2965,7 +3015,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 6
   },
   {
    "d": "2026-12-07 23:44",
@@ -2994,7 +3044,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-08 00:11",
@@ -3079,7 +3129,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 3
   },
   {
    "d": "2026-12-08 02:03",
@@ -3206,7 +3256,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-08 07:43",
@@ -3249,7 +3299,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-08 08:09",
@@ -3645,7 +3695,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-08 16:33",
@@ -3660,7 +3710,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 19
   },
   {
    "d": "2026-12-08 16:42",
@@ -3748,6 +3798,20 @@
    "big": false
   },
   {
+   "d": "2026-12-08 18:05",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "\"LG CNS, 금융권 AX 수주에 GPU 사업까지…목표가 유지\" [클릭 e종목] - 아시아경제",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9lUzNOSXlYMjZmdkpCLWdJamVDUGcyNG5LRW1ORm9zODB4ZldBSUxKQW02cnBMQ0F6S1Z4WDVkcjB4bEk1Njk5WVZrS1I5YUdpSW5TWjNVeF9FbFlkendDdg?oc=5",
+   "src": "아시아경제",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 18:30",
    "s": "MGNI",
    "nm": "매그나이트 MGNI",
@@ -3760,7 +3824,35 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
+  },
+  {
+   "d": "2026-12-08 19:42",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대1%나눔재단, 성가복지병원에 아너상... 보그워너, 고전압 인버터 수주[시경Today-건설기계·중장비] - 시장경제신문",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1hRVlLLTM1Z1Ftdnp2UmdueWtUVTBUQ2IwalIzNXpiRVdmcTZ6a1BZYWpLYzEzSUZvWUFpSXVDalhNd01zTU5oV3pVZFJUSkx6b0lNWjlRVFluOURsb0dMcHN6ZFJIeEt2b1c1VTJPTG8?oc=5",
+   "src": "시장경제신문",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-08 20:11",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대중공업, 엔진 수주 35.7% 증가…연 목표 166% 달성 - 울산신문",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NNmtISUlEemctNlpIaHBhSFNDS1ZWQjliS1R2aFgxMlVJLXlYLV9VMWdVUjkwai1tMGJqTmwyR0ltdnM5UkdLUkpiNEs2VXBUaTdhZnpsYXFnakZTX01WTW5pdEFYVURQMklwOU1n0gFyQVVfeXFMUF8tcEJsSFl3aHNZRkpDM1FMenVNOU1sTFd6VTZxZWV5T1c2QVV6SEdzZWtJTVpkeFo0MlpYX1JNbDV3a2hxeXIxX1Z4cGFoRC00d1BnVTJFaUZuVjhQU1ltb0ZHVTRWUWY2aTZrcW5sMkxR?oc=5",
+   "src": "울산신문",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-08 20:24",
@@ -3845,7 +3937,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 00:35",
@@ -4002,6 +4094,20 @@
    "big": false
   },
   {
+   "d": "2026-12-09 06:35",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "SpaceX’s 180-Day Lockup Ends: $102 Billion of Stock Can Trade Tomorrow, Days After Tesla Merger Talks Died",
+   "u": "https://www.tikr.com/blog/spacexs-180-day-lockup-ends-102-billion-of-stock-can-trade-tomorrow-days-after-tesla-merger-talks-died?ref=yahoofinance&tlnk=yf-261208-q72qh6gm&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-09 07:56",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -4013,7 +4119,8 @@
    "src": "연합뉴스",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 32
   },
   {
    "d": "2026-12-09 07:58",
@@ -4055,8 +4162,23 @@
    "src": "알파경제",
    "ma": false,
    "warn": false,
-   "big": false,
-   "more": 2
+   "big": true,
+   "more": 5
+  },
+  {
+   "d": "2026-12-09 08:08",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, 美 모덱서스 19조에 인수…프리마켓서 하락 출발 - 한국경제",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ybVdQa19iVlBNekpoaE1sSlkwUUI2LUYxNVZ4QzBjM05nMzF1dEdtVHZRTFB5WGlUSjI3N2hxcWs4c0c0UjlmUnJ4Qk9WMTJhNFVPblNZc2tYUQ?oc=5",
+   "src": "한국경제",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-09 08:14",
@@ -4071,7 +4193,21 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 1
+   "more": 2
+  },
+  {
+   "d": "2026-12-09 08:52",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG씨엔에스, AI 인프라·금융권 수주 확대…성장 동력 '다변화' - 프라임경제",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE53WTJDTHg3TEFzdFNvQXA2VS1peWdOb1Y5cWdaRkRzS013OW5kZm5penlGWTE2TEZ0dTh1NThyTXd6MVlmaUJBc2x4MnhEQ25jc2h4SWtvU2xVTlY4UjE2Uk41bmVmYWJpX3F2UnFoMEp5QQ?oc=5",
+   "src": "프라임경제",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-09 09:22",
@@ -4085,7 +4221,8 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 15
   },
   {
    "d": "2026-12-09 09:23",
@@ -4099,7 +4236,8 @@
    "src": "톱스타뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": true,
+   "more": 2
   },
   {
    "d": "2026-12-09 09:27",
@@ -4111,6 +4249,49 @@
    "t": "한화오션, 3.2조원 '통 큰 수주'…LNG선 10척 확보 - 이투데이",
    "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA5OFk4V1FUbXloRm44VEFaTUdhcVM3SzhZWXlQUzZEY2FDUXBVMFhVRDNpYlN5bkloLVdZTGFtV0E5clRzTkl3czR1SXk4eTBqX0dCWA?oc=5",
    "src": "이투데이",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 36
+  },
+  {
+   "d": "2026-12-09 09:32",
+   "s": "000500.KS",
+   "nm": "가온전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "가온전선, 美 AI 데이터센터 대형 수주 잇따라…장기계약 매출 본격화에 성장 전망도 ‘맑음’ - 직썰",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBPRFBkVDRFSjVYSWg2SmoyMkx0bVpScXRvVGhYcTYzbmRyX0Ezb0V0UWxFUDM3OWpLVXprOEJiZEFsRU55ZzRVdlZZSC1IY3pNd0FsX1ZqaFU4YmNLaFktMk1xc2p3QkEw0gFsQVVfeXFMUGRodF9Rc2FCbGFkeExzZWZYVnhLemprX1pYTEhVNG1XMk53aDF4al9NSE1NZ2lzRjlwVWF4Y2hOX3c3a3Q4UzBERWZ3ZzItc1MySkxnQkpCNURCU3FFeGQ4N1phbXJGOXo1NzJQ?oc=5",
+   "src": "직썰",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 09:37",
+   "s": "000500.KS",
+   "nm": "가온전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "가온전선, 美 AI 데이터센터서 1340억 수주…수주잔고 1조원 돌파 눈앞 - 아시아투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5nX2s1UnhBMnA2bTNrR0tJZ2tlSjhwTmZtS1FYTHhFWkxPb1FJVl96TFNEMGUwY3Ewb25aTHdzb0dJWGNTSjB2QWozclExT19uVjYzSnpwVEIxaEhMcTc3RjZYUklvNUpDcFBEcQ?oc=5",
+   "src": "아시아투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-09 09:41",
+   "s": "000500.KS",
+   "nm": "가온전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "가온전선, 美 초대형 AI 데이터센터에 1,340억 원 규모 버스덕트 단독 수주 - 통신일보",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9iTnkxSnhrTUdwM1dWSkRQQmFXYW85LUpDenpqeFVkUDFXbTJLajJRWk5aTFY0NmtNOUZ3MDc4QTFGbnBzVG1xWGNfbTlqUk1yVE5nQi1qNHQ3bGpILXI2eHFubkRvTGNjSHc?oc=5",
+   "src": "통신일보",
    "ma": false,
    "warn": false,
    "big": true
@@ -4212,6 +4393,91 @@
    "ma": false,
    "warn": true,
    "big": false
+  },
+  {
+   "d": "2026-12-09 11:40",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "반도체 계열사까지 2.3조에 매각 추진…최태원, SK하이닉스 넘어 ‘AI 제국’ 승부수 - 데일리25",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBqYlNjUTdkUl9LQkJSMjlfeERrX2xBck05MHpRQ3o2NDVUZk5vSGxiTDlUOG5qOTc3N3dKRHZoanhyQTd1N2ZhUU9kRjg2Z3FuendUMU9WNzFLSjhMU09qQXlXUkQ5bFVQVFNNcQ?oc=5",
+   "src": "데일리25",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-09 12:21",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "RKLB Stock Slips Overnight Despite NASA Contract Win — Retail Bulls See More To The Deal Than Its $37M Price Tag",
+   "u": "https://stocktwits.com/news-articles/markets/equity/rklb-stock-nasa-contract-win-retail-bulls-more-to-deal-than-37m-price-tag/cN5jKY1R9ve?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 12:51",
+   "s": "207940.KS",
+   "nm": "삼성바이오로직스",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "5공장 가동에 펩타이드 더한 삼성바이오로직스…“내년 수주 회복 주목” - 쿠키메디",
+   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA1TTBEaFIwNW1IRU1mTkVUcGRzRk04TkxhNnpGSzNDenlIcUlkRmlSZEhUNmp4ZEpfcVlRMlJlUmxTUjZrWlFRWUh4Vm01bm9jeTRpMG02X00tWnZrUzlsSW1iSQ?oc=5",
+   "src": "쿠키메디",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 14:01",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "DL그룹, 메종글래드 제주 2200억에 매각 - 한스경제",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBNclV3QzRtZGxIMzVoeWNUcjhVMlpvSWxfU1dvTGVTUGdudDdka2pyV0dVZlhsdmJYb01IN203N01MWmZnaFBBWnUxOE9wWEROS0drLVNqaHFnZXdLUFg0cHBvbXdtdlk3Zmx30gFvQVVfeXFMTl9LU3hQU1BHcGRyVlhYMF9TTHpDbmx2MGhYdW5tdGsyNzRHMndwck9sRzZCRjJxTUx2eXB4M2dnV2NPVnRYVmhweWowZlZ3MU1xbF8zbWNPbXRjXy1UeW1rVE5SNG5jSGJPQ2VjZGYw?oc=5",
+   "src": "한스경제",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-09 14:02",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "알체라, 현대모비스와 8억9800만원 규모 딥러닝 학습용 데이터 공급계약 - 디지털투데이",
+   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBZOGtkejAyTGxsSFJEQ3VqTUpxcWZiSTJXbDctYnFUdFdfWlNsdnZYM0xsNElLcTZMLWZ2Qm1FOHVTMjB2Y25WTG5vZ3ZtUUtqWjdQRU5pRGVKb09XRkFXVFU1X2NDRkhHQVlyM0tia0ZqVEN5cW1mdjJHaw?oc=5",
+   "src": "디지털투데이",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-09 14:12",
+   "s": "MOD",
+   "nm": "모덱서스 MOD",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "냉각",
+   "t": "Modexus Stock Rockets After Samsung’s $14.5B Buyout",
+   "u": "https://stocktwits.com/news-articles/markets/equity/modexus-stock-rockets-after-samsung-s-14-5-b-buyout/cN5jlFxR9vW?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
   }
  ]
 }
