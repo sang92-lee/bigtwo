@@ -1,7 +1,7 @@
 {
- "t": "2026-12-09T18:27:32+09:00",
- "n": 323,
- "new": 8,
+ "t": "2026-12-09T20:27:29+09:00",
+ "n": 327,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1847,7 +1847,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-06 07:00",
@@ -1974,7 +1974,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-06 10:25",
@@ -1989,7 +1989,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-06 10:30",
@@ -2102,7 +2102,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-06 17:09",
@@ -2117,7 +2117,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-06 17:32",
@@ -2146,7 +2146,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 16
   },
   {
    "d": "2026-12-06 22:32",
@@ -2259,7 +2259,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-07 07:58",
@@ -2274,7 +2274,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-07 07:58",
@@ -2318,7 +2318,22 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 42
+   "more": 55
+  },
+  {
+   "d": "2026-12-07 08:19",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 이틀 새 1조6208억원 정비사업 수주…11년 만에 최대 실적 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5XOXBUYzRpbFJ0YS1QTzlzT3ZpNFBRRDFDT1JBdW9TQy1MdjdDdi1rbUVBNVpELVFVa0xxQWhXcWZELVNJcjhRRjNsNUs5RnVsT1kxVUMxM0tzZkYzU0NXcDRWNUozYmdodkIzWi16aUlJU0nSAXdBVV95cUxQSVVyYVoxY1JjaDFLelVEV1YzLUFKNk5GS2pSQzdIaTkzU3pQbG1JcWFPQ1I3Z2p0ZlZ2dUxvTGI5VUtERW42MW9oYjZOSVhRRE5taFVLVzRiVHR3S1VySGduY080RmpfVzFpRHNTeUxUY1RFRlJ1MA?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 2
   },
   {
    "d": "2026-12-07 08:24",
@@ -2389,7 +2404,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 32
   },
   {
    "d": "2026-12-07 08:45",
@@ -2432,21 +2447,6 @@
    "ma": false,
    "warn": false,
    "big": true
-  },
-  {
-   "d": "2026-12-07 09:31",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, ‘1조6천억원 규모 정비사업’ 연이어 수주…올해 최대 실적 경신 - https://www.ppss.kr/",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ZZE91UGhqSkNKNHo5MGM2ODBOS2hvRlpOUEVvS092RjlDb0J4YlFRX0Jrdk9wUXJMNHB6UW9sYzZoRkRkbVdjdl9MeUhUTUx3ODg4Vy1SbmJaZE9YOEJfbFh6SlQ?oc=5",
-   "src": "https://www.ppss.kr/",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 3
   },
   {
    "d": "2026-12-07 09:58",
@@ -2630,7 +2630,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-07 14:17",
@@ -2701,7 +2701,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 14
   },
   {
    "d": "2026-12-07 14:55",
@@ -2758,7 +2758,8 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-07 15:23",
@@ -2801,7 +2802,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-07 16:29",
@@ -3029,7 +3030,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 15
   },
   {
    "d": "2026-12-07 23:44",
@@ -3058,7 +3059,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-08 00:11",
@@ -3143,7 +3144,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 11
   },
   {
    "d": "2026-12-08 02:03",
@@ -3270,7 +3271,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-08 07:43",
@@ -3313,7 +3314,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-08 08:09",
@@ -3752,7 +3753,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 78
   },
   {
    "d": "2026-12-08 16:42",
@@ -3852,7 +3853,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-08 19:42",
@@ -3965,7 +3966,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 00:35",
@@ -4148,7 +4149,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 91
+   "more": 119
   },
   {
    "d": "2026-12-09 07:58",
@@ -4191,7 +4192,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 14
   },
   {
    "d": "2026-12-09 08:08",
@@ -4206,7 +4207,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-09 08:14",
@@ -4250,7 +4251,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 56
+   "more": 78
   },
   {
    "d": "2026-12-09 09:23",
@@ -4265,7 +4266,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-09 09:27",
@@ -4280,7 +4281,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 113
+   "more": 150
   },
   {
    "d": "2026-12-09 09:32",
@@ -4309,7 +4310,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-09 09:41",
@@ -4324,7 +4325,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 09:42",
@@ -4409,7 +4410,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-09 11:12",
@@ -4468,6 +4469,34 @@
    "big": false
   },
   {
+   "d": "2026-12-09 12:54",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "대한항공·아시아나항공 12월 17일 공식 합병… 노선 변경, 항공권 및 마일리지 전환 규정 총정리 - VOCO News",
+   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4tTEs4emJST3FuYnVlZDVTZHBPNVRMeWdCOGdHaUZXdlpadUhZV3lUSFRIUkRmVjB2VjNOYlV1d1duYXU2dWoxdFdiZ1VJeW5BOWdaSUtQbGtyeTVPbmQzLXVTNVBCb0hTcWd1cTI4YktYQVMwTV92a044TQ?oc=5",
+   "src": "VOCO News",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 13:00",
+   "s": "GEV",
+   "nm": "GE버노바 GEV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "Warning for GE Vernova: Power Orders Could “Start to Decline in 2027,” per Julian Mitchell",
+   "u": "https://www.tikr.com/blog/warning-for-ge-vernova-power-orders-could-start-to-decline-in-2027-per-julian-mitchell?ref=yahoofinance&tlnk=yf-261209-gf9h7762&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
    "d": "2026-12-09 13:25",
    "s": "001440.KS",
    "nm": "대한전선",
@@ -4494,7 +4523,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-09 14:01",
@@ -4607,7 +4636,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 16:27",
@@ -4622,7 +4651,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 16:45",
@@ -4691,6 +4720,34 @@
    "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNR0d5Y0F5c1lkVFY0ZERVYkY1YUxDZTFRYTNBdEhucV9La25ERFZYYjg1NzZ0YmcxdHlHVWRhcmFmZlpmRU5fTzJkZXgxMk91TllfMHVVWVY0Q2x4OXJyZ1lvRjlGV3lmbkhxMXliY1htc0tQXzlQWFlDUXdOYzMtZl9wSDRZSE5sREFRUGI1Sll3aXAtOEE?oc=5",
    "src": "데일리바이트",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 17:53",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[종목이 보영] LG씨엔에스, 금융권 전산 수주 확대…GPU 대여 사업 진출 - 스트레이트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9IQ0dRZkJYTl80RExVNzZYT2xjVURpNFYyajhpNHFLN3kyZXhaR21xWFd3MExaOEhsUWN0MXM2NFlKTElqZ3p5amxwZWVwOFJuREFOMnRPd0xmOGFpRlp4N2xtQTNuLUZuLXhGQUh2TWx6V1dTcmhN0gF3QVVfeXFMT0hDR1FmQlhOXzRETFU3NlhPbGNVRGk0VjJqOGk0cUs3eTJleFpHbXFYV3cwTFo4SGxRY3QxczY0WUpMSWpnenlqbHBlZXA4Um5EQU4ydE93TGY4YWlGWng3bG1BM24tRm4teEZBSHZNbHpXV1NyaE0?oc=5",
+   "src": "스트레이트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 19:39",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "켄코아, 대한항공과 아파치헬기 EFAB 부품 공급 계약 - 지디넷코리아",
+   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA3MnppNnZ5MVQ5TFZsd3VkUElRQ0duazBsZXp6TnYyb19Ra2JXMTJCQUE2YlB5cjY3dVlDaFdtX3JqOFlqTUcwdXEwVHdCYmFFOGtXd0Z3?oc=5",
+   "src": "지디넷코리아",
+   "ma": false,
    "warn": false,
    "big": false
   }
