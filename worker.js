@@ -131,7 +131,7 @@ export default {
       // 2026-12-03 빠르게: 전에는 야후(가격) → 나스닥(실적 발표일) → 나스닥(지난 발표일)을 차례로 기다려서 처음 여는 종목은 2~5.6초 걸렸음.
       //   ① 실적 발표일은 가격과 동시에 찾고, 한 번 찾은 날짜는 하루 동안 KV에 기억(earnOf) ② 환율·지수·한국 종목은 나스닥에 묻지 않음
       //   ③ 장이 닫혀 있으면 일봉이 안 바뀌니 다음 장이 열릴 때까지(최대 2시간) 저장본을 씀
-      const t0 = Date.now(), earnP = earnOf(s, env, ctx);
+      const t0 = Date.now(), earnP = earnOf(s, env, ctx), nvP = /^\d{6}\.K[SQ]$/.test(s) ? nvNow(s.slice(0, 6)) : null;
       const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=2y&interval=1d`, {headers: {'User-Agent': 'Mozilla/5.0'}});
       if (!r.ok) return json({error: 'upstream ' + r.status}, 502);
       const d = await r.json(), res0 = d.chart && d.chart.result && d.chart.result[0];
@@ -139,8 +139,8 @@ export default {
       const q = res0.indicators.quote[0], t = res0.timestamp || [], bars = [];
       for (let i = 0; i < t.length; i++) { if (q.close[i] == null || q.open[i] == null) continue;
         bars.push([t[i], +q.open[i].toFixed(4), +q.high[i].toFixed(4), +q.low[i].toFixed(4), +q.close[i].toFixed(4), q.volume[i] || 0]); }
-      const tY = Date.now() - t0, E = await earnP, tE = Date.now() - t0;
-      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: res0.meta.regularMarketPrice, earn: E.earn, earnEst: !!E.earnEst, earnWhy: E.earnWhy || null, bars});
+      const tY = Date.now() - t0, E = await earnP, tE = Date.now() - t0, nv = nvBar(bars, nvP && await nvP);
+      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: nv ? nv.c : res0.meta.regularMarketPrice, live: nv ? nv.t : undefined, earn: E.earn, earnEst: !!E.earnEst, earnWhy: E.earnWhy || null, bars});
       const ttl = chartTtl(s);
       out.headers.set('Cache-Control', 'public, max-age=' + ttl);
       out.headers.set('Server-Timing', `price;dur=${tY}, earn;dur=${tE};desc="${E.src || ''}"`);
@@ -159,6 +159,22 @@ export default {
 };
 // 가격 저장 시간(초): 장이 열려 있을 수 있는 시간에는 10분, 닫혀 있으면 다음 장이 열릴 때까지(최대 2시간). 환율은 늘 10분.
 // 장 시간(넉넉히): 미국 월~금 13:25~21:30 UTC (서머타임·표준시 둘 다 덮음), 한국 월~금 08:55~15:45 KST
+// 한국 종목의 지금 값 (네이버). 2026-12-09 해기 "가격들이 오늘자가 아닌 것 같아서": 야후의 한국 시세는 20분쯤 늦어서,
+//   9시에 장이 열려도 9시 20분까지 어제 종가가 보였고 장중에도 늘 20분 전 값이었음 → 오늘 막대를 네이버 값으로 채움. 네이버가 안 되면 야후 그대로
+async function nvNow(code) {
+  try { const r = await fetch('https://polling.finance.naver.com/api/realtime/domestic/stock/' + code, {headers: {'User-Agent': 'Mozilla/5.0'}, signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined}); if (!r.ok) return null;
+    const x = ((await r.json()).datas || [])[0], n = v => +String(v == null ? '' : v).replace(/,/g, ''); if (!x) return null;
+    const o = {t: String(x.localTradedAt || ''), d: String(x.localTradedAt || '').slice(0, 10), o: n(x.openPrice), h: n(x.highPrice), l: n(x.lowPrice), c: n(x.closePrice), v: n(x.accumulatedTradingVolume) || 0};
+    return /^\d{4}-\d\d-\d\d$/.test(o.d) && o.o > 0 && o.l > 0 && o.h >= o.l && o.c >= o.l && o.c <= o.h ? o : null; } catch (e) { return null; }
+}
+// 야후 일봉 끝에 네이버의 오늘 값을 얹음: 같은 날 막대가 있으면 값을 바꾸고, 없으면(장이 막 열림) 새 막대를 붙임. 한국 일봉의 시각은 그날 09:00(한국) = 00:00 UTC
+function nvBar(bars, nv) {
+  if (!nv || !bars.length) return null;
+  const L = bars[bars.length - 1], ld = new Date((L[0] + 9 * 3600) * 1000).toISOString().slice(0, 10), b = [0, nv.o, nv.h, nv.l, nv.c, nv.v];
+  if (nv.d === ld) { for (let i = 1; i < 6; i++) L[i] = b[i]; return nv; }
+  if (nv.d > ld && Math.abs(nv.c / L[4] - 1) <= 0.31) { b[0] = Date.parse(nv.d + 'T00:00:00Z') / 1000; bars.push(b); return nv; }   // 하루 ±30%를 넘으면 잘못 온 값으로 보고 안 씀
+  return null;
+}
 function chartTtl(s, now = Date.now()) {
   if (/=/.test(s)) return 600;
   const kr = /\.K[SQ]$|^\^K[SQ]/.test(s);
