@@ -1,7 +1,7 @@
 {
- "t": "2026-12-09T14:27:27+09:00",
- "n": 308,
- "new": 20,
+ "t": "2026-12-09T16:27:25+09:00",
+ "n": 316,
+ "new": 10,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1620,7 +1620,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-05 07:16",
@@ -1832,7 +1832,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-06 05:48",
@@ -1847,7 +1847,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-06 07:00",
@@ -1974,7 +1974,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-06 10:25",
@@ -1989,7 +1989,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-06 10:30",
@@ -2102,7 +2102,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-06 17:09",
@@ -2117,7 +2117,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-06 17:32",
@@ -2146,7 +2146,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 8
   },
   {
    "d": "2026-12-06 22:32",
@@ -2259,7 +2259,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-07 07:58",
@@ -2274,7 +2274,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-07 08:04",
@@ -2304,7 +2304,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 28
   },
   {
    "d": "2026-12-07 08:24",
@@ -2375,7 +2375,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 18
   },
   {
    "d": "2026-12-07 08:45",
@@ -2432,7 +2432,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-07 09:58",
@@ -2630,7 +2630,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-07 14:17",
@@ -2701,7 +2701,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 8
   },
   {
    "d": "2026-12-07 14:55",
@@ -2744,7 +2744,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-07 15:23",
@@ -2801,7 +2801,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-07 16:29",
@@ -2885,6 +2885,20 @@
    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ZWlRzMXdnZHJkX3BPd3IzSXlVZ0pfS3FVbFM5c080bk95VUJsaHZWRG1WaVNTR1MySVluc1huakZTMEM1SXNOckZGc3JCUkRWQklKMDU1Sk16alV2WEhJaEN1VEpVYkwxNDFFeQ?oc=5",
    "src": "생생비즈플러스",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-07 17:07",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "DL이앤씨, D타워 효제 타워2 책임임차...선매각 위한 승부수 - 코어비트",
+   "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41OEZhYXdHSXJBRjVIdzYwdXBXMEd1R0hJUEJ6bnBlQTBLSUF1Z3RvTEhNcUxoR1BKTmMtSEtzbjdtYmNMaUtCNWlBd0VVQ1Jw?oc=5",
+   "src": "코어비트",
+   "ma": true,
    "warn": false,
    "big": false
   },
@@ -3015,7 +3029,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 9
   },
   {
    "d": "2026-12-07 23:44",
@@ -3044,7 +3058,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-08 00:11",
@@ -3129,7 +3143,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 5
   },
   {
    "d": "2026-12-08 02:03",
@@ -3256,7 +3270,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-08 07:43",
@@ -3299,7 +3313,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-08 08:09",
@@ -3500,6 +3514,20 @@
    "big": true
   },
   {
+   "d": "2026-12-08 10:36",
+   "s": "251970.KQ",
+   "nm": "펌텍코리아",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "[리포트 브리핑]펌텍코리아, '계절성 없는 성장, 증설로 이어간다' 목표가 108,000원 - 유안타증권 - 뉴스핌",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBvd2ZfSVFERFdBWjgwWC1KeVMwbmw3WVBGRnZVdnZfNEhzb2Fod3BrTmZxTTBmOTdpZ09NYV9mRkVUUVBQelQ0blNYcV9NNXdITE5PRmo3MkVLVE15?oc=5",
+   "src": "뉴스핌",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 11:10",
    "s": "010120.KS",
    "nm": "LS ELECTRIC",
@@ -3683,6 +3711,20 @@
    "big": false
   },
   {
+   "d": "2026-12-08 16:08",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "한화투자증권, LG씨엔에스 목표주가 11만원 상향… AI·금융 수주 기대 - Dosya Haber",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1tYVM2T0NxdVdrNUc4WmRJZDdIU2ttYTh6SS15Y1hZSFBHVFUxcFhKYVk5SzlfVXl6UlhtbkdLX3lTbnVjcVJtTDZEZTlKSXVILXp3bzg0NFlyaTNjQXdXZTJ6VVFqQVpQdWR4Uw?oc=5",
+   "src": "Dosya Haber",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 16:09",
    "s": "041510.KQ",
    "nm": "에스엠",
@@ -3695,7 +3737,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-08 16:33",
@@ -3710,7 +3752,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 38
   },
   {
    "d": "2026-12-08 16:42",
@@ -3798,20 +3840,6 @@
    "big": false
   },
   {
-   "d": "2026-12-08 18:05",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "\"LG CNS, 금융권 AX 수주에 GPU 사업까지…목표가 유지\" [클릭 e종목] - 아시아경제",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9lUzNOSXlYMjZmdkpCLWdJamVDUGcyNG5LRW1ORm9zODB4ZldBSUxKQW02cnBMQ0F6S1Z4WDVkcjB4bEk1Njk5WVZrS1I5YUdpSW5TWjNVeF9FbFlkendDdg?oc=5",
-   "src": "아시아경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-08 18:30",
    "s": "MGNI",
    "nm": "매그나이트 MGNI",
@@ -3824,7 +3852,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-08 19:42",
@@ -3937,7 +3965,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-09 00:35",
@@ -4120,7 +4148,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 63
   },
   {
    "d": "2026-12-09 07:58",
@@ -4163,7 +4191,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 8
   },
   {
    "d": "2026-12-09 08:08",
@@ -4222,7 +4250,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 36
   },
   {
    "d": "2026-12-09 09:23",
@@ -4237,7 +4265,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 5
   },
   {
    "d": "2026-12-09 09:27",
@@ -4252,7 +4280,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 74
   },
   {
    "d": "2026-12-09 09:32",
@@ -4280,7 +4308,8 @@
    "src": "아시아투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-09 09:41",
@@ -4378,7 +4407,8 @@
    "src": "더구루",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-09 11:12",
@@ -4437,6 +4467,35 @@
    "big": false
   },
   {
+   "d": "2026-12-09 13:25",
+   "s": "001440.KS",
+   "nm": "대한전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "호반그룹, 2027년 임원 인사…대한전선 글로벌 사업·건설 수주 강화 - SBS Biz",
+   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wYjg3bzJuTENGN053TGxxQ0dKZW5pVmRpeVN3Q0t5WVppSzdSWFpUV0YzaktnWXZ6dU9UNC1PaVlfV3ZjRThGdUdmc0c2VW14R1kybW56Z2zSAVhBVV95cUxNcGI4N28ybkxDRjdOd0xscUNHSmVuaVZkaXlTd0NLeVlaaUs3UlhaVFdGM2pLZ1l2enVPVDQtT2lZX1d2Y0U4RnVHZnNHNlVteEdZMm1uemds?oc=5",
+   "src": "SBS Biz",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 13:52",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "알체라, 현대모비스와 딥러닝 학습용 데이터 공급 계약 체결 - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFAyaG5WYV9XMFRXMF9abHRBZEJxbkgwQXN5ZjQ4d1JGVW93TEw2eTFBSFJLUldEZjRRcjc0QndiT1ZqblRYZ2pJaEtFcGcwcWdnTDd1Tm5mNHdWM3ZMT3p4RWhuWVdrVm42LTkyVFJoTXc2QQ?oc=5",
+   "src": "톱스타뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 2
+  },
+  {
    "d": "2026-12-09 14:01",
    "s": "000210.KS",
    "nm": "DL",
@@ -4451,19 +4510,18 @@
    "big": true
   },
   {
-   "d": "2026-12-09 14:02",
+   "d": "2026-12-09 14:04",
    "s": "012330.KS",
    "nm": "현대모비스",
    "f": "robot",
    "fk": "로봇",
    "b": "관절 부품",
-   "t": "알체라, 현대모비스와 8억9800만원 규모 딥러닝 학습용 데이터 공급계약 - 디지털투데이",
-   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBZOGtkejAyTGxsSFJEQ3VqTUpxcWZiSTJXbDctYnFUdFdfWlNsdnZYM0xsNElLcTZMLWZ2Qm1FOHVTMjB2Y25WTG5vZ3ZtUUtqWjdQRU5pRGVKb09XRkFXVFU1X2NDRkhHQVlyM0tia0ZqVEN5cW1mdjJHaw?oc=5",
-   "src": "디지털투데이",
+   "t": "알체라, 현대모비스와 8억9800만원 규모 공급계약…지난해 매출액 대비 6.07% - CBC뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5IeFQ5cFpwMG85d1NUVG1jNW9WaTRJdUlwSHVsdWY4QVBpc01xbUtPZmkzbUNIcmUtTC1BM0xrSXBCM254MDdLT1FGeXFfNXJRTG1aU3VkOFV4YUt1eTRWUEFsS1ZYX2pY?oc=5",
+   "src": "CBC뉴스",
    "ma": false,
    "warn": false,
-   "big": false,
-   "more": 1
+   "big": false
   },
   {
    "d": "2026-12-09 14:12",
@@ -4474,6 +4532,62 @@
    "b": "냉각",
    "t": "Modexus Stock Rockets After Samsung’s $14.5B Buyout",
    "u": "https://stocktwits.com/news-articles/markets/equity/modexus-stock-rockets-after-samsung-s-14-5-b-buyout/cN5jlFxR9vW?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-09 14:32",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "위기의 가전 넘어 AI 데이터센터로… 삼성은 ‘빅딜’ M&A, LG는 자체 개발로 승부수 - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdzlUVEd3UGs3c1JPaHVFMGFLaW9zZjJ5Tk1ha1lGYlZ0SEdKX2RCSEwtcGVXbTdqcU54TnF0OFh1MGZwNTd4dGFkYTA0eUozNGVOSjlTQ2NWSm9WMnptOXVjb0xkYnZMc0VpOXFhYVl3VXhIYm9qbkF4dUFYRUQ1Vk4yTlU4RUIyLXlKV3dYWGhlVkNJRnfSAZYBQVVfeXFMTnc5VFRHd1BrN3NST2h1RTBhS2lvc2YyeU5NYWtZRmJWdEhHSl9kQkhMLXBlV203anFOeE5xdDhYdTBmcDU3eHRhZGEwNHlKMzRlTko5U0NjVkpvVjJ6bTl1Y29MZGJ2THNFaTlxYWFZd1V4SGJvam5BeHVBWEVENVZOMk5VOEVCMi15Sld3WFhoZVZDSUZ3?oc=5",
+   "src": "Chosunbiz",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 14:39",
+   "s": "MOD",
+   "nm": "모덱서스 MOD",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "냉각",
+   "t": "Modexus Solutions (MOD) Locks In $14.2 Billion Takeover Agreement",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/modexus-solutions-mod-locks-14-053934248.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-09 14:56",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "삼성은 M&A, LG는 기술개발…AI 냉각시장 경쟁 격화 - 뉴스토마토",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9lcU10ZWRTeHBVZ3l6OVN3Y0c0MDFRUXBJdGtMTjR2OEtCdVd4dVJmNERmMVZXODBWbFpPVFVCeldWRVpVLTljeHhObW1pMDNlbldleXJTQWh3dTBQNkdvYw?oc=5",
+   "src": "뉴스토마토",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-09 16:09",
+   "s": "MOD",
+   "nm": "모덱서스 MOD",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "냉각",
+   "t": "Samsung Electronics to acquire data center cooling tech company Modexus for $14.5B",
+   "u": "https://finance.yahoo.com/technology/articles/samsung-electronics-acquire-data-center-070911333.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": true,
    "warn": false,
