@@ -139,8 +139,9 @@ export default {
       const q = res0.indicators.quote[0], t = res0.timestamp || [], bars = [];
       for (let i = 0; i < t.length; i++) { if (q.close[i] == null || q.open[i] == null) continue;
         bars.push([t[i], +q.open[i].toFixed(4), +q.high[i].toFixed(4), +q.low[i].toFixed(4), +q.close[i].toFixed(4), q.volume[i] || 0]); }
-      const tY = Date.now() - t0, E = await earnP, tE = Date.now() - t0, nv = nvBar(bars, nvP && await nvP);
-      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: nv ? nv.c : res0.meta.regularMarketPrice, live: nv ? nv.t : undefined, earn: E.earn, earnEst: !!E.earnEst, earnWhy: E.earnWhy || null, bars});
+      const usP = /^[A-Z][A-Z\-]{0,6}$/.test(s) && res0.meta.currency === 'USD' ? nvExt(s + (/^(NMS|NGM|NCM|NAS)/.test(res0.meta.exchangeName || '') ? '.O' : '')) : null;
+      const tY = Date.now() - t0, E = await earnP, tE = Date.now() - t0, nv = nvBar(bars, nvP && await nvP), ux = usP ? await usP : null, nu = nvBar(bars, nvPick(ux), -5), ext = extOf(ux, bars);
+      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: nv ? nv.c : nu ? nu.c : res0.meta.regularMarketPrice, live: nv ? nv.t : undefined, earn: E.earn, earnEst: !!E.earnEst, earnWhy: E.earnWhy || null, ext: ext || undefined, bars});
       const ttl = chartTtl(s);
       out.headers.set('Cache-Control', 'public, max-age=' + ttl);
       out.headers.set('Server-Timing', `price;dur=${tY}, earn;dur=${tE};desc="${E.src || ''}"`);
@@ -163,22 +164,41 @@ export default {
 //   9시에 장이 열려도 9시 20분까지 어제 종가가 보였고 장중에도 늘 20분 전 값이었음 → 오늘 막대를 네이버 값으로 채움. 네이버가 안 되면 야후 그대로
 async function nvNow(code) {
   try { const r = await fetch('https://polling.finance.naver.com/api/realtime/domestic/stock/' + code, {headers: {'User-Agent': 'Mozilla/5.0'}, signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined}); if (!r.ok) return null;
-    const x = ((await r.json()).datas || [])[0], n = v => +String(v == null ? '' : v).replace(/,/g, ''); if (!x) return null;
-    const o = {t: String(x.localTradedAt || ''), d: String(x.localTradedAt || '').slice(0, 10), o: n(x.openPrice), h: n(x.highPrice), l: n(x.lowPrice), c: n(x.closePrice), v: n(x.accumulatedTradingVolume) || 0};
-    return /^\d{4}-\d\d-\d\d$/.test(o.d) && o.o > 0 && o.l > 0 && o.h >= o.l && o.c >= o.l && o.c <= o.h ? o : null; } catch (e) { return null; }
+    return nvPick(((await r.json()).datas || [])[0]); } catch (e) { return null; }
+}
+// 네이버 시세 한 줄 → {t 거래 시각, d 거래소 날짜, o·h·l·c·v}. 값이 어긋나면 null (한국·미국 같은 꼴)
+function nvPick(x) {
+  if (!x) return null; const n = v => +String(v == null ? '' : v).replace(/,/g, '');
+  const o = {t: String(x.localTradedAt || ''), d: String(x.localTradedAt || '').slice(0, 10), o: n(x.openPrice), h: n(x.highPrice), l: n(x.lowPrice), c: n(x.closePrice), v: n(x.accumulatedTradingVolume) || 0};
+  return /^\d{4}-\d\d-\d\d$/.test(o.d) && o.o > 0 && o.l > 0 && o.h >= o.l && o.c >= o.l && o.c <= o.h ? o : null;
 }
 // 야후 일봉 끝에 네이버의 오늘 값을 얹음: 같은 날 막대가 있으면 값을 바꾸고, 없으면(장이 막 열림) 새 막대를 붙임. 한국 일봉의 시각은 그날 09:00(한국) = 00:00 UTC
-function nvBar(bars, nv) {
+//   미국(tz -5): 2026-12-09 야후가 12/08 일봉을 빈 값(종가 null)으로 줘서 앱에 12/07 종가가 보였음 → 네이버 정규장 값으로 채움. 미국 일봉의 시각은 09:30(동부) = 14:30 UTC
+function nvBar(bars, nv, tz = 9) {
   if (!nv || !bars.length) return null;
-  const L = bars[bars.length - 1], ld = new Date((L[0] + 9 * 3600) * 1000).toISOString().slice(0, 10), b = [0, nv.o, nv.h, nv.l, nv.c, nv.v];
+  const L = bars[bars.length - 1], ld = new Date((L[0] + tz * 3600) * 1000).toISOString().slice(0, 10), b = [0, nv.o, nv.h, nv.l, nv.c, nv.v];
   if (nv.d === ld) { for (let i = 1; i < 6; i++) L[i] = b[i]; return nv; }
-  if (nv.d > ld && Math.abs(nv.c / L[4] - 1) <= 0.31) { b[0] = Date.parse(nv.d + 'T00:00:00Z') / 1000; bars.push(b); return nv; }   // 하루 ±30%를 넘으면 잘못 온 값으로 보고 안 씀
+  if (nv.d > ld && Math.abs(nv.c / L[4] - 1) <= 0.31) { b[0] = Date.parse(nv.d + (tz > 0 ? 'T00:00:00Z' : 'T14:30:00Z')) / 1000; bars.push(b); return nv; }   // 하루 ±30%를 넘으면 잘못 온 값으로 보고 안 씀
   return null;
+}
+// 미국 종목의 장전·장후 값 (네이버). 2026-12-09 해기 "종가 말고 지금 시간 가격으로 바꿀 수도 있어?" → "오키"(보기만):
+//   화면 가격·수익률만 이 값으로 보여 주고, 손절·돌파·계좌 매매는 정규장 일봉 그대로(책은 정규장 값을 씀). 나스닥 종목은 '.O', 뉴욕 등은 그대로
+async function nvExt(code) {
+  try { const r = await fetch('https://polling.finance.naver.com/api/realtime/worldstock/stock/' + code, {headers: {'User-Agent': 'Mozilla/5.0'}, signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined}); if (!r.ok) return null;
+    const x = ((await r.json()).datas || [])[0]; return x || null; } catch (e) { return null; }
+}
+// 정규장이 닫혀 있고, 정규장 마감보다 뒤에 장전·장후 거래가 있으면 {p 값, k 장전/장후, t 거래 시각(현지), on 지금 거래 중}. 정규장 종가와 ±50% 넘게 다르면 안 씀
+function extOf(x, bars) {
+  if (!x || !bars.length || x.marketStatus === 'OPEN') return null; const o = x.overMarketPriceInfo; if (!o) return null;
+  const k = {PRE_MARKET: '장전', AFTER_MARKET: '장후'}[o.tradingSessionType], p = +String(o.overPrice || '').replace(/,/g, ''), c = bars[bars.length - 1][4];
+  if (!k || !(p > 0) || Math.abs(p / c - 1) > 0.5 || !(String(o.localTradedAt || '') > String(x.localTradedAt || ''))) return null;
+  return {p, k, t: String(o.localTradedAt), on: o.overMarketStatus === 'OPEN'};
 }
 function chartTtl(s, now = Date.now()) {
   if (/=/.test(s)) return 600;
-  const kr = /\.K[SQ]$|^\^K[SQ]/.test(s);
-  const open = ms => { const d = new Date(ms + (kr ? 9 * 3600e3 : 0)), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); return day >= 1 && day <= 5 && (kr ? m >= 535 && m <= 945 : m >= 805 && m <= 1290); };
+  const kr = /\.K[SQ]$|^\^K[SQ]/.test(s), us = !kr && !/\^/.test(s);
+  // 미국 종목은 장전·장후(미국 동부 04:00~20:00)에도 1분만 기억: 그 사이 네이버의 장전·장후 값이 바뀜. 지수는 정규장만
+  const open = ms => { const d = new Date(ms + (kr ? 9 * 3600e3 : us ? -5 * 3600e3 : 0)), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); return day >= 1 && day <= 5 && (kr ? m >= 535 && m <= 945 : us ? m >= 180 && m <= 1200 : m >= 805 && m <= 1290); };
   if (open(now)) return 60;   // 2026-12-08 해기 "실시간으로 보여주면 좋잖아 장중에": 장중에는 1분만 기억(전에는 10분). 앱이 겨루기를 1분마다 새로 받음
   for (let k = 1; k <= 24; k++) if (open(now + k * 300e3)) return Math.max(300, k * 300);
   return 7200;
