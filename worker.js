@@ -140,7 +140,7 @@ export default {
       for (let i = 0; i < t.length; i++) { if (q.close[i] == null || q.open[i] == null) continue;
         bars.push([t[i], +q.open[i].toFixed(4), +q.high[i].toFixed(4), +q.low[i].toFixed(4), +q.close[i].toFixed(4), q.volume[i] || 0]); }
       const usP = /^[A-Z][A-Z\-]{0,6}$/.test(s) && res0.meta.currency === 'USD' ? nvExt(s + (/^(NMS|NGM|NCM|NAS)/.test(res0.meta.exchangeName || '') ? '.O' : '')) : null;
-      const tY = Date.now() - t0, E = await earnP, tE = Date.now() - t0, nv = nvBar(bars, nvP && await nvP), ux = usP ? await usP : null, nu = nvBar(bars, nvPick(ux), -5), ext = extOf(ux, bars);
+      const tY = Date.now() - t0, E = await earnP, tE = Date.now() - t0, nv = nvBar(bars, nvP && await nvP), ux = usP ? await usP : null, nu = nvBar(bars, nvPick(ux), -5), ext = extOf(ux, bars) || (ux && !ux.overMarketPriceInfo && ux.marketStatus !== 'OPEN' ? await yhExt(s, bars) : null);
       const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: nv ? nv.c : nu ? nu.c : res0.meta.regularMarketPrice, live: nv ? nv.t : undefined, earn: E.earn, earnEst: !!E.earnEst, earnWhy: E.earnWhy || null, ext: ext || undefined, bars});
       const ttl = usP && !ux ? Math.min(chartTtl(s), 10) : chartTtl(s);   // 네이버 값을 못 받았으면 10초만 기억
       out.headers.set('Cache-Control', 'public, max-age=' + ttl);
@@ -194,6 +194,20 @@ function extOf(x, bars) {
   const k = {PRE_MARKET: '장전', AFTER_MARKET: '장후', OVERNIGHT: '주간거래'}[o.tradingSessionType], p = +String(o.overPrice || '').replace(/,/g, ''), c = bars[bars.length - 1][4];
   if (!k || !(p > 0) || Math.abs(p / c - 1) > 0.5 || !(String(o.localTradedAt || '') > String(x.localTradedAt || ''))) return null;
   return {p, k, t: String(o.localTradedAt), on: o.overMarketStatus === 'OPEN'};
+}
+// 네이버가 장 밖 값을 아예 안 주는 종목(12/09 해기 "매그나이트는 31.22인데"): 야후 1분봉(장전·장후 포함)의 마지막 값.
+// 야후에는 주간거래가 없어서 한국 낮에는 장후 마지막 값이 나옴. 정규장 안의 값이면 안 씀, 정규장 종가와 ±50% 넘게 다르면 안 씀
+async function yhExt(s, bars) {
+  try {
+    const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=1d&interval=1m&includePrePost=true`, {headers: {'User-Agent': 'Mozilla/5.0'}, signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined});
+    if (!r.ok) return null;
+    const x = (((await r.json()).chart || {}).result || [])[0], reg = x && x.meta && x.meta.currentTradingPeriod && x.meta.currentTradingPeriod.regular;
+    if (!reg || !x.timestamp) return null;
+    const T = x.timestamp, C = x.indicators.quote[0].close; let i = T.length - 1; while (i >= 0 && C[i] == null) i--; if (i < 0) return null;
+    const ts = T[i], k = ts >= reg.end ? '장후' : ts < reg.start ? '장전' : null, p = +C[i].toFixed(4), c = bars[bars.length - 1][4];
+    if (!k || !(p > 0) || Math.abs(p / c - 1) > 0.5 || ts <= bars[bars.length - 1][0]) return null;
+    return {p, k, t: new Date(ts * 1000).toISOString(), on: Date.now() / 1000 - ts < 900, src: 'yahoo'};
+  } catch (e) { return null; }
 }
 function chartTtl(s, now = Date.now()) {
   if (/=/.test(s)) return 600;
