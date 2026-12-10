@@ -81,7 +81,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .addbox summary::-webkit-details-marker{display:none}
 .addbox summary::after{content:'';margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
 .addbox[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}.addbox summary:active,.lib summary:active,.more>summary:active,.linkbtn:active,button.dsec:active,.chip.add:active{opacity:.5}.fbar button:active:not([aria-pressed="true"]){background:rgba(0,0,0,.06)}details[open]>:not(summary),.rowd,.engp>*,.ehd{animation:fold .22s cubic-bezier(.2,.8,.2,1)}@keyframes fold{from{opacity:0;transform:translateY(-6px)}}
-.addbox summary .cnt{margin-left:auto}.addbox summary .cnt+*{margin-left:0}
+.addbox summary .cnt,.addbox summary .sval{margin-left:auto}.addbox summary .cnt+*{margin-left:0}.addbox summary:has(.sval)::after{margin-left:0}.addbox summary .sval{font-weight:400;color:var(--muted)}
 .addbox>summary.sec{font-size:22px;font-weight:700;letter-spacing:-.025em;min-height:44px}
 .tools{padding:0 16px!important;display:block}
 .tools>.addbox{background:none;border-radius:0;padding:0;margin:0}
@@ -212,7 +212,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .diag{margin:4px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
 .stg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;padding-top:12px;border-top:.5px solid var(--line)}.stg span{font-size:14px;text-align:center;padding:6px 0;border-radius:8px;background:var(--track);color:var(--muted)}.stg .on{font-weight:700;color:#fff}.stg .s1{background:#8e8e93}.stg .s2{background:var(--up)}.stg .s3{background:#c98f00}.stg .s4{background:var(--down)}
 .calh{display:flex;align-items:center;justify-content:space-between}.calh b{font-size:17px}.calh .linkbtn{min-width:44px;justify-content:center;font-size:22px}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .wk{font-size:13px;color:var(--muted);text-align:center;padding:2px 0}.wk7{font-size:14px}.wk7.on{font-weight:700;color:var(--ink)}.cal button{min-height:44px;border:0;border-radius:10px;background:none;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}.cal button i{width:5px;height:5px;border-radius:50%}.cal button.memo i{background:var(--brand)}.cal button.has{box-shadow:inset 0 0 0 1.5px var(--line)}.cal button.now{font-weight:700;color:var(--brand-text)}.cal button[aria-pressed="true"]{background:var(--brand);color:#fff}.cal button[aria-pressed="true"].memo i{background:#fff}.card.tdos{padding:0;overflow:hidden}.tdorec{display:grid;gap:8px;padding:0 16px 14px 52px}.tdo{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:44px;padding:13px 16px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.tdo+.tdo{box-shadow:inset 0 .5px 0 var(--line)}.tdo .bx{flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:transparent}.tdo[aria-pressed=true] .bx{background:var(--ok-ink);box-shadow:none;color:#fff}.tdo .tx b{display:block;font-size:17px;font-weight:600;line-height:1.35}.tdo .tx small{display:block;font-size:15px;color:var(--muted);margin-top:2px;line-height:1.4;text-wrap:pretty}.tdo[aria-pressed=true] .tx b,.tdo[aria-pressed=true] .tx b .ds{color:var(--muted);text-decoration:line-through}.mksum{margin:10px 0 0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.35}.say{display:grid;padding:4px 0 6px}.sayi{display:grid;gap:5px;padding:10px 0}.sayi+.sayi{border-top:.5px solid var(--line)}.sayk{justify-self:start;font-size:14px;font-weight:700;color:var(--muted);background:var(--track);border-radius:7px;padding:2px 8px}.sayk.do{color:var(--ok-ink);background:var(--ok-bg)}.sayk.jd{color:var(--bad-ink);background:var(--bad-bg)}.say p{margin:0;font-size:15px;font-weight:400;color:var(--ink);line-height:1.5}
-.cmd.now{grid-template-columns:1fr;gap:2px;padding-top:6px}.cmd.now span{font-size:15px;color:var(--muted)}.cmd.now b{font-size:21px;text-align:left;white-space:normal}.cmd.now b .ck{white-space:normal}
+.cmd.now{grid-template-columns:1fr;gap:2px;padding-top:6px}.cmd.now span{font-size:15px;color:var(--muted)}.cmd.now b{font-size:21px;text-align:left;white-space:normal;text-wrap:balance}.cmd.now b .ck{white-space:normal}
 .cmd span small{display:block;font-size:15px;color:var(--muted);margin-top:2px}.lt{font-size:19px;font-weight:600;line-height:1.45;letter-spacing:-.015em;margin:0}.ck,.cmd .ck,.cmd b .ck,.cmd small .ck{display:inline-block;white-space:nowrap;font-size:inherit;color:inherit;font-weight:inherit;line-height:inherit}.cmd .nowsub{grid-column:1/-1;font-size:15px;color:var(--ink2);font-weight:600}.cmd .cmdsub{grid-column:1/-1;font-style:normal;font-size:15px;color:var(--ink2);line-height:1.4;background:var(--track);border-radius:10px;padding:8px 12px;margin-top:6px}
 .mm .why{font-size:15px;color:var(--muted);padding:0 0 10px}
 .pf{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}.pf svg{width:132px;height:132px;display:block}
@@ -302,7 +302,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .mb4{margin:0 0 4px}.mb6{margin:0 0 6px}.mb8{margin:0 0 8px}.mb14{margin:0 0 14px}.lead{margin:-4px 0 6px}
 .between{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.between.ac,.ac{align-items:center}
 .hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hrow.t15{gap:12px;align-items:baseline}
-.wrapx{flex-wrap:wrap}.f1{flex:1}.js{justify-self:start}.tr{text-align:right}.tc{text-align:center}.pre{white-space:pre-line}.tap{cursor:pointer}
+.wrapx{flex-wrap:wrap}.nobr{white-space:nowrap}.f1{flex:1}.js{justify-self:start}.tr{text-align:right}.tc{text-align:center}.pre{white-space:pre-line}.tap{cursor:pointer}
 .cols2{display:grid;grid-template-columns:1fr 1fr}.cols2.g8{gap:8px}.cols-auto{grid-template-columns:1fr auto;align-items:center}
 .t11{font-size:12px}.t12{font-size:14px}.t13{font-size:15px}.t15{font-size:15px}.t17b{font-size:17px;font-weight:600}.t22{font-size:22px;font-weight:700;line-height:1.35}
 .w5{font-weight:500}.w6{font-weight:600}.ink{color:var(--ink)}.down{color:var(--down)}.brandb{color:var(--brand-text);font-weight:700}
@@ -1981,13 +1981,13 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
       const a=L.filter(f=>c[f.id]).sort((p,q)=>c[q.id]-c[p.id]).map(f=>f.k+' '+c[f.id]);if(c[''])a.push('오늘의 발견 '+c['']);
       const lab=x=>x.t==='i'?'오늘의 발견'+(x.x.kind?' · '+x.x.kind:''):((L[fi[x.f]]||{}).k||'')+(x.b?' › '+x.b:'')+' · '+ITK[x.t]+(x.t==='w'&&x.x.n?' · '+x.x.n:''),N=3,P=[];for(const x of R)if(P.length<N&&!P.some(y=>y.f===x.f))P.push(x);for(const x of R)if(P.length<N&&!P.includes(x))P.push(x);
       itW.replaceChildren(el('b',{text:`새로 공부된 내용 ${R.length}개`}),el('span',{class:'why',text:a.slice(0,4).join(' · ')+(a.length>4?` 외 ${a.length-4}곳`:'')}),
-        ...(itAll?R:P).map(x=>el('button',{type:'button',class:'dsec',cx:'nw',onclick:()=>itGo(x)},[el('b',{text:lab(x)}),el('p',{class:'t15',text:x.x.t})])),
+        ...(itAll?R:P).map(x=>el('button',{type:'button',class:'dsec',cx:'nw',onclick:()=>itGo(x)},[el('b',{cx:'dots',text:lab(x)}),el('p',{class:'t15',text:x.x.t})])),
         R.length>N?el('button',{type:'button',class:'linkbtn',text:itAll?`처음 ${N}개만 보기`:`나머지 ${R.length-N}개 더 보기`,onclick:()=>{itAll=!itAll;itDraw()}}):null,
         el('span',{class:'why',text:'글을 누르면 그 물길이 열려요. 열어 본 다음 날 여기서 빠져요'}))};
   const MV=L.map(f=>{const b=f.pw>0&&B0(f.id);return b?{f,b,d:(f.pw||0)-(b.pw||0)}:null}).filter(Boolean),UP=MV.filter(x=>x.d>0).sort((a,b)=>b.d-a.d),DN=MV.filter(x=>x.d<0).sort((a,b)=>a.d-b.d),
-    mvs=a=>a.slice(0,4).map(x=>x.f.k+' '+(x.b.pw||0)+'→'+(x.f.pw||0)).join(', ')+(a.length>4?' 외 '+(a.length-4)+'곳':''),
+    mvs=a=>[...a.slice(0,4).flatMap((x,i)=>[i?', ':'',el('span',{class:'nobr',text:x.f.k+' '+(x.b.pw||0)+'→'+(x.f.pw||0)})]),a.length>4?' 외 '+(a.length-4)+'곳':''].filter(Boolean),
     mvBox=MV.length?el('div',{class:'verdict meh'},[el('b',{cx:'dots',text:UP.length||DN.length?md(MV[0].b.d)+'보다 물이 늘어난 곳 '+UP.length+' · 줄어든 곳 '+DN.length:md(MV[0].b.d)+'부터 물 높이가 그대로예요'}),
-      UP.length?el('span',{class:'why',text:'늘어남: '+mvs(UP)}):null,DN.length?el('span',{class:'why',text:'줄어듦: '+mvs(DN)}):null]):null;
+      UP.length?el('span',{class:'why'},['늘어남: ',...mvs(UP)]):null,DN.length?el('span',{class:'why'},['줄어듦: ',...mvs(DN)]):null]):null;
   const top=el('div',{class:'card',cx:'st8'}),det=el('div',{cx:'st8'}),leg=()=>el('div',{class:'tags',cx:'bal'},FLO.map(k=>el('span',{class:'tg'},[el('span',{class:'dot',cx:k}),tx(ST[k])])).concat([el('span',{class:'tg',cx:'txt'},[tx('물 높이 = 강도')]),el('span',{class:'tg'},[el('span',{class:'mk up'},[el('i',{class:'tri'})]),tx((F.tr||{}).up||'세지는 중')]),el('span',{class:'tg'},[el('span',{class:'mk dn'},[el('i',{class:'tri'})]),tx((F.tr||{}).down||'빠지는 중')])]).concat((()=>{const b=L.map(f=>B0(f.id)).find(Boolean);return b?[el('span',{class:'tg'},[el('span',{class:'lg-rise'}),tx(md(b.d)+'보다 차오름')]),el('span',{class:'tg'},[el('span',{class:'lg-gone'}),tx('빠진 자리')])]:[]})())),
     b0d=(L.map(f=>B0(f.id)).find(Boolean)||{}).d;
   // 믿을 만함(12/04 해기 '물길 신뢰도'): 공부해서 이유 확인 → 확인됨 / 공부했지만 근거 모자람 → 근거 부족 / 공부 전 서로 다른 곳 둘 이상 → 공부 전 / 한 곳뿐 → 한 곳만
@@ -3118,7 +3118,7 @@ async function market(V){navRoot();
   V.replaceChildren();
   // 1) 한 줄 결론 (건강 앱 요약 카드)
   const made=(k=>`${k.getMonth()+1}/${k.getDate()} ${String(k.getHours()).padStart(2,'0')}:${String(k.getMinutes()).padStart(2,'0')}`)(new Date(M.made.replace(' UTC','Z').replace(' ','T')));
-  const hv=hcard({tag:'div',flame:1,ic:'mkt',col:'var(--orange)',name:'오늘 시장 날씨',when:`${M.asof.slice(5).replace('-','/')} 종가`,val:v.word,note:v.act,
+  const hv=hcard({tag:'div',flame:1,ic:'mkt',col:'var(--orange)',name:'오늘 시장 날씨',when:`${M.asof.slice(5).replace('-','/')} 종가`,val:v.big||v.word,note:v.act,
     kids:[v.why.length?el('details',{class:'addbox more mt2'},[el('summary',{text:`이유 ${v.why.length}개 보기`}),el('div',{class:'ilist'},v.why.map(w=>el('div',{class:'ili',cx:'linkbtn-s'},[el('span',{text:w})])))]):el('div',{class:'hn',text:'지수·체력·분산일 모두 괜찮아요.'}),
       null]});
   hv.classList.add('t-'+v.tone);V.append(hv);{const mc=miCard(M);if(mc)V.append(mc)}
@@ -3207,7 +3207,7 @@ function cjBody(){const b=syncBody();delete b.watch;delete b.prog;delete b.paper
 async function cjSend(){const id=cjId();if(!id||window.__DEMO)return;try{const r=await (await fetch('/api/cj?id='+id,{method:'PUT',body:JSON.stringify(await cjSeal(cjBody()))})).json();if(r.ts){cjT=Date.now();cjMsg='마지막으로 보낸 때 '+new Date(r.ts).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}else cjMsg='못 보냈어요: '+(r.error||'')}catch(e){cjMsg='못 보냈어요 (인터넷 확인)'}}
 function cjPush(){if(!cjId()||cjTimer||window.__DEMO)return;cjTimer=setTimeout(()=>{cjTimer=null;cjSend()},Math.max(3000,cjT+300e3-Date.now()))}
 function cjCard(redraw){const on=!!cjId();
-  return el('details',{class:'card addbox'},[el('summary',{text:on?'Claude가 내 일지 읽기 켜짐':'Claude가 내 일지 읽기 (꺼짐)'}),el('div',{cx:'st8 mt10'},[
+  return el('details',{class:'card addbox'},[el('summary',{},['Claude가 내 일지 읽기',el('span',{class:'sval',text:on?'켜짐':'꺼짐'})]),el('div',{cx:'st8 mt10'},[
     el('p',{class:'sub',cx:'m0',text:'켜면 내 종목·매매·일지·먼저 맞히기가 해기 맥에만 있는 열쇠로 잠겨서 올라가요. 서버와 다른 사람은 못 풀어요. Claude가 맥에서 풀어 미너비니와 맞게 하고 있는지 봐요.\n동기화 코드는 필요 없어요.'+(cjMsg?'\n'+cjMsg:'')}),
     on?el('button',{class:'btn ghost',type:'button',text:'끄기 (올린 것도 지움)',onclick:async()=>{const id=cjId();try{localStorage.removeItem(CJK)}catch(e){}try{await fetch('/api/cj?id='+id,{method:'DELETE'})}catch(e){}cjMsg='';redraw()}})
       :el('button',{class:'btn ghost',type:'button',text:'켜기',onclick:async()=>{try{localStorage.setItem(CJK,[...crypto.getRandomValues(new Uint8Array(9))].map(b=>b.toString(16).padStart(2,'0')).join(''))}catch(e){return}cjMsg='보내는 중…';await cjSend();redraw()}})])])}
@@ -3224,7 +3224,7 @@ async function syncConnect(k){
 }
 function syncCard(redraw){
   const k=syncCode(),inp=el('input',{type:'text',placeholder:'나만 아는 코드 (10자 이상 추천)','aria-label':'동기화 코드',class:'field',autocomplete:'off'}),msg=el('div',{class:'sub'});
-  const d=el('details',{class:'card addbox'},[el('summary',{text:k?`암호화 백업 켜짐 · ${k.slice(0,2)}${'●'.repeat(4)}`:'내 기록 암호화 백업 (꺼짐)'}),el('div',{cx:'st8 mt10'},k?[
+  const d=el('details',{class:'card addbox'},[el('summary',{},['내 기록 암호화 백업',el('span',{class:'sval',text:k?`${k.slice(0,2)}${'●'.repeat(4)} 켜짐`:'꺼짐'})]),el('div',{cx:'st8 mt10'},k?[
       el('p',{class:'sub',cx:'m0',text:'내 종목·매매 기록·일지·미너비니와 겨루기·수련 기록이 이 폰에서 잠긴 채로 서버에 백업돼요. 서버에는 알아볼 수 없는 글자만 남고, 이 코드를 아는 사람만 풀 수 있어요.\n폰을 바꾸거나 앱을 지워도 같은 코드를 넣으면 그대로 돌아와요.'+(syncMsg?`\n${syncMsg}`:'')}),
       el('button',{class:'btn ghost',type:'button',text:'연결 끊기 (이 기기만)',onclick:()=>{localStorage.removeItem(SKEY);localStorage.removeItem(STS);redraw()}})]:[
       el('p',{class:'sub',cx:'m0',text:'지금 내 기록은 이 폰 안에만 있어요. 앱을 지우거나 폰을 바꾸면 사라져요.\n나만 아는 코드를 정해 넣으면 이 폰에서 잠근 뒤 서버에 백업해요. 서버에는 알아볼 수 없는 글자만 남아요.\n코드를 잊으면 백업을 못 풀어요. 길게(10자 이상) 정하고 따로 적어 두세요. 다른 사이트 비밀번호는 쓰지 마세요.'}),inp,
