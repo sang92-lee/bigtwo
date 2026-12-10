@@ -24,6 +24,11 @@ def merge_cj(a, b):
         s = json.dumps(e, sort_keys=True, ensure_ascii=False)
         if s not in seen: seen.add(s); lg.append(e)
     o['log'] = lg
+    # 고르기(claude_pick.py, 12/10): 고른 순서는 나중에 적힌 쪽, 지난 순서 기록은 합침
+    pa, pb = a.get('pick') or {}, b.get('pick') or {}
+    if pa or pb: o['pick'] = pb if str(pb.get('t') or '') > str(pa.get('t') or '') else pa
+    hs = {str(e.get('t')): e for e in (a.get('picks') or []) + (b.get('picks') or [])}
+    if hs: o['picks'] = [hs[k] for k in sorted(hs)][-120:]
     o['asof'] = max(str(a.get('asof') or ''), str(b.get('asof') or ''))
     return o
 

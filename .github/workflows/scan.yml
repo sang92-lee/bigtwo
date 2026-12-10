@@ -45,7 +45,10 @@ jobs:
         run: |
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
           python scan/flow_judge.py || echo "물길 물 높이 실패 (앞선 지도 유지)"
-          pip install --quiet anthropic && python scan/claude_judge.py || echo "Claude 판단 실패 (앞선 판단 유지)"
+          pip install --quiet anthropic
+          # 고르기 먼저 (12/10): 그물 안 후보 전체에서 Claude가 살 순서를 고름 → 고른 종목은 판단함이 되어 아래 거르기는 나머지 신호만 봄
+          python scan/claude_pick.py || echo "Claude 고르기 실패 (앞선 순서 유지)"
+          python scan/claude_judge.py || echo "Claude 판단 실패 (앞선 판단 유지)"
       # 미너비니·Claude 계좌 하루 운용 (2026-12-04): 그날 종가로 주문을 내고, 전에 낸 주문은 다음 장 시작가로 체결 → acct.json
       - name: 두 계좌 사고팔기
         run: |
@@ -56,7 +59,7 @@ jobs:
         run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
-          git add public/trend/scan.json public/trend/scan_hist.json public/trend/mkt.json public/trend/fund2.json public/trend/hist.json public/trend/surge.json public/trend/names_ko.json public/trend/names_all.json public/trend/ind.json public/trend/agrade.json public/trend/codes_nv.json public/trend/bowl_log.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_track.json public/trend/claude.json public/trend/claude_run.json public/trend/acct.json public/trend/flows.json public/trend/flows_run.json public/trend/flows_lvlog.json scan/universe.txt
+          git add public/trend/scan.json public/trend/scan_hist.json public/trend/mkt.json public/trend/fund2.json public/trend/hist.json public/trend/surge.json public/trend/names_ko.json public/trend/names_all.json public/trend/ind.json public/trend/agrade.json public/trend/codes_nv.json public/trend/bowl_log.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_track.json public/trend/claude.json public/trend/claude_run.json public/trend/claude_pick_run.json public/trend/acct.json public/trend/flows.json public/trend/flows_run.json public/trend/flows_lvlog.json scan/universe.txt
           git diff --cached --quiet || (git commit -m "추세 감별사: 매일 스캔 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))
       # 앱이 쓸 종목의 가격 요청을 미리 한 번씩 불러 둠: 서버가 실적 발표일을 기억해 둬서, 앱에서 처음 여는 종목도 빨리 뜸 (실패해도 무시)
       - name: 가격 요청 미리 불러 두기
