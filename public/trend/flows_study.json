@@ -1,145 +1,6 @@
 [
  {
   "d": "2026-12-03",
-  "id": "fin",
-  "k": "금융",
-  "q": "연준·한은이 금리를 올리는데 금융으로 돈이 정말 오나, 온다면 어느 갈래로 왜?",
-  "reason": "골라서 공부",
-  "flowing": "mixed",
-  "flow_note": "금융 ETF(XLF)는 석 달 -0.4%로 제자리, 그룹 점수는 보험 57~65·은행 44~54·증권 34로 위쪽(93)과 멀어요. 물길 안은 버크셔 +14%·메리츠 +11.2%와 JP모건 -8.3%·KB -13.8%로 갈렸어요.",
-  "num": {
-   "n": 4,
-   "r1m": 1.1,
-   "r3m": 1.4,
-   "a50": 2,
-   "a200": 3,
-   "a50h": [
-    2,
-    1,
-    2
-   ],
-   "acc": 3,
-   "dis": 4,
-   "pw": 2,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "금리 인상이 은행 이자이익을 늘려 은행주로 돈이 온다(지도의 원래 생각)",
-    "for": [
-     "연준 9/16 인상(3.75~4.00%, 2023년 뒤 처음), 12/9 추가 인상 확률 약 96% (CNBC 2026-09-16, FrenzyCap 2026-12-03)",
-     "한국은행도 11/26 3.00→3.25%로 올해 세 번째 인상 (한국경제 2026-11-26)"
-    ],
-    "against": [
-     "인상 기대에 장단기 금리차가 2025년 3월 뒤 가장 좁아져 은행 마진을 누름 (Axios, 2026년 9월 말)",
-     "은행주, S&P 500보다 1990년 뒤 가장 크게 뒤처짐(24/7 2026-10-02); KBW 은행지수 8월 고점보다 약 10% 아래(cash.ch, 2026년 11월)",
-     "JP모건 석 달 -8.3%·큰 거래량 하락일 2/상승일 0; KB는 KB증권 과징금 3,322억에 3분기 순익 1,486억 하향 정정 (비즈워치 2026-11-12)"
-    ],
-    "conf": "낮음"
-   },
-   {
-    "t": "기술주 급락 속 '현금 많고 자사주 사는' 금융으로 피난한다",
-    "for": [
-     "반도체 ETF 석 달 -17.3%·기술 -10.5%일 때 필수소비재·헬스케어·유틸리티가 위쪽, 버크셔 +14%·메리츠 +11.2% (아래 숫자)",
-     "버크셔 3분기 자사주 96억 달러 매입(2분기의 두 배 넘음), S&P보다 16년 만에 가장 크게 앞섬 (포천 2026-11-07, 코인리퍼블릭 2026-11-11)",
-     "메리츠는 3분기까지 자사주 약 8,513억 매입·소각을 이어 감 (국내 보도, 2026년 11월)"
-    ],
-    "against": [
-     "이익은 줄었어요: 버크셔 3분기 영업이익 -6%(127억 달러), 메리츠 3분기 순이익 -26.6% (beancount 2026-11-09, CEO스코어 2026-11-11)",
-     "버크셔 급등을 설명할 회사 발표는 없었음(24/7 2026-11-05); 헤지펀드는 11월 중순 금융주를 8개월 만에 최대 순매도 (헤지위크 2026-11-17)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "고금리·큰 변동성에 보험 운용수익과 거래소 수수료가 는다",
-    "for": [
-     "손보사 3분기 순투자수익 증가: AFG +10%(일회성 제외), 하트포드 +13%, CNA는 높아진 재투자 금리 덕 (각 사 실적, 2026년 10~11월)",
-     "Cboe 3분기 순매출 +18%, 희석 주당이익 4.08달러로 최고(+43%), 당일 만기 옵션 하루 320만 계약 최고 (Cboe 2026-10-30)",
-     "그룹 점수 보험 57~65가 은행 44~54보다 높고, 추천 목록에 팔로마(PLMR, A등급, RS 91)·Cboe(RS 88)·나스닥(RS 84)"
-    ],
-    "against": [
-     "버크셔 3분기 세후 투자수익 27.3억 달러로 1년 전 31.8억보다 줄고, 메리츠화재도 투자이익 감소 (beancount 2026-11-09, CEO스코어 2026-11-11)",
-     "하트포드 증가는 대체투자·자산 증가 몫이 크고, 업종 힘은 손보 59점·증권·중개 34점으로 중간 이하"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "금리는 정말 오르고 있어요(미국 9월 인상·12월 인상 거의 확실, 한국 11월 인상). 그런데 금융 전체로 돈이 오진 않아요. 은행은 금리차 축소·과징금 걱정에 빠지고, 오른 버크셔·메리츠는 이익이 줄었는데 자사주와 피난 수요로 올랐어요. 이익이 느는 거래소·보험은 더 공부할 갈래고, 지도는 그대로 둬요.",
-  "why": "",
-  "wrong": "피난 가설이 틀렸다면 기술주가 반등해도 버크셔·메리츠가 계속 강해요. ‘금리 인상=은행 악재’가 틀렸다면 12/9 인상 뒤 JP모건이 큰 거래량으로 50일선을 되찾고 은행 그룹 점수가 60을 넘어요.",
-  "next": "12/4 미국 11월 고용, 12/9 연준 결정(4.00~4.25%·2027 점도표), 12/10 11월 소비자물가, 1월 중순 은행 4분기 순이자이익, 2월 말 버크셔 투자수익·자사주, 보험 그룹 점수 70 넘나",
-  "chain": [],
-  "chk": [
-   "‘연준이 금리를 올리는 중’ → 맞음: 9/16 0.25%p 인상(3.75~4.00%), 10월 동결, 12/9 인상 확률 약 96%. 한국은행도 11/26 3.25%로 인상",
-   "‘헤지펀드 금융 비중 10년 최고(3분기)’ → 숫자가 다름: 10년 최고는 8월 골드만 집계 보도, 3분기 보유 공시(13F)에선 금융 +0.3%p뿐, 11월 중순엔 금융을 크게 순매도",
-   "‘헬스케어·에너지 비중 확대’ → 일부 맞음: 모건스탠리 3분기 보유 공시 요약에서 대형주 헬스케어 +0.9%p·에너지 +0.6%p (원문 확인 못 함)",
-   "‘체리형부: 고유가→고금리’ → 일부 맞음: 이란 전쟁 고유가로 9월 물가 3.7%(3년 최고)·연준 인상(ABC 보도, 2026년 10월). ‘2027년 내내’는 전망이라 확인 못 함",
-   "물 높이 근거(한 달 +1.1%, 석 달 +1.4%, 50일선 위 2/4) → 맞음, 오늘 숫자와 같아요"
-  ],
-  "src": [
-   {
-    "t": "Fed rate decision September 2026: Rates rise to 3.75%-4%",
-    "u": "https://www.cnbc.com/2026/09/16/fed-rate-decision-september-2026.html",
-    "d": "2026-09-16"
-   },
-   {
-    "t": "December 2026 FOMC Meeting: Rate Probabilities",
-    "u": "https://www.frenzycap.com/fedwatch/2026-12-09",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "What To Expect From The Fed's December Meeting",
-    "u": "https://www.forbes.com/sites/simonmoore/2026/11/09/what-to-expect-from-the-feds-december-meeting/",
-    "d": "2026-11-09"
-   },
-   {
-    "t": "한국은행 11월 금통위 기준금리 3.25% 인상 보도",
-    "u": "https://www.hankyung.com/article/2026112616136",
-    "d": "2026-11-26"
-   },
-   {
-    "t": "올해 마지막 금통위…올해 GDP 성장률 3.9% 전망",
-    "u": "https://ceoscoredaily.com/page/view/2026112609523583844",
-    "d": "2026-11-26"
-   },
-   {
-    "t": "Bank stocks are lagging the S&P 500 by the most since 1990",
-    "u": "https://247wallst.com/investing/etf/2026/10/02/bank-stocks-are-lagging-the-sp-500-by-the-most-since-1990/",
-    "d": "2026-10-02"
-   },
-   {
-    "t": "Hedge funds sell US equities for second week as technology positions unwind",
-    "u": "https://hedgeweek.com/news/hedge-funds-sell-us-equities-for-second-week-as-technology-positions-unwind",
-    "d": "2026-11-17"
-   },
-   {
-    "t": "Berkshire Hathaway Q3 earnings, investment portfolio, buybacks",
-    "u": "https://fortune.com/2026/11/07/berkshire-hathaway-stock-brk-q3-earnings-investment-portfolio-buybacks/",
-    "d": "2026-11-07"
-   },
-   {
-    "t": "Berkshire Has Gained 16% in About 5 Weeks",
-    "u": "https://247wallst.com/investing/2026/11/05/berkshire-has-gained-16-in-about-5-weeks/",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "Berkshire Hathaway stock beats S&P 500 by most in 16 years",
-    "u": "https://www.thecoinrepublic.com/2026/11/11/berkshire-hathaway-stock-beats-sp-500-by-most-in-16-years/",
-    "d": "2026-11-11"
-   }
-  ],
-  "px": {
-   "JPM": 325.1,
-   "BRK-B": 575.96,
-   "105560.KS": 148300.0,
-   "138040.KS": 135900.0
-  },
-  "how": "Claude Code·Max 구독",
-  "applied": false
- },
- {
-  "d": "2026-12-03",
   "id": "build",
   "k": "건설",
   "q": "건설 업종에 지금 돈이 오고 있나, 온다면 어디로 왜 오나?",
@@ -11969,6 +11830,252 @@
     "t": "삼성전자가 미국 데이터센터 냉각기업 모덱서스를 약 150억 달러(약 19.7조 원)에 사는 막바지 협상 중이라는 블룸버그 보도예요. 로봇이 아니라 인공지능 인프라 쪽 큰돈이에요",
     "s": "위키트리(블룸버그 인용)",
     "u": "https://www.wikitree.co.kr/articles/1180674"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-10",
+  "id": "sec",
+  "k": "보안",
+  "new": false,
+  "q": "보안주에 돈이 몰리는 게 실적 때문인가요, 12월 초 암호 경고 때문인가요?",
+  "reason": "공부 뒤 큰 소식 4건: Is Palo Alto Networks (PANW) Overvalued After The NSA Quantu / Palo Alto CEO Warns Of 'Y2K-Scale' Cryptography Shift, Says ",
+  "flowing": "yes",
+  "flow_note": "14개 중 13개가 50일선 위(한 달 전 5개), 한 달 가운데 값 +32%로 지도 전체 +3.2%보다 훨씬 세요. 소프트웨어 업종 펀드(IGV)는 석 달 0%인데 보안만 따로 강해요.",
+  "num": {
+   "n": 14,
+   "r1m": 32.0,
+   "r3m": 30.2,
+   "a50": 13,
+   "a200": 14,
+   "a50h": [
+    5,
+    10,
+    13
+   ],
+   "acc": 90,
+   "dis": 51,
+   "pw": 5,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "AI가 공격하고 일도 하니 지킬 곳이 늘어 반복 매출이 빨라졌다",
+    "for": [
+     "크라우드스트라이크 3분기 새 반복 매출 4.19억 달러 +58%, 연간 목표 +34%→+45%로 올림 (회사 발표·Pulse 2.0, 2026-11-23)",
+     "팔로알토 1분기 차세대 보안 반복 매출 97.3억 달러 +66%, 연간 목표 114.75~115.25억으로 올림 (회사 발표, 2026-11-18)",
+     "옥타 3분기 매출 8.34억 달러 +12%, 앞으로 받을 계약(1년 안) +15% (회사 발표, 2026-12-01)"
+    ],
+    "against": [
+     "팔로알토 +66%에는 인수한 회사 매출이 섞여 있어요",
+     "옥타는 매출 +12%로 느리고, 4분기 주당 이익 전망 0.97~0.99달러가 예상 1.03달러보다 낮았어요 (2026-12-01)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "정부·빅테크가 '새 암호로 빨리 바꿔라' 해서 여러 해 교체 지출이 열린다",
+    "for": [
+     "국가안보국이 12-02 '즉시 서둘러 전환' 권고, 다음 날 아마존·애플·구글 등 8곳 공동 성명 (CNBC·Breaking Defense, 2026-12-03)",
+     "팔로알토 12-03 하루 +14%로 최고가 461.91달러, 12-08까지 5일 +18.5% (24/7 Wall St.·TIKR, 2026-12-03~08)"
+    ],
+    "against": [
+     "정부 성명 스스로 '당장 넓게 퍼진 위협은 아니다'라고 했어요 (Al Jazeera, 2026-12-03)",
+     "마이클 버리가 12-08 팔로알토·크라우드스트라이크 공매도를 직접 밝힘, 매출의 30배라 비싸다는 이유 (TIKR·Motley Fool, 2026-12-08)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "한국은 금융권 해킹과 2027년 공시 의무 확대가 겹쳐 보안주가 뛰었다",
+    "for": [
+     "10월 초 금융권 연쇄 해킹에 안랩·지니언스가 올해 최고가 (디지털데일리, 2026-10-06)",
+     "정보보호산업법 시행령 10-27 공포, 2027-01-01부터 금융회사·공공기관도 공시 의무 (법률신문, 2026-10)",
+     "한 달 새 지니언스 +85.7%, 안랩 +46.5% (이투데이, 2026-12-07)"
+    ],
+    "against": [
+     "소기업은 2029년까지 미뤄졌고, 공시 실효성에 의문이 있어요 (비즈한국)",
+     "방어 성과를 검증한 자료가 주가 상승만큼 나오지 않았다는 지적 (여성경제신문)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 확실히 와요. 바탕은 AI 때문에 지킬 곳이 늘어 크라우드스트라이크·팔로알토 반복 매출이 빨라진 거예요. 12-02~03 암호 경고는 주가에 불을 붙였지만 매출로는 아직 안 보여요. 한국은 해킹과 2027년 공시 확대가 겹쳤는데, 석 달 +190~370%라 실적 확인이 필요해요.",
+  "why": "AI가 공격을 돕고 회사 안에서 에이전트로 일하니 지킬 곳이 늘었어요. 크라우드스트라이크 새 반복 매출 +58%, 팔로알토 차세대 보안 반복 매출 +66%(인수분 포함)예요. 12-02 국가안보국 권고, 12-03 빅테크 8곳 성명이 불을 붙였어요. 한국은 10월 금융권 해킹과 2027-01-01 공시 확대가 겹쳤어요.",
+  "wrong": "2월 실적에서 팔로알토·크라우드스트라이크 반복 매출 목표가 빠지거나, 암호 교체 주문 이야기가 안 나오고, 큰 거래량 하락일이 늘며 50일선 아래로 무너지면 '경고에 올라탄 주가'였던 거예요.",
+  "next": "2027-01-01 한국 공시 확대 시행, 01-26 컴볼트 구독 반복 매출 12.05~12.15억, 2월 중순 팔로알토 반복 매출 목표 114.75~115.25억, 3월 초 크라우드 67.1억",
+  "chain": [
+   {
+    "n": "위협 탐지",
+    "sub": "AI 공격 막",
+    "note": "AI로 공격이 싸지니 막는 쪽 장비·소프트웨어를 늘려야 해요. 반복 매출 숫자가 실제로 빨라지는 곳이 여기예요.",
+    "cos": [
+     "크라우드스트라이크 CRWD",
+     "팔로알토 PANW",
+     "안랩",
+     "지니언스"
+    ],
+    "why": [
+     {
+      "nm": "크라우드스트라이크 CRWD",
+      "why": "새 반복 매출 4.19억 달러 +58%, 전체 62.6억 +27%(11-23). 매출 +28%"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "차세대 보안 반복 매출 97.3억 +66%(인수분 포함), 매출 34.4억 +39%(11-18)"
+     },
+     {
+      "nm": "안랩",
+      "why": "3분기 매출 795억·영업이익 109억, 1년 전보다 늘어남. 석 달 +277% 이미 크게 오름"
+     },
+     {
+      "nm": "지니언스",
+      "why": "금융권 해킹 뒤 한 달 +86%(12-07 기준). 석 달 +369% 이미 크게 오름, 실적은 확인 못 함"
+     }
+    ]
+   },
+   {
+    "n": "암호 바꾸기",
+    "sub": "새 자물쇠",
+    "note": "정부가 새 암호 전환을 서두르라고 해서 인터넷 연결·장비 쪽이 먼저 바뀌어요. 다만 아직 매출 숫자로는 안 보여요.",
+    "cos": [
+     "클라우드플레어 NET",
+     "팔로알토 PANW",
+     "실SQ LAES"
+    ],
+    "why": [
+     {
+      "nm": "클라우드플레어 NET",
+      "why": "빅테크 8곳 성명에 서명한 회사. 매출 +39%로 빨라지는 중"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "경고 날 +14% 최고가. 연 매출 전망 145.2~145.7억으로 올림"
+     },
+     {
+      "nm": "실SQ LAES",
+      "why": "새 암호 칩 회사로 지도에 걸려 있어요. 실적은 이번에 확인 못 함"
+     }
+    ]
+   },
+   {
+    "n": "신원·권한",
+    "sub": "누가 들어오나",
+    "note": "AI 에이전트가 사람 대신 로그인하니 누가 무엇을 하게 둘지 관리할 곳이 늘어요.",
+    "cos": [
+     "옥타 OKTA",
+     "라온시큐어"
+    ],
+    "why": [
+     {
+      "nm": "옥타 OKTA",
+      "why": "3분기 매출 8.34억 +12%, 연간 전망 32.41~32.45억으로 올림. 4분기 이익 전망은 낮음"
+     },
+     {
+      "nm": "라온시큐어",
+      "why": "한국 인증 회사로 지도에 걸려 있어요. 석 달 +192% 이미 크게 오름, 실적은 확인 못 함"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "크라우드스트라이크 새 반복 매출 +58%: 맞음 (4.19억 달러, 2026-11-23 발표)",
+   "12-03 국가안보국·빅테크 8곳 경고: 거의 맞음. 국가안보국 권고는 12-02, 8곳 성명은 12-03 (메타 합류는 한 곳만 보도)",
+   "한국 10월 은행 해킹·2027년 1월 공시 확대: 맞음 (10월 초 금융권 연쇄 해킹, 시행령 10-27 공포·2027-01-01 시행, 소기업은 2029년)",
+   "옥타 12-01 4분기 이익 가이던스 낮음, 장 마감 뒤 -7%: 맞음 (주당 0.97~0.99 vs 예상 1.03, 하락폭은 출처마다 7~8.6%)",
+   "팔로알토 연 매출 전망 145.2~145.7억 달러: 맞음 (11-18 발표, 이전 141~142억)"
+  ],
+  "src": [
+   {
+    "t": "'Do not ignore this': Tech giants urge post-quantum encryption after NSA warning",
+    "u": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "NSA urges 'immediate' shift to post-quantum encryption for National Security Systems",
+    "u": "https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "Tech giants urge shift to post-quantum encryption after US gov't warning",
+    "u": "https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "CrowdStrike Reports Record ARR And Cash Flow",
+    "u": "https://pulse2.com/crowdstrike-reports-record-arr-and-cash-flow-as-falcon-platform-adoption-accelerates/",
+    "d": "2026-11-23"
+   },
+   {
+    "t": "Palo Alto Networks Reports Fiscal First Quarter 2027 Financial Results",
+    "u": "https://investingnews.com/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results/",
+    "d": "2026-11-18"
+   },
+   {
+    "t": "Okta Announces Third Quarter Fiscal Year 2027 Financial Results",
+    "u": "https://investingnews.com/okta-announces-third-quarter-fiscal-year-2027-financial-results/",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Michael Burry Said He'd Short Palo Alto. It Jumped 16% on the Encryption Push",
+    "u": "https://247wallst.com/investing/2026/12/03/michael-burry-said-hed-short-palo-alto-it-jumped-16-on-the-encryption-push-while-crowdstrike-and-cloudflare-surged-15/",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Palo Alto Networks Soars 18% in a Week on the NSA's Encryption Warning. Michael Burry Is S",
+    "u": "https://www.tikr.com/blog/palo-alto-networks-soars-19-in-a-week-on-the-nsas-encryption-warning-michael-burry-is-short-it-is-he-right",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "금융권 연쇄 해킹에 보안주 급등…안랩·지니언스 최고가 기록",
+    "u": "https://www.ddaily.co.kr/page/view/2026100616041697873",
+    "d": "2026-10-06"
+   },
+   {
+    "t": "AI發 암호체계 위협·해킹 부각…한달새 보안주 '급등'",
+    "u": "https://www.etoday.co.kr/news/view/2657126",
+    "d": "2026-12-07"
+   }
+  ],
+  "px": {
+   "CRWD": 246.37,
+   "PANW": 455.87,
+   "ZS": 275.07,
+   "053800.KQ": 213500.0,
+   "CVLT": 173.52,
+   "OKTA": 208.56,
+   "042510.KQ": 25650.0,
+   "263860.KQ": 72100.0,
+   "NET": 349.6,
+   "LAES": 3.06,
+   "RBRK": 109.57,
+   "FTNT": 175.81,
+   "CHKP": 175.39,
+   "FFIV": 401.31
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-12-02",
+    "t": "팔로알토 이사 제임스 고츠가 11-30~12-01에 9.5만 주(약 3,820만 달러)를 팔아 직접 가진 주식을 30% 줄였어요. 미리 정한 매도 계획이라는 표시는 없어요",
+    "s": "24/7 Wall St.",
+    "u": "https://247wallst.com/investing/2026/12/03/a-palo-alto-networks-director-just-sold-30-of-his-direct-stake/"
+   },
+   {
+    "b": "위협 탐지",
+    "d": "2026-11-03",
+    "t": "안랩 3분기 매출 795억 원, 영업이익 109억 원으로 1년 전보다 늘었어요. 테마를 넘어 실적주가 될지는 엇갈려요",
+    "s": "한국경제",
+    "u": "https://www.hankyung.com/article/202611033462i"
+   },
+   {
+    "b": "",
+    "d": "2026-12-08",
+    "t": "마이클 버리가 팔로알토·크라우드스트라이크 공매도를 열었다고 직접 밝혔어요. 팔로알토가 올해 초 매출 10배 아래에서 지금 30배라 비싸다는 이유예요",
+    "s": "Motley Fool",
+    "u": "https://www.fool.com/investing/2026/12/08/big-short-investor-michael-burry-is-betting-against-the-year-s-hottest-cybersecurity-stocks-should-you-sell/"
    }
   ],
   "applied": true
