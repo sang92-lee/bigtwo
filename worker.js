@@ -109,6 +109,12 @@ export default {
           for (const x of [...(v.watch || []), ...(v.mine || [])]) if (x && /^[A-Z.\-]{1,8}$/.test(x.s || '')) set.add(x.s); } cur = r.list_complete ? null : r.cursor; } while (cur);
       return json({tickers: [...set].sort()});
     }
+    // /api/stops (POST) : 안드로이드 앱의 손절선 알림 (2026-12-11 해기 "손절도달알림 만들어줘"). 판단은 아래 stopsCheck
+    if (url.pathname === '/api/stops') {
+      if (req.method !== 'POST') return json({error: 'method'}, 405);
+      let d; try { d = JSON.parse((await req.text()).slice(0, 30000)); } catch (e) { return json({error: 'bad json'}, 400); }
+      return json(await stopsCheck(d, env, ctx));
+    }
     if (url.pathname === '/api/chart') {
       const s = (url.searchParams.get('s') || '').toUpperCase();
       if (!/^[A-Z0-9.\-^=]{1,12}$/.test(s)) return json({error: 'bad symbol'}, 400);
@@ -126,27 +132,7 @@ export default {
         const out = json({s, i: '30m', gmt: res0.meta.gmtoffset || 0, cur: res0.meta.currency, bars});
         out.headers.set('Cache-Control', 'public, max-age=600'); ctx.waitUntil(c30.put(k30, out.clone())); return out;
       }
-      const cache = caches.default, key = new Request(`https://cache.local/chart3/${s}`);   // chart2: 2026-12-09 미국 빈 일봉 고친 뒤 옛 저장본(최대 2시간)을 안 쓰려고 이름을 바꿈
-      let hit = await cache.match(key); if (hit) return hit;
-      // 2026-12-03 빠르게: 전에는 야후(가격) → 나스닥(실적 발표일) → 나스닥(지난 발표일)을 차례로 기다려서 처음 여는 종목은 2~5.6초 걸렸음.
-      //   ① 실적 발표일은 가격과 동시에 찾고, 한 번 찾은 날짜는 하루 동안 KV에 기억(earnOf) ② 환율·지수·한국 종목은 나스닥에 묻지 않음
-      //   ③ 장이 닫혀 있으면 일봉이 안 바뀌니 다음 장이 열릴 때까지(최대 2시간) 저장본을 씀
-      const t0 = Date.now(), earnP = earnOf(s, env, ctx), nvP = /^\d{6}\.K[SQ]$/.test(s) ? nvNow(s.slice(0, 6)) : null;
-      const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=2y&interval=1d`, {headers: {'User-Agent': 'Mozilla/5.0'}});
-      if (!r.ok) return json({error: 'upstream ' + r.status}, 502);
-      const d = await r.json(), res0 = d.chart && d.chart.result && d.chart.result[0];
-      if (!res0) return json({error: 'no data'}, 404);
-      const q = res0.indicators.quote[0], t = res0.timestamp || [], bars = [];
-      for (let i = 0; i < t.length; i++) { if (q.close[i] == null || q.open[i] == null) continue;
-        bars.push([t[i], +q.open[i].toFixed(4), +q.high[i].toFixed(4), +q.low[i].toFixed(4), +q.close[i].toFixed(4), q.volume[i] || 0]); }
-      const usP = /^[A-Z][A-Z\-]{0,6}$/.test(s) && res0.meta.currency === 'USD' ? nvExt(s + (/^(NMS|NGM|NCM|NAS)/.test(res0.meta.exchangeName || '') ? '.O' : '')) : null;
-      const tY = Date.now() - t0, E = await earnP, tE = Date.now() - t0, nv = nvBar(bars, nvP && await nvP), ux = usP ? await usP : null, nu = nvBar(bars, nvPick(ux), -5), ext = extOf(ux, bars) || (ux && !ux.overMarketPriceInfo && ux.marketStatus !== 'OPEN' ? await yhExt(s, bars) : null);
-      const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: nv ? nv.c : nu ? nu.c : res0.meta.regularMarketPrice, live: nv ? nv.t : undefined, earn: E.earn, earnEst: !!E.earnEst, earnWhy: E.earnWhy || null, ext: ext || undefined, bars});
-      const ttl = usP && !ux ? Math.min(chartTtl(s), 10) : chartTtl(s);   // 네이버 값을 못 받았으면 10초만 기억
-      out.headers.set('Cache-Control', 'public, max-age=' + ttl);
-      out.headers.set('Server-Timing', `price;dur=${tY}, earn;dur=${tE};desc="${E.src || ''}"`);
-      ctx.waitUntil(cache.put(key, out.clone()));
-      return out;
+      return chartDaily(s, env, ctx);
     }
     const res = await env.ASSETS.fetch(req);
     if (url.pathname.endsWith('.json')) {
@@ -158,6 +144,89 @@ export default {
     return res;
   },
 };
+// 손절선 알림 (2026-12-11 해기 "손절도달알림 만들어줘")
+//   전에는 안드로이드 앱이 30분마다 '느슨한' 알람으로 /api/chart의 지금 값만 봐서, 폰이 잠든 밤(미국 장)에는 몇 시간씩 밀리거나 빠졌고
+//   장중에 손절선에 닿았다 올라온 날은 놓쳤음. 이제 앱(StopWatch.kt)은 정확한 알람으로 깨어 {list:[{s,stop,name}], st}를 보내고,
+//   여기서 준 알림 글(notes)을 띄우고, 다음에 깰 시각(next)을 지키기만 함. 판단·글·시간표를 여기 두어 규칙을 고칠 때 앱을 다시 안 깔아도 됨.
+//   닿음 = 그날 정규장 저가 ≤ 손절선 (내 주식 탭 '팔기'와 같은 잣대. 책은 정규장 값이라 장전·장후 값은 안 봄)
+//   근접 = 지금 값이 손절선 3% 안. 같은 손절선으로는 처음 닿을 때 한 번(손절선 아래에 계속 있어도 다시 안 울림),
+//   3% 위로 올라갔다 다시 닿으면 또. 근접은 5% 위로 올라갔다 다시 오면 또. 상태(st: 종목|손절선 → 0 조용·1 근접 알림·2 닿음 알림)는 앱이 들고 다님, 서버는 저장 안 함
+async function stopsCheck(d, env, ctx, now = Date.now()) {
+  const list = (Array.isArray(d && d.list) ? d.list : []).map(x => ({s: String((x && x.s) || '').toUpperCase(), stop: +(x && x.stop), name: String((x && x.name) || '').slice(0, 24)}))
+    .filter(x => /^[A-Z0-9.\-]{1,12}$/.test(x.s) && x.stop > 0).slice(0, 40);
+  const st0 = d && d.st && typeof d.st === 'object' && !Array.isArray(d.st) ? d.st : {}, st = {}, notes = [], items = [];
+  await Promise.all(list.map(async x => {
+    const kr = /\.K[SQ]$/.test(x.s), k = x.s + '|' + x.stop, nm = x.name || x.s, old = Math.max(0, Math.min(2, +st0[k] || 0));
+    const q = await Promise.race([quoteLite(x.s, env, ctx).catch(() => null), new Promise(r => setTimeout(() => r(null), 4500))]);
+    if (!q) { st[k] = old; items.push({s: x.s, stop: x.stop, err: 1}); return; }
+    const fm = v => kr ? Math.round(v).toLocaleString('en-US') + '원' : '$' + (+v).toFixed(2), ga = kr ? '이' : '가';
+    const when = q.day === mkt(kr, now).date ? '' : q.day.slice(5).replace('-', '/') + ' ';
+    const hit = q.low <= x.stop || q.px <= x.stop, near = !hit && q.px <= x.stop * 1.03;
+    let lv = old;
+    if (hit) { if (lv < 2) notes.push({id: x.s, lv: 2, title: `손절선 닿음 · ${nm}`, body: `${when}장중 저가 ${fm(q.low)}${ga} 손절선 ${fm(x.stop)}에 닿았어요. 지금 ${fm(q.px)}. 미너비니 규칙: 전량 팔아요.`}); lv = 2; }
+    else if (near) { if (lv === 0) { notes.push({id: x.s, lv: 1, title: `손절선 근접 · ${nm}`, body: `지금 ${fm(q.px)} · 손절선 ${fm(x.stop)}까지 ${((q.px / x.stop - 1) * 100).toFixed(1)}%. 스톱 주문이 걸려 있는지 확인해요.`}); lv = 1; } }
+    else if (q.px > x.stop * 1.05) lv = 0;
+    else if (lv === 2) lv = 1;   // 3~5% 위로 올라옴: 다시 닿으면 또 알림, 근접은 이미 알린 셈
+    st[k] = lv;
+    items.push({s: x.s, stop: x.stop, px: q.px, low: q.low, day: q.day, lv});
+  }));
+  // 다음 확인: 보는 종목의 장(마감 뒤 10분까지)이 열려 있으면 10분 뒤, 아니면 다음 장 시작 1분 뒤. 휴장일은 값이 안 바뀌어 저절로 조용함
+  const ks = [...new Set(list.map(x => /\.K[SQ]$/.test(x.s)))];
+  const next = !ks.length ? 0 : ks.some(kr => inSess(kr, now)) ? now + 600e3 : Math.min(...ks.map(kr => nextOpen(kr, now))) + 60e3;
+  return {v: 1, at: now, next, notes, st, items};
+}
+// 거래소 현지 시각: 한국 +9, 미국 동부(서머타임 따라 -4/-5)
+let ETF = null;
+function etOff(ms) { try { ETF = ETF || new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', timeZoneName: 'shortOffset'}); const p = ETF.formatToParts(new Date(ms)).find(x => x.type === 'timeZoneName'), m = /GMT([+-]\d+)/.exec((p && p.value) || ''); return m ? +m[1] : -5; } catch (e) { return -5; } }
+function mkt(kr, ms) { const off = kr ? 9 : etOff(ms), t = new Date(ms + off * 3600e3); return {dow: t.getUTCDay(), min: t.getUTCHours() * 60 + t.getUTCMinutes(), date: t.toISOString().slice(0, 10)}; }
+// 정규장 + 마감 뒤 10분(마지막 값까지): 한국 09:00~15:40, 미국 09:30~16:10 (현지, 월~금)
+function inSess(kr, ms) { const m = mkt(kr, ms); return m.dow >= 1 && m.dow <= 5 && (kr ? m.min >= 540 && m.min < 940 : m.min >= 570 && m.min < 970); }
+function nextOpen(kr, ms) {
+  const o = kr ? 540 : 570, d0 = Date.parse(mkt(kr, ms).date + 'T00:00:00Z');
+  for (let k = 0; k < 9; k++) { const day = d0 + k * 864e5, w = new Date(day).getUTCDay(); if (w < 1 || w > 5) continue;
+    const loc = day + o * 60e3, t = loc - (kr ? 9 : etOff(loc + 5 * 3600e3)) * 3600e3; if (t > ms) return t; }
+  return ms + 864e5;
+}
+const barDay = (t, kr) => new Date((t + (kr ? 9 : -5) * 3600) * 1000).toISOString().slice(0, 10);
+// 손절선 알림용 가벼운 지금 값 {day 거래소 날짜, low 그날 정규장 저가, px 지금 값}: 한국 = 네이버 국내,
+//   미국 = 네이버 해외(나스닥 '.O', 뉴욕 등은 꼬리 없음 — 한 번 맞춘 꼬리는 30일 기억). 네이버가 안 되면 일봉(야후+네이버, 저장본)
+async function quoteLite(s, env, ctx) {
+  const kr = /^\d{6}\.K[SQ]$/.test(s);
+  let q = null;
+  if (kr) q = await nvNow(s.slice(0, 6));
+  else if (/^[A-Z][A-Z\-]{0,6}$/.test(s)) {
+    const ck = 'nvsuf:' + s, known = await cget(ck), base = s.replace('-', '.');
+    for (const suf of known != null ? [known] : ['.O', '', '.K']) { const p = nvPick(await nvExt(base + suf, false)); if (p) { q = p; if (known == null) cput(ck, suf, 30 * 86400, ctx); break; } }
+  }
+  if (q) return {day: q.d, low: q.l, px: q.c};
+  const r = await chartDaily(s, env, ctx); if (!r.ok) return null;
+  const j = await r.json(), L = j.bars && j.bars[j.bars.length - 1];
+  return L ? {day: barDay(L[0], kr), low: L[3], px: +j.price || L[4]} : null;
+}
+// 일봉 2년치 + 네이버 오늘 값·장 밖 값 (/api/chart). 손절선 알림도 네이버 값을 못 받으면 이걸 씀
+async function chartDaily(s, env, ctx) {
+  const cache = caches.default, key = new Request(`https://cache.local/chart3/${s}`);   // chart2: 2026-12-09 미국 빈 일봉 고친 뒤 옛 저장본(최대 2시간)을 안 쓰려고 이름을 바꿈
+  let hit = await cache.match(key); if (hit) return hit;
+  // 2026-12-03 빠르게: 전에는 야후(가격) → 나스닥(실적 발표일) → 나스닥(지난 발표일)을 차례로 기다려서 처음 여는 종목은 2~5.6초 걸렸음.
+  //   ① 실적 발표일은 가격과 동시에 찾고, 한 번 찾은 날짜는 하루 동안 KV에 기억(earnOf) ② 환율·지수·한국 종목은 나스닥에 묻지 않음
+  //   ③ 장이 닫혀 있으면 일봉이 안 바뀌니 다음 장이 열릴 때까지(최대 2시간) 저장본을 씀
+  const t0 = Date.now(), earnP = earnOf(s, env, ctx), nvP = /^\d{6}\.K[SQ]$/.test(s) ? nvNow(s.slice(0, 6)) : null;
+  const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=2y&interval=1d`, {headers: {'User-Agent': 'Mozilla/5.0'}});
+  if (!r.ok) return json({error: 'upstream ' + r.status}, 502);
+  const d = await r.json(), res0 = d.chart && d.chart.result && d.chart.result[0];
+  if (!res0) return json({error: 'no data'}, 404);
+  const q = res0.indicators.quote[0], t = res0.timestamp || [], bars = [];
+  for (let i = 0; i < t.length; i++) { if (q.close[i] == null || q.open[i] == null) continue;
+    bars.push([t[i], +q.open[i].toFixed(4), +q.high[i].toFixed(4), +q.low[i].toFixed(4), +q.close[i].toFixed(4), q.volume[i] || 0]); }
+  const usP = /^[A-Z][A-Z\-]{0,6}$/.test(s) && res0.meta.currency === 'USD' ? nvExt(s + (/^(NMS|NGM|NCM|NAS)/.test(res0.meta.exchangeName || '') ? '.O' : '')) : null;
+  const tY = Date.now() - t0, E = await earnP, tE = Date.now() - t0, nv = nvBar(bars, nvP && await nvP), ux = usP ? await usP : null, nu = nvBar(bars, nvPick(ux), -5), ext = extOf(ux, bars) || (ux && !ux.overMarketPriceInfo && ux.marketStatus !== 'OPEN' ? await yhExt(s, bars) : null);
+  const out = json({s, name: res0.meta.shortName || res0.meta.longName || s, cur: res0.meta.currency, price: nv ? nv.c : nu ? nu.c : res0.meta.regularMarketPrice, live: nv ? nv.t : undefined, earn: E.earn, earnEst: !!E.earnEst, earnWhy: E.earnWhy || null, ext: ext || undefined, bars});
+  const ttl = usP && !ux ? Math.min(chartTtl(s), 10) : chartTtl(s);   // 네이버 값을 못 받았으면 10초만 기억
+  out.headers.set('Cache-Control', 'public, max-age=' + ttl);
+  out.headers.set('Server-Timing', `price;dur=${tY}, earn;dur=${tE};desc="${E.src || ''}"`);
+  ctx.waitUntil(cache.put(key, out.clone()));
+  return out;
+}
 // 가격 저장 시간(초): 장이 열려 있을 수 있는 시간에는 10분, 닫혀 있으면 다음 장이 열릴 때까지(최대 2시간). 환율은 늘 10분.
 // 장 시간(넉넉히): 미국 월~금 13:25~21:30 UTC (서머타임·표준시 둘 다 덮음), 한국 월~금 08:55~15:45 KST
 // 한국 종목의 지금 값 (네이버). 2026-12-09 해기 "가격들이 오늘자가 아닌 것 같아서": 야후의 한국 시세는 20분쯤 늦어서,
@@ -195,7 +264,7 @@ function extOf(x, bars) {
   if (!k || !(p > 0) || Math.abs(p / c - 1) > 0.5 || !(String(o.localTradedAt || '') > String(x.localTradedAt || ''))) return null;
   return {p, k, t: String(o.localTradedAt), on: o.overMarketStatus === 'OPEN'};
 }
-// 네이버가 장 밖 값을 아예 안 주는 종목(12/09 해기 "매그나이트는 31.22인데"): 야후 1분봉(장전·장후 포함)의 마지막 값.
+// 네이버가 장 밖 값을 아예 안 주는 종목: 야후 1분봉(장전·장후 포함)의 마지막 값.
 // 야후에는 주간거래가 없어서 한국 낮에는 장후 마지막 값이 나옴. 정규장 안의 값이면 안 씀, 정규장 종가와 ±50% 넘게 다르면 안 씀
 async function yhExt(s, bars) {
   try {

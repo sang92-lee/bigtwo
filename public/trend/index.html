@@ -593,7 +593,7 @@ const holdH=(e,k)=>{const h=heldH(k);if(h){e.classList.add('hold');e.style.minHe
 const keepH=(e,k)=>requestAnimationFrame(()=>{if(!e.isConnected||e.hidden)return;const h=Math.round(e.getBoundingClientRect().height);if(h>0&&HH[hhK(k)]!==h){HH[hhK(k)]=h;try{localStorage.setItem('tt-hh',JSON.stringify(HH))}catch(e){}}});
 // ③ warm(종목들,deps): 탭이 쓸 자료를 처음에 한꺼번에 불러 둠. 전에는 하나 받고 다음 걸 받는 식이라, 통신이 느리면 그 수만큼 더 느려졌음
 const warm=(syms,deps)=>{try{loadMkt().catch(()=>{});loadFlows();if(deps)wDeps();(syms||[]).forEach(x=>quote(x).catch(()=>{}))}catch(e){}};
-function grp(title,cnt,note,kids){return el('section',{class:'grp'},[el('h2',{class:'gh'},[el('span',{text:title}),cnt!=null?el('span',{class:'cnt',text:String(cnt)}):'']),note?el('p',{class:'gn',text:note}):'',...kids])}
+function grp(title,cnt,note,kids){return el('section',{class:'grp'},[el('h2',{class:'gh'},[el('span',{text:title}),cnt!=null?el('span',{class:'cnt',text:String(cnt)}):'']),note?el('p',{class:'gn',cx:'dots',text:note}):'',...kids])}
 function toolBox(title){const c=el('div',{class:'card tools'});return[grp(title,null,null,[c]),c]}
 function hcard({ic,col,name,when,val,unit,note,go,tag='button',kids,flame}){if(flame)col='#fff';return el(tag,tag==='button'?{type:'button',class:'hcard'+(flame?' flame':''),onclick:go}:{class:'hcard hero'+(flame?' flame':'')},[
   el('div',{class:'hh',style:`color:${col}`},[icn(ic,col),tx(name),when!=null?el('span',{class:'when',text:when}):null]),
@@ -1529,7 +1529,7 @@ async function paper(V){navDeep();
 const MKEY='tt-mine';
 const loadMine=()=>{try{return JSON.parse(localStorage.getItem(MKEY)||'[]')}catch(e){return[]}};
 const saveMine=m=>{try{localStorage.setItem(MKEY,JSON.stringify(m))}catch(e){}syncPush();pushStops(m)};
-// 손절선 알림(안드로이드 앱): 보유 종목 손절선을 앱에 넘겨 장중에 30분마다 확인
+// 손절선 알림(안드로이드 앱): 보유 종목 손절선을 앱에 넘김. 12/11부터 앱이 장중 10분마다 정확한 알람으로 깨어 서버(/api/stops)에 물음 (stopCard)
 function pushStops(m){try{const N=window.TrendNative;if(N&&N.setStops)N.setStops(JSON.stringify((m||loadMine()).filter(h=>h.stop&&(+h.qty>0||!h.qty)).map(h=>({s:h.s,stop:+h.stop,name:KO[h.s]||h.s}))))}catch(e){}}
 setTimeout(()=>pushStops(),3000);
 // 다 판 종목은 '지난 매매'로 옮겨 기록을 남긴다(자동 복기)
@@ -3070,6 +3070,7 @@ async function mine(V){navRoot();
   {const ss=sameSection();if(ss)V.append(ss)}
   {const cs=closedSection();if(cs)V.append(cs)}
   {const os=ovrSection();if(os)V.append(os)}
+  {const [AG,AB]=toolBox('알림');AB.append(stopCard());V.append(AG)}
   {const [BG,BB]=toolBox('내 기록 지키기');BB.append(syncCard(()=>mine(V)),cjCard(()=>mine(V)));V.append(BG)}
   if(!M.length)det.open=true;
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 마벨)·날짜·가격·수량을 넣어요.'}));return}
@@ -3310,6 +3311,34 @@ async function cjSeal(o){const pub=await crypto.subtle.importKey('spki',b64d(CJP
 function cjBody(){const b=syncBody();delete b.watch;delete b.prog;delete b.paper;delete b.bowl;b.at=new Date().toISOString();return b}
 async function cjSend(){const id=cjId();if(!id||window.__DEMO)return;try{const r=await (await fetch('/api/cj?id='+id,{method:'PUT',body:JSON.stringify(await cjSeal(cjBody()))})).json();if(r.ts){cjT=Date.now();cjMsg='마지막으로 보낸 때 '+new Date(r.ts).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}else cjMsg='못 보냈어요: '+(r.error||'')}catch(e){cjMsg='못 보냈어요 (인터넷 확인)'}}
 function cjPush(){if(!cjId()||cjTimer||window.__DEMO)return;cjTimer=setTimeout(()=>{cjTimer=null;cjSend()},Math.max(3000,cjT+300e3-Date.now()))}
+// 손절선 알림 칸 (2026-12-11 해기 "손절도달알림 만들어줘"): 앱(StopWatch.kt)이 장중 10분마다 서버(/api/stops)에 물어
+//   그날 정규장 저가가 손절선에 닿으면 진동으로 알림. 여기서는 켜졌는지·마지막 확인·종목별 상태·최근 알림을 보여 주고, 시험 알림·지금 확인을 누름
+//   옛 앱(30분 느슨한 알람)은 stopState가 없어서 '새 앱 필요'로 보임
+function stopCard(open){
+  const N=window.TrendNative,nm=s=>KO[s]||s,no=loadMine().filter(h=>(+h.qty>0||!h.qty)&&!h.stop);
+  let S=null;try{S=N&&N.stopState?JSON.parse(N.stopState()):null}catch(e){}
+  const word=!N?'앱에서만':!S?'새 앱 필요':!S.on?'알림 꺼짐':!S.n?'종목 없음':S.last&&!S.ok?'확인 안 됨':'켜짐';
+  const hm=ms=>{const d=new Date(ms),p=n=>String(n).padStart(2,'0'),t=`${p(d.getHours())}:${p(d.getMinutes())}`;return d.toDateString()===new Date().toDateString()?t:`${d.getMonth()+1}/${d.getDate()} ${t}`};
+  const msg=el('p',{class:'sub',cx:'m0',hidden:true}),B=[el('p',{class:'sub',cx:'m0',text:'보유 종목 손절선을 장중 10분마다 봐요. 그날 정규장 저가가 손절선에 닿으면 진동으로 알려요. 내 주식의 \'팔기\'와 같은 잣대예요.\n같은 손절선으로는 처음 닿을 때 한 번, 3% 안으로 들어올 때 한 번 알려요.'})];
+  if(!N)B.push(el('p',{class:'sub',cx:'m0',text:'알림은 안드로이드 앱(불기둥 챔피언)에서 와요. 웹에서는 알림을 못 보내요.'}));
+  else if(!S)B.push(el('p',{class:'sub',cx:'m0',text:'지금 앱도 30분마다 보긴 하지만 느슨한 알람이라, 폰이 잠든 밤(미국 장)에는 몇 시간씩 늦거나 빠질 수 있어요.\n새 앱(bulgidung.apk)을 받아 지금 앱 위에 덮어 설치하면 장중 10분마다 정확히 봐요. 기록은 그대로 남아요.'}));
+  else{
+    if(!S.on)B.push(el('p',{class:'sub',cx:'m0',text:'폰 설정에서 이 앱의 알림(손절선 알림)이 꺼져 있어요. 켜야 진동이 와요.'}),el('button',{class:'btn ghost',type:'button',text:'알림 설정 열기',onclick:()=>{try{N.stopSettings()}catch(e){}}}));
+    B.push(el('div',{class:'kv vs3'},[['마지막 확인',S.last?hm(S.last):'아직'],['다음 확인',S.next?hm(S.next):'없음'],['보는 종목',S.n+'개']].map(([a,b])=>el('div',{},[el('span',{text:a}),el('b',{text:b})]))));
+    if(S.last&&!S.ok)B.push(el('p',{class:'sub',cx:'m0',text:'마지막 확인 때 서버에 못 닿았어요. 10분 뒤 다시 물어요.'}));
+    if(!S.exact)B.push(el('p',{class:'sub',cx:'m0',text:'폰이 정확한 알람을 막고 있어 몇 분 늦을 수 있어요. 설정 → 앱 → 불기둥 챔피언 → 알람 및 리마인더를 켜 주세요.'}));
+    const it=(S.items||[]).map(x=>{const f=v=>mnyOf({s:x.s},v);if(x.err)return['meh',nm(x.s),'값을 못 받았어요. 다음 확인 때 다시 봐요.'];
+      const hit=x.low<=x.stop||x.px<=x.stop,gap=x.px/x.stop-1;
+      return[hit?'bad':gap<=0.03?'meh':'ok',`${nm(x.s)} ${hit?'닿음':gap<=0.03?'근접':'여유'}`,hit?`저가 ${f(x.low)} · 손절선 ${f(x.stop)} · 지금 ${f(x.px)}`:`손절선 ${f(x.stop)}까지 ${(gap*100).toFixed(1)}% · 지금 ${f(x.px)}`]}).sort((a,b)=>'bmo'.indexOf(a[0][0])-'bmo'.indexOf(b[0][0]));
+    if(it.length)B.push(el('div',{class:'es'},[el('span',{class:'el',text:`종목별 (${hm(S.last)} 값)`}),chkList(it)]));
+    const lg=(S.log||[]).slice(-4).reverse();
+    if(lg.length)B.push(el('div',{class:'es'},[el('span',{class:'el',text:'최근 알림'}),el('p',{class:'t15',cx:'m0',text:lg.map(([t,a])=>`${hm(t)} ${a}`).join('\n')})]));
+    B.push(el('button',{class:'btn ghost',type:'button',text:'시험 알림 보내기',onclick:()=>{try{N.stopTest()}catch(e){}msg.hidden=false;msg.textContent='방금 보냈어요. 진동이 안 오면 폰 설정에서 \'손절선 알림\'을 켜 주세요.'}}),
+      el('button',{class:'btn ghost',type:'button',text:'지금 확인',onclick:()=>{const t0=S.last;try{N.stopCheck()}catch(e){}msg.hidden=false;msg.textContent='확인 중…';let k=0;
+        const w=setInterval(()=>{let s2=null;try{s2=JSON.parse(N.stopState())}catch(e){}if(s2&&s2.last!==t0||++k>12){clearInterval(w);d.replaceWith(stopCard(true))}},1000)}}),msg);
+  }
+  if(no.length)B.push(el('p',{class:'sub',cx:'m0',text:`손절선이 없어 못 보는 종목: ${no.map(h=>nm(h.s)).join(', ')}. 종목을 눌러 손절선을 넣어요.`}));
+  const d=el('details',{class:'card addbox',cx:/^(새 앱 필요|알림 꺼짐|확인 안 됨)$/.test(word)?'nw':null},[el('summary',{},['손절선 알림',el('span',{class:'sval',text:word})]),el('div',{cx:'st8 mt10'},B)]);d.open=!!open;return d}
 function cjCard(redraw){const on=!!cjId();
   return el('details',{class:'card addbox'},[el('summary',{},['Claude가 내 일지 읽기',el('span',{class:'sval',text:on?'켜짐':'꺼짐'})]),el('div',{cx:'st8 mt10'},[
     el('p',{class:'sub',cx:'m0',text:'켜면 내 종목·매매·일지·먼저 맞히기가 해기 맥에만 있는 열쇠로 잠겨서 올라가요. 서버와 다른 사람은 못 풀어요. Claude가 맥에서 풀어 미너비니와 맞게 하고 있는지 봐요.\n동기화 코드는 필요 없어요.'+(cjMsg?'\n'+cjMsg:'')}),
@@ -3709,6 +3738,8 @@ new MutationObserver(()=>{const hd=document.querySelector('header'),f=$('view').
     if(!/empty/.test(D)){saveW(W);saveMine([{s:'META',cost:600,stop:540,date:t},{s:'ANET',cost:150,stop:138,date:t}]);try{localStorage.setItem('tt-bowl',JSON.stringify([{s:'CRDF',ko:'카디프 온콜로지',d:t,px:0.9}]))}catch(e){}}
     if(/^mine/.test(D)&&!/empty/.test(D)){saveMine([{s:'META',cost:597,qty:5,stop:540,date:'2026-11-20',trades:[['2026-11-20','매수',3,565,''],['2026-12-01','매수',2,645,'']]},{s:'ANET',cost:200,qty:4,stop:180,date:'2026-11-12',trades:[['2026-11-12','매수',4,200,'']]}]);
       saveClosed([{s:'PLTR',trades:[['2026-11-04','매수',5,170,''],['2026-11-20','매도',5,145,'']],log:[],start:'2026-11-04',end:'2026-11-20',pnl:-125,ret:-0.147,lastStop:156}])}
+    if(/stop/.test(D)){const t=Date.now();window.TrendNative={stopTest(){},stopCheck(){},stopSettings(){},stopState:()=>JSON.stringify({v:2,on:true,exact:true,n:2,last:t-180e3,next:t+420e3,ok:true,err:'',
+      items:[{s:'META',stop:540,px:552.3,low:549.1,day:today(),lv:1},{s:'ANET',stop:180,px:203.4,low:199.8,day:today(),lv:0}],log:[[t-86400e3,'손절선 근접 · META','지금 $552.30 · 손절선 $540.00까지 2.3%.']]})}}
     const k=D.split('-')[0];if(/open/.test(D))LSTATE[k]={g:'전체',q:'',open:k==='mine'?'META':'ANET'};
     // today-eng: 겨루기 계좌가 있는 상태(마지막 검증이 겨루기 카드까지 보게). 먼저 맞히기는 건너뛴 것으로 해 둠
     if(/eng/.test(D)){try{saveMine(loadMine().map(h=>({...h,qty:5})));const b=loadBal();b.cash=5000000;saveBal(b);localStorage.setItem(GSK,JSON.stringify({[today()]:{META:['보유','보유'],ANET:['보유','보유']}}));
@@ -3718,7 +3749,10 @@ new MutationObserver(()=>{const hd=document.querySelector('header'),f=$('view').
       // 연습 문제 화면(마지막 검증이 보게): replay = 실전 리플레이 250일, trade = 매매 한 판, drill = 차트 한 장 통째로
       replay:()=>{S={list:['replay'],i:0,ok:0,n:0,retry:new Set(),free:true};step()},trade:()=>{S={list:['trade'],i:0,ok:0,n:0,retry:new Set(),free:true};step()},drill:()=>{S={list:['d:full'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}}[k]||home)();return}
   ulog('open','');
-  if(/[?&]only=bowl\b/.test(location.search)){document.body.classList.add('only-bowl');surge($('view'))}else todayTab();
+  // 손절선 알림을 누르면 앱이 ?tab=mine&s=종목 으로 엶 → 내 주식에서 그 종목을 펼침 (12/11)
+  const QS=(location.search.match(/[?&]s=([A-Z0-9.\-]{1,12})(?:&|$)/)||[])[1];
+  if(/[?&]only=bowl\b/.test(location.search)){document.body.classList.add('only-bowl');surge($('view'))}
+  else if(/[?&]tab=mine\b/.test(location.search)){if(QS)LSTATE.mine={g:'전체',q:'',open:QS};history.replaceState(null,'',location.pathname);mine($('view'))}else todayTab();
   db=await (window.claude?.use?.('db')??null);
   if(db){try{const s=await db.doc('progress/v3').get();if(s.exists){const r=s.data();if((r.tot?.n||0)>=(P.tot?.n||0))P={...blank(),...r}}}catch(e){} if(tab==='home'&&!S)home()}
 })();
