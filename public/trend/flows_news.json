@@ -1,7 +1,7 @@
 {
- "t": "2026-12-11T02:27:28+09:00",
+ "t": "2026-12-11T04:27:40+09:00",
  "n": 400,
- "new": 25,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -116,20 +116,6 @@
   "REGN": "Regeneron"
  },
  "items": [
-  {
-   "d": "2026-12-03 16:25",
-   "s": "000500.KS",
-   "nm": "가온전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "가온전선 美법인, 구글과 공급 계약 2년 연장…1.3조 추가 공급 - 한국금융신문",
-   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBSLXgzUElHOEtNbVJjOHRhUkRwbjZvY1JBdjY3UXNMWUw4UEZfelhJVDNLZVFubVFNVE1TWmg4Ui1FNDdSRXdtallJeWY0Q2stWEtqTnNQS3RtdDk0OGxORVd5eTdORVR6dEpsaEdVenEyLWktcjNyQ2Z6UQ?oc=5",
-   "src": "한국금융신문",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-03 16:28",
    "s": "006400.KS",
@@ -1603,7 +1589,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-07 07:58",
@@ -1648,7 +1634,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 186
+   "more": 195
   },
   {
    "d": "2026-12-07 08:19",
@@ -1734,7 +1720,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 85
+   "more": 87
   },
   {
    "d": "2026-12-07 08:45",
@@ -2232,7 +2218,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-07 17:07",
@@ -2276,7 +2262,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-07 17:50",
@@ -2406,7 +2392,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-07 23:44",
@@ -2520,7 +2506,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 43
   },
   {
    "d": "2026-12-08 02:03",
@@ -2647,7 +2633,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-08 07:43",
@@ -2690,7 +2676,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-08 08:09",
@@ -3017,7 +3003,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-08 11:55",
@@ -3032,7 +3018,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-08 12:00",
@@ -3187,7 +3173,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-08 16:08",
@@ -3231,7 +3217,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 373
+   "more": 395
   },
   {
    "d": "2026-12-08 16:42",
@@ -3246,7 +3232,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-08 16:43",
@@ -3331,7 +3317,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-08 19:02",
@@ -3613,7 +3599,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-09 06:10",
@@ -3684,7 +3670,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 496
+   "more": 523
   },
   {
    "d": "2026-12-09 07:58",
@@ -3727,7 +3713,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 55
   },
   {
    "d": "2026-12-09 08:08",
@@ -3786,7 +3772,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 09:22",
@@ -3801,7 +3787,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 295
+   "more": 307
   },
   {
    "d": "2026-12-09 09:23",
@@ -3831,22 +3817,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 471
-  },
-  {
-   "d": "2026-12-09 09:30",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK시그넷, SK일렉링크와 합병 결정 - www.numbers.co.kr",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBGeGRMN3ZteTBaMElRLUZBeUllb1RDMUI1WEFSeC16NVQtN2E2SEZuQk42bl8teGVBbmdJaFFfOVNaTVN0dTU4Vk1VSDB3TTVoVUExbjgwaFlPanF4dlZzTWtOQmRBWUtzZF9R?oc=5",
-   "src": "www.numbers.co.kr",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 2
+   "more": 482
   },
   {
    "d": "2026-12-09 09:32",
@@ -3861,7 +3832,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-09 09:37",
@@ -3876,7 +3847,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 39
   },
   {
    "d": "2026-12-09 09:41",
@@ -3891,7 +3862,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 31
   },
   {
    "d": "2026-12-09 09:42",
@@ -3990,7 +3961,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-09 11:00",
@@ -4133,6 +4104,20 @@
    "big": false
   },
   {
+   "d": "2026-12-09 13:15",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "앵커PE, SK일렉링크·시그넷 합병…전기차 충전사업 볼트온 '가속' - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5OTVZ3bUJtUXBEZkdwT1dMZ0wxd0c5M3E0NGdoTnVBbXNvX1hsTTdudFpnZDdXam8wczNQTXQzZ1VvdDJ5OTJjMThxX3NWYy1saWhybQ?oc=5",
+   "src": "이투데이",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-09 13:25",
    "s": "001440.KS",
    "nm": "대한전선",
@@ -4159,7 +4144,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-09 13:56",
@@ -4216,7 +4201,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-09 14:26",
@@ -4287,7 +4272,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 3
   },
   {
    "d": "2026-12-09 15:59",
@@ -4316,7 +4301,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-09 16:27",
@@ -4331,7 +4316,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-09 16:45",
@@ -4430,7 +4415,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-09 20:07",
@@ -4501,7 +4486,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 20:36",
@@ -4516,7 +4501,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-09 21:49",
@@ -4643,7 +4628,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-10 00:46",
@@ -4728,7 +4713,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-10 01:20",
@@ -4757,7 +4742,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-10 02:06",
@@ -4940,7 +4925,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-10 06:32",
@@ -5011,7 +4996,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-10 07:26",
@@ -5082,7 +5067,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-10 08:00",
@@ -5181,7 +5166,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-10 08:46",
@@ -5196,7 +5181,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 38
   },
   {
    "d": "2026-12-10 09:14",
@@ -5211,7 +5196,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-10 09:34",
@@ -5268,7 +5253,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 43
   },
   {
    "d": "2026-12-10 11:01",
@@ -5283,7 +5268,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-10 11:17",
@@ -5802,6 +5787,20 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 03:49",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Jensen Huang Takes $1 Salary as Nvidia’s Late Filing Warns of Export-Rule Penalties",
+   "u": "https://unchainedcrypto.com/jensen-huang-takes-1-salary-as-nvidias-late-filing-warns-of-export-rule-penalties/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
