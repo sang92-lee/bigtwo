@@ -1,125 +1,6 @@
 [
  {
   "d": "2026-12-03",
-  "id": "build",
-  "k": "건설",
-  "q": "건설 업종에 지금 돈이 오고 있나, 온다면 어디로 왜 오나?",
-  "reason": "골라서 공부",
-  "flowing": "mixed",
-  "flow_note": "업종 그룹은 바닥이에요(전력선·배관 공사 7점 꼴찌, 엔지니어링·건설 22점, 주택건설 21점). 산업재(XLI)는 200일선 아래예요. 추천 170개 중 건설 쪽은 매니토웍·투터페리니·유나이티드렌탈(주가 힘 96·87·81) 등 몇 개만 세요.",
-  "num": {
-   "n": 0,
-   "pw": 0,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "데이터센터 공사주는 중간선거 뒤 규제 걱정으로 돈이 빠지는 중",
-    "for": [
-     "11월 3일 선거에서 데이터센터 즉시 중단을 내건 민주당 후보가 텍사스 주지사 당선, 계획 물량 27%가 텍사스(웰스파고, CNBC 2026-11-04)",
-     "11월 4일 데이터센터 공사·장비주 최대 -24%, S&P500은 +2%. 퀀타 -8.1%·컴포트시스템즈 -14.8%·엠코 -5.3%(모틀리풀·알파스트리트 2026-11-04)",
-     "숫자: 전력선·배관 공사 그룹 7점(꼴찌), 엔지니어링·건설 22점, 반도체(SMH) 3달 -17.3%. 민주당이 의회도 가져감(CNBC 2026-11-06)"
-    ],
-    "against": [
-     "실제 공사는 아직 늘어요: 민간 데이터센터 공사비 8월 연율 약 850억 달러, 1년 새 +73%(인구조사국 표, 톰스하드웨어 인용)",
-     "주문 잔고는 아직 빠르게 는다는 평가(모틀리풀 2026-11-04). 중단 공약이 실제 법이 될지는 아직 모름"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "주택·건자재는 7%대 금리와 연준 추가 인상 걱정에 얼어붙음",
-    "for": [
-     "주택건설업체 체감지수 11월 25로 2012년 4월 이후 최저, 비싼 금리·자재비를 이유로 꼽음(전미주택건설협회, HousingWire 2026-11)",
-     "연준 9월 인상 뒤 10월 동결(3.75~4.00%), 12월 인상 확률 82.6%(폭스비즈니스 2026-10-28). 30년 주택대출 금리 7.28%(프레디맥 11월 말)",
-     "숫자: 주택건설 21점, 건자재 24점. 10월 새 단독주택 공사비는 줄어듦(인구조사국 2026-12-01)"
-    ],
-    "against": [
-     "10월 착공 +9.9%(연율 131만 채, 석 달 만에 최고). 다만 대부분 아파트, 단독은 1년 전보다 -3.2%(블룸버그 2026-11-18)",
-     "10월 주거 공사비 +3.1%(리모델링 반등, 인구조사국 2026-12-01). 리모델링 쪽 마스코는 주가 힘 85"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "대형 공사 잔고가 실적으로 바뀌는 시공·장비 몇 곳에만 돈이 옴",
-    "for": [
-     "투터페리니 3분기 매출 +22%, 잔고 204억 달러(대형 공사 9건 160억), 올해 조정 주당이익 전망 5.90~6.10달러로 올림(회사 발표 2026-11-04)",
-     "유나이티드렌탈 3분기 매출 +15.7%, 특수장비 임대 +34.7%, 성장 대부분이 대형 프로젝트·큰 고객에서 나옴(회사 발표·통화 2026-10-22)",
-     "매니토웍 3분기 크레인 주문 +37.6%, 잔고 11.1억 달러, 이익 전망 올림(회사 발표 2026-11-03). 셋 다 추천 목록에서 주가 힘 81~96"
-    ],
-    "against": [
-     "업종 그룹은 바닥이고 추천 170개 중 건설 쪽은 4~6개뿐. 1~10월 전체 건설비는 1년 전보다 -2.8%(인구조사국 2026-12-01)",
-     "대형 프로젝트엔 데이터센터도 들어 있어(유나이티드렌탈 통화 2026-10-22) 규제가 번지면 장비 쪽도 흔들림. 교통 예산은 12/11까지 임시 연장뿐(2026-09-02 연장법)"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "건설 전체로는 돈이 안 와요. 데이터센터 공사주는 11월 3일 중간선거 뒤 규제 걱정으로 크게 빠졌고, 주택은 7%대 금리와 연준 인상 걱정으로 얼어붙었어요. 대형 공사 잔고가 실적으로 바뀌는 투터페리니·유나이티드렌탈·매니토웍만 센데, 이 갈래도 반대 근거가 팽팽해 지도는 그대로 둬요.",
-  "why": "",
-  "wrong": "대형 공사 가설이 틀렸다면 투터페리니·매니토웍·유나이티드렌탈이 큰 거래량으로 50일선을 깨고 다음 분기 주문·잔고가 줄어요. 규제 가설이 틀렸다면 중단 법안이 안 나와도 데이터센터 공사주가 계속 약해요(그땐 금리·인공지능 투자 의심이 진짜 이유).",
-  "next": "12/9 연준 회의(인상 여부), 12/11 교통 예산 임시 연장 만료, 2027-01-04 11월 건설비(데이터센터 몫), 2027년 1월 텍사스 새 주지사 취임 뒤 데이터센터 법안, 1월 말 유나이티드렌탈 4분기 실적",
-  "chain": [],
-  "chk": [
-   "지도에 적힌 이유·근거가 없어(근거 낸 곳 없음, 물 높이 근거 안 봄) 확인할 대상이 없었어요."
-  ],
-  "src": [
-   {
-    "t": "AI data center stocks and Musk's SpaceX decline as Texas governor result raises risks of a",
-    "u": "https://www.cnbc.com/2026/11/04/ai-stocks-texas-governor-data-centers.html",
-    "d": "2026-11-04"
-   },
-   {
-    "t": "Data Center Stocks Just Plunged After the Midterms (Motley Fool)",
-    "u": "https://www.fool.com/investing/2026/11/04/data-center-stocks-just-plunged-after-the-midterms-is-it-time-to-buy-the-dip/",
-    "d": "2026-11-04"
-   },
-   {
-    "t": "Sterling Infrastructure Drops 6.4% Amid Sector-Wide Selling (AlphaStreet)",
-    "u": "https://news.alphastreet.com/sterling-infrastructure-drops-6-4-amid-sector-wide-selling/",
-    "d": "2026-11-04"
-   },
-   {
-    "t": "AI stocks hammered by midterm shock as data center buildout becomes a 'war of attrition' (",
-    "u": "https://www.cnbc.com/2026/11/06/ai-data-center-midterms-selloff.html",
-    "d": "2026-11-06"
-   },
-   {
-    "t": "Tutor Perini 2026년 3분기 실적 발표(8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0000077543/000007754326000218/tpc20261104ex991.htm",
-    "d": "2026-11-04"
-   },
-   {
-    "t": "United Rentals Q3 2026 earnings call highlights (MarketBeat)",
-    "u": "https://www.marketbeat.com/instant-alerts/transcript-united-rentals-q3-earnings-call-highlights-2026-10-22/",
-    "d": "2026-10-22"
-   },
-   {
-    "t": "Manitowoc 2026년 3분기 실적 발표(8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0000061986/000119312526445304/mtw-ex99_1.htm",
-    "d": "2026-11-03"
-   },
-   {
-    "t": "Construction Spending Rises in October (Rock Products)",
-    "u": "https://rockproducts.com/2026/12/01/construction-spending-rises-in-october-4/",
-    "d": "2026-12-01"
-   },
-   {
-    "t": "October FOMC: Federal Reserve holds rates steady ahead of election (Fox Business)",
-    "u": "https://www.foxbusiness.com/economy/federal-reserve-interest-rate-decision-october-28-2026",
-    "d": "2026-10-28"
-   },
-   {
-    "t": "US Housing Starts Climb on Multifamily Construction Rebound (Bloomberg)",
-    "u": "https://www.bloomberg.com/news/articles/2026-11-18/us-housing-starts-climb-to-three-month-high-exceeding-forecast",
-    "d": "2026-11-18"
-   }
-  ],
-  "px": {},
-  "how": "Claude Code·Max 구독",
-  "applied": false
- },
- {
-  "d": "2026-12-03",
   "id": "agent",
   "k": "AI 에이전트",
   "q": "AI 에이전트 이야기로 돈이 정말 오나, 온다면 메모리 말고 어디로 가나?",
@@ -12079,5 +11960,175 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-10",
+  "id": "space",
+  "k": "우주",
+  "new": false,
+  "q": "우주 데이터센터 이야기에 돈이 정말 들어오고 있나, 들어온다면 왜 지금인가요?",
+  "reason": "공부 뒤 큰 소식 3건: 한화에어로스페이스, 오스탈 미국 사업부 인수 추진…가격·방식·시점 미확정 - 파이낸스투데이 / 한화에어로스페이스, 오스탈USA 인수 실사 마무리·협상 진행 - 데일리바이트",
+  "flowing": "no",
+  "flow_note": "지도 회사 2곳 석 달 가운데 값 -18.0%(지도 전체 -1.7%), 큰 거래량 상승일 3/하락일 6, 200일선 위 0개예요. 로켓랩만 50일선 위로 올라섰어요. 항공우주 업종 그룹은 39점이에요. 추천 목록에서 우주 회사는 확인되지 않았어요.",
+  "num": {
+   "n": 2,
+   "r1m": 4.1,
+   "r3m": -18.0,
+   "a50": 1,
+   "a200": 0,
+   "a50h": [
+    0,
+    0,
+    1
+   ],
+   "acc": 3,
+   "dis": 6,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "연방통신위원회 허가와 엔비디아 우주용 연산 장비로 이야기가 구체해졌어요",
+    "for": [
+     "연방통신위원회가 위성 최대 100만 기를 조건부 허가, 고도 500~1,002km (CNBC·Via Satellite 2026-11-25)",
+     "엔비디아·스페이스X가 우주용 베라 루빈 연산 장비 '카이버 갤럭시' 공개, 땅 장비의 3분의 1 크기 (Forbes 2026-12-02)"
+    ],
+    "against": [
+     "첫 우주 데이터센터 기한 2033년, 10만 기는 2035년이에요. 스타마인드 첫 발사도 2027년 말 목표예요 (telecoms.com·Space.com)",
+     "그래도 지도 회사 석 달 -18.0%, 큰 거래량 하락일 6 대 상승일 3이에요 (위 숫자 2026-12-09)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "땅의 전력이 병목이라 돈이 땅의 연료전지로 먼저 갔어요",
+    "for": [
+     "스페이스X가 텍사스에 블룸 연료전지 약 4.3기가와트 대기 허가 신청, 공사 시작 예정 2026-12-31 (Power Magazine, 신청 2026-11-13)",
+     "블룸 에너지 주가가 2026-11-30 하루 +18% (Crypto Briefing·DCD 2026-11-30)"
+    ],
+    "against": [
+     "두 회사 모두 계약을 공식 확인하지 않았고, 허가 여부 보도도 엇갈려요 (DCD·Power Magazine 2026-12)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "스페이스X 상장·합병 소식이 우주 회사 쪽 돈을 끌었다가 빠졌어요",
+    "for": [
+     "아크 인베스트가 상장 첫날 스페이스X 약 329만 주(5억 달러 넘게)를 샀어요 (CoinDesk 2026-06-15)"
+    ],
+    "against": [
+     "테슬라 합병 협상이 2026-12-07 끝났고, 주식 매도 제한 기간도 풀렸어요. 12-09 종가 137.98달러로 공모가 135달러 근처예요 (Benzinga·JournalArta)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "허가(11/25)와 엔비디아 우주용 연산 장비 공개(12/1)로 이야기는 더 구체해졌어요. 하지만 주가 숫자는 아직 돈이 안 온다고 말해요. 스페이스X도 공모가 근처예요. 매출은 2027년 말 이후라 '부분적'으로 둬요. 한화에어로스페이스의 오스탈 소식은 배 사업이라 이 물길과는 상관이 적어요.",
+  "why": "",
+  "wrong": "스페이스X가 공모가 135달러 아래로 계속 머물고, 로켓랩이 다시 50일선 아래로 내려가요. 블룸 주문 발표나 텍사스 허가가 안 나오면 이야기만 있고 돈은 없는 거예요.",
+  "next": "텍사스 대기 허가 결정과 블룸·스페이스X 계약 발표(공사 예정 2026-12-31)를 봐요. 로켓랩 4분기 실적(2027년 2월 말)도 확인해요. 스페이스X가 135달러 위를 지키는지도 봐요.",
+  "chain": [],
+  "chk": [
+   "연방통신위원회 2026-11-25 위성 100만 기 조건부 허가, 고도 500~1,002km: 맞음 (CNBC·Via Satellite)",
+   "'10개월 만에 허가': 신청 날짜를 확인 못 함",
+   "'10만 기로 땅 데이터센터 5분의 1 넘는 연산력': 확인 못 함. 확인된 건 2035년까지 10만 기를 쏘라는 허가 조건뿐이에요",
+   "블루오리진 5만 기 신청: 맞음. 정확히는 51,600기, 2026-03-19 신청, 아직 심사 중이에요",
+   "모건스탠리 블룸 메모: 메모 자체는 확인 못 함. 스페이스X의 4.3기가와트 허가 신청은 맞음, 계약은 미확인이에요"
+  ],
+  "src": [
+   {
+    "t": "SpaceX wins FCC approval to deploy 1 million orbital data center satellites",
+    "u": "https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html",
+    "d": "2026-11-25"
+   },
+   {
+    "t": "FCC Approves SpaceX's 1-Million Satellite Orbital Data Center Constellation",
+    "u": "https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/",
+    "d": "2026-11-25"
+   },
+   {
+    "t": "Nvidia And SpaceX Take AI Data Centers Into Space",
+    "u": "https://www.forbes.com/sites/jonmarkman/2026/12/02/nvidia--spacex-unveil-kyber-galaxy-to-put-72-rubin-gpus-in-orbit/",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "SpaceX gets the FCC's blessing for a million orbital data centres",
+    "u": "https://www.telecoms.com/satellite/spacex-gets-the-fcc-s-blessing-for-a-million-orbital-data-centres",
+    "d": "2026-11-26"
+   },
+   {
+    "t": "SpaceX Seeks Texas Air Permit for Fuel Cells to Power Planned Starbase Supercomputing Cent",
+    "u": "https://www.powermag.com/spacex-seeks-texas-air-permit-for-fuel-cells-to-power-planned-starbase-supercomputing-center/",
+    "d": "2026-11-13"
+   },
+   {
+    "t": "Bloom Energy shares surge on SpaceX Starbase permit filing",
+    "u": "https://cryptobriefing.com/bloom-energy-shares-surge-spacex-permit/",
+    "d": "2026-11-30"
+   },
+   {
+    "t": "SpaceX Stock Drops As Tesla Merger Talks Collapse",
+    "u": "https://www.benzinga.com/markets/tech/26/12/63910095/spacex-stock-drops-as-tesla-merger-talks-collapse",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "SpaceX (SPCX) Rises 2.11% After IPO Lockup Expiry and Halted Tesla Merger Talks",
+    "u": "https://journalarta.com/en/2026/12/10/spacex-spcx-rises-2-11-after-ipo-lockup-expiry-and-halted-tesla-merger-talks/",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Cathie Wood's Ark Invest bought 3.3 million SpaceX shares on its IPO day",
+    "u": "https://www.coindesk.com/markets/2026/06/15/ark-invest-bought-more-than-usd500-million-worth-of-spacex-shares-on-ipo-day",
+    "d": "2026-06-15"
+   },
+   {
+    "t": "Jeff Bezos' Blue Origin enters the space data center game",
+    "u": "https://www.techcrunch.com/2026/03/20/jeff-bezos-blue-origin-enters-the-space-data-center-game/",
+    "d": "2026-03-19"
+   }
+  ],
+  "px": {
+   "RKLB": 58.06,
+   "012450.KS": 722000.0
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "발사",
+    "d": "2026-12-07",
+    "t": "테슬라 합병 협상이 끝나고, 상장 뒤 주식 매도 제한 기간도 풀렸어요",
+    "hit": "스페이스X 주가가 장중 약 128달러까지 밀렸다가 12-09 137.98달러예요. 테슬라는 10% 넘게 빠졌어요",
+    "who": [
+     {
+      "n": "Benzinga",
+      "d": "2026-12-07",
+      "u": "https://www.benzinga.com/markets/tech/26/12/63910095/spacex-stock-drops-as-tesla-merger-talks-collapse"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "위성 제조",
+    "d": "2026-12-01",
+    "t": "엔비디아가 스페이스X와 우주용 연산 장비 '카이버 갤럭시'를 설계했어요. 베라 루빈 NVL72를 땅 장비의 3분의 1 크기로 줄였고, 스타마인드 위성에 실어요(첫 발사 2027년 말 목표)",
+    "s": "Forbes",
+    "u": "https://www.forbes.com/sites/jonmarkman/2026/12/02/nvidia--spacex-unveil-kyber-galaxy-to-put-72-rubin-gpus-in-orbit/"
+   },
+   {
+    "b": "",
+    "d": "2026-11-25",
+    "t": "허가 조건은 첫 우주 데이터센터 2033년, 10만 기 2035년, 100만 기 2040년까지예요. 10만 기만 해도 스타십 약 2,000~3,300번 발사가 필요하다는 계산이 있어요",
+    "s": "telecoms.com",
+    "u": "https://www.telecoms.com/satellite/spacex-gets-the-fcc-s-blessing-for-a-million-orbital-data-centres"
+   },
+   {
+    "b": "방열·전력",
+    "d": "2026-11-30",
+    "t": "텍사스 연료전지 허가 신청이 알려진 날 블룸 에너지 주가가 하루 +18% 올랐어요. 우주보다 땅 전력에 돈이 먼저 붙었어요",
+    "s": "Crypto Briefing",
+    "u": "https://cryptobriefing.com/bloom-energy-shares-surge-spacex-permit/"
+   }
+  ],
+  "applied": false
  }
 ]

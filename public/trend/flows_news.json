@@ -1,7 +1,7 @@
 {
- "t": "2026-12-10T20:27:38+09:00",
+ "t": "2026-12-10T22:27:23+09:00",
  "n": 400,
- "new": 8,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1582,7 +1582,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-06 07:00",
@@ -2009,7 +2009,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-07 07:58",
@@ -2054,7 +2054,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 163
+   "more": 169
   },
   {
    "d": "2026-12-07 08:19",
@@ -2140,7 +2140,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 79
+   "more": 81
   },
   {
    "d": "2026-12-07 08:45",
@@ -2638,7 +2638,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-07 17:07",
@@ -2667,7 +2667,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-07 17:36",
@@ -2682,7 +2682,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 13
   },
   {
    "d": "2026-12-07 17:50",
@@ -2812,7 +2812,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-07 23:44",
@@ -2926,7 +2926,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 37
   },
   {
    "d": "2026-12-08 02:03",
@@ -3053,7 +3053,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-08 07:43",
@@ -3096,7 +3096,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-08 08:09",
@@ -3408,7 +3408,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-08 11:55",
@@ -3422,7 +3422,8 @@
    "src": "토요경제",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-08 12:00",
@@ -3606,7 +3607,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 307
+   "more": 329
   },
   {
    "d": "2026-12-08 16:42",
@@ -3621,7 +3622,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-08 16:43",
@@ -3706,7 +3707,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-08 19:42",
@@ -3819,7 +3820,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-09 00:35",
@@ -3974,7 +3975,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-09 06:10",
@@ -4059,7 +4060,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 418
+   "more": 444
   },
   {
    "d": "2026-12-09 07:58",
@@ -4102,7 +4103,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 47
+   "more": 50
   },
   {
    "d": "2026-12-09 08:08",
@@ -4161,7 +4162,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 266
+   "more": 276
   },
   {
    "d": "2026-12-09 09:23",
@@ -4191,7 +4192,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 435
+   "more": 447
   },
   {
    "d": "2026-12-09 09:32",
@@ -4206,7 +4207,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-09 09:37",
@@ -4221,7 +4222,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 30
   },
   {
    "d": "2026-12-09 09:41",
@@ -4236,7 +4237,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 25
   },
   {
    "d": "2026-12-09 09:42",
@@ -4335,7 +4336,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
+  },
+  {
+   "d": "2026-12-09 11:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "받을 주식 가치는 떨어지고, 거부권은 없고…SKIET 합병의 딜레마 - 쿠키뉴스",
+   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0tLWtEa3Q1QXlZTFBudUZmSW9qRkVGOVUydHFrMXlFb2ZFeTEtcHVteExZMEZndXU0VFZOOGd6ZDM4U3FTOHVSb1RFQUJFSEVMSnJVRzJnU2R4WjdHTVBjVmVJLVJGcWpVd1B3Vm9mampjUTVCVXU0VFprLUM?oc=5",
+   "src": "쿠키뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-09 11:12",
@@ -4450,20 +4465,6 @@
    "big": false
   },
   {
-   "d": "2026-12-09 13:15",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "앵커PE, SK일렉링크·시그넷 합병…전기차 충전사업 볼트온 '가속' - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5OTVZ3bUJtUXBEZkdwT1dMZ0wxd0c5M3E0NGdoTnVBbXNvX1hsTTdudFpnZDdXam8wczNQTXQzZ1VvdDJ5OTJjMThxX3NWYy1saWhybQ?oc=5",
-   "src": "이투데이",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-09 13:25",
    "s": "001440.KS",
    "nm": "대한전선",
@@ -4490,7 +4491,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 30
   },
   {
    "d": "2026-12-09 13:56",
@@ -4547,7 +4548,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-09 14:26",
@@ -4632,7 +4633,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-09 16:27",
@@ -4647,7 +4648,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-09 16:45",
@@ -4746,7 +4747,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-09 20:07",
@@ -4817,7 +4818,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-09 21:49",
@@ -4944,7 +4945,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-10 00:46",
@@ -5015,7 +5016,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-10 01:20",
@@ -5044,7 +5045,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-10 02:06",
@@ -5199,7 +5200,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-10 06:32",
@@ -5270,7 +5271,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-10 07:27",
@@ -5341,7 +5342,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-10 08:27",
@@ -5426,7 +5427,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-10 08:46",
@@ -5441,7 +5442,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 26
   },
   {
    "d": "2026-12-10 09:34",
@@ -5484,7 +5485,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 29
   },
   {
    "d": "2026-12-10 11:01",
@@ -5499,7 +5500,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-10 11:17",
@@ -5724,7 +5725,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-10 18:00",
