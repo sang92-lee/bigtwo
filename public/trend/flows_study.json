@@ -11645,5 +11645,294 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-10",
+  "id": "dc",
+  "k": "데이터센터",
+  "new": false,
+  "q": "데이터센터 물길에서 돈이 빠지는 건 칩 주문이 줄어서인가, 금리·돈줄 때문인가",
+  "reason": "공부 뒤 큰 소식 7건: CRWV, IREN, NBIS Dip As Nvidia Warns Neocloud Funding Risks, / CRWV, IREN, NBIS Dip As Nvidia Warns Neocloud Funding Risks,",
+  "flowing": "mixed",
+  "flow_note": "50종목 중 50일선 위 12개, 석 달 가운데 값 -20.8%, 큰 거래량 하락일 218>상승일 159예요. 반도체 ETF 석 달 -22.2%, 반도체 그룹 20점이에요. 한국 전력기기·모덱서스만 50일선 위로 돌아섰어요.",
+  "num": {
+   "n": 50,
+   "r1m": -1.1,
+   "r3m": -20.8,
+   "a50": 12,
+   "a200": 9,
+   "a50h": [
+    4,
+    17,
+    12
+   ],
+   "acc": 159,
+   "dis": 218,
+   "pw": 1,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "칩 주문은 그대로인데 금리·돈줄 걱정이 값을 누른다",
+    "for": [
+     "브로드컴 4분기 AI 매출 223억 달러(+245%)로 안내 217억을 넘었고, 1분기 260억 달러를 안내했어요 (브로드컴 발표, 2026-12-09)",
+     "연준이 12/09 금리를 0.25%포인트 올렸어요(12대0). 2027년에도 0.5%포인트 넘게 더 올릴 전망이에요 (야후 파이낸스, 2026-12-09)",
+     "엔비디아 분기 보고서: 신생 클라우드의 돈 모으기가 늦어졌고, 시장이 나빠지면 더 막힐 수 있대요 (SEC·스톡트윗츠, 2026-12-10)"
+    ],
+    "against": [
+     "브로드컴은 장 마감 뒤 +3~4%뿐이고, 고점보다 아직 -36%예요. 정규장 반응은 확인 못 했어요 (Capital Brief, 2026-12-09)",
+     "오픈AI 매출 정체(월스트리트저널 12/04)는 돈줄이 아니라 수요 문제일 수 있어요. 회사 공식 숫자는 없어요",
+     "10년 금리는 결정 뒤 약 4.96%로 오히려 내렸는데 칩 주식은 계속 약해요 (야후, 2026-12-09)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "돈이 칩에서 전력기기·냉각 같은 실물 설비로 옮겨 간다",
+    "for": [
+     "HD현대일렉트릭 +31.6%, LS일렉트릭 +25.9%, 효성중공업 +23.8%(한 달)로 모두 50일선 위예요 (아래 숫자)",
+     "삼성이 모덱서스를 주당 267.35달러 현금으로 사는 확정 계약을 맺었어요 (모덱서스 8-K, 2026-12-08)"
+    ],
+    "against": [
+     "같은 자리 미국 회사는 안 따라와요. 버티브 -7.7%, 이튼 -6.0%, GE버노바 -10.6%(한 달)로 모두 50일선 아래예요",
+     "모덱서스가 오른 건 인수값 때문이에요. 한국 쪽에는 12/11 ETF 정기변경 수급도 섞였어요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "AI 큰손 돈줄이 말라 투자 흐름 자체가 꺾인다",
+    "for": [
+     "엔비디아는 신생 클라우드가 못 판 용량을 대신 사야 할 수 있다고 적었어요 (SEC 10-Q, 2026-12)",
+     "코어위브 석 달 -47.3%, 마이크로소프트 한 달 -15.8%예요 (아래 숫자)"
+    ],
+    "against": [
+     "브로드컴은 2027년 AI 매출 전망을 1,250억 달러로 올렸어요 (구루포커스, 2026-12-09)",
+     "모건스탠리는 2027년 클라우드 투자를 +29%로 봐요 (시킹알파)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "물길 전체로는 돈이 빠지는 중이에요. 그런데 이유는 주문이 줄어서가 아니에요. 브로드컴 AI 매출이 223억 달러로 안내를 넘었고 다음 분기는 260억 달러예요. 막는 건 12/09 금리 인상(내년 더 올릴 신호)과 신생 클라우드 돈줄이에요(엔비디아 분기 보고서). 지도 이유를 이렇게 고쳐요.",
+  "why": "AI 칩 주문은 아직 늘어요(브로드컴 AI 매출 +245%, 내년 1,250억 달러 전망). 그런데 연준이 12/09 금리를 또 올렸어요. 엔비디아도 신생 클라우드 돈줄이 더 막힐 수 있다고 보고서에 적었어요. 주문보다 돈 빌리는 값과 돈줄이 문제라 칩 주식은 빠지고, 전력기기·냉각 쪽만 돌아섰어요.",
+  "wrong": "다음 분기에 브로드컴·엔비디아 안내가 꺾이거나, 큰 클라우드 회사들이 1월 실적에서 2027년 투자를 줄이면 틀린 거예요. 그때는 돈줄이 아니라 수요가 문제예요.",
+  "next": "12/10 브로드컴 정규장 마감이 50일선 위인지, 1월 말 마이크로소프트·메타의 2027년 투자 안내, 2027-01-01 12월 전기기기 수출 +50%대, 10년 금리 5% 아래 유지",
+  "chain": [
+   {
+    "n": "맞춤형 칩",
+    "sub": "주문 증가",
+    "note": "큰 클라우드가 자기 칩을 브로드컴에 맡겨요. 공급이 모자랄 만큼 주문이 많고 돈은 칩 설계사가 벌어요. 다만 메모리가 많이 들어가 이익률은 73→71%로 내려가요.",
+    "cos": [
+     "브로드컴 AVGO"
+    ],
+    "why": [
+     {
+      "nm": "브로드컴 AVGO",
+      "why": "4분기 AI 매출 223억 달러(+245%), 맞춤 칩 +270%, 1분기 260억 안내예요. 주가는 아직 50일선 아래예요"
+     }
+    ]
+   },
+   {
+    "n": "통신 연결",
+    "sub": "랙 잇기",
+    "note": "칩이 늘수록 칩끼리 잇는 네트워크 장비가 더 필요해요. 매출이 빨라지는 건 스위치 회사예요.",
+    "cos": [
+     "아리스타 ANET"
+    ],
+    "why": [
+     {
+      "nm": "아리스타 ANET",
+      "why": "최근 분기 매출 +58%로 빨라졌어요. 추천 목록 기관 선호, 주가 힘(RS) 82, 2027년 매출 38~40% 성장 목표예요"
+     }
+    ]
+   },
+   {
+    "n": "전력",
+    "sub": "한국 변압기",
+    "note": "칩 공사가 늦어져도 전력망은 먼저 깔아야 해요. 11월 전기기기 수출 +53%예요. 변압기·차단기를 만드는 한국 회사가 돈을 벌어요.",
+    "cos": [
+     "HD현대일렉트릭",
+     "효성중공업",
+     "LS ELECTRIC"
+    ],
+    "why": [
+     {
+      "nm": "HD현대일렉트릭",
+      "why": "변압기예요. 한 달 +31.6%, 50일선 위, 큰 거래량 상승일 7/하락일 5. 12/11 ETF 수급이 섞였어요"
+     },
+     {
+      "nm": "효성중공업",
+      "why": "변압기·송전 설비예요. 한 달 +23.8%, 50일선 위로 돌아섰어요"
+     },
+     {
+      "nm": "LS ELECTRIC",
+      "why": "배전·차단기예요. 한 달 +25.9%, 50일선 위, 큰 거래량 상승일 6/하락일 4"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "모건스탠리 2027년 클라우드 투자 +29%(약 1.2조 달러): 맞음. 다만 11/8 노트는 대상 회사를 달리해 1.6조 달러로 봐요",
+   "삼성 모덱서스 주당 267.35달러·약 145억 달러: 맞음(8-K). 마무리 시점은 회사 자료에선 2027년 중반이라, 블로터의 '3분기 안'과 조금 달라요",
+   "브로드컴 4분기 AI 매출 안내 217억 달러: 실제는 223억 달러로 넘었어요",
+   "연준 12/09 인상 확률 97%: 실제로 0.25%포인트 올렸어요. 10년 금리는 약 4.96%로 5% 아래로 내려왔어요",
+   "엔비디아 보고서 12/09까지 제출: SEC에 10-Q가 올라온 건 확인했어요. 정확한 제출 날짜는 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "Broadcom Inc. Announces Fourth Quarter and Fiscal Year 2026 Financial Results",
+    "u": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Broadcom (AVGO) Q4 2026 Earnings Call Highlights",
+    "u": "https://www.gurufocus.com/news/9249090/broadcom-inc-avgo-q4-2026-earnings-call-highlights-record-354-billion-revenue-ai-semiconductor-sales-surge-245-and-fy2027-ai-guidance-raised-to-125-billion",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Broadcom shares rally after hours on Q1 revenue forecast",
+    "u": "https://www.capitalbrief.com/briefing/broadcom-shares-rally-after-hours-on-q1-revenue-forecast-cfd350b5-585a-4c14-9809-d68bdfa5795c/",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Fed unanimously raises rates; stocks, Treasury yields pull back",
+    "u": "https://finance.yahoo.com/economy/policy/articles/instant-view-fed-unanimously-raises-191427709.html",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "NVIDIA Form 10-Q (quarter ended 2026-10-25)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "CRWV, IREN, NBIS Dip As Nvidia Warns Neocloud Funding Risks",
+    "u": "https://www.tradingview.com/news/stocktwits:3130fc386094b:0-crwv-iren-nbis-dip-as-nvidia-warns-neocloud-funding-risks-says-adverse-market-conditions-could-further-constrain-financing/",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "Nvidia delays its 10-Q and reports material weaknesses",
+    "u": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "Modexus Solutions Form 8-K (Samsung merger agreement)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000067347/000110465926135799/tm2631533d1_ex99-1.htm",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "ASML warns of 2027-28 supply shortfall",
+    "u": "https://www.trendforce.com/news/2026/10/14/news-asml-warns-of-2027-28-supply-shortfall-despite-planned-30-annual-capacity-hikes-pricing-impact-starts-in-2027/",
+    "d": "2026-10-14"
+   },
+   {
+    "t": "Cloud capex forecast calls for 29% jump in 2027 (Morgan Stanley)",
+    "u": "https://seekingalpha.com/news/4629570-cloud-capex-forecast-calls-for-29-jump-in-2027-as-compute-demand-exceeds-capacity-ms",
+    "d": "2026-11-01"
+   }
+  ],
+  "px": {
+   "NVDA": 132.82,
+   "TSM": 341.43,
+   "AVGO": 316.37,
+   "MSFT": 457.89,
+   "AMZN": 257.55,
+   "GOOGL": 282.54,
+   "005930.KS": 186900.0,
+   "000660.KS": 1268000.0,
+   "VRT": 185.03,
+   "ETN": 336.56,
+   "267260.KS": 533000.0,
+   "010120.KS": 153500.0,
+   "CARR": 54.17,
+   "MOD": 251.0,
+   "MRVL": 153.88,
+   "COHR": 240.76,
+   "LITE": 582.62,
+   "FN": 336.56,
+   "MTSI": 229.32,
+   "009150.KS": 975000.0,
+   "AMKR": 32.03,
+   "222800.KQ": 106000.0,
+   "353200.KS": 90000.0,
+   "042700.KS": 170400.0,
+   "AMAT": 325.98,
+   "TER": 228.66,
+   "058470.KQ": 54100.0,
+   "095340.KQ": 114700.0,
+   "CRWV": 46.94,
+   "BE": 193.59,
+   "WMB": 73.34,
+   "KMI": 32.91,
+   "ET": 19.0,
+   "126340.KQ": 102600.0,
+   "089890.KQ": 29250.0,
+   "006400.KS": 473000.0,
+   "373220.KS": 340000.0,
+   "000500.KS": 265500.0,
+   "001440.KS": 21400.0,
+   "298040.KS": 2219000.0,
+   "062040.KS": 137800.0,
+   "GEV": 741.49,
+   "PWR": 640.31,
+   "LRCX": 191.72,
+   "KLAC": 143.6,
+   "ASML": 1309.24,
+   "240810.KQ": 70900.0,
+   "084370.KQ": 77200.0,
+   "281820.KS": 101300.0,
+   "FLNC": 5.47
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-12-10",
+    "t": "엔비디아가 분기 보고서에서 신생 클라우드 돈줄이 더 막힐 수 있다고 경고했어요",
+    "hit": "코어위브·네비우스·아이렌이 내렸어요. 엔비디아도 못 판 용량을 대신 사야 할 수 있어요. 코어위브는 석 달 -47.3%예요",
+    "who": [
+     {
+      "n": "스톡트윗츠(TradingView)",
+      "d": "2026-12-10",
+      "u": "https://www.tradingview.com/news/stocktwits:3130fc386094b:0-crwv-iren-nbis-dip-as-nvidia-warns-neocloud-funding-risks-says-adverse-market-conditions-could-further-constrain-financing/"
+     }
+    ]
+   },
+   {
+    "b": "",
+    "d": "2026-12-09",
+    "t": "연준이 금리를 0.25%포인트 올리고 2027년에도 더 올리겠다는 신호를 냈어요",
+    "hit": "12대0 결정, 2027년에 0.5%포인트 넘게 더 올릴 전망이에요. 반도체 ETF는 석 달 -22.2%예요",
+    "who": [
+     {
+      "n": "야후 파이낸스",
+      "d": "2026-12-09",
+      "u": "https://finance.yahoo.com/economy/policy/articles/instant-view-fed-unanimously-raises-191427709.html"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "맞춤형 칩",
+    "d": "2026-12-09",
+    "t": "브로드컴은 2027년까지 자사주를 최대 200억 달러 사고 배당을 11% 올려요. 메모리가 많이 들어가 이익률은 73%에서 71%로 내려가요",
+    "s": "Capital Brief",
+    "u": "https://www.capitalbrief.com/briefing/broadcom-shares-rally-after-hours-on-q1-revenue-forecast-cfd350b5-585a-4c14-9809-d68bdfa5795c/"
+   },
+   {
+    "b": "칩 공장 장비",
+    "d": "2026-10-14",
+    "t": "에이에스엠엘은 2027·2028년 수요를 생산 능력이 못 따라간다고 했어요. 2026년 매출 안내는 440~450억 유로예요",
+    "s": "TrendForce",
+    "u": "https://www.trendforce.com/news/2026/10/14/news-asml-warns-of-2027-28-supply-shortfall-despite-planned-30-annual-capacity-hikes-pricing-impact-starts-in-2027/"
+   },
+   {
+    "b": "냉각",
+    "d": "2026-12-08",
+    "t": "모덱서스 공식 자료: 인수 마무리는 2027년 중반 예상이에요. 인수 뒤에도 독립 자회사로 지금 경영진이 맡아요",
+    "s": "모덱서스 8-K(SEC)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000067347/000110465926135799/tm2631533d1_ex99-1.htm"
+   }
+  ],
+  "applied": true
  }
 ]
