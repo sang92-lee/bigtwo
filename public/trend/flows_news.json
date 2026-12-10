@@ -1,7 +1,7 @@
 {
- "t": "2026-12-11T00:27:26+09:00",
+ "t": "2026-12-11T02:27:28+09:00",
  "n": 400,
- "new": 5,
+ "new": 25,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -107,351 +107,15 @@
   "PUBM": "PubMatic",
   "AVAV": "AeroVironment",
   "SAIL": "SailPoint",
-  "ANET": "Arista"
+  "ANET": "Arista",
+  "H": "Hyatt",
+  "SHOP": "Shopify",
+  "CRL": "Charles",
+  "TMO": "Thermo",
+  "DHR": "Danaher",
+  "REGN": "Regeneron"
  },
  "items": [
-  {
-   "d": "2026-12-03 10:46",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "CJ올리브네트웍스, GIST AI·고성능컴퓨팅 인프라 구축 사업 수주 - 주간현대",
-   "u": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBjZUNKWmRZdDZ6Q2JvTHl3VDR6TTRzdVRId0oyYjFLZXNyREZjeTJwUUxBcDI5bHppREIxQXp4MkRKU0k?oc=5",
-   "src": "주간현대",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 11:00",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "현대모비스, CES 2027서 로보틱스 사업 청사진 공개…\"글로벌 수주 겨냥\" - 뉴시스",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE42bFVhaTZxZElGc1RmazV6OTl5UnlEWXFYNE1raTYxMVpyRXNrWTZ5TDg1eW5XbURSc041Zklwa2gza3F1Rm1zZkVneDg5ZHpHcU9fbGtBODR0T2dScEtFMtIBeEFVX3lxTE5uN09ZeDV3aEFaeHRUVGQ3ZkhEaGJ6dElPTWlLakhuNTZsN3FaaFhYRXFZMzM3Z0hkSFZwblZiYmVnOGR0MFNPcGdXMUdWX1pocW5Gb2dkQldlQ0MtMzZ1bnZiZ1FDc2I0SzhDMlJQSnI4NDRzbGJkZg?oc=5",
-   "src": "뉴시스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 11:13",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "현대모비스, 로봇 부품 라인업 넓힌다…글로벌 수주 시장 정조준 - 팝콘뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFA3bUVnWFdlenJ4OVpHekFqTS1ERnMzNWZRbno5em9mLXhNSHYyMHdSdlBfMElMTWdDZXhTblpwRjRsZU9NcWdsR0ZMenM4ZkJwa2NVTmZBV3RfT0ZlZ29KYnAydkpCS2prZkxOQXd1Nm83d9IBckFVX3lxTFA3bUVnWFdlenJ4OVpHekFqTS1ERnMzNWZRbno5em9mLXhNSHYyMHdSdlBfMElMTWdDZXhTblpwRjRsZU9NcWdsR0ZMenM4ZkJwa2NVTmZBV3RfT0ZlZ29KYnAydkpCS2prZkxOQXd1Nm83dw?oc=5",
-   "src": "팝콘뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
-  {
-   "d": "2026-12-03 11:31",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "에이직랜드, SK하이닉스 공급계약 427억 원으로 정정…매출액 대비 58.6% - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5fOS1yNnlQT3JiM2doTDFkTlcwZ1Z0LWphVS1tNEwyUUxQVlBhMGpRcHZidnBOSE1iejg0V0k2eEN1WTRzYU9Pa0taVlZnaHZLeDljSTdRcUVqMjRyTk1LU2xwR2ZITnFiRVJwOQ?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-03 11:50",
-   "s": "062040.KS",
-   "nm": "산일전기",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "산일전기, 미국 변압기 공급계약 253억 원…계약기간 2030년 7월까지 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1aWE5sVjNOdHVsYlZyUWNOeGJSR28yQ2k0UTFSZjEwTm1BdGRleEhvMGo5Y2tNWEJfcElEMWotLTZTUTdIZTR2aHdsX1MzRE5ETjFydUI3Sm91WGF1YzlRNFdDUi0waTQ?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-03 13:50",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "[AP 미디어동향 12월 1주] JTBC 인수에 CJㆍOK금융ㆍ호반ㆍ태광 거론 - AP신문",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1RZy1ISDFUUzN0UDk4VlRxeXFSb19BTHVvSFU1VkJ1T2xfVXJXR0dldHZ6VlA4TFpJSVJYdm00a2VMZm5qZ0xQOUFnX1IyNFZhMEFJUlp6RENsOFFEamo0UTlGb0JYUWY00gFsQVVfeXFMT19wQkRUcVFQNng1RmJFSUNCNHBzUEUzWmxkYnlEMGNXbzk0OEVvTVRkemRmUEtSOVZJRTJrSkVvTE1UQk5RY216ZU9oTDd5XzNHWDN5SnB4M1RvTFdxV2h3MFJIcnhjTTVqd01k?oc=5",
-   "src": "AP신문",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 13:54",
-   "s": "001440.KS",
-   "nm": "대한전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "1.2조 서해안 해저케이블···LS전선·대한전선 수주 채비 - 시사저널e",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1tbTlaN0FkSDNJbFBrSG9mTkZjWGZBQmNNbVo1Q0pkUlJINVVhR21xWmFDckY4VHdmMl95TzlVRXc5VHJBMVJnci16X3RQRVlxYTVMMllYbUxaRDFhU19Ba1I1NGstSDhqTGRfeS1GZFpsUdIBdkFVX3lxTE1aY21OWjBKZXBoemlveWQtX2ZIOUdkXzF4TVFOS0hXeGs0aVJNTk8wMkFxZFFYLWdzYnc1cFdkZEl5LWNoY3lxOTdXQzJKVFg1MnJ2U2RJck5pRm1Fek56bDNBTFNCLVVveml6OTlmMElkQUJfa2c?oc=5",
-   "src": "시사저널e",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-03 13:54",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "1.2조 서해안 해저케이블···LS전선·대한전선 수주 채비 - 시사저널e",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1tbTlaN0FkSDNJbFBrSG9mTkZjWGZBQmNNbVo1Q0pkUlJINVVhR21xWmFDckY4VHdmMl95TzlVRXc5VHJBMVJnci16X3RQRVlxYTVMMllYbUxaRDFhU19Ba1I1NGstSDhqTGRfeS1GZFpsUdIBdkFVX3lxTE1aY21OWjBKZXBoemlveWQtX2ZIOUdkXzF4TVFOS0hXeGs0aVJNTk8wMkFxZFFYLWdzYnc1cFdkZEl5LWNoY3lxOTdXQzJKVFg1MnJ2U2RJck5pRm1Fek56bDNBTFNCLVVveml6OTlmMElkQUJfa2c?oc=5",
-   "src": "시사저널e",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-03 14:15",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "빅테크 자체 AI 칩 개발 경쟁 가속…삼성전자, 2나노 수주 확대 청신호 - 중앙이코노미뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9tQWJsTnlGUmFSUldNYU1XUGZNRUgtem1KWTRSQ2F2NU1Fb3drTU51NDEwSl84Q0RUVjFMazFaRnlyb0Q2d1I4UkRZb1ljN20zRUpKZlF6d1BIdTNWU1ozSXJKd2I3WTNMbjJZYmZwX0tWQQ?oc=5",
-   "src": "중앙이코노미뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 14:19",
-   "s": "001440.KS",
-   "nm": "대한전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "대한전선, 목표가 낮췄지만 수주잔고는 확대…장중 18%대 강세 - CBC뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBtRHVZN2VJbUJCWF9rSVB6S2gzWjdwd0hXWDhEUmsyRUs4alNrb0RjTVE0eDZtQmVJV08wX3ZvbjN5S2MwNEQ2cTlxMmR4T0c1bDVFOUwyeWE2SlU3OGFHWTZmd3c0RE1h?oc=5",
-   "src": "CBC뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 14:25",
-   "s": "278470.KS",
-   "nm": "에이피알",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "에이피알 31만5500원으로 하락…브랜드501 인수 절차 진행 - 잡포스트",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE8xX0t1SFo4eTFPeXM1dXRnMzEzNDgyY29xRmY4NERnbXhHZlJNcVdzcXRPRnNwb3JwclphWlJlN1UwQnJua0NpaHhJZWk4SXJOSzFxcVJOMzRmUVA3LXBFY2dkMGxLNTJUclVfLVhveDV4QdIBckFVX3lxTE8xX0t1SFo4eTFPeXM1dXRnMzEzNDgyY29xRmY4NERnbXhHZlJNcVdzcXRPRnNwb3JwclphWlJlN1UwQnJua0NpaHhJZWk4SXJOSzFxcVJOMzRmUVA3LXBFY2dkMGxLNTJUclVfLVhveDV4QQ?oc=5",
-   "src": "잡포스트",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 14:29",
-   "s": "298040.KS",
-   "nm": "효성중공업",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "효성중공업 주가 32만4000원 급등…244만원 도약, 내년 수주 전망은? - CBC뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE52OTVVM2YxUDcxemVvODlNSEhLd3gzRWoyc3NHUDZZVWRWQXJmZVBhZDdmN00xTUE2b3h5UE4xalNzLWEtU0dPZDIzVDJTRE9IOVk3c0N1RmZlSk4teFJRSTNwWUdtSzNY?oc=5",
-   "src": "CBC뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 14:44",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "대한항공 합병 앞 차입금 25조 육박…아시아나 적자 확대 - 스페셜경제",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ZVm1RWU1aQmRoX2thMlFhaXlDQnJ4R0RiTldWX1Z4eDRQT1VGMmNTSElPUjV1dEExeHNtUEZHWDc3c2JfZW9JSWhnaGxNc3k2bllPVERPcmZHVjJXZnM5cGRILVhhT2ZwM19Vaw?oc=5",
-   "src": "스페셜경제",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-03 14:47",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "구자균 북미 뚝심 통했다…LS일렉트릭, 블룸에너지 수주 5억 달러 돌파 - 톱데일리",
-   "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wZUhXRDl1ZlRkdWUzUTVIWS1hdVV6TEFNUktBMXhvT3pLY2l2NHQzcDVJd3VSUUgzMTdUazU4cWQtczV4WE9OT3UwMGNyX3Fj?oc=5",
-   "src": "톱데일리",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
-  {
-   "d": "2026-12-03 15:00",
-   "s": "010140.KS",
-   "nm": "삼성중공업",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "[조선 인도 수주전②] 삼성중공업…인도 스완 조선소와 제휴 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE10ZUxpNjJKLWt4VE9oMjNPaXZYY294M3ZYOUlOaUM2SjRBSEY0ellBNW0wMWtMa1BuY05OOUxrdTdxSjVTT04tSkYtRHlQLWVTeEhCMnhGU0E3OGdnLUpfQ2tRS1ZxenM?oc=5",
-   "src": "자본시장뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 15:00",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "현대모비스, 램프 매각의 역설… 현금 유출과 주주환원 시험대 - S저널",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE40NTEzajBsQ3Z6UzFMUnNHLV9mblZqd1l6QW1sVkVCaHZfT2JyTk41V0YxT0pwWDVZZEV6R2pxdWZMR0Q1ZWlkRVozV09Yai1GM0lHcWRVcVFrTXRlNXUycXZmdGR6eWZ6Y25UQXln?oc=5",
-   "src": "S저널",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 15:06",
-   "s": "010140.KS",
-   "nm": "삼성중공업",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "삼성중공업, LNG선·셔틀탱커 2척 5354억원 수주…연간 누계 131억달러 돌파 - 잡포스트",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE01UUlzRC1pUW13Q01RbjVYcUVBS2Rsc1djTFJsckh0R01wTC1XRHJkeENpdEozcVU1S0xRQW0wWFNqLVIxbjBhOU85NmVnTGlod2tuRXlfU2xybnRCTGoweFFtaVdsZDJnS0x0UEVTR0dGQdIBckFVX3lxTE01UUlzRC1pUW13Q01RbjVYcUVBS2Rsc1djTFJsckh0R01wTC1XRHJkeENpdEozcVU1S0xRQW0wWFNqLVIxbjBhOU85NmVnTGlod2tuRXlfU2xybnRCTGoweFFtaVdsZDJnS0x0UEVTR0dGQQ?oc=5",
-   "src": "잡포스트",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 1
-  },
-  {
-   "d": "2026-12-03 15:19",
-   "s": "062040.KS",
-   "nm": "산일전기",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "산일전기, 美서 BESS·신재생용 변압기 254억 규모 수주 - 한스경제",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1yNTFFWDVvTGtxZlV6Zll3eDhMYUJkc1BBT0pRZjVHMUxmUnFWaUtSbzJSWWVjQS1iUW9Nb2loUFFubGlvc0NLT2dvaTJyazd5a1pQOXQ3ektPVHdzdGoxbkJaWTJOWFhBU0c00gFvQVVfeXFMT2FmeVZodVl6WkRINGl2SGNoZlRmbjBLQ0ZKaFdxLXl0d05MdG1tb0xEeGZZX2R1S1pBSzh1SEtoS3c2SENNRXZFb29EVU5LX1JJN1VtWnVWOWFFdkd2alFXUk13SkdHbHZvMXRTZmow?oc=5",
-   "src": "한스경제",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-03 15:57",
-   "s": "009540.KS",
-   "nm": "HD한국조선해양",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "HD한국조선해양, LNG선 3척 9,892억 원 수주…계약기간 2030년 1월까지 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53ZWV0QkpGb0FSTEx2Rno0bzlVNXgzd285U29qcmdRR3M3X1RMbC0xLXY3dHYyOXFDNE1YYzRET05LOXFQS3pXbFpuVnU1c1U3Y21GdEk4NDVDNThURWNzRUdpRkRHRHg0aE9rdQ?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 3
-  },
-  {
-   "d": "2026-12-03 15:58",
-   "s": "278470.KS",
-   "nm": "에이피알",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "[에이피알 성장 공식 下] \"美 틱톡샵 1위 에이피알, 2위까지 품에 넣다\"…3900억원 인수 승부수 - 인더스트리뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9ZR0cwaXdEejdzNFBkNUU0OXZsXzFKMDRFZmpJR1RXVEpKVU13VjFPOW4yTkg0YVFMR1c5ZG13VEJheWlnMzJwZl9ZTUhSUmRoWkJiRkZiRUIyNnNNNmMzVWNOb2pDNTgzR0pMNnplYnl1UQ?oc=5",
-   "src": "인더스트리뉴스",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-03 16:12",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "케이씨텍, 삼성전자와 332억 원 장비 공급계약…매출액 대비 8.69% - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NdFhNaEZTLTIxVGNQUGx3Yk1fRzAxd09PNXE5aG5zazlfOEtaMll4UFZ4M3c0Sk9UTlAxdWtCamlWSjkwbmZheDJ5M0tZRFhSWWpLWF9KY0l6Z0hQa3NzNlBRVHE4TW5KMG1ObQ?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 1
-  },
-  {
-   "d": "2026-12-03 16:12",
-   "s": "281820.KS",
-   "nm": "케이씨텍",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "케이씨텍, 삼성전자와 332억 원 장비 공급계약…매출액 대비 8.69% - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NdFhNaEZTLTIxVGNQUGx3Yk1fRzAxd09PNXE5aG5zazlfOEtaMll4UFZ4M3c0Sk9UTlAxdWtCamlWSjkwbmZheDJ5M0tZRFhSWWpLWF9KY0l6Z0hQa3NzNlBRVHE4TW5KMG1ObQ?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 1
-  },
-  {
-   "d": "2026-12-03 16:14",
-   "s": "281820.KS",
-   "nm": "케이씨텍",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "케이씨텍, 매출 8.69% 규모 반도체 제조 장비 공급 계약 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE01OTlpWXYyVzA4V1J5VXRYY09KSWNmWGFQVnZkVnlmVnZBMHRtdzRXaVU2NmhPTVN1Y3RoQkdheElqUmJRWmpvSDhyQWV5RjhYckJqeXA5bWFVZGVCODlHVzI0Ykw0eFVMd3VVLWF0SWJLUQ?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 16:20",
-   "s": "126340.KQ",
-   "nm": "비나텍",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "[이 주의 차트in] 연매출 네 배 수주 따낸 비나텍… 시장이 주목한 다음 숫자 - 프레스맨",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5INVpSaVhLYkU5XzI3WlVZUzFkQXU1WmFFdWZjWTVPa05rNWJJc2tjOThLTDlFcFoxdHlxLXBRVmFtZ3JvaFFRc3NlV2hlRkNucGpxTHdXSU9RTWd3QmlsNVFla1lTNnhBTEE?oc=5",
-   "src": "프레스맨",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-03 16:25",
    "s": "000500.KS",
@@ -1512,7 +1176,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-06 07:00",
@@ -1939,7 +1603,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-07 07:58",
@@ -1984,7 +1648,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 178
+   "more": 186
   },
   {
    "d": "2026-12-07 08:19",
@@ -2070,7 +1734,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 83
+   "more": 85
   },
   {
    "d": "2026-12-07 08:45",
@@ -2568,7 +2232,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-07 17:07",
@@ -2612,7 +2276,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-07 17:50",
@@ -2742,7 +2406,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-07 23:44",
@@ -2856,7 +2520,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 41
   },
   {
    "d": "2026-12-08 02:03",
@@ -2983,7 +2647,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-08 07:43",
@@ -3026,7 +2690,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-08 08:09",
@@ -3341,6 +3005,21 @@
    "more": 5
   },
   {
+   "d": "2026-12-08 11:40",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산건설, 도시정비수주 6조 '눈앞'…\"창사 이래 최대 실적\" - 머니투데이",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBMRlJ0MUtlQ2w0OWFad3d0Yl9icGJVenQ1dTJfbkp4ckRBaDZ4QjFyOXBIQWhKNGQ2MmxkZmVJYmV1S2ZpZm5ja21NaVd0Z1lWcG92UV8yZGN0TVdDOFhHeFVJQm5pcUlOOEHSAW9BVV95cUxNNGxTVGw4NmZsM3BlalR3d2hzYVptYmhpM1RGZkhGY0d3LU1zbU9qV0FjREhkYnk2Mm1lckFpdWMwX0oxQlozR0NvTVpDc2F3Ylc3VmZmZ1hBRjUwUGl1NlQ2RndqbTZvdnltcVdMU0E?oc=5",
+   "src": "머니투데이",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
    "d": "2026-12-08 11:55",
    "s": "003490.KS",
    "nm": "대한항공",
@@ -3353,7 +3032,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-08 12:00",
@@ -3496,6 +3175,21 @@
    "big": false
   },
   {
+   "d": "2026-12-08 15:51",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산건설, 올해 신규 수주 6조원 눈앞⋯분양 성과도 잇따라 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9PS2V1M2dQckY3SFhwUVBNUXlQRTY5UDBCSGtELUpBRTZwSjB2TnNDUEtQc01ycHQ2Yl9jSGFSbkVhbzhUZEE5Rm5QZ3Z5N2Y2U1RScw?oc=5",
+   "src": "이투데이",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
    "d": "2026-12-08 16:08",
    "s": "003550.KS",
    "nm": "LG",
@@ -3537,7 +3231,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 351
+   "more": 373
   },
   {
    "d": "2026-12-08 16:42",
@@ -3552,7 +3246,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-08 16:43",
@@ -3637,7 +3331,21 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
+  },
+  {
+   "d": "2026-12-08 19:02",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산건설, 정비사업 수주 6兆 돌파 ‘눈앞’…업계 4위 ‘우뚝’ - 에너지경제신문",
+   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Qd1ZtT05lYXBZNW9TdTFFNnZNMGF0RDc5blRsYWtrdnE4SUo0blJObTNKQ2dKOTlYcmlMS2J5ZmdlWV95R3pRTW1RREJWQ3dLWThyVFJ0WEN0Rjg?oc=5",
+   "src": "에너지경제신문",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-08 19:42",
@@ -3750,7 +3458,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-09 00:35",
@@ -3905,7 +3613,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-09 06:10",
@@ -3964,20 +3672,6 @@
    "big": true
   },
   {
-   "d": "2026-12-09 07:30",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "[개장 전 주요공시] SK하이닉스 충칭 지분매각 부인 외 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5yUEp3SXBJM3V5NkJLQWlrcS1aWXExdzEyaFVHSS1iTjlHUDFYM1RrRXlRSzEtRHB2V291NlZiRDlKajZOQXN3RW1BZXJMS1ZCaWhNcGk3S0Y1cmVxa3dJbmNZRGxYVGs?oc=5",
-   "src": "자본시장뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-09 07:56",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -3990,7 +3684,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 470
+   "more": 496
   },
   {
    "d": "2026-12-09 07:58",
@@ -4033,7 +3727,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 54
   },
   {
    "d": "2026-12-09 08:08",
@@ -4080,6 +3774,21 @@
    "big": false
   },
   {
+   "d": "2026-12-09 09:00",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산건설, 올해 5.9조 시공권 확보…6조 수주 목표 눈앞 - 아시아투데이",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9GbXY3NlRiU1dOUDYxaWRUTnVlTlNzVUlZaDdNdnJuei1uaFV0UDdGbWRlVHZxM091SlN1TlNwQ3NhSWRFTUZlbk4yX1dVQzIzMVdGRHdtY1A0aktuUmxlOUlGX2t3T1hqYjRrZkJB?oc=5",
+   "src": "아시아투데이",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
    "d": "2026-12-09 09:22",
    "s": "042660.KS",
    "nm": "한화오션",
@@ -4092,7 +3801,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 285
+   "more": 295
   },
   {
    "d": "2026-12-09 09:23",
@@ -4122,7 +3831,22 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 459
+   "more": 471
+  },
+  {
+   "d": "2026-12-09 09:30",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK시그넷, SK일렉링크와 합병 결정 - www.numbers.co.kr",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBGeGRMN3ZteTBaMElRLUZBeUllb1RDMUI1WEFSeC16NVQtN2E2SEZuQk42bl8teGVBbmdJaFFfOVNaTVN0dTU4Vk1VSDB3TTVoVUExbjgwaFlPanF4dlZzTWtOQmRBWUtzZF9R?oc=5",
+   "src": "www.numbers.co.kr",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 2
   },
   {
    "d": "2026-12-09 09:32",
@@ -4137,7 +3861,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-09 09:37",
@@ -4152,7 +3876,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 36
   },
   {
    "d": "2026-12-09 09:41",
@@ -4167,7 +3891,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 29
   },
   {
    "d": "2026-12-09 09:42",
@@ -4266,7 +3990,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-09 11:00",
@@ -4281,6 +4005,20 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-09 11:11",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "시평 26위 '두산건설'의 이변. 6조원 수주 문턱까지 오른 세 가지 원동력은? - 글로벌에픽",
+   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE40SlFLNEU4d2hTSVE5T0Qtbk14UGd1RWtwNVFZMXJZMFZzR2RTVkRzYW55UnRkTTQ5RkptMTFfeVZtLWg4eC1UNjVPM1cyZnhqdS03OHVLcXZIWE80NUlYWlNIQTRKRFpTajJOTUZrcDRqVVlhVWFBdXkzbjI?oc=5",
+   "src": "글로벌에픽",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-09 11:12",
@@ -4421,7 +4159,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-09 13:56",
@@ -4478,7 +4216,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-09 14:26",
@@ -4537,6 +4275,21 @@
    "big": false
   },
   {
+   "d": "2026-12-09 15:48",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산에너빌리티, 5.6조 체코 원전 수주 이어 현지 생산 협력 확대 - S저널",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE04Ry03NzZKUlJ3b3R2cGJ4bExDSFVtUkZRSF9rU3JUY2dva2pZak1YM0JJM24tZFgtVHRIU3MzeTQyU1VUVDhWTFlkZ2hNX05NM0tBSEZlekhlV3RqOUZJVHJYXzBEUVZ0VTNjQVlB?oc=5",
+   "src": "S저널",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
    "d": "2026-12-09 15:59",
    "s": "267250.KS",
    "nm": "HD현대",
@@ -4563,7 +4316,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-09 16:27",
@@ -4578,7 +4331,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-09 16:45",
@@ -4677,7 +4430,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-09 20:07",
@@ -4736,6 +4489,21 @@
    "big": false
   },
   {
+   "d": "2026-12-09 20:25",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산, SK실트론 M&A '9부 능선' 넘었다 [fn마…-증권플러스 - 증권플러스",
+   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9rNnNNUUVPeTM1VnJpb0NTeWZZTmU4aTZybTFWcU5wMDJ5dUxKVG5yZUZhWV9RMW9uSC1wWktSaGt3RUY0M0tTd3pKWHZKNDVwZUtGMWhNOA?oc=5",
+   "src": "증권플러스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
    "d": "2026-12-09 20:36",
    "s": "RKLB",
    "nm": "로켓랩 RKLB",
@@ -4748,7 +4516,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-09 21:49",
@@ -4875,7 +4643,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-10 00:46",
@@ -4904,6 +4672,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-10 00:57",
+   "s": "CRL",
+   "nm": "찰스리버 CRL",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "Biologics Contract Research Organization (CRO) Market Forecast to Grow from $35.25 Billion (2025) to $60.34 Billion by 2031, Profiling Altasciences, BioAgilytix",
+   "u": "https://finance.yahoo.com/healthcare/articles/biologics-contract-research-organization-cro-155700883.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-10 01:04",
@@ -4946,7 +4728,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-10 01:20",
@@ -4975,7 +4757,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-10 02:06",
@@ -5062,6 +4844,20 @@
    "big": false
   },
   {
+   "d": "2026-12-10 03:37",
+   "s": "TMO",
+   "nm": "써모피셔 TMO",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "진단·장비",
+   "t": "Pharmaceutical Contract Manufacturing Market Forecast to Grow from $164.71 Billion (2026) to $297.88 Billion by 2032, Profiling Lonza, Thermo Fisher Scientific,",
+   "u": "https://finance.yahoo.com/healthcare/articles/pharmaceutical-contract-manufacturing-market-forecast-183700388.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-10 04:25",
    "s": "PANW",
    "nm": "팔로알토 PANW",
@@ -5073,6 +4869,20 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 05:00",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "\"투트랙 전략 통했다\"… 두산건설, 수주·분양 '겹경사' - 머니투데이",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBQUW1mYmtTOWlaNF9QZGl5OFV3VXRmMG00VDM3TVBKdkR2a3ZuNW9md1hiSDNNeGZvb3AyNlN1VlN3R09LWXBkdjVBSnJiTXAxR0tqYWFtVUdUcFpkZkpDRkJYTW5DdjNieEHSAW9BVV95cUxQaVZ4c1dCWUdCd0VRRElObEhlUUE2WXFiWURSSkthTVZwUm94TUxBMWtlZHg2RVBLLWx6NFFOUTN2bW02eTdEejRKTVJNNGphUWxhR0QtUnBVUkJWaXhqYVhMWEU3Rko4eFB1UGFQY1E?oc=5",
+   "src": "머니투데이",
+   "ma": false,
+   "warn": false,
    "big": false
   },
   {
@@ -5130,7 +4940,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-10 06:32",
@@ -5201,7 +5011,21 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
+  },
+  {
+   "d": "2026-12-10 07:26",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "삼성전자 모덱서스 인수에 국내 냉각주 들썩…에쓰오일·SK이노베이션도 거론 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE05ZHR1OVAtVnc3SVpzZnVSSTlXT1YyVHhITVVRLWthc0VvNEZpenJvckhuT3BLWHJNRFRXdGxFTmJoYms4b3JMQWQxc3RNX1lXMDhvS3JKMDhJa01GazdOYUx6TkFPb0h1MXpESE8wYmFRZk3SAXdBVV95cUxQZGxsLWh5OWFvY3pLQmt3ZzdEUWltdzFnWEtiUWFTcVozTFNaenJDbTJiV19hTkRFUXFTeHBKcU1fRk9nREhoNEpXQnZmazhLdG51T1ZTcXp1LWNhXzlHbk1Vb2puMDliRFc3cWdnempIbXNLa1NHOA?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-10 07:27",
@@ -5232,20 +5056,6 @@
    "big": true
   },
   {
-   "d": "2026-12-10 07:30",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "삼성전자 모덱서스 인수에 국내 냉각주 들썩…에쓰오일·SK이노베이션도 거론 - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBkbGwtaHk5YW9jektCa3dnN0RRaW13MWdYS2JRYVNxWjNMU1p6ckNtMmJXX2FOREVRcVN4cEpxTV9GT2dESGg0SldCdmZrOEt0bnVPVlNxenUtY2FfOUduTVVvam4wOWJEVzdxZ2d6akhtc0trU0c40gF3QVVfeXFMUGRsbC1oeTlhb2N6S0Jrd2c3RFFpbXcxZ1hLYlFhU3FaM0xTWnpyQ20yYldfYU5ERVFxU3hwSnFNX0ZPZ0RIaDRKV0J2Zms4S3RudU9WU3F6dS1jYV85R25NVW9qbjA5YkRXN3FnZ3pqSG1zS2tTRzg?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-10 07:48",
    "s": "GOOGL",
    "nm": "알파벳 GOOGL",
@@ -5272,7 +5082,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 18
+  },
+  {
+   "d": "2026-12-10 08:00",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "\"이사장·이사진 사퇴해라\"…중앙대 총동문회, 두산 인수 18년 '법인 책임론' 점화 - 청년일보",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5tM203NGVzd3R3aDhDSGk3STl2U0JhMVY5N2s4Y1FSTmdlUkdwSmFLbmlGNE83d1Fyb3BqQlpLUWJ0eTBJOE90czZSQ2d4WmFJb1p1ZFF5LWFnb0NUd2ZIMDl6M3RNcXc?oc=5",
+   "src": "청년일보",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-10 08:27",
@@ -5357,7 +5181,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-10 08:46",
@@ -5372,7 +5196,22 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 34
+  },
+  {
+   "d": "2026-12-10 09:14",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "파미셀, 두산과 96억원 규모 전자재료용 소재 공급계약 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9FSkVfNHByMlBfYjREZHpDVi1qTS03cVZyQzVCMEFGNHc3d3BtUzZpTUNkbTB5aTFxUl9GQV83RnhqYzBBZFFGUXlKaEk0TDhzdV84TFhrampPZFU5TmI1UnNwSXNpblQ2Zm1aa2Y5YWdleUE?oc=5",
+   "src": "데이터투자",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 2
   },
   {
    "d": "2026-12-10 09:34",
@@ -5403,6 +5242,20 @@
    "big": true
   },
   {
+   "d": "2026-12-10 10:27",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산건설, 6조 수주 목표 달성 눈앞…공공 주택사업 1.2조 확보 | - 연합인포맥스",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5Fd1c5MnVyYy1Zb0hHWGl4VnBfMkF6RVR6VHZndHp2N2Zfa3FsUXJwX2dlYURRUG5qQWFQVXdEVE1pLVdwY3RYemhzdkpmWS13NDZrcjFKcEtUdjZZTmlzZ1pEa2JYQzBtc09qeTRNeWJIT0lB?oc=5",
+   "src": "연합인포맥스",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-10 10:57",
    "s": "012450.KS",
    "nm": "한화에어로스페이스",
@@ -5415,7 +5268,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 38
   },
   {
    "d": "2026-12-10 11:01",
@@ -5430,7 +5283,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-10 11:17",
@@ -5615,6 +5468,20 @@
    "big": false
   },
   {
+   "d": "2026-12-10 17:07",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "\"SK오션플랜트, 내년 실적 축소 전망…첫 유럽 수주는 긍정적\"-DS - TradingView",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBjdDVxcjhwUTRtcVV2S2RKcWNQZ2RKTExVeXVBM3FhZ0hQMFpsaGFpbU1HODZnRkdfV0pueDVGSXdwa3pGdjNlMFVtZWhjVlZTUE9lcE9LaTk2bWNkaGpNWlBaNEt0TXNq?oc=5",
+   "src": "TradingView",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-10 17:11",
    "s": "003490.KS",
    "nm": "대한항공",
@@ -5770,6 +5637,20 @@
    "big": false
   },
   {
+   "d": "2026-12-10 23:57",
+   "s": "SHOP",
+   "nm": "쇼피파이 SHOP",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "에이전트 쇼핑",
+   "t": "AI-Powered Website Builder Global Market Outlook Report 2026-2030 | Capitalize on 19.9% CAGR with Wix, Shopify, Webflow and Hostinger",
+   "u": "https://finance.yahoo.com/technology/ai/articles/ai-powered-website-builder-global-145700382.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-11 00:03",
    "s": "AVGO",
    "nm": "브로드컴 AVGO",
@@ -5792,6 +5673,132 @@
    "b": "",
    "t": "“77% of the Street Still Say to Buy” Nvidia. Cue the Downgrades?",
    "u": "https://www.tikr.com/blog/77-of-the-street-still-say-to-buy-nvidia-cue-the-downgrades?ref=yahoofinance&tlnk=yf-261210-jgh3jv3r&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 00:59",
+   "s": "009150.KS",
+   "nm": "삼성전기",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "삼성전기 100만원 무너졌는데…대만 경쟁사 9개월째 최대 매출, 8793억 공급계약도 임박 - 데일리25",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBOT3V4clU4bVNMUGVOT0lfU1FiZmpVMG5qbVk2NzU0WnpwRmZqazA4VFN4NFpIb3hxYkhoZXUwajR3N0dMRGJPV3ZfdUQweHRkV2ZLSGRYM2EyUXpJdy12d2Z3X2dRcDJlWFpOWS1B?oc=5",
+   "src": "데일리25",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 01:00",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Elon Musk Praises Xi Jinping’s ‘Incredible’ China, Warns US Risks Falling Behind as Tesla, SpaceX Target 100GW Per Year Capacity",
+   "u": "https://finance.yahoo.com/energy/articles/elon-musk-praises-xi-jinping-160007713.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 01:00",
+   "s": "GEV",
+   "nm": "GE버노바 GEV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "GE Vernova (GEV) Upgraded to Buy: What Does It Mean for the Stock?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/ge-vernova-gev-upgraded-buy-160004868.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 01:12",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Morgan Stanley’s Adam Jonas Says SpaceX May Need a $1 Trillion Lead Over Tesla to Revive Merger Talks. Here’s What It Means for a 60-Year-Old With $100,000 in S",
+   "u": "https://247wallst.com/investing/2026/12/10/morgan-stanleys-adam-jonas-says-spacex-may-need-a-1-trillion-lead-over-tesla-to-revive-merger-talks-heres-what-it-means-for-a-60-year-old-with-100000-in-spacex/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 01:30",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자는 모덱서스 솔루션을 145억 달러 현금으로 인수하는 방안을 제안했다. - Vietnam.vn",
+   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcFFRVUJwN2RhWHd4SjhEVUowSlBmMVNWYVU0TVcxaEYwcjltelRBWGRlaExfcmtZZ0dUQkJ0QXhiNDhCb3YtSFpmTXVWRTNHZEFMVE84ODFuUXhDODFkbHNjOGxWSm9ub2xCVFhINkx0X3phWHZoZjhsdXNGRl95T0RVN1FqQXhBT3FmdERrbnhZNVBEaW9jOXEyUmJ2WlZLRi1MLVZfWk82UWhBWlBnS2lyWQ?oc=5",
+   "src": "Vietnam.vn",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 01:36",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "The Veiled Warning for Elon Musk and SpaceX Buried in Nvidia’s New 10-Q",
+   "u": "https://www.tikr.com/blog/the-veiled-warning-for-elon-musk-and-spacex-buried-in-nvidias-new-10-q?ref=yahoofinance&tlnk=yf-261210-xvqqwcrj&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 01:58",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "SpaceX Tried to Buy Tesla. If They Try Again, It Should Be the Other Way Around.",
+   "u": "https://www.fool.com/investing/2026/12/10/spacex-tried-to-buy-tesla-if-they-try-again-it-should-be-the-other-way-around/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 02:11",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Top Midday Stories: Nscale Pauses Work on Anthropic Data Center; Broadcom's Q4 Earnings, Q1 Guidance Top Estimates",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-nscale-pauses-171139144.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 02:17",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Broadcom Just Raised Its Dividend 10.8%. 3 Chip Dividend Growers to Buy for 2027",
+   "u": "https://247wallst.com/investing/2026/12/10/broadcom-just-raised-its-dividend-10-8-3-chip-dividend-growers-to-buy-for-2027/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
