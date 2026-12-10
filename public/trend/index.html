@@ -1702,9 +1702,11 @@ function buyCheck(s,t,c0,q,X){const kr=isKR(s),px=+t[3],ds=t[0],fut=ds>=today(),
   O.push([n===7?'ok':n>=5?'meh':'bad','추세 (2단계)',`추세 템플릿 ${n}/7`+(sg&&sg.n?` · ${sg.n}단계`:'')+(n<7?`\n빠진 것: ${p.tp.map((v,k)=>v?null:TPn[k]).filter(Boolean).slice(0,3).join(', ')}`:'')+(sg&&sg.n===1?'\n바닥(1단계)이에요. 책은 2단계에 들어선 뒤에 사요.':''),'tr',`추세 ${n}/7`]);
   {const I=at(kr?X.ks:X.spy);if(!I)O.push(['info','상대강도','비교할 지수 값을 못 받았어요.','rs']);
     else{const d=rsScore(p)-rsScore(I);O.push([d>0?'ok':'bad','상대강도',`1년 가중 수익률이 ${kr?'코스피':'S&P500'}보다 ${d>=0?'+':''}${Math.round(d*1000)/10}%p`+(d>0?' · 시장보다 강했어요.':'\n시장보다 약했어요.'),'rs','시장보다 약함'])}}
-  {const f=X.F&&X.F.d&&X.F.d[s],ED=q.earn,g=ED?Math.round((new Date(ED)-new Date(ds))/864e5):null,k=g!=null&&g>88?2:1,E=f&&f.eps||[],Rv=f&&f.rev||[],e=E[E.length-k],r=Rv[Rv.length-k],fm=x=>(x>=0?'+':'')+Math.round(x*100)+'%';
+  {const f=X.F&&X.F.d&&X.F.d[s],a=X.ag&&['brk','brk3','near','focus','st1'].flatMap(k=>X.ag[k]||[]).find(x=>x&&x.s===s),ED=q.earn,g=ED?Math.round((new Date(ED)-new Date(ds))/864e5):null,k=g!=null&&g>88?2:1,fm=x=>(x>=0?'+':'')+Math.round(x*100)+'%',
+      // 실적 자료(fund2)에 매출이 비었으면 모델 후보 자료(agrade의 분기 이익·매출 증가율, %)로
+      [E,Rv]=f&&(f.eps||[]).length&&(f.rev||[]).length?[f.eps,f.rev]:a&&a.eh&&a.rh?[a.eh,a.rh].map(v=>v.map(x=>x==null?null:x/100)):[[],[]],e=E[E.length-k],r=Rv[Rv.length-k];
     // 산 날 뒤에 발표가 한 번 더 있었으면(다음 발표가 88일보다 멀면) 그 전 분기 = 산 날 알던 실적
-    if(e==null||r==null)O.push(['info','이익·매출',kr?'한국 종목은 분기 실적 자료가 아직 없어요.':'그때 알던 분기 실적 자료가 없어요.','ern']);
+    if(e==null||r==null)O.push(['info','이익·매출',kr?'한국 종목은 분기 실적 자료가 아직 없어요.':!f&&!a?'이 종목은 분기 실적 자료가 아직 없어요.':'산 날 알던 분기 실적 자료가 없어요.','ern']);
     else{const ok=e>=0.2&&r>=0.1;O.push([ok?'ok':'bad','이익·매출',`${k===2?'산 날 알던 분기':'최근 분기'} EPS ${fm(e)}, 매출 ${fm(r)}`+(ok?' · 책 기준을 넘어요.':'\n책 기준(EPS +20%↑, 매출 +10%↑)에 못 미쳐요.'),'ern','실적 미달'])}}
   O.push([dv>=0&&dv<=0.05?'ok':'bad','사는 자리',dv<0?`피벗 ${m(piv)}보다 ${pp(-dv)} 아래에서 ${v1}.\n넘는 걸 보고 사는 게 책 방식이에요.`:dv<=0.05?`피벗 ${m(piv)} 위 ${pp(dv)}, 5% 안이에요.`:`피벗 ${m(piv)}보다 ${pp(dv)} 위에서 ${v1}.\n5% 넘게 벌어지면 책은 쫓지 않아요.`,'pt',dv<0?'피벗 전에 삼':'쫓아서 삼',dv<0?'pre':dv>0.05?'chase':'']);
   if(dv<0)O.push(['info','돌파 거래량','피벗 전이라 해당 없어요.','vol']);
@@ -1718,7 +1720,7 @@ function buyCheck(s,t,c0,q,X){const kr=isKR(s),px=+t[3],ds=t[0],fut=ds>=today(),
   if(c0!=null)O.push([px>=c0?'ok':'bad','더 살 때',px>=c0?`평단 ${m(c0)}보다 ${pp(px/c0-1)} 위에서 더 ${v1}. 책도 수익 중일 때만 더 사요.`:`평단 ${m(c0)}보다 ${pp(1-px/c0)} 아래에서 더 ${v1}(물타기).\n책은 손실 중인 종목에 더 넣지 않아요.`,'add','물타기']);
   const nb=O.filter(x=>x[0]==='bad').length,nm=O.filter(x=>x[0]==='meh').length;
   return{px,piv,items:O,add:c0!=null,word:nb?'다름':nm?'비슷':'같음',tone:nb?'bad':nm?'meh':'ok'}}
-const bcDeps=kr=>Promise.all([quote('SPY').catch(()=>null),kr?quote('^KS11').catch(()=>null):null,kr?quote('^KQ11').catch(()=>null):null,loadFund2(),loadMkt().catch(()=>null)]).then(([spy,ks,kq,F,MK])=>({spy,ks,kq,F,mi:MK&&MK.ag&&MK.ag.mi}));
+const bcDeps=kr=>Promise.all([quote('SPY').catch(()=>null),kr?quote('^KS11').catch(()=>null):null,kr?quote('^KQ11').catch(()=>null):null,loadFund2(),loadMkt().catch(()=>null)]).then(([spy,ks,kq,F,MK])=>({spy,ks,kq,F,ag:MK&&MK.ag,mi:MK&&MK.ag&&MK.ag.mi}));
 async function buyPeek(s,t,c0){try{const [q,X]=await Promise.all([quote(s),bcDeps(isKR(s))]);return buyCheck(s,t,c0,q,X)}catch(e){return null}}
 // 사기 전에·적을 때 보는 한 덩어리: 크게 한 단어 + 책과 다른 것 세 줄까지
 const peekBox=k=>k.bad?el('p',{class:'sub',cx:'m0',text:k.bad==='date'?'이 날짜의 값 범위(저가~고가)에 없는 값이라 미너비니와 견주지 못해요. 날짜와 값을 확인해요.':'상장 1년이 안 돼 미너비니와 견주지 못해요.'})
@@ -1731,9 +1733,9 @@ function sameSection(){const R=[],walk=(s,T,live,sell)=>{let qn=0,c=0;for(const 
   if(!R.length)return null;
   const body=el('div',{class:'card',cx:'st12'},[el('p',{class:'sub loading',cx:'m0',text:'산 날 차트를 다시 보는 중…'})]),G=grp('미너비니와 같게 샀나',R.length,'산 날 전날까지의 차트로 책의 사는 조건을 다시 매겨요',[body]);
   (async()=>{const X=await bcDeps(R.some(r=>isKR(r.s))),Q={};await Promise.all([...new Set(R.map(r=>r.s))].map(async s=>{try{Q[s]=await quote(s)}catch(e){}}));
-    const J=[];let skip=0;for(const r of R){const q=Q[r.s];let k=null;try{k=q?buyCheck(r.s,r.t,r.c0,q,X):null}catch(e){}if(!k||k.bad){skip++;continue}r.k=k;r.now=r.live?pxNow(q):r.sell;J.push(r)}
+    const J=[];let sd=0,ss=0;for(const r of R){const q=Q[r.s];let k=null;try{k=q?buyCheck(r.s,r.t,r.c0,q,X):null}catch(e){}if(!k||k.bad){k&&k.bad==='date'?sd++:ss++;continue}r.k=k;r.now=r.live?pxNow(q):r.sell;J.push(r)}
     {const cn=G.querySelector('.cnt');if(cn)cn.textContent=String(J.length)}
-    const sk=skip?el('p',{class:'sub',cx:'m0',text:`${skip}번은 뺐어요. 산 값이 그날 값 범위(저가~고가)에 없거나(처음 넣은 보유의 평단 등) 상장 1년이 안 됐어요.`}):null;
+    const sk=sd||ss?el('p',{class:'sub',cx:'m0',text:[sd?`${sd}번은 산 값이 그날 값 범위(저가~고가)에 없어 뺐어요. 처음 넣은 보유는 평단이라 보통 여기에 들어가요. 사고판 기록의 '고치기'로 산 날과 그날 산 값을 적으면 같이 견줘요.`:'',ss?`${ss}번은 상장 1년이 안 됐거나 값을 못 받아 뺐어요.`:''].filter(Boolean).join('\n')}):null;
     if(!J.length){body.replaceChildren(el('p',{class:'sub',cx:'m0',text:'아직 견줄 매수가 없어요. 산 날과 산 값을 적은 매수부터 견줘요.'}),sk);return}
     const N={ok:0,meh:0,bad:0};J.forEach(r=>N[r.k.tone]++);
     const S=BCK.map(([key,title,rule])=>{const a=J.map(r=>r.k.items.find(x=>x[3]===key)).filter(x=>x&&x[0]!=='info');if(!a.length)return null;
