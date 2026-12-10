@@ -1438,12 +1438,16 @@ function savePP(p){try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}sy
 const QC={};
 // 같은 종목을 여러 곳에서 동시에 물어도 요청은 한 번만(받는 중이면 그 약속을 같이 기다림). 전에는 오늘 탭·겨루기·환율이 같은 종목을 따로따로 받았음
 function quote(s){const P=quote.p||(quote.p={});return QC[s]?Promise.resolve(QC[s]):P[s]||(P[s]=quote0(s).finally(()=>{delete P[s]}))}
-async function quote0(s,upto){const r=await fetch('/api/chart?s='+encodeURIComponent(s));if(!r.ok)throw new Error('no');const d=await r.json();if(upto&&d.bars)d.bars=d.bars.filter(b=>new Date(b[0]*1000).toISOString().slice(0,10)<=upto);if(!d.bars||d.bars.length<260)throw new Error('short');
+async function quote0(s,upto){const r=await fetch('/api/chart?s='+encodeURIComponent(s));if(!r.ok)throw new Error('no');const q=mkQ(s,await r.json(),upto);if(!upto)QC[s]=q;return q}
+// 받은 일봉으로 이동평균·추세 템플릿·피벗·단계를 셈. upto(YYYY-MM-DD)를 주면 그날까지의 봉만 씀
+function mkQ(s,d,upto){if(upto&&d.bars)d={...d,bars:d.bars.filter(b=>new Date(b[0]*1000).toISOString().slice(0,10)<=upto)};if(!d.bars||d.bars.length<260)throw new Error('short');
   const B=d.bars.map(b=>[b[1],b[2],b[3],b[4],b[5]]),T=d.bars.map(b=>b[0]),ma=[sma(B,50),sma(B,150),sma(B,200)],L=B.length-1;
   const w0=L-251,hiI=w0+B.slice(w0).reduce((m,b,k,a)=>b[1]>a[m][1]?k:m,0),loI=w0+B.slice(w0).reduce((m,b,k,a)=>b[2]<a[m][2]?k:m,0);
   const q={s,name:d.name,ext:d.ext||null,bars:B,T,ma,look:L,cons:[],pivot:Math.max(...B.slice(L-60,L).map(b=>b[1])),hi52:[hiI,B[hiI][1]],lo52:[loI,B[loI][2]],price:B[L][3]};
   const c=B[L][3],m50=ma[0][L],m150=ma[1][L],m200=ma[2][L];q.tp=[c>m150&&c>m200,m150>m200,m200>ma[2][L-22],m50>m150&&m50>m200,c>m50,c>=1.3*q.lo52[1],c>=0.75*q.hi52[1]];
-  let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];q.vr=B[L][4]/(sm/50);q.earn=d.earn||null;q.earnEst=!!d.earnEst;q.dist=c/q.pivot-1;q.date=new Date(T[L]*1000).toISOString().slice(0,10);q.sg=stageOf(q);if(!upto)QC[s]=q;return q}
+  let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];q.vr=B[L][4]/(sm/50);q.earn=d.earn||null;q.earnEst=!!d.earnEst;q.dist=c/q.pivot-1;q.date=new Date(T[L]*1000).toISOString().slice(0,10);q.sg=stageOf(q);return q}
+// 지난 날 기준으로 다시 셀 때(산 날 점검): 받아 둔 값을 그날까지 잘라 셈
+const qAt=(q,upto)=>mkQ(q.s,{name:q.name,earn:q.earn,earnEst:q.earnEst,bars:q.T.map((t,i)=>[t,...q.bars[i]])},upto);
 // 주가의 네 단계 (미너비니 1권 5장). scan/stage.py 와 같은 규칙: 책에 숫자 기준이 있는 건 2단계(추세 조건 7개)뿐이고, 1·3·4단계는 책의 설명을 숫자로 옮긴 것.
 // 4단계 = 200일선 아래 · 200일선이 한 달 전보다 내림. 그 사이는 지난 200일 안에 마지막으로 뚜렷했던 쪽을 봄: 내리다 멈췄으면 1단계, 오르다 멈췄으면 2단계 쉬는 중(200일선 위 · 200일선 오름) 아니면 3단계
 function stageOf(q){const B=q.bars,ma=q.ma,L=q.look;if(!B||L<222||ma[2][L-22]==null)return null;
@@ -1593,11 +1597,14 @@ function recSheet(s,kind,pre,done,cancel){pre=pre||{};const KR=isKR(s),held=load
   f.k.value=kind||'매수';const fee=el('p',{class:'sub',cx:'m0'}),newBuy=()=>!held&&f.k.value==='매수',stW=el('div',{cx:'st8'},[el('label',{class:'sub',text:KR?'손절선 (원)':'손절선 ($)'}),f.st]);
   const upd=()=>{const q=+f.q.value,p=+f.px.value;stW.hidden=!newBuy();fee.textContent=(q>0&&p>0?feeTxt(s,f.k.value,q,p)+' · ':'')+'저장하면 수량·평단·현금이 같이 바뀌고 투자 일지에 남아요'};
   [f.k,f.q,f.px].forEach(x=>x.addEventListener('input',upd));f.k.addEventListener('change',upd);upd();
+  // 사기 전에·적을 때 미너비니와 견줌(내 주식 탭 '미너비니와 같게 샀나'와 같은 계산). 매수일 때만
+  const pv=el('div',{hidden:true});let pvT=0,pvN=0;const peek=()=>{clearTimeout(pvT);pvT=setTimeout(async()=>{const my=++pvN,p=+f.px.value,k=f.k.value==='매수'&&p>0?await buyPeek(s,[f.d.value||today(),'매수',1,p],held&&+held.qty>0?held.cost:null):null;if(my!==pvN)return;pv.hidden=!k;if(k)pv.replaceChildren(peekBox(k))},350)};
+  [f.k,f.px,f.d].forEach(x=>x.addEventListener('input',peek));[f.k,f.d].forEach(x=>x.addEventListener('change',peek));peek();
   return el('form',{cx:'st8',onsubmit:e=>{e.preventDefault();const q=+f.q.value,p=+f.px.value;if(!(q>0&&p>0))return;
       applyTrade(s,f.k.value,q,p,f.d.value||today(),f.n.value.trim(),newBuy()?+f.st.value:null);done&&done()}},[
     el('b',{text:`${(KR&&KO[s])||nmBig(s)} 매매 기록`}),
     el('div',{class:'cols2 g8'},[el('label',{class:'sub',text:'매수·매도'}),el('label',{class:'sub',text:'수량 (주)'}),f.k,f.q]),
-    el('label',{class:'sub',text:KR?'가격 (원)':'가격 ($)'}),f.px,el('label',{class:'sub',text:'날짜'}),f.d,stW,f.n,
+    el('label',{class:'sub',text:KR?'가격 (원)':'가격 ($)'}),f.px,el('label',{class:'sub',text:'날짜'}),f.d,stW,f.n,pv,
     el('div',{class:'row'},[el('button',{class:'btn',type:'submit',text:'저장'}),cancel?el('button',{class:'btn ghost',type:'button',text:'취소',onclick:cancel}):null]),
     held&&held.qty&&f.k.value==='매도'?el('p',{class:'sub',cx:'m0',text:`수량을 ${held.qty}주(전부)로 두면 다 판 거예요. 지난 매매로 옮기고 관심 목록에 '재진입 대기'로 넣어요.`}):null,fee])}
 function tradeForm(h,q,sug,redraw){
@@ -1672,6 +1679,79 @@ function realCard(PF){const fx=fxNow(),b=loadBal(),E=loadEng(),kf=x=>/\.K[SQ]$/.
     row('1회 평균',ex==null?null:pct(ex),'+10%',ex!=null&&ex>0),
     row('손절 지킴 (손실 -10% 안)',Ls.length?`${keptOk}/${Ls.length}`:null,'전부',Ls.length&&keptOk===Ls.length),
     el('div',{class:'cmd'},[el('span',{},[tx('실현 손익'),el('small',{text:'평가 손익 '+sg(open)+' · 산 값에서'})]),el('b',{class:sgnc(real),text:sg(real)})])]),stBox])])}
+// ---- 미너비니와 같게 샀나 (12/10 해기 "미너비니랑 같은 판단으로 종목을 고르는지 도움받기") ----
+// 산 날 전날까지의 차트로 관심 탭과 같은 사는 조건을 다시 매김. 산 뒤 값은 점검에 안 씀(결과를 보고 판단하지 않게).
+// '다름'은 틀렸다는 뜻이 아니라 책과 다르게 했다는 뜻. 시장: 미국 = 모델의 그날 조정장 기록(agrade mi.b, 12/11 아침 스캔부터), 한국 = 코스피·코스닥 200일선(flows_px.py와 같은 규칙)
+const BCK=[['mk','시장','책은 시장이 나쁠 때 새로 사지 않거나 아주 작게 사요.'],['tr','추세 (2단계)','책은 추세 템플릿 7개가 다 맞는 2단계 종목만 사요.'],['rs','상대강도','책은 시장보다 강한 종목(RS 70 이상)만 사요.'],['ern','이익·매출','책은 최근 분기 이익 +20%↑, 매출 +10%↑인 회사를 사요.'],['pt','사는 자리','책은 피벗을 넘을 때, 피벗에서 5% 안에서 사요.'],['vol','돌파 거래량','책은 돌파 날 거래량이 평소의 1.4배 이상일 때 사요.'],['risk','손절 폭','책은 손절 폭이 10% 안(보통 7~8%)인 자리에서 사요.'],['ed','실적 발표','책은 실적 발표 2주 안에는 새로 사지 않아요.'],['add','더 살 때','책은 손실 중인 종목에 더 넣지 않아요(물타기 안 함).']];
+// 항목 = [상태, 이름, 설명, 단계, 줄에 쓸 짧은 말, 사는 자리 갈래(pre 피벗 전 · chase 쫓음)]
+function buyCheck(s,t,c0,q,X){const kr=isKR(s),px=+t[3],ds=t[0],fut=ds>=today(),m=v=>mnyOf({s},v),dt=i=>new Date(q.T[i]*1000).toISOString().slice(0,10),v1=fut?'사요':'샀어요',O=[];
+  let b=-1;for(let i=q.look;i>=0;i--)if(dt(i)<=ds){b=i;break}
+  // 적어 둔 값이 그날 값 범위(저가~고가, ±3%)에 없으면 날짜를 모르는 것(처음 넣은 보유의 평단 등). 미국 종목을 한국 밤에 사면 적은 날짜가 미국 날짜보다 하루 늦어 전날도 봄
+  const inR=i=>i>=0&&px>=q.bars[i][2]*0.97&&px<=q.bars[i][1]*1.03;
+  if(!fut&&!inR(b)){if(!kr&&inR(b-1))b--;else return{bad:'date'}}
+  if(b<261)return{bad:'short'};
+  const D=dt(b-1),p=qAt(q,D),B=p.bars,{last,baseLo,auto:piv}=baseOf(p),dv=px/piv-1,n=p.tp.filter(Boolean).length,sg=p.sg,at=Q=>{try{return Q?qAt(Q,D):null}catch(e){return null}};
+  if(kr){const ix=Q=>{const r=at(Q);if(!r)return null;const k=r.look,x=r.bars[k][3];return{a50:x>r.ma[0][k],a200:x>r.ma[2][k],up:r.ma[2][k]>r.ma[2][k-21]}},ks=ix(X.ks),kq=ix(X.kq);
+    if(!ks)O.push(['info','시장','그날 코스피 값을 못 받았어요.','mk']);
+    else{const tn=(!ks.a200&&kq&&!kq.a200)||(!ks.a200&&!ks.up)?'bad':ks.a50&&ks.a200&&ks.up?'ok':'meh';
+      O.push([tn,'시장',`코스피 ${ks.a200?'200일선 위':'200일선 아래'}`+(kq?` · 코스닥 ${kq.a200?'200일선 위':'200일선 아래'}`:'')+'\n'+(tn==='bad'?'하락 추세라 책은 새로 사지 않는 때예요.':tn==='ok'?'상승 추세라 책이 사는 때예요.':'애매한 때라 책은 확실한 자리만 작게 사요.'),'mk',tn==='bad'?'하락장에 삼':'시장 애매'])}}
+  else{const M=X.mi;let j=-1;if(M&&M.d)for(let i=M.d.length-1;i>=0;i--)if(M.d[i]<=D){j=i;break}
+    if(j<0)O.push(['info','시장','그날 시장 기록이 없어요(1년보다 전).','mk']);
+    else{const v=M.s[j],bd=M.b&&M.b[j]!=null?!!M.b[j]:null,tn=bd?'bad':v>=70?'ok':'meh';   // '다름'은 모델의 조정장 기록으로만 매김(지수만 낮을 땐 모델도 산 날이 있었음)
+      O.push([tn,'시장',(bd?'조정장 · ':'')+`미너비니 지수 ${v} (${v>=70?'좋음':v>=40?'보통':'나쁨'})\n`+(tn==='bad'?'책은 이런 때 새로 사지 않거나 아주 작게 사요.':tn==='ok'?'책이 크게 사는 때예요.':'책은 확실한 자리만 작게 사요.'),'mk',bd?'조정장에 삼':'시장 약함'])}}
+  O.push([n===7?'ok':n>=5?'meh':'bad','추세 (2단계)',`추세 템플릿 ${n}/7`+(sg&&sg.n?` · ${sg.n}단계`:'')+(n<7?`\n빠진 것: ${p.tp.map((v,k)=>v?null:TPn[k]).filter(Boolean).slice(0,3).join(', ')}`:'')+(sg&&sg.n===1?'\n바닥(1단계)이에요. 책은 2단계에 들어선 뒤에 사요.':''),'tr',`추세 ${n}/7`]);
+  {const I=at(kr?X.ks:X.spy);if(!I)O.push(['info','상대강도','비교할 지수 값을 못 받았어요.','rs']);
+    else{const d=rsScore(p)-rsScore(I);O.push([d>0?'ok':'bad','상대강도',`1년 가중 수익률이 ${kr?'코스피':'S&P500'}보다 ${d>=0?'+':''}${Math.round(d*1000)/10}%p`+(d>0?' · 시장보다 강했어요.':'\n시장보다 약했어요.'),'rs','시장보다 약함'])}}
+  {const f=X.F&&X.F.d&&X.F.d[s],ED=q.earn,g=ED?Math.round((new Date(ED)-new Date(ds))/864e5):null,k=g!=null&&g>88?2:1,E=f&&f.eps||[],Rv=f&&f.rev||[],e=E[E.length-k],r=Rv[Rv.length-k],fm=x=>(x>=0?'+':'')+Math.round(x*100)+'%';
+    // 산 날 뒤에 발표가 한 번 더 있었으면(다음 발표가 88일보다 멀면) 그 전 분기 = 산 날 알던 실적
+    if(e==null||r==null)O.push(['info','이익·매출',kr?'한국 종목은 분기 실적 자료가 아직 없어요.':'그때 알던 분기 실적 자료가 없어요.','ern']);
+    else{const ok=e>=0.2&&r>=0.1;O.push([ok?'ok':'bad','이익·매출',`${k===2?'산 날 알던 분기':'최근 분기'} EPS ${fm(e)}, 매출 ${fm(r)}`+(ok?' · 책 기준을 넘어요.':'\n책 기준(EPS +20%↑, 매출 +10%↑)에 못 미쳐요.'),'ern','실적 미달'])}}
+  O.push([dv>=0&&dv<=0.05?'ok':'bad','사는 자리',dv<0?`피벗 ${m(piv)}보다 ${pp(-dv)} 아래에서 ${v1}.\n넘는 걸 보고 사는 게 책 방식이에요.`:dv<=0.05?`피벗 ${m(piv)} 위 ${pp(dv)}, 5% 안이에요.`:`피벗 ${m(piv)}보다 ${pp(dv)} 위에서 ${v1}.\n5% 넘게 벌어지면 책은 쫓지 않아요.`,'pt',dv<0?'피벗 전에 삼':'쫓아서 삼',dv<0?'pre':dv>0.05?'chase':'']);
+  if(dv<0)O.push(['info','돌파 거래량','피벗 전이라 해당 없어요.','vol']);
+  else{let x=b;for(let i=b;i>=Math.max(1,b-5);i--)if(q.bars[i][3]>piv&&q.bars[i-1][3]<=piv){x=i;break}
+    if(x===q.look&&sesOpen(s))O.push(['info','돌파 거래량','오늘 장이 끝나야 알아요.','vol']);
+    else{const vr=q.bars[x][4]/avgVol(q,x);O.push([vr>=1.4?'ok':'bad','돌파 거래량',`${x===b?'산 날':md(dt(x))+' 돌파 날'} 거래량이 평소(50일 평균)의 ${Math.round(vr*100)}%`+(vr>=1.4?' · 큰돈이 들어온 흔적이에요.':'\n책 기준(1.4배)보다 약해요.'),'vol','거래량 약함'])}}
+  {const st=last?B[last[1]][2]:baseLo,rk=1-st/px;O.push([rk>0&&rk<=0.08?'ok':rk>0&&rk<=0.1?'meh':'bad','손절 폭',rk<=0?`마지막 흔들림의 저점 ${m(st)}보다 아래예요. 박스가 깨진 자리예요.`:`손절 후보 ${m(st)} (마지막 흔들림의 저점)까지 -${pp(rk)}`+(rk<=0.08?' · 책이 좋아하는 7~8% 안이에요.':rk<=0.1?' · 10% 안이지만 넓은 편이에요.':'\n10%보다 넓어요. 박스가 더 조여질 때 사는 게 책 방식이에요.'),'risk',rk<=0?'박스 아래에서 삼':rk>0.1?'손절 폭 넓음':'손절 폭 '+pp(rk)])}
+  {const ED=q.earn,g=ED?Math.round((new Date(ED)-new Date(ds))/864e5):null;
+    if(g==null||g<0||g>80)O.push(['info','실적 발표',g==null?'발표일 자료가 없어요.':'산 날과 가까운 발표일을 몰라요.','ed']);
+    else O.push([g<=14?'bad':'ok','실적 발표',g<=14?`발표 ${g}일 전에 ${v1} (${md(ED)}${q.earnEst?' · 추정':''}).\n책은 발표 직전엔 새로 사지 않아요.`:`다음 발표(${md(ED)})까지 ${g}일 남은 때라 여유가 ${fut?'있어요':'있었어요'}.`,'ed','발표 직전'])}
+  if(c0!=null)O.push([px>=c0?'ok':'bad','더 살 때',px>=c0?`평단 ${m(c0)}보다 ${pp(px/c0-1)} 위에서 더 ${v1}. 책도 수익 중일 때만 더 사요.`:`평단 ${m(c0)}보다 ${pp(1-px/c0)} 아래에서 더 ${v1}(물타기).\n책은 손실 중인 종목에 더 넣지 않아요.`,'add','물타기']);
+  const nb=O.filter(x=>x[0]==='bad').length,nm=O.filter(x=>x[0]==='meh').length;
+  return{px,piv,items:O,add:c0!=null,word:nb?'다름':nm?'비슷':'같음',tone:nb?'bad':nm?'meh':'ok'}}
+const bcDeps=kr=>Promise.all([quote('SPY').catch(()=>null),kr?quote('^KS11').catch(()=>null):null,kr?quote('^KQ11').catch(()=>null):null,loadFund2(),loadMkt().catch(()=>null)]).then(([spy,ks,kq,F,MK])=>({spy,ks,kq,F,mi:MK&&MK.ag&&MK.ag.mi}));
+async function buyPeek(s,t,c0){try{const [q,X]=await Promise.all([quote(s),bcDeps(isKR(s))]);return buyCheck(s,t,c0,q,X)}catch(e){return null}}
+// 사기 전에·적을 때 보는 한 덩어리: 크게 한 단어 + 책과 다른 것 세 줄까지
+const peekBox=k=>k.bad?el('p',{class:'sub',cx:'m0',text:k.bad==='date'?'이 날짜의 값 범위(저가~고가)에 없는 값이라 미너비니와 견주지 못해요. 날짜와 값을 확인해요.':'상장 1년이 안 돼 미너비니와 견주지 못해요.'})
+  :el('div',{class:'verdict '+k.tone},[el('b',{text:'미너비니와 '+k.word}),el('span',{class:'why',text:k.items.filter(x=>x[0]==='bad'||x[0]==='meh').slice(0,3).map(x=>x[1]+' · '+x[2].split('\n')[0]).join('\n')||'산 날 기준으로 책의 사는 조건이 다 맞아요.'})]);
+// 내 주식 탭: 내 매수마다 산 날 점검, 단계별로 어디가 가장 다른지 (지난 매매 포함). 처음 넣은 보유처럼 산 날 값을 모르는 건 뺌
+function sameSection(){const R=[],walk=(s,T,live,sell)=>{let qn=0,c=0;for(const t of T.slice().sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)){const n=+t[2],px=+t[3];if(!(n>0&&px>0))continue;
+      if(t[1]==='매수'){R.push({s,t,c0:qn>0?c:null,live,sell});c=(c*qn+px*n)/(qn+n);qn+=n}else{qn=Math.max(0,qn-n);if(!qn)c=0}}};
+  for(const h of loadMine())walk(h.s,trades0(h),1,null);
+  for(const x of loadClosed()){const S=x.trades.filter(t=>t[1]==='매도'),n=S.reduce((a,t)=>a+ +t[2],0);walk(x.s,x.trades,0,n?S.reduce((a,t)=>a+t[2]*t[3],0)/n:null)}
+  if(!R.length)return null;
+  const body=el('div',{class:'card',cx:'st12'},[el('p',{class:'sub loading',cx:'m0',text:'산 날 차트를 다시 보는 중…'})]),G=grp('미너비니와 같게 샀나',R.length,'산 날 전날까지의 차트로 책의 사는 조건을 다시 매겨요',[body]);
+  (async()=>{const X=await bcDeps(R.some(r=>isKR(r.s))),Q={};await Promise.all([...new Set(R.map(r=>r.s))].map(async s=>{try{Q[s]=await quote(s)}catch(e){}}));
+    const J=[];let skip=0;for(const r of R){const q=Q[r.s];let k=null;try{k=q?buyCheck(r.s,r.t,r.c0,q,X):null}catch(e){}if(!k||k.bad){skip++;continue}r.k=k;r.now=r.live?pxNow(q):r.sell;J.push(r)}
+    {const cn=G.querySelector('.cnt');if(cn)cn.textContent=String(J.length)}
+    const sk=skip?el('p',{class:'sub',cx:'m0',text:`${skip}번은 뺐어요. 산 값이 그날 값 범위(저가~고가)에 없거나(처음 넣은 보유의 평단 등) 상장 1년이 안 됐어요.`}):null;
+    if(!J.length){body.replaceChildren(el('p',{class:'sub',cx:'m0',text:'아직 견줄 매수가 없어요. 산 날과 산 값을 적은 매수부터 견줘요.'}),sk);return}
+    const N={ok:0,meh:0,bad:0};J.forEach(r=>N[r.k.tone]++);
+    const S=BCK.map(([key,title,rule])=>{const a=J.map(r=>r.k.items.find(x=>x[3]===key)).filter(x=>x&&x[0]!=='info');if(!a.length)return null;
+      const c=t=>a.filter(x=>x[0]===t).length,sub=key==='pt'?[['pre','피벗 전에'],['chase','쫓아서']].map(([z,w])=>{const n=a.filter(x=>x[5]===z).length;return n?`${w} ${n}번`:null}).filter(Boolean):[];
+      return{title,rule,n:a.length,ok:c('ok'),meh:c('meh'),bad:c('bad'),sub}}).filter(Boolean);
+    const W=S.filter(x=>x.bad||x.meh).sort((a,b)=>(2*b.bad+b.meh)/b.n-(2*a.bad+a.meh)/a.n||b.bad-a.bad)[0];
+    const avg=a=>a.reduce((x,r)=>x+(r.now/r.k.px-1),0)/a.length,same=J.filter(r=>r.k.tone!=='bad'&&r.now),diff=J.filter(r=>r.k.tone==='bad'&&r.now);
+    const rows=J.slice().sort((a,b)=>a.t[0]<b.t[0]?1:a.t[0]>b.t[0]?-1:0).map(r=>{const k=r.k,why=k.items.filter(x=>x[0]==='bad').map(x=>x[4]),g=r.now?r.now/k.px-1:null;
+      return el('details',{class:'srow'},[el('summary',{},[el('span',{class:'tt'},[el('b',{text:(isKR(r.s)&&KO[r.s])||nmBig(r.s)}),el('span',{class:'sub',text:`${md(r.t[0])} ${k.add?'더 삼':'삼'} ${mnyOf({s:r.s},k.px)} · `+(why.length?why.slice(0,2).join(', '):k.tone==='meh'?'거의 같아요':'책과 같아요')})]),el('span',{class:'chip '+k.tone,text:k.word}),el('span',{class:'chev','aria-hidden':'true'})]),
+        el('div',{class:'sbody'},[chkList(k.items.map(x=>x.slice(0,3))),g!=null?el('p',{class:'sub',cx:'m0',text:`그 뒤 ${r.live?'지금':'판 값'} ${mnyOf({s:r.s},r.now)} (${pct(g)}) · 점검에는 안 넣어요`}):null])])});
+    body.replaceChildren(
+      el('div',{class:'kv vs3'},[['같음','ok'],['비슷','meh'],['다름','bad']].map(([w,t])=>el('div',{},[el('span',{text:w}),el('b',{text:N[t]+'번'})]))),
+      W?el('div',{class:'verdict '+(W.bad?'bad':'meh')},[el('b',{text:'가장 많이 다른 곳: '+W.title}),el('span',{class:'why',text:`${W.n}번 중 ${W.n-W.ok}번 달랐어요`+(W.sub.length?` (${W.sub.join(', ')})`:'')+'.\n'+W.rule})])
+       :el('div',{class:'verdict ok'},[el('b',{text:'모든 단계가 책과 같았어요'}),el('span',{class:'why',text:'산 날마다 책의 사는 조건이 맞았어요.'})]),
+      el('div',{class:'es'},[el('span',{class:'el',text:'단계별로 책과 같았던 횟수'}),chkList(S.map(x=>[x.bad>x.n/2?'bad':x.bad||x.meh?'meh':'ok',x.title,`${x.n}번 중 ${x.ok}번`+(x.sub.length?` · ${x.sub.join(' · ')}`:'')]))]),
+      el('div',{class:'es'},[el('span',{class:'el',text:'산 뒤 결과'}),el('p',{class:'t15',cx:'m0',text:same.length>=5&&diff.length>=5?`책과 같거나 비슷하게 산 것 평균 ${pct(avg(same))} (${same.length}번)\n다르게 산 것 평균 ${pct(avg(diff))} (${diff.length}번)`:`책과 같게 산 것과 다르게 산 것이 각각 5번 쌓이면 결과를 견줘 보여요. 지금 같게 ${same.length}번, 다르게 ${diff.length}번`})]),
+      el('div',{class:'es'},[el('span',{class:'el',text:'산 날마다'}),el('div',{},rows)]),sk)})();
+  return G}
 // 지난 매매: 결과 요약 + 종목별 타임라인 (자동 복기)
 function closedSection(){const C=loadClosed();if(!C.length)return null;
   const W=C.filter(c=>c.ret>0),Ls=C.filter(c=>c.ret<=0),avg=a=>a.length?a.reduce((x,c)=>x+c.ret,0)/a.length:0;
@@ -2522,17 +2602,17 @@ function zig(B,s,e,th){const pts=[];let mode=null,ei=s,ep=B[s][1];
     if(mode!=='down'){if(h>=ep){ep=h;ei=i}else if(l<=ep*(1-th)){pts.push(['P',ei,ep]);mode='down';ep=l;ei=i}}
     else{if(l<=ep){ep=l;ei=i}else if(h>=ep*(1+th)){pts.push(['T',ei,ep]);mode='up';ep=h;ei=i}}}
   const open=mode==='down';if(open)pts.push(['T',ei,ep]);return{pts,open}}
+// 박스와 피벗: 1년 안 가장 높은 곳 뒤로 5% 넘게 흔들린 것들(조임), 피벗 = 마지막 조임의 고점
+function baseOf(q){const B=q.bars,L=q.look;let a0=Math.max(0,L-250);for(let i=a0;i<=L-3;i++)if(B[i][1]>B[a0][1])a0=i;
+  const z=zig(B,a0,L,0.05),cons=[];let lp=null;
+  for(const [t,i,p] of z.pts){if(t==='P')lp=[i,p];else if(lp){cons.push([lp[0],i,Math.round((1-p/lp[1])*1000)/1000]);lp=null}}
+  const C=cons.slice(-6),last=C[C.length-1],baseHi=B[a0][1];let baseLo=1e9;for(let i=a0;i<=L;i++)baseLo=Math.min(baseLo,B[i][2]);
+  return{a0,z,C,last,baseLo,weeks:Math.round((L-a0)/5),depth:1-baseLo/baseHi,auto:last?B[last[0]][1]:baseHi}}
 function rsScore(q){const B=q.bars,L=q.look,c=B[L][3],r=k=>c/B[Math.max(0,L-k)][3]-1;return 0.4*r(63)+0.2*r(126)+0.2*r(189)+0.2*r(252)}
 const pp=x=>Math.round(x*1000)/10+'%';
 function watchCheck(h,q,spy,F){
   const B=q.bars,L=q.look,c=q.price,n=q.tp.filter(Boolean).length,va=avgVol(q,L),must=[],bonus=[];let warnN=0;
-  let a0=Math.max(0,L-250);for(let i=a0;i<=L-3;i++)if(B[i][1]>B[a0][1])a0=i;
-  const z=zig(B,a0,L,0.05),cons=[];let lp=null;
-  for(const [t,i,p] of z.pts){if(t==='P')lp=[i,p];else if(lp){cons.push([lp[0],i,Math.round((1-p/lp[1])*1000)/1000]);lp=null}}
-  const C=cons.slice(-6),last=C[C.length-1];
-  const baseHi=B[a0][1];let baseLo=1e9;for(let i=a0;i<=L;i++)baseLo=Math.min(baseLo,B[i][2]);
-  const weeks=Math.round((L-a0)/5),depth=1-baseLo/baseHi;
-  const auto=last?B[last[0]][1]:baseHi,pivot=h.pivot||auto,dist=c/pivot-1;
+  const {a0,z,C,last,baseLo,weeks,depth,auto}=baseOf(q),pivot=h.pivot||auto,dist=c/pivot-1;
   let cross=-1;for(let i=L;i>Math.max(a0,L-25);i--){if(B[i][3]>pivot&&B[i-1][3]<=pivot){cross=i;break}}
   const since=cross<0?null:L-cross,bvr=cross<0?0:B[cross][4]/avgVol(q,cross);
   let dry=0;for(let k=L-10;k<L;k++)dry+=B[k][4];dry=dry/10/va;
@@ -2976,13 +3056,16 @@ async function mine(V){navRoot();
     o:el('select',{'aria-label':'현금에 넣을지'},[['','그날 산 것 · 현금이 같이 빠짐'],['처음 넣은 보유','원래 갖고 있던 것 · 현금 그대로']].map(([v,x])=>el('option',{value:v,text:x})))};f.o.value=M.some(h=>+h.qty>0)?'':'처음 넣은 보유';
   Object.values(f).forEach(i=>i.classList.add('field'));
   const msg=el('div',{class:'sub'});
+  const pv=el('div',{hidden:true});let pvT=0,pvN=0;const peek=()=>{clearTimeout(pvT);pvT=setTimeout(async()=>{const my=++pvN,p=+f.cost.value,raw=f.s.value.trim(),s=raw&&p>0&&!f.o.value?await toSym(raw).catch(()=>null):null,old=s&&loadMine().find(x=>x.s===s),k=s?await buyPeek(s,[f.date.value||today(),'매수',1,p],old&&+old.qty>0?old.cost:null):null;if(my!==pvN)return;pv.hidden=!k;if(k)pv.replaceChildren(peekBox(k))},500)};
+  [f.s,f.cost,f.date].forEach(x=>x.addEventListener('input',peek));[f.s,f.date,f.o].forEach(x=>x.addEventListener('change',peek));
   const det=el('details',{class:'card addbox'},[el('summary',{text:'＋ 종목 추가'}),el('form',{cx:'st8 mt10',onsubmit:async e=>{e.preventDefault();const s=await toSym(f.s.value),cost=+f.cost.value;findToss(s),stop=f.stop.value?+f.stop.value:null;
       if(!s||!cost||(!f.qty.value&&!loadMine().some(x=>x.s===s))){msg.textContent='종목, 매수 가격, 수량은 꼭 넣어주세요.';return}
       try{await quote(s)}catch(err){msg.textContent='종목을 못 찾았어요: '+s+' (미국 종목 코드로 넣어요)';return}
       const old=loadMine().find(x=>x.s===s),M2=loadMine().filter(x=>x.s!==s);const qn=f.qty.value?+f.qty.value:old?.qty||null,dd=f.date.value||old?.date||null;
       if(!old&&qn&&!f.o.value){applyTrade(s,'매수',qn,cost,dd||today(),'',stop);LSTATE.mine&&(LSTATE.mine.open=s);mine(V);return}
-      M2.push({s,cost,stop,date:dd,qty:qn,trades:old?.trades||(qn?[[dd||today(),'매수',qn,cost,'처음 넣은 보유']]:undefined),log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,symInput(f.s),el('label',{class:'sub',text:'매수 날짜'}),f.date,f.cost,f.qty,f.o,f.stop,el('button',{class:'btn',type:'submit',text:'내 종목에 넣기'}),msg])]);
+      M2.push({s,cost,stop,date:dd,qty:qn,trades:old?.trades||(qn?[[dd||today(),'매수',qn,cost,'처음 넣은 보유']]:undefined),log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,symInput(f.s),el('label',{class:'sub',text:'매수 날짜'}),f.date,f.cost,f.qty,f.o,pv,f.stop,el('button',{class:'btn',type:'submit',text:'내 종목에 넣기'}),msg])]);
   const LB=el('div',{cx:'st8'});V.append(grp('보유 종목',M.length,null,[det,LB]));
+  {const ss=sameSection();if(ss)V.append(ss)}
   {const cs=closedSection();if(cs)V.append(cs)}
   {const os=ovrSection();if(os)V.append(os)}
   {const [BG,BB]=toolBox('내 기록 지키기');BB.append(syncCard(()=>mine(V)),cjCard(()=>mine(V)));V.append(BG)}
@@ -3622,6 +3705,8 @@ new MutationObserver(()=>{const hd=document.querySelector('header'),f=$('view').
   if(window.__DEMO==='acctrun'){window.__ACCT=await acctRun().catch(e=>({error:String(e&&e.stack||e)}));return}
   if(window.__DEMO){const D=__DEMO,t='2026-11-20',W=['ANET','META','PLTR','RS'].map(x=>({s:x,pivot:null,earn:null,why:'',added:t}));
     if(!/empty/.test(D)){saveW(W);saveMine([{s:'META',cost:600,stop:540,date:t},{s:'ANET',cost:150,stop:138,date:t}]);try{localStorage.setItem('tt-bowl',JSON.stringify([{s:'CRDF',ko:'카디프 온콜로지',d:t,px:0.9}]))}catch(e){}}
+    if(/^mine/.test(D)&&!/empty/.test(D)){saveMine([{s:'META',cost:597,qty:5,stop:540,date:'2026-11-20',trades:[['2026-11-20','매수',3,565,''],['2026-12-01','매수',2,645,'']]},{s:'ANET',cost:200,qty:4,stop:180,date:'2026-11-12',trades:[['2026-11-12','매수',4,200,'']]}]);
+      saveClosed([{s:'PLTR',trades:[['2026-11-04','매수',5,170,''],['2026-11-20','매도',5,145,'']],log:[],start:'2026-11-04',end:'2026-11-20',pnl:-125,ret:-0.147,lastStop:156}])}
     const k=D.split('-')[0];if(/open/.test(D))LSTATE[k]={g:'전체',q:'',open:k==='mine'?'META':'ANET'};
     // today-eng: 겨루기 계좌가 있는 상태(마지막 검증이 겨루기 카드까지 보게). 먼저 맞히기는 건너뛴 것으로 해 둠
     if(/eng/.test(D)){try{saveMine(loadMine().map(h=>({...h,qty:5})));const b=loadBal();b.cash=5000000;saveBal(b);localStorage.setItem(GSK,JSON.stringify({[today()]:{META:['보유','보유'],ANET:['보유','보유']}}));

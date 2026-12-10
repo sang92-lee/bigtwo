@@ -54,5 +54,10 @@ def run(D, spy, raw, Q, log=None):
     A63 = MI.rolling(63).mean(); n_ = min(250, len(MI)-1)
     mi = dict(now=int(MI.iloc[-1]), avg=int(round(float(A63.iloc[-1]))), prev=int(MI.iloc[-6]), d=[str(x.date()) for x in idx[-n_:]], s=[int(x) for x in MI.iloc[-n_:]],
               a=[None if x != x else int(round(float(x))) for x in A63.iloc[-n_:]], spy=[round(float(x), 2) for x in S.iloc[-n_:]])
+    # 12/10 앱의 '미너비니와 같게 샀나'가 산 날 시장을 보게: 날마다 조정장이었나(1/0), 날짜는 mi['d']와 같음
+    try:
+        bc = [int(bool(x)) for x in list(g['BADc'])[-n_:]]
+        if len(bc) == len(mi['d']): mi['b'] = bc
+    except Exception: pass
     sn = int(g['since'][-1]); sit = '조정장' if bool(g['BADc'][-1]) else '상승 초입' if sn <= 125 else '상승 중반' if sn < 320 else '끝물' if sn < 9999 else '혼조'
     return dict(mi=mi, sit=sit, since=sn if sn < 9999 else None, ver=g.get('MODEL_VERSION', '?'), asof=str(g['idx'][-1].date()), ok=LAST['OK'], bad=LAST['BAD'], risk=g['B3']['risk'], maxpos=g['B3']['mp'], picks=picks), g
