@@ -201,10 +201,11 @@ async function yhExt(s, bars) {
   try {
     const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=1d&interval=1m&includePrePost=true`, {headers: {'User-Agent': 'Mozilla/5.0'}, signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined});
     if (!r.ok) return null;
-    const x = (((await r.json()).chart || {}).result || [])[0], reg = x && x.meta && x.meta.currentTradingPeriod && x.meta.currentTradingPeriod.regular;
-    if (!reg || !x.timestamp) return null;
+    const x = (((await r.json()).chart || {}).result || [])[0];
+    if (!x || !x.timestamp) return null;
     const T = x.timestamp, C = x.indicators.quote[0].close; let i = T.length - 1; while (i >= 0 && C[i] == null) i--; if (i < 0) return null;
-    const ts = T[i], k = ts >= reg.end ? '장후' : ts < reg.start ? '장전' : null, p = +C[i].toFixed(4), c = bars[bars.length - 1][4];
+    // 장전·장후는 거래 시각의 현지(뉴욕) 시간으로 가름: 밤(뉴욕 20시 뒤)에는 야후가 '다음 날' 장 시간을 줘서 그걸로 견주면 장후 값이 장전으로 나왔음
+    const ts = T[i], lm = Math.floor(((((ts + (x.meta.gmtoffset != null ? x.meta.gmtoffset : -18000)) % 86400) + 86400) % 86400) / 60), k = lm >= 960 ? '장후' : lm < 570 ? '장전' : null, p = +C[i].toFixed(4), c = bars[bars.length - 1][4];
     if (!k || !(p > 0) || Math.abs(p / c - 1) > 0.5 || ts <= bars[bars.length - 1][0]) return null;
     return {p, k, t: new Date(ts * 1000).toISOString(), on: Date.now() / 1000 - ts < 900, src: 'yahoo'};
   } catch (e) { return null; }
