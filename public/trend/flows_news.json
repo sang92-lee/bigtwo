@@ -1,7 +1,7 @@
 {
- "t": "2026-12-10T16:27:36+09:00",
+ "t": "2026-12-10T18:27:34+09:00",
  "n": 400,
- "new": 19,
+ "new": 7,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -106,94 +106,10 @@
   "MGNI": "Magnite",
   "PUBM": "PubMatic",
   "AVAV": "AeroVironment",
-  "SAIL": "SailPoint"
+  "SAIL": "SailPoint",
+  "ANET": "Arista"
  },
  "items": [
-  {
-   "d": "2026-12-02 17:37",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "대한항공, 아시아나 전환사채 4,750억원 전량 소각…합병 승계 후 지체 없이 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE55dGlNaWlCbWpoeTRvWlFpUGJ2UlFQSFk4dTRwUV9tRHdJS0dOdi0zaEJ5dG9RdVhnWldBbVhlUmFGSlctcGhKaHF1NEMzaXBXM25qTHFsQVBTZDNENXFXRlExUm5fMkZqQUFnSA?oc=5",
-   "src": "파이낸스투데이",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 2
-  },
-  {
-   "d": "2026-12-02 17:59",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "대한항공, 자회사 합병 관련 주주영향평가 결과 공시 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5LS2pEbGYwcWt1MU5uS0RHemtPZkcyOVJLTDRPWVhwRlhhSWZHM1hyWUlfeG1vOTRBRVFkdFdlUW1HMWV3b1JDQ1ByZWM4Y1JqelFnSF9QRWM4UVk5T3hadDN6WF9xaHpDS2Ztc1M3cFdFR2s?oc=5",
-   "src": "데이터투자",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-02 23:52",
-   "s": "010140.KS",
-   "nm": "삼성중공업",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "삼성중공업, 5000억원 규모 상선 2척 수주…年 목표 94% 달성 - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8xT2ZHN2UwakdEXzRyeHRzVW1oRlRIZGczQlotNGtrMVJweW9DR1g0TWs3OHlQYk5lZU9qdXBZZFRIckFkS0Z4VUsySlc2MWhPNFI5ZF83eHFZSV8tLWV6ZHpBTGJMOUFCSXZyUNIBckFVX3lxTE4yUTJyYmNaVVZvNDQwd2s3V3kzSlcwZUFZdGVDRUt1VzItS2UtQ19VVEViTjJ5bTFobHhFT2M2SDN6VTN2QksyV3VTVU9Qa3dxRUtFd1o0UVhCM0tHUXZ5cmxNWW90d1lFT1lILThpT3lxQQ?oc=5",
-   "src": "머니투데이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-03 03:09",
-   "s": "BKNG",
-   "nm": "부킹 BKNG",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "",
-   "t": "Booking Holdings (BKNG) Stock Sees Fair Value Cut After Analysts Trim Targets Following Guidance",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/booking-holdings-bkng-stock-sees-180934266.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 05:36",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "LS ELECTRIC 5.67% 하락…전력 슈퍼사이클 속 수주잔고 재평가 - 잡포스트",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1uYVdVU0NJYnAtbW4xSGFYLW1PdUxZSHBVZUFNMzBGZHV5STd3U0FTLTVPZVRtQUQzWDlMb3JnMFpoVXNkS1FSdUxqWmlwcEVhMHZhbDZDYjBVdEJFZDJLM3hxaFJ6R18wd3gyWHZ1TmsxQdIBckFVX3lxTE1uYVdVU0NJYnAtbW4xSGFYLW1PdUxZSHBVZUFNMzBGZHV5STd3U0FTLTVPZVRtQUQzWDlMb3JnMFpoVXNkS1FSdUxqWmlwcEVhMHZhbDZDYjBVdEJFZDJLM3hxaFJ6R18wd3gyWHZ1TmsxQQ?oc=5",
-   "src": "잡포스트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 07:20",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "'17일 대한항공 합병' 한진그룹 신용 '껑충'…3사 모두 '안정적' 상향 - 신아일보",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE50US1UOXRta0RHOXo2Wk9kdVJXVWx6OHY2N0xid2FRRC14Qkt3RGhNT1ZGZnh6SGlpbVRGUVFvWEFpemsySzhUaW13dWRBeW5nWVRtU281a3pWNGVVLWs4Y3JvRXRqalp5TW14djZxZkw?oc=5",
-   "src": "신아일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-03 07:56",
    "s": "041510.KQ",
@@ -1751,7 +1667,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-06 07:00",
@@ -2178,7 +2094,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 30
   },
   {
    "d": "2026-12-07 07:58",
@@ -2223,7 +2139,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 150
+   "more": 157
   },
   {
    "d": "2026-12-07 08:19",
@@ -2309,7 +2225,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 75
+   "more": 77
   },
   {
    "d": "2026-12-07 08:45",
@@ -2606,7 +2522,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 37
+   "more": 38
   },
   {
    "d": "2026-12-07 14:55",
@@ -2836,7 +2752,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 5
   },
   {
    "d": "2026-12-07 17:36",
@@ -2851,7 +2767,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 7
   },
   {
    "d": "2026-12-07 17:50",
@@ -2981,7 +2897,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 32
   },
   {
    "d": "2026-12-07 23:44",
@@ -3095,7 +3011,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 33
   },
   {
    "d": "2026-12-08 02:03",
@@ -3222,7 +3138,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-08 07:43",
@@ -3265,7 +3181,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-08 08:09",
@@ -3380,6 +3296,20 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-08 09:30",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SKIET 합병 재개…반대 주주 매수가격 30% 높였다 - 자본시장뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBSclA2TzBCVnpvandsMXFTUTQySno1Vm9wSFJWblNPaUFUX3h6bVEtZlRCTnJDLW9zRUxZUGpkMHVMdjVEbDdRdFFWLVJpMjVvLVRxWlVCd05sQWxvRDVRWkRXckdwaXM?oc=5",
+   "src": "자본시장뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-08 09:33",
@@ -3549,7 +3479,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-08 11:55",
@@ -3620,7 +3550,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-08 13:55",
@@ -3693,6 +3623,20 @@
    "big": false
   },
   {
+   "d": "2026-12-08 15:43",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "멜콘, SK하이닉스와 61억 원 공급계약…최근 매출액 대비 14.62% - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBjejFSeC12eUhNNGptMDdCcWo3WVVDV1R3T05MSU91a2dmWlM3M2dyQ1dsWTJrZnVaVHN3cGRUMi01eWhsVVFYR3otOWV3NW1SNFN3TmttMXNNYVFaQmlBOFNfUmVFdXM?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-08 16:08",
    "s": "003550.KS",
    "nm": "LG",
@@ -3734,7 +3678,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 263
+   "more": 285
   },
   {
    "d": "2026-12-08 16:42",
@@ -3749,7 +3693,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-08 16:42",
@@ -3764,7 +3708,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 29
   },
   {
    "d": "2026-12-08 16:43",
@@ -3837,20 +3781,6 @@
    "big": false
   },
   {
-   "d": "2026-12-08 17:19",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK하이닉스, 4조 中 충칭공장 지분 매각설 부인 [공시pick] - 조세일보",
-   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PRFU5Rm9HZU5xdENwYVNkOXdUU3VlZExHd0lYenZXYU5nallsWF9oYU13VVJsTUR4YnBNWDF5STZSeVNmanh6ZFV3dXJLQUNfQmY4ZW5rRW9uZWFVMzFB?oc=5",
-   "src": "조세일보",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-08 18:30",
    "s": "MGNI",
    "nm": "매그나이트 MGNI",
@@ -3863,7 +3793,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-08 19:42",
@@ -3976,7 +3906,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-09 00:35",
@@ -4131,7 +4061,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-09 06:10",
@@ -4216,7 +4146,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 370
+   "more": 393
   },
   {
    "d": "2026-12-09 07:58",
@@ -4259,7 +4189,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 44
   },
   {
    "d": "2026-12-09 08:08",
@@ -4318,7 +4248,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 245
+   "more": 256
   },
   {
    "d": "2026-12-09 09:23",
@@ -4348,7 +4278,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 409
+   "more": 422
   },
   {
    "d": "2026-12-09 09:32",
@@ -4363,7 +4293,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-09 09:37",
@@ -4378,7 +4308,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 24
   },
   {
    "d": "2026-12-09 09:41",
@@ -4393,7 +4323,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 21
   },
   {
    "d": "2026-12-09 09:42",
@@ -4492,7 +4422,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-09 11:12",
@@ -4647,7 +4577,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 26
+  },
+  {
+   "d": "2026-12-09 13:56",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 중랑구 사가정역 도심복합사업 품었다…올해 정비사업 수주 8조9572억원 역대 최대 - 데일리하우징",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE55ZmJ1R0ZQVFVPYWVVM2x5TDNuSE85Y0JBeHQ1UTluVEVPa0pHVE1kMVFwR3U3UW95VEdkdENjWmxncXNoWFZhcWd3UTU5UG1ReTUyN1ozVk9ENXNZQURNdm9RNU1IZkE1b0pzUA?oc=5",
+   "src": "데일리하우징",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-09 14:01",
@@ -4690,7 +4634,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 14:26",
@@ -4775,7 +4719,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-09 16:27",
@@ -4790,7 +4734,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-09 16:45",
@@ -4889,7 +4833,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-09 20:07",
@@ -4960,7 +4904,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-09 21:49",
@@ -5087,7 +5031,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-10 00:46",
@@ -5158,7 +5102,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-10 01:20",
@@ -5186,7 +5130,8 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-10 02:06",
@@ -5341,7 +5286,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-10 06:32",
@@ -5412,7 +5357,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-10 07:27",
@@ -5483,7 +5428,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-10 08:27",
@@ -5568,7 +5513,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-10 08:46",
@@ -5583,7 +5528,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 18
   },
   {
    "d": "2026-12-10 09:34",
@@ -5626,7 +5571,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 20
   },
   {
    "d": "2026-12-10 11:01",
@@ -5641,7 +5586,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-10 11:17",
@@ -5794,6 +5739,62 @@
    "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1RVVFrRFZ4bFVNM21DWVJRWmEtdW02a050dWM0QnktRUxCMnFlbVRuQ2tkZTNxUjYzOTdvT0JWd0plVDhGazBtUVU4bENVM2dEYTZFUzNrQnNpNTBYQVc4eDM4dkt6Q09fcGZiNzkyNA?oc=5",
    "src": "뉴스퀘스트",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 16:30",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "DL이앤씨, 여의도 글래드 호텔 2305억에 계열사 매각…재무 개선 - 블로터",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5RTUtEbE9mVlJJMkowU0czWTF4UkJkUDBTUzMzbWIxZm83MUIxb0FVZjYxX3FJTnFySjRtdDBZODFZTWFGZXFPZERRZWQtU2c0QWt2aWxaQk44cXF5QjFYeDNFUXFER3ZNLXc2YtIBbEFVX3lxTE5RTUtEbE9mVlJJMkowU0czWTF4UkJkUDBTUzMzbWIxZm83MUIxb0FVZjYxX3FJTnFySjRtdDBZODFZTWFGZXFPZERRZWQtU2c0QWt2aWxaQk44cXF5QjFYeDNFUXFER3ZNLXc2Yg?oc=5",
+   "src": "블로터",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-10 17:11",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "대한항공-공정위, 합병조건 불이행 이행강제금소송서 설전 - 뉴스락",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE42Q0RZUHdZa2IyVVlWeXFQM2xCT3I2WUNNYnhjYXRKN0RvOFNSeE5SMWhwQ1MxYWlnWkxMYzZrUFViVGVJWmpEZnFTYnVGV0REQ05lWms3MnRyTEs4ZllDMUVuOGZOaVNIYVRWUg?oc=5",
+   "src": "뉴스락",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 17:41",
+   "s": "278470.KS",
+   "nm": "에이피알",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "에이피알, 3900억 인수 앞두고 영업현금 70% 급감…차입 부담 커진다 - 마켓인",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFB3REE0ZlA1RUVrSmZUOEJrS2k4cTlVWDBPMzIwUnZVX0RiV3dpSXVMbUpJc2FMbHZsZHhJVlY0eERJb2Nxb3JXeDlEQTVabDZYTGR3OHZha09maVptaXVJV3Ayb2M2NzBQTWI0azN6a0tUdw?oc=5",
+   "src": "마켓인",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-10 18:00",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "BearingPoint strengthens Microsoft capabilities with acquisition of UK consultancy Crimson",
+   "u": "https://finance.yahoo.com/technology/articles/bearingpoint-strengthens-microsoft-capabilities-acquisition-090000204.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
    "warn": false,
    "big": false
   }
