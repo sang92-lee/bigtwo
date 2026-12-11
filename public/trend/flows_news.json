@@ -1,5 +1,5 @@
 {
- "t": "2026-12-11T14:27:21+09:00",
+ "t": "2026-12-11T16:27:29+09:00",
  "n": 400,
  "new": 11,
  "fails": 0,
@@ -116,151 +116,6 @@
   "REGN": "Regeneron"
  },
  "items": [
-  {
-   "d": "2026-12-05 03:58",
-   "s": "PANW",
-   "nm": "팔로알토 PANW",
-   "f": "sec",
-   "fk": "보안",
-   "b": "위협 탐지",
-   "t": "Palo Alto Networks Stocks Rise as Encryption Warning Keeps Security in Focus",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-stocks-rise-185809934.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 04:01",
-   "s": "ASML",
-   "nm": "에이에스엠엘 ASML",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "ASML Stocks Fall 2.06% as AI Selloff Tests Its Sold-Out 2027 Outlook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/asml-stocks-fall-2-06-190124517.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 05:52",
-   "s": "FN",
-   "nm": "패브리넷 FN",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Fabrinet's 2027 Outlook: Scaling Optical Manufacturing for AI Infrastructure Demand",
-   "u": "https://www.fool.com/coverage/moneyball/2026/12/04/fabrinet-s-2027-outlook-scaling-optical-manufacturing-for-ai-infrastructure-demand/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 06:08",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Is There Really a 95% Chance Tesla and SpaceX Merge to Create a $3.4 Trillion AI Giant?",
-   "u": "https://www.fool.com/investing/2026/12/04/is-there-really-a-95-chance-tesla-and-spacex-merge-to-create-a-usd3-4-trillion-ai-giant/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
-  {
-   "d": "2026-12-05 06:19",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Tesla Stock (TSLA) Could Command Over $500 in a SpaceX (SPCX) Merger",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-tsla-could-command-211900676.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 2
-  },
-  {
-   "d": "2026-12-05 06:32",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Modexus Solutions, 삼성전자 인수 임박 보도에 토요일 오전 시간외 64.9% 급등 - Investing.com 한국어",
-   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAyTmxfS1NUM1E2U1RXQlZyVWdjWEpLYUpTUXB5a1FNTExqN1MxeDlhSUZiRVlDVjNvamRoMUdTLUs1V3hOUGVKX3dKSzlyTWJsek1WWjVudlVIck5Ub2R3ZzM5cXdyMkFhblEzSWhZb1ktQ2w5VVFj?oc=5",
-   "src": "Investing.com 한국어",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 06:51",
-   "s": "MOD",
-   "nm": "모덱서스 MOD",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "냉각",
-   "t": "Modexus shares surge on rumored $15b takeover by Samsung",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/modexus-shares-surge-rumored-15b-215158770.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 2
-  },
-  {
-   "d": "2026-12-05 07:00",
-   "s": "207940.KS",
-   "nm": "삼성바이오로직스",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "삼성바이오로직스, 알테오젠 바이오시밀러 원료 수주 - 데일리바이트(DAILY BYTE)",
-   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQT2FrQ1JjOXoxcGNKLVRQNzZsRzNSRkFKT1RqZFhkc1V3bkJhcDZFR2tmakZOaXBiTlpyZWl0V1ZqR25FM3BVYTB2XzlZemJfVk90ajJCMWpXb0RRWHo4ZUxYUDdyWXhsZl9qbEl4WXRXTXJzQWM0dzRveEhidVMwZ0NzMXBnaDFyMEVHUWhYeUk3dUktRXc?oc=5",
-   "src": "데일리바이트(DAILY BYTE)",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 9
-  },
-  {
-   "d": "2026-12-05 07:16",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 모덱서스 150억 달러 인수 협상 막바지 - 데일리바이트(DAILY BYTE)",
-   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPd1FqbWktX09wYzhlT2doRVNYSnFVQWQ1aTNGczg4QXhEOTBhNEhaUUhwXzRpNnV2Tl9mWllLUC12NGxYcHNocVJsQTJzX2ZOY3pjQ2I3d1ZuLXo1RWVxaE55aVA3NURGc2duN1BOUmd1OE5sVXhpVWdib0RwYWl6N0FsTUprYWQ2bm5xemloeURYNlY1a2c?oc=5",
-   "src": "데일리바이트(DAILY BYTE)",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 1
-  },
-  {
-   "d": "2026-12-05 07:52",
-   "s": "MOD",
-   "nm": "모덱서스 MOD",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "냉각",
-   "t": "MOD Stock Soars After-Hours On $15B Samsung Buyout Report",
-   "u": "https://stocktwits.com/news-articles/markets/equity/mod-stock-soars-after-hours-on-15-b-samsung-buyout-report/cN5IOIqR9sZ?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-05 09:30",
    "s": "006400.KS",
@@ -457,7 +312,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-06 07:00",
@@ -929,7 +784,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 226
+   "more": 236
   },
   {
    "d": "2026-12-07 08:19",
@@ -1015,7 +870,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 89
+   "more": 90
   },
   {
    "d": "2026-12-07 08:45",
@@ -1513,7 +1368,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-07 17:07",
@@ -1687,7 +1542,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 48
+   "more": 50
   },
   {
    "d": "2026-12-07 23:44",
@@ -1801,7 +1656,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 51
   },
   {
    "d": "2026-12-08 02:03",
@@ -1971,7 +1826,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-08 08:09",
@@ -2298,7 +2153,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-08 11:55",
@@ -2313,7 +2168,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-08 12:00",
@@ -2468,7 +2323,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-08 16:08",
@@ -2512,7 +2367,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 461
+   "more": 483
   },
   {
    "d": "2026-12-08 16:42",
@@ -2527,7 +2382,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 36
   },
   {
    "d": "2026-12-08 16:43",
@@ -2612,7 +2467,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-08 19:02",
@@ -2894,7 +2749,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-09 06:10",
@@ -2965,7 +2820,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 603
+   "more": 628
   },
   {
    "d": "2026-12-09 07:58",
@@ -3008,7 +2863,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 58
   },
   {
    "d": "2026-12-09 08:08",
@@ -3038,7 +2893,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-09 08:52",
@@ -3067,7 +2922,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 09:22",
@@ -3082,7 +2937,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 343
+   "more": 355
   },
   {
    "d": "2026-12-09 09:23",
@@ -3112,7 +2967,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 516
+   "more": 528
   },
   {
    "d": "2026-12-09 09:32",
@@ -3127,7 +2982,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-09 09:37",
@@ -3142,7 +2997,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 48
+   "more": 51
   },
   {
    "d": "2026-12-09 09:41",
@@ -3157,7 +3012,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 39
   },
   {
    "d": "2026-12-09 09:42",
@@ -3256,7 +3111,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-09 11:00",
@@ -3425,7 +3280,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-09 13:56",
@@ -3496,7 +3351,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-09 14:26",
@@ -3567,7 +3422,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-09 15:59",
@@ -3596,7 +3451,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-09 16:27",
@@ -3611,7 +3466,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-09 16:45",
@@ -3710,7 +3565,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-09 19:41",
@@ -3795,7 +3650,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 20:36",
@@ -3952,7 +3807,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-10 00:51",
@@ -4023,7 +3878,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-10 01:20",
@@ -4052,7 +3907,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 20
   },
   {
    "d": "2026-12-10 02:06",
@@ -4249,7 +4104,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-10 06:32",
@@ -4334,7 +4189,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-10 07:26",
@@ -4405,7 +4260,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 28
   },
   {
    "d": "2026-12-10 08:00",
@@ -4490,7 +4345,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-10 08:46",
@@ -4505,7 +4360,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 53
+   "more": 58
   },
   {
    "d": "2026-12-10 09:14",
@@ -4520,7 +4375,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-10 09:28",
@@ -4577,7 +4432,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 59
+   "more": 65
   },
   {
    "d": "2026-12-10 11:01",
@@ -4592,7 +4447,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-10 11:17",
@@ -4859,7 +4714,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
+  },
+  {
+   "d": "2026-12-10 17:31",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 도시정비 수주 '탄탄'…비주택 사업으로 성장 잇는다 - 리버티코리아포스트",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5uNUZJSGJwWVNNR0VKOEx2YVg3OWhXRS1jMUNFR3JFdUMtbTVlc2ZKUlVmcm9YR0JHcVRFc2ZmU2laT1VCV1JPNl9nUU9uQkJ6bHBGZnk2a1ctQzJSSDlpOTZVSWXSAWdBVV95cUxPejNMWm9pNDZDY09sZHpuUGRIbGhrWnJsRTNfS3lTXzVVZzVoTDctd1RzXzZBLXU1RkttVUtyQWE3N1ZTNjh5dldXWEx1SXc0bzJ3cko2YjJuZWZZcS1PZmUxblZoakZZ?oc=5",
+   "src": "리버티코리아포스트",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-10 17:41",
@@ -5421,7 +5290,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 08:53",
@@ -5450,7 +5319,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 09:00",
@@ -5477,6 +5346,20 @@
    "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kWTFPV1hvdEkwXzBqRjhvcEp3cWcwMWxVUV9Kc0RIQkV6a1NNWkExbExNS0JHcEtuOElTSEhhYlJZbVdkLXI5bWVqV0FCem55VTJ1X2EyaUc1THZHV2Zyem5MQmRhakXSAWtBVV95cUxOVTcwRTcxSkRoZWt0Y0xfV3paQ00tQmwxRVdub2x3azVaWndFeUQ0b1FMQllFaGhqZWNvRktKZUk1ZzRsS1J1SUQ0ZlJEZldidW91cjFSTWRmYzdGdU9vUEFFcHUxTG41YmtTdw?oc=5",
    "src": "CEO저널",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 09:27",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션 이틀 새 LNG 2건…조선 3사 수주 목표 눈앞 - 자본시장뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JdFk1bG5EaFJFSDBMZ0ZiYU1rTEZmSjFjUFpkTTY1TXh5YURZT2JJTW5EeUhscmJuaXBTaDJTaUJsZi0xUTdRTlIteEJzWTBCN29NQlhfb0laaXAwNndfU1E1bm0wcWc?oc=5",
+   "src": "자본시장뉴스",
+   "ma": false,
    "warn": false,
    "big": false
   },
@@ -5604,7 +5487,8 @@
    "src": "CBC뉴스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-11 11:06",
@@ -5618,7 +5502,8 @@
    "src": "CBC뉴스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-11 11:17",
@@ -5691,20 +5576,6 @@
    "big": false
   },
   {
-   "d": "2026-12-11 13:18",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "[THE COMPASS] 3.2조 LNG선 수주한 한화오션, 선주에 '일부 취소권' 부여? - 한국금융신문",
-   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0xYkx0MUNzNXBVQXlvejdQZVNvUXVmU25pN1dkQXBjeTI0UDh4OGxpM250OVJ0Ty10UmUtdzY3YzQta3QxRUppcWoyU21IYWtFNVAwdUJXS0paQkYybTRzVE96cUtXRjI1T21VblhkemtyczE1eXJGRXhEYjE?oc=5",
-   "src": "한국금융신문",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-11 13:39",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -5773,7 +5644,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 14:03",
@@ -5787,7 +5658,8 @@
    "src": "데이터투자",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-11 14:11",
@@ -5799,6 +5671,133 @@
    "t": "로보티즈 주가 1만1000원 상승…수주잔고 100만개 돌파, 생산능력이 관건 - CBC뉴스",
    "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBrU2hSV3ljS1ZFSXNBMXpLR2VIN1BKQTY0R3BYdi0wVFZQOUp2VDlvbjZPMEtqUDQwbXdMbU1YZ2laT3ozM3VVLWgyZEY5OGhZUTFVNFZkVnZPNkJKN3J0Rzh0Vkd3X3px?oc=5",
    "src": "CBC뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 14:33",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "정기선, 페루 잠수함 수주 지원…HD현대 남미 방산 영토 넓힌다 - www.sidae.com",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9QZTdsX1VhaXpsNWlOOVF6ZllMRWxMWjExZVJEQ0lJVVF5MzJlbmd0NWxaWkhKZVFrYTdtaTNvV3JSelRlWGxISFBlM254d0J2MURNVWEwRHNWV0NJdnc?oc=5",
+   "src": "www.sidae.com",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 15:18",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "삼성重·HD현대重, 약 5조원 규모 호주 브라우즈 FPSO 수주 두고 ‘격돌’ - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbEsteEZQYldxeGZ5WldQbE5pUThPVFR4X3hQM0s5S2VfY2tTYmxpaGZmb1ktMHBjVkxucGh1U1FVcXhqNlRLODFDdW1mZnM0dlRXWm4xYTA5R3NHY3VfMG1tb3EtOXFWX016X29ULXVfU0VZSDVENVd4UU5zWGZrRWo0US3SAZgBQVVfeXFMTnZYVk5UbHZZSmd1SlZZVGpQOTFhTUNtX1hsdHlvZGZNRXU3U2dyWkxjaUNpcnFxZE52djJreFp5c2JHVDUtdjlWdmFwN2IxYVhVQW9OOXFYbWdzVFdlUnFidjVyNWhXUzZkZUxoSjJPci1peTYyWm0tbTBMWEktaEZpTVgxbjRHcmFkcGp0cWRsSzNtS29zVVA?oc=5",
+   "src": "Chosunbiz",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 15:25",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[GS건설 재편 3년]② '이니마' 매각 막바지…순차입금 절반으로 - 블로터",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5mT3pzWjlzUTJEWDNzUE1BbmdDZVNtZVdrUmRBZHdsNDBicEtuLS1rWXdwT1JZQU1ObG1IT1lvWklYa1FQUGNnZEFvaVRVZXUwcmViNWdjdERkX3kzemxfNEJneXE5dGp00gFsQVVfeXFMT2NONXpJQ3pxNDhhTE4xRXZ4Umd1MlktTkJ6NEc1akN0Y19qVklqYk5TeHpOMWpfODZBYjRoNGcxSGdsU1Qyb1VmY1p6YkwzNk13Qk9RdVZOYm1adEZyLXFqcEpHS29zWlAyNVRD?oc=5",
+   "src": "블로터",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 15:30",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "현대·대우는 원전, 삼성·SK는 AI…10대 건설사 수주 갈린다 - 자본시장뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE54TG1USjZudGZiR2RGQXcySGIyUkxEeVV0eTRJckVydmFQMERsN1pPYWtSdmw3ak9mVDBDNGoxVHpwYmNyVGdfN1lSdnhPWTJXbEZtaUl2S1ZoeHUtbktPb04wYTVWajQ?oc=5",
+   "src": "자본시장뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 15:34",
+   "s": "222800.KQ",
+   "nm": "심텍",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "태성, 심텍과 45억원 규모 공급계약 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1mTnFBVER5OW5zUzIyYWh6RnRKSGdnYTdnaW0wVUFUT1R0ZDZkWkp4Q0szbUJkWDZDcm5ERGpVU1lLY05jT1NuR3pJLVU4dnQzaDF1SmkxVFdsUlo0SF8xamtZZGxqdWtyOWhialFRd2VRSVU?oc=5",
+   "src": "데이터투자",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 2
+  },
+  {
+   "d": "2026-12-11 15:55",
+   "s": "041510.KQ",
+   "nm": "에스엠",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "음악·공연",
+   "t": "에스엠국일, LG엔솔 장비 공급사 대진기계 370억에 인수 - 뉴스핌",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5qWkVQNW9LbG4zTm14endRT3F1RHpTZ0xJTVlPc2pYV3k2U1EySmIzX2JYR3ZTWHFyQXl3UVoyaHVUTUF1LVJtcXdpT1ZrbUYtc19Ydm5USjRGZGdw?oc=5",
+   "src": "뉴스핌",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 15:55",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "에스엠국일, LG엔솔 장비 공급사 대진기계 370억에 인수 - 뉴스핌",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5qWkVQNW9LbG4zTm14endRT3F1RHpTZ0xJTVlPc2pYV3k2U1EySmIzX2JYR3ZTWHFyQXl3UVoyaHVUTUF1LVJtcXdpT1ZrbUYtc19Ydm5USjRGZGdw?oc=5",
+   "src": "뉴스핌",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 16:10",
+   "s": "222800.KQ",
+   "nm": "심텍",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "태성, 심텍서 45억9,200만원 규모 PCB용 동도금 장비 수주 - FA저널",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5TNzl0aTFvei1mbTRnTThFazBObXg2b0lZbURmMTZBRUdnWFJQRHhyZVF0eTNRNS1fYUhMYW5EbHBxakNZUXZvVnNyWE5rbTVSLUNJSXh3TF90ZU1NX0p1d0hmZTJJMHh1cXBJ?oc=5",
+   "src": "FA저널",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 16:17",
+   "s": "222800.KQ",
+   "nm": "심텍",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "태성, 심텍 'SOCAMM'용 동도금장비 46억 원 규모 수주 - 전자신문",
+   "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBCbDBvNmFJeURCRGE2R3lNRWEyM1dRODZOaDBZUlpvX0xHWWJRX1BlTk1seW9mVXVwcFVHQ1RMaE15VGZfenFCQTVKUC0?oc=5",
+   "src": "전자신문",
    "ma": false,
    "warn": false,
    "big": false

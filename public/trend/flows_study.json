@@ -1,144 +1,6 @@
 [
  {
   "d": "2026-12-05",
-  "id": "g-biotechnology-biological",
-  "k": "바이오 인수",
-  "new": true,
-  "q": "바이오 생물의약품 업종이 왜 업종 그룹 8위까지 올라왔나요?",
-  "reason": "지도에 없는 후보 · 업종 그룹 8위(82점)인데 지도 밖 추천 종목 3개",
-  "flowing": "yes",
-  "flow_note": "업종 그룹 130개 중 8위(82점, 42종목)이고 추천 177종목 중 6개가 이 업종이에요. 헬스케어 ETF는 석 달 +5.8%로 50일선 위지만 20일은 -3.8%로 쉬었어요.",
-  "num": {
-   "n": 0,
-   "pw": 0,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "특허 끝나는 큰 제약사가 바이오 회사를 사들이는 인수 바람",
-    "for": [
-     "사노피가 인스메드를 410억 달러(주당 175달러)에 인수 합의, 3년 만에 가장 큰 바이오 인수 (Fierce Pharma·블룸버그, 날짜 확인 못 함)",
-     "1분기 바이오 인수 금액 840억 달러로 1년 전 444억 달러의 약 두 배 (로이터·딜로직 인용, 2026년)",
-     "바이오센추리: 상반기 인수 금액 1,350억 달러 넘어 2014년 최고 기록(2,093억 달러)을 넘을 속도 (2026년 중반)"
-    ],
-    "against": [
-     "인수 바람 때문에 상장을 미루는 회사도 있다는 보도 (바이오스페이스, 2026년)",
-     "업종 그룹 순위와 실제 인수 소식이 시기상 겹치는지는 날짜까지 맞춰 보지 못했어요"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "큰 바이오 회사의 실적이 다시 좋아짐",
-    "for": [
-     "암젠 3분기 매출 104억 달러(+8%), 조정 주당이익 6.45달러(+14%), 연간 전망 상향 (암젠 발표, 2026-11-03)",
-     "바이오젠 주당이익 1.99달러로 예상 1.62달러를 넘었고, 11월 9일 1년 최고 종가 254.87달러 (벤징가 데이터, 2026-11)"
-    ],
-    "against": [
-     "암젠 뼈 질환 약 프롤리아 -45%, 엑스지바 -47%로 복제약에 매출이 깎임 (암젠, 2026-11-03)",
-     "추천 목록의 바이오젠 이익 숫자가 -119, -85, -104%로 빨라지는 모습이 아니에요"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "금리·약값 정책 부담이 줄어서 다시 사는 돈",
-    "for": [
-     "약값을 깎아 주는 대신 관세를 면제받는 합의에 제약사 26곳이 서명했다는 글 (서브스택, 2026-08, 근거 약함)"
-    ],
-    "against": [
-     "미국 중앙은행이 9월에 금리를 올렸고 12월 8~9일에 또 올릴 거라는 글이 있어요 (킬킨 등, 공식 확인 못 함)"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "숫자상 돈은 들어오고, 이유는 큰 제약사의 바이오 인수 바람이 가장 그럴듯해요(인수 금액 숫자 + 사노피·인스메드 410억 달러). 다만 지도의 '헬스케어(헬스케어·제약)' 물길에 붙는 한 갈래라서 새 물길로 올리지 않았어요.",
-  "why": "",
-  "wrong": "인수 발표가 줄고 바이오 ETF가 50일선 아래로 내려가며, 업종 그룹 점수가 70점 밑으로 떨어지면 인수 바람 가설이 약해진 거예요. 금리를 올린 뒤 작은 바이오만 크게 빠져도 그래요.",
-  "next": "12월 8~9일 미국 금리 결정, 12월 바이오젠 루푸스 3상 결과, 사노피·인스메드 인수 마무리 여부, 업종 그룹 점수가 80점 위에 남는지.",
-  "chain": [],
-  "chk": [
-   "지도에 적혀 있던 근거가 없어서 확인할 것이 없었어요."
-  ],
-  "src": [
-   {
-    "t": "AMGEN REPORTS THIRD QUARTER 2026 FINANCIAL RESULTS",
-    "u": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results",
-    "d": "2026-11-03"
-   },
-   {
-    "t": "Sanofi inks massive $41B Insmed buyout for post-Dupixent growth drivers",
-    "u": "https://www.fiercebiotech.com/pharma/sanofi-inks-41b-insmed-buyout-post-dupixent-growth-drivers",
-    "d": ""
-   },
-   {
-    "t": "Big Pharma M&A set for mega year as patent expiries drive deal urgency",
-    "u": "https://www.investing.com/news/stock-market-news/big-pharma-ma-set-for-mega-year-as-patent-expiries-drive-deal-urgency-4653562",
-    "d": ""
-   },
-   {
-    "t": "BioCentury: biotech M&A on pace for record",
-    "u": "https://www.biocentury.com/article/660132",
-    "d": ""
-   },
-   {
-    "t": "Biotech Stocks More Than Doubled The S&P 500's Gain",
-    "u": "https://finance.yahoo.com/healthcare/articles/biotech-stocks-more-doubled-p-054031803.html",
-    "d": ""
-   },
-   {
-    "t": "Biogen BIIB charts",
-    "u": "https://www.benzinga.com/quote/BIIB/charts",
-    "d": ""
-   },
-   {
-    "t": "From drought to demand: biotech IPOs roar back with Kailera and Alamar",
-    "u": "https://fortune.com/2026/04/18/from-drought-to-demand-biotech-ipos-roar-back-with-kailera-and-alamar/",
-    "d": "2026-04-18"
-   },
-   {
-    "t": "Biotech is showing what an open window really looks like",
-    "u": "https://www.foley.com/insights/publications/2026/11/biotech-is-showing-what-an-open-window-really-looks-like/",
-    "d": ""
-   }
-  ],
-  "px": {},
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-11-03",
-    "t": "복제약 출시로 암젠의 오래된 대형 약 매출이 줄고 있어요",
-    "hit": "3분기 프롤리아 -45%, 엑스지바 -47%. 새 약이 늘어 전체 매출은 +8%로 버텼어요",
-    "who": [
-     {
-      "n": "암젠 3분기 실적 발표",
-      "d": "2026-11-03",
-      "t": "복제약 출시로 암젠의 오래된 대형 약 매출이 줄고 있어요",
-      "u": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-11-03",
-    "t": "암젠은 3분기 실적 뒤 올해 매출 전망을 382~394억 달러에서 389~397억 달러로 올렸어요. 리파타, 테즈파이어, 임델트라 같은 새 약이 끌었어요.",
-    "s": "암젠 발표",
-    "u": "https://investors.amgen.com/news-releases/news-release-details/amgen-reports-third-quarter-2026-financial-results"
-   },
-   {
-    "b": "",
-    "d": "2026-04-18",
-    "t": "바이오 상장 시장이 다시 열렸어요. 카일레라가 6억 2,500만 달러를 모아 나스닥 역사상 가장 큰 바이오 상장으로 꼽혀요. 추천 목록의 새내기(COAG, IAM)도 이 흐름 위에 있어요.",
-    "s": "포춘",
-    "u": "https://fortune.com/2026/04/18/from-drought-to-demand-biotech-ipos-roar-back-with-kailera-and-alamar/"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-05",
   "id": "space",
   "k": "우주",
   "new": false,
@@ -12422,5 +12284,233 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-11",
+  "id": "space",
+  "k": "우주",
+  "new": false,
+  "q": "하늘에 데이터센터를 띄운다는 이야기에 지금 돈이 정말 오나요, 온다면 왜인가요?",
+  "reason": "공부 뒤 큰 소식 1건: SPCX Shakes Off Tesla Merger Fallout To Outrun RKLB This Wee",
+  "flowing": "no",
+  "flow_note": "종목 2개가 모두 50·200일선 아래예요. 석 달 -19.9%로 지도 전체(-3.4%)보다 약하고, 큰 거래량 날은 상승 3·하락 6이에요. 항공우주 그룹 36점, 추천 139종목 중 우주 회사 0개예요.",
+  "num": {
+   "n": 2,
+   "r1m": 0.0,
+   "r3m": -19.9,
+   "a50": 0,
+   "a200": 0,
+   "a50h": [
+    1,
+    1,
+    0
+   ],
+   "acc": 3,
+   "dis": 6,
+   "pw": 1,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "허가와 빅테크 경쟁으로 우주 데이터센터 이야기가 커졌어요",
+    "for": [
+     "연방통신위원회가 스타마인드 위성 100만 기를 조건부로 허가했어요 (Satellite Today, 2026-11-25)",
+     "엔비디아가 스페이스X와 만든 우주용 베라 루빈 랙 '카이버 갤럭시'를 공개했어요 (Interesting Engineering, 2026-12-01)",
+     "구글이 블루오리진 뉴글렌으로 2029년 1분기 첫 대형 발사를 예약했어요 (Engadget, 2026-11-19)"
+    ],
+    "against": [
+     "구글 계산으로도 발사비가 1kg에 200달러 아래로 내려가야 땅과 겨룰 수 있어요. 지금 팰컨9은 약 2,700달러예요 (Fortune 2026-12-02·Bain)",
+     "스타마인드 첫 발사 목표가 2027년 4분기라 매출은 그 뒤에야 나와요 (The New Stack, 2026-12)",
+     "로켓랩은 석 달 -10%, 1년 고점에서 -62.5%이고 50·200일선 아래예요 (지도 숫자)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "돈은 우주보다 땅의 전력(연료전지)에 먼저 붙어요",
+    "for": [
+     "스페이스X가 텍사스에 블룸 연료전지 약 4.3기가와트 대기 허가를 신청했어요. 단지 규모는 약 240억 달러로 보도됐어요 (Power Magazine, 신청일 2026-11-13)",
+     "유틸리티 ETF는 50일선 위이고 Power Generation 그룹은 55점으로 항공우주 36점보다 세요 (지도 숫자)"
+    ],
+    "against": [
+     "두 회사 모두 공급 계약을 확인하지 않았고, 허가 상태도 보도마다 달라요 (Baxtel·Gadget Review, 2026-11~12)",
+     "대기오염 규제 기준(연 250톤)을 피해 갔다는 논란이 있어요 (TechCrunch, 2026-12-01)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "스페이스X 주가는 우주 이야기보다 합병·매도 제한 수급에 흔들려요",
+    "for": [
+     "테슬라 합병 협상이 12/7에 끝났고, 12/8 종가는 128.20달러였어요 (TradingKey·Stocktwits, 2026-12-08)",
+     "매도 제한이 풀린 첫날(12/9) +2.11% 올라 137.98달러에 마쳤어요 (JournalArta, 2026-12-10)"
+    ],
+    "against": [
+     "베어드·윌리엄블레어는 합병 재개 가능성을 열어 두고 있어요 (TIKR, 2026-12-08)",
+     "출처마다 가격 숫자가 달라요(108달러 보도도 있음). 정확한 흐름은 다시 봐야 해요"
+    ],
+    "conf": "높음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "허가(11/25), 엔비디아 우주 장비(12/1), 구글·블루오리진 계약(11/19)으로 이야기는 사실이에요. 하지만 우주 회사 주가는 모두 50일선 아래예요. 스페이스X는 공모가 근처에서 합병·매도 제한 소식에 흔들려요. 매출은 2027년 말 이후라 이번에도 '부분적'이에요.",
+  "why": "",
+  "wrong": "틀렸다면 스페이스X가 공모가 135달러 아래에 오래 머물고, 600km 위 운용 허가가 늦어지고, 블룸과의 계약이 안 나와요. 로켓랩 수주잔고가 줄어도 그런 신호예요.",
+  "next": "텍사스 환경청의 연료전지 허가 결정, 로켓랩 4분기 실적(2027년 2월 말·매출 2.7억~2.9억 달러 예상)과 뉴트론 새 날짜(1분기), 머스크 지분 매도 제한 해제(2027-06-12)를 봐요.",
+  "chain": [
+   {
+    "n": "발사",
+    "sub": "로켓 재사용",
+    "note": "100만 기 계획은 발사 횟수에 막혀요. 10만 기만 해도 스타십 발사가 2,000번 넘게 필요해서, 재사용 대형 로켓을 가진 쪽이 돈을 벌어요.",
+    "cos": [
+     "스페이스X SPCX",
+     "로켓랩 RKLB"
+    ],
+    "why": [
+     {
+      "nm": "스페이스X SPCX",
+      "why": "스타마인드 위성의 주인이자 발사를 맡아요. 12/9 종가 137.98달러로 공모가 135달러 근처예요"
+     },
+     {
+      "nm": "로켓랩 RKLB",
+      "why": "뉴트론 첫 발사가 2027년으로 밀렸어요(10/15 발표). 석 달 -10%, 1년 고점에서 -62.5%예요"
+     }
+    ]
+   },
+   {
+    "n": "위성 제조",
+    "sub": "위성대량생산",
+    "note": "위성 몸체를 많이 빨리 만드는 곳이 병목이에요. 스타마인드는 스페이스X가 직접 만들고, 정부 위성은 로켓랩이 만들어요.",
+    "cos": [
+     "로켓랩 RKLB"
+    ],
+    "why": [
+     {
+      "nm": "로켓랩 RKLB",
+      "why": "우주군 2단계 전송층 위성을 만들어요. 그 위성의 발사(9,300만 달러)는 12/7 스페이스X가 따냈어요"
+     }
+    ]
+   },
+   {
+    "n": "방열·전력",
+    "sub": "전력·GPU",
+    "note": "우주에서 연산하기 전에 땅에서 학습할 전력이 먼저 필요해요. 텍사스 연료전지와 우주용 연산 장비가 먼저 주문을 받을 자리예요.",
+    "cos": [
+     "블룸에너지 BE",
+     "엔비디아 NVDA"
+    ],
+    "why": [
+     {
+      "nm": "블룸에너지 BE",
+      "why": "스타베이스 연료전지 약 4.3기가와트 허가 신청서에 이름이 올라 있어요. 공급 계약은 확인되지 않았어요"
+     },
+     {
+      "nm": "엔비디아 NVDA",
+      "why": "우주용 랙 카이버 갤럭시를 12/1 공개했어요. 땅 장비의 3분의 1 크기라는 건 회사 주장이에요"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "메르: 11/25 연방통신위원회 100만 기 조건부 허가 — 맞음. 블루오리진 신청 규모는 약 5만 1,600기(선라이즈)로 '5만 기'와 거의 같음",
+   "피카츄 아저씨: 블룸 연료전지 약 4.3기가와트 허가 신청은 맞음. 모건스탠리가 한 말이라는 부분은 확인 못 함",
+   "600km 위 운용 보류 — 맞음. 허가 고도는 보도 대부분이 500~1,002km, 연방통신위원회 문서 인용은 500~2,000km로 숫자가 다름",
+   "뉴트론 2027년 연기 — 맞음. 다만 발표일은 2026-10-15(Satellite Today)로 11-09와 다름. 계약 16건·5억 1,500만 달러는 확인 못 함",
+   "합병 협상 종료(12/7)·매도 제한 해제(12/8 장 마감 뒤)·12/9 종가 137.98달러 — 맞음. 128달러는 12/8 종가 128.20달러였어요"
+  ],
+  "src": [
+   {
+    "t": "FCC Approves SpaceX's 1-Million Satellite Orbital Data Center Constellation",
+    "u": "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation",
+    "d": "2026-11-25"
+   },
+   {
+    "t": "SpaceX's 180-Day Lockup Ends: $102 Billion of Stock Can Trade Tomorrow",
+    "u": "https://www.tikr.com/blog/spacexs-180-day-lockup-ends-102-billion-of-stock-can-trade-tomorrow-days-after-tesla-merger-talks-died",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "SPCX Stock Rises 2.11% After Lockup Expiry and Halted Tesla Talks",
+    "u": "https://journalarta.com/en/2026/12/10/spacex-spcx-rises-2-11-after-ipo-lockup-expiry-and-halted-tesla-merger-talks/",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "SpaceX seeks Texas air permit for fuel cells (Starbase)",
+    "u": "https://www.powermag.com/spacex-seeks-texas-air-permit-for-fuel-cells-to-power-planned-starbase-supercomputing-center/",
+    "d": "2026-11-13"
+   },
+   {
+    "t": "SpaceX wants to power Starmind data center by skirting major-source air pollution regulati",
+    "u": "https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Nvidia, SpaceX Kyber Galaxy orbital data centers",
+    "u": "https://interestingengineering.com/space/nvidia-spacex-kyber-galaxy-orbital-data-centers",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "SpaceX Wins $93M Space Force Task Order to Launch Rocket Lab Satellites",
+    "u": "https://www.govconwire.com/articles/spacex-93m-space-force-sda-5-launch-task-order",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "Google signs deal with Blue Origin to send satellite data centers into orbit",
+    "u": "https://www.engadget.com/2321988/google-signs-deal-with-blue-origin-to-send-satellite-data-centers-into-orbit/",
+    "d": "2026-11-19"
+   },
+   {
+    "t": "AI's power bill is pushing data centers into orbit",
+    "u": "https://fortune.com/2026/12/02/space-data-centers-ai-power-bill/",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "Rocket Lab's Neutron Debut Now Delayed to 2027",
+    "u": "https://www.satellitetoday.com/launch/2026/10/15/rocket-labs-neutron-debut-now-delayed-to-2027/",
+    "d": "2026-10-15"
+   }
+  ],
+  "px": {
+   "RKLB": 56.67,
+   "012450.KS": 722000.0
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "방열·전력",
+    "d": "2026-12-01",
+    "t": "블룸 연료전지 허가가 대기오염 규제를 피해 갔다는 논란에 걸렸어요",
+    "hit": "4.3기가와트·240억 달러 단지예요. 가스터빈과 한 사업으로 보면 연 250톤 기준을 넘을 수 있어요",
+    "who": [
+     {
+      "n": "TechCrunch",
+      "d": "2026-12-01",
+      "u": "https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "위성 제조",
+    "d": "2026-12-07",
+    "t": "우주군이 스페이스X에 9,300만 달러로 SDA-5 발사를 맡겼어요. 싣는 위성은 로켓랩이 만든 전송층 위성이고, 발사는 2028 회계연도 1분기예요",
+    "s": "GovConWire",
+    "u": "https://www.govconwire.com/articles/spacex-93m-space-force-sda-5-launch-task-order"
+   },
+   {
+    "b": "",
+    "d": "2026-11-19",
+    "t": "구글이 위성 데이터센터 '선캐처'를 블루오리진 뉴글렌으로 2029년 1분기에 쏘기로 했어요. 위성 한 기가 데이터센터 랙 하나 크기예요",
+    "s": "Engadget",
+    "u": "https://www.engadget.com/2321988/google-signs-deal-with-blue-origin-to-send-satellite-data-centers-into-orbit/"
+   },
+   {
+    "b": "발사",
+    "d": "2026-12-08",
+    "t": "매도 제한이 풀린 주식은 7억 9,760만 주(약 1,020억 달러, 전체의 5.9%)예요. 머스크 지분은 2027-06-12까지 묶여 있어요",
+    "s": "TIKR",
+    "u": "https://www.tikr.com/blog/spacexs-180-day-lockup-ends-102-billion-of-stock-can-trade-tomorrow-days-after-tesla-merger-talks-died"
+   }
+  ],
+  "applied": false
  }
 ]
