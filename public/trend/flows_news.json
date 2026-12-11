@@ -1,7 +1,7 @@
 {
- "t": "2026-12-12T02:27:32+09:00",
+ "t": "2026-12-12T04:27:23+09:00",
  "n": 400,
- "new": 4,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -116,34 +116,6 @@
   "REGN": "Regeneron"
  },
  "items": [
-  {
-   "d": "2026-12-06 10:30",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Tesla Said Little About a SpaceX Merger. Bettors Still Give It 90% Odds, Gene Munster Says",
-   "u": "https://finance.yahoo.com/technology/articles/tesla-said-little-spacex-merger-013006591.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-06 11:03",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Apple, Google and Microsoft issue a rare warning on encryption",
-   "u": "https://www.thestreet.com/technology/apple-google-and-microsoft-issue-a-rare-warning-on-encryption?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-06 11:25",
    "s": "010120.KS",
@@ -444,7 +416,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 282
+   "more": 292
   },
   {
    "d": "2026-12-07 08:19",
@@ -530,7 +502,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 95
+   "more": 96
   },
   {
    "d": "2026-12-07 08:45",
@@ -1028,7 +1000,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-07 17:07",
@@ -1202,7 +1174,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 59
+   "more": 60
   },
   {
    "d": "2026-12-07 23:44",
@@ -1316,7 +1288,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 61
+   "more": 63
   },
   {
    "d": "2026-12-08 02:03",
@@ -1813,7 +1785,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-08 11:55",
@@ -1828,7 +1800,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-08 12:00",
@@ -1983,7 +1955,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-08 16:08",
@@ -2027,7 +1999,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 589
+   "more": 610
   },
   {
    "d": "2026-12-08 16:42",
@@ -2042,7 +2014,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 45
   },
   {
    "d": "2026-12-08 16:43",
@@ -2212,7 +2184,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 00:04",
@@ -2340,7 +2312,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 17
   },
   {
    "d": "2026-12-09 03:40",
@@ -2425,7 +2397,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-09 06:10",
@@ -2496,7 +2468,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 755
+   "more": 781
   },
   {
    "d": "2026-12-09 07:58",
@@ -2569,7 +2541,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-09 08:52",
@@ -2598,7 +2570,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-09 09:22",
@@ -2613,7 +2585,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 413
+   "more": 425
   },
   {
    "d": "2026-12-09 09:23",
@@ -2643,7 +2615,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 588
+   "more": 601
   },
   {
    "d": "2026-12-09 09:32",
@@ -2658,7 +2630,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-09 09:37",
@@ -2673,7 +2645,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 61
+   "more": 62
   },
   {
    "d": "2026-12-09 09:41",
@@ -2688,7 +2660,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 51
   },
   {
    "d": "2026-12-09 09:42",
@@ -2787,7 +2759,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-09 11:00",
@@ -2956,7 +2928,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 50
+   "more": 51
   },
   {
    "d": "2026-12-09 13:56",
@@ -3013,7 +2985,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-09 14:26",
@@ -3084,7 +3056,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-09 15:59",
@@ -3113,7 +3085,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-09 16:27",
@@ -3128,7 +3100,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-09 16:45",
@@ -3227,7 +3199,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 32
   },
   {
    "d": "2026-12-09 19:41",
@@ -3312,7 +3284,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-09 20:36",
@@ -3469,7 +3441,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-10 00:51",
@@ -3540,7 +3512,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 30
   },
   {
    "d": "2026-12-10 01:20",
@@ -3766,7 +3738,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-10 06:32",
@@ -3851,7 +3823,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-10 07:26",
@@ -3922,7 +3894,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-10 08:00",
@@ -4007,7 +3979,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-10 08:46",
@@ -4022,7 +3994,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 83
+   "more": 88
   },
   {
    "d": "2026-12-10 09:14",
@@ -4037,7 +4009,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-10 09:28",
@@ -4108,7 +4080,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 90
+   "more": 95
   },
   {
    "d": "2026-12-10 11:01",
@@ -4123,7 +4095,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-10 11:17",
@@ -4390,7 +4362,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-10 17:31",
@@ -4967,7 +4939,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-11 08:53",
@@ -4982,7 +4954,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-11 09:00",
@@ -4997,7 +4969,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-11 09:00",
@@ -5124,7 +5096,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 10:40",
@@ -5195,7 +5167,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 11:06",
@@ -5210,7 +5182,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 11:17",
@@ -5365,7 +5337,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 14:03",
@@ -5380,7 +5352,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-11 14:11",
@@ -5479,7 +5451,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-11 15:38",
@@ -5594,6 +5566,20 @@
    "big": false
   },
   {
+   "d": "2026-12-11 18:00",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "대한항공 미군 전투기 고친다…2조5000억 성능개량 수주 - 자본시장뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1fenBzRUI5Q1c3cW9pc0ZKb0RsaVNYVHRFN2NpMEd5bjJYaGtYZkFqcEtUUVd4WG10bjcxRzc0ZkdBb2VWalhUUUpmd0NJa3c2RDFtbnhVUHZjY2RMNEtaUlNtQVBkT00?oc=5",
+   "src": "자본시장뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-11 18:03",
    "s": "000210.KS",
    "nm": "DL",
@@ -5692,20 +5678,6 @@
    "big": false
   },
   {
-   "d": "2026-12-11 22:48",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "대한항공 미군 전투기 고친다…2조5000억 성능개량 수주 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1fenBzRUI5Q1c3cW9pc0ZKb0RsaVNYVHRFN2NpMEd5bjJYaGtYZkFqcEtUUVd4WG10bjcxRzc0ZkdBb2VWalhUUUpmd0NJa3c2RDFtbnhVUHZjY2RMNEtaUlNtQVBkT00?oc=5",
-   "src": "자본시장뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-11 22:50",
    "s": "CRWV",
    "nm": "코어위브 CRWV",
@@ -5798,6 +5770,34 @@
    "b": "메모리",
    "t": "A 65-Year-Old Who Bought 1,000 Micron Shares at $264 Just Watched It Shrug Off a Qualcomm Warning and Climb 7%. Here’s How Much His Gain Has Grown",
    "u": "https://247wallst.com/investing/2026/12/11/a-65-year-old-who-bought-1000-micron-shares-at-264-just-watched-it-shrug-off-a-qualcomm-warning-and-climb-7-heres-how-much-his-gain-has-grown/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-12 04:03",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Nvidia faces $45 billion warning from AI boom",
+   "u": "https://www.thestreet.com/investing/nvidia-faces-45-billion-warning-from-ai-boom?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": true
+  },
+  {
+   "d": "2026-12-12 04:17",
+   "s": "COST",
+   "nm": "코스트코 COST",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "",
+   "t": "Bank of America Warns That Walmart and Costco May Not Be the Safe Havens Investors Think They Are",
+   "u": "https://247wallst.com/investing/2026/12/11/bank-of-america-warns-that-walmart-and-costco-may-not-be-the-safe-havens-investors-think-they-are/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": true,
