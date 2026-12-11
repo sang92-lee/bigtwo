@@ -1,169 +1,6 @@
 [
  {
   "d": "2026-12-05",
-  "id": "g-medical-specialities",
-  "k": "의료서비스",
-  "new": true,
-  "q": "Medical Specialities(검사·진료·영상 서비스) 업종이 7위인 건 새 물길인가, 이유는 무엇인가",
-  "reason": "지도에 없는 후보 · 업종 그룹 7위(83점)인데 지도 밖 추천 종목 2개",
-  "flowing": "yes",
-  "flow_note": "업종 그룹 130개 중 7위(83점), 헬스케어 ETF 석 달 +8.5%로 50일·200일선 위. 추천 목록에 이 업종 4종목(CON·LMRI·DGX·ACHC). 다만 시장은 조정장이에요.",
-  "num": {
-   "n": 0,
-   "pw": 0,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "기술주에서 빠진 돈이 방어주인 헬스케어로 옮겨옴",
-    "for": [
-     "헬스케어 ETF 10월 한 달 +9.53%, 기술주 이탈 때문 (토큰포스트, 2026-10월 집계)",
-     "10~11월 기술주 약 -15%, 헬스케어 +10~11% (빅고 파이낸스 등, 2026-11)",
-     "숫자: 헬스케어 ETF 3달 +8.5%, 반도체 ETF -22.3%"
-    ],
-    "against": [
-     "업종 전체 흐름이라 의료 전문 서비스만의 이유는 아님",
-     "헬스케어 할인 25%가 1년 만에 사라짐, 앞으로 12개월 이익 대비 주가 19.3배 (빅고 파이낸스)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "검사·진료 건수가 늘어 실적 예상 상회·전망 상향이 이어짐",
-    "for": [
-     "퀘스트 3분기 검사 의뢰 +14.5%, 매출 +10%, 연간 주당순이익 전망 11.25~11.35달러로 올림 (SEC 8-K, 2026-10-22)",
-     "콘센트라 3분기 매출 +8.6%, 상각 전 이익 +17.9%, 세 분기 연속 전망 올림 (SEC 8-K, 2026-11-05)",
-     "루멕사 기존 센터 고급 영상 건수 +6.6%, 흑자 전환 (24/7월스트리트, 2026-11-10)"
-    ],
-    "against": [
-     "퀘스트 건수 증가 일부는 인수 효과, 건당 매출 -4.2% (SEC 8-K, 2026-10-22)",
-     "아카디아 조정 주당순이익 작년보다 -16.7%, 주 정부 일회성 지급 포함 (어닝스위스퍼스, 2026-11)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "검사비 삭감(PAMA)이 또 미뤄질 거라는 기대",
-    "for": [
-     "TD코웬은 의회가 2027년 삭감을 또 미룰 가능성이 높다고 봄 (메드테크다이브, 2026)"
-    ],
-    "against": [
-     "연기 확정은 확인 못 함. 정부안(예비안)대로면 775개 검사가 2027년 최대 15% 깎임 (HFMA, 2026)"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "돈은 들어오고 있어요. 이유는 기술주에서 빠진 돈의 방어주 이동과 검사·진료 건수 증가에 따른 실적 상향이에요. 둘 다 지금 지도의 '헬스케어' 물길로 설명돼서, 새 물길이 아니라 그 물길의 '의료 서비스' 갈래로 붙이는 게 맞아요.",
-  "why": "",
-  "wrong": "기술주가 반등할 때 헬스케어 ETF가 50일선 아래로 내려가거나, 검사비 15% 삭감이 2027년 1월 그대로 시행되거나, 4분기에 건수 증가가 꺾이면 틀린 거예요.",
-  "next": "12월 말 의회의 검사비 삭감 연기 여부, 2027년 2월 퀘스트 2027년 전망, 2027-02-24 아카디아 실적, 헬스케어 ETF 50일선 유지",
-  "chain": [],
-  "chk": [],
-  "src": [
-   {
-    "t": "Quest Diagnostics Q3 2026 결과 (8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001022079/000102207926000097/dgx093020268-kex991.htm",
-    "d": "2026-10-22"
-   },
-   {
-    "t": "Concentra Q3 2026 결과 (8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0002014596/000201459626000070/cghpearningsrelease-9302026.htm",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "Acadia Healthcare Q3 2026: EPS Beats by 29%, Guidance Raised",
-    "u": "https://247wallst.com/cards/acadia-healthcare-q3-2026-earnings-achc-01m6m83qn2r969z4nvceeqb0vq",
-    "d": "2026-11-04"
-   },
-   {
-    "t": "Lumexa Imaging (LMRI) Q3 2026: EPS Beats by 43%",
-    "u": "https://247wallst.com/cards/lumexa-imaging-holdings-q3-2026-earnings-lmri-01m73nwxnqafmftvvq2mvhwqjn",
-    "d": "2026-11-10"
-   },
-   {
-    "t": "Health Care ETF XLV Gains 9.53% in October Amid Tech Rotation",
-    "u": "https://www.tokenpost.com/news/investing/45546",
-    "d": ""
-   },
-   {
-    "t": "Healthcare Stocks Erase 25% Valuation Discount in a Year",
-    "u": "https://finance.biggo.com/news/e6ee1dfa-c0e7-4a11-813b-cba85e368c14",
-    "d": ""
-   },
-   {
-    "t": "2027 Medicare lab fee schedule cuts",
-    "u": "https://www.hfma.org/payment-reimbursement-and-managed-care/2027-medicare-lab-fee-schedule-cuts/",
-    "d": ""
-   },
-   {
-    "t": "Labcorp, Quest urge RESULTS Act passage as lab payment cuts loom",
-    "u": "https://www.medtechdive.com/news/labcorp-quest-urge-results-act-passage-as-lab-payment-cuts-loom/873315/",
-    "d": ""
-   },
-   {
-    "t": "Quest Diagnostics confirms data breach exposed patient records",
-    "u": "https://bleepingcomputer.com/news/security/quest-diagnostics-confirms-data-breach-exposed-patient-records",
-    "d": ""
-   }
-  ],
-  "px": {},
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "",
-    "d": "2027-01-01",
-    "t": "메디케어 검사비 삭감 시행 예정, 검사 회사 매출단가 하락(예정된 날짜)",
-    "hit": "약 1,200개 검사 깎임, 775개는 최대 15%, 2028·2029년에도 추가. 퀘스트·랩코프 등 검사 회사",
-    "who": [
-     {
-      "n": "HFMA",
-      "d": "2027-01-01",
-      "t": "메디케어 검사비 삭감 시행 예정, 검사 회사 매출단가 하락(예정된 날짜)",
-      "u": "https://www.hfma.org/payment-reimbursement-and-managed-care/2027-medicare-lab-fee-schedule-cuts/"
-     }
-    ]
-   },
-   {
-    "b": "",
-    "d": "2026-10-21",
-    "t": "퀘스트 검사 주문 플랫폼에 외부 침입, 환자 기록 접근됨",
-    "hit": "회사는 영업에 큰 차질 없다고 함. 돈 영향은 아직 안 밝힘",
-    "who": [
-     {
-      "n": "블리핑컴퓨터",
-      "d": "2026-10-21",
-      "t": "퀘스트 검사 주문 플랫폼에 외부 침입, 환자 기록 접근됨",
-      "u": "https://bleepingcomputer.com/news/security/quest-diagnostics-confirms-data-breach-exposed-patient-records"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-11-05",
-    "t": "콘센트라(직장인 산재·검진 클리닉) 연간 상각 전 이익 전망을 4.5~4.7억→4.85~4.95억→5.05~5.1억 달러로 세 번 올렸어요. 다만 현금흐름 전망은 그대로예요.",
-    "s": "콘센트라 실적 발표(SEC 8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0002014596/000201459626000070/cghpearningsrelease-9302026.htm"
-   },
-   {
-    "b": "",
-    "d": "2026-11-10",
-    "t": "루멕사 이미징은 상장 뒤 빚을 줄여 분기 이자비용이 3,060만→1,570만 달러로 반이 됐어요. 이익이 좋아진 큰 이유예요.",
-    "s": "핀시 실적 정리",
-    "u": "https://finsee.ai/earnings/lmri/2026/q3/en/"
-   },
-   {
-    "b": "",
-    "d": "2026-11-18",
-    "t": "아카디아 헬스케어 주가는 1년 새 14.34→37.59달러(+162%), 연중 최저는 1월 16일 11.68달러였어요.",
-    "s": "벤징가",
-    "u": "https://www.benzinga.com/quote/ACHC/charts"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-05",
   "id": "dc",
   "k": "데이터센터",
   "new": false,
@@ -12638,6 +12475,287 @@
     "t": "중국 통제는 모든 휴머노이드가 아니라 기술 기준을 넘는 다리형 로봇·일체형 관절·로봇 손·훈련 소프트웨어만이고, 조건에 맞으면 허가해 준대요",
     "s": "The Robot Report",
     "u": "https://www.therobotreport.com/china-imposes-export-controls-on-robotics"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-12",
+  "id": "dc",
+  "k": "데이터센터",
+  "new": false,
+  "q": "오라클 부도보험료 기록이 '주문은 늘지만 돈줄이 막혀 데이터센터 주식이 빠진다'는 이유를 뒷받침하나?",
+  "reason": "공부 뒤 큰 소식 1건: Oracle’s Default Swaps Are “Over 400 Basis Points at a Recor",
+  "flowing": "no",
+  "flow_note": "50종목 중 50일선 위 9개(1주 전 17개)예요. 반도체 ETF는 석 달 -27.3%로 꼴찌이고 반도체 그룹은 124위/130이에요. 추천 140종목엔 데이터센터 종목이 거의 없어요. 한국 전력기기·모덱서스만 올라요.",
+  "num": {
+   "n": 50,
+   "r1m": -4.7,
+   "r3m": -24.6,
+   "a50": 9,
+   "a200": 7,
+   "a50h": [
+    4,
+    17,
+    9
+   ],
+   "acc": 158,
+   "dis": 218,
+   "pw": 1,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "주문은 그대로인데 빌려서 짓는 곳의 빚값이 뛰었어요",
+    "for": [
+     "오라클 5년 부도보험료가 12/04 384.87bp로 사상 최고예요(Markit·로이터, roic.ai 2026-12-04)",
+     "연준이 12/09 금리를 4~4.25%로 올렸고 2027년 말 전망 가운데 값은 4.6%예요(globicus 2026-12-09)",
+     "엔비디아 분기 보고서가 신생 클라우드의 돈 마련과 땅·전력 확보가 늦어질 수 있다고 경고했어요(트레이딩뷰 2026-12-10)"
+    ],
+    "against": [
+     "코어위브가 95억 달러를 모았고, 대출 금리는 약 6.9%로 안내보다 낮았어요(JP모건, 2026-12-08)",
+     "브로드컴 AI 매출 223억 달러로 안내 217억을 넘어 주문 자체는 탄탄해요(2026-12-09)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "2028년 큰손 투자 성장이 꺾일 거라는 걱정이 앞당겨졌어요",
+    "for": [
+     "블룸버그 인텔리전스: 투자 성장 2027년 약 40% → 2028년 한 자릿수 전망(토큰포스트, 날짜 확인 못 함)"
+    ],
+    "against": [
+     "마이크로소프트 올해 투자 약 1,700억 달러로 큰손은 아직 돈을 써요(지도 공부 내용)",
+     "브로드컴이 2027년 AI 매출 전망을 1,150억→1,250억 달러로 올렸어요(2026-12-09)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "미국 중간선거 뒤 데이터센터 인허가 규제 걱정",
+    "for": [
+     "선거 뒤 규제 걱정으로 효성중공업 -23%·LS일렉트릭 -22.7%·HD현대일렉 -16.4%(이투데이, 날짜 섞임)"
+    ],
+    "against": [
+     "한국 전력기기는 한 달 +24~32%로 오히려 돌아섰어요(지도 숫자)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "AI 칩 주문은 줄지 않았어요. 막힌 건 빌리는 돈이에요. 오라클 부도보험료가 12/04 사상 최고(384.87bp)였고, 연준은 12/09 금리를 올렸어요. 엔비디아도 보고서에서 신생 클라우드 돈줄을 경고했어요. 서로 다른 세 근거가 같은 쪽을 가리켜요. 다만 400bp를 넘었다는 말은 확인 못 했어요.",
+  "why": "AI 칩 주문은 늘어요(브로드컴 4분기 AI 매출 223억 달러 +245%, 2027년 전망 1,250억 달러). 그런데 빌려서 짓는 곳은 빚값이 뛰었어요. 오라클 부도보험료가 12/04 384.87bp로 사상 최고였고, 연준은 12/09 금리를 4~4.25%로 올렸어요. 엔비디아도 신생 클라우드 돈줄 경고를 냈어요.",
+  "wrong": "오라클 부도보험료와 코어위브 채권 수익률이 내려가는데도 칩 주식이 계속 빠지면, 문제는 돈줄이 아니라 수요예요. 1월에 큰손이 투자를 줄여도 이 이유는 틀린 거예요.",
+  "next": "12/14 오라클 실적(수주잔고 6,640억 달러, 투자 900~950억 달러 유지?), 부도보험료 400bp 위아래, 1월 말 MS·메타 2027년 투자 안내, 엔스케일 1분기 자금",
+  "chain": [
+   {
+    "n": "자본",
+    "sub": "현금 큰손",
+    "note": "빌려서 짓는 오라클·신생 클라우드는 빚값에 막혀요. 자기 현금으로 짓는 큰손은 계속 지을 수 있어요. 지금 병목은 칩이 아니라 돈이에요.",
+    "cos": [
+     "아마존 AMZN",
+     "마이크로소프트 MSFT"
+    ],
+    "why": [
+     {
+      "nm": "아마존 AMZN",
+      "why": "자기 현금으로 지어요. 지도 50종목 중 드물게 200일선 위, 석 달 -2.7%"
+     },
+     {
+      "nm": "마이크로소프트 MSFT",
+      "why": "올해 투자 약 1,700억 달러(한 매체만 확인). 오픈AI 정체로 한 달 -17%"
+     }
+    ]
+   },
+   {
+    "n": "맞춤형 칩",
+    "sub": "주문 탄탄",
+    "note": "큰손 주문은 아직 늘어 브로드컴이 돈을 벌어요. 다만 고객 칩 임대에 약 500억 달러 보증을 서서 돈줄 위험도 같이 져요.",
+    "cos": [
+     "브로드컴 AVGO"
+    ],
+    "why": [
+     {
+      "nm": "브로드컴 AVGO",
+      "why": "4분기 AI 매출 223억 달러 +245%, 다음 분기 260억 달러 안내. 한 달 -2.8%로 버팀"
+     }
+    ]
+   },
+   {
+    "n": "전력",
+    "sub": "수출 증가",
+    "note": "빌린 돈과 거리가 먼 변압기·전력기기는 수주가 이어져 돌아섰어요. 11월 전기기기 수출 +53%(지도 공부 내용)예요.",
+    "cos": [
+     "HD현대일렉트릭",
+     "효성중공업",
+     "LS ELECTRIC"
+    ],
+    "why": [
+     {
+      "nm": "HD현대일렉트릭",
+      "why": "한 달 +31.6%, 50일선 위. 12/09 -6.62% 뒤 12/10 +3.94%"
+     },
+     {
+      "nm": "효성중공업",
+      "why": "한 달 +23.8%, 50일선 위. 올해 수주 목표 8.4조→12조 원(보도)"
+     },
+     {
+      "nm": "LS ELECTRIC",
+      "why": "한 달 +25.9%, 50일선 위. 수주 목표 4조→6~6.5조 원(보도)"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "브로드컴 4분기 AI 매출 223억 달러 +245%, 2027년 전망 1,250억 달러: 맞음(1,150억에서 올림)",
+   "연준 12/09 금리 4~4.25%, 2027년 추가 인상 신호: 맞음(12대0, 2027년 말 가운데 값 4.6%)",
+   "엔비디아 보고서의 신생 클라우드 돈줄 경고: 맞음(땅·전력 확보 어려움도 적었어요)",
+   "오라클 부도보험료 400bp 넘어 사상 최고: 숫자가 다름. 확인된 최고는 12/04 384.87bp, 400bp는 방송 발언·X 글뿐",
+   "한국 전력기기만 돌아섬: 맞음. 다만 HD현대일렉 12/09 -6.62%, 12/10 +3.94%로 출렁임이 커요"
+  ],
+  "src": [
+   {
+    "t": "Oracle's Credit Default Swaps Hit Record High as Bondholder Lawsuit and AI Spending Weigh",
+    "u": "https://www.roic.ai/news/oracles-credit-default-swaps-hit-record-high-as-bondholder-lawsuit-and-ai-spending-weigh-12-04-2026",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "CRWV, IREN, NBIS Dip As Nvidia Warns Neocloud Funding Risks",
+    "u": "https://www.tradingview.com/news/stocktwits:3130fc386094b:0-crwv-iren-nbis-dip-as-nvidia-warns-neocloud-funding-risks-says-adverse-market-conditions-could-further-constrain-financing/",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "Broadcom AI Chip Revenue Jumps 245% to $22.3 Billion",
+    "u": "https://www.implicator.ai/broadcom-reports-q4-revenue-up-97-yoy-35-4b-vs-34-9b-est-ai/",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "The Fed Hikes to 4.00%–4.25% and Signals Two More Hikes in 2027",
+    "u": "https://globicus.com/fed-hikes-december-2026-dot-plot/",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Can CoreWeave's $9.5B Financing Push Ease Its Funding Concerns?",
+    "u": "https://www.zacks.com/stock/news/3041536/can-coreweaves-95b-financing-push-ease-its-funding-concerns",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "CoreWeave bond yields are approaching 19%",
+    "u": "https://investinglive.com/stocks/coreweave-bond-yields-are-approaching-19-why-even-stock-investors-should-pay-attention/",
+    "d": "2026-11-25"
+   },
+   {
+    "t": "Hyperscaler Capex Growth Seen Slowing From 40% to High Single Digits",
+    "u": "https://www.tokenpost.com/news/technology/70631",
+    "d": ""
+   },
+   {
+    "t": "[특징주] 반도체 반등에 전력설비주도 강세…HD현대일렉트릭 3.94%↑",
+    "u": "https://www.etoday.co.kr/news/view/2659196",
+    "d": "2026-12-10"
+   }
+  ],
+  "px": {
+   "NVDA": 125.57,
+   "TSM": 324.26,
+   "AVGO": 322.66,
+   "MSFT": 441.6,
+   "AMZN": 249.89,
+   "GOOGL": 271.98,
+   "005930.KS": 186900.0,
+   "000660.KS": 1268000.0,
+   "VRT": 170.46,
+   "ETN": 319.93,
+   "267260.KS": 533000.0,
+   "010120.KS": 153500.0,
+   "CARR": 51.2,
+   "MOD": 253.0,
+   "MRVL": 145.17,
+   "COHR": 239.19,
+   "LITE": 552.6,
+   "FN": 325.8,
+   "MTSI": 217.4,
+   "009150.KS": 975000.0,
+   "AMKR": 29.98,
+   "222800.KQ": 106000.0,
+   "353200.KS": 90000.0,
+   "042700.KS": 170400.0,
+   "AMAT": 296.9,
+   "TER": 211.44,
+   "058470.KQ": 54100.0,
+   "095340.KQ": 114700.0,
+   "CRWV": 43.93,
+   "BE": 180.31,
+   "WMB": 71.18,
+   "KMI": 32.03,
+   "ET": 19.16,
+   "126340.KQ": 102600.0,
+   "089890.KQ": 29250.0,
+   "006400.KS": 473000.0,
+   "373220.KS": 340000.0,
+   "000500.KS": 265500.0,
+   "001440.KS": 21400.0,
+   "298040.KS": 2219000.0,
+   "062040.KS": 137800.0,
+   "GEV": 691.76,
+   "PWR": 598.57,
+   "LRCX": 177.87,
+   "KLAC": 136.25,
+   "ASML": 1247.01,
+   "240810.KQ": 70900.0,
+   "084370.KQ": 77200.0,
+   "281820.KS": 101300.0,
+   "FLNC": 5.04
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "자본",
+    "d": "2026-12-04",
+    "t": "오라클 빚 보험료가 사상 최고라 오픈AI용 데이터센터를 빚으로 짓기가 비싸져요",
+    "hit": "5년 부도보험료 384.87bp(하루 +21bp). 빚 약 1,250억 달러, 데이터센터 임대 약속 2,880억 달러. 채권자 소송도 걸림",
+    "who": [
+     {
+      "n": "roic.ai(Markit·로이터 인",
+      "d": "2026-12-04",
+      "u": "https://www.roic.ai/news/oracles-credit-default-swaps-hit-record-high-as-bondholder-lawsuit-and-ai-spending-weigh-12-04-2026"
+     }
+    ]
+   },
+   {
+    "b": "자본",
+    "d": "2026-11-25",
+    "t": "코어위브 무담보 채권 수익률이 18% 안팎까지 올라 새로 빌리기가 비싸요",
+    "hit": "한 채권 17.91%, 다른 채권은 약 18.6%에 해당하는 최저가. 9/30 빚 원금 475억 달러",
+    "who": [
+     {
+      "n": "investingLive",
+      "d": "2026-11-25",
+      "t": "코어위브 무담보 채권 수익률이 18% 안팎까지 올라 새로 빌리기가 비싸요",
+      "u": "https://investinglive.com/stocks/coreweave-bond-yields-are-approaching-19-why-even-stock-investors-should-pay-attention/"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "맞춤형 칩",
+    "d": "2026-12-09",
+    "t": "브로드컴은 두 고객의 칩 임대에 보증을 서요. 보증 규모는 약 500억 달러까지 커질 전망이에요. 칩 판매가 돈줄 위험과 묶여 있어요",
+    "s": "The Next Web",
+    "u": "https://thenextweb.com/news/broadcom-ai-chip-target-125bn-lease-guarantees-50bn"
+   },
+   {
+    "b": "자본",
+    "d": "2026-12-14",
+    "t": "오라클 실적 발표 예정일이에요. 수주잔고 6,640억 달러, 올해 투자 900~950억 달러 안내, 클라우드 성장 안내 65~71%예요. 빚값 걱정의 첫 시험대예요",
+    "s": "ValueAdd VC",
+    "u": "https://valueaddvc.com/blog/oracle-earnings-december-14-2026-q2-fy27-preview-rpo-openai"
+   },
+   {
+    "b": "전력",
+    "d": "2026-12-10",
+    "t": "브로드컴이 안내를 넘자 HD현대일렉트릭이 전날 -6.62%에서 +3.94%로 반등했어요. 칩 주문 소식이 변압기 쪽에 먼저 반영돼요",
+    "s": "이투데이",
+    "u": "https://www.etoday.co.kr/news/view/2659196"
    }
   ],
   "applied": true

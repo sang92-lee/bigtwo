@@ -1,7 +1,7 @@
 {
- "t": "2026-12-12T00:27:31+09:00",
+ "t": "2026-12-12T02:27:32+09:00",
  "n": 400,
- "new": 8,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -116,64 +116,6 @@
   "REGN": "Regeneron"
  },
  "items": [
-  {
-   "d": "2026-12-06 09:35",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "두산밥캣·CJ제일제당 사례로 배우는 국경 넘은 M&A성공 전략 - 한겨레",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1XZDl6WENIdlJVVmYtdnVuaTlGcXBldG55aVZxSi1MVkJYX3pNQXoyZFNVVzl6d0ZmbTV3bVhmYURzR2FjU1JFV2F1ZXR0azVhN0ZEWlk5dG9TRVlfZ2RFUEwzcUNibHY3MFRLV1pfU2lPZw?oc=5",
-   "src": "한겨레",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-06 09:40",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[힘내라 K산업]⑤ 석 달 새 누적 수주액 약 5배…LG전자, AI 데이터센터 '냉각 강자'로 - 아시아타임즈",
-   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0yQTltUkFhaXNmLTljMF9WM25Fck1vZ2ZReEVONTRGYzJjTTh4bUlmRTRyNEttaGxVOEUyVHZKaXZNNHE0N3FiWUN0WlhQb3FFVnpOekUtRkpPUHYtaWc?oc=5",
-   "src": "아시아타임즈",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-06 10:14",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "",
-   "t": "GS건설, 여의도 삼익아파트 재건축 시공권 수주…5300억 규모 - 뉴스1",
-   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zM05TWmRtNjhXOVlXb09RTnJVZm80MUhmNllKTFNndHhqR3VaU3htZkFfb1ZfMnFuQ3l2ai10ZXVRY0pXTmViU2ktSXMwc3lMOWhzM3g2TnZQdVk?oc=5",
-   "src": "뉴스1",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 12
-  },
-  {
-   "d": "2026-12-06 10:25",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Does Elon Musk Have the Votes for a Tesla-SpaceX Merger?",
-   "u": "https://www.fool.com/investing/2026/12/05/does-elon-musk-have-the-votes-for-a-tesla-spacex-merger/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 8
-  },
   {
    "d": "2026-12-06 10:30",
    "s": "TSLA",
@@ -502,7 +444,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 272
+   "more": 282
   },
   {
    "d": "2026-12-07 08:19",
@@ -588,7 +530,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 94
+   "more": 95
   },
   {
    "d": "2026-12-07 08:45",
@@ -1086,7 +1028,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-07 17:07",
@@ -1260,7 +1202,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 59
   },
   {
    "d": "2026-12-07 23:44",
@@ -1374,7 +1316,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 59
+   "more": 61
   },
   {
    "d": "2026-12-08 02:03",
@@ -1871,7 +1813,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-08 11:55",
@@ -1886,7 +1828,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-08 12:00",
@@ -2041,7 +1983,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-08 16:08",
@@ -2085,7 +2027,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 568
+   "more": 589
   },
   {
    "d": "2026-12-08 16:42",
@@ -2100,7 +2042,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 43
+   "more": 44
   },
   {
    "d": "2026-12-08 16:43",
@@ -2269,7 +2211,8 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-09 00:04",
@@ -2397,7 +2340,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 14
   },
   {
    "d": "2026-12-09 03:40",
@@ -2482,7 +2425,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-09 06:10",
@@ -2553,7 +2496,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 730
+   "more": 755
   },
   {
    "d": "2026-12-09 07:58",
@@ -2626,7 +2569,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-09 08:52",
@@ -2655,7 +2598,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-09 09:22",
@@ -2670,7 +2613,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 402
+   "more": 413
   },
   {
    "d": "2026-12-09 09:23",
@@ -2700,7 +2643,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 575
+   "more": 588
   },
   {
    "d": "2026-12-09 09:32",
@@ -2715,7 +2658,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-09 09:37",
@@ -2730,7 +2673,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 60
+   "more": 61
   },
   {
    "d": "2026-12-09 09:41",
@@ -2745,7 +2688,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 47
+   "more": 49
   },
   {
    "d": "2026-12-09 09:42",
@@ -2844,7 +2787,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-09 11:00",
@@ -3013,7 +2956,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 49
+   "more": 50
   },
   {
    "d": "2026-12-09 13:56",
@@ -3070,7 +3013,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-09 14:26",
@@ -3141,7 +3084,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-09 15:59",
@@ -3170,7 +3113,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-09 16:27",
@@ -3185,7 +3128,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-09 16:45",
@@ -3284,7 +3227,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 30
   },
   {
    "d": "2026-12-09 19:41",
@@ -3369,7 +3312,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-09 20:36",
@@ -3526,7 +3469,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-10 00:51",
@@ -3597,7 +3540,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 28
   },
   {
    "d": "2026-12-10 01:20",
@@ -3823,7 +3766,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-10 06:32",
@@ -3908,7 +3851,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-10 07:26",
@@ -3979,7 +3922,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-10 08:00",
@@ -4064,7 +4007,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-10 08:46",
@@ -4079,7 +4022,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 78
+   "more": 83
   },
   {
    "d": "2026-12-10 09:14",
@@ -4094,7 +4037,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-10 09:28",
@@ -4165,7 +4108,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 85
+   "more": 90
   },
   {
    "d": "2026-12-10 11:01",
@@ -4180,7 +4123,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 32
   },
   {
    "d": "2026-12-10 11:17",
@@ -4447,7 +4390,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-10 17:31",
@@ -5024,7 +4967,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-11 08:53",
@@ -5039,7 +4982,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 09:00",
@@ -5054,7 +4997,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-11 09:00",
@@ -5181,7 +5124,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 10:40",
@@ -5252,7 +5195,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-11 11:06",
@@ -5267,7 +5210,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-11 11:17",
@@ -5422,7 +5365,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-11 14:03",
@@ -5437,7 +5380,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-11 14:11",
@@ -5536,7 +5479,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 17
   },
   {
    "d": "2026-12-11 15:38",
@@ -5721,6 +5664,20 @@
    "big": false
   },
   {
+   "d": "2026-12-11 21:55",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "UBS Names ‘3 Top Memory Stocks’ to Buy — and Leaves SanDisk (SNDK) Off the List. Here’s Why",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/ubs-names-3-top-memory-125514612.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-11 22:20",
    "s": "MRVL",
    "nm": "마벨 MRVL",
@@ -5802,6 +5759,48 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-12 00:35",
+   "s": "CRWV",
+   "nm": "코어위브 CRWV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Oracle’s Default Swaps Are “Over 400 Basis Points at a Record High.” CoreWeave Is Flashing the Same Warning",
+   "u": "https://www.tikr.com/blog/oracles-default-swaps-are-over-400-basis-points-at-a-record-high-coreweave-is-flashing-the-same-warning?ref=yahoofinance&tlnk=yf-261211-7pcfr9mq&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-12 01:04",
+   "s": "LYB",
+   "nm": "라이온델바젤 LYB",
+   "f": "war",
+   "fk": "에너지·해운",
+   "b": "화학",
+   "t": "Global Ziegler Natta Catalysts Market Trends and Growth Outlook, 2026-2036 Featuring Analysis of W. R. Grace & Co., LyondellBasell Industries, Clariant, Toho Ti",
+   "u": "https://finance.yahoo.com/markets/articles/global-ziegler-natta-catalysts-market-160400341.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-12 02:02",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "A 65-Year-Old Who Bought 1,000 Micron Shares at $264 Just Watched It Shrug Off a Qualcomm Warning and Climb 7%. Here’s How Much His Gain Has Grown",
+   "u": "https://247wallst.com/investing/2026/12/11/a-65-year-old-who-bought-1000-micron-shares-at-264-just-watched-it-shrug-off-a-qualcomm-warning-and-climb-7-heres-how-much-his-gain-has-grown/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
