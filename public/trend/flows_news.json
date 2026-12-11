@@ -1,7 +1,7 @@
 {
- "t": "2026-12-11T18:27:24+09:00",
+ "t": "2026-12-11T20:27:26+09:00",
  "n": 400,
- "new": 4,
+ "new": 7,
  "fails": 1,
  "en": {
   "NVDA": "NVIDIA",
@@ -117,104 +117,6 @@
  },
  "items": [
   {
-   "d": "2026-12-05 10:16",
-   "s": "298040.KS",
-   "nm": "효성중공업",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "트럼프, 빅테크에 전력망 청구서 252조 원 넘겼다…가온전선·효성중공업 수주 판도 변화 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMXQ0VGNCNXVHZC1CU2pyaVlzaGhxd3pfU0JHTU5RM2pCYlNWbFBGVkw2N080TkV3ekZWOUJJempROExfQVAxREVnVlV6MEhIT2cwZldUZk1FTWYzdjRPSFRXZFhyOV8wNDN5ZlhzZlRlZ0RTdGEyQlpyYUpFSmZUallR?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-05 10:16",
-   "s": "000500.KS",
-   "nm": "가온전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "트럼프, 빅테크에 전력망 청구서 252조 원 넘겼다…가온전선·효성중공업 수주 판도 변화 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMXQ0VGNCNXVHZC1CU2pyaVlzaGhxd3pfU0JHTU5RM2pCYlNWbFBGVkw2N080TkV3ekZWOUJJempROExfQVAxREVnVlV6MEhIT2cwZldUZk1FTWYzdjRPSFRXZFhyOV8wNDN5ZlhzZlRlZ0RTdGEyQlpyYUpFSmZUallR?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-05 11:47",
-   "s": "009540.KS",
-   "nm": "HD한국조선해양",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "HD한국조선해양, 암모니아선 또 수주…연간 목표 91% 달성 - 뉴스통",
-   "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQdHR5TVdSV1VGb0hENVdpSjAxbHZxSmxtb1NJWnFhT1F2VExNZXk2NnVEajROaXFkZGZZZHE4UHlRM2E2ZEtTMW5QczY1M0YzZGNWTDVLVUMtRGxpTlpNUGlPVHpIdXpiTENYdGMwQ0tZd2oyeDg3dXlrZlVVRG5zcjBIb2ZBaFBsM3F4NWdHYjFqV2gtM0lpaDdKV0R6bzBibkI2X2NLZkJFZFN5NXRUbXhiNmtIYldFS2cwQU1jRjNIQQ?oc=5",
-   "src": "뉴스통",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 14:00",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "현대모비스 램프 분할…대금 시차·수장 교체기 변수는 - 뉴스웍스",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9QNGEzek9VVDFSYjhhTHRySlVEcHk2NXRFTkU2aWsxanZ1U3dpTC1aYUxNb0RTWGRlQjZJSmszZXBGUWl1eVhnSmtha3RrQjRNZm1LYnRGbGdMQUJvb2VQWC0wVENLQ3dJalg1QThCc9IBc0FVX3lxTE9nTDFQeHU2LVA3aGhHdlN6Ui05enBINGJ0emxUZlgwd240QzdwRElGSDRsWFZzVTZZRTRzQk5pRWpOTG41QlVuWS1mWHNXYWN0ckRZcXlyNWJWMzA0S2lmeFVWNU4ycFRDb2dCUWJsMGl1eE0?oc=5",
-   "src": "뉴스웍스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 15:00",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "",
-   "t": "HD현대, 릴레이 가스운반선 수주 - 비즈워치",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAzYThiLXppcEFRTUZrSks1VGpmdDdsWlY0Q2JhZlduX1Q2NXE2QzE3aHVGeWEzcHRkU1NobXdOS2ExWjkyQXVtYmVRVnRtMFJvcjVjaGNDTU9iYTg4dll3S3Z0T012YTJVS3JBTA?oc=5",
-   "src": "비즈워치",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 20:05",
-   "s": "GOOGL",
-   "nm": "알파벳 GOOGL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Waymo Shareholders May Get to Sell at a $140 Billion Valuation. Here’s What That Means for Alphabet",
-   "u": "https://www.tikr.com/blog/waymo-shareholders-may-get-to-sell-at-a-140-billion-valuation-heres-what-that-means-for-alphabet?ref=yahoofinance&tlnk=yf-261205-r3v26mwx&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-05 20:54",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "대한항공, 기내식 재인수…돌아온 7100억 차입 부담 - 토요경제",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA1TlpDQ09zT0llUmk3VlY1RUFoeFJQdk9IUGsxY2VYVHBHNHVaM1ltVnhqSU9GdVpVVzlzcENNVHlhREJoNGtPZ1RKSXdoQUhvRndPSURhU29idGY5dDZEN9IBb0FVX3lxTE5seWRVa1lqTExVdzFORGVybXl0Y1RDVktGUElpUzVDbHZTODZvNkc2eFZ3NVB6WnRzMUo1UFV1SmoxY2lsVW9DUkhZRk04M2tRb3VoOW1WZWo2TnZlU1Z4NE5yN09uWlJpc3J6RmthMA?oc=5",
-   "src": "토요경제",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-05 22:20",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -270,7 +172,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-06 07:00",
@@ -742,7 +644,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 245
+   "more": 255
   },
   {
    "d": "2026-12-07 08:19",
@@ -828,7 +730,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 91
+   "more": 92
   },
   {
    "d": "2026-12-07 08:45",
@@ -1326,7 +1228,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-07 17:07",
@@ -1500,7 +1402,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 52
+   "more": 54
   },
   {
    "d": "2026-12-07 23:44",
@@ -1614,7 +1516,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 55
   },
   {
    "d": "2026-12-08 02:03",
@@ -2111,7 +2013,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-08 11:55",
@@ -2126,7 +2028,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-08 12:00",
@@ -2281,7 +2183,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-08 16:08",
@@ -2325,7 +2227,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 505
+   "more": 526
   },
   {
    "d": "2026-12-08 16:42",
@@ -2340,7 +2242,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-08 16:43",
@@ -2425,7 +2327,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-08 19:02",
@@ -2637,7 +2539,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 6
   },
   {
    "d": "2026-12-09 03:40",
@@ -2722,7 +2624,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-09 06:10",
@@ -2793,7 +2695,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 654
+   "more": 678
   },
   {
    "d": "2026-12-09 07:58",
@@ -2866,7 +2768,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 08:52",
@@ -2895,7 +2797,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-09 09:22",
@@ -2910,7 +2812,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 367
+   "more": 379
   },
   {
    "d": "2026-12-09 09:23",
@@ -2940,7 +2842,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 540
+   "more": 552
   },
   {
    "d": "2026-12-09 09:32",
@@ -2955,7 +2857,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-09 09:37",
@@ -2970,7 +2872,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 57
   },
   {
    "d": "2026-12-09 09:41",
@@ -2985,7 +2887,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 43
   },
   {
    "d": "2026-12-09 09:42",
@@ -3084,7 +2986,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-09 11:00",
@@ -3253,7 +3155,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-09 13:56",
@@ -3310,7 +3212,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-09 14:26",
@@ -3381,7 +3283,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-09 15:59",
@@ -3410,7 +3312,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-09 16:27",
@@ -3425,7 +3327,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-09 16:45",
@@ -3524,7 +3426,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 24
   },
   {
    "d": "2026-12-09 19:41",
@@ -3609,7 +3511,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-09 20:36",
@@ -3766,7 +3668,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-10 00:51",
@@ -3837,7 +3739,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-10 01:20",
@@ -3866,7 +3768,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 29
   },
   {
    "d": "2026-12-10 02:06",
@@ -4063,7 +3965,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-10 06:32",
@@ -4148,7 +4050,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-10 07:26",
@@ -4304,7 +4206,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-10 08:46",
@@ -4319,7 +4221,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 63
+   "more": 68
   },
   {
    "d": "2026-12-10 09:14",
@@ -4334,7 +4236,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-10 09:28",
@@ -4365,6 +4267,20 @@
    "big": true
   },
   {
+   "d": "2026-12-10 10:21",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "\"탄소 줄여 글로벌 투자·수주 경쟁력 높인다\" DL이앤씨, CDP기후변화평가 'A' - https://www.catchnews.kr/",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5iSFlBa3N1Y2dIQjl3M0t6SjVINzYwTmN2S2hBWUxzMWdmdjBidWRTdFFmWXBabjV1VFYtb3haNmNQZWxxeWJEZFVycktTYjM0bUtkWE9tZmdXVEVTc3g2UFJveFc4MGFSSFNJ?oc=5",
+   "src": "https://www.catchnews.kr/",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-10 10:27",
    "s": "000150.KS",
    "nm": "두산",
@@ -4391,7 +4307,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 70
+   "more": 75
   },
   {
    "d": "2026-12-10 11:01",
@@ -4406,7 +4322,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 26
   },
   {
    "d": "2026-12-10 11:17",
@@ -4673,7 +4589,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-10 17:31",
@@ -5249,7 +5165,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-11 08:53",
@@ -5278,7 +5194,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-11 09:00",
@@ -5461,7 +5377,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 11:06",
@@ -5476,7 +5392,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 11:17",
@@ -5505,6 +5421,20 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-11 11:34",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스, 램프사업 매각 이후 전동화·로봇 중심 성장 본격화 전망 - 한화투자증권 - 비즈트리뷴",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1KWENrUFpNakluVDJHWVhLZmdtUlM0RmNiUW4xTzNVWDlRaXRsdzN0MGlCZkUwUkpEYnl6TnlGSHd6c1N0ZXdFZ3prUm1IMFliSmFHbXNNQ1dVYzlsTVN6MFFQX3BCUHNTcUotcUtkTQ?oc=5",
+   "src": "비즈트리뷴",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-11 11:44",
@@ -5632,7 +5562,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 14:11",
@@ -5644,6 +5574,20 @@
    "t": "로보티즈 주가 1만1000원 상승…수주잔고 100만개 돌파, 생산능력이 관건 - CBC뉴스",
    "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBrU2hSV3ljS1ZFSXNBMXpLR2VIN1BKQTY0R3BYdi0wVFZQOUp2VDlvbjZPMEtqUDQwbXdMbU1YZ2laT3ozM3VVLWgyZEY5OGhZUTFVNFZkVnZPNkJKN3J0Rzh0Vkd3X3px?oc=5",
    "src": "CBC뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 14:30",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "[건설 Pick] 대우건설·현대건설·DL이앤씨, AI 데이터센터·잠실 수주 공략·조직문화 쇄신 - 라이센스뉴스",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1LaXZCX01ySDczWU9jcVAtbDJ6TVRXYTZHaDR3OHZqOFRUMWpXVU55cVBTdFIzTXI5WmdnSnFIRkpuX2F1bkl5QXU5WmFWbTA0UlpWNGRrVE10cmtvNEdPSm92d1R3Y2RFWDY4?oc=5",
+   "src": "라이센스뉴스",
    "ma": false,
    "warn": false,
    "big": false
@@ -5717,7 +5661,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 8
+  },
+  {
+   "d": "2026-12-11 15:41",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "DL이앤씨, 부산 광안A구역 재개발 수주···도시정비사업으로 주택사업 기반 확대 - 폴리뉴스 Polinews",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE85ck9vSVV1OUJoSEJVTnVoS0NzTFZpek5jbUVYM0tYT3NOSVJzdkdFeDRFaWhaRElhSkhPSTNuQWZlaVV3NkF3dllJc0tXZUJNZUdXdi00c2QxRlJnbU5fZ1dYZERDMzh6SmF4SzV3?oc=5",
+   "src": "폴리뉴스 Polinews",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-11 15:55",
@@ -5774,7 +5732,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 16:43",
@@ -5791,6 +5749,20 @@
    "big": false
   },
   {
+   "d": "2026-12-11 17:00",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "[단독] 산은인베, DL그룹서 ‘알짜’ 필름업체 DL에프엔씨 인수 - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMXdwSC0ybnc0WVNXeWlCVWZScE54V3hUWmpjVWp0b3NKMHMxZmhKOWcyV1hvcFRZODY2R1V6ejltdWpicmdUckJZUjBPZHlGMzJ2MGdoV3JMdnFwcC12eVhWZVdOeWpibkxKeUtRUUpHbjdEUk5jOUJqUVFOY29SOWVUZ1ZsS1XSAZsBQVVfeXFMTzd1dVY0X0xFd2pmUVBUNmdFaEItcTJyQ2Z4U2E4RkJpdmZaZy1DdWhBZkJMVEl0RG10QXV4NzZvZGE4RnFoYVdSd1JleTFJYTNDYnBVSWRHdGtoVUlNWkFMem9xaUlHWDkyTlJLNlRncmtKMmJIb0YxMmpYdTRrdTZMMzdXbUVMNG1Wb2NOZ2FZQ3F5bWJzWVJCTkU?oc=5",
+   "src": "Chosunbiz",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-11 17:29",
    "s": "PANW",
    "nm": "팔로알토 PANW",
@@ -5799,6 +5771,34 @@
    "b": "위협 탐지",
    "t": "‘Never Seen A Threat Environment Like This Before’: Palo Alto CEO Warns As Cybersecurity Stocks Rally On Rising Attacks, AI Fears",
    "u": "https://stocktwits.com/news-articles/markets/equity/never-seen-a-threat-environment-like-this-before-palo-alto-ceo-warns-as-cybersecurity-stocks-rally-on-rising-attacks-ai-fears/cN582IzR9U6?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 18:03",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "카리플렉스 매각·여천NCC 2725억 출자...DL 김종현의 자본배분 셈법 - 인사이트",
+   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9JYmk1N0FWWVlmNkdJblhhX0gxRF9ZU1U1blk1dmk5bjE4R3BDenJLRmFsaUpPcmZCRXZJaUFQaW9WTzhlZDFXZXdxNXlQZw?oc=5",
+   "src": "인사이트",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 19:15",
+   "s": "BRK-B",
+   "nm": "버크셔 BRK-B",
+   "f": "fin",
+   "fk": "금융",
+   "b": "",
+   "t": "Berkshire Hathaway's insurance chief warns private equity's attempt to copy Warren Buffett 'could end in tears'",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/berkshire-hathaways-insurance-chief-warns-101500410.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": true,
