@@ -9,6 +9,8 @@ on:
     # 매일 한국 아침 7:17 (평일 스캔 6:37 뒤, 정각 피함). 주말에도 돈다(블로그·텔레그램은 주말에도 씀)
     - cron: "17 22 * * *"
     # GitHub 예약은 가끔 늦거나 빠짐(12/04 아침 7:17이 안 돎) → 8:47·10:47에 한 번 더. 오늘 이미 돌았으면 바로 끝냄
+    # '오늘'은 한국 아침 7시부터 다음 날 7시까지 (2026-12-11: 10:47 예약이 14시간 늦게 새벽 1:00에 돌았는데, 달력 날짜로 세서
+    # 그게 '오늘 몫'이 되고 아침 7:17 깨우기가 건너뜀 → 밤사이 글을 못 읽음). 7시 전에 늦게 온 예약은 어제 몫으로 보고 끝냄
     - cron: "47 23 * * *"
     - cron: "47 1 * * *"
   # 맥에서 깨우기(해기 2026-12-04 "맥에서 깨워서"): GitHub 예약이 자주 빠져서, 맥의 launchd가 scan/kick.sh로
@@ -18,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       auto:
-        description: "1이면 오늘 이미 돌았을 때 건너뜀"
+        description: "1이면 오늘(아침 7시부터) 이미 돌았을 때 건너뜀"
         required: false
         default: ""
 permissions:
@@ -44,7 +46,7 @@ jobs:
       - name: 오늘 이미 돌았나 (예약·맥 깨우기로 불렸을 때만)
         id: g
         run: |
-          if { [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.auto }}" = "1" ]; } && python -c "import json,datetime;r=json.load(open('public/trend/flows_make_run.json'));k=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat();raise SystemExit(0 if str(r.get('t',''))[:10]==k else 1)"; then echo "오늘 이미 돌았어요 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          if { [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.auto }}" = "1" ]; } && python -c "import json,datetime as D;K=D.timezone(D.timedelta(hours=9));day=lambda x:(x.astimezone(K)-D.timedelta(hours=7)).date();r=json.load(open('public/trend/flows_make_run.json'));raise SystemExit(0 if day(D.datetime.fromisoformat(str(r.get('t'))))==day(D.datetime.now(K)) else 1)"; then echo "오늘 이미 돌았어요 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - name: 물길 만들기 · 새 회사 숫자 · 물 높이
         if: steps.g.outputs.skip != '1'
         env:
