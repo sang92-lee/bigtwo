@@ -1,8 +1,8 @@
 {
- "t": "2026-12-11T04:27:40+09:00",
+ "t": "2026-12-11T09:30:22+09:00",
  "n": 400,
- "new": 2,
- "fails": 0,
+ "new": 18,
+ "fails": 3,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -116,261 +116,6 @@
   "REGN": "Regeneron"
  },
  "items": [
-  {
-   "d": "2026-12-03 16:28",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "삼성SDI “60GWh에 60GWh 더”…ESS 수주 행진 이어간다 - ER 이코노믹리뷰",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1na2pSRGc5Y3pWQUVkT2JYUGpoaDE5TmpsSjZiVG5fVWlUSE5xRUROaVBOQmMtYnBPUEt5dHk5NmRsRXlSb216MnF1NWxVYWZGZXpBSkVoVnZ4dTRpdUtvTWo5NVhrSHUtVzVLeg?oc=5",
-   "src": "ER 이코노믹리뷰",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 17:00",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자·애플 D램 장기공급계약 초읽기 - 매일경제",
-   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4tR0RwaHE3b2plYVMySVVZQVNBa19hY21za0VKV0U1bEE1cUF0SnhrdTItdm1MZW9keFV1XzNDbVc3R1IzQXpzV3pfVmZjV0FXX01FZGJn?oc=5",
-   "src": "매일경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 17:00",
-   "s": "240810.KQ",
-   "nm": "원익IPS",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "원익IPS, 내년도 장비 공급 계약 마무리 수순…호실적 기대 - 전자신문",
-   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1HU29fa3JSRVlOQ3RwVnp2WUdoQmpwZ1Zxd0VvZ292aUZKNnNQdTJZZFEydkZLbXBCellrUUpvTU5hb2RkLXhuVjdLSnhwUQ?oc=5",
-   "src": "전자신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-03 19:12",
-   "s": "UNP",
-   "nm": "유니언퍼시픽 UNP",
-   "f": "trans",
-   "fk": "운송",
-   "b": "",
-   "t": "Union Pacific Volumes Jump 10% as Merger Finances Strengthen",
-   "u": "https://www.marketbeat.com/instant-alerts/event-union-pacific-volumes-jump-10-as-merger-finances-strengthen-2026-12-03/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
-  {
-   "d": "2026-12-03 22:26",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "‘다우키움·CJ컨소 인수’ 중앙일보 첫 대표로 이석준 CJ미래경영연구원장 내정 - 동아일보",
-   "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBnd09xSVQzQ284V0lXcS1OMXB4VXVuM3J0SXp1NTNxT2tMRy1mOEplVU5lUVRfT01vLThZMDgxcFVIYXlYeWlpU01HcFNGQ3NFc1NjM3lHZFpWS2VRUlZMRXpQMVFQc0VlVVRrVm5NcHFjSTFKWEHSAWZBVV95cUxQYnRLZ2N2VjlxZHcwRXBiQndpMi1WT2xmNTJ5WlhfYS1XVGpsY0kyc3JDTDFaUkRvREdicUFjZlZRM2FYUWVEc1REYkpvSjBpWEJlQ1VZblN5OERhQkZpcVh5TTdIUXc?oc=5",
-   "src": "동아일보",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
-  {
-   "d": "2026-12-04 00:48",
-   "s": "ZS",
-   "nm": "지스케일러 ZS",
-   "f": "sec",
-   "fk": "보안",
-   "b": "",
-   "t": "Zscaler's Acquisition-Led Rally: Why Exiting the Stock Makes Sense Now",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/zscalers-acquisition-led-rally-why-154800400.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 01:16",
-   "s": "MRK",
-   "nm": "머크 MRK",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "Moderna Prepares Cancer Therapy Filing With Merck as Vaccine Growth Outlook Rises",
-   "u": "https://www.marketbeat.com/instant-alerts/event-moderna-prepares-cancer-therapy-filing-with-merck-as-vaccine-growth-outlook-rises-2026-12-03/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 01:26",
-   "s": "OKTA",
-   "nm": "옥타 OKTA",
-   "f": "sec",
-   "fk": "보안",
-   "b": "신원·권한",
-   "t": "Okta Soars 15% as Big Tech Urges Post-Quantum Switch: Cloudflare CEO Warns “Do Not Ignore This”",
-   "u": "https://www.tikr.com/blog/okta-soars-15-as-big-tech-urges-post-quantum-switch-cloudflare-ceo-warns-do-not-ignore-this?ref=yahoofinance&tlnk=yf-261203-4v5wqg3f&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 03:04",
-   "s": "LRCX",
-   "nm": "램리서치 LRCX",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "Lam Research Soars 6% on Bullish Goldman Outlook: Analyst Calls Chip Equipment “the Key Segment”",
-   "u": "https://www.tikr.com/blog/lam-research-soars-6-on-bullish-goldman-outlook-analyst-calls-chip-equipment-the-key-segment?ref=yahoofinance&tlnk=yf-261203-pjgv9834&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 03:25",
-   "s": "GEV",
-   "nm": "GE버노바 GEV",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "GE Vernova Rises 4% as CEO Lifts Q4 Orders Outlook, Sees $250 Billion Backlog in 2027",
-   "u": "https://www.tikr.com/blog/ge-vernova-rises-4-as-ceo-lifts-q4-orders-outlook-sees-250-billion-backlog-in-2027?ref=yahoofinance&tlnk=yf-261203-j5ccjj88&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 1
-  },
-  {
-   "d": "2026-12-04 06:10",
-   "s": "MRK",
-   "nm": "머크 MRK",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "Merck (MRK) Completes $11.3 Billion Acquisition Of Bio Techne",
-   "u": "https://finance.yahoo.com/healthcare/articles/merck-mrk-completes-11-3-211002513.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-04 06:10",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성E&A, 신규수주 17조·수주잔고 27조 돌파 ‘사상 최대’...중동 잭팟·삼성전자 투자 쌍끌이 - 소비자가 만드는 신문",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1yWHJra1J6ODZtNThMU0RLT0QyaGpTb21uSkhadWFnMDZZYXllN1EtMU5tT0dQX3JkUUFySWNJUVktUHljWnNzd1BiMzRRSng0WlVwc0hiVGNyUlZUM0J0dkItcDRaNnh6UW5vRUNJUEZSbzQ?oc=5",
-   "src": "소비자가 만드는 신문",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-04 06:10",
-   "s": "005380.KS",
-   "nm": "현대차",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "",
-   "t": "[2026 현대차그룹 10대 뉴스] 현대차 부진 기아 약진 ...아틀라스 로봇 공개·현대건설 도시정비 수주 사상 최대 - 소비자가 만드는 신문",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9YUmlXTHhBTWtNMGxMTXZfb0IweGFjWExDbC1Dd1kzRjhXY1Mtd0FpS2c2UGNQQ2lBYVY1SThsRHhaLUFBM25HN1phR1FHOWFPaG5tOTE1bTFYLWFvQjZYM29yaDJvelZ2a3B4X1UwWkdZa3M?oc=5",
-   "src": "소비자가 만드는 신문",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-04 07:43",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "현대모비스, 램프사업 매각 추진…전장·로봇 사업 주목-삼성 - 이데일리",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOYkF5M1kybE5IRklOWE5LNE90cTNhekJOUjFJV3hlTzdZWTZKUnAwVy1iME5VRi1EYTgzVEJ2WlRRQkk3T3hzb0lvdlRCMjZidU00STRjS1gyTk5hWHgtdkxTNGNUbVJ4QjF3aXZqTTNoR05qdGFSWEZSVmdOb2dtWQ?oc=5",
-   "src": "이데일리",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 08:00",
-   "s": "FFIV",
-   "nm": "F5 FFIV",
-   "f": "sec",
-   "fk": "보안",
-   "b": "장비 교체",
-   "t": "F5 to Acquire AI Agent Security Leader Zenity",
-   "u": "https://finance.yahoo.com/technology/ai/articles/f5-acquire-ai-agent-security-230000952.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 08:00",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "구자균 뚝심에 수주잔고 7조원…LS일렉, 블룸에너지로 성장 탄력 - 지디넷코리아",
-   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5uMlhoZElZMkpUZnExV29SQ0dHRzdXTzBaT0FyaUpuREg2SHh2MHJPZXNnSlJNLXZZZ2lLZE1iQkFsaE8zT2Npa203Ulp0Vm1tV1Z2Y1hn?oc=5",
-   "src": "지디넷코리아",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-04 08:14",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "가온전선-LS일렉트릭, 美 AI 데이터센터 케이블 수주 확대...전국 수중사진 공모전 시상식 개최 - 여성소비자신문",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5LYWg5YjNRbkpzTldiUGVvTC0yckN6NWtvSTNrbEZ4UWVmczJCZVhaNWc5YllGRE5JLXAzOVBrRi1wclFlZTNESTRDd3ltQ2tmOUY3MTdZelJ3cjA5WE5JVFhBZnJjLU0?oc=5",
-   "src": "여성소비자신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 08:14",
-   "s": "000500.KS",
-   "nm": "가온전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "가온전선-LS일렉트릭, 美 AI 데이터센터 케이블 수주 확대...전국 수중사진 공모전 시상식 개최 - 여성소비자신문",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5LYWg5YjNRbkpzTldiUGVvTC0yckN6NWtvSTNrbEZ4UWVmczJCZVhaNWc5YllGRE5JLXAzOVBrRi1wclFlZTNESTRDd3ltQ2tmOUY3MTdZelJ3cjA5WE5JVFhBZnJjLU0?oc=5",
-   "src": "여성소비자신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-04 08:15",
    "s": "010120.KS",
@@ -1162,7 +907,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-06 07:00",
@@ -1589,7 +1334,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-07 07:58",
@@ -1634,7 +1379,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 195
+   "more": 205
   },
   {
    "d": "2026-12-07 08:19",
@@ -2392,7 +2137,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-07 23:44",
@@ -2506,7 +2251,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 43
+   "more": 45
   },
   {
    "d": "2026-12-08 02:03",
@@ -3217,7 +2962,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 395
+   "more": 417
   },
   {
    "d": "2026-12-08 16:42",
@@ -3232,7 +2977,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 24
   },
   {
    "d": "2026-12-08 16:43",
@@ -3317,7 +3062,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-08 19:02",
@@ -3599,7 +3344,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-09 06:10",
@@ -3670,7 +3415,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 523
+   "more": 550
   },
   {
    "d": "2026-12-09 07:58",
@@ -3787,7 +3532,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 307
+   "more": 319
   },
   {
    "d": "2026-12-09 09:23",
@@ -3817,7 +3562,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 482
+   "more": 494
   },
   {
    "d": "2026-12-09 09:32",
@@ -3832,7 +3577,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-09 09:37",
@@ -3847,7 +3592,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 42
   },
   {
    "d": "2026-12-09 09:41",
@@ -3862,7 +3607,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 33
   },
   {
    "d": "2026-12-09 09:42",
@@ -3961,7 +3706,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-09 11:00",
@@ -4201,7 +3946,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-09 14:26",
@@ -4301,7 +4046,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-09 16:27",
@@ -4316,7 +4061,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-09 16:45",
@@ -4501,7 +4246,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-09 21:49",
@@ -4713,7 +4458,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-10 01:20",
@@ -4742,7 +4487,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-10 02:06",
@@ -4996,7 +4741,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-10 07:26",
@@ -5067,7 +4812,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-10 08:00",
@@ -5151,7 +4896,8 @@
    "src": "www.numbers.co.kr",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-10 08:37",
@@ -5181,7 +4927,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 43
   },
   {
    "d": "2026-12-10 09:14",
@@ -5253,7 +4999,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 43
+   "more": 48
   },
   {
    "d": "2026-12-10 11:01",
@@ -5268,7 +5014,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-10 11:17",
@@ -5337,6 +5083,48 @@
    "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBOSVJvX0lSNXBXQlZGLTNfcDd1TEhWUTBRUnNYMkZBV0pXVmQzcTBaeS1NR3hkMVFHRGVISGZiMENKRkFzbV9LeEhBWm9Yc1JSZzcxWHEzYVU?oc=5",
    "src": "KNEWSLA",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 14:16",
+   "s": "001440.KS",
+   "nm": "대한전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "대한전선 2만1,200원 강보합…싱가포르 초고압 수주 - 잡포스트",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE0xZ2NlT0dMV3ZSTVJkUTM3RFlIRE16RHVheFVjdnRvYndEaDNnald0ZXhPcDFFX3BOajEwSFloVFk5TjVEOGhySi1CUjZON1BOUFo1cGNqWi1FWXZCbzVNVzBldjhWUUUwVkFJaEgzZzZVUdIBckFVX3lxTE0xZ2NlT0dMV3ZSTVJkUTM3RFlIRE16RHVheFVjdnRvYndEaDNnald0ZXhPcDFFX3BOajEwSFloVFk5TjVEOGhySi1CUjZON1BOUFo1cGNqWi1FWXZCbzVNVzBldjhWUUUwVkFJaEgzZzZVUQ?oc=5",
+   "src": "잡포스트",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 14:33",
+   "s": "062040.KS",
+   "nm": "산일전기",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "산일전기 13만7,650원…미국향 변압기 공급계약 공개 - 잡포스트",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1XOVFfcjN6LXIyNXZQWU54T1lOS0ZFNXdONVZhM2hVVkxSTEJWX0k4SHVFZUppaTJoVm82ckdBVllWT0twV2dKMVNKX0kwUjJjS05oWHpwYzlPbEl0VmQwUWZGc2N2dlY4RHJUSHpxa0xhd9IBckFVX3lxTE1XOVFfcjN6LXIyNXZQWU54T1lOS0ZFNXdONVZhM2hVVkxSTEJWX0k4SHVFZUppaTJoVm82ckdBVllWT0twV2dKMVNKX0kwUjJjS05oWHpwYzlPbEl0VmQwUWZGc2N2dlY4RHJUSHpxa0xhdw?oc=5",
+   "src": "잡포스트",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-10 14:37",
+   "s": "000500.KS",
+   "nm": "가온전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "가온전선 26만원 강보합…미국 데이터센터 케이블 추가 수주 - 잡포스트",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE42eUVZWVdNYm9RblhMeEotZE51WXl1d1hIbU5hb0hadDNqZi1pNHIxTlVOM2tNT003Ti1HT1lKRngwdlpnbGhPN1RaOFZUMjktQWZHXzdEMEQ5Yk85X1BncHYteXlZOG9WODlSNVRyQWtYUdIBckFVX3lxTE42eUVZWVdNYm9RblhMeEotZE51WXl1d1hIbU5hb0hadDNqZi1pNHIxTlVOM2tNT003Ti1HT1lKRngwdlpnbGhPN1RaOFZUMjktQWZHXzdEMEQ5Yk85X1BncHYteXlZOG9WODlSNVRyQWtYUQ?oc=5",
+   "src": "잡포스트",
+   "ma": false,
    "warn": false,
    "big": false
   },
@@ -5801,6 +5589,216 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 05:17",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "I’m 58, Took Microsoft’s Buyout and Retire Dec. 31 With $400,000 of Company Stock in My 401(k). Should I Roll It Into an IRA?",
+   "u": "https://247wallst.com/investing/2026/12/10/im-58-took-microsofts-buyout-and-retire-dec-31-with-400000-of-company-stock-in-my-401k-should-i-roll-it-into-an-ira/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 06:21",
+   "s": "MRVL",
+   "nm": "마벨 MRVL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Marvell Sinks 6% on Nvidia’s Neocloud Warning; CEO Says Demand Isn’t Slowing",
+   "u": "https://www.tikr.com/blog/marvell-sinks-6-on-nvidias-neocloud-warning-ceo-says-demand-isnt-slowing?ref=yahoofinance&tlnk=yf-261210-j4hm4gf9&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 06:39",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "SpaceX and Tesla Just Scrapped Their Merger. Why I Wouldn't Buy Either Stock Right Now.",
+   "u": "https://www.fool.com/investing/2026/12/10/spacex-and-tesla-just-scrapped-their-merger-why-i-wouldnt-buy-either-stock-right-now/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 06:42",
+   "s": "VRT",
+   "nm": "버티브 VRT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "Vertiv Sinks 8%, Nebius Down as Nvidia Warns of Delays at AI Data Center Builders",
+   "u": "https://www.tikr.com/blog/vertiv-sinks-8-nebius-down-as-nvidia-warns-of-delays-at-ai-data-center-builders?ref=yahoofinance&tlnk=yf-261210-4f223mpc&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 06:42",
+   "s": "BE",
+   "nm": "블룸에너지 BE",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "Bloom Energy Sinks 7% as Nvidia Warns AI Builders Face Trouble “Securing Land and Power”",
+   "u": "https://www.tikr.com/blog/bloom-energy-sinks-7-as-nvidia-warns-ai-builders-face-trouble-securing-land-and-power?ref=yahoofinance&tlnk=yf-261210-3wxrpw46&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 06:59",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "[초점] 하만 넘어 모덱서스까지…삼성전자, 19조원 M&A로 ‘뉴삼성’ 경영 가속도 - 뉴시안",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8yQTBSMUhuLWFiNExUVjFvMnNEeHJ6WVJFblhveVNIYTFfakNEZEttNHlTLTFqNjMxNjlzZXhmbi1SejhHT21KdmE2M2VDa1N6cXhIYzFFcVF2ZVpWcHBhR2RSSnhwSk5wSElMVA?oc=5",
+   "src": "뉴시안",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 07:05",
+   "s": "BE",
+   "nm": "블룸에너지 BE",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "2 Customers Made Up 69% of Bloom Energy's Revenue Last Quarter. Is That a Warning Sign or a Moat?",
+   "u": "https://www.fool.com/investing/2026/12/10/2-customers-made-up-69-of-bloom-energys-revenue-last-quarter-is-that-a-warning-sign-or-a-moat/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 07:33",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Nvidia sends warning on CoreWeave stock after Bank of America nod",
+   "u": "https://www.thestreet.com/investing/stocks/nvidia-sends-warning-on-coreweave-stock-after-bank-of-america-nod?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 07:33",
+   "s": "CRWV",
+   "nm": "코어위브 CRWV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Nvidia sends warning on CoreWeave stock after Bank of America nod",
+   "u": "https://www.thestreet.com/investing/stocks/nvidia-sends-warning-on-coreweave-stock-after-bank-of-america-nod?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 07:45",
+   "s": "LAES",
+   "nm": "실SQ LAES",
+   "f": "sec",
+   "fk": "보안",
+   "b": "암호 바꾸기",
+   "t": "SEALSQ Expects FY2026 Revenue of At Least $28.5 Million Increasing by 56% as Compared to FY2025; Announced Initial FY2027 Guidance, with Revenue Expected to be ",
+   "u": "https://finance.yahoo.com/technology/articles/sealsq-expects-fy2026-revenue-least-224500765.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 07:50",
+   "s": "277810.KQ",
+   "nm": "레인보우로보틱스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "美 제조업 리쇼어링·설비투자 훈풍…두산로보틱스·레인보우로보틱스 ‘수주 시계’ 빨라지나 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE52RHp1SU1ESWhLQm12N0FlS25FQWtVVC1rXzAyT1Zxb1NibHVmUXNMZmk4RXczX0VnUW9HM210ZEVkZl9RRDlNVkdxZUxPSkFxQzd6a2RrdWJIQzhwZmZaaUZ5X19USkNfczZOcUJSd2p1MzNoLXdr0gF3QVVfeXFMTnZEenVJTURJaEtCbXY3QWVLbkVBa1VULWtfMDJPVnFvU2JsdWZRc0xmaThFdzNfRWdRb0czbXRkRWRmX1FEOU1WR3FlTE9KQXFDN3prZGt1YkhDOHBmZlppRnlfX1RKQ19zNk5xQlJ3anUzM2gtd2s?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 08:02",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Stock Market Today, Dec. 10: Broadcom Jumps on Strong Fiscal Q4 Results and AI Revenue Guidance",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-broadcom-jumps-on-strong-fiscal-q4-results-and-ai-revenue-guidance/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 08:03",
+   "s": "PLTR",
+   "nm": "팔란티어 PLTR",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "에이전트 일터",
+   "t": "Palantir CEO Alex Karp warns one AI model to rule them all would be 'disastrous' for the US",
+   "u": "https://finance.yahoo.com/technology/article/palantir-ceo-alex-karp-warns-one-ai-model-to-rule-them-all-would-be-disastrous-for-the-us-230349858.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 09:00",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "무디스 \"삼성전자, 19조원 모덱서스 인수에도 재무 영향 제한적\" - 연합인포맥스",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9SVzBGcFNpaWNnSkhNUFBHRWh1VVNFRnFORWQydGt0X2IwcEx2UjRIcG83d0dUdGlkaF9WUWlzYTkzcVJKVzhneHZKTU42S211WXByMnpUcC0tWGUyVVN4bjl0TVZXWHNkOUg3VEF1RUI?oc=5",
+   "src": "연합인포맥스",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 09:05",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "이상균·조민수 HD현대중공업 공동대표, 합병으로 넘어온 미포 잠수부 사망…검찰 압수수색 - CEO저널",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kWTFPV1hvdEkwXzBqRjhvcEp3cWcwMWxVUV9Kc0RIQkV6a1NNWkExbExNS0JHcEtuOElTSEhhYlJZbVdkLXI5bWVqV0FCem55VTJ1X2EyaUc1THZHV2Zyem5MQmRhakXSAWtBVV95cUxOVTcwRTcxSkRoZWt0Y0xfV3paQ00tQmwxRVdub2x3azVaWndFeUQ0b1FMQllFaGhqZWNvRktKZUk1ZzRsS1J1SUQ0ZlJEZldidW91cjFSTWRmYzdGdU9vUEFFcHUxTG41YmtTdw?oc=5",
+   "src": "CEO저널",
+   "ma": true,
+   "warn": false,
    "big": false
   }
  ]
