@@ -1,59 +1,72 @@
 {
- "t": "2026-12-11T20:28:32+09:00",
+ "t": "2026-12-11T22:34:29+09:00",
  "ok": true,
  "how": "Claude Code·Max 구독",
- "msg": "운송 공부: 근거 부족 · 반대 의견 1 · 공부한 내용 3",
- "id": "trans",
+ "msg": "자율주행 공부: 근거 부족 · 반대 의견 2 · 공부한 내용 3",
+ "id": "robotaxi",
  "verdict": "partial",
- "sum": "'트럭이 줄어 운임이 오른다'는 연료를 뺀 운임 +38%, 올드도미니언 하루 매출 +20.6%로 더 단단해졌어요. 그런데 지난주 돈이 빠진 이유는 산업재 업종 전체와 같이 빠졌다는 숫자 하나뿐이에요. 운송주만의 악재는 못 찾았어요. 그래서 지도는 그대로 둬요.",
+ "sum": "소식은 진짜인데 돈은 오지 않아요. 무인 택시 경쟁 걱정으로 우버에서 돈이 빠지는 근거는 강하지만, 그 몫을 가져갈 테슬라·알파벳도 같이 빠져요. 돈이 들어오는 물길로 보기엔 아직 일러서 지도는 그대로 둬요.",
  "add": {
-  "id": "trans",
+  "id": "robotaxi",
   "d": "2026-12-11",
   "verdict": "partial",
-  "sum": "'트럭이 줄어 운임이 오른다'는 연료를 뺀 운임 +38%, 올드도미니언 하루 매출 +20.6%로 더 단단해졌어요. 그런데 지난주 돈이 빠진 이유는 산업재 업종 전체와 같이 빠졌다는 숫자 하나뿐이에요. 운송주만의 악재는 못 찾았어요. 그래서 지도는 그대로 둬요.",
+  "sum": "소식은 진짜인데 돈은 오지 않아요. 무인 택시 경쟁 걱정으로 우버에서 돈이 빠지는 근거는 강하지만, 그 몫을 가져갈 테슬라·알파벳도 같이 빠져요. 돈이 들어오는 물길로 보기엔 아직 일러서 지도는 그대로 둬요.",
   "dam": [
    {
-    "b": "철도",
-    "d": "2026-12-03",
-    "t": "법무부가 유니언퍼시픽·노퍽서던 합병 의견을 미뤄 심사가 길어져요",
-    "hit": "보충 의견은 2027-01-15까지 내요. 반론 제출은 2-16, 공청회는 3-29 이후라 결론이 늦어져요",
+    "b": "",
+    "d": "2026-12-11",
+    "t": "웰스파고가 무인 택시 경쟁을 이유로 우버·리프트 등급을 낮췄어요",
+    "hit": "우버 목표 87→64달러, 1년 최저 60.47달러 근처. 리프트 17→14달러. 12-08 모펫네이선슨도 우버 하향",
     "who": [
      {
-      "n": "FreightWaves",
-      "d": "2026-12-03",
-      "u": "https://freightwaves.com/news/doj-delays-comment-on-high-stakes-union-pacific-norfolk-southern-railroad-merger-until-january-15"
+      "n": "MarketBeat",
+      "d": "2026-12-11",
+      "u": "https://www.marketbeat.com/instant-alerts/analyst-uber-technologies-nyse-uber-downgraded-by-wells-fargo-company-to-equal-weight-2026-12-11/"
+     }
+    ]
+   },
+   {
+    "b": "운전 보조 판매",
+    "d": "2026-11-25",
+    "t": "유럽연합이 테슬라 운전 보조 표결을 또 미뤄 12월 15일로 잡았어요",
+    "hit": "이미 회의 두 번에서 표결 없이 넘어갔어요. 부결되면 12개국의 나라별 인정이 무효가 될 수 있어요",
+    "who": [
+     {
+      "n": "Electrek",
+      "d": "2026-11-25",
+      "u": "https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/"
      }
     ]
    }
   ],
   "memo": [
    {
-    "b": "",
+    "b": "무인 택시",
+    "d": "2026-11-18",
+    "t": "포니에이아이 무인 택시는 9월 말 2,768대예요. 연말까지 20개 도시 3,500대가 목표고, 요금 매출은 약 400% 늘었어요",
+    "s": "Pony AI SEC 6-K",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001969302/000110465926129308/tm2629888d1_ex99-1.htm"
+   },
+   {
+    "b": "운전 보조 판매",
     "d": "2026-12-04",
-    "t": "경유 할증료를 뺀 밴 스팟 운임이 마일당 $2.49로 1년 전보다 38.3% 높아요. 냉장차는 +33.1%, 평판차는 +32.9%예요. 경유값 덕이 아니라 진짜 운임이 오른 거예요.",
-    "s": "DAT",
-    "u": "https://www.dat.com/blog/dry-van-report-truckload-capacity-is-still-the-story-in-the-lmi"
+    "t": "중국 운전 보조는 한 번에 6만4천 위안(약 9,600달러)을 내요. 산 뒤 켜지기까지 2~6주 걸리고, 핸들을 늘 잡아야 해요",
+    "s": "CarNewsChina",
+    "u": "https://carnewschina.com/2026/12/04/tesla-starts-pushing-its-fsd-based-driver-assistance-to-owners-in-china-pulls-eap-from-its-website/"
    },
    {
-    "b": "트럭 운송",
-    "d": "2026-12-03",
-    "t": "올드도미니언 11월 하루 매출 +20.6%, 톤 +3.2%, 하루 출하 -0.8%. 짐 수는 그대로인데 단가가 크게 올랐어요.",
-    "s": "Old Dominion 발표(Finv",
-    "u": "https://finviz.com/news/429821/old-dominion-freight-line-reports-206-increase-in-daily-revenue-for-november-2026"
-   },
-   {
-    "b": "",
-    "d": "2026-11-16",
-    "t": "화물 출하량 지수(Cass) 10월 출하가 1년 전보다 +5.9%로 3달 연속 늘었고, 운송비 지출은 +26.5%예요. '짐이 안 는다'는 지난 결론과 달라요.",
-    "s": "MarketScale(Cass)",
-    "u": "https://www.marketscale.com/industries/transportation/shippers-spent-265-more-on-freight-in-october-to-move-59-more-shipments.md"
+    "b": "무인 택시",
+    "d": "2026-12-11",
+    "t": "웰스파고 조사: 오스틴에서 테슬라 무인 택시가 우버X보다 20% 넘게 싸요. 우버·리프트는 자율주행 협력사를 2029년까지 기다려야 한대요",
+    "s": "Investing.com",
+    "u": "https://www.investing.com/news/analyst-ratings/uber-stock-rating-downgraded-by-wells-fargo-on-mobility-market-concerns-93CH-5081552"
    }
   ]
  },
  "use": [
-  1.0,
-  7.0,
   2.0,
-  7.0
+  7.0,
+  3.0,
+  8.0
  ]
 }
