@@ -475,7 +475,7 @@ try:
         company.attach(fc_, SQ); fc_ = [x for x in fc_ if x['cg'] in 'ABL']          # 1차: 전망 없이
         print('추천 1차', len(fc_), '전망 붙음', fwd_est.attach(fc_)); company.attach(fc_, SQ)   # 2차: 전망 넣고 다시
         for x in fc_: x['zone'] = 'ext' if x['dist'] > 0.05 else 'buy' if x['dist'] > 0 else 'near' if x['dist'] >= -0.03 else 'base'
-        # 사는 자리 여러 가지(연구실 v4/q2: 네 자리 모두 한 번 기대값이 비슷함): spot = rebuy 다시 사기 / pull 눌림 / cheat 미리 들어가는 자리, sp = 넘어야 할 가격
+        # 사는 자리 여러 가지(연구실 v4/q2: 네 자리 모두 한 번 기대값이 비슷함): spot = rebuy 다시 사기 / pull 눌림 / cheat 미리 들어가는 자리 / low 더 일찍 들어가는 자리(로우 치트), sp = 넘어야 할 가격
         try:
             _A = lambda q: np.asarray(MG[q].values if hasattr(MG[q], 'values') else MG[q], dtype=float)
             _C, _H, _L, _V, _v5, _pv = _A('C'), _A('H'), _A('Lo'), _A('V'), _A('v50'), _A('piv'); _tg = np.nan_to_num(last_(MG['tight']), nan=9); buy4_ = True
@@ -505,6 +505,14 @@ try:
                     if not (c[f+1:t+1] > hh).any() and c[t] >= hh*0.90: x['spot'] = 'rebuy'; x['sp'] = round(hh, 2)
                     break
                 if x.get('spot'): continue
+                # 더 일찍 들어가는 자리(책의 로우 치트 · 표시만, 사는 신호 아님 · 2026-12-12 해기): 3주 넘은 15~35% 깊이 베이스의 아래 3분의 1에서,
+                # 저점을 찍고 돌아선 뒤 10일 좁게(10% 안) 거래량 줄며 쉬는 구간의 고점 바로 아래. 200일선 위. 후보가 50일선 위·52주 고점 25% 안이라 깊은 컵의 바닥은 안 잡힘
+                try:
+                    ib = t - 120 + int(np.nanargmax(h[t-120:t+1])); bh = float(h[ib]); il = ib + int(np.nanargmin(l[ib:t+1])); bl = float(l[il]); q = float(np.nanmax(h[t-9:t+1])); ql = float(np.nanmin(l[t-9:t+1]))
+                    if (t - ib >= 15 and 0.15 <= 1 - bl/bh <= 0.35 and il <= t - 10 and ql > bl and 1 - ql/q <= 0.10 and np.nanmean(v[t-9:t+1]) < v5[t]
+                            and (q - bl)/(bh - bl) <= 1/3 and q*0.97 <= c[t] <= q and c[t] > float(np.nanmean(c[t-199:t+1]))):
+                        x['spot'] = 'low'; x['sp'] = round(q, 2); continue
+                except Exception: pass
                 if c[t] > m50 and inb:                                          # 유형별 지켜볼 자리: 좁은 구간 고점 바로 아래
                     if ty in ('inst', 'cyc') and tN(10) <= 0.12 and hN(10)*0.97 <= c[t] <= hN(10): x['spot'] = 'cheat'; x['sp'] = round(hN(10), 2); continue
                     if ty == 'turn' and tN(5) <= 0.08 and hN(5)*0.97 <= c[t] <= hN(5): x['spot'] = 'cheat'; x['sp'] = round(hN(5), 2); continue
@@ -514,7 +522,7 @@ try:
                 p10 = float(np.nanmax(h[t-9:t+1])); p30 = float(np.nanmax(h[t-29:t+1]))
                 if 1 - np.nanmin(l[t-9:t+1])/p10 <= 0.10 and np.nanmean(v[t-9:t+1]) < v5[t] and p30*0.90 <= p10 < p30*0.999 and p10*0.97 <= c[t] <= p10:
                     x['spot'] = 'cheat'; x['sp'] = round(p10, 2)                  # 미리: 베이스 윗부분의 가장 좁은 10일 구간 고점
-            print('자리', {q: sum(x.get('spot') == q for x in fc_) for q in ('rebuy', 'pull', 'cheat')})
+            print('자리', {q: sum(x.get('spot') == q for x in fc_) for q in ('rebuy', 'pull', 'cheat', 'low')})
         except Exception as e: print('spot failed:', e)
         # 새내기주: 1년 기준(200일선·52주 고저·RS)을 못 재므로 따로 본다. 50일선 위 · 상장 뒤 고점 25% 안 · 하루 거래대금 500만 달러↑. RS 칸에는 같은 기간(최대 6달) 수익률 순위를 넣음
         try:
