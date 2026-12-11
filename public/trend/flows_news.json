@@ -1,7 +1,7 @@
 {
- "t": "2026-12-11T12:27:24+09:00",
+ "t": "2026-12-11T14:27:21+09:00",
  "n": 400,
- "new": 23,
+ "new": 11,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -116,161 +116,6 @@
   "REGN": "Regeneron"
  },
  "items": [
-  {
-   "d": "2026-12-04 18:42",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 美 데이터센터 냉각업체 인수 막바지 협상… 역대 최대 ‘빅딜’ - 증권플러스",
-   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1lZnN6WDV0djIzUHZ1bnZwa3ZpNUVmaGdnaEV0Q2hHdmNHdkVoVElKdm1jYWJDT1ktcjRaWGhFdFIwWUlSLXRYUzN2cFNSMF9nQlk1Y2Qxcw?oc=5",
-   "src": "증권플러스",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 1
-  },
-  {
-   "d": "2026-12-04 19:13",
-   "s": "041510.KQ",
-   "nm": "에스엠",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "음악·공연",
-   "t": "하이업엔터 인수 호재에도 3.39% 숨고른 에스엠… 단기 차익실현 넘어 실적 시너지 시험대 - 뉴스버즈",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByeHZDdzFfZ2h2Zk9ueGxkbkFIVXh2TUZzYUxRWUI5UV8yaDVwdUdZVmF0S3otc3dCYnRjOWs3MTQyWEFvRFhnTVF4bmJNQXM4WFlackNuN3NBYy02N00yZWpwV3JaUkFka3ZIYw?oc=5",
-   "src": "뉴스버즈",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 21:10",
-   "s": "NTSK",
-   "nm": "넷스코프",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "Netskope Stocks Surge 28.09% After 27% Revenue Growth and Raised Outlook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/netskope-stocks-surge-28-09-121016843.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 21:12",
-   "s": "OKTA",
-   "nm": "옥타 OKTA",
-   "f": "sec",
-   "fk": "보안",
-   "b": "신원·권한",
-   "t": "Okta Stocks Jump 11.53% as Encryption Warning Follows 27% Free Cash Flow Margin",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/okta-stocks-jump-11-53-121210979.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 22:30",
-   "s": "LYB",
-   "nm": "라이온델바젤 LYB",
-   "f": "war",
-   "fk": "에너지·해운",
-   "b": "화학",
-   "t": "Valero Completes Previously Announced Acquisition of LyondellBasell’s Former Houston Refinery",
-   "u": "https://finance.yahoo.com/energy/articles/valero-completes-previously-announced-acquisition-133000853.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-04 23:59",
-   "s": "PLTR",
-   "nm": "팔란티어 PLTR",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "에이전트 일터",
-   "t": "A $100 Billion Reason to Buy Palantir Stock Now",
-   "u": "https://www.barchart.com/story/news/9141821/a-100-billion-reason-to-buy-palantir-stock-now?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-05 00:04",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "씨앤지하이테크, 삼성전자와 반도체 제조장비 단일공급계약 체결 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Qai1KUlQ2d3lBM0pOZ3lvRkVvazdLbkgxYkVNcjU0MDVNaU5wRFY5dVR3ZG9zWGpzMlczTjd6WlBzaF9Eb2tKY2Mza2c1ZnRveGJlM3lENUw2ai1aOUJ4VEZfa0RtWE5zaTUwQmVzQVNXZw?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 00:04",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "워트, 매출 7.82% 규모 삼성전자 초정밀항온항습제어장치 공급 계약 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFBnUVhfSVJWM0M1Znp1UTNocmo0Tkk5YS1FMGpiYkZxUDJwR2ZxS3F1dFl1N1JZVU9YM25WMXg0dlhUU0tuSUZ2VTcxcTV0ZEFRWUVzTFNFLUdUSVFQa0pSNVJRLWxlMWVmay1wVU5iaW42QQ?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 00:59",
-   "s": "NET",
-   "nm": "클라우드플레어 NET",
-   "f": "sec",
-   "fk": "보안",
-   "b": "암호 바꾸기",
-   "t": "Gemini Considers Moving From Cloudflare to AWS After CEO’s Crypto Warning",
-   "u": "https://www.cryptoprowl.com/releases/gemini-considers-moving-from-cloudflare-to-aws-after-ceos-crypto-warning-8236?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 01:40",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "중앙일보 인수 나선 CJ, 그룹내 전담부서 신설 - 동아일보",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1weDNuaTc4OFpGQkQwaDVnZG84WDRhdHhIeVBvMXQzWFFtdHBvWHJPQVlBMlRyeklXbHgwSzg0TEsyb0dFUG5lYkNRaGFlUC1jTV9nNVFHTjhQa2FMdjkzcTZweDZNd3NDbXo2YzE2MzA2ZUk50gFmQVVfeXFMTlRDemJEazVuVzB4MmxTOVhhVFI4XzlJNE5sd180eUs3Q0ttaG1Zb2pIdkpoZ2lqcUZlMUhoWVlUNlhRVjdwemUzSGQyeVRxR29reC1VeHBFcjRlRXZtb3dRZXhQc3pn?oc=5",
-   "src": "동아일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 03:53",
-   "s": "GEV",
-   "nm": "GE버노바 GEV",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "GE Vernova Stocks Drop 6.73% as Redburn Warns of Gas Turbine Oversupply",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/ge-vernova-stocks-drop-6-185325867.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-05 03:58",
    "s": "PANW",
@@ -612,7 +457,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-06 07:00",
@@ -1084,7 +929,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 216
+   "more": 226
   },
   {
    "d": "2026-12-07 08:19",
@@ -1170,7 +1015,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 88
+   "more": 89
   },
   {
    "d": "2026-12-07 08:45",
@@ -1668,7 +1513,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-07 17:07",
@@ -1842,7 +1687,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 46
+   "more": 48
   },
   {
    "d": "2026-12-07 23:44",
@@ -1956,7 +1801,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 47
+   "more": 49
   },
   {
    "d": "2026-12-08 02:03",
@@ -2083,7 +1928,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-08 07:43",
@@ -2126,7 +1971,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-08 08:09",
@@ -2453,7 +2298,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-08 11:55",
@@ -2468,7 +2313,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-08 12:00",
@@ -2623,7 +2468,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-08 16:08",
@@ -2667,7 +2512,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 439
+   "more": 461
   },
   {
    "d": "2026-12-08 16:42",
@@ -2682,7 +2527,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 32
   },
   {
    "d": "2026-12-08 16:43",
@@ -2767,7 +2612,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-08 19:02",
@@ -3049,7 +2894,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-09 06:10",
@@ -3120,7 +2965,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 577
+   "more": 603
   },
   {
    "d": "2026-12-09 07:58",
@@ -3163,7 +3008,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 56
+   "more": 57
   },
   {
    "d": "2026-12-09 08:08",
@@ -3222,7 +3067,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-09 09:22",
@@ -3237,7 +3082,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 331
+   "more": 343
   },
   {
    "d": "2026-12-09 09:23",
@@ -3267,7 +3112,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 505
+   "more": 516
   },
   {
    "d": "2026-12-09 09:32",
@@ -3282,7 +3127,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-09 09:37",
@@ -3297,7 +3142,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 45
+   "more": 48
   },
   {
    "d": "2026-12-09 09:41",
@@ -3312,7 +3157,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 37
   },
   {
    "d": "2026-12-09 09:42",
@@ -3411,7 +3256,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-09 11:00",
@@ -3580,7 +3425,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-09 13:56",
@@ -3651,7 +3496,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-09 14:26",
@@ -3722,7 +3567,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 15:59",
@@ -3751,7 +3596,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-09 16:27",
@@ -3766,7 +3611,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-09 16:45",
@@ -3865,7 +3710,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 18
+  },
+  {
+   "d": "2026-12-09 19:41",
+   "s": "327260.KQ",
+   "nm": "RF머트리얼즈",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "[속보] RF머트리얼즈, 132억 규모 미국 공급계약 체결…지난해 매출액의 20.68% - CBC뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1Ud3JSY3RnUGJzZERGMUlwR3pJT1hYZmV6bnlWUjRUV0dxWDhTZjZpVXBiQkl0VjdvQWNLazZpMzNpX2VoQ3JFbXRwU2VvT3Z0TnhReWgzRV9mdEpEOG9QM2ZvVQ?oc=5",
+   "src": "CBC뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-09 20:07",
@@ -3936,7 +3795,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-09 20:36",
@@ -4093,7 +3952,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-10 00:51",
@@ -4164,7 +4023,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-10 01:20",
@@ -4193,7 +4052,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 15
   },
   {
    "d": "2026-12-10 02:06",
@@ -4390,7 +4249,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-10 06:32",
@@ -4475,7 +4334,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-10 07:26",
@@ -4546,7 +4405,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 26
   },
   {
    "d": "2026-12-10 08:00",
@@ -4631,7 +4490,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-10 08:46",
@@ -4646,7 +4505,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 53
   },
   {
    "d": "2026-12-10 09:14",
@@ -4661,7 +4520,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-10 09:28",
@@ -4718,7 +4577,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 59
   },
   {
    "d": "2026-12-10 11:01",
@@ -4733,7 +4592,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-10 11:17",
@@ -4932,14 +4791,14 @@
    "big": false
   },
   {
-   "d": "2026-12-10 16:30",
+   "d": "2026-12-10 16:24",
    "s": "000210.KS",
    "nm": "DL",
    "f": "valueup",
    "fk": "지배구조",
    "b": "자산정리",
    "t": "DL이앤씨, 여의도 글래드 호텔 2305억에 계열사 매각…재무 개선 - 블로터",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5RTUtEbE9mVlJJMkowU0czWTF4UkJkUDBTUzMzbWIxZm83MUIxb0FVZjYxX3FJTnFySjRtdDBZODFZTWFGZXFPZERRZWQtU2c0QWt2aWxaQk44cXF5QjFYeDNFUXFER3ZNLXc2YtIBbEFVX3lxTE5RTUtEbE9mVlJJMkowU0czWTF4UkJkUDBTUzMzbWIxZm83MUIxb0FVZjYxX3FJTnFySjRtdDBZODFZTWFGZXFPZERRZWQtU2c0QWt2aWxaQk44cXF5QjFYeDNFUXFER3ZNLXc2Yg?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1DSW5qaFBPbTdzTVVQUXZxRjFQX1RRUUkzUkFyS1ZKQ25JY2J2UVBRTTRKeVlWMWowZjJyS1F2T0hqTHRobGItUHRpUFdGZXdGaHRRUC1tTFF2WGR5bVRPaDJVZGoxNzhH0gFsQVVfeXFMTlFNS0RsT2ZWUkkySjBTRzNZMXhSQmRQMFNTMzNtYjFmbzcxQjFvQVVmNjFfcUlOcXJKNG10MFk4MVlNYUZlcU9kRFFlZC1TZzRBa3ZpbFpCTjhxcXlCMVh4M0VRcURHdk0tdzZi?oc=5",
    "src": "블로터",
    "ma": true,
    "warn": false,
@@ -5000,7 +4859,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-10 17:41",
@@ -5562,7 +5421,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 08:53",
@@ -5591,7 +5450,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 09:00",
@@ -5706,6 +5565,20 @@
    "big": false
   },
   {
+   "d": "2026-12-11 10:48",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "'5년 적자 끝' 대한항공 항공우주…대형 수주 뒤 '반복 수익' - 프라임경제",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9KZDNCR0hvRXJIQ0R1b1YtVG5JOXI1MkozTGRoRm1WRzdEa3ZYOHIxR1JfNjRickZsdlYteHlxRGFKS3ZlT2pZU3IwdXFMRVZSVWRQdEF2NWlLRlMtbmNsQzFHTUViNDFsUTlzNzdueGJMZw?oc=5",
+   "src": "프라임경제",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-11 10:50",
    "s": "SNDK",
    "nm": "샌디스크 SNDK",
@@ -5800,6 +5673,133 @@
    "u": "https://stocktwits.com/news-articles/markets/equity/tsla-spcx-terafab-samsung-tsmc-chip-talent-gary-black-merger-talks-returning-weeks/cN5FHTVR9US?.tsrc=rss",
    "src": "Yahoo",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 13:17",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "SPCX Shakes Off Tesla Merger Fallout To Outrun RKLB This Week — VSAT And ASTS Slide As Earnings Take The Shine Off PL’s Rally",
+   "u": "https://stocktwits.com/news-articles/markets/equity/spcx-tesla-merger-fallout-outrun-rklb-vsat-asts-slide-earnings-shine-off-pl-rally/cN5Fx1nR9UF?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 13:18",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "[THE COMPASS] 3.2조 LNG선 수주한 한화오션, 선주에 '일부 취소권' 부여? - 한국금융신문",
+   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0xYkx0MUNzNXBVQXlvejdQZVNvUXVmU25pN1dkQXBjeTI0UDh4OGxpM250OVJ0Ty10UmUtdzY3YzQta3QxRUppcWoyU21IYWtFNVAwdUJXS0paQkYybTRzVE96cUtXRjI1T21VblhkemtyczE1eXJGRXhEYjE?oc=5",
+   "src": "한국금융신문",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 13:39",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자에 찾아온 뜻밖의 기회…TSMC 공급난에 아마존·구글 수주 가능성 부상 - 데일리25",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE12VUF1a3VVMEhvUVNxVzdqa2swa2hTS1Y3WjZDSW9qRzAwamMtdnIyeWlBV2dkTEFBMGV4b0pET0Z6QkFrS2RBeWpsTVV0V2toeTh4eEFSLVhPeHNLSW5Sc0swZ1BlU0JwUVFFR1h3?oc=5",
+   "src": "데일리25",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 13:51",
+   "s": "010120.KS",
+   "nm": "LS ELECTRIC",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "AI 거품 논란 넘어 전력 인프라로…LS ELECTRIC·대한전선 수주 모멘텀 유효할까 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1scjA5UVYxZU9RdEhFbkx3NXhqNlBpTHBqWnFKODZ4dll3N1FQaGtYSkZuTTRla05mLWFtemR0VU5GV3NLZENPSmRIeXlrUzZsV2QwU0psWHhNVHJSanFxdllfU0lNcXNwMkFDYm9JbDQxNkXSAXdBVV95cUxOUjdXUndJTkMwYWpsdDJ0b19xNnFjNkt6YWJaV0tDRkd0VUI3NV9NRW9GMWp0ZG1rMTAtNEtKMUJCbHJNR202MnhyMC1EU1h1S1JVZS1qeHFITVM2S2dlR1lOUi1zZmhfTFlkRXNqdGtMWFlzdGpoOA?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 13:51",
+   "s": "001440.KS",
+   "nm": "대한전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "AI 거품 논란 넘어 전력 인프라로…LS ELECTRIC·대한전선 수주 모멘텀 유효할까 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1scjA5UVYxZU9RdEhFbkx3NXhqNlBpTHBqWnFKODZ4dll3N1FQaGtYSkZuTTRla05mLWFtemR0VU5GV3NLZENPSmRIeXlrUzZsV2QwU0psWHhNVHJSanFxdllfU0lNcXNwMkFDYm9JbDQxNkXSAXdBVV95cUxOUjdXUndJTkMwYWpsdDJ0b19xNnFjNkt6YWJaV0tDRkd0VUI3NV9NRW9GMWp0ZG1rMTAtNEtKMUJCbHJNR202MnhyMC1EU1h1S1JVZS1qeHFITVM2S2dlR1lOUi1zZmhfTFlkRXNqdGtMWFlzdGpoOA?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 13:56",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스, 전동화 수익성 개선 기대… 로봇 부품 수주 확대 관건 - S저널",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1PUWxIeWd1UzZHVW4xRkoydEtlWlo2T1hqYTdGTVRuRTlrOWhON3FsVHVJbzNiYllNRnBUUUhWMlRWMGU3MXFsVk5yLS1SN2tFQXp3Mnk4cC02RHJVMFZCRTl4bzg3ckVGQklrV1lR?oc=5",
+   "src": "S저널",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 13:58",
+   "s": "041510.KQ",
+   "nm": "에스엠",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "음악·공연",
+   "t": "에스엠국일, 대진기계 인수 본계약 체결…370억 규모 - 뉴시스",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSdzhpcmFWeUQ5c0J0UFNyQ2wzYS1taFA3NXRjeGF0dVlrMzJleFFTay1wdGphYThpemdQd3A5a3BBQ19JOGJiOTE0Tm1MM3B2VFdWUDNDbFRHYjJyMndqTdIBeEFVX3lxTE1nSkFvWGhXZWY2d0RkalNCbE1RUDhjSjFjMjFxcENRa2QzYzVEVWZSbnlFeVM1YnpZSWxVdkdkUEdHT08tZHYtVXl0bFkyVkNqQkFMQmY2ekM1WWV1UXdFTTVpNGFTcUN6Nzc3bzgxZGUwSTl0TjNiVg?oc=5",
+   "src": "뉴시스",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
+   "d": "2026-12-11 14:03",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "DL 자회사 DL케미칼, DL에프엔씨 지분 1000억원에 매각 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE8wdVhYWkNkR1BORi02SUhuQ1JZUE5rd2M4allRWXJVY29DdF9HRllaNnZBNnpfNmt2YURuZk9iWHV6V2NkRHBIckt2bVpNT3E1WVZ2X0p5b0RIOU05TnZmQnhZczdNUXFoOElPWE1GdVNXQQ?oc=5",
+   "src": "데이터투자",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 14:11",
+   "s": "108490.KQ",
+   "nm": "로보티즈",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "로보티즈 주가 1만1000원 상승…수주잔고 100만개 돌파, 생산능력이 관건 - CBC뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBrU2hSV3ljS1ZFSXNBMXpLR2VIN1BKQTY0R3BYdi0wVFZQOUp2VDlvbjZPMEtqUDQwbXdMbU1YZ2laT3ozM3VVLWgyZEY5OGhZUTFVNFZkVnZPNkJKN3J0Rzh0Vkd3X3px?oc=5",
+   "src": "CBC뉴스",
+   "ma": false,
    "warn": false,
    "big": false
   }
