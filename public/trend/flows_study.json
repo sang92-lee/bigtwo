@@ -1,184 +1,6 @@
 [
  {
   "d": "2026-12-05",
-  "id": "space",
-  "k": "우주",
-  "new": false,
-  "q": "우주 데이터센터 물길에 정말 돈이 오나, 온다면 왜인가",
-  "reason": "공부한 적 없음",
-  "flowing": "mixed",
-  "flow_note": "로켓랩은 한 달 +10.5%로 50일선을 되찾았지만 석 달 -5.8%·고점 -60%예요. 묶음 석 달 -17.4%, 항공우주 그룹 38점, 산업재 ETF 석 달 -1%, 추천 177종목에 우주 회사가 거의 없어요.",
-  "num": {
-   "n": 2,
-   "r1m": 6.3,
-   "r3m": -17.4,
-   "a50": 1,
-   "a200": 0,
-   "a50h": [
-    0,
-    0,
-    1
-   ],
-   "acc": 3,
-   "dis": 5,
-   "pw": 2,
-   "tr": "up"
-  },
-  "hyp": [
-   {
-    "t": "위성 100만 기 허가가 이야기에 불을 붙였다",
-    "for": [
-     "연방통신위원회가 11/25 스타마인드 위성 최대 100만 기를 조건부 허가 (TechCrunch, 2026-11-25)",
-     "스페이스X 주식은 허가 날 +1.3%(127.44달러), 12/2 139.70달러로 공모가 135달러 위 (Benzinga, 2026-11~12)"
-    ],
-    "against": [
-     "첫 위성 의무 기한이 2033년이고 발사는 2027년부터라 매출은 몇 년 뒤예요 (Benzinga·TechNewsHub, 2026-11)",
-     "스페이스X 주가는 52주 고점 225.64달러보다 약 43% 낮아요 (Benzinga, 2026-11)",
-     "보스턴컨설팅그룹: 우주 데이터센터는 지금 땅보다 2.5~3배 비싸요 (BCG, 2026)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "돈은 우주보다 땅의 전력(연료전지)으로 먼저 간다",
-    "for": [
-     "스페이스X가 11/13 텍사스 스타베이스에 블룸 연료전지 4.3기가와트 대기 허가를 신청 (Bloomberg 인용, Power Magazine)",
-     "블룸 에너지 주가가 11/30 +18%, 192.42달러로 마감 (24/7 Wall St, 2026-12-01)"
-    ],
-    "against": [
-     "두 회사 모두 계약을 발표하지 않았어요. 허가 신청만 있어요 (24/7 Wall St, 2026-12-01)",
-     "블룸은 지도의 우주 갈래 회사가 아니라 이 물길의 숫자에 안 잡혀요"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "로켓랩 반등은 우주 데이터센터보다 자기 실적 덕이다",
-    "for": [
-     "로켓랩 3분기 매출 2억 6,780만 달러(+73%), 수주잔고 35억 7천만 달러(+52%) (회사 8-K, 2026-11-09)",
-     "새 로켓 뉴트론 발사 가격이 7천만 달러로 올라 발사 공급이 빠듯해요 (회사 발표, 2026-11-09)"
-    ],
-    "against": [
-     "뉴트론 첫 발사가 2027년 이후로 밀렸고, 4분기 조정 영업손실 1,400만~2,000만 달러 예상 (회사 발표, 2026-11-09)"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "허가(11/25)와 텍사스 연료전지 계획(11/13 신청)은 사실이에요. 그런데 우주 회사 주가는 석 달 -17%로 아직 바닥이에요. 돈은 땅의 전력 회사인 블룸 쪽에 먼저 들어갔어요. 우주 데이터센터의 경제성과 시간표(2033년 기한)가 반대 근거로 팽팽해서 판정은 '부분적'이에요.",
-  "why": "",
-  "wrong": "스페이스X 주가가 공모가 135달러 아래로 다시 내려가요. 로켓랩이 50일선을 다시 잃어요. 블룸 허가 신청이 실제 주문으로 이어지지 않아요. 그러면 이야기만 있고 돈은 없는 거예요.",
-  "next": "블룸·스페이스X 주문 발표 여부와 텍사스 대기 허가 결정이요. 로켓랩 4분기 실적(2027년 2월 말, 예상 매출 2억 7천만~2억 9천만 달러)과 스타마인드 첫 시험 발사(2027년)도 봐요.",
-  "chain": [],
-  "chk": [
-   "메르: 연방통신위원회 11/25 위성 100만 기 조건부 허가 → 맞음 (TechCrunch 2026-11-25). 다만 600km 위 쓰레기 처리 계획은 미승인",
-   "메르: 블루오리진 5만 기 신청 → 맞음. 51,600기, 2026년 3월 신청. 연방통신위원회 결정 여부는 확인 못 함",
-   "피카츄 아저씨: 블룸 연료전지로 우주 데이터센터용 AI 학습 → 맞음(4.3기가와트 허가 신청). '모건스탠리' 출처는 확인 못 함, 계약도 미확정",
-   "지도 이유 '10개월 만에 허가', '10만 기로 지상 연산력 5분의 1' → 확인 못 함. 2035년까지 10%(10만 기) 의무는 보도로 확인",
-   "한화에어로스페이스가 우주 데이터센터와 이어진 근거는 찾지 못했어요. 스페이스X는 2026-06-12 상장(SPCX)이라 '숫자 없음'은 받아 넣을 수 있어요"
-  ],
-  "src": [
-   {
-    "t": "FCC approves SpaceX plan to put AI data centers in space",
-    "u": "https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/",
-    "d": "2026-11-25"
-   },
-   {
-    "t": "SpaceX Stock Rebounds as FCC Approves Starmind Data Center Satellites",
-    "u": "https://www.benzinga.com/trading-ideas/movers/26/11/63652236/spacex-stock-rebounds-as-fcc-approves-starmind-data-center-satellites",
-    "d": "2026-11-25"
-   },
-   {
-    "t": "A SpaceX Permit Filing Sends Bloom Energy Stock Up 18%",
-    "u": "https://247wallst.com/investing/2026/12/01/a-spacex-permit-filing-sends-bloom-energy-stock-up-18/",
-    "d": "2026-12-01"
-   },
-   {
-    "t": "SpaceX seeks Texas air permit for fuel cells to power planned Starbase supercomputing cent",
-    "u": "https://www.powermag.com/spacex-seeks-texas-air-permit-for-fuel-cells-to-power-planned-starbase-supercomputing-center/",
-    "d": "2026-12-01"
-   },
-   {
-    "t": "Rocket Lab third quarter 2026 financial results (8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000073/rklb-11092026ex991.htm",
-    "d": "2026-11-09"
-   },
-   {
-    "t": "Blue Origin applies to launch 51,000 datacenter satellites",
-    "u": "https://www.theregister.com/2026/03/20/blue_origin_project_sunrise_orbital_datacenter/",
-    "d": "2026-03-20"
-   },
-   {
-    "t": "Space-based data centers cost outlook",
-    "u": "https://www.bcg.com/publications/2026/space-based-data-centers-cost-outlook",
-    "d": "2026-01-01"
-   },
-   {
-    "t": "Orbital data centers: beyond the grid",
-    "u": "https://www.bain.com/insights/orbital-data-centers-beyond-the-grid",
-    "d": "2026-01-01"
-   }
-  ],
-  "px": {
-   "RKLB": 60.13,
-   "012450.KS": 751000.0
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "발사",
-    "d": "2026-11-09",
-    "t": "로켓랩 대형 로켓 뉴트론 첫 발사가 2027년 이후로 밀림",
-    "hit": "뉴트론 계약 16건(5억 1,500만 달러 이상)의 매출 인식이 늦어져요. 4분기 조정 영업손실 1,400만~2,000만 달러 예상",
-    "who": [
-     {
-      "n": "Rocket Lab 8-K",
-      "d": "2026-11-09",
-      "t": "로켓랩 대형 로켓 뉴트론 첫 발사가 2027년 이후로 밀림",
-      "u": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000073/rklb-11092026ex991.htm"
-     }
-    ]
-   },
-   {
-    "b": "",
-    "d": "2026-11-25",
-    "t": "연방통신위원회가 600km 위 위성의 쓰레기 처리 계획과 면제 요청을 보류",
-    "hit": "허가 고도가 2,000km에서 500~1,002km로 줄었고, 600km 위 운용은 아직 막혀 있어요",
-    "who": [
-     {
-      "n": "TechCrunch",
-      "d": "2026-11-25",
-      "t": "연방통신위원회가 600km 위 위성의 쓰레기 처리 계획과 면제 요청을 보류",
-      "u": "https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "방열·전력",
-    "d": "2026-11-13",
-    "t": "스페이스X가 텍사스 스타베이스 AI 데이터센터에 블룸 연료전지 약 4.3기가와트를 쓰겠다고 대기 허가를 신청했어요. 단지 규모는 약 240억 달러로 보도됐어요(확정 아님).",
-    "s": "Power Magazine",
-    "u": "https://www.powermag.com/spacex-seeks-texas-air-permit-for-fuel-cells-to-power-planned-starbase-supercomputing-center/"
-   },
-   {
-    "b": "발사",
-    "d": "2026-11-09",
-    "t": "로켓랩 3분기 매출이 +73%, 수주잔고가 한 분기에 +52% 늘어 35억 7천만 달러예요. 발사 예약은 117건이에요.",
-    "s": "Rocket Lab 8-K",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000073/rklb-11092026ex991.htm"
-   },
-   {
-    "b": "",
-    "d": "2026-12-04",
-    "t": "경제성의 열쇠는 발사비예요. 지금 팰컨9은 1kg에 약 2,700달러인데, 땅과 비슷해지려면 50~100달러까지 내려가야 한다고 봐요(Bain).",
-    "s": "Bain & Company",
-    "u": "https://www.bain.com/insights/orbital-data-centers-beyond-the-grid"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-05",
   "id": "g-diversified-commercial-s",
   "k": "장비임대",
   "new": true,
@@ -12512,5 +12334,251 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-11",
+  "id": "sec",
+  "k": "보안",
+  "new": false,
+  "q": "12월 보안주 강세는 AI 공격으로 늘어난 실제 보안 지출 때문인가, 암호 경고에 따른 반짝 공포 매수인가?",
+  "reason": "공부 뒤 큰 소식 2건: Cloudflare CEO doubles down on Bitcoin warning without proof / ‘Never Seen A Threat Environment Like This Before’: Palo Alt",
+  "flowing": "yes",
+  "flow_note": "14개 모두 200일선 위, 한 달 가운데 +28.3%·석 달 +29.9%로 지도 전체(-0.1%·-4.8%)와 소프트웨어 ETF(석 달 -3.7%)보다 훨씬 세요. 다만 50일선 위가 14→11개로 줄었어요.",
+  "num": {
+   "n": 14,
+   "r1m": 28.3,
+   "r3m": 29.9,
+   "a50": 11,
+   "a200": 14,
+   "a50h": [
+    5,
+    14,
+    11
+   ],
+   "acc": 90,
+   "dis": 52,
+   "pw": 4,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "AI가 공격을 도와 지킬 곳이 늘고 보안 지출이 빨라짐",
+    "for": [
+     "크라우드스트라이크 새 반복 매출 4.19억 달러 +58%, 반복 매출 +27%로 5분기 연속 가속 (회사 발표 요약, 2026-11-23)",
+     "팔로알토 CEO 아로라 '이런 위협 환경은 처음', AI 공격에 대응 인력이 모자람 (바클레이스 행사, 2026-12-10)",
+     "팔로알토 업종 그룹 2위/130, 기술 ETF 석 달 -17.7% 속에서도 보안 14개 석 달 +29.9% (아래 숫자)"
+    ],
+    "against": [
+     "옥타 매출은 +12%뿐이고 4분기 이익 전망이 예상보다 낮아 시간외 -8.6% (2026-12-01)",
+     "올해 초에는 AI가 보안 회사 사업을 흔든다는 걱정으로 크게 빠졌어요 (Stocktwits, 2026-12-10)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "새 암호 교체가 2027년부터 여러 해 지출이 됨",
+    "for": [
+     "국가안보국이 새 암호로 '즉시 서둘러' 바꾸라고 권고, 빅테크 8곳이 바로 지지 성명 (CNBC, 2026-12-02~03)",
+     "미즈호가 2027년부터 여러 해 투자 주기를 들어 보안주 10곳 목표가를 올림 (CME Elite 요약, 2026-12 초)"
+    ],
+    "against": [
+     "미즈호도 장비 교체 없이 소프트웨어 업데이트로 끝날 수 있다고 적음",
+     "클라우드플레어 CEO의 비트코인 경고는 근거 없이 했다는 비판 (Decrypt·TheStreet, 2026-12-08~11)",
+     "매출 숫자로는 아직 안 보여요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "한국은 해킹 사고와 2027년 정보보호 공시 확대가 겹침",
+    "for": [
+     "2027-01-01부터 코스피·코스닥 상장사 전체로 정보보호 공시 의무 확대 (데일리시큐)",
+     "11-25 코스피가 6% 넘게 빠진 날 안랩만 상한가 (서울경제, 2026-11 말)"
+    ],
+    "against": [
+     "안랩 석 달 +278%·지니언스 +333%인데 안랩 3분기 영업이익은 109억 원",
+     "지니언스는 공시 없이 급등했다는 보도가 반복, 안랩은 투자경고 종목으로 지정"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 여전히 와요. 바탕은 AI 공격으로 지킬 곳이 늘어 크라우드스트라이크 새 반복 매출이 +58% 빨라진 것이고, 팔로알토 CEO도 12-10에 같은 말을 했어요. 12-02 암호 경고는 주가에 불을 붙였지만 매출은 2027년부터 볼 일이에요. 50일선 위 종목이 줄어 열기는 조금 식었어요.",
+  "why": "AI가 공격을 돕고 에이전트가 늘어 지킬 곳이 커졌어요. 크라우드스트라이크 새 반복 매출이 4.19억 달러로 +58%, 반복 매출 증가는 5분기 연속 빨라졌어요. 12-10 팔로알토 CEO도 '이런 위협은 처음'이라 했어요. 12-02 국가안보국 암호 경고는 주가에 불을 붙였고, 매출로는 2027년부터 볼 일이에요.",
+  "wrong": "3월 초 크라우드스트라이크 새 반복 매출이 +45% 목표에 못 미치거나, 50일선 위 종목이 11개에서 7개 아래로 줄거나, 암호 교체가 업데이트로 끝나 장비 주문이 늘지 않으면 틀린 거예요.",
+  "next": "2027-01-01 한국 공시 확대 시행, 01-26 컴볼트 구독 반복 매출 12.05~12.15억, 2월 말 옥타 매출 8.37~8.41억, 3월 초 크라우드 반복 매출 67.12~67.16억 달러",
+  "chain": [
+   {
+    "n": "위협 탐지",
+    "sub": "AI 공격 방",
+    "note": "AI로 공격이 싸지고 많아지면 탐지·대응 인력이 먼저 모자라요. 여러 기능을 한 곳에서 파는 큰 플랫폼이 반복 매출을 가져가요.",
+    "cos": [
+     "크라우드스트라이크 CRWD",
+     "팔로알토 PANW",
+     "안랩",
+     "지니언스"
+    ],
+    "why": [
+     {
+      "nm": "크라우드스트라이크 CRWD",
+      "why": "새 반복 매출 4.19억 달러 +58%, 반복 매출 62.6억 +27%, 플렉스 27.9억 +100%. 지금은 50일선 아래"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "CEO '이런 위협 환경은 처음'(12-10). 업종 2위, RS 97, 한 달 +34.6%"
+     },
+     {
+      "nm": "안랩",
+      "why": "3분기 매출 795억·영업이익 109억 원으로 늘었어요. 석 달 +278.5%라 이미 크게 오름, 투자경고 종목"
+     },
+     {
+      "nm": "지니언스",
+      "why": "석 달 +333.2%라 이미 크게 오름. 공시 없이 급등했다는 보도가 반복돼요"
+     }
+    ]
+   },
+   {
+    "n": "암호 바꾸기",
+    "sub": "새 암호 교체",
+    "note": "국가안보국 권고로 새 암호 교체 시계가 당겨졌어요. 인터넷 길목을 쥔 곳과 방화벽 회사가 먼저 팔 수 있어요. 매출은 아직 안 보여요.",
+    "cos": [
+     "클라우드플레어 NET",
+     "팔로알토 PANW",
+     "포티넷 FTNT"
+    ],
+    "why": [
+     {
+      "nm": "클라우드플레어 NET",
+      "why": "매출 +34~39%. 사람 트래픽 73%가 이미 새 암호이고, 완전 전환을 2027년으로 당김. 미즈호 목표가 375→415달러"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "미즈호 목표가 440→510달러, 큰 수혜 후보로 꼽힘"
+     },
+     {
+      "nm": "포티넷 FTNT",
+      "why": "미즈호 수혜 후보에 들었지만 '시장보다 약함' 의견은 유지(목표가 140달러)"
+     }
+    ]
+   },
+   {
+    "n": "신원·권한",
+    "sub": "에이전트 신원",
+    "note": "AI 에이전트가 늘면 누가 무엇에 접근하는지 관리할 일이 커져요. 다만 지금 숫자는 약해요.",
+    "cos": [
+     "옥타 OKTA",
+     "라온시큐어"
+    ],
+    "why": [
+     {
+      "nm": "옥타 OKTA",
+      "why": "3분기 매출 8.34억 달러 +12%, 1년 전망은 올렸지만 4분기 이익 전망이 낮아요. 50일선 아래"
+     },
+     {
+      "nm": "라온시큐어",
+      "why": "석 달 +174.0%라 이미 크게 오름. 실적은 확인 못 함"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "크라우드스트라이크 새 반복 매출 +58%: 맞음(4.192억 달러, 2026-11-23 발표)",
+   "팔로알토 차세대 보안 반복 매출 +66%(인수분 포함): 이번 검색으로는 확인 못 함",
+   "12-02 국가안보국 권고, 12-03 빅테크 8곳 성명: 맞음. 성명은 권고 몇 시간 뒤에 나왔고, 메타 포함 여부는 보도마다 달라요",
+   "한국 2027-01-01 공시 확대: 맞음(스팩 뺀 코스피·코스닥 상장사 전체, 소기업은 2029년부터)",
+   "10월 금융권 해킹: 기사 제목만 봤어요('은행서 증권·가상자산까지 번진 해킹', 10-29). 자세한 내용은 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "'Do not ignore this': Tech giants urge post-quantum encryption after NSA cybersecurity war",
+    "u": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "'Never Seen A Threat Environment Like This Before': Palo Alto CEO Warns",
+    "u": "https://stocktwits.com/news-articles/markets/equity/never-seen-a-threat-environment-like-this-before-palo-alto-ceo-warns-as-cybersecurity-stocks-rally-on-rising-attacks-ai-fears/cN582IzR9U6",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "CrowdStrike Raises FY27 Net-New ARR Growth Outlook to 45%",
+    "u": "https://www.panabee.com/news/crowdstrike-earnings-q3-2027",
+    "d": "2026-11-23"
+   },
+   {
+    "t": "Mizuho Raises Price Targets on 10 Cybersecurity Stocks",
+    "u": "https://www.cmelitegroup.com/trends-and-insights/mizuho-raises-price-targets-on-10-cybersecurity-stocks-after-post-quantum-encryption-warning/",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "Crypto World Turns on Cloudflare's 'Serial Vagueposter' Over Another Bitcoin Warning",
+    "u": "https://decrypt.co/384853/cloudflare-ceo-bitcoin-quantum-warning-backlash",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "Cloudflare CEO warns Bitcoin encryption could be broken without quantum computers",
+    "u": "https://cryptobriefing.com/cloudflare-ceo-bitcoin-encryption-ai-warning/",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "Michael Burry Follows Through On His Plan To Short PANW, CRWD",
+    "u": "https://stocktwits.com/news-articles/markets/equity/michael-burry-follows-through-on-his-plan-to-short-panw-crwd-amid-cybersecurity-rally-while-going-long-on-retail-plays/cN5KTJ6R9HU",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "Okta Q3 Revenue $834M, AI Customers Double; Guide Drops Stock 8%",
+    "u": "https://aiweekly.co/alerts/okta-q3-revenue-834m-ai-customers-double-guide-drops-stock-8",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "내년부터 코스피·코스닥 상장사 정보보호 공시 의무 확대",
+    "u": "https://www.dailysecu.com/news/articleView.html?idxno=209985",
+    "d": "2026-11-20"
+   },
+   {
+    "t": "안철수株 '뜨거운 12월'…안랩 50% 뜀박질",
+    "u": "https://m.sedaily.com/article/13275328",
+    "d": "2026-12-01"
+   }
+  ],
+  "px": {
+   "CRWD": 234.57,
+   "PANW": 439.12,
+   "ZS": 262.33,
+   "053800.KQ": 215000.0,
+   "CVLT": 168.75,
+   "OKTA": 196.28,
+   "042510.KQ": 24500.0,
+   "263860.KQ": 68100.0,
+   "NET": 330.87,
+   "LAES": 3.39,
+   "RBRK": 105.17,
+   "FTNT": 171.39,
+   "CHKP": 171.15,
+   "FFIV": 387.27
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-12-07",
+    "t": "미즈호가 보안주 10곳 목표가를 올렸어요(클라우드플레어 415·크라우드 300·팔로알토 510달러). 2027년부터 여러 해 교체 주기를 보지만 업데이트로 끝날 수도 있다고 했어요. 날짜는 12-04로 쓴 곳도 있어요",
+    "s": "CME Elite Group",
+    "u": "https://www.cmelitegroup.com/trends-and-insights/mizuho-raises-price-targets-on-10-cybersecurity-stocks-after-post-quantum-encryption-warning/"
+   },
+   {
+    "b": "암호 바꾸기",
+    "d": "2026-12-08",
+    "t": "클라우드플레어는 사람 트래픽 73%가 이미 새 암호이고, 완전 전환 목표를 2029년에서 2027년으로 당겼어요(보도 날짜 기준)",
+    "s": "Crypto Briefing",
+    "u": "https://cryptobriefing.com/cloudflare-ceo-bitcoin-encryption-ai-warning/"
+   },
+   {
+    "b": "위협 탐지",
+    "d": "2026-11-23",
+    "t": "크라우드스트라이크 반복 매출 62.6억 달러 +27%로 5분기 연속 빨라졌어요. 4분기 목표는 67.12~67.16억 달러예요",
+    "s": "Panabee",
+    "u": "https://www.panabee.com/news/crowdstrike-earnings-q3-2027"
+   }
+  ],
+  "applied": true
  }
 ]

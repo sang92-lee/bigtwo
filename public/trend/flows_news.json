@@ -1,8 +1,8 @@
 {
- "t": "2026-12-11T16:27:29+09:00",
+ "t": "2026-12-11T18:27:24+09:00",
  "n": 400,
- "new": 11,
- "fails": 0,
+ "new": 4,
+ "fails": 1,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -116,48 +116,6 @@
   "REGN": "Regeneron"
  },
  "items": [
-  {
-   "d": "2026-12-05 09:30",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "삼성SDI 한·미 ESS 수주 확대…국내 입찰 63% 확보 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5mbXlrUnVoSFc1dGpVeEtBTlpHRzFpb0VTQjlOUE1GNUQzQWg1NElwZVp1YkhmUG8wTUZDbWZLb0ZnbGxnUUU1QW9zQlpfVXBwS1F2enE0NU5BbkdSMUVRT0JhWDBzRVU?oc=5",
-   "src": "자본시장뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 09:50",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "A NAND Warning Hit Micron. Its President Said He Doesn’t “See a Time” Memory Comes Into Balance",
-   "u": "https://www.tikr.com/blog/a-nand-warning-hit-micron-its-president-said-he-doesnt-see-a-time-memory-comes-into-balance?ref=yahoofinance&tlnk=yf-261204-mvhvq59g&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-05 10:10",
-   "s": "OKTA",
-   "nm": "옥타 OKTA",
-   "f": "sec",
-   "fk": "보안",
-   "b": "신원·권한",
-   "t": "Okta (OKTA) Stock Sees Fair Value Lift As Analysts Split On AI Outlook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/okta-okta-stock-sees-fair-011016125.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-05 10:16",
    "s": "298040.KS",
@@ -312,7 +270,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-06 07:00",
@@ -784,7 +742,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 236
+   "more": 245
   },
   {
    "d": "2026-12-07 08:19",
@@ -870,7 +828,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 90
+   "more": 91
   },
   {
    "d": "2026-12-07 08:45",
@@ -1368,7 +1326,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-07 17:07",
@@ -1542,7 +1500,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 52
   },
   {
    "d": "2026-12-07 23:44",
@@ -1656,7 +1614,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 53
   },
   {
    "d": "2026-12-08 02:03",
@@ -2153,7 +2111,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-08 11:55",
@@ -2168,7 +2126,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-08 12:00",
@@ -2323,7 +2281,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-08 16:08",
@@ -2367,7 +2325,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 483
+   "more": 505
   },
   {
    "d": "2026-12-08 16:42",
@@ -2382,7 +2340,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-08 16:43",
@@ -2467,7 +2425,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-08 19:02",
@@ -2667,6 +2625,21 @@
    "big": true
   },
   {
+   "d": "2026-12-09 01:36",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK하이닉스 \"中 충칭법인 지분 매각 계획 없다\" - 아이뉴스24",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1DVUoydFVoQjRDRDNWMkhHbXBpdjFrcVpxUGFBZ2RReWhPT0hrYm9udFEwVkFhaGkzVnZBZmFxX1RVeFAwRlRWcDA5dw?oc=5",
+   "src": "아이뉴스24",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 3
+  },
+  {
    "d": "2026-12-09 03:40",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -2749,7 +2722,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-09 06:10",
@@ -2820,7 +2793,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 628
+   "more": 654
   },
   {
    "d": "2026-12-09 07:58",
@@ -2863,7 +2836,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 59
   },
   {
    "d": "2026-12-09 08:08",
@@ -2893,7 +2866,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-09 08:52",
@@ -2922,7 +2895,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-09 09:22",
@@ -2937,7 +2910,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 355
+   "more": 367
   },
   {
    "d": "2026-12-09 09:23",
@@ -2967,7 +2940,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 528
+   "more": 540
   },
   {
    "d": "2026-12-09 09:32",
@@ -2982,7 +2955,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-09 09:37",
@@ -2997,7 +2970,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 54
   },
   {
    "d": "2026-12-09 09:41",
@@ -3012,7 +2985,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 41
   },
   {
    "d": "2026-12-09 09:42",
@@ -3280,7 +3253,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-09 13:56",
@@ -3325,20 +3298,6 @@
    "big": false
   },
   {
-   "d": "2026-12-09 14:05",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "[단독] SK, 인천석유화학 지분 50% 매각…리밸런싱 숨통 트였다 - 블로터",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB0cXppd1FmTmZDUExLdDMxTHE4cktDWmludkl5MUFSU1FZc2NlWmkyeklFcXo5bWxTUmlObVlyU25ub0lmTDNCR2Z1LUp6R0kzVEowcjAteDVYc3JXdmhUZW0yUVVrM1Nk0gFsQVVfeXFMT0tWZVU0bjctOGdQaldqMWJMM29oREo0eFJ4UGEzMkJiYUVwdUJsMktlalgxalZhbjhXRU8tcmhsVFNSQ0F1c09HZUJhWmhlSWJOVDZZSUhwSFltSmk5eXVENDlyeEsxd1VnZ3pW?oc=5",
-   "src": "블로터",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-09 14:12",
    "s": "MOD",
    "nm": "모덱서스 MOD",
@@ -3351,7 +3310,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-09 14:26",
@@ -3422,7 +3381,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-09 15:59",
@@ -3451,7 +3410,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-09 16:27",
@@ -3466,7 +3425,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-09 16:45",
@@ -3565,7 +3524,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-09 19:41",
@@ -3650,7 +3609,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-09 20:36",
@@ -3807,7 +3766,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-10 00:51",
@@ -3878,7 +3837,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-10 01:20",
@@ -3907,7 +3866,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 25
   },
   {
    "d": "2026-12-10 02:06",
@@ -4104,7 +4063,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-10 06:32",
@@ -4189,7 +4148,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-10 07:26",
@@ -4260,7 +4219,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 30
   },
   {
    "d": "2026-12-10 08:00",
@@ -4345,7 +4304,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-10 08:46",
@@ -4360,7 +4319,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 58
+   "more": 63
   },
   {
    "d": "2026-12-10 09:14",
@@ -4375,7 +4334,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-10 09:28",
@@ -4432,7 +4391,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 65
+   "more": 70
   },
   {
    "d": "2026-12-10 11:01",
@@ -4447,7 +4406,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 24
   },
   {
    "d": "2026-12-10 11:17",
@@ -4714,7 +4673,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-10 17:31",
@@ -5290,7 +5249,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-11 08:53",
@@ -5319,7 +5278,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-11 09:00",
@@ -5406,6 +5365,20 @@
    "big": false
   },
   {
+   "d": "2026-12-11 10:12",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Microsoft Is Down 8% in a Year. Is It Time to Sell, or Load Up?",
+   "u": "https://www.tikr.com/blog/microsoft-is-down-8-in-a-year-is-it-time-to-sell-or-load-up?ref=yahoofinance&tlnk=yf-261211-7p556c4m&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-11 10:38",
    "s": "078930.KS",
    "nm": "GS",
@@ -5488,7 +5461,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 11:06",
@@ -5503,7 +5476,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 11:17",
@@ -5644,7 +5617,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 14:03",
@@ -5744,7 +5717,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 5
   },
   {
    "d": "2026-12-11 15:55",
@@ -5800,6 +5773,35 @@
    "src": "전자신문",
    "ma": false,
    "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-11 16:43",
+   "s": "267260.KS",
+   "nm": "HD현대일렉트릭",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "HD현대일렉트릭, 수주잔고 늘었지만…수익성은 따져봐야 - 유스연합",
+   "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE45TDM5LWEzR19rRmdGaUo2OU5DLWx6WkRPZmNBV29wbWstb2JXM3BuMkk3S2c1NjJWdVI2RGtVZ1NmbTREQlF2d3lST2FOVkhBSnlJ?oc=5",
+   "src": "유스연합",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 17:29",
+   "s": "PANW",
+   "nm": "팔로알토 PANW",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "‘Never Seen A Threat Environment Like This Before’: Palo Alto CEO Warns As Cybersecurity Stocks Rally On Rising Attacks, AI Fears",
+   "u": "https://stocktwits.com/news-articles/markets/equity/never-seen-a-threat-environment-like-this-before-palo-alto-ceo-warns-as-cybersecurity-stocks-rally-on-rising-attacks-ai-fears/cN582IzR9U6?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
