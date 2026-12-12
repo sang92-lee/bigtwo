@@ -1,156 +1,6 @@
 [
  {
   "d": "2026-12-06",
-  "id": "g-computer-communications-",
-  "k": "AI네트워크",
-  "new": true,
-  "q": "컴퓨터 통신장비(아리스타·시스코) 업종이 반도체 약세 속에서 11위로 센 이유는 무엇이고, 새 물길인가요?",
-  "reason": "지도에 없는 후보 · 업종 그룹 11위(82점)인데 지도 밖 추천 종목 2개",
-  "flowing": "mixed",
-  "flow_note": "업종 그룹 130개 중 11위(82점)에 추천 2종목(ANET 주가 힘 84, CSCO 72)이에요. 기술(XLK) 석 달 -14%, 반도체(SMH) -22%로 둘 다 50·200일선 아래라 둘레 흐름은 약해요.",
-  "num": {
-   "n": 0,
-   "pw": 0,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "AI 데이터센터용 이더넷 네트워크 투자가 크게 늘어요",
-    "for": [
-     "아리스타 3분기 매출 36.6억 달러로 58.5% 늘어 상장 뒤 가장 빨라요. 4분기 전망 39~40억 달러 (Business Wire 2026-11-03)",
-     "시스코 대형 클라우드 회사 AI 매출 전망 75억→90억 달러, 네트워크 주문 28% 늘어요 (시스코 발표 2026-11-12)"
-    ],
-    "against": [
-     "아리스타 2025년 큰 고객 두 곳이 매출의 42%예요. 한 곳이 주문을 줄이면 흔들려요 (2025년 연간 보고서 인용 분석)",
-     "아리스타 이연 매출이 약 69억→68억 달러로 2023년 뒤 처음 줄었어요 (finviz·fourweekmba 2026-11-04)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "반도체가 팔릴 때 실적 받쳐주는 네트워크 쪽으로 돈이 옮겨요",
-    "for": [
-     "24/7 Wall St.는 선거 뒤 AI 부품 회사 대부분이 내릴 때 아리스타만 올랐다고 했어요 (2026-11월)",
-     "반도체 석 달 -22%인데 이 업종 그룹은 82점으로 11위예요 (위 숫자)"
-    ],
-    "against": [
-     "11월 24일 필라델피아 반도체 지수 약 7.9% 하락으로 AI 하드웨어 전반이 흔들렸어요 (MarketWatch 2026-11-20·24)",
-     "아리스타는 8월 실적 뒤 21.9% 빠졌다가 회복 중이라 혼자 센 흐름이라고 하기 어려워요 (finviz 2026-11-04)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "회사 사무실 네트워크(캠퍼스) 교체 주기가 시작돼요",
-    "for": [
-     "시스코 캠퍼스 주문 14%, 기업 주문 15%, 대형 클라우드 회사 뺀 주문 14% 늘어요 (시스코 실적 발표 2026-11-12)"
-    ],
-    "against": [
-     "시스코 제품 이익률이 메모리값 탓에 3.5%포인트 떨어졌어요. 교체는 이제 10%도 안 돼 초기예요 (실적 발표 통화 2026-11-12)"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "AI 데이터센터 네트워크 투자라는 이유는 아리스타(+58.5%)와 시스코(AI 매출 전망 90억 달러) 실적으로 굳게 확인돼요. 다만 이건 이미 있는 '데이터센터' 물길의 네트워크 갈래라 새 물길은 아니에요. 그쪽 갈래로 붙이는 게 맞아요.",
-  "why": "",
-  "wrong": "아리스타 4분기 매출이 39억 달러 아래로 나오거나 2027년 목표를 낮추면 틀린 거예요. 시스코 대형 클라우드 AI 주문이 줄거나 이연 매출이 또 줄어도 마찬가지예요. 업종 순위가 50점 아래로 내려가도 그래요.",
-  "next": "12월 중순 시에나 4분기 실적(전망 17.5억 달러, 1년 전 13.5억), 2월 아리스타 4분기(39~40억 달러), 시스코 2분기(180~182억 달러)를 확인해요.",
-  "chain": [],
-  "chk": [
-   "지도에 이미 적힌 근거가 없어 확인할 것이 없었어요",
-   "추천 목록의 시스코 매출 증가율(-2·3·4·6%)은 실제 1분기 발표 +24%와 크게 달라요. 목록 숫자가 늦게 반영됐을 수 있어요"
-  ],
-  "src": [
-   {
-    "t": "Arista Networks, Inc. Reports Third Quarter 2026 Financial Results",
-    "u": "https://www.morningstar.com/news/business-wire/20261103862513/arista-networks-inc-reports-third-quarter-2026-financial-results",
-    "d": "2026-11-03"
-   },
-   {
-    "t": "Cisco Reports First Quarter Earnings",
-    "u": "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx",
-    "d": "2026-11-12"
-   },
-   {
-    "t": "Cisco posts strongest revenue growth in 15 years as AI demand fuels networking rebound",
-    "u": "https://www.fierce-network.com/broadband/cisco-posts-strongest-revenue-growth-15-years-ai-demand-fuels-networking-rebound",
-    "d": "2026-11-12"
-   },
-   {
-    "t": "Cisco forecasts $9 billion in AI infrastructure revenue in FY27",
-    "u": "https://www.networkworld.com/article/4248551/cisco-forecasts-9-billion-in-ai-infrastructure-revenue-in-fy27.html",
-    "d": "2026-11-12"
-   },
-   {
-    "t": "Arista Networks posts its fastest growth since the IPO and sets a $18.5B 2027 target",
-    "u": "https://finviz.com/news/415038/arista-networks-posts-its-fastest-growth-since-the-ipo-and-sets-a-185b-2027-target-but-stalled-deferred-revenue-and-a-bruised-stock-complicate-the-setup",
-    "d": "2026-11-04"
-   },
-   {
-    "t": "Arista Networks Blows Out Earnings and Rises While Most AI Suppliers Fall After Midterms",
-    "u": "https://247wallst.com/videos/arista-networks-blows-out-earnings-and-rises-while-most-ai-suppliers-fall-after-midterms/",
-    "d": "2026-11-04"
-   },
-   {
-    "t": "Chip stocks see $2.3 trillion weekly wipeout as panic grips the AI trade",
-    "u": "https://morningstar.com/news/marketwatch/20261120526/chip-stocks-see-23-trillion-weekly-wipeout-as-panic-grips-the-ai-trade",
-    "d": "2026-11-20"
-   },
-   {
-    "t": "Arista's Deferred Revenue Dips for First Time Since 2023",
-    "u": "https://fourweekmba.com/ai-aristas-deferred-revenue-dips-for-first-time-since-2023/",
-    "d": "2026-11-04"
-   },
-   {
-    "t": "Ciena FY2026 Q3 earnings press release (8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0000936395/000162828026060245/ex9912026q3earningspressre.htm",
-    "d": "2026-09-03"
-   }
-  ],
-  "px": {},
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-11-12",
-    "t": "광부품(옵틱스) 공급이 가장 빡빡하고 메모리값이 올라 출하와 이익률을 눌러요",
-    "hit": "시스코 제품 이익률 63.7%로 1년 전보다 3.5%포인트 떨어졌어요. 최고경영자는 옵틱스가 다음 분기에 나아질 거라 했어요",
-    "who": [
-     {
-      "n": "Fierce Network",
-      "d": "2026-11-12",
-      "t": "광부품(옵틱스) 공급이 가장 빡빡하고 메모리값이 올라 출하와 이익률을 눌러요",
-      "u": "https://www.fierce-network.com/broadband/cisco-posts-strongest-revenue-growth-15-years-ai-demand-fuels-networking-rebound"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-11-04",
-    "t": "아리스타가 처음 낸 2027년 매출 목표가 약 185억 달러예요. 시장 예상 164억 달러보다 높아 발표 뒤 시간외에 약 9% 올랐어요",
-    "s": "finviz",
-    "u": "https://finviz.com/news/415038/arista-networks-posts-its-fastest-growth-since-the-ipo-and-sets-a-185b-2027-target-but-stalled-deferred-revenue-and-a-bruised-stock-complicate-the-setup"
-   },
-   {
-    "b": "",
-    "d": "2026-11-12",
-    "t": "시스코 새 캠퍼스 스위치는 캠퍼스 스위치 판매의 약 9%뿐이에요. 회사도 교체가 10%도 안 된 아주 초기라고 했어요",
-    "s": "Network World",
-    "u": "https://www.networkworld.com/article/4248551/cisco-forecasts-9-billion-in-ai-infrastructure-revenue-in-fy27.html"
-   },
-   {
-    "b": "",
-    "d": "2026-09-03",
-    "t": "시에나(광통신 장비) 4분기 매출 전망 17.5억 달러로 1년 전 13.5억보다 약 30% 많아요. 데이터센터끼리 잇는 광 연결 수요를 볼 수 있어요",
-    "s": "SEC 8-K 시에나 3분기 발표",
-    "u": "https://www.sec.gov/Archives/edgar/data/0000936395/000162828026060245/ex9912026q3earningspressre.htm"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-06",
   "id": "robot",
   "k": "로봇",
   "new": false,
@@ -12305,6 +12155,241 @@
     "t": "블랙프라이데이까지 7일간 총기 관련 신원조회가 682,308건이었어요. 허가 확인이 섞인 숫자라 월간 숫자와 바로 비교하진 못해요",
     "s": "AmmoLand",
     "u": "https://www.ammoland.com/2026/12/november-2026-gun-sales-surge/"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-13",
+  "id": "exp",
+  "k": "공연·여행",
+  "new": false,
+  "q": "공연은 오고 여행은 갈린다는 이유가 아직 맞나? 12/11 항공주 급등과 한진칼 지분 다툼이 바꾼 게 있나",
+  "reason": "공부 뒤 큰 소식 1건: 대한항공 우 주가 변동성 주의보와 합병 및 경영권 분쟁 팩트 체크 - 블로그차트",
+  "flowing": "mixed",
+  "flow_note": "6종목 모두 50일선 위, 석 달 +6.2%(지도 -4.2%), 큰 거래량 상승일 17/하락일 4로 세요. 한 달 가운데 값 -1.9%는 지도(-0.9%)보다 약하고 항공 회복은 12/11 하루 덕이에요.",
+  "num": {
+   "n": 6,
+   "r1m": -1.9,
+   "r3m": 6.2,
+   "a50": 6,
+   "a200": 5,
+   "a50h": [
+    5,
+    4,
+    6
+   ],
+   "acc": 17,
+   "dis": 4,
+   "pw": 3,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "공연은 실적·선수금이 끌어요",
+    "for": [
+     "라이브네이션 3분기 매출 101억달러 +19%, 2026년 공연 표 판매 +13%(10/19 기준) (10-Q·MBW, 2026-11-05)",
+     "선수금 38억달러 +8%로 3분기 최대예요. 주가는 1년 고점 -0.8%, 업종 130개 중 10위예요 (MBW·지도 숫자 12/11)"
+    ],
+    "against": [
+     "2027년 2월 벌칙 재판에서 티켓마스터 분리까지 거론돼요. 법무부 합의도 아직 법원 최종 승인 대기예요 (TicketNews)",
+     "'2027년 표 판매 두 자릿수 앞섬'은 확인 못 했어요. 2027년 두 자릿수는 후원·광고 쪽이에요 (보도자료)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "미국 항공 주가는 연료값을 따라가요",
+    "for": [
+     "12/11 유가 넉 달 최저(서부텍사스유 77달러)에 유나이티드 +10.8%, 델타 +6.8% (Motley Fool, 2026-12-11)",
+     "제트유 정제 마진이 11월 70달러 넘게에서 40달러로 내렸어요. 델타·유나이티드 모두 다시 50일선 위예요 (Investing.com·지도 숫자)"
+    ],
+    "against": [
+     "유나이티드 4분기 연료 4.80달러 가정, 주당이익 0.50~1.50달러로 예상치 1.76달러를 밑돌았어요 (2026-10-20)",
+     "국제항공운송협회는 2027년 제트유를 배럴당 162달러로 올해보다 조금 높게 봐요. 델타는 한 달 -6.3%예요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "대한항공은 합병 뒤 운임 힘과 지분 다툼",
+    "for": [
+     "미국 노선 일반석 S등급 왕복이 215만원에서 240만원(+11.6%)이 됐어요. 운임 제한은 10월 말에 끝났어요 (서울신문, 2026-12-10)",
+     "조원태 회장 쪽과 호반이 한진칼 지분을 다퉈요. 12/31 기준일·3월 주총이 승부처이고 주주환원 기대가 있어요 (세계일보 11/4)"
+    ],
+    "against": [
+     "다툼은 지주회사 한진칼 일이에요. 대한항공은 한 달 -1.1%이고 큰 거래량 상승일이 1번뿐이에요",
+     "12월 유류할증료는 내렸고(37.01만원에서 33.64만원) 손님 반발이 있어요. '최대 13.9%'는 확인 못 했어요"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "공연은 매출 +19%·표 판매 +13%와 고점 근처 주가가 함께 받쳐줘서 이유가 맞아요. 여행은 여전히 갈려요. 미국 항공사는 12/11 유가 하락으로 50일선 위에 다시 섰지만 장부엔 비싼 연료가 늦게 들어와요. 대한항공 지분 다툼은 주가 이유로 보기엔 근거가 약해요.",
+  "why": "라이브네이션 3분기 매출 +19%(101억달러), 2026년 공연 표 판매 +13%, 선수금 38억달러(+8%)이고 주가는 고점 -0.8%예요. 항공은 연료값에 달렸어요. 12/11 유가가 넉 달 최저로 내려 유나이티드 +10.8%·델타 +6.8%로 다시 50일선 위예요. 대한항공은 운임 제한이 끝나 미국 노선 운임을 11.6% 올렸어요.",
+  "wrong": "유가 하락이 하루로 끝나 델타·유나이티드가 다시 50일선 아래로 가거나, 라이브네이션이 고점에서 10% 넘게 밀리거나, 2월 재판에서 티켓마스터 분리 얘기가 커지면 틀린 거예요.",
+  "next": "12/17 통합 대한항공 주가, 12/31 한진칼 기준일 지분, 1월 중순 유나이티드 4분기(주당이익 0.50~1.50달러), 2월 라이브네이션 2027 표 판매",
+  "chain": [
+   {
+    "n": "공연",
+    "sub": "표·공연장",
+    "note": "큰 공연장과 표 판매를 쥔 곳이 병목이에요. 관객이 늘고 해외가 더 빨라서 라이브네이션이 표·후원으로 돈을 벌어요.",
+    "cos": [
+     "라이브네이션 LYV"
+    ],
+    "why": [
+     {
+      "nm": "라이브네이션 LYV",
+      "why": "3분기 매출 +19%(101억달러), 2026년 표 판매 +13%, 선수금 38억달러. 고점 -0.8%"
+     }
+    ]
+   },
+   {
+    "n": "항공",
+    "sub": "운임·연료",
+    "note": "좌석은 빠듯하고 연료가 이익을 가르는 자리예요. 운임을 올릴 수 있는 대한항공, 그리고 연료값이 내리면 이익이 크게 늘 수 있는 미국 항공사가 걸려요.",
+    "cos": [
+     "대한항공",
+     "얼리전트 ALGT",
+     "유나이티드 UAL",
+     "델타 DAL"
+    ],
+    "why": [
+     {
+      "nm": "대한항공",
+      "why": "3분기 매출 +25.9%(5조448억), 미국 노선 S등급 운임 +11.6%. 50일선 위"
+     },
+     {
+      "nm": "얼리전트 ALGT",
+      "why": "2027년 영업이익률 11.5% 넘게가 목표예요. 석 달 +21.5%, 큰 거래량 상승일 4번"
+     },
+     {
+      "nm": "유나이티드 UAL",
+      "why": "12/11 +10.8%(113.19달러). 4분기 연료 4.80달러 가정이라 유가가 내리면 이익이 크게 움직여요"
+     },
+     {
+      "nm": "델타 DAL",
+      "why": "4분기 매출 약 +20% 전망, 12/11 +6.8%(85.58달러). 한 달은 -6.3%"
+     }
+    ]
+   },
+   {
+    "n": "호텔",
+    "sub": "방값",
+    "note": "방 공급은 천천히 늘어서 방값이 버텨요. 큰 호텔 회사는 수수료로 벌어요.",
+    "cos": [
+     "힐튼 HLT"
+    ],
+    "why": [
+     {
+      "nm": "힐튼 HLT",
+      "why": "3분기 객실당 매출 +5.8%, 올해 전망을 4~4.5%로 올렸어요. 추천 목록 RS 81"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "라이브네이션 매출 +19%: 맞음(3분기 101억달러, 10-Q·MBW)",
+   "2027년 표 판매 두 자릿수 앞섬: 숫자가 다름. 확인된 건 2026년 공연 표 판매 +13%, 2027년 두 자릿수는 후원·광고 쪽",
+   "라이브네이션 고점 -1.6%: 숫자가 다름. 12/11 종가 기준 -0.8%",
+   "미국 항공사 50일선 아래: 숫자가 다름. 12/11 급등 뒤 델타·유나이티드 모두 50일선 위",
+   "10월 실제 연료값 갤런당 4.39달러: 이번엔 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "Live Nation generated $10.1B in Q3, up 19% YoY",
+    "u": "https://musicbusinessworldwide.com/live-nation-generated-10-1b-in-q3-up-19-yoy-as-international-markets-overtook-the-us-in-fan-attendance-this-year",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Live Nation Form 10-Q (2026년 3분기)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Judge Pushes Live Nation Antitrust Case Toward Remedies Fight",
+    "u": "https://www.ticketnews.com/2026/05/judge-pushes-live-nation-antitrust-case-toward-remedies-fight-as-states-seek-new-discovery/",
+    "d": "2026-05-21"
+   },
+   {
+    "t": "Stock Market Today, Dec. 11: American Airlines Soars Nearly 10% as Oil Hits a Four-Month L",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-american-airlines-soars-nearly-10-as-oil-hits-a-four-month-low/",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "American Airlines Stock's Path to $14 Hinges on Sustained Fuel Relief",
+    "u": "https://www.investing.com/analysis/american-airlines-stocks-path-to-14-hinges-on-sustained-fuel-relief-200693430",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "United's $4.80 fuel forecast drags down its fourth quarter",
+    "u": "https://www.airlinerinsider.com/uniteds-4-80-fuel-forecast-drags-down-its-fourth-quarter/",
+    "d": "2026-10-20"
+   },
+   {
+    "t": "운임 슬쩍 올리고 발권은 먹통… 준비 안 된 '통합 대한항공'",
+    "u": "https://www.seoul.co.kr/news/economy/industry/2026/12/10/20261210010001",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "조원태 회장 vs 호반, 경영권 분쟁 재점화...대한항공 주주환원 강화 가능성",
+    "u": "https://www.segye.com/newsView/20261104504016",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "이륙 직전 대한항공 '조종간 쟁탈전'",
+    "u": "https://biz.heraldcorp.com/article/10924005",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Booking Holdings Q3 2026 Earnings Call Transcript",
+    "u": "https://www.webull.com/news/15862229960530944",
+    "d": "2026-11-03"
+   }
+  ],
+  "px": {
+   "LYV": 195.93,
+   "BKNG": 155.47,
+   "DAL": 85.58,
+   "UAL": 113.19,
+   "003490.KS": 31300.0,
+   "ALGT": 95.34
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "항공",
+    "d": "2026-10-20",
+    "t": "유나이티드가 4분기 연료를 갤런당 4.80달러로 잡고 이익 전망을 낮췄어요",
+    "hit": "4분기 주당이익 0.50~1.50달러(예상치 1.76달러). 연료 1센트마다 분기 이익 약 2.5센트",
+    "who": [
+     {
+      "n": "Airliner Insider",
+      "d": "2026-10-20",
+      "u": "https://www.airlinerinsider.com/uniteds-4-80-fuel-forecast-drags-down-its-fourth-quarter/"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "항공",
+    "d": "2026-12-11",
+    "t": "중동 긴장이 풀려 유가가 넉 달 최저(서부텍사스유 77달러)로 내리자 유나이티드 +10.8%, 아메리칸 +9.3%, 델타 +6.8%가 올랐어요",
+    "s": "Motley Fool",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-american-airlines-soars-nearly-10-as-oil-hits-a-four-month-low/"
+   },
+   {
+    "b": "항공",
+    "d": "2026-12-01",
+    "t": "대한항공 12월 유류할증료는 내렸어요. 로스앤젤레스 등 구간 37.01만원에서 33.64만원, 뉴욕 등 구간 40.81만원에서 37.78만원이에요. 기본 운임 인상과는 따로예요",
+    "s": "대한항공 공지",
+    "u": "https://www.koreanair.com/contents/footer/customer-support/notice/2026/2612-infuel?pageNum=1"
+   },
+   {
+    "b": "항공",
+    "d": "2026-12-03",
+    "t": "한진칼(대한항공 지주회사) 지분을 두고 조원태 회장 쪽과 호반이 다퉈요. 조 회장은 블록딜로 32.5만주(0.49%)를 더 샀고, 12/31 기준일·3월 주총이 승부처예요",
+    "s": "헤럴드경제",
+    "u": "https://biz.heraldcorp.com/article/10924005"
    }
   ],
   "applied": true

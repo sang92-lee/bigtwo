@@ -1,7 +1,7 @@
 {
- "t": "2026-12-12T22:27:38+09:00",
+ "t": "2026-12-13T00:27:26+09:00",
  "n": 400,
- "new": 5,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -117,35 +117,6 @@
   "CIEN": "Ciena"
  },
  "items": [
-  {
-   "d": "2026-12-07 08:37",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "케이엔알시스템, 현대모비스 인도법인에 94만달러 규모 시험장비 공급계약 - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAya2NFMXplNV8zcmlnVDdOcGFYd19lMzNuenExaTRmSWlSVUxfSjR0U1duUnpzVXlTakpBb05RVUVReExFLTNaYUFtTTR5MTBXblJsUzAyUU9LVW4x?oc=5",
-   "src": "뉴스핌",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 97
-  },
-  {
-   "d": "2026-12-07 08:45",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[코스피 현미경 분석] HD현대중공업, AIDC 발전엔진 수주로 주가 기지개? - 데일리인베스트",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9BYklva1p5NEZ5N3BuYXlUMDZzSXpyazIwQnI4dENvTVYzZTlYTTJ4QnhsUHMwcHMxeFRaRGpVaU5lQm93RXVTVy1Kbk83Rl9qbFV3b2dIX3pCeVVxU25iMkRxMDV4MmJtY3hj0gFvQVVfeXFMTnYtSmNFN0ZEMjZLdE1obWlkOEt0anJRY1lBOVpBaHdraTNkX2IyQmVkeFN5SnoxcWNLVm91b25DTUU3enNwX3BPOWx2WmFBUjhlSV9vS2tvQVZfTGZIY3RETGRXeGJmS1VNXzR6dGhN?oc=5",
-   "src": "데일리인베스트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-07 08:46",
    "s": "003550.KS",
@@ -802,7 +773,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 67
+   "more": 68
   },
   {
    "d": "2026-12-07 23:44",
@@ -1413,7 +1384,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-08 11:55",
@@ -1428,7 +1399,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-08 12:00",
@@ -1583,7 +1554,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-08 16:08",
@@ -1627,7 +1598,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 645
+   "more": 647
   },
   {
    "d": "2026-12-08 16:42",
@@ -1642,7 +1613,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 55
+   "more": 56
   },
   {
    "d": "2026-12-08 16:43",
@@ -1941,7 +1912,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-09 03:40",
@@ -2026,7 +1997,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-09 06:10",
@@ -2097,7 +2068,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 861
+   "more": 869
   },
   {
    "d": "2026-12-09 07:58",
@@ -2170,7 +2141,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-09 08:52",
@@ -2214,7 +2185,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 467
+   "more": 470
   },
   {
    "d": "2026-12-09 09:23",
@@ -2244,7 +2215,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 655
+   "more": 661
   },
   {
    "d": "2026-12-09 09:32",
@@ -2289,7 +2260,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 62
+   "more": 63
   },
   {
    "d": "2026-12-09 09:42",
@@ -2614,7 +2585,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-09 14:26",
@@ -2714,7 +2685,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-09 16:27",
@@ -2828,7 +2799,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 47
   },
   {
    "d": "2026-12-09 19:41",
@@ -2899,7 +2870,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-09 20:25",
@@ -2914,7 +2885,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-09 20:36",
@@ -3014,7 +2985,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-10 00:05",
@@ -3073,6 +3044,21 @@
    "big": false
   },
   {
+   "d": "2026-12-10 00:45",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, 145억 달러에 모덱서스 인수…사상 최대 규모 - 데일리바이트",
+   "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUjhiZ08yOUNYYXl4ajh1S3pNaWtSQjNQVlZWRHFnc2N0cFlpNnc5ZUJVZHFYYW0wRnl3YWN3dVZNdE9CX3lHYnVCcWRlZmRSQnJZbXVBNnVQRHNUZXA0U2hqRDQxVU1CS3AtR1NLcTFqZ2MxcWpkbmhxSldmQ1FYQ0o1WURxZw?oc=5",
+   "src": "데일리바이트",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "more": 3
+  },
+  {
    "d": "2026-12-10 00:46",
    "s": "034730.KS",
    "nm": "SK",
@@ -3085,7 +3071,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-10 00:51",
@@ -3156,7 +3142,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-10 01:20",
@@ -3410,7 +3396,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-10 06:32",
@@ -3437,20 +3423,6 @@
    "u": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 06:55",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "신약 임상에 바이오주 희비…삼성전자 냉각업체 인수에 관련주 강세-[美증시 특징주] - 한국경제TV",
-   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0zM0FKczBRV1c4d2pEOTNkWWVsRGU1bnFqVVlIWE90RkVfMWZyRFpLWmtxUlY4TlJ5Z2VfaEd2SG5relJGaUMtam0taUJuV3VzN1RPOVFoSDF0UzhqZjY5VjlBQ1ZiOWR4YjRTT0w2R2J5Qi1LcFhV?oc=5",
-   "src": "한국경제TV",
-   "ma": true,
    "warn": false,
    "big": false
   },
@@ -3551,7 +3523,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 53
+   "more": 55
   },
   {
    "d": "2026-12-10 08:00",
@@ -3636,7 +3608,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 123
+   "more": 127
   },
   {
    "d": "2026-12-10 09:14",
@@ -3651,7 +3623,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 43
   },
   {
    "d": "2026-12-10 09:28",
@@ -3722,7 +3694,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 130
+   "more": 135
   },
   {
    "d": "2026-12-10 11:01",
@@ -3737,7 +3709,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 50
   },
   {
    "d": "2026-12-10 11:17",
@@ -4004,7 +3976,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-10 17:31",
@@ -4270,6 +4242,34 @@
    "t": "Morgan Stanley’s Adam Jonas Says SpaceX May Need a $1 Trillion Lead Over Tesla to Revive Merger Talks. Here’s What It Means for a 60-Year-Old With $100,000 in S",
    "u": "https://247wallst.com/investing/2026/12/10/morgan-stanleys-adam-jonas-says-spacex-may-need-a-1-trillion-lead-over-tesla-to-revive-merger-talks-heres-what-it-means-for-a-60-year-old-with-100000-in-spacex/?.tsrc=rss",
    "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-11 01:30",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자는 모덱서스 솔루션을 145억 달러 현금으로 인수하는 방안을 제안했다. - Vietnam.vn",
+   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcFFRVUJwN2RhWHd4SjhEVUowSlBmMVNWYVU0TVcxaEYwcjltelRBWGRlaExfcmtZZ0dUQkJ0QXhiNDhCb3YtSFpmTXVWRTNHZEFMVE84ODFuUXhDODFkbHNjOGxWSm9ub2xCVFhINkx0X3phWHZoZjhsdXNGRl95T0RVN1FqQXhBT3FmdERrbnhZNVBEaW9jOXEyUmJ2WlZLRi1MLVZfWk82UWhBWlBnS2lyWQ?oc=5",
+   "src": "Vietnam.vn",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-11 01:35",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK Rapid, 겨울 이적시장서 대규모 매각 없다…Markus Katzer 단장 \"대량 방출 없다\" - 懂球帝",
+   "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1PTkdGZG5xQ2tNNU9lVTFiYU1ERVF3dTFjNUpuaG5XQ2JnU2NCOVNXbk9ST1lnODRjTjBMVzZpZFZpZEEzNjFQLWd5VUZNREE?oc=5",
+   "src": "懂球帝",
    "ma": true,
    "warn": false,
    "big": false
@@ -4567,7 +4567,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 08:03",
@@ -4596,7 +4596,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-11 08:53",
@@ -4611,7 +4611,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 09:00",
@@ -4626,20 +4626,6 @@
    "ma": false,
    "warn": false,
    "big": false
-  },
-  {
-   "d": "2026-12-11 09:04",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "무디스 \"삼성전자, 19조원 모덱서스 인수에도 재무 영향 제한적\" | - 연합인포맥스",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5KUUxZdmVTTFVtR1c0VnE3c3BoNmVOZGRpYk9iTE9UeklpRzA1eVlHUzVqY0lQdlB5N2s5bWJqQndhYXV6cjVLdUY0by0zdHdmN21qZzY1X0JmajB6TnU3SWZIWk9xRDBabEtzYWhWMHNaeFA0?oc=5",
-   "src": "연합인포맥스",
-   "ma": true,
-   "warn": false,
-   "big": true
   },
   {
    "d": "2026-12-11 09:05",
@@ -4682,7 +4668,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-11 09:54",
@@ -4753,7 +4739,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-11 10:40",
@@ -4838,7 +4824,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-11 11:06",
@@ -4853,7 +4839,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-11 11:17",
@@ -5008,7 +4994,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-11 14:03",
@@ -5023,7 +5009,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 23
   },
   {
    "d": "2026-12-11 14:11",
@@ -5108,7 +5094,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-11 15:38",
@@ -5179,7 +5165,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 16:43",
@@ -5307,7 +5293,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 21:55",
@@ -5770,6 +5756,20 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-12 21:11",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "대한항공 우 주가 변동성 주의보와 합병 및 경영권 분쟁 팩트 체크 - 블로그차트",
+   "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQeHZDYTk1T3hPMlVqdzFBanVuam5SajVhVURUYUNHN3RHVWR0bWk5RDVsaVJjMVdMNXgyVlVpWm95SDI3Y3p3QmxGdW1WeTJ0aWNLczRPbXg3ZXk0THdJbFNvbk42U2kxRHdGM29NUDR1UHJNZVFQa0tKNDNYYUZWNFNaQ2h1d2pxTWMwTVN4SjVWSFFhOW5zYzZvY1lqN3ZS?oc=5",
+   "src": "블로그차트",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-12 21:36",
