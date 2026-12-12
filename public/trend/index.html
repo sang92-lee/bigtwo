@@ -627,6 +627,8 @@ function home(){navRoot();qLoad();
    V.append(hcard({tag:'div',ic:'check',col:'var(--purple)',name:'내 레벨',when:m?(m[1]==='up'?'오늘 올라갔어요':'오늘 내려갔어요'):'',val:'Lv'+L,unit:LVN[L],
      note:(L<5?`다음 레벨: 이 레벨에서 30문제 정답률 80% 이상. 지금 ${st.n}/30문제${st.acc!=null?', '+Math.round(st.acc*100)+'%':''}`:'최고 레벨이에요. 15문제 정답률이 50% 아래로 떨어지면 내려가요.')+'\n'+LVD[L],
      kids:[el('div',{class:'pbar'},[el('i',{style:`width:${pr}%`})])]}))}
+  {const wc=hcard({ic:'rule',col:'var(--orange)',name:'주말 복기',when:'',val:'2',unit:'종목',note:'시장보다 제일 잘된 신호 하나, 못한 신호 하나를 보고 한 줄씩 써요.',go:wrev});V.append(wc);
+   loadFlowPx().then(PX=>{const{R,L}=wrSet(PX),w=wc.querySelector('.when');if(w)w.textContent=!L.length?'아직 없음':L.some(h=>!wrDone(R,h))?'할 차례':'했어요'}).catch(()=>{})}
   V.append(el('h2',{class:'sechead',text:'지금까지'}));
   V.append(el('div',{class:'hpair'},[
     hcard({ic:'rule',col:'var(--teal)',name:'익힌 규칙',val:String(learned),unit:`/ ${RULES.length}`,go:lib}),
@@ -2400,6 +2402,7 @@ function journal(sel){navDeep();if(typeof sel!=='string')sel=null;tab='today';se
   loadMine().forEach(h=>(h.trades||[]).forEach((t,i)=>D(t[0]).me.push({t:tr(h.s,t),h,i})));
   loadClosed().forEach(c=>(c.trades||[]).forEach(t=>D(t[0]).me.push(tr(c.s,t))));
   loadOv().forEach(o=>D(o.d).me.push(`${nmBig(o.s)} 앱은 ${o.app} → 나는 ${o.mine}${o.why?' ('+o.why+')':''}`));
+  Object.entries(loadWR().n).forEach(([k,v])=>{if(v&&v.at&&String(v.t||'').trim())D(ymdL(new Date(v.at))).me.push(`주말 복기 ${nmBig(k.split('|')[0])}: ${v.t}`)});
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('tt-todo-'))continue;const o=JSON.parse(localStorage.getItem(k)||'{}');Object.values(o).forEach(v=>{if(typeof v==='string')D(k.slice(8)).me.push('✓ '+v.replace(/엔진/g,'미너비니'))})}}catch(e){}
   {const G=loadGuess();Object.keys(G).forEach(k=>{const v=Object.values(G[k]);if(v.length)D(k).me.unshift(`먼저 맞히기 ${v.filter(x=>x[0]===x[1]).length}/${v.length}`)})}
   // 달력: 날짜를 누르면 아래에 그날 기록. 점 = 한 줄 쓴 날, 테두리 = 기록이 있는 날
@@ -3295,13 +3298,14 @@ const E2K={};async function e2eKey(k){if(E2K[k])return E2K[k];const b=await cryp
   return E2K[k]=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('bulgidung-v1'),iterations:150000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function seal(k,o){const key=await e2eKey(k),iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));return{v:2,iv:b64e(iv),ct:b64e(ct)}}
 async function unseal(k,d){if(!d||!d.ct)return d||{};try{const key=await e2eKey(k),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(d.iv)},key,b64d(d.ct)),o=JSON.parse(new TextDecoder().decode(pt));o.ts=d.ts;return o}catch(e){return{}}}
-function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),dlog:loadDL(),eng:loadEng(),cl:loadCl(),pick:loadPick(),jnl:loadJ(),guess:loadGuess(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
+function syncBody(){let acct=null;try{acct=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return{watch:loadW(),mine:loadMine(),prog:P,paper:loadPP(),acct,bowl:loadBowl(),closed:loadClosed(),review:loadRev(),ovr:loadOv(),dlog:loadDL(),eng:loadEng(),cl:loadCl(),pick:loadPick(),jnl:loadJ(),wrev:loadWR(),guess:loadGuess(),start:(()=>{try{return JSON.parse(localStorage.getItem('tt-start')||'null')}catch(e){return null}})(),pension:loadPen()}}
 // 서버 쪽이 더 많이 진행됐으면 가져온다 (수련: 푼 문제 수, 가상 계좌: 매매 수)
 function syncTake(d){
   if(Array.isArray(d.pension)&&d.pension.length>=loadPen().length){try{localStorage.setItem(PNKEY,JSON.stringify(d.pension))}catch(e){}}
   if(Array.isArray(d.closed)&&d.closed.length>=loadClosed().length){try{localStorage.setItem(CKEY,JSON.stringify(d.closed))}catch(e){}}
   if(d.start&&d.start.eq&&!localStorage.getItem('tt-start')){try{localStorage.setItem('tt-start',JSON.stringify(d.start))}catch(e){}}
   if(d.guess&&typeof d.guess==='object'){const m=loadGuess();for(const k in d.guess)if(!m[k])m[k]=d.guess[k];try{localStorage.setItem(GSK,JSON.stringify(m))}catch(e){}}
+  if(d.wrev&&typeof d.wrev==='object'){const m=loadWR(),n=d.wrev.n||{};for(const k in n)if(!m.n[k]||(n[k].at||'')>(m.n[k].at||''))m.n[k]=n[k];if(d.wrev.cur&&(!m.cur||d.wrev.cur.wk>m.cur.wk))m.cur=d.wrev.cur;try{localStorage.setItem(WRK,JSON.stringify(m))}catch(e){}}
   if(d.jnl&&typeof d.jnl==='object'){const m=loadJ();for(const k in d.jnl)if(!m[k])m[k]=d.jnl[k];try{localStorage.setItem(JNK,JSON.stringify(m))}catch(e){}}
   if(d.eng&&d.eng.start){const m=loadEng();if(!m||(d.eng.asof||'')>(m.asof||''))try{localStorage.setItem(ENK,JSON.stringify(d.eng))}catch(e){}}
   if(d.pick&&typeof d.pick==='object'){const m=loadPick();for(const k in d.pick)if(!m[k])m[k]=d.pick[k];try{localStorage.setItem(PKK,JSON.stringify(m))}catch(e){}}
@@ -3590,6 +3594,44 @@ function ulogSummary(days){let a=[];try{a=JSON.parse(localStorage.getItem(ULK)||
   const rows=cnt(a.filter(x=>x[1]==='row'),nice).slice(0,8),btns=cnt(a.filter(x=>x[1]==='btn'),nice).slice(0,8),folds=cnt(a.filter(x=>x[1]==='fold'),nice).slice(0,6),todo=a.filter(x=>x[1]==='todo').length,opens=a.filter(x=>x[1]==='open').length;
   return{n:a.length,days:dayset.size,opens,tabs,when,rows,btns,folds,todo}}
 // 내 실력: 판단이 느는지(앞 절반과 뒤 절반 비교)와 승률을 한 화면에. 기록이 적으면 '쌓는 중'
+// ===== 주말 복기 (12/12 해기 "공부는 어떤 식으로 해야 좋을까 · 어렵네" → 하나만, 쉽게) =====
+// 신호 난 지 일주일 넘은 것 중 시장보다 제일 잘된 것 하나·못한 것 하나를 골라 그날 모습을 보여 주고 '왜 그랬을까' 한 줄을 받는다. 한 주(토~금) 동안 같은 두 종목.
+// 적은 줄은 tt-wrev에 (동기화와 Claude 일지 읽기에 실림), 투자 일지의 쓴 날 '내가 한 것'에도 보인다. 5건이 안 되는 것으로 결론을 내지 않게, 화면은 사실만 보여 준다
+const WRK='tt-wrev',loadWR=()=>{try{const r=JSON.parse(localStorage.getItem(WRK)||'{}');return{cur:r.cur||null,n:r.n||{}}}catch(e){return{cur:null,n:{}}}},saveWR=r=>{try{localStorage.setItem(WRK,JSON.stringify(r))}catch(e){}syncPush()};
+const ymdL=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),wrWk=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+1)%7);return ymdL(d)},wrKey=h=>h.s+'|'+h.d,wrDone=(R,h)=>!!(R.n[wrKey(h)]&&String(R.n[wrKey(h)].t||'').trim());
+// 이번 주 두 종목: 이미 정해 뒀으면 그대로, 아니면 새로 고른다 (아직 복기 안 한 것 중 신호가 이번 토요일보다 5일 넘게 앞선 것 = 지난주 금요일까지의 신호)
+function wrSet(PX){const H=((PX&&PX.hits)||[]).filter(h=>h.ex!=null),by={};H.forEach(h=>{by[wrKey(h)]=h});const R=loadWR(),wk=wrWk();
+  if(!(R.cur&&R.cur.wk===wk&&R.cur.ks.some(k=>by[k]))){const c=new Date(wk+'T00:00:00');c.setDate(c.getDate()-5);const cut=ymdL(c),C=H.filter(h=>h.d<cut&&!wrDone(R,h)).sort((a,b)=>b.ex-a.ex),ks=C.length>1?[wrKey(C[0]),wrKey(C.at(-1))]:C.map(wrKey);
+    if(!ks.length)return{R,L:[],H};R.cur={wk,ks};saveWR(R)}
+  return{R,L:R.cur.ks.map(k=>by[k]).filter(Boolean),H}}
+async function wrev(){navDeep();tab='lib';setTabs();header();const h1=document.querySelector('h1');if(h1)h1.textContent='주말 복기';const V=$('view');V.replaceChildren(backStudy());scrollTo(0,0);
+  let PX=null,J=null;try{[PX,J]=await Promise.all([loadFlowPx(),loadCJ().catch(()=>null)]);await flowIndex()}catch(e){}
+  if(!h1||!h1.isConnected||h1.textContent!=='주말 복기'||tab!=='lib')return;   // 기다리는 사이 다른 화면으로 갔으면 그만
+  const{R,L}=wrSet(PX),sgn=v=>(v>=0?'+':'')+v,top=el('div',{class:'verdict info'});
+  const drawTop=()=>{const r=loadWR(),left=L.filter(h=>!wrDone(r,h)).length;top.replaceChildren(el('b',{class:'vbig',text:!L.length?'아직 없음':left?left+'개 남음':'이번 주 끝'}),el('span',{class:'why',text:!L.length?'신호가 난 뒤 일주일이 지나면 토요일에 두 종목이 나와요.':left?'그날 모습을 읽고, 왜 그랬을지 한 줄씩 적어요.':'다음 토요일에 새 두 종목이 나와요.'}))};drawTop();
+  // 그때 Claude가 적은 이유: 굳혀 적은 그날 선택(h.cl)과 같은 판단을 지금 판단·옛 판단(prev)에서 찾는다 (다시 판단한 종목은 지금 판단이 그날 것이 아님)
+  const whyC=h=>{if(!J||!h.cl)return'';const d=new Date(h.d+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);const lim=d.toISOString().slice(0,10),C=[];['yes','no'].forEach(v=>{const e=J[v]&&J[v][h.s];if(e)C.push({...e,v},...(e.prev||[]))});const e=C.find(c=>c.v===h.cl&&String(c.t||'').slice(0,10)<=lim);return e&&e.why||''};
+  const row=(a,b)=>b?el('div',{class:'sec'},[el('span',{text:a}),el('span',{cx:'dots',text:b})]):null;
+  const card=(h,i)=>{const k=wrKey(h),p=h.prof||{},good=L.length>1?i===0:h.ex>=0,nt=R.n[k],
+      ta=el('textarea',{class:'field',rows:'3','aria-label':nmBig(h.s)+' 복기 한 줄',placeholder:(good?'왜 잘 갔을까요?':'왜 못 갔을까요?')+' 그날 모습에서 하나만 골라 적어요'}),sv=el('div',{class:'sub',text:nt&&nt.t?'저장돼 있어요. 고치면 바로 저장돼요':'쓰면 바로 저장돼요'});ta.value=nt&&nt.t||'';
+    ta.addEventListener('input',()=>{const r=loadWR();r.n[k]={t:ta.value,at:new Date().toISOString(),ex:h.ex,ret:h.ret,g:good?1:0};saveWR(r);sv.textContent='저장됨';drawTop()});
+    return el('div',{class:'card',cx:'st8'},[
+      el('div',{class:'verdict '+(good?'ok':'bad')},[el('b',{class:'vbig',text:good?'잘된 것':'못한 것'}),el('span',{class:'why',text:`${nmBig(h.s)}${nmSmall(h.s)?' '+nmSmall(h.s):''} · ${md(h.d)} 신호 · 시장보다 ${ppt(h.ex)}`})]),
+      el('div',{class:'fb',cx:'wide'},[
+        row('결과',`신호 값에서 ${pct(h.ret/100)}\n같은 기간 시장 ${pct(h.mret/100)}\n${md(h.d)}부터 ${md(h.asof)}까지`+(h.hit?'\n손절선에 닿았어요':'')),
+        row('들어간 자리',(h.why||'')+(p.dist!=null?'\n종가가 피벗'+(p.dist>=0?'보다 '+pp(p.dist)+' 위':'까지 '+pp(-p.dist)+' 남음'):'')),
+        row('그날 거래량',p.vol!=null?`평소의 ${p.vol}배\n50일 평균과 견줌`:null),
+        row('상대 강도',p.rs!=null?`RS ${p.rs}\n책 기준은 70 이상`:null),
+        row('실적',p.eps!=null||p.rev!=null?[p.eps!=null?`이익 ${sgn(p.eps)}%`:null,p.rev!=null?`매출 ${sgn(p.rev)}%`:null].filter(Boolean).join(' · ')+'\n지난해 같은 분기와 견줌':null),
+        row('유형 · 등급',[TYS[p.ty],h.g?h.g+'등급':null].filter(Boolean).join(' · ')),
+        row('그날 시장',p.mk),
+        row('물길',sigSrc(h).fl),
+        row('누가 골랐나',`Claude ${h.cl==='yes'?'산다':h.cl==='no'?'안 산다':'판단 없음'} · 미너비니 계좌 ${h.mm?'샀음':'안 삼'}`),
+        row('Claude 이유',whyC(h))]),
+      el('b',{text:'왜 그랬을까 (한 줄)'}),ta,sv])};
+  const cur=new Set(L.map(wrKey)),past=Object.entries(R.n).filter(([k,v])=>!cur.has(k)&&v&&String(v.t||'').trim()).sort((a,b)=>(b[1].at||'')<(a[1].at||'')?-1:1);
+  V.append(grp('이번 복기',L.length||null,'신호 뒤 일주일이 지난 것 중 시장보다 제일 잘된 것과 못한 것',[top,...L.map(card)]));
+  if(past.length)V.append(grp('지난 복기',past.length,null,[el('div',{class:'dlist'},past.map(([k,v])=>{const[s,d]=k.split('|');return el('div',{class:'dsec'},[el('b',{cx:'dots',text:`${nmBig(s)} · ${md(d)} 신호 · ${v.g?'잘된 것':'못한 것'}${v.ex!=null?' · 시장보다 '+ppt(v.ex):''}`}),el('p',{class:'t15',text:v.t})])}))]))}
 function mySkill(){navDeep();tab='lib';setTabs();header();{const h=document.querySelector('h1');if(h)h.textContent='내 실력'}const V=$('view');V.replaceChildren(backStudy());
   const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,P100=v=>v==null?'–':Math.round(v*100)+'%';
   // 앞 절반 → 뒤 절반. need개보다 적으면 비교 안 함
@@ -3773,7 +3815,8 @@ new MutationObserver(()=>{const hd=document.querySelector('header'),f=$('view').
     if(/eng/.test(D)){try{saveMine(loadMine().map(h=>({...h,qty:5})));const b=loadBal();b.cash=5000000;saveBal(b);localStorage.setItem(GSK,JSON.stringify({[today()]:{META:['보유','보유'],ANET:['보유','보유']}}));
       const M=await loadMkt();MKV0=mktVerdict(M);const R=[];await Promise.all(loadMine().map(async h=>{try{R.push({s:h.s,h,q:await quote(h.s)})}catch(e){}}));
       const E2=engStart(R);try{await flowIndex()}catch(e){}await engStep(E2,M.ag);E2.hist.push([M.ag.asof,await engValue(E2),myTotal(R),today()]);saveEng(E2)}catch(e){console.error(e)}}
-    ({today:todayTab,flow:flowTab,home,prac,lib,mkt:()=>market($('view')),surge:()=>surge($('view')),watch:()=>watch($('view')),mine:()=>mine($('view')),
+    if(D==='wrev-done'){try{const{R,L,H}=wrSet(await loadFlowPx()),o=H.find(h=>!L.includes(h));[...L,o].filter(Boolean).forEach((h,i)=>{R.n[wrKey(h)]={t:i===1?'피벗을 넘기 전에 들어간 자리였고 거래량도 평소와 비슷했어요':'거래량이 평소의 두 배를 넘었고 이익이 크게 늘던 회사였어요',at:new Date(Date.now()-(i===2?7*864e5:0)).toISOString(),ex:h.ex,ret:h.ret,g:i===1?0:1}});saveWR(R)}catch(e){console.error(e)}}
+    ({today:todayTab,flow:flowTab,home,prac,lib,wrev,mkt:()=>market($('view')),surge:()=>surge($('view')),watch:()=>watch($('view')),mine:()=>mine($('view')),
       // 연습 문제 화면(마지막 검증이 보게): replay = 실전 리플레이 250일, trade = 매매 한 판, drill = 차트 한 장 통째로
       replay:()=>{S={list:['replay'],i:0,ok:0,n:0,retry:new Set(),free:true};step()},trade:()=>{S={list:['trade'],i:0,ok:0,n:0,retry:new Set(),free:true};step()},drill:()=>{S={list:['d:full'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}}[k]||home)();return}
   ulog('open','');
