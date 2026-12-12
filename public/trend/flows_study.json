@@ -1,246 +1,6 @@
 [
  {
   "d": "2026-12-06",
-  "id": "sec",
-  "k": "보안",
-  "new": false,
-  "q": "보안주가 조정장에서도 홀로 강한 이유가 'AI가 지킬 곳을 늘렸다'로 여전히 설명되나, 암호 경고는 실적인가 계기인가",
-  "reason": "공부 뒤 큰 소식 1건: What Could The NSA Quantum Warning Mean For Palo Alto Networ",
-  "flowing": "yes",
-  "flow_note": "보안 14종목 모두 50·200일선 위(한 달 전 50일선 위 7개)이고 한 달 가운데 값 +33.2%예요. 지도 전체 +2.8%, 소프트웨어 ETF 50일선 아래와 대비돼요. 장비 업종 그룹 2위예요.",
-  "num": {
-   "n": 14,
-   "r1m": 33.2,
-   "r3m": 35.8,
-   "a50": 14,
-   "a200": 14,
-   "a50h": [
-    7,
-    8,
-    14
-   ],
-   "acc": 86,
-   "dis": 47,
-   "pw": 5,
-   "tr": "up"
-  },
-  "hyp": [
-   {
-    "t": "AI 공격·AI 에이전트로 지킬 곳이 늘어 반복 매출이 빨라졌다",
-    "for": [
-     "크라우드스트라이크 새 연간 반복 매출 4.19억 달러 +58%, 연간 목표 +45%로 올림 (FourWeekMBA·회사 발표, 2026-11-23)",
-     "센티넬원 3분기 매출 +22%, 3분기 기준 새 반복 매출 최대 5,800만 달러, 연간 전망 올림 (StockAnalysis, 2026-12-03)",
-     "팔로알토 AI 보안 연간 반복 매출 약 1.7억 달러, 석 달 새 +45% (247 Wall St., 2026-11-18)"
-    ],
-    "against": [
-     "팔로알토 +66%는 사이버아크·크로노스피어 인수분 포함이고, 인수분 뺀 성장률은 안 밝혔어요 (회사 8-K, 2026-11-18)",
-     "옥타 매출은 +12%에 그쳤고 4분기 이익 가이던스가 예상보다 낮았어요 (2026-12-01)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "12월 초 새 암호로 바꾸라는 경고가 교체 수요 기대를 키웠다",
-    "for": [
-     "국가안보국과 아마존·애플·구글·마이크로소프트 등 8곳이 '새 암호로 서둘러' 공동 경고 (CNBC·Al Jazeera, 2026-12-03)",
-     "영국 국가사이버보안센터도 동의하고 2031년까지 바꾸라고 함 (Al Jazeera, 2026-12-03)"
-    ],
-    "against": [
-     "국가안보국은 '지금 당장 널리 퍼진 위협은 아니다'라고 했어요 (Al Jazeera, 2026-12-03)",
-     "암호 교체 매출은 아직 어느 회사 실적에도 따로 안 보여요"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "한국은 은행 해킹과 2027년 공시 확대로 보안 예산이 는다",
-    "for": [
-     "10월 초 5대 은행이 모두 공격받았고 3곳에서 고객정보 유출, AI 도구 흔적 (다음·SBS Biz, 2026-10)",
-     "2027-01-01부터 정보보호 공시 대상이 666곳에서 상장사 전체 2,673곳으로 넓어져요 (법률신문)"
-    ],
-    "against": [
-     "공시는 투자액을 공개하라는 의무이지 투자하라는 의무가 아니에요",
-     "한국 보안주 실적 숫자는 확인 못 했고, 석 달 +140~220%로 이미 크게 올랐어요"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "found",
-  "sum": "돈은 확실히 와요. 바탕은 AI로 지킬 곳이 늘어 크라우드스트라이크·센티넬원의 새 반복 매출이 기록을 낸 거예요. 12-03 암호 경고는 실적보다는 주가를 움직인 계기예요. 팔로알토 +66%에는 인수분이 섞여 있다는 점을 알고 봐야 해요.",
-  "why": "AI가 해킹을 돕고 회사 안에서 에이전트로 일하니 지킬 곳이 늘었어요. 크라우드스트라이크 새 반복 매출 +58%, 센티넬원도 3분기 최대치예요. 12-03 국가안보국·빅테크 8곳의 새 암호 경고가 불을 붙였어요. 한국은 10월 은행 해킹과 2027년 1월 공시 확대가 겹쳤어요.",
-  "wrong": "2~3월 실적에서 새 반복 매출 증가가 꺾이거나, 암호 경고로 오른 옥타·클라우드플레어가 50일선 아래로 내려가면 약해져요. 한국은 공시 시행 뒤에도 수주 숫자가 없으면요.",
-  "next": "2027-01-26 컴볼트 구독 반복 매출 12.05~12.15억 달러, 2월 팔로알토 차세대 보안 반복 매출 102.0~102.2억 달러, 3월 크라우드스트라이크 반복 매출 67.1억 달러",
-  "chain": [
-   {
-    "n": "위협 탐지",
-    "sub": "AI 공격 막",
-    "note": "AI 공격은 빠르고 많아서 AI로 막는 탐지 플랫폼이 병목이에요. 반복 매출이 실제로 빨라진 곳이 돈을 벌어요.",
-    "cos": [
-     "크라우드스트라이크 CRWD",
-     "팔로알토 PANW",
-     "안랩",
-     "지니언스"
-    ],
-    "why": [
-     {
-      "nm": "크라우드스트라이크 CRWD",
-      "why": "새 반복 매출 4.19억 달러 +58%, 매출 +28%, 연간 목표 +45%로 올림"
-     },
-     {
-      "nm": "팔로알토 PANW",
-      "why": "차세대 보안 반복 매출 97.3억 달러 +66%(인수분 포함), AI 보안 1.7억 달러"
-     },
-     {
-      "nm": "안랩",
-      "why": "은행 해킹 뒤 국내 대표 백신·관제 업체예요. 석 달 +186%로 이미 크게 올랐고 실적은 확인 못 함"
-     },
-     {
-      "nm": "지니언스",
-      "why": "단말 탐지·네트워크 접근 통제 업체예요. 석 달 +221%로 이미 크게 올랐고 실적은 확인 못 함"
-     }
-    ]
-   },
-   {
-    "n": "신원·권한",
-    "sub": "에이전트 신원",
-    "note": "AI 에이전트마다 신원과 권한을 줘야 해서 로그인·권한 관리가 새 관문이에요.",
-    "cos": [
-     "옥타 OKTA",
-     "라온시큐어"
-    ],
-    "why": [
-     {
-      "nm": "옥타 OKTA",
-      "why": "3분기 매출 8.34억 달러 +12%, 연간 전망 올림. 4분기 이익 가이던스는 낮음"
-     },
-     {
-      "nm": "라온시큐어",
-      "why": "국내 인증·신원 업체예요. 석 달 +141%로 이미 크게 올랐고 실적은 확인 못 함"
-     }
-    ]
-   },
-   {
-    "n": "암호 바꾸기",
-    "sub": "새 암호 교체",
-    "note": "2031년까지 통신 암호를 바꿔야 해서 연결 길목을 쥔 곳이 먼저 수혜를 봐요. 다만 매출은 아직 안 보여요.",
-    "cos": [
-     "클라우드플레어 NET",
-     "팔로알토 PANW"
-    ],
-    "why": [
-     {
-      "nm": "클라우드플레어 NET",
-      "why": "빅테크 8곳 공동 경고에 참여했어요. 매출 증가율이 +34%에서 +39%로 빨라짐"
-     },
-     {
-      "nm": "팔로알토 PANW",
-      "why": "방화벽·접속 장비 교체 길목이에요. 연간 매출 전망 145.2~145.7억 달러"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "크라우드스트라이크 새 반복 매출 +58%: 맞음 (4.19억 달러, 2026-11-23 발표)",
-   "팔로알토 차세대 보안 반복 매출 +66%: 맞음. 단 사이버아크·크로노스피어 인수분이 들어 있고, 인수분 뺀 성장률은 안 밝힘",
-   "12-02 국가안보국·빅테크 8곳 경고: 내용은 맞음. 확인한 기사 날짜는 12-03이고, '당장 널리 퍼진 위협은 아님'이라는 단서도 있어요",
-   "옥타 장 마감 후 -7%: 대체로 맞음. 확인한 숫자는 약 -8%, 4분기 주당순이익 가이던스 0.97~0.99달러 (예상 1.03달러)",
-   "한국 은행 해킹·2027년 1월 공시 확대: 맞음. 해킹은 10월 초 5대 은행, 공시 대상은 666곳에서 2,673곳으로"
-  ],
-  "src": [
-   {
-    "t": "'Do not ignore this': Tech giants urge post-quantum encryption after NSA cybersecurity war",
-    "u": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "Tech giants urge shift to post-quantum encryption after US gov't warning",
-    "u": "https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "CrowdStrike Adds a Record $419M of ARR, Up 58%, Buys Zscaler",
-    "u": "https://fourweekmba.com/ai-crowdstrike-adds-a-record-419m-of-arr-up-58-buys-zscaler/",
-    "d": "2026-11-23"
-   },
-   {
-    "t": "Palo Alto Networks Fiscal First Quarter 2027 Results (8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex991q127earningsrelease.htm",
-    "d": "2026-11-18"
-   },
-   {
-    "t": "Palo Alto Networks Posts Record Q1 and a Rare NGS ARR Beat",
-    "u": "https://247wallst.com/cards/arora-is-pointing-at-next-gen-security-arr-the-metric-that-panw-quote-01m7r7t18crdmhbrp5cf6kwxkg",
-    "d": "2026-11-18"
-   },
-   {
-    "t": "Okta Shares Fall After Q3 Revenue Rises 12%",
-    "u": "https://www.insiderfinance.io/news/okta-shares-fall-after-q3-revenue-rises-12",
-    "d": "2026-12-01"
-   },
-   {
-    "t": "SentinelOne's Q3 revenue grows 22%, raises its outlook",
-    "u": "https://stockanalysis.com/news/sentinelone-q3-fy2027-earnings-outlook-raised/",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "정보보호 공시의무, 2027년부터 전체 상장사 등으로 확대",
-    "u": "https://www.lawtimes.co.kr/news/articleView.html?idxno=228727",
-    "d": "2026-10-20"
-   },
-   {
-    "t": "5대 은행 모두 뚫렸다…현실화 된 'AI 해킹' 당국 긴급회의",
-    "u": "https://v.daum.net/v/tUyUSqDgla?f=p",
-    "d": "2026-10-04"
-   },
-   {
-    "t": "금융권 AI 해킹에 공포 확산…들썩이는 '보안주'",
-    "u": "https://biz.sbs.co.kr/amp/article/20000338519",
-    "d": "2026-10-04"
-   }
-  ],
-  "px": {
-   "CRWD": 267.31,
-   "PANW": 466.61,
-   "ZS": 296.94,
-   "053800.KQ": 166400.0,
-   "CVLT": 180.26,
-   "OKTA": 228.41,
-   "042510.KQ": 20900.0,
-   "263860.KQ": 54400.0,
-   "NET": 384.01,
-   "LAES": 3.37,
-   "RBRK": 122.65,
-   "FTNT": 178.25,
-   "CHKP": 181.75,
-   "FFIV": 395.9
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [],
-  "memo": [
-   {
-    "b": "위협 탐지",
-    "d": "2026-12-03",
-    "t": "센티넬원 3분기 매출 3.15억 달러 +22%, 반복 매출 12.8억 달러 +21%, 3분기 기준 새 반복 매출 최대 5,800만 달러예요. 연간 전망을 올렸어요.",
-    "s": "StockAnalysis",
-    "u": "https://stockanalysis.com/news/sentinelone-q3-fy2027-earnings-outlook-raised/"
-   },
-   {
-    "b": "위협 탐지",
-    "d": "2026-11-23",
-    "t": "크라우드스트라이크 고객이 모듈을 골라 쓰는 '팰컨 플렉스' 반복 매출이 27.9억 달러, 1년에 2배가 됐어요. 고객이 더 많이 쓰고 있어요.",
-    "s": "CrowdStrike 실적 요약(Pu",
-    "u": "https://pulse2.com/crowdstrike-reports-record-arr-and-cash-flow-as-falcon-platform-adoption-accelerates/"
-   },
-   {
-    "b": "암호 바꾸기",
-    "d": "2026-12-03",
-    "t": "영국 국가사이버보안센터도 미국 경고에 동의했고, 2031년까지 새 암호로 바꾸라고 했어요. 교체가 몇 년에 걸친 일이라는 뜻이에요.",
-    "s": "Al Jazeera",
-    "u": "https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-06",
   "id": "g-medical-nursing-services",
   "k": "재택의료",
   "new": true,
@@ -12340,5 +12100,247 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-13",
+  "id": "war",
+  "k": "에너지·해운",
+  "new": false,
+  "q": "호르무즈가 아직 막혔는데 왜 에너지·해운·화학에서 돈이 빠지고, 왜 액화천연가스(LNG)만 버티나?",
+  "reason": "공부한 적 없음",
+  "flowing": "no",
+  "flow_note": "6개 중 4개가 빠지는 중이고 50일선 위는 2개예요. 에너지 ETF는 3달 -8.3%로 하위권이고, 정유 업종은 18점, 화학은 37점이에요. 추천 144종목에 이 물길 대형주는 없어요. 셰니어만 50일선 위, 석 달 +13%예요.",
+  "num": {
+   "n": 6,
+   "r1m": -6.1,
+   "r3m": -5.7,
+   "a50": 2,
+   "a200": 3,
+   "a50h": [
+    4,
+    1,
+    2
+   ],
+   "acc": 10,
+   "dis": 12,
+   "pw": 2,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "중동 공급이 돌아오고 2027년 과잉 전망이 나와 유가 웃돈이 빠짐",
+    "for": [
+     "브렌트유 12/8 89.63달러, 유조선 공격에도 4일 내리 하락 (qz·ukrmedia 2026-12-08)",
+     "아람코, 1월 아시아 판매가를 3달 연속 내려 기준가보다 8달러 싸게 (24newshd 2026-12-07)",
+     "IEA는 2027년에 하루 380만 배럴이 남는다고 보고, 골드만은 2027 평균 88달러를 전망 (houseofsaud·blockonomi, 12월)",
+     "숫자: 에너지 ETF 20일 -8.6%, 석유 생산 업종 33점, 정유 18점, 엑슨 50일선·200일선 아래"
+    ],
+    "against": [
+     "호르무즈 통행은 아직 전쟁 전보다 약 80% 적어요. 사고가 나면 웃돈이 다시 붙을 수 있어요 (UKMTO 2026-12-11)",
+     "아람코가 내린 폭은 1달러로, 시장이 예상한 5달러보다 작았어요 (Oil & Gas Middle East, 12월)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "카타르 설비가 2029년까지 빠져 미국 LNG 수출(셰니어)만 이익이 늘어남",
+    "for": [
+     "카타르 장관: 4·6호기(수출 능력 17%)는 2029년 중후반 재가동, 불가항력은 복구 때까지 유지 (도하 포럼 2026-12-05)",
+     "셰니어 3분기: 2026 배당 가능 현금흐름 전망 53~58억→60.5~65.5억 달러, 화물 188척 최대 (보도자료 2026-10-29)",
+     "카타르에너지가 10월 셰니어에서 해마다 최대 400만 톤을 사기로 장기계약 (IntelliNews)",
+     "숫자: 셰니어 50일선 위, 석 달 +13%, 업종 안 1등"
+    ],
+    "against": [
+     "아시아 LNG 값(JKM)이 12/4 24달러대 초반으로 밀림, 한 주 전엔 26달러대 (Global LNG Hub 2026-12-07)",
+     "라이스타드는 카타르 물량이 돌아와 2027년 세계 LNG 생산이 6,600만 톤 늘 거라고 봐요 (EnergyReader, 날짜 확인 못 함)",
+     "Oil/Gas Transmission 업종은 54점으로 가운데쯤이에요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "화학 급락은 중동 공급 회복보다 금리·수요 같은 거시 요인 탓",
+    "for": [
+     "화학주가 일제히 3~4% 빠졌는데 금리 인상·11월 물가 탓이라는 글이 있어요 (Tickeron, 12월, 한 곳만)",
+     "씨티가 다우·라이온델바젤을 중립으로 낮춤, 수요가 약해 폴리에틸렌 값이 오를 여지가 적대요 (Yahoo, 9월 말쯤)"
+    ],
+    "against": [
+     "라이온델바젤 재무책임자: 11월 폴리에틸렌 재고 35~36일로 적정(45일)보다 빠듯, 중동 물량은 2027년까지 정상화 어려움 (Investing.com, 날짜 확인 못 함)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "호르무즈 통행은 아직 80% 적은데도 2027년에 기름이 남는다는 전망과 사우디 판매가 인하로 유가 웃돈이 빠지고 있어요. 카타르 LNG 설비 17%가 2029년까지 멈춰 셰니어만 전망을 올리며 버텨요. 화학이 이렇게 크게 빠진 이유는 아직 분명하지 않아요.",
+  "why": "호르무즈 통행은 아직 약 80% 적어요(UKMTO 12/11). 그래도 2027년 하루 200만~380만 배럴 과잉 전망에 브렌트유가 89달러대로 내렸고(12/8), 아람코는 아시아 판매가를 3달 연속 내렸어요. 카타르 LNG 4·6호기(17%)는 2029년 중후반에야 돌아와요. 셰니어는 올해 현금흐름 전망을 60.5~65.5억 달러로 올렸어요.",
+  "wrong": "브렌트가 다시 100달러를 넘고 엑슨·인터내셔널 시웨이즈가 50일선 위로 올라오면 웃돈 빠짐이 틀린 거예요. 아시아 LNG 값이 20달러 아래로 가고 셰니어가 50일선 아래로 내려가면 LNG 예외도 틀린 거예요.",
+  "next": "12월 IEA 월보의 2027 과잉 숫자(하루 380만 배럴 유지?), 1월 초 아람코 2월 판매가, UKMTO 주간 통행(12/3~9 161척), 셰니어 4분기 실적(2월)",
+  "chain": [
+   {
+    "n": "LNG",
+    "sub": "미국 수출",
+    "note": "카타르 설비가 2029년까지 빠지고 호르무즈가 막혀, 해협 밖 미국 액화 설비가 병목이에요. 장기계약 물량과 마진을 가진 수출업자가 돈을 벌어요.",
+    "cos": [
+     "셰니어 LNG"
+    ],
+    "why": [
+     {
+      "nm": "셰니어 LNG",
+      "why": "미국 최대 LNG 수출업자예요. 3분기 화물 188척(+17%), 2026 현금흐름 전망 상향, 배당 +12%"
+     }
+    ]
+   },
+   {
+    "n": "유조선",
+    "sub": "운임 식는 중",
+    "note": "해협을 지나는 배가 적어 먼 길을 돌던 웃돈이 운임을 받쳐 왔어요. 그런데 공급 과잉 전망으로 대형 유조선 운임이 내려가고 있어요(발틱 12/4).",
+    "cos": [
+     "인터내셔널 시웨이즈 INSW"
+    ],
+    "why": [
+     {
+      "nm": "인터내셔널 시웨이즈 INSW",
+      "why": "원유·석유제품 유조선 회사예요. 50일선 아래, 석 달 -4.3%, 1년 고점에서 -19.8%"
+     }
+    ]
+   },
+   {
+    "n": "화학",
+    "sub": "공급 과잉",
+    "note": "중동 석유화학 물량이 돌아오면 폴리에틸렌 웃돈이 사라져요. 재고가 빠듯하다는 말도 있지만 주가는 크게 빠졌어요.",
+    "cos": [
+     "다우 DOW",
+     "라이온델바젤 LYB"
+    ],
+    "why": [
+     {
+      "nm": "다우 DOW",
+      "why": "폴리에틸렌 대형 업체예요. 한 달 -20.4%, 1년 고점에서 -38%, 50일선·200일선 아래"
+     },
+     {
+      "nm": "라이온델바젤 LYB",
+      "why": "폴리에틸렌·폴리프로필렌 업체예요. 한 달 -23.3%, 1년 고점에서 -41.6%, 유럽 공장 가동률을 낮췄어요"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "호르무즈 통행 약 65% 적음 → 숫자가 다름: UKMTO 12/11 주간 보고는 약 80% 적음(12/3~9 확인된 통행 161척)",
+   "브렌트 12/4 92달러 아래 → 방향은 맞음: 12/8 89.63달러로 4일 연속 하락. 12/4 값 자체는 확인 못 함",
+   "카타르 LNG 설비 2029년 복구 → 맞음: 4·6호기(수출 능력 17%) 2029년 중후반, 불가항력은 복구 때까지 유지(12/5)",
+   "사우디 1월 아시아 판매가 수십 년 최저 → 부분 맞음: 3달 연속 인하, 기준가보다 8달러 쌈. '20여 년 최저'는 한 곳만 말함",
+   "셰니어 이익 전망이 오름 → 맞음: 10/29 2026 현금흐름 전망 53~58억→60.5~65.5억 달러"
+  ],
+  "src": [
+   {
+    "t": "Brent crude holds near $90 as supply surplus outweighs Hormuz risks",
+    "u": "https://qz.com/brent-crude-near-90-supply-surplus-hormuz-risks-120826",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "Oil prices drop for fourth consecutive day despite attacks in Strait of Hormuz",
+    "u": "https://ukrmedia.news/en/economics/global-oil-prices-brent-below-90-forecasts-2027/",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "Saudi Arabia cuts Asia oil prices for a third month",
+    "u": "https://www.24newshd.tv/07-Dec-2026/saudi-arabia-cuts-asia-oil-prices-third-month",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "Aramco cuts January Arab Light price for Asia by less than traders expected",
+    "u": "https://www.oilandgasmiddleeast.com/news/arab-light-january-osp",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "QatarEnergy's damaged facilities to be back online ahead of schedule",
+    "u": "https://www.thenationalnews.com/business/energy/2026/12/05/qatarenergys-damaged-facilities-to-be-back-online-ahead-of-schedule-energy-minister-says/",
+    "d": "2026-12-05"
+   },
+   {
+    "t": "Cheniere Reports Third Quarter 2026 Results, Raises Full Year 2026 Financial Guidance",
+    "u": "https://lngir.cheniere.com/news-events/press-releases/detail/349/cheniere-reports-third-quarter-2026-results-raises-full",
+    "d": "2026-10-29"
+   },
+   {
+    "t": "Strait of Hormuz shipping traffic down 80% from pre-war levels: UK maritime agency",
+    "u": "https://aa.com.tr/en/us-israel-iran-war/strait-of-hormuz-shipping-traffic-down-80-from-pre-war-levels-uk-maritime-agency/4155976",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "Natural gas prices weekly update: JKM, TTF and Henry Hub",
+    "u": "https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-7-december-2026/",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "Baltic Exchange Weekly Report - 4 December 2026",
+    "u": "https://thedcn.com.au/news/baltic-exchange-weekly-report-4-december-2026",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "Goldman Sachs Oil Forecast: Brent to Average $88 in 2027 as Hormuz Supply Adapts",
+    "u": "https://blockonomi.com/goldman-sachs-oil-forecast-brent-to-average-88-in-2027-as-hormuz-supply-adapts/",
+    "d": "2026-12-08"
+   }
+  ],
+  "px": {
+   "XOM": 152.54,
+   "LNG": 309.21,
+   "INSW": 96.6,
+   "036460.KS": 36700.0,
+   "DOW": 25.61,
+   "LYB": 47.41
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "LNG",
+    "d": "2026-12-04",
+    "t": "아시아 LNG 값이 꺾임: 동북아 수요가 약함",
+    "hit": "JKM 1월물이 한 주 만에 26달러대 중반→24달러대 초반, 수출업자 현물 마진이 줄 수 있어요",
+    "who": [
+     {
+      "n": "Global LNG Hub",
+      "d": "2026-12-04",
+      "u": "https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-7-december-2026/"
+     }
+    ]
+   },
+   {
+    "b": "LNG",
+    "d": "2026-12-05",
+    "t": "카타르가 부서진 설비를 예정보다 빨리 고친다고 밝힘",
+    "hit": "4·6호기(17%) 복구가 처음 말한 3~5년에서 2029년 중후반으로 당겨짐, 미국 LNG 웃돈이 짧아질 수 있어요",
+    "who": [
+     {
+      "n": "The National",
+      "d": "2026-12-05",
+      "u": "https://www.thenationalnews.com/business/energy/2026/12/05/qatarenergys-damaged-facilities-to-be-back-online-ahead-of-schedule-energy-minister-says/"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "LNG",
+    "d": "2026-10-29",
+    "t": "셰니어 3분기 화물 188척으로 최대(+17%). 2026 현금흐름 전망 60.5~65.5억 달러로 올리고, 분기 배당 0.625달러로 12% 넘게 올렸어요",
+    "s": "Cheniere 보도자료",
+    "u": "https://lngir.cheniere.com/news-events/press-releases/detail/349/cheniere-reports-third-quarter-2026-results-raises-full"
+   },
+   {
+    "b": "",
+    "d": "2026-12-11",
+    "t": "호르무즈 12/3~9 확인된 통행 161척(나감 70·들어옴 91)으로 전쟁 전보다 약 80% 적어요. 그래도 유가는 공급 과잉 걱정에 내렸어요",
+    "s": "Anadolu(UKMTO 인용)",
+    "u": "https://aa.com.tr/en/us-israel-iran-war/strait-of-hormuz-shipping-traffic-down-80-from-pre-war-levels-uk-maritime-agency/4155976"
+   },
+   {
+    "b": "LNG",
+    "d": "2026-12-05",
+    "t": "카타르는 호르무즈로 장비를 들여오지 못해 노스필드 사우스 확장도 미뤘어요. 새 카타르 물량이 늦어지는 것도 미국 수출 쪽에 힘이 돼요",
+    "s": "IntelliNews",
+    "u": "https://www.intellinews.com/qatar-turns-lng-trader-as-hormuz-blockade-delays-its-north-field-expansion/"
+   }
+  ],
+  "applied": true
  }
 ]
