@@ -150,22 +150,30 @@ try:
     except Exception as e: print('hits freeze fail', e)
     HITS = HITS[-5000:]   # 배우려고 쌓는 기록이라 지우지 않는다 (1건 0.4KB, 5000건 = 약 2MB)
     json.dump(HITS, open(HP, 'w'), ensure_ascii=False, separators=(',', ':'))
-    need = sorted({h['s'] for h in HITS} - set(D))
+    need = sorted(({h['s'] for h in HITS} | {'SPY'}) - set(D))   # SPY: 같은 기간 시장과 견주려고
     if need:
         try:
             dd = yf.download(need, period='1y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
             for s in need:
-                try: D[s] = (dd[s] if len(need) > 1 else dd).dropna(subset=['Close'])
+                try: D[s] = (dd[s] if isinstance(dd.columns, pd.MultiIndex) else dd).dropna(subset=['Close'])
                 except Exception: pass
         except Exception as e: print('hits download fail', e)
+    # 같은 기간 시장(S&P500 = SPY 종가)과 견주기: 장이 다 빠진 때 난 신호가 전부 틀린 것으로 읽히지 않게 (해기 2026-12-12 "그날의 장에 따라서도")
+    #  mret = 신호 날 종가 → 결과 잰 날 종가의 시장 수익, ex = ret - mret (%p). 손절에 닿은 신호는 닿은 날까지의 시장 수익(hmret)도 적는다
+    MC = {}
+    try: MC = {str(i.date()): float(v) for i, v in D['SPY']['Close'].items()}
+    except Exception as e: print('hits market fail', e)
+    mkr = lambda a, b: round((MC[b]/MC[a]-1)*100, 1) if (a in MC and b in MC) else None
     for h in HITS:
-        x = D.get(h['s']); h['now'] = None; h['ret'] = None
+        x = D.get(h['s']); h['now'] = None; h['ret'] = None; h['mret'] = None; h['ex'] = None
         if x is None or not len(x): continue
         ld = str(x.index[-1].date())
         if ld > h['d']:   # 신호 다음 날부터의 수익만 (같은 날이면 아직 결과 없음)
             h['now'] = round(float(x['Close'].iloc[-1]), 2); h['ret'] = round((h['now']/h['px']-1)*100, 1); h['asof'] = ld
-            lo = float(x['Low'][x.index > h['d']].min())
-            if h.get('stop') and lo <= h['stop']: h['hit'] = 1   # 손절선에 닿은 적 있음
+            h['mret'] = mkr(h['d'], ld); h['ex'] = round(h['ret'] - h['mret'], 1) if h['mret'] is not None else None
+            lows = x['Low'][x.index > h['d']]; lo = float(lows.min())
+            if h.get('stop') and lo <= h['stop']:   # 손절선에 닿은 적 있음
+                h['hit'] = 1; h['hmret'] = mkr(h['d'], str(lows[lows <= h['stop']].index[0].date()))
 except Exception as e: print('hits fail', e)
 # 지도 장부(flows_track.json): 종목이 물길·갈래에 처음 보인 날과 그때 마지막 종가를 적어 둔다 — flows.json엔 종목별 올린 날이 없어서,
 # 나중에 '지도에 올린 날부터 어느 물길이 잘됐나'를 보려면 지금부터 적어야 한다. 장부를 시작한 날 이미 있던 종목은 seed=1 (그날 새로 올린 게 아님).

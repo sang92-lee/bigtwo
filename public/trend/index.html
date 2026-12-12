@@ -364,7 +364,7 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, today=()=>ymd(new Date());
 const addDays=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return ymd(d)};
 const mk=k=>el('span',{class:'mk '+(k==='ok'?'ok':k==='bad'?'bad':k==='info'?'info':'meh'),'aria-label':k==='ok'?'맞음':k==='bad'?'안 맞음':k==='info'?'직접 판단':'주의',text:k==='ok'?'✓':k==='bad'?'✕':k==='info'?'?':'!'});
-const pct=x=>(x>=0?'+':'')+(Math.round(x*1000)/10)+'%';const sgnc=(v,e=.0005)=>v>e?'pos':v<-e?'neg':'';
+const pct=x=>(x>=0?'+':'')+(Math.round(x*1000)/10)+'%',ppt=v=>(v>=0?'+':'')+(Math.round(v*10)/10)+'%p';const sgnc=(v,e=.0005)=>v>e?'pos':v<-e?'neg':'';
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const NT=window.TrendNative;
 // 종목 찾기: 한글 이름을 치면 후보를 보여 주고, 고르면 티커로 바꾼다. 고른 이름은 기억해서 목록에 한글로 보인다.
@@ -2158,10 +2158,10 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
     const rowOf=o=>stockRow(o.c,o.f.k+(o.b?' › '+o.b:' · 큰 주식'),()=>{cur=o.f.id;bsel=o.b?o.f.br.findIndex(z=>z.n===o.b):null;if(bsel<0)bsel=null;itOpen();try{localStorage.setItem('tt-flow',cur)}catch(e){}draw();requestAnimationFrame(()=>det.scrollIntoView({behavior:'smooth',block:'start'}))}),rest=R.slice(5),more=rest.length?el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>more.replaceWith(...rest.map(rowOf))},[el('span',{class:'more',text:`나머지 ${rest.length}개 보기`}),el('span')])]):null;
     rideBox.replaceChildren(...(R.length?[...R.slice(0,5).map(rowOf),more].filter(Boolean):[el('div',{class:'rowi'},[el('span',{class:'mini',text:'지금 물길을 타는 종목이 없어요.'})])]))};
   const rideG=PX&&ALLS.length?grp('물길 탄 주식',null,`50일선 위에서 한 달 오른 것 · ${md(PX.us||'')} 종가`,[el('div',{class:'fbar',role:'group','aria-label':'시장'},mkB),krN,rideBox]):null;if(rideG)ride();
-  let bothG=null;try{await flowIndex();const AG=await loadAG(),H=(PX&&PX.hits)||[],avg=a=>a.length?a.reduce((x,y)=>x+y.ret,0)/a.length:null,done=H.filter(h=>h.ret!=null),A1=done.filter(h=>h.on),A0=done.filter(h=>!h.on);
-    const hrow=h=>el('div',{class:'rowwrap'},[el('div',{class:'rowi'},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:h.s}),el('span',{class:'ko',text:md(h.d)+' 신호'})]),el('span',{class:'mini',text:'$'+h.px+' · '+sigSrc(h).fl+(h.why?' · '+h.why:'')+(h.hit?' · 손절선에 닿음':'')})]),el('span',{class:'r'},[el('span',{class:'chip',cx:sigSrc(h).on?'new':'',text:sigSrc(h).chip}),el('span',{class:'chip',cx:h.ret>0?'pos':h.ret<0?'neg':'',text:h.ret!=null?pct(h.ret/100):'결과 아직'})])])]);
+  let bothG=null;try{await flowIndex();const AG=await loadAG(),H=(PX&&PX.hits)||[],avg=a=>a.length?a.reduce((x,y)=>x+y.ret,0)/a.length:null,done=H.filter(h=>h.ret!=null),A1=done.filter(h=>h.on),A0=done.filter(h=>!h.on),exA=a=>{const b=a.filter(h=>h.ex!=null);return b.length?ppt(b.reduce((x,y)=>x+y.ex,0)/b.length):'-'};   // ex: 같은 기간 시장(S&P500)보다 (flows_px.py)
+    const hrow=h=>el('div',{class:'rowwrap'},[el('div',{class:'rowi'},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:h.s}),el('span',{class:'ko',text:md(h.d)+' 신호'})]),el('span',{class:'mini',text:'$'+h.px+' · '+sigSrc(h).fl+(h.why?' · '+h.why:'')+(h.ex!=null?' · 시장보다 '+ppt(h.ex):'')+(h.hit?' · 손절선에 닿음':'')})]),el('span',{class:'r'},[el('span',{class:'chip',cx:sigSrc(h).on?'new':'',text:sigSrc(h).chip}),el('span',{class:'chip',cx:h.ret>0?'pos':h.ret<0?'neg':'',text:h.ret!=null?pct(h.ret/100):'결과 아직'})])])]);
     const near=AG&&AG.near?AG.near.filter(x=>FLT[x.s]&&FLT[x.s].on).slice(0,8):[];
-    const nL=done.filter(h=>sigSrc(h).late).length,sum=done.length?`물길에 있던 신호 ${A1.length}개 평균 ${A1.length?pct(avg(A1)/100):'-'} · 없던 신호 ${A0.length}개 평균 ${A0.length?pct(avg(A0)/100):'-'}`+(nL?`\n신호 뒤에 지도에 들어온 ${nL}개는 '없던 신호'로 셈 (그날 몰랐으니까)`:''):`신호 ${H.length}개를 적어 뒀어요 (물길에 있던 것 ${H.filter(h=>h.on).length}개). 결과는 다음 거래일부터 나와요`;
+    const nL=done.filter(h=>sigSrc(h).late).length,sum=done.length?`물길에 있던 신호 ${A1.length}개 평균 ${A1.length?pct(avg(A1)/100):'-'} · 없던 신호 ${A0.length}개 평균 ${A0.length?pct(avg(A0)/100):'-'}`+(done.some(h=>h.ex!=null)?`\n같은 기간 시장(S&P500)보다: 있던 신호 ${exA(A1)} · 없던 신호 ${exA(A0)}`:'')+(nL?`\n신호 뒤에 지도에 들어온 ${nL}개는 '없던 신호'로 셈 (그날 몰랐으니까)`:''):`신호 ${H.length}개를 적어 뒀어요 (물길에 있던 것 ${H.filter(h=>h.on).length}개). 결과는 다음 거래일부터 나와요`;
     if(H.length||near.length)bothG=grp('물길 + 미너비니',H.length||null,'사는 신호 중 물길에 있던 것 · 없던 신호와 수익을 견줘요',[
       el('div',{class:'verdict info'},[el('b',{text:'지금까지 결과'}),el('span',{class:'why',text:sum+(done.length&&done.length<20?'\n아직 '+done.length+'건이라 우연일 수 있어요. 20건은 쌓여야 봐요.':'')})]),
       H.length?foldRows(H.slice().sort((a,b)=>(a.d<b.d?1:a.d>b.d?-1:0)||(b.on?1:0)-(a.on?1:0)).slice(0,30),4,hrow,r=>`나머지 ${r.length}개 보기`):null,
@@ -2331,30 +2331,30 @@ function sigBox(E,C,J,PX,redraw){const ALL=((PX&&PX.hits)||[]).slice().sort((a,b
   const bought=A=>{const S=new Set();if(A&&A.buys){A.buys.forEach(([s,d])=>S.add(s+'|'+d));return S}((A&&A.tl)||[]).forEach(([d,acts])=>(acts||[]).forEach(t=>{const m=String(t).match(/^([A-Z][A-Z0-9.\-]*) \d+주 샀어요/);if(m)S.add(m[1]+'|'+d)}));return S},MB=bought(E),ORD=new Set(),PK=loadPick(),mine=new Set();((E&&E.tl)||[]).forEach(([d,acts])=>(acts||[]).forEach(t=>{const m=String(t).match(/^([A-Z][A-Z0-9.\-]*) \d+주 살 주문/);if(m)ORD.add(m[1]+'|'+d)}));
   try{[...loadMine(),...loadClosed()].forEach(h=>(h.trades||[]).forEach(t=>{if(t[1]==='매수')mine.add(h.s+'|'+t[0])}))}catch(e){}
   const iBought=h=>{for(let i=0;i<6;i++){const d=new Date(h.d+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i);if(mine.has(h.s+'|'+d.toISOString().slice(0,10)))return true}return false},
-    myV=h=>{const p=PK[h.s+'|'+h.d];return p?p.v:iBought(h)?'y':null},eff=h=>h.ret==null?null:(h.hit&&h.stop?(h.stop/h.px-1)*100:h.ret),last=H.reduce((a,h)=>h.d>a?h.d:a,'');
+    myV=h=>{const p=PK[h.s+'|'+h.d];return p?p.v:iBought(h)?'y':null},eff=h=>h.ret==null?null:(h.hit&&h.stop?(h.stop/h.px-1)*100:h.ret),exE=h=>{const r=eff(h),m=h.hit&&h.stop&&h.hmret!=null?h.hmret:h.mret;return r==null||m==null?null:r-m},last=H.reduce((a,h)=>h.d>a?h.d:a,'');
   const cjOf=h=>h.cl!=null?(h.cl?{v:h.cl}:null):clJ(J,h.s,h.d),mmB=h=>!!h.mm||MB.has(h.s+'|'+h.d);
   const rows=H.map(h=>{const k=h.s+'|'+h.d,cj=cjOf(h),me=myV(h),hide=h.d===last&&!me,r=eff(h),pick=v=>{const P=loadPick();P[k]={v,t:new Date().toISOString()};savePick(P);redraw()};
     // 어디서 왔나 (12/05 해기 "CVLT는 물길 + 미너비니로 표시해야지"): 미너비니 신호는 다 그물에서 옴 → 물길에도 있으면 '미너비니 + 물길'.
     // 신호 날엔 지도에 없다가 그 뒤 들어온 것(CVLT: 12/04 공부로 들어옴)도 지금 지도로 보여 줌. '물길만' 평균은 그날 알던 것(h.on)으로만 셈 — 뒤늦게 안 걸 섞지 않으려고
     const SR=sigSrc(h);
     return el('div',{class:'dsec'},[el('b',{text:`${h.s} · ${md(h.d)} · ${SR.chip}`}),
-      el('p',{class:'t15',text:`${r==null?'결과 아직':'신호 값에서 '+pct(r/100)+(h.hit?' (손절에 닿음)':'')} · `+(SR.on||SR.chip==='물길 약함'?'물길 ':'')+SR.fl}),
-      el('p',{class:'t15',text:`나 ${me==='y'?'산다':me==='n'?'넘김':'아직'} · 미너비니 ${mmB(h)?'샀음':h.mmo||ORD.has(k)?'주문했지만 못 삼':'안 삼'} · ${hide?'Claude는 내가 고른 뒤 보여요':'Claude '+(cj?(cj.v==='yes'?'산다':'안 산다'):'판단 없음')}`}),
+      el('p',{class:'t15',cx:'dots',text:`${r==null?'결과 아직':'신호 값에서 '+pct(r/100)+(h.hit?' (손절에 닿음)':'')+(exE(h)!=null?' · 시장보다 '+ppt(exE(h)):'')} · `+(SR.on||SR.chip==='물길 약함'?'물길 ':'')+SR.fl}),
+      el('p',{class:'t15',cx:'dots',text:`나 ${me==='y'?'산다':me==='n'?'넘김':'아직'} · 미너비니 ${mmB(h)?'샀음':h.mmo||ORD.has(k)?'주문했지만 못 삼':'안 삼'} · ${hide?'Claude는 내가 고른 뒤 보여요':'Claude '+(cj?(cj.v==='yes'?'산다':'안 산다'):'판단 없음')}`}),
       hide?el('div',{class:'row'},[el('button',{type:'button',class:'btn ghost',text:'나도 산다',onclick:()=>pick('y')}),el('button',{type:'button',class:'btn ghost',text:'넘긴다',onclick:()=>pick('n')})]):null])});
-  const avg=f=>{const a=ALL.filter(h=>eff(h)!=null&&f(h));return a.length?[a.reduce((x,h)=>x+eff(h),0)/a.length,a.length]:null},fmt=v=>v?`${pct(v[0]/100)} (${v[1]}건)`:'아직 없음',nDone=ALL.filter(h=>eff(h)!=null).length;
+  const avg=f=>{const a=ALL.filter(h=>eff(h)!=null&&f(h)),b=a.filter(h=>exE(h)!=null);return a.length?[a.reduce((x,h)=>x+eff(h),0)/a.length,a.length,b.length?b.reduce((x,h)=>x+exE(h),0)/b.length:null]:null},fmt=v=>v?`${pct(v[0]/100)} (${v[1]}건)`:'아직 없음',mkL=v=>v&&v[2]!=null?'\n시장보다 '+ppt(v[2]):'',nDone=ALL.filter(h=>eff(h)!=null).length;
   // 어디가 잘됐나: 신호가 난 날의 모습(그날 물길·유형·등급·시장)으로 나눠 전부·나·Claude가 고른 것의 평균. 뒤에 안 것은 안 섞음
   const isC=h=>{const c=cjOf(h);return !!(c&&c.v==='yes')},one=(t,v)=>v?`${t} ${pct(v[0]/100)} (${v[1]}건)`:null,
     where=(ttl,key)=>{const G={};ALL.forEach(h=>{const k=key(h);if(k)(G[k]=G[k]||[]).push(h)});
       const R=Object.entries(G).map(([k,a])=>{const S=new Set(a);return[k,a.length,avg(h=>S.has(h)),avg(h=>S.has(h)&&myV(h)==='y'),avg(h=>S.has(h)&&isC(h))]}).sort((x,y)=>y[1]-x[1]||(y[2]?y[2][0]:-99)-(x[2]?x[2][0]:-99));
-      return R.length?el('div',{class:'dsec'},[el('b',{text:ttl}),el('div',{class:'fb',cx:'wide mt8'},R.map(([k,n,a,i,c])=>el('div',{class:'sec'},[el('span',{text:k}),el('span',{cx:'dots',text:a?[one('전부',a),one('나',i),one('Claude',c)].filter(Boolean).join(' · '):`결과 아직 (${n}건)`})])))]):null};
+      return R.length?el('div',{class:'dsec'},[el('b',{text:ttl}),el('div',{class:'fb',cx:'wide mt8'},R.map(([k,n,a,i,c])=>el('div',{class:'sec'},[el('span',{text:k}),el('span',{cx:'dots',text:a?[one('전부',a),one('나',i),one('Claude',c)].filter(Boolean).join(' · ')+mkL(a):`결과 아직 (${n}건)`})])))]):null};
   const sM=avg(mmB),sC=avg(isC),sI=avg(h=>myV(h)==='y'),sA=avg(()=>true),sF=avg(h=>h.on),
-    ln=(a,v,t)=>el('div',{class:'sec'},[el('span',{text:a}),el('span',{cx:'dots',text:fmt(v)+' · '+t})]);
+    ln=(a,v,t)=>el('div',{class:'sec'},[el('span',{text:a}),el('span',{cx:'dots',text:fmt(v)+' · '+t+mkL(v)})]);
   return el('details',{class:'addbox more'},[el('summary',{text:`신호마다 누가 골랐나 · ${ALL.length}개`}),el('div',{class:'dlist',cx:'mt8'},[
     el('div',{class:'dsec'},[el('b',{text:'고른 것의 평균 결과 (신호 값에서 지금까지)'}),
       el('div',{class:'fb',cx:'mt8'},[ln('나',sI,'내가 고른 것'),ln('미너비니',sM,'미너비니 계좌가 산 것'),ln('Claude',sC,'물길 + 생각으로 고른 것'),ln('물길만',sF,'물길 지도에 있던 것만'),ln('신호 전부',sA,'고르지 않고 다 샀다면')]),
-      el('p',{class:'sub',cx:'mt8',text:'물길만 − 신호 전부 = 고수들 의견의 힘\nClaude − 물길만 = Claude 생각의 힘\n손절에 닿은 건 손절 값으로 쳐요.'+(nDone<20?`\n결과가 나온 신호가 아직 ${nDone}건이에요. 20건은 쌓여야 견줄 만해요.`:'')})]),
+      el('p',{class:'sub',cx:'mt8',text:'물길만 − 신호 전부 = 고수들 의견의 힘\nClaude − 물길만 = Claude 생각의 힘\n손절에 닿은 건 손절 값으로 쳐요.\n\'시장보다\'는 같은 기간 S&P500과 견준 값이에요.'+(nDone<20?`\n결과가 나온 신호가 아직 ${nDone}건이에요. 20건은 쌓여야 견줄 만해요.`:'')})]),
     where('어디가 잘됐나 · 물길별',h=>h.on?h.fl:h.fl?'물길 약함':'물길 없음'),where('어디가 잘됐나 · 유형별',h=>h.prof&&TYS[h.prof.ty]),where('어디가 잘됐나 · 등급별',h=>h.g?h.g+'등급':null),where('어디가 잘됐나 · 시장 상태별',h=>h.prof&&h.prof.mk),
-    el('div',{class:'dsec'},[el('p',{class:'sub',cx:'m0',text:'신호가 난 날의 모습으로 나눠요. 뒤에 알게 된 것은 안 섞어요.\n5건이 안 되는 칸은 아직 참고만 해요.'})]),...rows])])}
+    el('div',{class:'dsec'},[el('p',{class:'sub',cx:'m0',text:'신호가 난 날의 모습으로 나눠요. 뒤에 알게 된 것은 안 섞어요.\n\'시장보다\'는 그 칸 전부의 평균이에요.\n5건이 안 되는 칸은 아직 참고만 해요.'})]),...rows])])}
 // Claude 계좌 시작 금액(고정): 정해 둔 금액(2억) → 처음 돈 → 첫 기록
 const clBase=(C,cv)=>C.start.base||C.start.c0||(C.hist[0]||[])[1]||cv;
 // 그날 종가로 계좌 값 (같은 날 견주기 기준값)
