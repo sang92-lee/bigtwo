@@ -1,7 +1,7 @@
 {
- "t": "2026-12-12T12:27:28+09:00",
+ "t": "2026-12-12T14:27:29+09:00",
  "n": 400,
- "new": 20,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -118,21 +118,6 @@
  },
  "items": [
   {
-   "d": "2026-12-07 07:58",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 여의도 은하·삼익 수주…11년 만에 최대 수주액 경신 - 아시아경제",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kUlpIVU01cUtkX3RLMmZpQkpiWlhiaGxJcnExTjJkY1RDWnJTeEM5LUtScXlQdE1jQnU0QnpYbTR3cUpwSnpiakFSZkdLWkUwNlNSNVFRM1JNck1FV2VTeg?oc=5",
-   "src": "아시아경제",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 6
-  },
-  {
    "d": "2026-12-07 08:04",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -160,7 +145,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 308
+   "more": 312
   },
   {
    "d": "2026-12-07 08:19",
@@ -744,7 +729,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-07 17:07",
@@ -918,7 +903,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 62
+   "more": 63
   },
   {
    "d": "2026-12-07 23:44",
@@ -1529,7 +1514,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-08 11:55",
@@ -1544,7 +1529,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-08 12:00",
@@ -1699,7 +1684,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 26
   },
   {
    "d": "2026-12-08 16:08",
@@ -1743,7 +1728,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 635
+   "more": 638
   },
   {
    "d": "2026-12-08 16:42",
@@ -1758,7 +1743,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 50
   },
   {
    "d": "2026-12-08 16:43",
@@ -2014,7 +1999,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 00:50",
@@ -2057,7 +2042,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 24
   },
   {
    "d": "2026-12-09 03:40",
@@ -2142,7 +2127,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-09 06:10",
@@ -2213,7 +2198,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 818
+   "more": 828
   },
   {
    "d": "2026-12-09 07:58",
@@ -2271,7 +2256,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-09 08:14",
@@ -2286,7 +2271,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-09 08:52",
@@ -2330,7 +2315,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 445
+   "more": 451
   },
   {
    "d": "2026-12-09 09:23",
@@ -2360,7 +2345,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 622
+   "more": 630
   },
   {
    "d": "2026-12-09 09:32",
@@ -2375,7 +2360,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-09 09:37",
@@ -2390,7 +2375,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 65
   },
   {
    "d": "2026-12-09 09:41",
@@ -2405,7 +2390,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 55
+   "more": 57
   },
   {
    "d": "2026-12-09 09:42",
@@ -2673,7 +2658,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 53
+   "more": 54
   },
   {
    "d": "2026-12-09 13:56",
@@ -2730,7 +2715,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-09 14:26",
@@ -2830,7 +2815,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-09 16:27",
@@ -2845,7 +2830,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-09 16:45",
@@ -2944,7 +2929,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-09 19:41",
@@ -3015,7 +3000,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-09 20:25",
@@ -3030,7 +3015,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-09 20:36",
@@ -3046,6 +3031,20 @@
    "warn": false,
    "big": false,
    "more": 15
+  },
+  {
+   "d": "2026-12-09 21:03",
+   "s": "001440.KS",
+   "nm": "대한전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "ISO/IEC 27001·ISO 20400 동시 확보… 대한전선, 글로벌 기준 ‘이중 방패’로 해외 수주전 채비 - 지이코노미",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sQllSLW5Hd0UtdmI0MTRVMXVsLUFQTDJ2OFhDWF9KR1hqeTFQWjdPZWdlbGdSODctRkM2TnBPOEp4SVJ4MlNVTFd0VExKS29BQnMyOVRRc2JMbjRpSERFMFBDeWY0Wmc?oc=5",
+   "src": "지이코노미",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-09 21:49",
@@ -3172,7 +3171,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-10 00:46",
@@ -3187,7 +3186,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-10 00:51",
@@ -3258,7 +3257,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-10 01:20",
@@ -3484,7 +3483,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-10 06:32",
@@ -3639,7 +3638,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 43
+   "more": 45
   },
   {
    "d": "2026-12-10 08:00",
@@ -3724,7 +3723,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-10 08:46",
@@ -3739,7 +3738,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 98
+   "more": 103
   },
   {
    "d": "2026-12-10 09:14",
@@ -3754,7 +3753,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 28
   },
   {
    "d": "2026-12-10 09:28",
@@ -3825,7 +3824,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 105
+   "more": 110
   },
   {
    "d": "2026-12-10 11:01",
@@ -3840,7 +3839,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-10 11:17",
@@ -4107,7 +4106,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-10 17:31",
@@ -4292,6 +4291,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-11 00:10",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, 역대 최대 M&A로 모덱서스 인수…'AI 냉각' 승부수 - https://technovalue.com/",
+   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9jMVVDZmwwU245aEU0US04RHRiNDQtaEZ1NGJRdG56MklmdTFOdmlydXNtV1ROdkUzYXlLZHhKODFEd0wwXzFyRjhJdWxTUlpjMVdfdnRuaw?oc=5",
+   "src": "https://technovalue.com/",
+   "ma": true,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-11 00:59",
@@ -4656,7 +4669,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 08:03",
@@ -4685,7 +4698,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 08:53",
@@ -4700,22 +4713,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
-  },
-  {
-   "d": "2026-12-11 09:00",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "무디스 \"삼성전자, 19조원 모덱서스 인수에도 재무 영향 제한적\" - 연합인포맥스",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9SVzBGcFNpaWNnSkhNUFBHRWh1VVNFRnFORWQydGt0X2IwcEx2UjRIcG83d0dUdGlkaF9WUWlzYTkzcVJKVzhneHZKTU42S211WXByMnpUcC0tWGUyVVN4bjl0TVZXWHNkOUg3VEF1RUI?oc=5",
-   "src": "연합인포맥스",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 11
+   "more": 7
   },
   {
    "d": "2026-12-11 09:00",
@@ -4842,7 +4840,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-11 10:40",
@@ -4927,7 +4925,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-11 11:06",
@@ -4942,7 +4940,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-11 11:17",
@@ -5097,7 +5095,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-11 14:03",
@@ -5112,7 +5110,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-11 14:11",
@@ -5197,7 +5195,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 25
   },
   {
    "d": "2026-12-11 15:38",
@@ -5380,7 +5378,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 20:47",
@@ -5395,7 +5393,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 21:55",
