@@ -1,7 +1,7 @@
 {
- "t": "2026-12-13T02:27:28+09:00",
+ "t": "2026-12-13T03:43:30+09:00",
  "n": 400,
- "new": 1,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -117,34 +117,6 @@
   "CIEN": "Ciena"
  },
  "items": [
-  {
-   "d": "2026-12-07 08:53",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 도시정비 수주 8조9572억원…연내 11조원 도전 - 아시아타임즈",
-   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAyMDlQeTNINVlEZTZKcmEyenBmS3ZUbDBHWUVSdW5OOHpxVXlIVm80eGVtRmdEUFVHazI1dTVyNGtnSjlURk9fOFVKajlCbVZCRm9VZFdBUU13UDBzWHc?oc=5",
-   "src": "아시아타임즈",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-07 09:58",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "美 변압기 15% 공급 부족 속 中 장비 배제 본격화… 효성·HD현대·LS, 북미 수주 확대 전망 - 마켓잉크",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1yaWJOOTlaendLZWM3ZzNqdEhPWldUTzNuMW10VUgwMFBVSDZ2MENTcUd1aS1pRXZHUDRhSG9HaUhLLVZMMXo1NVA5eU5YbVFjbkZHTVA1NDdvU1ZiWVdFa2cwRzhsR3dFNnFHWjZxZw?oc=5",
-   "src": "마켓잉크",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-07 09:58",
    "s": "267250.KS",
@@ -1370,7 +1342,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-08 11:55",
@@ -1385,7 +1357,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-08 12:00",
@@ -1540,7 +1512,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-08 16:08",
@@ -1584,7 +1556,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 649
+   "more": 651
   },
   {
    "d": "2026-12-08 16:42",
@@ -1599,7 +1571,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 57
+   "more": 58
   },
   {
    "d": "2026-12-08 16:43",
@@ -1898,7 +1870,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-09 03:40",
@@ -2054,7 +2026,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 879
+   "more": 889
   },
   {
    "d": "2026-12-09 07:58",
@@ -2127,7 +2099,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-09 08:52",
@@ -2171,7 +2143,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 472
+   "more": 474
   },
   {
    "d": "2026-12-09 09:23",
@@ -2201,7 +2173,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 667
+   "more": 672
   },
   {
    "d": "2026-12-09 09:32",
@@ -2246,7 +2218,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 65
   },
   {
    "d": "2026-12-09 09:42",
@@ -2571,7 +2543,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-09 14:26",
@@ -2671,7 +2643,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 37
   },
   {
    "d": "2026-12-09 16:27",
@@ -2785,7 +2757,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 49
   },
   {
    "d": "2026-12-09 19:41",
@@ -2856,7 +2828,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-09 20:25",
@@ -2871,7 +2843,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-09 20:36",
@@ -2971,7 +2943,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-10 00:05",
@@ -3042,7 +3014,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 9
   },
   {
    "d": "2026-12-10 00:46",
@@ -3057,7 +3029,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-10 00:51",
@@ -3128,7 +3100,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 47
+   "more": 48
   },
   {
    "d": "2026-12-10 01:20",
@@ -3382,7 +3354,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-10 06:32",
@@ -3509,7 +3481,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 57
+   "more": 59
   },
   {
    "d": "2026-12-10 08:00",
@@ -3594,7 +3566,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 131
+   "more": 135
   },
   {
    "d": "2026-12-10 09:14",
@@ -3609,7 +3581,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 49
   },
   {
    "d": "2026-12-10 09:28",
@@ -3680,7 +3652,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 140
+   "more": 145
   },
   {
    "d": "2026-12-10 11:01",
@@ -3695,7 +3667,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 52
+   "more": 54
   },
   {
    "d": "2026-12-10 11:17",
@@ -3962,7 +3934,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-10 17:31",
@@ -4345,6 +4317,20 @@
    "big": false
   },
   {
+   "d": "2026-12-11 05:00",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "SK하이닉스, 중국 충칭 공장 지분 매각 \"현 시점에서 계획 없어\"―중국 매체 - Record China",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9Tb01rQWZLZm9kOGNYenlSN3lhQlBhNk9fR0s1WVZDd1NRQWQyOG1XY01ZYXNDd2RyVDZXUE83Tk5zSXltSlI0Z2J5Rm14ZnNzWEY2bW1EN1lNSmtSZ19oNnlaTGItVkk?oc=5",
+   "src": "Record China",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-11 05:17",
    "s": "MSFT",
    "nm": "마이크로소프트 MSFT",
@@ -4553,7 +4539,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-11 08:03",
@@ -4582,7 +4568,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-11 08:53",
@@ -4597,7 +4583,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-11 09:00",
@@ -4654,7 +4640,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 09:54",
@@ -4725,7 +4711,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-11 10:40",
@@ -4980,7 +4966,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-11 14:03",
@@ -4995,7 +4981,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 27
   },
   {
    "d": "2026-12-11 14:11",
@@ -5080,7 +5066,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-11 15:38",
@@ -5095,7 +5081,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 15:41",
@@ -5195,7 +5181,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 18:00",
@@ -5281,7 +5267,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-11 21:55",
@@ -5800,6 +5786,20 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-13 03:15",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "발주 78% 중국 쏠려도 한국 수주 26% 늘었다…한화오션 LNG선 3조 2222억원 계약 - 글로벌이코노믹",
+   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRWNZRHlhbExFVUoza2hDMkJWM0tPUDZtVTdnODJXZ0QxQWl3MjNVY09wbzd0NlV0YmIydzVGSHBSUDAtMlJPVU80MHpTNExYZm9GR2d0bjFwNVhwbVc3em95Rkl2LVlpaVNjV0YxVU45VG9Vc0ZBLThFMkJrbHZKbEZB?oc=5",
+   "src": "글로벌이코노믹",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }
