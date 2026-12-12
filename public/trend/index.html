@@ -14,6 +14,7 @@
   /* 시스템 색 */
   --green:#34c759; --red:#ff3b30; --blue:#007aff; --orange:#ff9500; --yellow:#ffcc00; --purple:#845ef7; --teal:#0ca678; --pink:#e64980; --indigo:#5c7cfa;
   --brand:#f0501a; --brand-ink:#fff; --brand-soft:rgba(255,110,60,.14); --brand-text:#c2410c; /* 밝은 바탕 위 작은 주황 글자 (대비 4.5:1 넘게) */
+  --link:var(--brand-text); /* 누르는 글자 · 뒤로 가기 (12/13 해기 "파란색도 없애 봐": 파랑은 물길 지도 같은 데이터에만) */
   /* 뜻 색 (좋음·주의·나쁨·정보) */
   --up:var(--green); --down:var(--red);
   --ok-bg:#e9f8ec;  --ok-ink:#2b8a3e;
@@ -22,7 +23,8 @@
   --info-bg:rgba(255,140,70,.10);
   --chip:var(--track);
   /* 수익률 (한국식: 오름 빨강, 내림 파랑) */
-  --rise:#f03e3e; --fall:#3b82f6; --tri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M6 1.3 10.9 8.7H1.1Z' fill='black' stroke='black' stroke-width='1.9' stroke-linejoin='round'/%3E%3C/svg%3E");--pillar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 258 400'%3E%3Cpath d='M30 382V160C21 132 12 110 24 82C33 98 48 108 57 112C54 76 69 44 102 10C108 44 129 66 147 88C159 68 162 52 159 34C189 64 207 98 201 134V382Q201 396 180 396H51Q30 396 30 382Z'/%3E%3Ccircle cx='236' cy='40' r='19'/%3E%3C/svg%3E");--mag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.6' fill='none' stroke='black' stroke-width='2.4'/%3E%3Cpath d='M15.6 15.6 20.5 20.5' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); --rise-ink:#e03131; --rise-bg:rgba(240,62,62,.10); --fall-ink:#1c64f2; --fall-bg:rgba(59,130,246,.10);
+  --rise:#f03e3e; --fall:#3b82f6; --tri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M6 1.3 10.9 8.7H1.1Z' fill='black' stroke='black' stroke-width='1.9' stroke-linejoin='round'/%3E%3C/svg%3E");--pillar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 258 400'%3E%3Cpath d='M30 382V160C21 132 12 110 24 82C33 98 48 108 57 112C54 76 69 44 102 10C108 44 129 66 147 88C159 68 162 52 159 34C189 64 207 98 201 134V382Q201 396 180 396H51Q30 396 30 382Z'/%3E%3Ccircle cx='236' cy='40' r='19'/%3E%3C/svg%3E");
+--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z'/%3E%3C/svg%3E");--mag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.6' fill='none' stroke='black' stroke-width='2.4'/%3E%3Cpath d='M15.6 15.6 20.5 20.5' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); --rise-ink:#e03131; --rise-bg:rgba(240,62,62,.10); --fall-ink:#1c64f2; --fall-bg:rgba(59,130,246,.10);
   /* 차트 선 */
   --m50:#af52de; --m150:#ff9500; --m200:#8e8e93; --hl:#ffcc00; --base:#af52de; --c1:#ff3b30; --c2:#8e8e93; --c3:#3a3a3c; --c4:#ff9500;
   /* 글꼴 */
@@ -44,7 +46,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 img{max-width:100%}canvas{display:block;width:100%;height:auto}
 button{font:inherit;color:inherit}::selection{background:var(--brand-soft)}input,textarea{caret-color:var(--brand)}
 input,textarea,select{font-size:max(16px,1em)}input::placeholder{color:#a1a1a6}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 button,summary,.tile,.rowi,.rli{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
 /* 3. 화면 틀 ----------------------------------------------------------- */
@@ -55,7 +57,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 @keyframes swl{from{opacity:.4;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:.4;transform:translateX(-28px)}to{opacity:1;transform:none}}
 
 /* 4. 글자 ------------------------------------------------------------- */
-h1{font-size:34px;font-weight:700;line-height:1.2;letter-spacing:-.03em;margin:0;padding:8px 16px 0}header>.back{flex:0 0 100%;order:-1;align-self:flex-start;text-align:left;min-height:44px;margin:-4px 0 -12px;padding:0 8px;font-size:17px;color:var(--blue);background:none;border:0}
+h1{font-size:34px;font-weight:700;line-height:1.2;letter-spacing:-.03em;margin:0;padding:8px 16px 0}header>.back{flex:0 0 100%;order:-1;align-self:flex-start;text-align:left;min-height:44px;margin:-4px 0 -12px;padding:0 8px;font-size:17px;color:var(--link);background:none;border:0}
 h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
 .sechead,.ptitle,.gh{font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.025em;color:var(--ink);margin:0;text-wrap:balance}p,.sub,.gn,.hn,.mini{text-wrap:pretty}
 .sechead{padding:14px 16px 0}.sechead+.card{margin-top:-4px!important}
@@ -98,7 +100,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .row{display:flex;gap:8px;align-items:stretch}.row>*{flex:1}
 .rowd .row .btn{font-size:15px;padding:10px 8px;min-height:44px}
 .tiles+.btn{margin-top:14px}.btn+details.card,.btn+.btn{margin-top:10px}.row>.btn+.btn{margin-top:0}
-a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:var(--blue);cursor:pointer;padding:8px 0;font-size:15px;font-weight:400;min-height:44px;display:inline-flex;align-items:center;flex:none}
+a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:var(--link);cursor:pointer;padding:8px 0;font-size:15px;font-weight:400;min-height:44px;display:inline-flex;align-items:center;flex:none}
 .hintrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-size:15px;color:var(--muted)}
 
 /* 7. 알약·표시 -------------------------------------------------------- */
@@ -133,13 +135,13 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .rowi .l{display:grid;gap:2px;min-width:0}
 .rowi .t1{display:flex;align-items:baseline;gap:6px;min-width:0}
 .rowi .t1 .tk{font-size:17px;font-weight:600;flex:none;white-space:nowrap}
-.rowi .t1 .ko{font-size:15px;color:var(--muted);min-width:0;line-height:1.3}/* nf = 이름이 먼저 오는 줄(물길 종목): 긴 이름은 줄을 바꾸고, 뒤의 티커는 잘리지 않음 */.rowi .t1.nf{flex-wrap:wrap;row-gap:0}.rowi .t1.nf .tk{flex:0 1 auto;min-width:0;white-space:normal}/* 긴 이름(8자 넘게, 예: 크라우드스트라이크)은 낱말 가운데서 안 끊기게 칸 너비에 맞춰 글자를 줄임 (--n = 글자 수) */.rowi .t1.nf{container-type:inline-size}.rowi .t1.nf .tk.fit{font-size:max(15px,min(17px,calc(96cqi / var(--n))));white-space:nowrap}.rowi .t1.nf .ko{flex:none}
+.rowi .t1 .ko{font-size:15px;color:var(--muted);min-width:0;line-height:1.3}.rowi .t1 .wstar{flex:none;align-self:center;width:13px;height:13px;background:var(--brand);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}/* nf = 이름이 먼저 오는 줄(물길 종목): 긴 이름은 줄을 바꾸고, 뒤의 티커는 잘리지 않음 */.rowi .t1.nf{flex-wrap:wrap;row-gap:0}.rowi .t1.nf .tk{flex:0 1 auto;min-width:0;white-space:normal}/* 긴 이름(8자 넘게, 예: 크라우드스트라이크)은 낱말 가운데서 안 끊기게 칸 너비에 맞춰 글자를 줄임 (--n = 글자 수) */.rowi .t1.nf{container-type:inline-size}.rowi .t1.nf .tk.fit{font-size:max(15px,min(17px,calc(96cqi / var(--n))));white-space:nowrap}.rowi .t1.nf .ko{flex:none}
 .rowi .mini{font-size:15px;color:var(--ink2);line-height:1.4}
 .dl{display:block;overflow:hidden}.dli{display:block;margin-left:-.86em}.ds{display:inline-block;position:relative;padding-left:.86em;vertical-align:top}.ds>.dd{position:absolute;left:.28em;top:0}
 .rowi .r{display:grid;justify-items:end;gap:3px}
 .rowi .r .chip{border-radius:7px}
 .rowi .r .chip+.chip{background:none;padding:0;font-size:15px;font-weight:400;color:var(--muted)}.rowi .r .chip+.chip.pos{color:var(--rise);font-weight:600}.rowi .r .chip+.chip.neg{color:var(--fall);font-weight:600}
-.rowi .r .chip.add{color:var(--blue)}.rowi .r .chip.on{color:var(--brand-text);font-weight:700;display:inline-flex;align-items:center;gap:4px}.rowi .r .chip.on .fpil,.rowi .t1 .fpil{display:inline-block;flex:none;width:11px;height:17px;background:linear-gradient(0deg,#e8364f,#ff5a36 55%,#ff9f43);-webkit-mask:var(--pillar) center/contain no-repeat;mask:var(--pillar) center/contain no-repeat}.rowi .r .chip.add{font-weight:600;padding:6px 10px;margin:-6px 0;position:relative}.rowi .r .chip.add::after{content:'';position:absolute;inset:-7px -6px}.rowi .more{font-size:15px;color:var(--blue)}
+.rowi .r .chip.add{color:var(--link)}.rowi .r .chip.on{color:var(--brand-text);font-weight:700;display:inline-flex;align-items:center;gap:4px}.rowi .r .chip.on .fpil{display:inline-block;flex:none;width:11px;height:17px;background:linear-gradient(0deg,#e8364f,#ff5a36 55%,#ff9f43);-webkit-mask:var(--pillar) center/contain no-repeat;mask:var(--pillar) center/contain no-repeat}.rowi .r .chip.add{font-weight:600;padding:6px 10px;margin:-6px 0;position:relative}.rowi .r .chip.add::after{content:'';position:absolute;inset:-7px -6px}.rowi .more{font-size:15px;color:var(--link)}
 .rowd{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-top:.5px solid var(--line);padding:14px 16px 16px}
 /* 밥그릇·해부 펼침 줄 */
 .srow+.srow{border-top:.5px solid var(--line)}
@@ -208,7 +210,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .mm>.t13{color:var(--muted);font-size:15px}.mm>.fb{border-top:.5px solid var(--line);margin-top:12px;padding:12px 0 10px}
 .cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0}.cmd+.cmd{border-top:.5px solid var(--line)}
 .cmd span{font-size:15px;color:var(--ink2);line-height:1.35;min-width:0}.cmd>span .ck,.cmd>span small .ck{white-space:normal}.cmd b{font-size:19px;font-weight:700;white-space:nowrap;text-align:right}
-.cmd b.ok{color:var(--ok-ink)}.cmd b.meh{color:var(--ink)}.cmd b.bad{color:var(--bad-ink)}.cmd b.info{color:var(--blue)}
+.cmd b.ok{color:var(--ok-ink)}.cmd b.meh{color:var(--ink)}.cmd b.bad{color:var(--bad-ink)}.cmd b.info{color:var(--ink)}
 .diag{margin:4px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
 .stg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;padding-top:12px;border-top:.5px solid var(--line)}.stg span{font-size:14px;text-align:center;padding:6px 0;border-radius:8px;background:var(--track);color:var(--muted)}.stg .on{font-weight:700;color:#fff}.stg .s1{background:#8e8e93}.stg .s2{background:var(--up)}.stg .s3{background:#c98f00}.stg .s4{background:var(--down)}
 .calh{display:flex;align-items:center;justify-content:space-between}.calh b{font-size:17px}.calh .linkbtn{min-width:44px;justify-content:center;font-size:22px}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .wk{font-size:13px;color:var(--muted);text-align:center;padding:2px 0}.wk7{font-size:14px}.wk7.on{font-weight:700;color:var(--ink)}.cal button{min-height:44px;border:0;border-radius:10px;background:none;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}.cal button i{width:5px;height:5px;border-radius:50%}.cal button.memo i{background:var(--brand)}.cal button.has{box-shadow:inset 0 0 0 1.5px var(--line)}.cal button.now{font-weight:700;color:var(--brand-text)}.cal button[aria-pressed="true"]{background:var(--brand);color:#fff}.cal button[aria-pressed="true"].memo i{background:#fff}.card.tdos{padding:0;overflow:hidden}.tdorec{display:grid;gap:8px;padding:0 16px 14px 52px}.tdo{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:44px;padding:13px 16px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.tdo+.tdo{box-shadow:inset 0 .5px 0 var(--line)}.tdo .bx{flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:transparent}.tdo[aria-pressed=true] .bx{background:var(--ok-ink);box-shadow:none;color:#fff}.tdo .tx b{display:block;font-size:17px;font-weight:600;line-height:1.35}.tdo .tx small{display:block;font-size:15px;color:var(--muted);margin-top:2px;line-height:1.4;text-wrap:pretty}.tdo[aria-pressed=true] .tx b,.tdo[aria-pressed=true] .tx b .ds{color:var(--muted);text-decoration:line-through}.mksum{margin:10px 0 0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.35}.say{display:grid;padding:4px 0 6px}.sayi{display:grid;gap:5px;padding:10px 0}.sayi+.sayi{border-top:.5px solid var(--line)}.sayk{justify-self:start;font-size:14px;font-weight:700;color:var(--muted);background:var(--track);border-radius:7px;padding:2px 8px}.sayk.do{color:var(--ok-ink);background:var(--ok-bg)}.sayk.jd{color:var(--bad-ink);background:var(--bad-bg)}.say p{margin:0;font-size:15px;font-weight:400;color:var(--ink);line-height:1.5}
@@ -231,7 +233,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .sbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-top:14px;background:var(--track)}.sbar i{display:block;height:100%}
 .sleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:15px;color:var(--ink2)}.sleg span{display:inline-flex;align-items:center;gap:5px}.sleg i{width:8px;height:8px;border-radius:2px;display:inline-block}
 .rowi .r .val{font-size:17px;font-weight:600;letter-spacing:-.02em}.rowi .r .val+span{font-size:15px;font-weight:600}
-.more>summary{font-size:15px;font-weight:600;color:var(--blue);min-height:44px}.more>summary::after{border-color:var(--blue)}
+.more>summary{font-size:15px;font-weight:600;color:var(--link);min-height:44px}.more>summary::after{border-color:var(--link)}
 /* 12. 판정·설명 상자 ------------------------------------------------- */
 .verdict{display:grid;gap:4px;border-radius:var(--r-inner);padding:12px 14px}.verdict b{font-size:17px;font-weight:600}.verdict b.vbig{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
 .verdict.ok{background:var(--ok-bg)}.verdict.bad{background:var(--bad-bg)}.verdict.info{background:var(--info-bg)}.verdict.meh{background:var(--meh-bg)}
@@ -603,31 +605,40 @@ const keepH=(e,k)=>requestAnimationFrame(()=>{if(!e.isConnected||e.hidden)return
 // ③ warm(종목들,deps): 탭이 쓸 자료를 처음에 한꺼번에 불러 둠. 전에는 하나 받고 다음 걸 받는 식이라, 통신이 느리면 그 수만큼 더 느려졌음
 const warm=(syms,deps)=>{try{loadMkt().catch(()=>{});loadFlows();if(deps)wDeps();(syms||[]).forEach(x=>quote(x).catch(()=>{}))}catch(e){}};
 // 묶음 접기 (12/13 해기 "스크롤이 너무 길어서 어디에 뭐가 있는지 내리고 올리고 찾기가 어려워"): 제목을 누르면 접히고 펴져요.
-// 긴 목록 묶음(FOLD0)은 접힌 채로 시작해 탭이 목차처럼 보이고, 펴거나 접은 건 기억해요(tt-fold). 접힌 묶음으로 데려갈 땐 grpOpen
-const FOLD0=new Set(['물길 + 미너비니','신호 전 후보','물길 탄 주식','물길 밖 후보','실전 성적표','미너비니와 같게 샀나','지난 매매','앱과 다르게 한 결정','평가금액']),
-  foldGet=()=>{try{return JSON.parse(localStorage.getItem('tt-fold')||'{}')||{}}catch(e){return{}}},
+// 펴거나 접은 건 기억해요(tt-fold). 길어서 접어 두던 묶음은 이제 이름 줄 → 묶음 화면(secPage)이라 처음엔 다 펴져 있음. 접힌 묶음으로 데려갈 땐 grpOpen
+const foldGet=()=>{try{return JSON.parse(localStorage.getItem('tt-fold')||'{}')||{}}catch(e){return{}}},
   grpSet=(g,open)=>{g.classList.toggle('shut',!open);const h=g.querySelector('.gh');if(h)h.setAttribute('aria-expanded',String(open))},
   grpOpen=g=>{if(g&&g.classList.contains('shut'))grpSet(g,true)};
-function grp(title,cnt,note,kids){const h=el('h2',{class:'gh'},[el('span',{text:title}),cnt!=null?el('span',{class:'cnt',text:String(cnt)}):'']),g=el('section',{class:'grp'},[h,note?el('p',{class:'gn',cx:'dots',text:note}):'',...kids]);
-  if(title){const st=foldGet()[title],tg=()=>{const o=g.classList.contains('shut');grpSet(g,o);try{const m=foldGet();m[title]=o?1:0;localStorage.setItem('tt-fold',JSON.stringify(m))}catch(e){}};
-    h.classList.add('fold');h.setAttribute('role','button');h.tabIndex=0;h.onclick=e=>{if(e.target.closest('button,a,.chip'))return;tg()};h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}};grpSet(g,st!=null?!!st:!FOLD0.has(title))}
+function grp(title,cnt,note,kids,plain){const h=el('h2',{class:'gh'},[el('span',{text:title}),cnt!=null?el('span',{class:'cnt',text:String(cnt)}):'']),g=el('section',{class:'grp'},[h,note?el('p',{class:'gn',cx:'dots',text:note}):'',...kids]);
+  if(title&&!plain){const st=foldGet()[title],tg=()=>{const o=g.classList.contains('shut');grpSet(g,o);try{const m=foldGet();m[title]=o?1:0;localStorage.setItem('tt-fold',JSON.stringify(m))}catch(e){}};
+    h.classList.add('fold');h.setAttribute('role','button');h.tabIndex=0;h.onclick=e=>{if(e.target.closest('button,a,.chip'))return;tg()};h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}};grpSet(g,st!=null?!!st:true)}
   return g}
-function toolBox(title){const c=el('div',{class:'card tools'});return[grp(title,null,null,[c]),c]}
+function toolBox(title){const c=el('div',{class:'card tools'});return[grp(title,null,null,[c],1),c]}
 // 설정 (12/13 해기 "설정 부분은 다르게 넣어도 되고 … 설정 버튼이 있다든지"): 알림·기록 지키기를 내 주식 탭 맨 아래에서 빼 한 화면에 모음. 머리말의 톱니 단추로 열고, 뒤로 가면 보던 탭으로
+// 다른 화면·탭으로 가는 줄 (설정 앱 줄): 제목 · 한 줄 설명 · 오른쪽 화살표. 카드 안 .rlist에 넣어 씀
+const navRow=(t,d,fn)=>el('button',{type:'button',class:'rli plain',onclick:fn},[el('span',{class:'tt'},[el('b',{text:t}),d?el('span',{class:'sub',text:d}):null]),el('span',{class:'chev','aria-hidden':'true'})]),navList=K=>el('div',{class:'card'},[el('div',{class:'rlist'},K)]);
+// 묶음 하나 화면 (12/13 해기 "밑으로 나오게 하지 말고 화면 전환"): 길어서 접어 두던 묶음은 목록에 이름 줄만 두고, 누르면 그 묶음만 보이는 화면으로 넘어감.
+// '‹ 탭 이름'이나 기기 뒤로 가기를 누르면 보던 자리로. 목록은 숨겨 두기만 해서 돌아올 때 다시 안 그림. (물길 탭은 물길 화면과 이어져야 해서 flowCard 안에 따로 있음)
+const secCut=g=>{const h=g.querySelector('.gh'),c=h&&h.querySelector('.cnt'),t=h?h.firstChild.textContent.replace(/\u00a0/g,' '):'';if(h)h.remove();g.classList.remove('shut');return{t,n:c?c.textContent:''}},
+  secRow=(g,d)=>{const{t,n}=secCut(g);return navRow(t,[n&&n+'개',d].filter(Boolean).join(' · '),()=>secPage(t,g))};
+function secPage(title,node){const V=$('view'),h=document.querySelector('h1'),hd=document.querySelector('header'),t0=h?h.textContent:'',y=scrollY,K=[...V.children].filter(c=>!c.hidden),pg=el('div',{},[node]);
+  const close=nav=>{if(secPage.back!==back)return false;secPage.back=null;if(!pg.isConnected)return false;if(nav)navRoot();const b=hd.querySelector('.back');if(b)b.remove();pg.remove();K.forEach(c=>{c.hidden=false});if(h)h.textContent=t0;scrollTo(0,y);if(secPage.dirty){const f=secPage.dirty;secPage.dirty=null;f()}return true},back=()=>close(false);
+  navDeep();K.forEach(c=>{c.hidden=true});V.append(pg);secPage.back=back;secPage.dirty=null;if(h)h.textContent=title;{const o=hd.querySelector('.back');if(o)o.remove()}hd.prepend(el('button',{type:'button',class:'linkbtn back',text:'‹ '+t0,onclick:()=>close(true)}));scrollTo(0,0)}
+secPage.leave=()=>{secPage.back=null;const b=document.querySelector('header>.back');if(b)b.remove()};   // 묶음 화면 안의 줄이 다른 화면(연습·규칙…)을 열 때: 뒤로 가기는 그 화면 것으로
 function settings(){const from=tab==='set'?(settings.from||'today'):tab;settings.from=from;navDeep();tab='set';setTabs();header();{const h=document.querySelector('h1');if(h)h.textContent='설정'}
   const V=$('view'),TN={today:'오늘',flow:'물길',mkt:'시장',watch:'관심',mine:'내 주식'},TB={today:'tToday',flow:'tFlow',mkt:'tMkt',watch:'tWatch',mine:'tMine'};settings.back=()=>$(TB[from]||'tHome').click();scrollTo(0,0);
   V.replaceChildren(el('button',{type:'button',class:'linkbtn back',text:'‹ '+(TN[from]||'단련장'),onclick:settings.back}));
   {const hc=hapCard(),[G,X]=toolBox(hc?'알림·진동':'알림');X.append(stopCard());if(hc)X.append(hc);V.append(G)}
   {const [G,X]=toolBox('내 기록 지키기');X.append(syncCard(settings),cjCard(settings));V.append(G)}
-  {const [G,X]=toolBox('화면'),m=el('p',{class:'sub',cx:'m0',text:'묶음 제목을 누르면 접히고 펴져요. 접거나 편 건 기억해 둬요.'});X.append(el('details',{class:'addbox'},[el('summary',{},[el('span',{text:'묶음 접기'}),el('span',{class:'sval',text:'기억함'})]),el('div',{cx:'st10 mt10'},[m,el('button',{class:'btn ghost',type:'button',text:'처음대로 돌리기',onclick:()=>{try{localStorage.removeItem('tt-fold')}catch(e){}hap('ok');m.textContent='처음대로 돌렸어요. 긴 목록은 다시 접힌 채로 시작해요.'}})])]));V.append(G)}}
+  {const [G,X]=toolBox('화면'),m=el('p',{class:'sub',cx:'m0',text:'묶음 제목을 누르면 접히고 펴져요. 접거나 편 건 기억해 둬요.'});X.append(el('details',{class:'addbox'},[el('summary',{},[el('span',{text:'묶음 접기'}),el('span',{class:'sval',text:'기억함'})]),el('div',{cx:'st10 mt10'},[m,el('button',{class:'btn ghost',type:'button',text:'처음대로 돌리기',onclick:()=>{try{localStorage.removeItem('tt-fold')}catch(e){}hap('ok');m.textContent='처음대로 돌렸어요. 묶음이 다시 다 펴진 채로 시작해요.'}})])]));V.append(G)}}
 
 function hcard({ic,col,name,when,val,unit,note,go,tag='button',kids,flame}){if(flame)col='#fff';return el(tag,tag==='button'?{type:'button',class:'hcard'+(flame?' flame':''),onclick:go}:{class:'hcard hero'+(flame?' flame':'')},[
   el('div',{class:'hh',style:`color:${col}`},[icn(ic,col),tx(name),when!=null?el('span',{class:'when',text:when}):null]),
   el('div',{class:'hv'},[el('b',{text:val}),unit?el('span',{text:unit}):null]),note?el('div',{class:'hn',text:note}):null,...(kids||[])])}
 let NAVD=false,NAVI=false;
 function navDeep(){if(!NAVD){NAVD=true;try{history.pushState({deep:1},'')}catch(e){}}}
-function navRoot(){if(NAVD){NAVD=false;NAVI=true;try{history.back()}catch(e){NAVI=false}}}
-window.addEventListener('popstate',()=>{if(NAVI){NAVI=false;return}if(!NAVD)return;NAVD=false;if(S&&S.play){try{clearInterval(S.play)}catch(e){}}if(tab==='flow'&&flowTab.back){flowTab.back();return}window.scrollTo(0,0);if(tab==='set'&&settings.back){settings.back();return}if(tab==='today')todayTab();else home()});
+function navRoot(){secPage.back=null;if(NAVD){NAVD=false;NAVI=true;try{history.back()}catch(e){NAVI=false}}}
+window.addEventListener('popstate',()=>{if(NAVI){NAVI=false;return}if(!NAVD)return;NAVD=false;if(S&&S.play){try{clearInterval(S.play)}catch(e){}}if(secPage.back&&secPage.back())return;if(tab==='flow'&&flowTab.back){flowTab.back();return}window.scrollTo(0,0);if(tab==='set'&&settings.back){settings.back();return}if(tab==='today')todayTab();else home()});
 function home(){navRoot();qLoad();
   tab='home';setTabs();header();const V=$('view');V.replaceChildren();
   if(false)V.append(el('div',{class:'card intro'},[el('h2',{text:'처음 왔다면'}),el('ol',{},[el('li',{text:'하루 3개씩 미너비니 규칙을 배워요.'}),el('li',{text:'잊을 때쯤 실제 차트 문제로 다시 나와요.'}),el('li',{text:'마지막엔 과거 차트로 매매 한 판을 해요.'})])]));
@@ -636,7 +647,7 @@ function home(){navRoot();qLoad();
   const PRIN=['사기 전에 "틀리면 얼마 잃지?"부터 묻는다.','결과가 아니라 규칙을 지켰는지로 나를 평가한다.','작은 손실은 수업료, 큰 손실은 재앙이다.','싼 주식이 아니라 강한 주식을 산다.','조건이 하나라도 안 맞으면 기다린다. 기다리는 것도 매매다.','맞을 때 키우고, 틀릴 때는 키우지 않는다.','번 돈을 다시 잃지 않게 손절선을 따라 올린다.','연달아 틀리면 덜 사고 쉰다. 내 결과가 시장을 알려준다.','예측하지 않고 대응한다. 가격과 거래량이 말해줄 때 움직인다.','매매가 끝나면 기록하고, 왜 그랬는지 돌아본다.'];
   const dn=Math.floor(Date.now()/864e5),rate=P.tot.n?Math.round(P.tot.ok/P.tot.n*100):null,trades=(P.trades.length+(P.replays||[]).length)%2?'실전 리플레이':'매매 한 판';
   const seen=k=>r[k]?'봤어요':'';
-  let HLIST=null;{const go=(t,d,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:t})]),el('span',{class:'mini',text:d})]),el('span',{class:'chev','aria-hidden':'true'})])]);
+  let HLIST=null;{const go=(t,d,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{secPage.leave();f()}},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:t})]),el('span',{class:'mini',text:d})]),el('span',{class:'chev','aria-hidden':'true'})])]);
    HLIST=(el('div',{class:'rows'},[go('미너비니 실제 매매 맞히기','2021년 대회에서 그가 실제로 산 종목 · 그가 산 날을 맞혀요',()=>{S={list:['real'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),go('실전 리플레이만 하기','실제 주가 250일을 하루씩 · 끝에 미너비니 정답지',()=>{S={list:['replay'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),go('매매 한 판만 하기','차트 한 장으로 사고 들고 파는 판단',()=>{S={list:['trade'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),go('연습','차트 읽기·판단 연습을 골라서 풀어요',prac),go('규칙','미너비니 규칙 53개 · 익힌 것 표시',lib),go('가상 계좌','조건이 맞을 때만 사는 연습',()=>{tab='paper';setTabs();paper($('view'))}),go('내 실력','판단이 느는지 · 승률 · 미너비니와 차이',mySkill),go('리플레이 기록',`실전 리플레이 ${(P.replays||[]).length}판 · 자주 틀리는 행동`,rplog),go('내 사용 기록','어떤 화면을 얼마나 쓰는지 · 이 기기에만 저장',usage)]))}
   V.append(el('h2',{class:'sechead',text:'오늘'}));
   V.append(hcard({tag:'div',flame:1,ic:'train',col:'var(--brand)',name:'수련',when:doneToday?'했어요':'10분',val:String(dueN+newN),unit:'문제',note:doneToday?'오늘 수련 끝이에요. 더 해도 돼요.':`복습 ${dueN} · 새로 ${newN} · 끝에 ${trades}`,
@@ -654,7 +665,7 @@ function home(){navRoot();qLoad();
   V.append(el('div',{class:'hpair'},[
     hcard({ic:'flame',col:'var(--pink)',name:'연속',val:String(streakNow()),unit:'일',go:prac}),
     hcard({ic:'trade',col:'var(--indigo)',name:'실전 매매',val:String(P.trades.length),unit:'판',go:prac})]));
-  if(HLIST)V.append(el('h2',{class:'sechead',text:'골라서 하기'}),HLIST);   // 오늘 상태가 맨 위, 연습 목록은 아래 (해기 "단련장엔 이게 상단")
+  if(HLIST)V.append(navList([navRow('골라서 하기','실제 매매 맞히기 · 리플레이 · 연습 · 규칙 · 기록',()=>secPage('골라서 하기',HLIST))]));   // 오늘 상태가 맨 위, 연습 목록은 아래 (해기 "단련장엔 이게 상단")
 }
 function start(){S={list:buildSession(),i:0,ok:0,n:0,retry:new Set()};step()}
 function step(){navDeep();
@@ -1675,9 +1686,9 @@ function ovrSection(){const O=loadOv().slice().reverse();if(!O.length)return nul
       res.textContent=`그날 ${m(o.px)} → 지금 ${m(q.price)} (${pct(g)})`;res2.textContent=w}).catch(()=>{res.textContent='가격을 못 불러왔어요'}));
     return el('details',{class:'srow'},[el('summary',{},[el('span',{class:'tt'},[el('b',{text:nmBig(o.s)}),el('span',{class:'sub',text:`${md(o.d)} · 앱 ${o.app} → 나 ${o.mine}`})]),ch,el('span',{class:'chev','aria-hidden':'true'})]),
       el('div',{class:'sbody'},[el('div',{class:'dlist'},[el('div',{class:'dsec'},[el('b',{text:'이유'}),el('p',{class:'t15',text:o.why||'(안 적음)'})]),el('div',{class:'dsec'},[el('b',{text:'앱이 한 말'}),el('p',{class:'t15',text:o.app})]),el('div',{class:'dsec'},[el('b',{text:'내가 한 것'}),el('p',{class:'t15',text:o.mine})]),o.inv?el('div',{class:'dsec'},[el('b',{text:'틀리면 인정할 가격'}),el('p',{class:'t15',text:m(o.inv)+' 아래'})]):null,el('div',{class:'dsec'},[el('b',{text:'그 뒤'}),res,res2])]),
-        el('button',{type:'button',class:'linkbtn',text:'이 기록 지우기',onclick:e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}saveOv(loadOv().filter(x=>x.id!==o.id));const g=b.closest('.grp'),n=ovrSection();n?g.replaceWith(n):g.remove()}})])])});
+        el('button',{type:'button',class:'linkbtn',text:'이 기록 지우기',onclick:e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}saveOv(loadOv().filter(x=>x.id!==o.id));const g=b.closest('.grp'),n=ovrSection();if(n){secCut(n);g.replaceChildren(...n.children)}else g.replaceChildren(el('div',{class:'card sub',text:'남은 기록이 없어요.'}));secPage.dirty=()=>{if(tab==='mine')mine($('view'))}}})])])});
   Promise.all(done).then(()=>{const b=sum.querySelectorAll('b');b[1].textContent=cnt[0]+'번';b[2].textContent=cnt[1]+'번';b[3].textContent=cnt[2]+'번'});
-  return grp('앱과 다르게 한 결정',O.length,'그날 가격과 지금 가격으로 누가 나았는지 봐요',[el('div',{class:'card',cx:'st12'},[sum,...rows])])}
+  return grp('앱과 다르게 한 결정',O.length,null,[el('div',{class:'card',cx:'st12'},[sum,...rows])])}
 const RVKEY='tt-review',loadRev=()=>{try{return JSON.parse(localStorage.getItem(RVKEY)||'[]')}catch(e){return[]}},saveRev=r=>{try{localStorage.setItem(RVKEY,JSON.stringify(r))}catch(e){}syncPush()};
 // 복기 노트는 없앰(12/05 해기): 남아 있던 종목은 아직 가진 것이라 내 종목으로 되돌리고, 적어 둔 메모는 옮긴 날의 투자 일지 한 줄에 붙임. 한 번만
 function fixReview(){const R=loadRev();if(!R.length)return;const M=loadMine(),J=loadJ();
@@ -1765,7 +1776,7 @@ function sameSection(){const R=[],walk=(s,T,live,sell)=>{let qn=0,c=0;for(const 
   for(const h of loadMine())walk(h.s,trades0(h),1,null);
   for(const x of loadClosed()){const S=x.trades.filter(t=>t[1]==='매도'),n=S.reduce((a,t)=>a+ +t[2],0);walk(x.s,x.trades,0,n?S.reduce((a,t)=>a+t[2]*t[3],0)/n:null)}
   if(!R.length)return null;
-  const body=el('div',{class:'card',cx:'st12'},[el('p',{class:'sub loading',cx:'m0',text:'산 날 차트를 다시 보는 중…'})]),G=grp('미너비니와 같게 샀나',R.length,'산 날 전날까지의 차트로 책의 사는 조건을 다시 매겨요',[body]);
+  const body=el('div',{class:'card',cx:'st12'},[el('p',{class:'sub loading',cx:'m0',text:'산 날 차트를 다시 보는 중…'})]),G=grp('미너비니와 같게 샀나',R.length,null,[body]);
   (async()=>{const X=await bcDeps(R.some(r=>isKR(r.s))),Q={};await Promise.all([...new Set(R.map(r=>r.s))].map(async s=>{try{Q[s]=await quote(s)}catch(e){}}));
     const J=[];let sd=0,ss=0;for(const r of R){const q=Q[r.s];let k=null;try{k=q?buyCheck(r.s,r.t,r.c0,q,X):null}catch(e){}if(!k||k.bad){k&&k.bad==='date'?sd++:ss++;continue}r.k=k;r.now=r.live?pxNow(q):r.sell;J.push(r)}
     {const cn=G.querySelector('.cnt');if(cn)cn.textContent=String(J.length)}
@@ -2094,7 +2105,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
   const nwBox=NW.length?el('div',{class:'verdict info'},[el('b',{text:`새로 뜬 물길 ${NW.length}개`}),...NW.slice(0,6).map(x=>el('span',{class:'why',text:`${md(x[0])} · ${x[3]}`})),NW.length>6?el('span',{class:'why',text:`외 ${NW.length-6}개 · 지도에서 주황 점이 붙은 칸이에요`}):el('span',{class:'why',text:'지도에서 주황 점이 붙은 칸이에요'})]):null;
   const itW=el('div',{class:'verdict info'}),ITK={m:'공부한 내용',d:'반대 의견',w:'짚은 글'};let itAll=false;
   let insAll=()=>{};
-  const itGo=x=>{if(!x.f){grpOpen(insG);const q=()=>insG&&insG.querySelector('[data-h="'+x.h+'"]');let d=q();if(!d){insAll();d=q()}if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}
+  const itGo=x=>{if(!x.f){openSec(insG);const q=()=>insG&&insG.querySelector('[data-h="'+x.h+'"]');let d=q();if(!d){insAll();d=q()}if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}
       const f=L.find(z=>z.id===x.f);if(!f)return;cur=f.id;bsel=x.b!=null?f.br.findIndex(z=>z.n===x.b):null;if(bsel<0)bsel=null;itOpen();draw();openPg();
       requestAnimationFrame(()=>{const t=det.querySelector('[data-h="'+x.h+'"]');for(let d=t;d&&d!==det;d=d.parentElement)if(d.tagName==='DETAILS')d.open=true;if(t)t.scrollIntoView({behavior:'smooth',block:'center'})})},
     itDraw=()=>{const R=NI.L.filter(x=>NI.red.has(x.h));itW.hidden=!R.length;if(!R.length){itW.replaceChildren();return}
@@ -2144,7 +2155,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
     coWhy=(f,b)=>{const r=stOf(f.id),c=r&&(r.chain||[]).find(x=>x.n===b.n);return c&&(c.why||[]).length?el('div',{class:'dlist'},c.why.map(x=>el('div',{class:'dsec'},[el('b',{text:x.nm.replace(/ [A-Z][A-Z-]{0,5}$/,'')}),el('p',{class:'t15',text:x.why})]))):null};
   const who=(a,f,b)=>a&&a.length?el('div',{class:'dlist'},byDay(a).sort((p,q)=>(NI.red.has(itKey('w',f,b,q))?1:0)-(NI.red.has(itKey('w',f,b,p))?1:0)).map(x=>el('div',{class:'dsec',cx:nwc(itKey('w',f,b,x)),'data-h':itKey('w',f,b,x)},[el('b',{text:[x.n+(x.also&&x.also.length?` 외 ${x.also.length}곳`:''),/t\.me\//.test(x.u||'')?'텔레그램':/blog\.naver/.test(x.u||'')?'블로그':'',md(x.d)+ago(x.d)].filter(Boolean).join(' · ')}),el('p',{class:'t15',text:x.t}),x.u?el('a',{class:'linkbtn',href:x.u,target:'_blank',rel:'noopener',text:(x.also&&x.also.length?x.n+' ':'')+'글 보기'}):null,...(x.also||[]).map(a=>a.u?el('a',{class:'linkbtn',href:a.u,target:'_blank',rel:'noopener',text:a.n+' · '+md(a.d)+(a.t&&a.t!==x.t?': '+a.t:'')}):null)]))):null;
   const draw=()=>{const ix=L.findIndex(f=>f.id===cur),SS=flowSeenSet();itDraw();newsDraw();
-    top.replaceChildren(flowMap(['지금의 물길','물 높이 높은 것부터'],[...L.map(f=>({t:f.k,sub:f.short,st:f.st,pw:f.pw,tr:f.tr,nw:NW.some(x=>x[1]===f.id)&&!SS.has(oKey(f))||NS.has(f.id)||NI.L.some(x=>x.f===f.id&&NI.fresh.has(x.h)),pw0:(f.pw>0&&B0(f.id)||{}).pw})),],ix,i=>{if(i>=L.length){goOut();return}openFlow(i)},OG?{t:'물길 밖',sub:`후보 ${OG.querySelectorAll('details[data-sid]').length}개 ↓`,nw:offR.length>0}:null),leg(),...(mvBox?[mvBox]:[]));
+    top.replaceChildren(flowMap(['지금의 물길','물 높이 높은 것부터'],[...L.map(f=>({t:f.k,sub:f.short,st:f.st,pw:f.pw,tr:f.tr,nw:NW.some(x=>x[1]===f.id)&&!SS.has(oKey(f))||NS.has(f.id)||NI.L.some(x=>x.f===f.id&&NI.fresh.has(x.h)),pw0:(f.pw>0&&B0(f.id)||{}).pw})),],ix,i=>{if(i>=L.length){goOut();return}openFlow(i)},OG?{t:'물길 밖',sub:`후보 ${OG.querySelectorAll('details[data-sid]').length}개 ›`,nw:offR.length>0}:null),leg(),...(mvBox?[mvBox]:[]));
     const dk=()=>{const c={};return[...det.querySelectorAll('details')].map(d=>{const t=d.dataset.k||(d.querySelector(':scope>summary')||{}).textContent||'';c[t]=(c[t]||0)+1;return[d,t+'#'+c[t]]})},op=det.dataset.f===String(cur)?new Set(dk().filter(x=>x[0].open).map(x=>x[1])):null;det.replaceChildren();det.dataset.f=String(cur);const f=L[ix];if(!f)return;
     const cnt={};for(const b of f.br)for(const c of b.cos)cnt[c]=(cnt[c]||0)+1;
     const b=bsel!=null?f.br[bsel]:null;
@@ -2177,12 +2188,12 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
   const ride=()=>{if(krN)krN.hidden=MK!=='kr';const A=ALLS.filter(o=>o.k.m===MK),R=A.filter(o=>o.x.st==='ride'||o.x.st==='turn'||o.x.sp).sort((a,b)=>(b.x.sp?1:0)-(a.x.sp?1:0)||(a.x.st===b.x.st?0:a.x.st==='ride'?-1:1)||b.x.r1m-a.x.r1m);mkB.forEach((b,i)=>{const n=ALLS.filter(o=>o.k.m===(i?'kr':'us')&&(o.x.st==='ride'||o.x.st==='turn')).length;b.textContent=(i?'한국 ':'미국 ')+n});
     const rowOf=o=>stockRow(o.c,o.f.k+(o.b?' › '+o.b:' · 큰 주식'),()=>{cur=o.f.id;bsel=o.b?o.f.br.findIndex(z=>z.n===o.b):null;if(bsel<0)bsel=null;itOpen();draw();openPg()}),rest=R.slice(5),more=rest.length?el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>more.replaceWith(...rest.map(rowOf))},[el('span',{class:'more',text:`나머지 ${rest.length}개 보기`}),el('span')])]):null;
     rideBox.replaceChildren(...(R.length?[...R.slice(0,5).map(rowOf),more].filter(Boolean):[el('div',{class:'rowi'},[el('span',{class:'mini',text:'지금 물길을 타는 종목이 없어요.'})])]))};
-  const rideG=PX&&ALLS.length?grp('물길 탄 주식',null,`50일선 위에서 한 달 오른 것 · ${md(PX.us||'')} 종가`,[el('div',{class:'fbar',role:'group','aria-label':'시장'},mkB),krN,rideBox]):null;if(rideG)ride();
+  const rideG=PX&&ALLS.length?grp('물길 탄 주식',null,`${md(PX.us||'')} 종가`,[el('div',{class:'fbar',role:'group','aria-label':'시장'},mkB),krN,rideBox]):null;if(rideG)ride();
   let bothG=null;try{await flowIndex();const AG=await loadAG(),H=(PX&&PX.hits)||[],avg=a=>a.length?a.reduce((x,y)=>x+y.ret,0)/a.length:null,done=H.filter(h=>h.ret!=null),A1=done.filter(h=>h.on),A0=done.filter(h=>!h.on),exA=a=>{const b=a.filter(h=>h.ex!=null);return b.length?ppt(b.reduce((x,y)=>x+y.ex,0)/b.length):'-'};   // ex: 같은 기간 시장(S&P500)보다 (flows_px.py)
     const hrow=h=>el('div',{class:'rowwrap'},[el('div',{class:'rowi'},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:h.s}),el('span',{class:'ko',text:md(h.d)+' 신호'})]),el('span',{class:'mini',text:'$'+h.px+' · '+sigSrc(h).fl+(h.why?' · '+h.why:'')+(h.ex!=null?' · 시장보다 '+ppt(h.ex):'')+(h.hit?' · 손절선에 닿음':'')})]),el('span',{class:'r'},[el('span',{class:'chip',cx:sigSrc(h).on?'new':'',text:sigSrc(h).chip}),el('span',{class:'chip',cx:h.ret>0?'pos':h.ret<0?'neg':'',text:h.ret!=null?pct(h.ret/100):'결과 아직'})])])]);
     const near=AG&&AG.near?AG.near.filter(x=>FLT[x.s]&&FLT[x.s].on).slice(0,8):[];
     const nL=done.filter(h=>sigSrc(h).late).length,sum=done.length?`물길에 있던 신호 ${A1.length}개 평균 ${A1.length?pct(avg(A1)/100):'-'} · 없던 신호 ${A0.length}개 평균 ${A0.length?pct(avg(A0)/100):'-'}`+(done.some(h=>h.ex!=null)?`\n같은 기간 시장(S&P500)보다: 있던 신호 ${exA(A1)} · 없던 신호 ${exA(A0)}`:'')+(nL?`\n신호 뒤에 지도에 들어온 ${nL}개는 '없던 신호'로 셈 (그날 몰랐으니까)`:''):`신호 ${H.length}개를 적어 뒀어요 (물길에 있던 것 ${H.filter(h=>h.on).length}개). 결과는 다음 거래일부터 나와요`;
-    if(H.length||near.length)bothG=grp('물길 + 미너비니',H.length||null,'사는 신호 중 물길에 있던 것 · 없던 신호와 수익을 견줘요',[
+    if(H.length||near.length)bothG=grp('물길 + 미너비니',H.length||null,null,[
       el('div',{class:'verdict info'},[el('b',{text:'지금까지 결과'}),el('span',{class:'why',text:sum+(done.length&&done.length<20?'\n아직 '+done.length+'건이라 우연일 수 있어요. 20건은 쌓여야 봐요.':'')})]),
       H.length?foldRows(H.slice().sort((a,b)=>(a.d<b.d?1:a.d>b.d?-1:0)||(b.on?1:0)-(a.on?1:0)).slice(0,30),4,hrow,r=>`나머지 ${r.length}개 보기`):null,
       near.length?el('p',{class:'gn',text:'피벗 근처까지 온 물길 종목: '+near.map(x=>x.s+' ('+FLT[x.s].k+')').join(', ')}):null])}catch(e){console.error(e)}
@@ -2194,10 +2205,10 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
       nearHelp=()=>el('details',{class:'addbox more'},[el('summary',{text:'고르는 기준과 사는 날'}),el('p',{class:'sub',cx:'mt8',text:'추세가 살아 있음 · 이익 +25%↑(가속) · 매출이 받쳐 줌 · 전망 안 꺾임 · RS 85↑'}),el('p',{class:'sub',cx:'mt8',text:'다 맞으면 A(살 후보), 하나가 모자라면 B(지켜봄). 완벽한 종목은 없어요. 여기서 내가 골라요.'}),el('p',{class:'sub',cx:'mt8',text:'이 안에서 골라 관심에 넣고 길게 지켜봐요. 사는 날은 피벗을 평소 1.4배 이상 거래량으로 넘는 날이에요. 조정장에는 사지 않아요. 베이스 만드는 중인 종목은 기다리고, 피벗보다 5% 넘게 오른 종목은 쫓지 않아요.'})]),
         P=[[FC,'near','추천 후보'],[S1,'st1','1단계']].filter(z=>z[0].length).map(([L,kind,t])=>({t,n:L.length,kids:[...part(L,kind),kind==='near'?nearHelp():st1Help(AG)]}));let ci=0;
       const cb=P.map((z,i)=>el('button',{type:'button','aria-pressed':String(i===0),onclick:()=>{ci=i;show()}},[tx(z.t),el('b',{text:String(z.n)})])),show=()=>{cb.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===ci)));P.forEach((z,i)=>z.kids.forEach(k=>{k.hidden=i!==ci}))};show();
-      candG=grp('신호 전 후보',FC.length+S1.length,`미너비니 추천 후보와 1단계 전부 · 물길에 있는 것부터\n사는 신호가 아니라 지켜볼 목록 · ${md(AG.asof)} 종가`,[P.length>1?el('div',{class:'fbar',role:'group','aria-label':'후보 종류'},cb):null,...P.flatMap(z=>z.kids)].filter(Boolean))}}catch(e){console.error(e)}
+      candG=grp('신호 전 후보',FC.length+S1.length,`${md(AG.asof)} 종가 · 사는 신호가 아니라 지켜볼 목록`,[P.length>1?el('div',{class:'fbar',role:'group','aria-label':'후보 종류'},cb):null,...P.flatMap(z=>z.kids)].filter(Boolean))}}catch(e){console.error(e)}
   // 오늘의 발견 (scan/flow_make.py 2단계, 하루 한 번): 지도·숫자·근거를 엮어 Claude가 찾은 다음 병목·만나는 회사·조용히 좋아지는 곳·지난 발견 점검. 누르면 그 자리에서 펼침
   const INS=(F.ins||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.id<b.id?-1:1),KND={'사슬':'다음 병목','만남':'두 물길이 만나는 곳','조용히':'조용히 좋아지는 곳','점검':'지난 발견 점검'},
-    insG=INS.length?grp('오늘의 발견',INS.length,'글과 숫자를 엮어 Claude가 찾은 것 · 공부할 후보예요',[(D=>{const rest=D.slice(3),nw=nwk(INS.slice(3).map(x=>itH('i|'+x.id))),m=rest.length?el('button',{type:'button',class:'linkbtn',text:`지난 발견 ${rest.length}개 보기`+(nw?` · 새 ${nw}`:''),onclick:()=>insAll()}):null;insAll=()=>{if(m&&m.isConnected)m.replaceWith(...rest)};return el('div',{class:'card tools'},[...D.slice(0,3),m])})(INS.map((x,i)=>{const ih=itH('i|'+x.id),d=el('details',{class:'addbox more',cx:nwc(ih),'data-h':ih,ontoggle:e=>{if(e.currentTarget.open&&itMark(F,[ih]))NI=itState(F)}},[
+    insG=INS.length?grp('오늘의 발견',INS.length,null,[(D=>{const rest=D.slice(3),nw=nwk(INS.slice(3).map(x=>itH('i|'+x.id))),m=rest.length?el('button',{type:'button',class:'linkbtn',text:`지난 발견 ${rest.length}개 보기`+(nw?` · 새 ${nw}`:''),onclick:()=>insAll()}):null;insAll=()=>{if(m&&m.isConnected)m.replaceWith(...rest)};return el('div',{class:'card tools'},[...D.slice(0,3),m])})(INS.map((x,i)=>{const ih=itH('i|'+x.id),d=el('details',{class:'addbox more',cx:nwc(ih),'data-h':ih,ontoggle:e=>{if(e.currentTarget.open&&itMark(F,[ih]))NI=itState(F)}},[
       el('summary',{text:md(x.d)+' · '+(KND[x.kind]||x.kind)+' · '+x.t}),
       el('div',{class:'dlist',cx:'mt8'},[el('div',{class:'dsec'},[el('p',{class:'t15',text:x.body})]),
         ...(x.cos||[]).map(c=>{const p=pxOf(c.nm);return el('div',{class:'dsec'},[el('b',{text:c.nm.replace(/ [A-Z][A-Z-]{0,5}$/,'')}),c.why?el('p',{class:'t15',text:c.why}):null,p?el('p',{class:'sub',text:'한 달 '+pc(p.r1m)+' · 석 달 '+pc(p.r3m)+' · '+(p.off>-1?'1년 고점 근처':'1년 고점에서 '+pc(p.off))}):null])}),
@@ -2205,11 +2216,11 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
         (x.src||[]).length?el('p',{class:'sub',text:'근거: '+x.src.join(' · ')}):null])]);return d}))]):null;
   // 지도 밖 후보 공부(flow_study.py가 지도 물길과 하루씩 번갈아 봄): 아직 지도에 안 올라간 것만, 새것부터. 이유를 찾으면 지도로 올라가서 여기서 빠짐
   const outG=()=>{const ids=new Set(F.flows.map(f=>f.id)),got=new Set(),L2=SD.slice().reverse().filter(r=>/^[gij]-/.test(r.id||'')&&!ids.has(r.id)&&!got.has(r.id)&&got.add(r.id)).slice(0,8);if(!L2.length)return null;
-    return grp('물길 밖 후보',L2.length,'Claude가 지도에 없는 물길을 하루씩 공부해요 · 누르면 펼쳐져요',[el('div',{class:'card'},L2.map(r=>el('details',{class:'addbox more','data-sid':r.id,ontoggle:e=>{if(e.currentTarget.open&&NS.has(r.id)){studyMark(SD,r.id);seen([])}}},[el('summary',{},[`${r.k} · ${(VD[r.verdict]||VD.unknown)[0]}`,NS.has(r.id)?el('span',{class:'chip',cx:'new',text:'새 공부'}):null]),studyBox({id:r.id})])))])};
+    return grp('물길 밖 후보',L2.length,null,[el('div',{class:'card'},L2.map(r=>el('details',{class:'addbox more','data-sid':r.id,ontoggle:e=>{if(e.currentTarget.open&&NS.has(r.id)){studyMark(SD,r.id);seen([])}}},[el('summary',{},[`${r.k} · ${(VD[r.verdict]||VD.unknown)[0]}`,NS.has(r.id)?el('span',{class:'chip',cx:'new',text:'새 공부'}):null]),studyBox({id:r.id})])))])};
   // '물길 밖' 칸 (12/05 해기: 건설 옆 사각형 → 오른쪽 끝, 물길 줄 없이): 누르면 맨 아래 물길 밖 후보로 내려감. 새 공부가 있으면 주황 점, 누르면 그 칸을 펼침
   // 새 공부가 지도 밖이면 이름을 붙이고, 누르면 그 칸까지 내려가 펼침
   const OG=outG(),offR=OG?[...NS].filter(id=>!L.some(f=>f.id===id)).map(id=>SD.slice().reverse().find(r=>r.id===id)).filter(Boolean):[],
-    goOut=()=>{grpOpen(OG);const d=offR.length&&OG.querySelector(`details[data-sid="${offR[0].id}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}else OG.scrollIntoView({behavior:'smooth',block:'start'})};
+    goOut=()=>{openSec(OG);const d=offR.length&&OG.querySelector(`details[data-sid="${offR[0].id}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}};
   // 지도에 올린 뒤 어디가 잘됐나: 장부(flows_track.json)에 적힌 올린 날 값에서 지금까지를 물길별로. 재는 법은 신호 기록과 같음(다음 장부터)
   const TRK=PX&&PX.trk,tOne=(t,v)=>v?`${t} ${pct(v[0]/100)} (${v[1]}개)`:null,trkBox=TRK&&TRK.f&&TRK.f.length?el('details',{class:'addbox more'},[el('summary',{text:`지도에 올린 뒤 어디가 잘됐나 · ${TRK.n}개`}),el('div',{class:'dlist',cx:'mt8'},[
     el('div',{class:'dsec'},[el('b',{text:'물길별 · 올린 날 값에서 지금까지'}),el('div',{class:'fb',cx:'wide mt8'},TRK.f.slice().sort((a,b)=>b.n-a.n||(b.all?b.all[0]:-99)-(a.all?a.all[0]:-99)).map(g=>el('div',{class:'sec'},[el('span',{text:g.k}),el('span',{cx:'dots',text:g.all?[tOne('전부',g.all),tOne('새로 올린 것',g.new)].filter(Boolean).join('\n'):`결과 아직 (${g.n}개)`})])))]),
@@ -2217,14 +2228,22 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
   // 물길 하나 화면 (12/12 해기 "누르면 내려갔다 다시 올라가서 누르고 너무 번거로워 · 항목 누르면 그 항목 페이지로, 뒤로 가기 하면 다시 물길"):
   // 전에는 물길 내용이 지도·소식 아래에 펼쳐져서, 다른 물길을 보려면 다시 위로 올라가야 했음 → 물길 칸·새 공부 글·물길 탄 주식을 누르면 그 물길만 보이는 화면으로 넘어가고,
   // '‹ 물길'이나 기기 뒤로 가기를 누르면 보던 자리로 돌아옴. 목록은 지우지 않고 숨겨 두기만 해서 돌아올 때 다시 받지 않음. 갈래는 그 화면 안에서 그대로 펼침
-  const listW=el('div'),pageW=el('div',{hidden:true},[det]),h1=()=>document.querySelector('h1');let pg=false,sy=0;
-  const openPg=()=>{const f=L.find(z=>z.id===cur);if(!f)return;if(!pg){pg=true;sy=window.scrollY;navDeep();listW.hidden=true;pageW.hidden=false;const hd=document.querySelector('header'),old=hd.querySelector('.back');if(old)old.remove();hd.prepend(el('button',{type:'button',class:'linkbtn back',text:'‹ 물길',onclick:()=>closePg(true)}))}if(h1())h1().textContent=f.k;window.scrollTo(0,0)},
-    closePg=nav=>{if(!pg)return;pg=false;if(nav)navRoot();const b=document.querySelector('header>.back');if(b)b.remove();if(h1())h1().textContent='물길';cur=null;bsel=null;pageW.hidden=true;listW.hidden=false;draw();window.scrollTo(0,sy)},
+  // 아래 묶음 다섯도 물길처럼 화면으로 (12/13 해기 "내용이 내려오는 게 아니라 다른 물길처럼 페이지 전환"): 목록에는 이름 줄만 두고, 누르면 그 묶음만 보이는 화면.
+  // 묶음 화면에서 물길을 열면 뒤로 가기가 그 묶음으로 돌아옴(보던 자리 그대로), 한 번 더 누르면 물길 목록. 기기 뒤로 가기도 같음
+  const SEC=[[insG,'오늘의 발견','Claude가 글과 숫자를 엮어 찾은 것'],[bothG,'물길 + 미너비니','사는 신호 중 물길에 있던 것'],[candG,'신호 전 후보','미너비니 추천 후보와 1단계'],[rideG,'물길 탄 주식','50일선 위에서 한 달 오른 것'],[OG,'물길 밖 후보','지도에 없는 물길을 Claude가 공부한 것']].filter(z=>z[0]).map(([g,t,d])=>{const{n}=secCut(g);g.hidden=true;return{g,t,d:(n?n+'개 · ':'')+d}});
+  const listW=el('div'),pageW=el('div',{hidden:true},[det,...SEC.map(z=>z.g)]),h1=()=>document.querySelector('h1');let pg=false,sy=0,sec=null,via=null,sy2=0;
+  const only=x=>{det.hidden=x!==det;SEC.forEach(z=>{z.g.hidden=z.g!==x})},bkB=(t,fn)=>{const hd=document.querySelector('header'),old=hd.querySelector('.back');if(old)old.remove();hd.prepend(el('button',{type:'button',class:'linkbtn back',text:'‹ '+t,onclick:fn}))},
+    enter=()=>{if(pg)return false;pg=true;sy=window.scrollY;navDeep();listW.hidden=true;pageW.hidden=false;return true},
+    showSec=z=>{sec=z;via=null;only(z.g);bkB('물길',()=>closePg(true));if(h1())h1().textContent=z.t},
+    openSec=g=>{const z=SEC.find(y=>y.g===g||y.t===g);if(!z)return;enter();cur=null;bsel=null;showSec(z);window.scrollTo(0,0)},
+    backSec=()=>{const z=via;cur=null;bsel=null;draw();showSec(z);window.scrollTo(0,sy2)},
+    openPg=()=>{const f=L.find(z=>z.id===cur);if(!f)return;if(enter())bkB('물길',()=>closePg(true));else if(sec&&!via){via=sec;sy2=window.scrollY;bkB(sec.t,backSec)}only(det);if(h1())h1().textContent=f.k;window.scrollTo(0,0)},
+    closePg=nav=>{if(!pg)return;pg=false;sec=via=null;if(nav)navRoot();const b=document.querySelector('header>.back');if(b)b.remove();if(h1())h1().textContent='물길';cur=null;bsel=null;pageW.hidden=true;listW.hidden=false;draw();window.scrollTo(0,sy)},
     openFlow=i=>{const f=L[i];if(!f)return;cur=f.id;bsel=null;studyMark(SD,f.id);itOpen();seen([fKey(f),oKey(f),...(NW.some(x=>x[1]===f.id&&x[2]===null)?f.br.map(b=>bKey(f,b)):[])]);draw();openPg()};
-  flowTab.back=()=>closePg(false);flowTab.open=openFlow;
-  draw();listW.append(...[grp('지금의 물길',L.length,`${md(F.asof)} 기준 · 산업을 누르면 그 물길 화면으로 가요`,[top,newsBox,trkBox,el('details',{class:'addbox more'},[el('summary',{text:'물 높이와 이 지도 읽는 법'}),el('p',{class:'sub',cx:'mt8',text:F.pwnote}),b0d?el('p',{class:'sub',cx:'mt8',text:'지도 칸의 점선이 '+md(b0d)+' 물 높이예요. 점선 위 진한 물은 그 뒤 차오른 만큼, 점선 아래 빗금은 빠진 자리예요.'}):null,el('p',{class:'sub',cx:'mt8',text:F.note})])]),insG,bothG,candG,rideG,OG].filter(Boolean));return el('div',{},[listW,pageW])}
+  flowTab.back=()=>{if(pg&&via){navDeep();backSec()}else closePg(false)};flowTab.open=openFlow;flowTab.sec=openSec;
+  draw();listW.append(...[grp('지금의 물길',L.length,`${md(F.asof)} 기준`,[top,newsBox,trkBox,el('details',{class:'addbox more'},[el('summary',{text:'물 높이와 이 지도 읽는 법'}),el('p',{class:'sub',cx:'mt8',text:F.pwnote}),b0d?el('p',{class:'sub',cx:'mt8',text:'지도 칸의 점선이 '+md(b0d)+' 물 높이예요. 점선 위 진한 물은 그 뒤 차오른 만큼, 점선 아래 빗금은 빠진 자리예요.'}):null,el('p',{class:'sub',cx:'mt8',text:F.note})])]),SEC.length?el('section',{class:'grp'},[navList(SEC.map(z=>navRow(z.t,z.d,()=>openSec(z.g))))]):null].filter(Boolean));return el('div',{},[listW,pageW])}
 async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub loading',text:'불러오는 중…'}));const want=flowTab.want;flowTab.want=null;const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}));
-  if(want){const g=[...V.querySelectorAll('section.grp')].find(x=>x.querySelector('h2>span').textContent.replace(/\u00a0/g,' ')===want);if(g){grpOpen(g);requestAnimationFrame(()=>g.scrollIntoView({block:'start'}))}}}
+  if(want&&flowTab.sec)flowTab.sec(want)}
 const spClose=(q,d)=>{let i=q.T.length-1;while(i>0&&new Date(q.T[i]*1000).toISOString().slice(0,10)>d)i--;return q.bars[i][3]},spRet=(q,d0,d1)=>spClose(q,d1)/spClose(q,d0)-1;
 // 겨루기 시작일(d0 종가)의 '나' 값: 지금 보유·다 판 종목의 거래 기록을 d0까지만 세고 그날 종가로 셈. d0 뒤에 사고판 돈은 현금에서 되돌림(그 뒤에 넣은 돈은 출발 값에 더해져 수익으로 안 잡힘)
 async function myAt(R,D){const fx=fxNow(),b=loadBal(),k=s=>isKR(s)?1:fx,c0=(b.cash||0)-(b.loan||0),dmin=D.reduce((a,d)=>a<d?a:d);
@@ -2819,7 +2838,7 @@ const st1Fold=(D,have)=>foldRows(D.st1,3,x=>agRow(D,have,x,'st1'),r=>`나머지 
     el('p',{class:'sub',cx:'mt8',text:'미너비니는 2단계에서만 사요. 바닥을 맞히려 하지 않고, 오르는 게 확인된 뒤에 사요.'}),
     el('p',{class:'sub',cx:'mt8',text:'여기는 50일선 위로 올라오고 50일선도 오르는 1단계 종목 가운데, 이익이 +25% 넘게 늘었거나 흑자로 돌아선 회사만 모았어요. 추세 조건 7개가 다 맞으면 2단계가 되고, 그때부터 사는 자리를 봐요. 많으면 회사가 좋은 순서로 40개까지만 보여 줘요.'}),
     el('p',{class:'sub',cx:'mt8',text:'책에 숫자 기준이 있는 건 2단계뿐이에요. 1·3·4단계는 책의 설명을 숫자로 옮긴 거라 책 그대로는 아니에요.'})]);
-function agRow(D,have,x,kind,tag){const PV=prevOf(x.s),ko=el('span',{class:'ko',text:KO[x.s]?koShort(KO[x.s]):''}),setOn=()=>{if(ko.parentNode&&!ko.parentNode.querySelector('.fpil'))ko.after(el('i',{class:'fpil',role:'img','aria-label':'관심 중'}))};
+function agRow(D,have,x,kind,tag){const PV=prevOf(x.s),ko=el('span',{class:'ko',text:KO[x.s]?koShort(KO[x.s]):''}),setOn=()=>{if(ko.parentNode&&!ko.parentNode.querySelector('.wstar'))ko.after(el('i',{class:'wstar',role:'img','aria-label':'관심 중'}))};
   // 줄은 두 줄(이름 · 물길이나 업종 | 등급 · 자리). 줄에서 뺀 숫자는 펼친 곳 맨 위 이름표 칸에, 가격을 기다리지 않고 바로 보임
   const fr=(k,v)=>v?el('div',{class:'sec'},[el('span',{text:k}),el('span',{cx:'dots',text:String(v)})]):null,ef=x.f==='N'?'실적 자료 없음':x.f||kind==='st1'?epsTxt(x)+(x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':'')+(x.fw?' · '+fwLab(x):''):'',pvs=x.piv!=null?'$'+x.piv+(x.stop!=null?' · 손절 $'+x.stop:''):'',
     facts=()=>el('div',{class:'fb'},kind==='st1'?[fr('단계',(x.sg&&SGS[x.sg[1]]?SGS[x.sg[1]].replace('바닥 · ','')+' · ':'')+`추세 조건 ${x.tp}/7`),x.d200!=null?fr('200일선',`${x.d200>=0?'위':'아래'} ${pp(Math.abs(x.d200))}`):null,fr('실적',ef),fr('유형',tyHead(x)),fr('업종',indLine(x.s,x.ind)),fr('물길',tag),fr('RS',x.rs)]
@@ -2828,16 +2847,15 @@ function agRow(D,have,x,kind,tag){const PV=prevOf(x.s),ko=el('span',{class:'ko',
   const w=el('div',{class:'rowwrap'});let open=false,det=null;
   const put=()=>{if(have.has(x.s))return;const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[미너비니 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));have.add(x.s);setOn();hap('ok');if(tab==='watch'){if(watch.q)wFind.dirty=1;else setTimeout(()=>{if(tab!=='watch'||watch.q)return;const y=scrollY;watch($('view')).then(()=>scrollTo(0,y)).catch(()=>{})},900)}};
   const b=el('button',{type:'button',class:'rowi','aria-expanded':'false','data-s':x.s,onclick:()=>{open=!open;b.setAttribute('aria-expanded',String(open));if(!open){if(det)det.remove();det=null;return}
-    const FB=facts(),d0=det=el('div',{class:'rowd'},[FB,el('div',{class:'sub loading',text:'불러오는 중…'})]);w.append(d0);
+    const ab=have.has(x.s)?null:el('button',{class:'btn',type:'button',text:'＋ 관심에 넣기',onclick:()=>{put();ab.textContent='관심에 넣었어요';ab.disabled=true}}),FB=facts(),d0=det=el('div',{class:'rowd'},[ab,FB,el('div',{class:'sub loading',text:'불러오는 중…'})]);w.append(d0);
     (async()=>{try{const [spy,F]=await wDeps(),q=await quote(x.s),r=watchCheck({s:x.s,pivot:null,earn:null},q,spy,F);if(det!==d0)return;
-      const ab=el('button',{class:'btn',type:'button',text:have.has(x.s)?'관심에 있어요':'＋ 관심에 넣기',onclick:()=>{put();ab.textContent='관심에 넣었어요';ab.disabled=true}});ab.disabled=have.has(x.s);
-      d0.replaceChildren(FB,wCmds(r,!have.has(x.s)),chartBox(x.s,q,r),kind==='st1'?el('div',{class:'verdict info'},[el('b',{text:'1단계예요 · 미너비니는 아직 사지 않아요'}),el('span',{class:'why',text:'미너비니는 바닥을 맞히려 하지 않고, 오르는 추세(2단계)가 확인된 뒤에 사요. 여기는 이익이 먼저 좋아진 회사가 차트로도 올라오는지 미리 지켜보는 자리예요. 다시 주저앉거나 몇 달씩 옆으로 가는 일도 이 단계에서 가장 많아요.'})]):null,(x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이')?el('div',{class:'verdict bad'},[el('b',{text:'실적 없이 차트 힘만으로 오르는 종목이에요 (파워 플레이)'}),el('span',{class:'why',text:`회사 판정: ${x.cw}. ${ehTxt(x)}. 미너비니는 RS가 최상위면 실적 없이도 사지만, 기대만으로 오르는 투기형이라 틀리면 빠르게 빠져요. 산다면 평소보다 작게, 손절은 그대로 지켜요. 회사가 좋은 종목을 원하면 건너뛰어요.`})]):null,PV?el('div',{class:'verdict info'},[el('b',{text:PV.head}),el('span',{class:'why',text:PV.txt})]):null,kind==='brk'&&!mmOK(x)?el('div',{class:'verdict bad'},[el('b',{text:'미너비니 기준 밖이라 안 사요'}),el('span',{class:'why',text:(mmNo(x)||'기준 밖')+'. 미너비니는 실적이 느는 종목이, 피벗 바로 아래에서 조이다가 넘을 때 사요.'})]):null,gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,x.fw!=null?el('div',{class:'verdict '+({good:'ok',ok:'info',bad:'bad'}[x.fw])},[el('b',{text:x.fw==='bad'?'전망이 꺾여서 안 사요':x.fw==='good'?'앞으로도 성장이 이어져요':'앞으로 전망은 보통이에요'}),el('span',{class:'why',text:fwTxt(x)+'. 애널리스트 예상치(작년 같은 때 대비)예요. 미너비니는 지난 실적만이 아니라 앞으로의 전망을 봐요. 과거 예상치 자료는 없어서 이 규칙은 백테스트에 들어 있지 않아요.'})]):null,
+      d0.replaceChildren(ab,FB,wCmds(r,!have.has(x.s)),chartBox(x.s,q,r),kind==='st1'?el('div',{class:'verdict info'},[el('b',{text:'1단계예요 · 미너비니는 아직 사지 않아요'}),el('span',{class:'why',text:'미너비니는 바닥을 맞히려 하지 않고, 오르는 추세(2단계)가 확인된 뒤에 사요. 여기는 이익이 먼저 좋아진 회사가 차트로도 올라오는지 미리 지켜보는 자리예요. 다시 주저앉거나 몇 달씩 옆으로 가는 일도 이 단계에서 가장 많아요.'})]):null,(x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이')?el('div',{class:'verdict bad'},[el('b',{text:'실적 없이 차트 힘만으로 오르는 종목이에요 (파워 플레이)'}),el('span',{class:'why',text:`회사 판정: ${x.cw}. ${ehTxt(x)}. 미너비니는 RS가 최상위면 실적 없이도 사지만, 기대만으로 오르는 투기형이라 틀리면 빠르게 빠져요. 산다면 평소보다 작게, 손절은 그대로 지켜요. 회사가 좋은 종목을 원하면 건너뛰어요.`})]):null,PV?el('div',{class:'verdict info'},[el('b',{text:PV.head}),el('span',{class:'why',text:PV.txt})]):null,kind==='brk'&&!mmOK(x)?el('div',{class:'verdict bad'},[el('b',{text:'미너비니 기준 밖이라 안 사요'}),el('span',{class:'why',text:(mmNo(x)||'기준 밖')+'. 미너비니는 실적이 느는 종목이, 피벗 바로 아래에서 조이다가 넘을 때 사요.'})]):null,gapNote(x)?el('div',{class:'verdict bad'},[el('b',{text:`갭 +${Math.round(x.gap*100)}%로 돌파했어요`}),el('span',{class:'why',text:`전날 종가는 피벗보다 ${pct(x.far||0)}였는데 하루 만에 뛰었어요. 인수 발표나 실적 같은 뉴스일 수 있어요. 인수라면 오를 자리가 인수가에서 막혀요. 사기 전에 뉴스를 꼭 확인해요.`})]):null,x.fw!=null?el('div',{class:'verdict '+({good:'ok',ok:'info',bad:'bad'}[x.fw])},[el('b',{text:x.fw==='bad'?'전망이 꺾여서 안 사요':x.fw==='good'?'앞으로도 성장이 이어져요':'앞으로 전망은 보통이에요'}),el('span',{class:'why',text:fwTxt(x)+'. 애널리스트 예상치(작년 같은 때 대비)예요. 미너비니는 지난 실적만이 아니라 앞으로의 전망을 봐요. 과거 예상치 자료는 없어서 이 규칙은 백테스트에 들어 있지 않아요.'})]):null,
         x.cg?el('div',{class:'verdict '+({A:'ok',B:'info',L:'info',C:'bad'}[x.cg])},[el('b',{text:({A:'회사: 살 후보 (다 맞아요)',B:'회사: 지켜봄 (이익은 느는데 모자란 게 있어요)',L:'차트 대장 (실적은 약해요)',C:'회사: 안 사요'})[x.cg]+(x.ty&&x.ty!=='lead'?' · '+TYK[x.ty]:'')}),el('span',{class:'why',text:x.cw+'. 최근 4분기(작년 같은 분기 대비) '+ehTxt(x)+'. '+(TYW[x.ty]||'미너비니는 이익이 먼저고(+25%↑, 가속), 매출은 그 이익이 진짜인지 확인해요.')})]):x.co!=null?el('div',{class:'verdict '+(x.co?'ok':'bad')},[el('b',{text:x.co?'SEPA 회사 목록 안':'SEPA 회사 목록 밖이라 안 사요'}),el('span',{class:'why',text:coTxt(x)+'. 미너비니 순서대로 좋은 회사를 먼저 고르고, 그 안에서 차트가 사는 자리를 만들 때 사요.'})]):null,
         kind!=='st1'&&(x.f!=null||x.eps!=null)?el('div',{class:'verdict '+({A:'ok',B:'info',C:'bad'}[sepaG(x,kind)])},[el('b',{text:`SEPA ${sepaSc(x,kind)}점 · ${sepaG(x,kind)}등급${isPP(x)?' (파워 플레이)':''}`}),el('span',{class:'why',text:sepaTxt(x,kind)+'. 3~4점은 정상 크기, 1~2점은 절반, 0점은 안 사요.'})]):null,
         kind==='near'&&['A','B'].includes(x.f)?el('div',{class:'verdict '+(isLead(x)?'ok':'bad')},[el('b',{text:isLead(x)?'대장주 조건 통과':'대장주가 아니에요'}),el('span',{class:'why',text:isLead(x)?'RS 90 이상, 주도 업종 안 1~3등이에요. 미너비니는 업종 안에서 가장 강한 1~2등을 사요.':leadNo(x)+'. 미너비니는 주도 업종(상위 20%) 안에서 가장 강한 종목만 사요.'})]):null,
         x.f?el('div',{class:'verdict '+(x.f==='A'?'ok':x.f==='B'?'info':'bad')},[el('b',{text:x.f==='A'?'실적도 통과 (SEPA)':x.f==='B'?'이익은 늘었지만 매출이 약해요':x.f==='N'?'실적 자료가 없어요':'실적이 약해요 · 차트만 좋은 종목'}),el('span',{class:'why',text:`최근 분기, 전년 같은 분기 대비 ${fundTxt(x)}. 미너비니 기준은 분기 이익 +25~30% 이상, 매출도 같이 늘 것.${x.f==='C'?' 차트가 좋아도 실적이 받쳐 주지 않으면 대장주가 아니에요.':''}${Math.abs(x.eps||0)>=300?' (이익 숫자가 너무 크면 일회성일 수 있어요)':''}`})]):null,
-        ab,tossBtn({s:x.s}));
-      d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(FB,el('div',{class:'sub',text:/short/.test(String(e&&e.message))?`상장한 지 1년이 안 돼서 차트 점검은 아직 못 해요. 미너비니가 본 자리는 피벗 $${x.piv} · 손절 $${x.stop}예요.`:'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
+        tossBtn({s:x.s}));
+      d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(ab,FB,el('div',{class:'sub',text:/short/.test(String(e&&e.message))?`상장한 지 1년이 안 돼서 차트 점검은 아직 못 해요. 미너비니가 본 자리는 피벗 $${x.piv} · 손절 $${x.stop}예요.`:'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:x.s}),ko]),
       (t=>t?el('span',{class:'mini',text:t}):null)((kind==='brk'&&gapNote(x))||tag||indLine(x.s,x.ind,1)||tyLine(x))]),
      el('span',{class:'r'},[(()=>{if(kind==='st1')return el('span',{class:'chip',text:`회사 ${x.cg} · 지켜봄`});if(x.cg==='A')return MKV0&&MKV0.tone==='bad'?el('span',{class:'chip',text:'A · 장 풀리면'}):el('span',{class:'chip ok',text:'A · 살 후보'});if((x.cg==='C'||x.cg==='L')&&(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'투기형 · 실적 없음'});if(x.cg==='B')return el('span',{class:'chip',text:'B · 지켜봄'});if(x.cg==='L')return el('span',{class:'chip',text:'차트 대장'});if(x.cg==='C'&&!(x.pr||[]).includes('파워 플레이'))return el('span',{class:'chip',text:'안 삼'});if(x.co===false)return el('span',{class:'chip',text:'회사 기준 밖'});if(x.co&&x.fw==='bad')return el('span',{class:'chip',text:'전망 꺾임'});const G=x.co?x.g:x.f!=null||x.eps!=null?sepaG(x,kind):x.g;return el('span',{class:'chip'+(G==='A'?' ok':''),text:(x.sure?'크게 · ':'')+G+'등급'})})(),(t=>t?el('span',{class:'chip',text:t}):null)(kind==='brk'?(x.vol!=null?`거래량 ${x.vol}배`:''):kind==='st1'?`추세 ${x.tp}/7`:zoneS(x))])]);
@@ -2871,7 +2889,7 @@ function wFind(V,box,mode,getW){
       A=pick(AL).filter(o=>!seen.has(o.s)&&seen.add(o.s)),O=(NV||[]).filter(y=>!seen.has(y.s)),gi=getW&&getW(),out=[];
     if(W.length)out.push(grp('내 관심',W.length,null,[gi?compactList('wfind',gi(W),['전체'],1):el('div',{class:'rows'},W.map(h=>findRow({s:h.s,name:KO[h.s]||'',mkt:'내 관심 목록에 있어요'},have)))]));
     if(A.length)out.push(grp('미너비니 추천',A.length,null,[foldRows(A,8,o=>agRow(D,have,o.x,o.k),r=>`나머지 ${r.length}개 보기`)]));
-    if(O.length)out.push(grp('다른 종목',O.length,'내 관심·추천 밖의 종목이에요',[el('div',{class:'rows'},O.map(y=>findRow(y,have)))]));
+    if(O.length)out.push(grp('다른 종목',O.length,null,[el('div',{class:'rows'},O.map(y=>findRow(y,have)))]));
     if(!NV)out.push(el('div',{class:'sub',cx:'mt8',text:out.length?'다른 종목도 찾는 중…':'찾는 중…'}));
     else if(fail)out.push(el('div',{class:'card sub',text:'이름표에 없는 종목이라 따로 찾아봤는데 지금은 답이 없어요. 잠시 뒤 다시 쳐 봐요.'}));
     else if(!out.length)out.push(el('div',{class:'card sub',text:`'${q}'에 맞는 종목이 없어요. 미국·한국 종목과 ETF를 이름이나 티커로 찾아요.`}));
@@ -2898,9 +2916,8 @@ function findRow(y,have){const s=y.s,kr=/\.K[SQ]$/.test(s),code=s.replace(/\.K[S
 async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stale=()=>tab!=='today'||todayTab.rt!==RT;
   tab='today';setTabs();header();const V=$('view');V.replaceChildren();
   const mb=mktCard();V.append(mb);const SW=stage(V,mb);warm(loadMine().map(h=>h.s));   // 아래 칸들은 다 만들어질 때까지 가려 둠(먼저 맞히기·겨루기·오늘 순서가 나중에 끼어들어 화면이 밀렸음)
-  const todo=el('div',{class:'rows'},[el('div',{class:'card sub loading',text:'불러오는 중…'})]),G1=grp('내 종목',null,'할 일 있는 종목 먼저 · 그다음 비중 큰 순',[todo]);V.append(G1);
+  const todo=el('div',{class:'rows'},[el('div',{class:'card sub loading',text:'불러오는 중…'})]),G1=grp('내 종목',null,null,[todo]);V.append(G1);
   const buy=el('div',{cx:'st8'});V.append(buy);
-  const lrow=(t,f)=>el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:f},[el('span',{class:'more',text:t}),el('span')])]);
   let M=null;try{M=await loadMkt()}catch(e){}
   try{await flowIndex()}catch(e){}
   if(BOOTSYNC){try{await BOOTSYNC}catch(e){}BOOTSYNC=null}   // 다른 기기에서 바꾼 목록을 받은 뒤에 내 종목을 읽음
@@ -2910,7 +2927,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
   if(D){const nb=D.brk.length,nn=(D.near||[]).length;
     // 추천 종목·1단계 목록은 물길 탭 '신호 전 후보' 한 곳에만 (12/13 해기 "중복인 것도 많아 보이고" → "한 곳에만"). 여기는 몇 개인지와 가는 줄만
     const nf=((D.focus&&D.focus.length?D.focus:D.near)||[]).length,n1=(D.st1||[]).length;
-    buy.append(el('div',{class:'rows'},[nf+n1?lrow(`추천 후보 ${nf}개 · 1단계 ${n1}개 · 물길 탭에서 보기`,()=>{flowTab.want='신호 전 후보';flowTab()}):null,lrow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개 전부 · 관심 탭에서 보기`,()=>watch($('view')))]))}
+    buy.append(navList([nf+n1?navRow(`추천 후보 ${nf}개 · 1단계 ${n1}개`,'물길 탭에서 보기',()=>{flowTab.want='신호 전 후보';flowTab()}):null,navRow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개`,'관심 탭에서 전부 보기',()=>watch($('view')))]))}
   const H=loadMine(),L=[],R=[];
   await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);L.push({s:h.s,d:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,qty:+h.qty||0,px:q.price,cost:h.cost});
     R.push({s:h.s,a:r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),t:r.out[0][0],why:r.out[0][2].split(/[.\n]/)[0],g:q.price/h.cost-1,gn:pxNow(q)/h.cost-1,h,q,r})}catch(e){}}));
@@ -2971,7 +2988,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
    if(IT.length){const left=()=>String(IT.filter(x=>!done[x[0]]).length),cnt=el('span',{class:'cnt',text:left()});
      const box=el('div',{class:'card tdos'},IT.map(([id,t,sub])=>{const b=el('button',{type:'button',class:'tdo','aria-pressed':done[id]?'true':'false',onclick:()=>{done[id]=done[id]?false:t;b.setAttribute('aria-pressed',done[id]?'true':'false');try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}cnt.textContent=left();const o=b.nextElementSibling;if(o&&o.classList.contains('tdorec'))o.remove();
        if(done[id]&&SQ[id]){const[kd,s0,n,px,st]=SQ[id];b.after(el('div',{class:'tdorec'},[el('span',{class:'sub',text:`실제로 ${kd==='매수'?'산':'판'} 수량과 가격을 확인하고 기록해요`}),recSheet(s0,kd,{q:n,px,stop:st,note:'오늘 순서'},()=>todayTab())]))}}},[el('span',{class:'bx',text:'✓'}),el('span',{class:'tx'},[el('b',{class:'dots',text:t}),sub?el('small',{class:'dots',text:sub}):null])]);return b}));
-     const G0=grp('오늘 순서',null,'위에서부터 하고, 끝낸 건 눌러서 지워요',[box]);G0.querySelector('.gh').append(cnt);G0.classList.add('gz');G1.after(G0)}}
+     const G0=grp('오늘 순서',null,null,[box]);G0.querySelector('.gh').append(cnt);G0.classList.add('gz');G1.after(G0)}}
   // 먼저 맞히기: 미너비니 답(오늘 순서·내 종목·겨루기)을 보기 전에 종목마다 내 답부터 고른다. 맞힌 비율이 쌓임
   {const T=today(),GA=loadGuess(),day=GA[T]||(GA[T]={}),cat=a=>a==='팔기'?'전량 팔기':/절반 팔기|비중 줄이기|일부 이익/.test(a)?'일부 팔기':a.startsWith('손절선 올')?'손절 올림':'보유',OPT=['보유','손절 올림','일부 팔기','전량 팔기'];
    const Q=R.filter(x=>+x.h.qty>0),left=()=>Q.filter(x=>!day[x.s]);todayTab.blind=false;
@@ -2984,7 +3001,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
        w.append(el('b',{text:`${nmBig(x.s)} · 수익 ${pct(x.g)}`}),bar);return w};
      const skip=el('button',{type:'button',class:'linkbtn',text:'건너뛰고 답 보기',onclick:()=>{try{localStorage.setItem('tt-gskip-'+T,'1')}catch(e){}done();pushDone()}});
      box.append(...left().map(row),skip,foot);
-     const GQ=grp('먼저 맞히기',left().length,'내 답부터 골라요. 다 고르면 아래에 미너비니와 겨루기 · 내 종목 · 오늘 순서가 열려요',[box]);if(mb.isConnected)mb.after(GQ);else V.prepend(GQ)}}
+     const GQ=grp('먼저 맞히기',left().length,'다 고르면 미너비니 답이 열려요',[box]);if(mb.isConnected)mb.after(GQ);else V.prepend(GQ)}}
   pushDone();
   const rc=D?rotCmd(L.filter(x=>x.qty>0)):null;if(rc&&!/오늘은 없음/.test(rc.textContent))todo.append(el('div',{class:'rowwrap'},[el('div',{class:'rowi',cx:'rotrow'},[rc])]));
   // 겨루기 카드가 금방 오면 같이 엶: 높이를 아는 폰은 0.35초까지(그 뒤엔 잡아 둔 자리에 채워짐), 처음이라 모르면 1.2초까지 기다림
@@ -2992,7 +3009,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
   SW.open();
 }
 async function agradeCard(V){const D=await loadAG();await KOP;if(!D)return null;
-  const T='오늘 미너비니가 고른 종목',sub=`${D.asof.slice(5).replace('-','/')} 종가 · ${D.focus?(D.buy4?((D.focus||[]).some(x=>x.ty)?'미너비니 기준으로 골랐어요':'미너비니 기준으로 골랐어요'):'이익이 먼저인 미너비니 기준'):'미너비니 규칙'}`,N=D.focus&&D.focus.length?D.focus:D.near||[];
+  const T='오늘 미너비니가 고른 종목',sub=`${D.asof.slice(5).replace('-','/')} 종가`,N=D.focus&&D.focus.length?D.focus:D.near||[];
   if(!D.brk.length&&!N.length)return grp(T,0,sub,[el('div',{class:'card sub',text:'오늘은 미너비니가 사는 자리가 없어요. 기다려요.'})]);
   const have=new Set(loadW().map(x=>x.s));
   const row=(x,kind)=>agRow(D,have,x,kind);
@@ -3085,7 +3102,7 @@ async function watch(V){wFind.f=document.activeElement?.closest?.('.srch')?1:0;i
 
 /* ================= compact list: one line per stock, tap to open details ================= */
 const LSTATE={};
-function compactList(key,items,groups,nos){
+function compactList(key,items,groups,nos,tail){   // tail: 목록 맨 끝에 붙는 줄(내 주식의 현금)
   const S=LSTATE[key]||(LSTATE[key]={g:'전체',q:'',open:null});
   const wrap=el('div',{cx:'st8'}),bar=el('div',{class:'fbar',role:'group','aria-label':'목록 거르기'}),box=el('div',{class:'rows'});
   const search=el('input',{type:'search',placeholder:'종목 찾기','aria-label':'종목 찾기',value:S.q,oninput:e=>{S.q=e.target.value.trim().toUpperCase();render()},
@@ -3099,7 +3116,7 @@ function compactList(key,items,groups,nos){
       const row=el('button',{type:'button',class:'rowi','aria-expanded':on?'true':'false','data-s':it.s,...avA(it.s),onclick:()=>{S.open=on?null:it.s;render();if(!on)requestAnimationFrame(()=>box.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest',behavior:'smooth'}))}},
         [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(it.s)}),nmSmall(it.s)?el('span',{class:'ko',text:nmSmall(it.s)}):'']),el('span',{class:'mini',text:it.mini})]),el('span',{class:'r'},[it.chip,it.mid||''])]);
       const w=el('div',{class:'rowwrap'},[row]);if(on){w.append(el('div',{class:'rowd'},[].concat(it.detail(),[tossBtn({s:it.s})])));requestAnimationFrame(it.draw)}return w})
-      :[el('div',{class:'card sub',text:'이 조건에 맞는 종목이 없어요.'})]));
+      :[el('div',{class:'card sub',text:'이 조건에 맞는 종목이 없어요.'})]),tail&&vis.length?tail():null);
   }
   render();return wrap;
 }
@@ -3119,10 +3136,11 @@ async function mine(V){navRoot();
       if(!old&&qn&&!f.o.value){hap('ok');applyTrade(s,'매수',qn,cost,dd||today(),'',stop);LSTATE.mine&&(LSTATE.mine.open=s);mine(V);return}
       M2.push({s,cost,stop,date:dd,qty:qn,trades:old?.trades||(qn?[[dd||today(),'매수',qn,cost,'처음 넣은 보유']]:undefined),log:old&&old.stop!==stop&&stop?[...(old.log||[]),[today(),old.stop||null,stop,'직접 바꿈']]:old?.log});saveMine(M2);hap('ok');LSTATE.mine&&(LSTATE.mine.open=s);mine(V)}},[f.s,symInput(f.s),el('label',{class:'sub',text:'매수 날짜'}),f.date,f.cost,f.qty,f.o,pv,f.stop,el('button',{class:'btn',type:'submit',text:'내 종목에 넣기'}),msg])]);
   const LB=el('div',{cx:'st8'});V.append(grp('보유 종목',M.length,null,[det,LB]));
-  {const ss=sameSection();if(ss)V.append(ss)}
-  {const cs=closedSection();if(cs)V.append(cs)}
-  {const os=ovrSection();if(os)V.append(os)}
-  V.append(el('div',{class:'rows'},[el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:settings},[el('span',{class:'more',text:'알림 · 내 기록 지키기는 설정에서'}),el('span')])])]));
+  const menu=el('div',{class:'rlist'});V.append(el('div',{class:'card'},[menu]));   // 평가금액·실전 성적표는 가격을 받은 뒤 맨 앞에 끼움
+  {const ss=sameSection();if(ss)menu.append(secRow(ss,'책의 사는 조건과 견줘요'))}
+  {const cs=closedSection();if(cs)menu.append(secRow(cs,'다 판 종목'))}
+  {const os=ovrSection();if(os)menu.append(secRow(os,'누가 나았는지 견줘요'))}
+  menu.append(navRow('설정','알림 · 내 기록 지키기',settings));
   if(!M.length)det.open=true;
   if(!M.length){LB.append(el('div',{class:'card sub',text:'아직 종목이 없어요. 위 "＋ 종목 추가"를 눌러 이름(예: 애플)·날짜·가격·수량을 넣어요.'}));return}
   const SW=stage(V);warm(M.map(h=>h.s),1);quote('KRW=X').catch(()=>{});   // 목록·평가금액 카드가 다 준비되면 한 번에 엶. 가격·환율·시장 자료는 한꺼번에 미리 받음
@@ -3144,8 +3162,11 @@ async function mine(V){navRoot();
         draw:()=>{}};function drawM(){draw($(id),q,{before:160,stopPx:h.stop||null,lines:[[h.cost,'평단','--m50'],...(w&&w.pivot&&w.pivot>h.cost?[[w.pivot,'피벗','--up']]:[])]})}}
     catch(e){let px=null;try{const d=await (await fetch('/api/chart?s='+encodeURIComponent(h.s))).json();px=d.price;PF.push({s:h.s,qty:+h.qty||0,px:d.price,cost:h.cost,cur:d.cur})}catch(_){}return{s:h.s,group:'위험',ord:3,chip:el('span',{class:'chip',text:px?'점검 불가':'못 불러옴'}),mini:px?`${h.qty?h.qty+'주 · ':''}평단 ${h.cost.toLocaleString()} · 현재가 ${px.toLocaleString()} · 상장 1년 안 돼 규칙 점검 불가`:'가격을 못 불러왔어요',detail:()=>[],draw:()=>{}}}}))).sort((a,b)=>(b.v||0)-(a.v||0)||a.s.localeCompare(b.s));
   {const fix=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);for(let t;t=w.nextNode();)if(t.nodeValue.includes('$'))t.nodeValue=t.nodeValue.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v.replace(/,/g,'')).toLocaleString()+'원')};items.forEach(it=>{if(!it.krw)return;const d=it.detail;it.detail=()=>{const a=[].concat(d());a.forEach(x=>x&&x.nodeType===1&&fix(x));return a};it.mini=it.mini.replace(/\$([\d.,]+)/g,(m,v)=>Math.round(+v).toLocaleString()+'원')})}
-  load.replaceWith(compactList('mine',items,['전체']));{const nt=extNote(M.map(h=>QC[h.s])),gh=LB.closest('.grp')&&LB.closest('.grp').querySelector('.gh');if(nt&&gh)gh.after(el('p',{class:'gn',text:nt}))}fillKo(M.map(h=>h.s)).then(()=>{if(tab==='mine')koPatch(V)}).catch(()=>{});
-  {const pc=await pfCard(PF).catch(()=>null);if(pc&&tab==='mine'){const g0=LB.closest('.grp');if(g0&&g0.parentNode){let rc=null;try{rc=realCard(PF)}catch(e){}g0.after(grp('평가금액',null,null,[pc]),rc)}}}
+  // 평가금액 (12/13 해기 "평가금액은 상단에 · 종목 리스트에 현금도"): 맨 위에는 금액 세 줄만, 누르면 현금·비중이 있는 평가금액 화면. 현금 줄도 같은 화면으로
+  const pc=await pfCard(PF).catch(()=>null),pfGo=()=>{if(!pc)return;const b0=JSON.stringify(loadBal());secPage('평가금액',pc);secPage.dirty=()=>{if(tab==='mine'&&JSON.stringify(loadBal())!==b0)mine($('view'))}},
+    cashRow=()=>{if(!pc)return null;const b=loadBal(),c=+b.cash||0,t=(+b.won||0)+c;return el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi','data-av':'₩',onclick:pfGo},[el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:'현금'})]),el('span',{class:'mini',text:c&&t?`비중 ${Math.round(c/t*100)}%`:'눌러서 넣어요'})]),el('span',{class:'r'},[el('span',{class:'val',text:Math.round(c).toLocaleString()+'원'})])])])};
+  load.replaceWith(compactList('mine',items,['전체'],0,cashRow));{const nt=extNote(M.map(h=>QC[h.s])),gh=LB.closest('.grp')&&LB.closest('.grp').querySelector('.gh');if(nt&&gh)gh.after(el('p',{class:'gn',text:nt}))}fillKo(M.map(h=>h.s)).then(()=>{if(tab==='mine')koPatch(V)}).catch(()=>{});
+  if(pc&&tab==='mine'){const g0=LB.closest('.grp');if(g0&&g0.parentNode){g0.before(el('div',{class:'card tsum'},[el('div',{class:'rlist'},[el('button',{type:'button',class:'rli plain','aria-label':'평가금액 자세히',onclick:pfGo},[el('span',{class:'tt'},[0,1,2].map(i=>pc.children[i].cloneNode(true))),el('span',{class:'chev','aria-hidden':'true'})])])]));let rc=null;try{rc=realCard(PF)}catch(e){}if(rc)menu.prepend(secRow(rc,'다 판 매매의 승률과 손익'))}}
   SW.open();
 }
 
@@ -3763,7 +3784,7 @@ function prac(){navDeep();qLoad();
   const bd=el('details',{class:'card addbox'},[el('summary',{text:`기본 읽기 연습 (${BASIC.length}가지)${P.skipBasic?' · 건너뛰는 중':''}`}),el('div',{cx:'st10 mt10'},[tiles(BASIC),
     el('button',{type:'button',class:'btn ghost',text:P.skipBasic?'기본도 다시 섞어서 내주세요':'기본은 알아요, 오늘 수련에서 빼주세요',onclick:()=>{P.skipBasic=!P.skipBasic;save();prac()}})])]);
   V.append(bd);
-  const go=(t,d,fn)=>el('button',{type:'button',class:'rli plain',onclick:fn},[el('span',{class:'tt'},[el('b',{text:t}),el('span',{class:'sub',text:d})]),el('span',{class:'chev','aria-hidden':'true'})]);
+  const go=navRow;
   const quick=el('div',{class:'card'},[el('h2',{text:'바로 해보기'}),el('div',{class:'rlist'},[
     WR.length?go(`오답노트 ${WR.length}개`,'틀린 문제를 다시 풀어요',()=>{S={list:WR.slice(-10).map(w=>'d:'+w.kind),i:0,ok:0,n:0,retry:new Set(),free:true};step()}):null,
     go('미너비니 실제 매매 맞히기','2021년 대회에서 그가 실제로 산 종목 · 그가 산 날을 맞혀요',()=>{S={list:['real'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}),
@@ -3852,6 +3873,9 @@ new MutationObserver(()=>{const hd=document.querySelector('header'),f=$('view').
       const E2=engStart(R);try{await flowIndex()}catch(e){}await engStep(E2,M.ag);E2.hist.push([M.ag.asof,await engValue(E2),myTotal(R),today()]);saveEng(E2)}catch(e){console.error(e)}}
     if(D==='wrev-done'){try{const{R,L,H}=wrSet(await loadFlowPx()),o=H.find(h=>!L.includes(h));[...L,o].filter(Boolean).forEach((h,i)=>{R.n[wrKey(h)]={t:i===1?'피벗을 넘기 전에 들어간 자리였고 거래량도 평소와 비슷했어요':'거래량이 평소의 두 배를 넘었고 이익이 크게 늘던 회사였어요',at:new Date(Date.now()-(i===2?7*864e5:0)).toISOString(),ex:h.ex,ret:h.ret,g:i===1?0:1}});saveWR(R)}catch(e){console.error(e)}}
     if(D==='flow-open'){await flowTab();if(flowTab.open)flowTab.open(0);return}
+    if(D==='flow-cand'){flowTab.want='신호 전 후보';await flowTab();return}
+    if(D==='home-pick'){home();const b=[...document.querySelectorAll('#view button.rli')].find(x=>/^골라서.하기/.test(x.textContent));if(b)b.click();return}
+    if(D==='mine-sec'){await mine($('view'));const b=[...document.querySelectorAll('#view button.rli')].find(x=>/^지난.매매/.test(x.textContent));if(b)b.click();return}
     ({today:todayTab,flow:flowTab,home,prac,lib,wrev,mkt:()=>market($('view')),surge:()=>surge($('view')),watch:()=>watch($('view')),mine:()=>mine($('view')),set:settings,
       // 연습 문제 화면(마지막 검증이 보게): replay = 실전 리플레이 250일, trade = 매매 한 판, drill = 차트 한 장 통째로
       replay:()=>{S={list:['replay'],i:0,ok:0,n:0,retry:new Set(),free:true};step()},trade:()=>{S={list:['trade'],i:0,ok:0,n:0,retry:new Set(),free:true};step()},drill:()=>{S={list:['d:full'],i:0,ok:0,n:0,retry:new Set(),free:true};step()}}[k]||home)();return}
