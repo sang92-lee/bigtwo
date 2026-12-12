@@ -1,233 +1,6 @@
 [
  {
   "d": "2026-12-06",
-  "id": "war",
-  "k": "에너지·해운",
-  "new": false,
-  "q": "전쟁으로 뛴 에너지·해운·화학 물길이 왜 말라 가나, 아직 남은 갈래는 있나",
-  "reason": "공부 뒤 큰 소식 1건: Valero Completes Previously Announced Acquisition of Lyondel",
-  "flowing": "mixed",
-  "flow_note": "6종목 중 50일선 위 1개(한 달 전 5개), 한 달 가운데 -4.8%로 지도 전체(+2.5%)보다 약해요. 에너지 ETF도 50일선 아래예요. 셰니어만 고점 -1.6%로 버텨요.",
-  "num": {
-   "n": 6,
-   "r1m": -4.8,
-   "r3m": 1.8,
-   "a50": 1,
-   "a200": 3,
-   "a50h": [
-    5,
-    1,
-    1
-   ],
-   "acc": 10,
-   "dis": 9,
-   "pw": 2,
-   "tr": "down"
-  },
-  "hyp": [
-   {
-    "t": "전쟁 웃돈이 빠지는 중: 공급 회복·내년 공급 과잉 걱정이 더 커요",
-    "for": [
-     "브렌트 12/1 94.79달러→12/4 92달러 아래, 12/3엔 미국 재고·공급 과잉 걱정에 -2.5% (CNBC 12/2·political.org 12/3)",
-     "11월 한 달 브렌트 약 -20%, 중동 공급이 전쟁 전 근처로 회복 (BigGo 2026-11월 말, 출처 하나라 약함)",
-     "ING는 2027년 공급 과잉 확대, Rystad는 2027년 최대 하루 500만 배럴 과잉 경고 (검색 요약, 12월 초)",
-     "XOM 한 달 -3.5%·50일선 아래, 에너지 ETF 50일선 아래·내림, 정유 23점·오일 서비스 26점"
-    ],
-    "against": [
-     "호르무즈 통행은 11월 중순에도 전쟁 전보다 약 65% 적음 (UKMTO, 2026-11-21 보도)",
-     "12/1 기뢰 공격 소식에 브렌트 하루 +4.8%, 위험이 아직 살아 있음 (CNBC 2026-12-02)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "LNG만 오래 감: 카타르 설비 복구가 2029년까지 걸려요",
-    "for": [
-     "카타르 장관: 부서진 LNG 생산설비 2개 2029년 중후반 복구, 불가항력 선언 계속 연장 (CNBC 인터뷰 보도 2026-12-05)",
-     "셰니어 올해 이익 전망 87.5~92.5억 달러로 3분기 연속 상향, 수출 188척 역대 최대 (SEC 8-K, 10월 말)",
-     "셰니어 석 달 +11.4%, 1년 고점 -1.6%, 업종 안 1등/10"
-    ],
-    "against": [
-     "셰니어 3분기 조정 주당이익 3.62달러, 예상 4.20달러에 못 미침 (Zacks)",
-     "한국가스공사는 50일·200일선 모두 아래, 사는 쪽은 손해"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "화학은 전쟁 덕이 아니라 원가 부담·수요 부진 쪽이에요",
-    "for": [
-     "라이온델바젤 3분기 주당이익 2.54달러(예상 2.73달러), 유럽 공장 4분기 60%만 가동 예정 (회사 발표 2026-10-30)",
-     "주요 화학 업종 42점·87위, 다우·라이온델바젤 모두 200일선 아래"
-    ],
-    "against": [
-     "다우 3분기 주당이익 0.71달러로 예상보다 0.07달러 높음 (Seeking Alpha 요약, 확인 한 곳)"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "found",
-  "sum": "호르무즈 차질은 남았지만 공급 회복과 2027년 과잉 걱정으로 유가 웃돈이 빠지고 있어요. 유가·운임·화학 쪽은 힘이 빠졌고, 카타르 설비 복구가 2029년까지 걸리는 LNG만 이익 전망이 오르며 버텨요.",
-  "why": "호르무즈 통행은 아직 전쟁 전보다 약 65% 적지만, 중동 공급 회복과 2027년 공급 과잉 전망으로 브렌트유가 11월 크게 빠졌어요(12/4 92달러 아래). 유조선·화학은 힘이 빠졌고, 카타르 LNG 설비 복구가 2029년까지 걸려 셰니어처럼 LNG를 수출하는 곳만 이익 전망이 오르고 있어요.",
-  "wrong": "호르무즈 공격이 커져 브렌트가 다시 100달러를 넘고 엑슨모빌·인터내셔널 시웨이즈가 50일선을 되찾으면, 웃돈이 빠진다는 판단이 틀린 거예요. 셰니어가 50일선을 깨면 LNG 갈래도 약해진 거예요.",
-  "next": "OPEC+ 내년 생산 결정, 브렌트 90달러 지지, UKMTO 주간 통행 수(11월 263척), VLCC 하루 운임 17.5만 달러, 셰니어 4분기 실적(2027년 2월)",
-  "chain": [
-   {
-    "n": "LNG",
-    "sub": "카타르 공백",
-    "note": "카타르 생산능력 17%가 2029년까지 멈춰 있어요. 그 빈자리를 장기 계약을 가진 미국 LNG 수출업체가 메우고, 셰니어는 전망을 세 번 올렸어요.",
-    "cos": [
-     "셰니어 LNG"
-    ],
-    "why": [
-     {
-      "nm": "셰니어 LNG",
-      "why": "올해 이익 전망 87.5~92.5억 달러로 상향, 3분기 188척 역대 최대, 배당 12%↑, 1년 고점 -1.6%"
-     }
-    ]
-   },
-   {
-    "n": "유조선",
-    "sub": "운임 식는 중",
-    "note": "길이 막혀 운임이 뛰었지만 11월부터 꺾였어요. 신규 발주도 수십 년 만에 가장 많아 공급이 풀리면 빠르게 식을 수 있어요.",
-    "cos": [
-     "인터내셔널 시웨이즈 INSW"
-    ],
-    "why": [
-     {
-      "nm": "인터내셔널 시웨이즈 INSW",
-      "why": "한 달 +6.5%지만 50일선 아래·고점 -16.2%, 대형 유조선 운임 하루 17.5만 달러로 내림세(Fearnleys 12/2)"
-     }
-    ]
-   },
-   {
-    "n": "화학",
-    "sub": "피해 쪽",
-    "note": "원료값이 오르고 유럽 수요가 약해 돈을 버는 자리가 아니에요. 라이온델바젤은 정유공장을 팔고 유럽 설비를 줄이는 중이에요.",
-    "cos": [
-     "다우 DOW",
-     "라이온델바젤 LYB"
-    ],
-    "why": [
-     {
-      "nm": "다우 DOW",
-      "why": "3분기 주당이익 0.71달러로 예상 소폭 상회, 그러나 고점 -28.8%·200일선 아래"
-     },
-     {
-      "nm": "라이온델바젤 LYB",
-      "why": "3분기 주당이익 2.54달러로 예상 하회, 유럽 공장 60% 가동, 석 달 -11.8%"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "메르(11/09) 카타르 LNG 기지 피격: 피격은 3월 18~19일로 확인, 11월 새 피격은 확인 못 함. '호르무즈 정상화 안 됨'은 맞음(UKMTO 11월 중순 65% 적음)",
-   "양파농장(11/17) 2027년 에너지 위기: 반대 전망이 많음. ING·Rystad는 2027년 공급 과잉을 전망하고, 해양 시추 사이클은 확인 못 함(오일 서비스 업종 26점)",
-   "양파농장(12/01) 주식 대부분 에너지로 바꿈: 개인 포지션이라 확인 못 함",
-   "새 소식 발레로 인수 완료(12/04): 10/30 계약(3억 2,050만 달러)과 연말 마무리 예정은 맞음, 완료 자체는 제목 하나뿐이라 확인 못 함"
-  ],
-  "src": [
-   {
-    "t": "Oil extends rally as mounting attacks on Gulf shipping raise supply concerns",
-    "u": "https://www.cnbc.com/2026/12/02/oil-price-shipping-hormuz-wti-brent.html",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "Oil Edges Higher After Sharp Drop as Hormuz Tanker Attacks Collide With Supply-Glut Fears",
-    "u": "https://political.org/2026/12/03/oil-edges-higher-after-sharp-drop-as-hormuz-tanker-attacks-collide-with-supply-glut-fears/",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "Oil Falls as Hormuz Attack Claims Stir Doubts",
-    "u": "https://wisevoter.com/world/2026/12/04/oil-falls-hormuz-attack-claims",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "Oil Set for First Monthly Drop Since June, Plunging 20% on Supply Recovery",
-    "u": "https://finance.biggo.com/news/a1e570b4-3beb-4ebb-aacb-2554c66671f6",
-    "d": "2026-11-30"
-   },
-   {
-    "t": "Strait of Hormuz shipping 65% below pre-war levels in mid-November, UKMTO says",
-    "u": "https://www.iranintl.com/en/202611215184",
-    "d": "2026-11-21"
-   },
-   {
-    "t": "Iran attack wipes out 17% of Qatar's LNG capacity",
-    "u": "https://www.cnbc.com/2026/03/19/iran-attack-qatar-lng-capacity.html",
-    "d": "2026-03-19"
-   },
-   {
-    "t": "Hormuz disruption costs Qatar 'billions of dollars': Energy minister",
-    "u": "https://whistlebuzz.com/world/2026/12/05/hormuz-disruption-costs-qatar-billions-of-dollars-energy-minister/",
-    "d": "2026-12-05"
-   },
-   {
-    "t": "Cheniere 3분기 2026 실적 (SEC 8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0000003570/000000357026000040/cei20263rdqtrerex991.htm",
-    "d": "2026-10-30"
-   },
-   {
-    "t": "LyondellBasell reports third quarter 2026 earnings",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001489393/000148939326000067/a2026q3ex991_pressrelease.htm",
-    "d": "2026-10-30"
-   },
-   {
-    "t": "Dow reports third quarter 2026 results",
-    "u": "https://seekingalpha.com/pr/20695747",
-    "d": "2026-10-23"
-   }
-  ],
-  "px": {
-   "XOM": 162.3,
-   "LNG": 324.61,
-   "INSW": 105.8,
-   "036460.KS": 35250.0,
-   "DOW": 29.44,
-   "LYB": 55.38
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "화학",
-    "d": "2026-10-30",
-    "t": "라이온델바젤 3분기 이익이 예상에 못 미치고 유럽 설비를 닫음",
-    "hit": "주당이익 2.54달러(예상 2.73달러), 유럽 공장 4분기 가동률 60% 예정, 유럽 합작 설비 폐쇄 비용 주당 0.22달러",
-    "who": [
-     {
-      "n": "LyondellBasell 실적 발표",
-      "d": "2026-10-30",
-      "t": "라이온델바젤 3분기 이익이 예상에 못 미치고 유럽 설비를 닫음",
-      "u": "https://www.sec.gov/Archives/edgar/data/0001489393/000148939326000067/a2026q3ex991_pressrelease.htm"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "LNG",
-    "d": "2026-12-05",
-    "t": "카타르 에너지 장관: 부서진 LNG 생산설비 2개는 2029년 중후반에야 복구, LNG 불가항력 선언은 호르무즈 통행에 따라 계속 연장해요",
-    "s": "whistlebuzz(CNBC 인터뷰",
-    "u": "https://whistlebuzz.com/world/2026/12/05/hormuz-disruption-costs-qatar-billions-of-dollars-energy-minister/"
-   },
-   {
-    "b": "유조선",
-    "d": "2026-12-02",
-    "t": "대형 유조선(VLCC) 운임 하루 17.5만 달러로 한 주에 5천 달러 내림, 중동에서 30일 안에 쓸 수 있는 배 45척이에요",
-    "s": "Fearnleys Weekly Rep",
-    "u": "https://fearnpulse.com/"
-   },
-   {
-    "b": "",
-    "d": "2026-10-30",
-    "t": "발레로가 라이온델바젤의 멈춘 휴스턴 정유공장을 3억 2,050만 달러에 사서, 2027년 말까지 하루 16.5만 배럴을 다시 돌릴 계획이에요",
-    "s": "Oil & Gas Journal",
-    "u": "https://www.ogj.com/general-interest/companies/news/55415528/valero-to-acquire-former-lyondellbasell-houston-oil-refinery-restart-165000-b-d-by-end-2027"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-06",
   "id": "g-computer-communications-",
   "k": "AI네트워크",
   "new": true,
@@ -12347,5 +12120,193 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-12",
+  "id": "g-ordnance-and-accessories",
+  "k": "총기 수요",
+  "new": false,
+  "q": "11월 총기 수요 급증은 선거 뒤 규제를 두려워한 사재기인가, 그리고 그 돈이 총기·탄약 회사 이익으로 이어지나?",
+  "reason": "물 높이 3로 센데 반대 의견이 하나도 없음 · 지난 공부 999일 전",
+  "flowing": "mixed",
+  "flow_note": "업종 그룹 6위/130(83점), SWBI·RGR 석 달 +23.7%·+38.4%로 지도 전체(-4.2%)보다 세요. 다만 한 달 가운데 값 -1.4%, 50일선 위 3→2개로 힘이 멈췄고 추천 목록엔 RGR 하나뿐이에요.",
+  "num": {
+   "n": 3,
+   "r1m": -1.4,
+   "r3m": 23.7,
+   "a50": 2,
+   "a200": 2,
+   "a50h": [
+    3,
+    3,
+    2
+   ],
+   "acc": 10,
+   "dis": 5,
+   "pw": 3,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "민주당 의회 장악 뒤 규제 두려움에 총을 미리 사는 사재기",
+    "for": [
+     "11월 판매용 신원조회 1,816,213건, 작년보다 +29.0% (NSSF·AmmoLand, 2026-12)",
+     "11/3 중간선거에서 민주당이 상·하원을 모두 차지 (NPR·OPB, 2026-11-04)",
+     "선거 1주 뒤 텍사스·위스콘신 등 주 의회에서 규제 법안이 바로 나옴 (Stateline, 2026-11-11)"
+    ],
+    "against": [
+     "연방 법안은 트럼프 대통령 거부권에 막혀요. 실제 규제가 될 가능성은 낮다는 글도 있어요 (Bearing Arms, 2026-12-03)",
+     "선거 전인 10월에도 이미 +7.9%여서, 회복 흐름 위에 일시적 급증이 얹힌 것일 수 있어요 (NSSF, 2026-11)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "회사 숫자는 인수·회복 같은 자기 사정이 더 크게 끌어올림",
+    "for": [
+     "SWBI가 10/21 세비지를 1억6천만 달러에 인수했어요. 세비지 1년 매출이 약 1억6천만 달러예요 (SEC 8-K, 2026-10-21)",
+     "SWBI 자체 브랜드 성장 전망은 연 10~15%뿐이고, 연 +30% 중 상당 부분이 인수 몫이에요 (SWBI 실적 발표, 2026-12-03)"
+    ],
+    "against": [
+     "SWBI가 '11월 말 고객 주문이 세졌다'고 직접 말했어요 (2026-12-03)",
+     "RGR 3분기(9월까지) 매출 +16.5%는 인수 없이 낸 숫자예요 (RGR, 2026-11-04)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "탄약은 가격 인상과 군납으로 따로 좋아지는 중",
+    "for": [
+     "올린 윈체스터 부문 3분기 매출 4억8,470만 달러(작년 4억3,960만), 이익 3,380만 달러(작년 1,930만) (Olin 8-K, 2026-10)",
+     "1월 가격 인상 발표, 3분기에만 10억 달러 넘는 계약 수주 (Olin 3분기 발표, 2026-10)"
+    ],
+    "against": [
+     "올린은 화학(염소·가성소다) 비중이 커서 주가가 1년 고점보다 -52%, 한 달 -20%예요. 탄약 호재가 주가에 안 보여요"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "선거 뒤 사재기라는 가설에 신원조회 +29%, 민주당의 의회 장악, 주 의회의 규제 법안이라는 독립 근거가 셋 있어요. 다만 SWBI의 +45% 전망은 세비지 인수 몫이 크고, 연방 규제는 거부권에 막혀요. 주가 힘도 한 달째 멈춰서 확신은 보통이에요.",
+  "why": "11/3 중간선거에서 민주당이 상·하원을 모두 차지했고 주 의회들이 바로 규제 법안을 냈어요. 그 뒤 11월 판매용 신원조회가 181만 6천 건으로 29% 늘었어요. RGR은 선거 전 3분기에도 매출 +16.5%였고, SWBI는 11월 말 주문이 세졌다고 했어요. 다만 SWBI의 +45% 전망은 세비지 인수 몫이 커요.",
+  "wrong": "12월 신원조회 증가율이 한 자릿수로 꺾이거나, 총기 판매점의 재고가 쌓이고 할인 소식이 나와요. SWBI·RGR가 50일선 아래로 내려가면 반짝 수요였다는 신호예요.",
+  "next": "1월 초 NSSF 12월 신원조회가 작년보다 +20%를 넘는지, 2월 중순 RGR 4분기 매출이 +16%를 넘는지, 3월 초 SWBI 3분기 자체 브랜드 성장을 확인해요. 대법원 AR-15 판결(Viramontes)도 지켜봐요.",
+  "chain": [
+   {
+    "n": "총기 제조",
+    "sub": "권총·소총",
+    "note": "급한 수요는 판매점 재고가 먼저 받고, 재주문이 제조사 매출로 이어져요. 인수 없이 매출이 느는 곳이 진짜 수요를 보여줘요.",
+    "cos": [
+     "Sturm Ruger RGR",
+     "Smith & Wesson SWBI"
+    ],
+    "why": [
+     {
+      "nm": "Sturm Ruger RGR",
+      "why": "3분기 매출 1억4,760만 달러(+16.5%), 주당이익 0.36달러(작년 0.10). 인수 없이 낸 성장이에요"
+     },
+     {
+      "nm": "Smith & Wesson SWBI",
+      "why": "2분기 매출 +21.8%. 3분기 +45% 이상 전망은 세비지 인수 몫이 크고, 자체 브랜드는 연 +10~15%예요"
+     }
+    ]
+   },
+   {
+    "n": "탄약",
+    "sub": "총알·군납",
+    "note": "총이 늘면 총알 수요가 뒤따라요. 윈체스터는 가격 인상과 군 계약으로 이익이 늘지만, 모회사 올린은 화학 부진에 가려져 있어요.",
+    "cos": [
+     "Olin OLN"
+    ],
+    "why": [
+     {
+      "nm": "Olin OLN",
+      "why": "윈체스터 3분기 매출 4억8,470만 달러(+10%), 이익 +75%. 그런데 주가는 고점보다 -52%로 화학이 발목을 잡아요"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "11/3 중간선거에서 민주당이 상·하원을 모두 차지 → 맞음 (NPR·OPB 2026-11-04, AP 집계)",
+   "11월 판매용 신원조회 +29%(1,816,213건) → 맞음 (NSSF, 작년 1,408,230건)",
+   "SWBI 3분기 매출 +45% 이상, 연간 +30% 전망 → 숫자는 맞음. 다만 세비지 인수(10/21) 몫이 크고, 자체 브랜드는 +10~15%예요",
+   "RGR 3분기 매출 +16.5% → 맞음 (1억4,760만 달러, 2026-11-04 발표)"
+  ],
+  "src": [
+   {
+    "t": "NSSF-Adjusted NICS Background Checks for November 2026",
+    "u": "https://www.theoutdoorwire.com/releases/2026/12/nssf-adjusted-nics-background-checks-for-november-2026/",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "November 2026 Gun Sales Surge 29% After Midterm Elections",
+    "u": "https://www.ammoland.com/2026/12/november-2026-gun-sales-surge/",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Democrats win full control of Congress",
+    "u": "https://www.opb.org/article/2026/11/04/2026-midterms-democrats-win-the-senate/",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Smith & Wesson Brands Reports Second Quarter Fiscal 2027 Financial Results",
+    "u": "https://stockhouse.com/news/press-releases/2026/12/03/smith-wesson-brands-inc-reports-second-quarter-fiscal-2027-financial-results",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Sturm, Ruger & Company Reports Third Quarter 2026 Results",
+    "u": "https://www.morningstar.com/news/business-wire/20261104806361/sturm-ruger-company-inc-reports-third-quarter-2026-results",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "Smith & Wesson Acquires Savage Arms (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001092796/000119312526427316/d166089dex991.htm",
+    "d": "2026-10-21"
+   },
+   {
+    "t": "Olin Announces Third Quarter 2026 Results (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000074303/000007430326000091/exhibit991q32026earningspr.htm",
+    "d": "2026-10-29"
+   },
+   {
+    "t": "Newly empowered Democrats are ready to overhaul gun laws in red states",
+    "u": "https://stateline.org/2026/11/11/newly-empowered-democrats-are-ready-to-overhaul-gun-laws-in-red-states/",
+    "d": "2026-11-11"
+   },
+   {
+    "t": "Democrats Won the Midterms, but Gun Control Didn't",
+    "u": "https://bearingarms.com/tomknighton/2026/12/03/democrats-won-midterms-but-control-didnt-n1234683",
+    "d": "2026-12-03"
+   }
+  ],
+  "px": {
+   "SWBI": 16.16,
+   "RGR": 51.89,
+   "OLN": 14.12
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "총기 제조",
+    "d": "2026-12-07",
+    "t": "11월 소음기 같은 특수 총기(NFA) 신원조회가 124,742건으로, 작년 79,524건보다 57% 늘었어요. 일반 총보다 더 크게 뛰었어요",
+    "s": "Guns.com",
+    "u": "https://www.guns.com/news/2026/12/07/nics-over-18-million-guns-sold-in-november-nfa-saw-57-percent-jump"
+   },
+   {
+    "b": "총기 제조",
+    "d": "2026-10-21",
+    "t": "SWBI가 세비지를 1억6천만 달러(현금+주식 약 900만 주)에 인수해 끝냈어요. 세비지 1년 매출이 약 1억6천만 달러라 SWBI 매출 증가의 큰 몫이에요",
+    "s": "SEC 8-K (Smith & Wes",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001092796/000119312526427316/d166089dex991.htm"
+   },
+   {
+    "b": "",
+    "d": "2026-11-27",
+    "t": "블랙프라이데이까지 7일간 총기 관련 신원조회가 682,308건이었어요. 허가 확인이 섞인 숫자라 월간 숫자와 바로 비교하진 못해요",
+    "s": "AmmoLand",
+    "u": "https://www.ammoland.com/2026/12/november-2026-gun-sales-surge/"
+   }
+  ],
+  "applied": true
  }
 ]

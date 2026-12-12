@@ -1,7 +1,7 @@
 {
- "t": "2026-12-12T20:27:27+09:00",
+ "t": "2026-12-12T22:27:38+09:00",
  "n": 400,
- "new": 1,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -117,48 +117,6 @@
   "CIEN": "Ciena"
  },
  "items": [
-  {
-   "d": "2026-12-07 08:26",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 냉각업체 인수 추진…사업 구조 다변화 긍정적-다올證 - PRESS9",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE10Yk0tS2M1RUxZSHNieGRCU2IzaWZsRTRma0ZJSUdyMkQ5NWY5d2Fla05tTnB1QUc2UEZWdnVzbnBLV09Xd1VzOXRmSEp1YndrNVgzZ2hQdTdPc2NHTEg5d2UweTBkQQ?oc=5",
-   "src": "PRESS9",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 08:30",
-   "s": "064760.KQ",
-   "nm": "티씨케이",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "[리포트 브리핑]티씨케이, '쌓이는 수주, 비어가는 재고' 목표가 310,000원 - 유안타증권 - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5mOTBlbFNIeEZzbzAzM1dwSG9ldDZBcEtlYXRIRFBTODVHaHhweTQ4Wk9pelhUN2VfQzRUdUtncEdVWEx5WFNHZ3d6ZWV1a0paUWRvSEwzS0x3d2w3?oc=5",
-   "src": "뉴스핌",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 08:35",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "Goldman Warns of “Not Enough Data Center Shells” by 2028. Micron Has 75% of 2027 Sold",
-   "u": "https://www.tikr.com/blog/goldman-warns-of-not-enough-data-center-shells-by-2028-micron-has-75-of-2027-sold?ref=yahoofinance&tlnk=yf-261206-vgrg594j&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-07 08:37",
    "s": "012330.KS",
@@ -844,7 +802,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 66
+   "more": 67
   },
   {
    "d": "2026-12-07 23:44",
@@ -1455,7 +1413,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-08 11:55",
@@ -1470,7 +1428,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-08 12:00",
@@ -1625,7 +1583,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-08 16:08",
@@ -1669,7 +1627,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 643
+   "more": 645
   },
   {
    "d": "2026-12-08 16:42",
@@ -1684,7 +1642,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 54
+   "more": 55
   },
   {
    "d": "2026-12-08 16:43",
@@ -1940,7 +1898,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-09 00:50",
@@ -1983,7 +1941,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-09 03:40",
@@ -2068,7 +2026,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-09 06:10",
@@ -2139,7 +2097,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 853
+   "more": 861
   },
   {
    "d": "2026-12-09 07:58",
@@ -2212,7 +2170,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-09 08:52",
@@ -2256,7 +2214,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 464
+   "more": 467
   },
   {
    "d": "2026-12-09 09:23",
@@ -2286,7 +2244,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 649
+   "more": 655
   },
   {
    "d": "2026-12-09 09:32",
@@ -2331,7 +2289,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 61
+   "more": 62
   },
   {
    "d": "2026-12-09 09:42",
@@ -2656,7 +2614,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-09 14:26",
@@ -2756,7 +2714,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-09 16:27",
@@ -2870,7 +2828,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-09 19:41",
@@ -2941,7 +2899,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-09 20:25",
@@ -2956,7 +2914,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-09 20:36",
@@ -3056,7 +3014,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-10 00:05",
@@ -3115,21 +3073,6 @@
    "big": false
   },
   {
-   "d": "2026-12-10 00:45",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 145억 달러에 모덱서스 인수…사상 최대 규모 - 데일리바이트",
-   "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUjhiZ08yOUNYYXl4ajh1S3pNaWtSQjNQVlZWRHFnc2N0cFlpNnc5ZUJVZHFYYW0wRnl3YWN3dVZNdE9CX3lHYnVCcWRlZmRSQnJZbXVBNnVQRHNUZXA0U2hqRDQxVU1CS3AtR1NLcTFqZ2MxcWpkbmhxSldmQ1FYQ0o1WURxZw?oc=5",
-   "src": "데일리바이트",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 22
-  },
-  {
    "d": "2026-12-10 00:46",
    "s": "034730.KS",
    "nm": "SK",
@@ -3142,7 +3085,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-10 00:51",
@@ -3213,7 +3156,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-10 01:20",
@@ -3357,6 +3300,20 @@
    "big": true
   },
   {
+   "d": "2026-12-10 04:16",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자 '19조원 냉각회사 인수' 베팅은 '시간을 산 것' - 뉴스버스",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBoZkxFSHFqRVJOY0hiWTgxSU0tQ1RDWG0wVzF4Ti1EUjdteUtHeTBJUFJLeG9HRFdOSE8tbTBWazVwVmZlSWdveWlYckQ1QzAzN1dKX2FhZjY5TS03eEtPS2JPZFl3WE9xQ1HSAW5BVV95cUxNMDA0dzZ0b19rbmc1dERNQ2pybkpFSnpRZTdiWmdmZlZfVmk2d3NTZ1BQZXM1VGZtekF1SmdEOFJXNVhWVmJOSzE3QzIwenZuNUxfQ2JUM0dOZGJPRDJYMHYtWDduYzlyOVpaak9uUQ?oc=5",
+   "src": "뉴스버스",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-10 04:25",
    "s": "PANW",
    "nm": "팔로알토 PANW",
@@ -3453,7 +3410,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-10 06:32",
@@ -3594,7 +3551,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 51
+   "more": 53
   },
   {
    "d": "2026-12-10 08:00",
@@ -3679,7 +3636,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 118
+   "more": 123
   },
   {
    "d": "2026-12-10 09:14",
@@ -3694,7 +3651,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 37
+   "more": 40
   },
   {
    "d": "2026-12-10 09:28",
@@ -3765,7 +3722,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 125
+   "more": 130
   },
   {
    "d": "2026-12-10 11:01",
@@ -3780,7 +3737,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 48
   },
   {
    "d": "2026-12-10 11:17",
@@ -4047,7 +4004,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-10 17:31",
@@ -4248,6 +4205,20 @@
    "big": true
   },
   {
+   "d": "2026-12-11 00:23",
+   "s": "327260.KQ",
+   "nm": "RF머트리얼즈",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "RF머트리얼즈 주가 영업이익률 19% 돌파와 루멘텀 공급 계약의 결정적 영향 - 블로그차트",
+   "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOVBleEJQekMyZXBZRGhMVGMwamVVRkpSMUVBbEY1YXNjTlg5c3R4ZWRoNU1saUUyTHdMWU5VZGwwS3hmcmVpSEVVRmd4Yk5qNUZnVkFlN29XeDJNaHNLVVlIemM4c0pCWG1SazE3R0FQanRkN19VLTFFY0pJQV9VLUZZSlpkWGNVLXFVcl9BZ3A4aEgxRXVqRFhxdFUwMDAydlE?oc=5",
+   "src": "블로그차트",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-11 00:59",
    "s": "009150.KS",
    "nm": "삼성전기",
@@ -4302,20 +4273,6 @@
    "ma": true,
    "warn": false,
    "big": false
-  },
-  {
-   "d": "2026-12-11 01:30",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자는 모덱서스 솔루션을 145억 달러 현금으로 인수하는 방안을 제안했다. - Vietnam.vn",
-   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcFFRVUJwN2RhWHd4SjhEVUowSlBmMVNWYVU0TVcxaEYwcjltelRBWGRlaExfcmtZZ0dUQkJ0QXhiNDhCb3YtSFpmTXVWRTNHZEFMVE84ODFuUXhDODFkbHNjOGxWSm9ub2xCVFhINkx0X3phWHZoZjhsdXNGRl95T0RVN1FqQXhBT3FmdERrbnhZNVBEaW9jOXEyUmJ2WlZLRi1MLVZfWk82UWhBWlBnS2lyWQ?oc=5",
-   "src": "Vietnam.vn",
-   "ma": true,
-   "warn": false,
-   "big": true
   },
   {
    "d": "2026-12-11 01:36",
@@ -4610,7 +4567,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-11 08:03",
@@ -4639,7 +4596,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-11 08:53",
@@ -4654,7 +4611,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-11 09:00",
@@ -4669,6 +4626,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-11 09:04",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "무디스 \"삼성전자, 19조원 모덱서스 인수에도 재무 영향 제한적\" | - 연합인포맥스",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5KUUxZdmVTTFVtR1c0VnE3c3BoNmVOZGRpYk9iTE9UeklpRzA1eVlHUzVqY0lQdlB5N2s5bWJqQndhYXV6cjVLdUY0by0zdHdmN21qZzY1X0JmajB6TnU3SWZIWk9xRDBabEtzYWhWMHNaeFA0?oc=5",
+   "src": "연합인포맥스",
+   "ma": true,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-11 09:05",
@@ -4711,7 +4682,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-11 09:54",
@@ -4782,7 +4753,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-11 10:40",
@@ -4867,7 +4838,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-11 11:06",
@@ -4882,7 +4853,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-11 11:17",
@@ -5037,7 +5008,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-11 14:03",
@@ -5052,7 +5023,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 21
   },
   {
    "d": "2026-12-11 14:11",
@@ -5137,7 +5108,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-11 15:38",
@@ -5321,7 +5292,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-11 20:47",
@@ -5336,7 +5307,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-11 21:55",
@@ -5799,6 +5770,34 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-12 21:36",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Nvidia’s 10-Q Warning Is “Very, Very Bearish” for Neoclouds, per a Market Analyst. CoreWeave Holders Should Worry",
+   "u": "https://www.tikr.com/blog/nvidias-10-q-warning-is-very-very-bearish-for-neoclouds-per-a-market-analyst-coreweave-holders-should-worry?ref=yahoofinance&tlnk=yf-261212-ww2j9fp6&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-12 21:36",
+   "s": "CRWV",
+   "nm": "코어위브 CRWV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Nvidia’s 10-Q Warning Is “Very, Very Bearish” for Neoclouds, per a Market Analyst. CoreWeave Holders Should Worry",
+   "u": "https://www.tikr.com/blog/nvidias-10-q-warning-is-very-very-bearish-for-neoclouds-per-a-market-analyst-coreweave-holders-should-worry?ref=yahoofinance&tlnk=yf-261212-ww2j9fp6&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
   }
  ]
 }
