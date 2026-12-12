@@ -1,7 +1,7 @@
 {
- "t": "2026-12-13T00:27:26+09:00",
+ "t": "2026-12-13T02:27:28+09:00",
  "n": 400,
- "new": 4,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -117,20 +117,6 @@
   "CIEN": "Ciena"
  },
  "items": [
-  {
-   "d": "2026-12-07 08:46",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "美 6GW 거인 출범···LG엔솔·한화큐셀 ‘수주 기회 vs 마진 압박’ - 뉴스프리존",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE92dFZodzZnS1pPQjBZVDFQbHZJTXhWUFNqSU1tbGFMcHc3eEs1YkZxWDFOS2Y2ZEgtN2VFS2ZBbWM2dzZrYjM0VGw5bktKMWV1UmhZek1MZDR3WUhTdmFtTUYtTjRkalBoMzlibzFJWTB4Rm_SAXdBVV95cUxQdWl2dzJKWFRkeEFudnJoZ3pwMVY4LUQtZy1sYTUyZ0RyU3BMZUtleTE2ay1NY3hxOGhLbjhwNEhsNUdkTklhOTJSbVlwZ09yYWhKblRIM1hPUU9MNnRTMkR6RWswRmpnRU1qWHF1REZIWXpSWkkwbw?oc=5",
-   "src": "뉴스프리존",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-07 08:53",
    "s": "078930.KS",
@@ -773,7 +759,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 68
+   "more": 69
   },
   {
    "d": "2026-12-07 23:44",
@@ -1384,7 +1370,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-08 11:55",
@@ -1399,7 +1385,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-08 12:00",
@@ -1554,7 +1540,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-08 16:08",
@@ -1598,7 +1584,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 647
+   "more": 649
   },
   {
    "d": "2026-12-08 16:42",
@@ -1613,7 +1599,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 56
+   "more": 57
   },
   {
    "d": "2026-12-08 16:43",
@@ -1912,7 +1898,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-09 03:40",
@@ -2068,7 +2054,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 869
+   "more": 879
   },
   {
    "d": "2026-12-09 07:58",
@@ -2141,7 +2127,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-09 08:52",
@@ -2185,7 +2171,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 470
+   "more": 472
   },
   {
    "d": "2026-12-09 09:23",
@@ -2215,7 +2201,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 661
+   "more": 667
   },
   {
    "d": "2026-12-09 09:32",
@@ -2260,7 +2246,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 64
   },
   {
    "d": "2026-12-09 09:42",
@@ -2585,7 +2571,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-09 14:26",
@@ -2685,7 +2671,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 36
   },
   {
    "d": "2026-12-09 16:27",
@@ -2799,7 +2785,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 47
+   "more": 48
   },
   {
    "d": "2026-12-09 19:41",
@@ -2870,7 +2856,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-09 20:25",
@@ -2885,7 +2871,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-09 20:36",
@@ -2984,8 +2970,8 @@
    "src": "국민뉴스",
    "ma": true,
    "warn": false,
-   "big": false,
-   "more": 3
+   "big": true,
+   "more": 5
   },
   {
    "d": "2026-12-10 00:05",
@@ -3056,7 +3042,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 6
   },
   {
    "d": "2026-12-10 00:46",
@@ -3071,7 +3057,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-10 00:51",
@@ -3142,7 +3128,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 47
   },
   {
    "d": "2026-12-10 01:20",
@@ -3396,7 +3382,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-10 06:32",
@@ -3523,7 +3509,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 55
+   "more": 57
   },
   {
    "d": "2026-12-10 08:00",
@@ -3608,7 +3594,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 127
+   "more": 131
   },
   {
    "d": "2026-12-10 09:14",
@@ -3623,7 +3609,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 43
+   "more": 46
   },
   {
    "d": "2026-12-10 09:28",
@@ -3694,7 +3680,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 135
+   "more": 140
   },
   {
    "d": "2026-12-10 11:01",
@@ -3709,7 +3695,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 50
+   "more": 52
   },
   {
    "d": "2026-12-10 11:17",
@@ -3976,7 +3962,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-10 17:31",
@@ -4567,7 +4553,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-11 08:03",
@@ -4596,7 +4582,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-11 08:53",
@@ -4611,7 +4597,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-11 09:00",
@@ -4668,7 +4654,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-11 09:54",
@@ -4739,7 +4725,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 10:40",
@@ -4824,7 +4810,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-11 11:06",
@@ -4839,7 +4825,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-11 11:17",
@@ -4994,7 +4980,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-11 14:03",
@@ -5009,7 +4995,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 25
   },
   {
    "d": "2026-12-11 14:11",
@@ -5094,7 +5080,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-11 15:38",
@@ -5108,7 +5094,8 @@
    "src": "중앙이코노미뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-11 15:41",
@@ -5207,7 +5194,8 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-11 18:00",
@@ -5293,7 +5281,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-11 21:55",
@@ -5797,6 +5785,20 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-13 01:51",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "“Fake News”: Musk Attacks Merger Report. And Now Tesla’s Slide Has Shrunk the Gap That Killed the SpaceX Deal",
+   "u": "https://www.tikr.com/blog/fake-news-musk-attacks-merger-report-and-now-teslas-slide-has-shrunk-the-gap-that-killed-the-spacex-deal?ref=yahoofinance&tlnk=yf-261212-m9xpmw58&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
    "big": false
   }
  ]
