@@ -1,7 +1,7 @@
 {
- "t": "2026-12-12T16:27:19+09:00",
+ "t": "2026-12-12T18:27:29+09:00",
  "n": 400,
- "new": 3,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -117,35 +117,6 @@
   "CIEN": "Ciena"
  },
  "items": [
-  {
-   "d": "2026-12-07 08:19",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 이틀 새 1조6208억원 정비사업 수주…11년 만에 최대 실적 - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5XOXBUYzRpbFJ0YS1QTzlzT3ZpNFBRRDFDT1JBdW9TQy1MdjdDdi1rbUVBNVpELVFVa0xxQWhXcWZELVNJcjhRRjNsNUs5RnVsT1kxVUMxM0tzZkYzU0NXcDRWNUozYmdodkIzWi16aUlJU0nSAXdBVV95cUxQSVVyYVoxY1JjaDFLelVEV1YzLUFKNk5GS2pSQzdIaTkzU3pQbG1JcWFPQ1I3Z2p0ZlZ2dUxvTGI5VUtERW42MW9oYjZOSVhRRE5taFVLVzRiVHR3S1VySGduY080RmpfVzFpRHNTeUxUY1RFRlJ1MA?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 22
-  },
-  {
-   "d": "2026-12-07 08:24",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "",
-   "t": "DL이앤씨, 유원제일1차 재건축 2013억6770만원 수주 - 국민기자뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB0TkNiNXA5WnlXTC1QLVVIbnkxSS0xNnNDTUtGMk9JRlExaHhKYWFHa3phRmZVelR0OUxJY3FSN3RBSVlJVmpNNUJUeGlZVjB1WXNQb2FINUhQWUNkMS1sQlRlcnlFUjjSAWdBVV95cUxQdE5DYjVwOVp5V0wtUC1VSG55MUktMTZzQ01LRjJPSUZRMWh4SmFhR2t6YUZmVXpUdDlMSWNxUjd0QUlZSVZqTTVCVHhpWVYwdVlzUG9hSDVIUFlDZDEtbEJUZXJ5RVI4?oc=5",
-   "src": "국민기자뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-07 08:26",
    "s": "005930.KS",
@@ -873,7 +844,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 65
   },
   {
    "d": "2026-12-07 23:44",
@@ -1484,7 +1455,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-08 11:55",
@@ -1499,7 +1470,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-08 12:00",
@@ -1654,7 +1625,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 30
   },
   {
    "d": "2026-12-08 16:08",
@@ -1698,7 +1669,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 640
+   "more": 641
   },
   {
    "d": "2026-12-08 16:42",
@@ -1713,7 +1684,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 52
+   "more": 53
   },
   {
    "d": "2026-12-08 16:43",
@@ -1969,7 +1940,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-09 00:50",
@@ -2012,7 +1983,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-09 03:40",
@@ -2097,7 +2068,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-09 06:10",
@@ -2168,7 +2139,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 835
+   "more": 845
   },
   {
    "d": "2026-12-09 07:58",
@@ -2241,7 +2212,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-09 08:52",
@@ -2285,7 +2256,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 456
+   "more": 461
   },
   {
    "d": "2026-12-09 09:23",
@@ -2315,7 +2286,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 637
+   "more": 643
   },
   {
    "d": "2026-12-09 09:32",
@@ -2330,7 +2301,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-09 09:37",
@@ -2360,7 +2331,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 59
+   "more": 60
   },
   {
    "d": "2026-12-09 09:42",
@@ -2685,7 +2656,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-09 14:26",
@@ -2785,7 +2756,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-09 16:27",
@@ -2899,7 +2870,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-09 19:41",
@@ -2970,7 +2941,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-09 20:25",
@@ -2985,7 +2956,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-09 20:36",
@@ -3141,7 +3112,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-10 00:46",
@@ -3156,7 +3127,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-10 00:51",
@@ -3227,7 +3198,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-10 01:20",
@@ -3467,7 +3438,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-10 06:32",
@@ -3622,7 +3593,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 47
+   "more": 49
   },
   {
    "d": "2026-12-10 08:00",
@@ -3707,7 +3678,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 108
+   "more": 113
   },
   {
    "d": "2026-12-10 09:14",
@@ -3722,7 +3693,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 34
   },
   {
    "d": "2026-12-10 09:28",
@@ -3793,7 +3764,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 115
+   "more": 120
   },
   {
    "d": "2026-12-10 11:01",
@@ -3808,7 +3779,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-10 11:17",
@@ -4075,7 +4046,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-10 17:31",
@@ -4638,7 +4609,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-11 08:03",
@@ -4667,7 +4638,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-11 08:53",
@@ -4682,7 +4653,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-11 09:00",
@@ -4739,7 +4710,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 09:54",
@@ -4810,7 +4781,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-11 10:40",
@@ -4895,7 +4866,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 11:06",
@@ -4910,7 +4881,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 11:17",
@@ -5065,7 +5036,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 14:03",
@@ -5080,7 +5051,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-11 14:11",
@@ -5165,7 +5136,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 29
   },
   {
    "d": "2026-12-11 15:38",
@@ -5235,7 +5206,8 @@
    "src": "FA저널",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-11 16:43",
@@ -5348,7 +5320,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-11 20:47",
@@ -5363,7 +5335,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-11 21:55",
@@ -5770,6 +5742,34 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-12 12:04",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "“Proprietary Equals Lock-In, Which Equals Super Expensive,” Says Broadcom. Warning for Nvidia’s NVLink",
+   "u": "https://www.tikr.com/blog/proprietary-equals-lock-in-which-equals-super-expensive-says-broadcom-warning-for-nvidias-nvlink?ref=yahoofinance&tlnk=yf-261212-g4wqrjw5&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-12 12:04",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "“Proprietary Equals Lock-In, Which Equals Super Expensive,” Says Broadcom. Warning for Nvidia’s NVLink",
+   "u": "https://www.tikr.com/blog/proprietary-equals-lock-in-which-equals-super-expensive-says-broadcom-warning-for-nvidias-nvlink?ref=yahoofinance&tlnk=yf-261212-g4wqrjw5&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
   },
   {
    "d": "2026-12-12 13:45",
