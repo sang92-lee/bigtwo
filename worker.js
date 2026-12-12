@@ -109,7 +109,7 @@ export default {
           for (const x of [...(v.watch || []), ...(v.mine || [])]) if (x && /^[A-Z.\-]{1,8}$/.test(x.s || '')) set.add(x.s); } cur = r.list_complete ? null : r.cursor; } while (cur);
       return json({tickers: [...set].sort()});
     }
-    // /api/stops (POST) : 안드로이드 앱의 손절선 알림 (2026-12-11 해기 "손절도달알림 만들어줘"). 판단은 아래 stopsCheck
+    // /api/stops (POST) : 안드로이드 앱의 손절선·살 값 알림 (2026-12-11 해기 "손절도달알림 만들어줘", 12/12 "살값 알림"). 판단은 아래 stopsCheck
     if (url.pathname === '/api/stops') {
       if (req.method !== 'POST') return json({error: 'method'}, 405);
       let d; try { d = JSON.parse((await req.text()).slice(0, 30000)); } catch (e) { return json({error: 'bad json'}, 400); }
@@ -144,36 +144,84 @@ export default {
     return res;
   },
 };
-// 손절선 알림 (2026-12-11 해기 "손절도달알림 만들어줘")
+// 손절선 알림 (2026-12-11 해기 "손절도달알림 만들어줘") + 살 값 알림 (2026-12-12 해기 "살값 알림")
 //   전에는 안드로이드 앱이 30분마다 '느슨한' 알람으로 /api/chart의 지금 값만 봐서, 폰이 잠든 밤(미국 장)에는 몇 시간씩 밀리거나 빠졌고
-//   장중에 손절선에 닿았다 올라온 날은 놓쳤음. 이제 앱(StopWatch.kt)은 정확한 알람으로 깨어 {list:[{s,stop,name}], st}를 보내고,
+//   장중에 손절선에 닿았다 올라온 날은 놓쳤음. 이제 앱(StopWatch.kt)은 정확한 알람으로 깨어 {list, st}를 보내고,
 //   여기서 준 알림 글(notes)을 띄우고, 다음에 깰 시각(next)을 지키기만 함. 판단·글·시간표를 여기 두어 규칙을 고칠 때 앱을 다시 안 깔아도 됨.
-//   닿음 = 그날 정규장 저가 ≤ 손절선 (내 주식 탭 '팔기'와 같은 잣대. 책은 정규장 값이라 장전·장후 값은 안 봄)
-//   근접 = 지금 값이 손절선 3% 안. 같은 손절선으로는 처음 닿을 때 한 번(손절선 아래에 계속 있어도 다시 안 울림),
-//   3% 위로 올라갔다 다시 닿으면 또. 근접은 5% 위로 올라갔다 다시 오면 또. 상태(st: 종목|손절선 → 0 조용·1 근접 알림·2 닿음 알림)는 앱이 들고 다님, 서버는 저장 안 함
+//   list = 보유 종목 {s, stop, name} + 관심 종목 {s, piv, name} (stop이 있으면 손절선, 없고 piv가 있으면 살 값)
+//   알림 글 (12/12 해기 "잘 안 보여 얼마인지 종목이 뭔지 사야 하는 건지 파는 건지"): 제목 = 누구 것 · 할 일 · 종목, 첫 줄 = 지금 값 · 기준 값, 그 아래 = 까닭
+//   손절선: 닿음 = 그날 정규장 저가 ≤ 손절선 (내 주식 탭 '팔기'와 같은 잣대. 책은 정규장 값이라 장전·장후 값은 안 봄)
+//     근접 = 지금 값이 손절선 3% 안. 같은 손절선으로는 처음 닿을 때 한 번(손절선 아래에 계속 있어도 다시 안 울림),
+//     3% 위로 올라갔다 다시 닿으면 또. 근접은 5% 위로 올라갔다 다시 오면 또. 상태(st: 종목|손절선 → 0 조용·1 근접 알림·2 닿음 알림)는 앱이 들고 다님, 서버는 저장 안 함
+//   살 값: 정규장 시작 20분 뒤부터 마감 10분 뒤까지만 봄. 근접 = 살 값 아래 2% 안, 넘음 = 살 값 위 5% 안(5%를 넘으면 책은 쫓지 않아 안 알림).
+//     넘었을 때 거래량이 이 속도로 마감하면 평소(50일 평균)의 1.4배 이상이면 '사는 자리', 아니면 '살 값 넘음'(거래량 약함).
+//     같은 살 값으로는 단계마다 한 번. 살 값 아래 2% 밖으로 내려가면 넘음을, 5% 밖으로 내려가면 근접을 다시 알림. 상태(st: 종목|B|살 값 → '근접 알림|넘음 단계')
 async function stopsCheck(d, env, ctx, now = Date.now()) {
-  const list = (Array.isArray(d && d.list) ? d.list : []).map(x => ({s: String((x && x.s) || '').toUpperCase(), stop: +(x && x.stop), name: String((x && x.name) || '').slice(0, 24)}))
-    .filter(x => /^[A-Z0-9.\-]{1,12}$/.test(x.s) && x.stop > 0).slice(0, 40);
+  const raw = (Array.isArray(d && d.list) ? d.list : []).map(x => ({s: String((x && x.s) || '').toUpperCase(), stop: +(x && x.stop) || 0, piv: +(x && x.piv) || 0, name: String((x && x.name) || '').slice(0, 24)}))
+    .filter(x => /^[A-Z0-9.\-]{1,12}$/.test(x.s));
+  const list = raw.filter(x => x.stop > 0).slice(0, 40), buys = raw.filter(x => !(x.stop > 0) && x.piv > 0).slice(0, 30);
   const st0 = d && d.st && typeof d.st === 'object' && !Array.isArray(d.st) ? d.st : {}, st = {}, notes = [], items = [];
+  const isKr = s => /\.K[SQ]$/.test(s), ask = s => Promise.race([quoteLite(s, env, ctx).catch(() => null), new Promise(r => setTimeout(() => r(null), 4500))]);
+  const fmOf = kr => v => kr ? Math.round(v).toLocaleString('en-US') + '원' : '$' + (+v).toFixed(2);
+  const tn = x => !x.name || x.name === x.s ? x.s : isKr(x.s) ? x.name : `${x.name}(${x.s})`;   // 제목의 종목: 이름(티커)
   await Promise.all(list.map(async x => {
-    const kr = /\.K[SQ]$/.test(x.s), k = x.s + '|' + x.stop, nm = x.name || x.s, old = Math.max(0, Math.min(2, +st0[k] || 0));
-    const q = await Promise.race([quoteLite(x.s, env, ctx).catch(() => null), new Promise(r => setTimeout(() => r(null), 4500))]);
+    const kr = isKr(x.s), k = x.s + '|' + x.stop, old = Math.max(0, Math.min(2, +st0[k] || 0));
+    const q = await ask(x.s);
     if (!q) { st[k] = old; items.push({s: x.s, stop: x.stop, err: 1}); return; }
-    const fm = v => kr ? Math.round(v).toLocaleString('en-US') + '원' : '$' + (+v).toFixed(2), ga = kr ? '이' : '가';
+    const fm = fmOf(kr);
     const when = q.day === mkt(kr, now).date ? '' : q.day.slice(5).replace('-', '/') + ' ';
     const hit = q.low <= x.stop || q.px <= x.stop, near = !hit && q.px <= x.stop * 1.03;
     let lv = old;
-    if (hit) { if (lv < 2) notes.push({id: x.s, lv: 2, title: `손절선 닿음 · ${nm}`, body: `${when}장중 저가 ${fm(q.low)}${ga} 손절선 ${fm(x.stop)}에 닿았어요. 지금 ${fm(q.px)}. 미너비니 규칙: 전량 팔아요.`}); lv = 2; }
-    else if (near) { if (lv === 0) { notes.push({id: x.s, lv: 1, title: `손절선 근접 · ${nm}`, body: `지금 ${fm(q.px)} · 손절선 ${fm(x.stop)}까지 ${((q.px / x.stop - 1) * 100).toFixed(1)}%. 스톱 주문이 걸려 있는지 확인해요.`}); lv = 1; } }
+    if (hit) { if (lv < 2) notes.push({id: x.s, lv: 2, title: `내 주식 팔기 · ${tn(x)}`, body: `지금 ${fm(q.px)} · 손절선 ${fm(x.stop)} 닿음\n${when}장중 저가 ${fm(q.low)}. 미너비니 규칙: 전량 팔아요.`}); lv = 2; }
+    else if (near) { if (lv === 0) { notes.push({id: x.s, lv: 1, title: `내 주식 손절 근접 · ${tn(x)}`, body: `지금 ${fm(q.px)} · 손절선 ${fm(x.stop)}까지 ${((q.px / x.stop - 1) * 100).toFixed(1)}%\n스톱 주문이 걸려 있는지 확인해요.`}); lv = 1; } }
     else if (q.px > x.stop * 1.05) lv = 0;
     else if (lv === 2) lv = 1;   // 3~5% 위로 올라옴: 다시 닿으면 또 알림, 근접은 이미 알린 셈
     st[k] = lv;
     items.push({s: x.s, stop: x.stop, px: q.px, low: q.low, day: q.day, lv});
   }));
+  await Promise.all(buys.map(async x => {
+    const kr = isKr(x.s), k = x.s + '|B|' + x.piv, o = String(st0[k] || '').split('|'), M = mkt(kr, now), open = kr ? 540 : 570;
+    let nf = o[0] === '1' ? 1 : 0, ol = Math.max(0, Math.min(3, +o[1] || 0));
+    const q = await ask(x.s);
+    if (!q) { st[k] = nf + '|' + ol; items.push({s: x.s, piv: x.piv, b: 1, err: 1}); return; }
+    const fm = fmOf(kr), r = q.px / x.piv, live = q.day === M.date && inSess(kr, now) && M.min >= open + 20;
+    let pace = null;
+    if (live && r > 1 && r <= 1.05) {
+      pace = await paceOf(x.s, q, (M.min - open) / 390, kr, env, ctx).catch(() => null);
+      const lv = pace != null && pace >= 1.4 ? 3 : 2;
+      if (lv > ol) {
+        const head = `지금 ${fm(q.px)} · 살 값 ${fm(x.piv)} 넘음 (+${((r - 1) * 100).toFixed(1)}%)\n`, bad = await mktBad(env) ? '\n지금은 조정장이라 두 계좌는 새로 안 사요.' : '';
+        notes.push(lv === 3 ? {id: x.s, lv, title: `관심 사는 자리 · ${tn(x)}`, body: head + `거래량이 이 속도면 평소의 ${pace.toFixed(1)}배예요. 마감 때도 살 값 위면 사는 자리예요.` + bad}
+          : {id: x.s, lv, title: `관심 살 값 넘음 · ${tn(x)}`, body: head + (pace == null ? '거래량은 못 받았어요. 평소의 1.4배 이상인지 직접 봐요.' : `거래량이 이 속도면 평소의 ${pace.toFixed(1)}배라 약해요. 1.4배가 돼야 진짜 돌파로 봐요.`) + bad});
+        ol = lv;
+      }
+      nf = 1;
+    } else if (live && r >= 0.98 && r <= 1) {
+      if (!nf) { notes.push({id: x.s, lv: 1, title: `관심 살 값 근접 · ${tn(x)}`, body: `지금 ${fm(q.px)} · 살 값 ${fm(x.piv)}까지 ${((1 / r - 1) * 100).toFixed(1)}%\n넘는 걸 보고 사요. 넘는 날 거래량이 평소의 1.4배 이상인지 봐요.`}); nf = 1; }
+    } else if (r < 0.98) { ol = 0; if (r < 0.95) nf = 0; }
+    st[k] = nf + '|' + ol;
+    items.push({s: x.s, piv: x.piv, b: 1, px: q.px, day: q.day, lv: ol, pace: pace == null ? undefined : +pace.toFixed(2)});
+  }));
   // 다음 확인: 보는 종목의 장(마감 뒤 10분까지)이 열려 있으면 10분 뒤, 아니면 다음 장 시작 1분 뒤. 휴장일은 값이 안 바뀌어 저절로 조용함
-  const ks = [...new Set(list.map(x => /\.K[SQ]$/.test(x.s)))];
+  const ks = [...new Set([...list, ...buys].map(x => isKr(x.s)))];
   const next = !ks.length ? 0 : ks.some(kr => inSess(kr, now)) ? now + 600e3 : Math.min(...ks.map(kr => nextOpen(kr, now))) + 60e3;
   return {v: 1, at: now, next, notes, st, items};
+}
+// 오늘 거래량이 이 속도로 마감하면 평소(오늘을 뺀 50일 평균)의 몇 배인가. frac = 정규장이 지난 비율(처음 8%는 8%로 봄: 시작 직후 몰리는 거래량을 부풀리지 않게)
+async function paceOf(s, q, frac, kr, env, ctx) {
+  const r = await chartDaily(s, env, ctx); if (!r.ok) return null;
+  const B = (await r.json()).bars || [], n = B.length && barDay(B[B.length - 1][0], kr) >= q.day ? B.length - 1 : B.length;
+  if (n < 50) return null;
+  let sum = 0; for (let i = n - 50; i < n; i++) sum += B[i][5];
+  const vol = q.v > 0 ? q.v : n < B.length ? B[n][5] : 0;
+  return sum > 0 && vol > 0 ? vol / Math.max(0.08, Math.min(1, frac)) / (sum / 50) : null;
+}
+// 시장이 조정장인가 (아침 스캔 agrade.json의 mk.bad). 10분 기억
+let MKB = null;
+async function mktBad(env) {
+  if (MKB && Date.now() - MKB.t < 600e3) return MKB.v;
+  let v = false; try { const j = await (await env.ASSETS.fetch(new Request('https://assets.local/trend/agrade.json'))).json(); v = !!(j.mk && j.mk.bad); } catch (e) {}
+  MKB = {t: Date.now(), v}; return v;
 }
 // 거래소 현지 시각: 한국 +9, 미국 동부(서머타임 따라 -4/-5)
 let ETF = null;
@@ -188,7 +236,7 @@ function nextOpen(kr, ms) {
   return ms + 864e5;
 }
 const barDay = (t, kr) => new Date((t + (kr ? 9 : -5) * 3600) * 1000).toISOString().slice(0, 10);
-// 손절선 알림용 가벼운 지금 값 {day 거래소 날짜, low 그날 정규장 저가, px 지금 값}: 한국 = 네이버 국내,
+// 손절선·살 값 알림용 가벼운 지금 값 {day 거래소 날짜, low 그날 정규장 저가, px 지금 값, v 그날 거래량(네이버 값일 때만)}: 한국 = 네이버 국내,
 //   미국 = 네이버 해외(나스닥 '.O', 뉴욕 등은 꼬리 없음 — 한 번 맞춘 꼬리는 30일 기억). 네이버가 안 되면 일봉(야후+네이버, 저장본)
 async function quoteLite(s, env, ctx) {
   const kr = /^\d{6}\.K[SQ]$/.test(s);
@@ -198,7 +246,7 @@ async function quoteLite(s, env, ctx) {
     const ck = 'nvsuf:' + s, known = await cget(ck), base = s.replace('-', '.');
     for (const suf of known != null ? [known] : ['.O', '', '.K']) { const p = nvPick(await nvExt(base + suf, false)); if (p) { q = p; if (known == null) cput(ck, suf, 30 * 86400, ctx); break; } }
   }
-  if (q) return {day: q.d, low: q.l, px: q.c};
+  if (q) return {day: q.d, low: q.l, px: q.c, v: q.v};
   const r = await chartDaily(s, env, ctx); if (!r.ok) return null;
   const j = await r.json(), L = j.bars && j.bars[j.bars.length - 1];
   return L ? {day: barDay(L[0], kr), low: L[3], px: +j.price || L[4]} : null;
