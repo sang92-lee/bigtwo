@@ -1,7 +1,7 @@
 {
- "t": "2026-12-12T14:27:29+09:00",
+ "t": "2026-12-12T16:27:19+09:00",
  "n": 400,
- "new": 2,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -117,36 +117,6 @@
   "CIEN": "Ciena"
  },
  "items": [
-  {
-   "d": "2026-12-07 08:04",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "다올투자證 \"삼성전자, 모덱서스 인수 추진 긍정적…목표가 30만원 유지\" - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1IUWdzYnVwWlpLNUhFY19GTUY0bzJBVU8xVWRRLUd5a1hOR3VKcnJQcU1oYktSVUlROF8yTlZmRERhNjZjUERDREs2Sm5WSGN0MThnaA?oc=5",
-   "src": "이투데이",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 1
-  },
-  {
-   "d": "2026-12-07 08:13",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "다올투자증권 “삼성전자, 모덱서스 인수 협상…AI 데이터센터 냉각 사업 확대” - 팝콘뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE52emtkX3pRb21XakNqYUdrSU5YVUw1VHJHZFpneDN5Rk5vcXBrWjdwNWh4Z0otWERoNS1pYTVuU2pHNmVTQzB5RzFMbW1xS0JPbjlPUFFkZzMxSmh0QXlISnN5aFBGc3JjRFpmbmE1SFpkQdIBckFVX3lxTE52emtkX3pRb21XakNqYUdrSU5YVUw1VHJHZFpneDN5Rk5vcXBrWjdwNWh4Z0otWERoNS1pYTVuU2pHNmVTQzB5RzFMbW1xS0JPbjlPUFFkZzMxSmh0QXlISnN5aFBGc3JjRFpmbmE1SFpkQQ?oc=5",
-   "src": "팝콘뉴스",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 312
-  },
   {
    "d": "2026-12-07 08:19",
    "s": "078930.KS",
@@ -903,7 +873,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 64
   },
   {
    "d": "2026-12-07 23:44",
@@ -1514,7 +1484,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-08 11:55",
@@ -1529,7 +1499,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-08 12:00",
@@ -1684,7 +1654,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 28
   },
   {
    "d": "2026-12-08 16:08",
@@ -1728,7 +1698,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 638
+   "more": 640
   },
   {
    "d": "2026-12-08 16:42",
@@ -1743,7 +1713,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 50
+   "more": 52
   },
   {
    "d": "2026-12-08 16:43",
@@ -1999,7 +1969,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-09 00:50",
@@ -2042,7 +2012,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 26
   },
   {
    "d": "2026-12-09 03:40",
@@ -2127,7 +2097,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-09 06:10",
@@ -2198,7 +2168,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 828
+   "more": 835
   },
   {
    "d": "2026-12-09 07:58",
@@ -2256,7 +2226,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-09 08:14",
@@ -2271,7 +2241,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-09 08:52",
@@ -2315,7 +2285,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 451
+   "more": 456
   },
   {
    "d": "2026-12-09 09:23",
@@ -2345,7 +2315,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 630
+   "more": 637
   },
   {
    "d": "2026-12-09 09:32",
@@ -2360,7 +2330,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-09 09:37",
@@ -2390,7 +2360,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 59
   },
   {
    "d": "2026-12-09 09:42",
@@ -2715,7 +2685,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-09 14:26",
@@ -2815,7 +2785,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-09 16:27",
@@ -2929,7 +2899,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-09 19:41",
@@ -3000,7 +2970,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-09 20:25",
@@ -3015,7 +2985,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-09 20:36",
@@ -3171,7 +3141,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-10 00:46",
@@ -3186,7 +3156,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-10 00:51",
@@ -3257,7 +3227,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-10 01:20",
@@ -3387,6 +3357,20 @@
    "big": true
   },
   {
+   "d": "2026-12-10 04:00",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션 '3.2조' 잭팟… 2년째 연간 수주액 100억弗 돌파 - 머니투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93WWxxa0cyVkdkNzhVYUlmTFA5dS1LcnF2cTZUbkU4UUhMaW4yWl9HVTRtV1A2NWdtajJ1aEQ4aGN4dVJ3TlB2cE05Vk1iVzVWZnRYcUlmaTU2bHpoLXI3blFJVGNWamE1dDFHUtIBckFVX3lxTE1IZ3pvWnROZkVBOHNnWXpleU11Q0RwdnBCRU1lRUhYUC1EdHg3VTh6UC04ZHA0MWNhSjJOZ1pMdnhuUGc5SWJ1NHhYVVRoT1pSRFRieWV0NU9IR1lLX2V5eVQwbi1nNmxERWNaUm84SVlmUQ?oc=5",
+   "src": "머니투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-10 04:25",
    "s": "PANW",
    "nm": "팔로알토 PANW",
@@ -3483,7 +3467,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-10 06:32",
@@ -3638,7 +3622,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 45
+   "more": 47
   },
   {
    "d": "2026-12-10 08:00",
@@ -3711,21 +3695,6 @@
    "big": false
   },
   {
-   "d": "2026-12-10 08:36",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, 미주 지역 선주와 3조2222억원 공사 수주 - www.numbers.co.kr",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9JTzlNUXc3eHlIVzJGSHZYSWo5ZUlpMGdzMWFEbXBSYmZxZS1NYlFhcFkzN2Rxc0RFdi1MbXNhcVdSNi0xVzJkSUZ1MzI2V0ZMZFl2V2N5Mk5mYnJzSVhrYWQ1anRKZ3pTTFVr?oc=5",
-   "src": "www.numbers.co.kr",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 13
-  },
-  {
    "d": "2026-12-10 08:46",
    "s": "006400.KS",
    "nm": "삼성SDI",
@@ -3738,7 +3707,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 103
+   "more": 108
   },
   {
    "d": "2026-12-10 09:14",
@@ -3753,7 +3722,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 31
   },
   {
    "d": "2026-12-10 09:28",
@@ -3824,7 +3793,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 110
+   "more": 115
   },
   {
    "d": "2026-12-10 11:01",
@@ -3839,7 +3808,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-10 11:17",
@@ -4106,7 +4075,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-10 17:31",
@@ -4669,7 +4638,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 08:03",
@@ -4698,7 +4667,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-11 08:53",
@@ -4713,7 +4682,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-11 09:00",
@@ -4769,7 +4738,8 @@
    "src": "청년일보",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-11 09:54",
@@ -4840,7 +4810,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 10:40",
@@ -4925,7 +4895,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-11 11:06",
@@ -4940,7 +4910,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-11 11:17",
@@ -5095,7 +5065,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-11 14:03",
@@ -5110,7 +5080,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-11 14:11",
@@ -5195,7 +5165,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 27
   },
   {
    "d": "2026-12-11 15:38",
@@ -5378,7 +5348,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 20:47",
@@ -5393,7 +5363,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 21:55",
@@ -5798,6 +5768,34 @@
    "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpVlBtTFV1SjB1ZXRQWEJITGJZdGt4RVRNbU1yWkllTDFwcFNNRnFMOVRaTWpOeFJscjNuZHkwT2pjakRhWXFNM09RSWY3NmpXU2hkRkluVHE2cjM2VVVxRUNVUnJBRnF3NUVMdGlHNXc?oc=5",
    "src": "Investing.com 한국어",
    "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-12 13:45",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "광장, CJ제일제당 1조1000억원대 사료·축산사업 매각 자문…대한민국 법무대상 자문대상 수상:중수청일보 - 중수청일보",
+   "u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE02cnp2Qm14QlFJbjlTSXlfS1g4WnFlMjhjREVnTnQtejFGLU5OdnJDUldycVQweHBKM1F0RV9OcHF3U0d3cmdPSdIBZEFVX3lxTE9RNFFoWUt1R3V4NlR0NS1aUVZ4Wm9KMzJQMk1oS3IweUFTMGZJWk50YXFyUGF0cldVZ283WmwxU2hZNnZWdFB1ZEljazNkUV9IR2M5S3dmbTBQOVZWdmJxTjE4OEs?oc=5",
+   "src": "중수청일보",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-12 15:40",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "\"호주발 5조원 FPSO 수주 주인공은\"…삼성중-HD현대중-일 MODEC '격돌' - 해사신문",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE92MXI0T2xoZ25aQTBKNkRGbTRWR2dJQl9PbTJyQ1oxZXZyRVpxZy1sd1VnN0psM1M4MXl0bFlIRXo5RUxSWThtckJlbXhCMGpKS1Nwc1FvSXRyanFqUURqMVFNX1hUMUtmRHVB?oc=5",
+   "src": "해사신문",
+   "ma": false,
    "warn": false,
    "big": true
   }
