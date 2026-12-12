@@ -604,7 +604,7 @@ const keepH=(e,k)=>requestAnimationFrame(()=>{if(!e.isConnected||e.hidden)return
 const warm=(syms,deps)=>{try{loadMkt().catch(()=>{});loadFlows();if(deps)wDeps();(syms||[]).forEach(x=>quote(x).catch(()=>{}))}catch(e){}};
 // 묶음 접기 (12/13 해기 "스크롤이 너무 길어서 어디에 뭐가 있는지 내리고 올리고 찾기가 어려워"): 제목을 누르면 접히고 펴져요.
 // 긴 목록 묶음(FOLD0)은 접힌 채로 시작해 탭이 목차처럼 보이고, 펴거나 접은 건 기억해요(tt-fold). 접힌 묶음으로 데려갈 땐 grpOpen
-const FOLD0=new Set(['미너비니 추천 종목','1단계에서 올라오는 종목','물길 + 미너비니','신호 전 후보','물길 탄 주식','물길 밖 후보','실전 성적표','미너비니와 같게 샀나','지난 매매','앱과 다르게 한 결정','평가금액']),
+const FOLD0=new Set(['물길 + 미너비니','신호 전 후보','물길 탄 주식','물길 밖 후보','실전 성적표','미너비니와 같게 샀나','지난 매매','앱과 다르게 한 결정','평가금액']),
   foldGet=()=>{try{return JSON.parse(localStorage.getItem('tt-fold')||'{}')||{}}catch(e){return{}}},
   grpSet=(g,open)=>{g.classList.toggle('shut',!open);const h=g.querySelector('.gh');if(h)h.setAttribute('aria-expanded',String(open))},
   grpOpen=g=>{if(g&&g.classList.contains('shut'))grpSet(g,true)};
@@ -2191,7 +2191,8 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
     if(FC.length||S1.length){const have=new Set(loadW().map(y=>y.s)),rk=x=>FLT[x.s]?(FLT[x.s].on?0:1):2,GR={A:0,B:1},srt=a=>a.slice().sort((p,q)=>(GR[p.cg]??2)-(GR[q.cg]??2)||q.rs-p.rs),
       tagOf=x=>{const f=FLT[x.s];return f?`${f.on?'물길':'약한 물길'}: ${f.k}${f.b?' › '+f.b:''}`:null},SEC=['센 물길에 있어요','약한 물길에 있어요','물길 지도에 없어요'],
       part=(L,kind)=>SEC.flatMap((t,i)=>{const A=srt(L.filter(x=>rk(x)===i));return A.length?[el('div',{class:'pacct',text:`${t} · ${A.length}`}),foldRows(A,i===2?5:8,x=>agRow(AG,have,x,kind,tagOf(x)),r=>`나머지 ${r.length}개 보기`)]:i===0?[el('div',{class:'pacct',text:'센 물길에 있는 종목은 아직 없어요'})]:[]}),
-      P=[[FC,'near','추천 후보'],[S1,'st1','1단계']].filter(z=>z[0].length).map(([L,kind,t])=>({t,n:L.length,kids:part(L,kind)}));let ci=0;
+      nearHelp=()=>el('details',{class:'addbox more'},[el('summary',{text:'고르는 기준과 사는 날'}),el('p',{class:'sub',cx:'mt8',text:'추세가 살아 있음 · 이익 +25%↑(가속) · 매출이 받쳐 줌 · 전망 안 꺾임 · RS 85↑'}),el('p',{class:'sub',cx:'mt8',text:'다 맞으면 A(살 후보), 하나가 모자라면 B(지켜봄). 완벽한 종목은 없어요. 여기서 내가 골라요.'}),el('p',{class:'sub',cx:'mt8',text:'이 안에서 골라 관심에 넣고 길게 지켜봐요. 사는 날은 피벗을 평소 1.4배 이상 거래량으로 넘는 날이에요. 조정장에는 사지 않아요. 베이스 만드는 중인 종목은 기다리고, 피벗보다 5% 넘게 오른 종목은 쫓지 않아요.'})]),
+        P=[[FC,'near','추천 후보'],[S1,'st1','1단계']].filter(z=>z[0].length).map(([L,kind,t])=>({t,n:L.length,kids:[...part(L,kind),kind==='near'?nearHelp():st1Help(AG)]}));let ci=0;
       const cb=P.map((z,i)=>el('button',{type:'button','aria-pressed':String(i===0),onclick:()=>{ci=i;show()}},[tx(z.t),el('b',{text:String(z.n)})])),show=()=>{cb.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===ci)));P.forEach((z,i)=>z.kids.forEach(k=>{k.hidden=i!==ci}))};show();
       candG=grp('신호 전 후보',FC.length+S1.length,`미너비니 추천 후보와 1단계 전부 · 물길에 있는 것부터\n사는 신호가 아니라 지켜볼 목록 · ${md(AG.asof)} 종가`,[P.length>1?el('div',{class:'fbar',role:'group','aria-label':'후보 종류'},cb):null,...P.flatMap(z=>z.kids)].filter(Boolean))}}catch(e){console.error(e)}
   // 오늘의 발견 (scan/flow_make.py 2단계, 하루 한 번): 지도·숫자·근거를 엮어 Claude가 찾은 다음 병목·만나는 회사·조용히 좋아지는 곳·지난 발견 점검. 누르면 그 자리에서 펼침
@@ -2222,7 +2223,8 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
     openFlow=i=>{const f=L[i];if(!f)return;cur=f.id;bsel=null;studyMark(SD,f.id);itOpen();seen([fKey(f),oKey(f),...(NW.some(x=>x[1]===f.id&&x[2]===null)?f.br.map(b=>bKey(f,b)):[])]);draw();openPg()};
   flowTab.back=()=>closePg(false);flowTab.open=openFlow;
   draw();listW.append(...[grp('지금의 물길',L.length,`${md(F.asof)} 기준 · 산업을 누르면 그 물길 화면으로 가요`,[top,newsBox,trkBox,el('details',{class:'addbox more'},[el('summary',{text:'물 높이와 이 지도 읽는 법'}),el('p',{class:'sub',cx:'mt8',text:F.pwnote}),b0d?el('p',{class:'sub',cx:'mt8',text:'지도 칸의 점선이 '+md(b0d)+' 물 높이예요. 점선 위 진한 물은 그 뒤 차오른 만큼, 점선 아래 빗금은 빠진 자리예요.'}):null,el('p',{class:'sub',cx:'mt8',text:F.note})])]),insG,bothG,candG,rideG,OG].filter(Boolean));return el('div',{},[listW,pageW])}
-async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub loading',text:'불러오는 중…'}));const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}))}
+async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub loading',text:'불러오는 중…'}));const want=flowTab.want;flowTab.want=null;const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}));
+  if(want){const g=[...V.querySelectorAll('section.grp')].find(x=>x.querySelector('h2>span').textContent.replace(/\u00a0/g,' ')===want);if(g){grpOpen(g);requestAnimationFrame(()=>g.scrollIntoView({block:'start'}))}}}
 const spClose=(q,d)=>{let i=q.T.length-1;while(i>0&&new Date(q.T[i]*1000).toISOString().slice(0,10)>d)i--;return q.bars[i][3]},spRet=(q,d0,d1)=>spClose(q,d1)/spClose(q,d0)-1;
 // 겨루기 시작일(d0 종가)의 '나' 값: 지금 보유·다 판 종목의 거래 기록을 d0까지만 세고 그날 종가로 셈. d0 뒤에 사고판 돈은 현금에서 되돌림(그 뒤에 넣은 돈은 출발 값에 더해져 수익으로 안 잡힘)
 async function myAt(R,D){const fx=fxNow(),b=loadBal(),k=s=>isKR(s)?1:fx,c0=(b.cash||0)-(b.loan||0),dmin=D.reduce((a,d)=>a<d?a:d);
@@ -2816,8 +2818,7 @@ const st1Fold=(D,have)=>foldRows(D.st1,3,x=>agRow(D,have,x,'st1'),r=>`나머지 
     el('p',{class:'sub',cx:'mt8',text:'1단계 바닥 · 2단계 상승\n3단계 꼭대기 · 4단계 하락'}),
     el('p',{class:'sub',cx:'mt8',text:'미너비니는 2단계에서만 사요. 바닥을 맞히려 하지 않고, 오르는 게 확인된 뒤에 사요.'}),
     el('p',{class:'sub',cx:'mt8',text:'여기는 50일선 위로 올라오고 50일선도 오르는 1단계 종목 가운데, 이익이 +25% 넘게 늘었거나 흑자로 돌아선 회사만 모았어요. 추세 조건 7개가 다 맞으면 2단계가 되고, 그때부터 사는 자리를 봐요. 많으면 회사가 좋은 순서로 40개까지만 보여 줘요.'}),
-    el('p',{class:'sub',cx:'mt8',text:'책에 숫자 기준이 있는 건 2단계뿐이에요. 1·3·4단계는 책의 설명을 숫자로 옮긴 거라 책 그대로는 아니에요.'})]),
-  st1Grp=(D,have)=>D&&D.st1&&D.st1.length?grp('1단계에서 올라오는 종목',D.st1.length,`이익이 먼저 좋아진 회사 · 차트는 아직 2단계 전\n미너비니는 2단계가 된 뒤에 사요 · ${D.asof.slice(5).replace('-','/')} 종가`,[st1Fold(D,have),st1Help(D)]):null;
+    el('p',{class:'sub',cx:'mt8',text:'책에 숫자 기준이 있는 건 2단계뿐이에요. 1·3·4단계는 책의 설명을 숫자로 옮긴 거라 책 그대로는 아니에요.'})]);
 function agRow(D,have,x,kind,tag){const PV=prevOf(x.s);const setOn=()=>{add.className='chip on';add.innerHTML=FPIL+'<span>관심 중</span>';add.removeAttribute('role')},add=el('span',{class:'chip add',text:'＋ 관심',role:'button','aria-label':x.s+' 관심에 넣기',onclick:e=>{if(have.has(x.s))return;e.stopPropagation();e.preventDefault();put()}});if(have.has(x.s))setOn();
   const w=el('div',{class:'rowwrap'});let open=false,det=null;
   const put=()=>{if(have.has(x.s))return;const W=loadW();if(!W.some(y=>y.s===x.s))saveW(W.concat([{s:x.s,pivot:null,earn:null,why:`[미너비니 ${D.asof.slice(5).replace('-','/')}] ${x.why}`,added:today()}]));have.add(x.s);setOn();hap('ok');if(tab==='watch'){if(watch.q)wFind.dirty=1;else setTimeout(()=>{if(tab!=='watch'||watch.q)return;const y=scrollY;watch($('view')).then(()=>scrollTo(0,y)).catch(()=>{})},900)}};
@@ -2902,13 +2903,9 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
   if(M){const v=MKV0=mktVerdict(M);mb.fill(v,1)}else mb.remove();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
   if(D){const nb=D.brk.length,nn=(D.near||[]).length;
-    // 살 준비: 아직 피벗을 넘지 않았고(3% 안) 실적까지 통과한 종목. 미너비니처럼 전날 밤에 피벗과 손절을 정해 두는 목록
-    const hasCo=(D.near||[]).some(x=>x.co!=null),fwR=x=>({good:0,ok:1,bad:3})[x.fw]??2,hasCg=(D.near||[]).some(x=>x.cg),FC=D.focus&&D.focus.length?D.focus:null,RDY=FC?FC.filter(x=>x.cg==='A').concat(FC.filter(x=>x.cg==='B').sort((a,b)=>(a.nl||1)-(b.nl||1)||b.rs-a.rs).slice(0,8)).sort((a,b)=>(a.cg>b.cg)-(a.cg<b.cg)||zoneR(a)-zoneR(b)||b.rs-a.rs):hasCg?(D.near||[]).filter(x=>x.cg==='A'||x.cg==='B').sort((a,b)=>(a.cg>b.cg)-(a.cg<b.cg)||b.rs-a.rs).slice(0,10):(D.near||[]).filter(x=>hasCo?x.co&&x.fw!=='bad':nearG(x)==='A').sort((a,b)=>fwR(a)-fwR(b)||sepaSc(b,'near')-sepaSc(a,'near')||b.rs-a.rs).slice(0,8),bad=D.mk&&D.mk.bad;
-    if(!RDY.length)buy.append(grp('살 준비 · SEPA 회사 돌파 직전',0,'좋은 회사 · 피벗 3% 안',[el('div',{class:'card sub',text:(()=>{const nb=(D.near||[]).filter(x=>isLead(x)&&['A','B'].includes(x.f));return '오늘은 SEPA 회사 목록에 든 돌파 직전 종목이 없어요. 기다려요.'})()})]));
-    if(RDY.length)buy.append(grp(FC?'미너비니 추천 종목':'살 준비 · 돌파 직전',RDY.length,`${FC?(MKV0&&MKV0.tone==='bad'?'조정장이라 A도 장이 풀리면 사요\nB는 지켜봄':'A는 살 후보 · B는 지켜봄'):hasCg?'이익 +25%↑(가속) · 매출이 받쳐 줌 · 전망 안 꺾임 · RS 85↑. 하나가 모자라면 지켜봄':'좋은 회사(1년 평균 매출 +15%↑ · 최근 +10%↑ · 이익 안 줄음 · 전망 안 꺾임)'}${FC?'':' · 피벗 3% 안'} · ${D.asof.slice(5).replace('-','/')} 종가`,[foldRows(RDY,5,x=>agRow(D,have,x,'near'),r=>`나머지 ${r.length}개 보기 (A ${r.filter(x=>x.cg==='A').length} · B ${r.filter(x=>x.cg!=='A').length})`),
-      FC?el('details',{class:'addbox more'},[el('summary',{text:'고르는 기준과 사는 날'}),el('p',{class:'sub',cx:'mt8',text:'추세가 살아 있음 · 이익 +25%↑(가속) · 매출이 받쳐 줌 · 전망 안 꺾임 · RS 85↑'}),el('p',{class:'sub',cx:'mt8',text:'다 맞으면 A(살 후보), 하나가 모자라면 B(지켜봄). 완벽한 종목은 없어요. 여기서 내가 골라요.'}),el('p',{class:'sub',cx:'mt8',text:bad?'이 안에서 골라 관심에 넣고 길게 지켜봐요. 지금은 조정장이라 사지 않아요.':'이 안에서 골라 관심에 넣고 길게 지켜봐요. 사는 날은 피벗을 평소 1.4배 이상 거래량으로 넘는 날이에요. 베이스 만드는 중인 종목은 기다리고, 피벗보다 5% 넘게 오른 종목은 쫓지 않아요.'})]):el('p',{class:'sub',cx:'m0',text:bad?'좋은 회사가 사는 자리 바로 아래에 있어요. 사라는 뜻이 아니라 지켜볼 종목이에요. 지금은 조정장이라 사지 않아요. 시장이 돌아설 때 가장 먼저 봐요.':'좋은 회사가 사는 자리 바로 아래에 있어요. 피벗을 평소 1.4배 이상 거래량으로 넘으면(장중이나 마감 뒤 확인) 사요. 피벗보다 5% 넘게 오르면 쫓아 사지 않아요.'})]));
-    buy.append(st1Grp(D,have));
-    buy.append(el('div',{class:'rows'},[lrow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개 전부 · 관심 탭에서 보기`,()=>watch($('view')))]))}
+    // 추천 종목·1단계 목록은 물길 탭 '신호 전 후보' 한 곳에만 (12/13 해기 "중복인 것도 많아 보이고" → "한 곳에만"). 여기는 몇 개인지와 가는 줄만
+    const nf=((D.focus&&D.focus.length?D.focus:D.near)||[]).length,n1=(D.st1||[]).length;
+    buy.append(el('div',{class:'rows'},[nf+n1?lrow(`추천 후보 ${nf}개 · 1단계 ${n1}개 · 물길 탭에서 보기`,()=>{flowTab.want='신호 전 후보';flowTab()}):null,lrow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개 전부 · 관심 탭에서 보기`,()=>watch($('view')))]))}
   const H=loadMine(),L=[],R=[];
   await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);L.push({s:h.s,d:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,qty:+h.qty||0,px:q.price,cost:h.cost});
     R.push({s:h.s,a:r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),t:r.out[0][0],why:r.out[0][2].split(/[.\n]/)[0],g:q.price/h.cost-1,gn:pxNow(q)/h.cost-1,h,q,r})}catch(e){}}));
