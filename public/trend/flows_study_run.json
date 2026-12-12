@@ -1,104 +1,53 @@
 {
- "t": "2026-12-13T04:28:38+09:00",
+ "t": "2026-12-13T07:48:26+09:00",
  "ok": true,
  "how": "Claude Code·Max 구독",
- "msg": "에너지·해운 공부: 이유를 찾음 · 반대 의견 2 · 공부한 내용 3",
- "id": "war",
- "verdict": "found",
- "sum": "호르무즈 통행은 아직 80% 적은데도 2027년에 기름이 남는다는 전망과 사우디 판매가 인하로 유가 웃돈이 빠지고 있어요. 카타르 LNG 설비 17%가 2029년까지 멈춰 셰니어만 전망을 올리며 버텨요. 화학이 이렇게 크게 빠진 이유는 아직 분명하지 않아요.",
+ "msg": "Medical Specialities 공부: 근거 부족 · 반대 의견 1 · 공부한 내용 2",
+ "id": "g-medical-specialities",
+ "verdict": "partial",
+ "sum": "검사·진료 건수가 늘어 실적 전망이 오르고, 기술주에서 헬스케어로 돈이 옮긴 게 함께 보여요. 다만 이건 지도에 이미 있는 '헬스케어' 물길의 검사·진료 갈래예요. 그래서 새 물길로 올리지 않아요.",
  "add": {
-  "id": "war",
+  "id": "g-medical-specialities",
   "d": "2026-12-13",
-  "verdict": "found",
-  "sum": "호르무즈 통행은 아직 80% 적은데도 2027년에 기름이 남는다는 전망과 사우디 판매가 인하로 유가 웃돈이 빠지고 있어요. 카타르 LNG 설비 17%가 2029년까지 멈춰 셰니어만 전망을 올리며 버텨요. 화학이 이렇게 크게 빠진 이유는 아직 분명하지 않아요.",
+  "verdict": "partial",
+  "sum": "검사·진료 건수가 늘어 실적 전망이 오르고, 기술주에서 헬스케어로 돈이 옮긴 게 함께 보여요. 다만 이건 지도에 이미 있는 '헬스케어' 물길의 검사·진료 갈래예요. 그래서 새 물길로 올리지 않아요.",
   "dam": [
    {
-    "b": "LNG",
-    "d": "2026-12-04",
-    "t": "아시아 LNG 값이 꺾임: 동북아 수요가 약함",
-    "hit": "JKM 1월물이 한 주 만에 26달러대 중반→24달러대 초반, 수출업자 현물 마진이 줄 수 있어요",
+    "b": "",
+    "d": "2026-09-21",
+    "t": "메디케어가 2027년부터 검사 775개 값 15% 삭감 잠정안 발표",
+    "hit": "퀘스트는 매출의 약 1%(1억2천만 달러) 영향 추정, 발표 때 퀘스트 -4.2%·랩코프 -3%",
     "who": [
      {
-      "n": "Global LNG Hub",
-      "d": "2026-12-04",
-      "u": "https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-7-december-2026/"
-     }
-    ]
-   },
-   {
-    "b": "LNG",
-    "d": "2026-12-05",
-    "t": "카타르가 부서진 설비를 예정보다 빨리 고친다고 밝힘",
-    "hit": "4·6호기(17%) 복구가 처음 말한 3~5년에서 2029년 중후반으로 당겨짐, 미국 LNG 웃돈이 짧아질 수 있어요",
-    "who": [
-     {
-      "n": "The National",
-      "d": "2026-12-05",
-      "u": "https://www.thenationalnews.com/business/energy/2026/12/05/qatarenergys-damaged-facilities-to-be-back-online-ahead-of-schedule-energy-minister-says/"
+      "n": "The Company Chronicl",
+      "d": "2026-09-21",
+      "t": "메디케어가 2027년부터 검사 775개 값 15% 삭감 잠정안 발표",
+      "u": "https://thecompanychronicle.com/story/cms-medicare-lab-fee-cuts-2027-quest-labcorp-stocks-fall-labcorp-reaffirms"
      }
     ]
    }
   ],
   "memo": [
    {
-    "b": "LNG",
-    "d": "2026-10-29",
-    "t": "셰니어 3분기 화물 188척으로 최대(+17%). 2026 현금흐름 전망 60.5~65.5억 달러로 올리고, 분기 배당 0.625달러로 12% 넘게 올렸어요",
-    "s": "Cheniere 보도자료",
-    "u": "https://lngir.cheniere.com/news-events/press-releases/detail/349/cheniere-reports-third-quarter-2026-results-raises-full"
+    "b": "",
+    "d": "2026-10-28",
+    "t": "랩코프 3분기 매출 38.1억 달러(+6.9%), 제약사 대상 검사 부문은 인수 뺀 성장 +9.6%, 1년 전망 올림",
+    "s": "Labcorp 발표(Finviz)",
+    "u": "https://finviz.com/news/409788/labcorp-reports-strong-2026-third-quarter-results-raises-full-year-2026-guidance"
    },
    {
     "b": "",
-    "d": "2026-12-11",
-    "t": "호르무즈 12/3~9 확인된 통행 161척(나감 70·들어옴 91)으로 전쟁 전보다 약 80% 적어요. 그래도 유가는 공급 과잉 걱정에 내렸어요",
-    "s": "Anadolu(UKMTO 인용)",
-    "u": "https://aa.com.tr/en/us-israel-iran-war/strait-of-hormuz-shipping-traffic-down-80-from-pre-war-levels-uk-maritime-agency/4155976"
-   },
-   {
-    "b": "LNG",
-    "d": "2026-12-05",
-    "t": "카타르는 호르무즈로 장비를 들여오지 못해 노스필드 사우스 확장도 미뤘어요. 새 카타르 물량이 늦어지는 것도 미국 수출 쪽에 힘이 돼요",
-    "s": "IntelliNews",
-    "u": "https://www.intellinews.com/qatar-turns-lng-trader-as-hormuz-blockade-delays-its-north-field-expansion/"
-   }
-  ],
-  "why": "호르무즈 통행은 아직 약 80% 적어요(UKMTO 12/11). 그래도 2027년 하루 200만~380만 배럴 과잉 전망에 브렌트유가 89달러대로 내렸고(12/8), 아람코는 아시아 판매가를 3달 연속 내렸어요. 카타르 LNG 4·6호기(17%)는 2029년 중후반에야 돌아와요. 셰니어는 올해 현금흐름 전망을 60.5~65.5억 달러로 올렸어요.",
-  "wrong": "브렌트가 다시 100달러를 넘고 엑슨·인터내셔널 시웨이즈가 50일선 위로 올라오면 웃돈 빠짐이 틀린 거예요. 아시아 LNG 값이 20달러 아래로 가고 셰니어가 50일선 아래로 내려가면 LNG 예외도 틀린 거예요.",
-  "flow": "유가 웃돈 빠지고 LNG만",
-  "short": "LNG버팀",
-  "tk": {},
-  "br": [
-   {
-    "n": "LNG",
-    "sub": "미국 수출",
-    "note": "카타르 설비가 2029년까지 빠지고 호르무즈가 막혀, 해협 밖 미국 액화 설비가 병목이에요. 장기계약 물량과 마진을 가진 수출업자가 돈을 벌어요.",
-    "cos": [
-     "셰니어 LNG"
-    ]
-   },
-   {
-    "n": "유조선",
-    "sub": "운임 식는 중",
-    "note": "해협을 지나는 배가 적어 먼 길을 돌던 웃돈이 운임을 받쳐 왔어요. 그런데 공급 과잉 전망으로 대형 유조선 운임이 내려가고 있어요(발틱 12/4).",
-    "cos": [
-     "인터내셔널 시웨이즈 INSW"
-    ]
-   },
-   {
-    "n": "화학",
-    "sub": "공급 과잉",
-    "note": "중동 석유화학 물량이 돌아오면 폴리에틸렌 웃돈이 사라져요. 재고가 빠듯하다는 말도 있지만 주가는 크게 빠졌어요.",
-    "cos": [
-     "다우 DOW",
-     "라이온델바젤 LYB"
-    ]
+    "d": "2026-11-05",
+    "t": "콘센트라 1년 전망 매출 23.6~23.8억 달러로 올림, 다만 진료 한 건당 매출 증가는 2분기 4.6%에서 3.3%로 느려짐",
+    "s": "Concentra 8-K(SEC)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0002014596/000201459626000070/cghpearningsrelease-9302026.htm"
    }
   ]
  },
  "use": [
-  34.0,
-  29.0,
-  35.0,
-  29.0
+  7.0,
+  30.0,
+  8.0,
+  30.0
  ]
 }
