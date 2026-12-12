@@ -1,72 +1,59 @@
 {
- "t": "2026-12-12T18:28:41+09:00",
+ "t": "2026-12-12T20:28:33+09:00",
  "ok": true,
  "how": "Claude Code·Max 구독",
- "msg": "건설 공부: 근거 부족 · 반대 의견 2 · 공부한 내용 3",
- "id": "build",
+ "msg": "고령화 › 시니어 주거: 베이비붐 세대 80세 진입에  공부: 근거 부족 · 반대 의견 1 · 공부한 내용 3",
+ "id": "j-well-eab3a0eba0",
  "verdict": "partial",
- "sum": "돈은 분명히 빠지고 있어요. 가장 그럴듯한 이유는 인공지능 투자 둔화 걱정이 시공주로 번진 거예요. 하지만 세 회사 수주잔고가 사상 최대이고, 선거·금리 이유와 섞여 있어서 확정하지 않아요.",
+ "sum": "이유(수요는 늘고 공급은 바닥 → 입주율·이익 상승)는 입주율 90.4%와 두 큰 리츠의 실적으로 확인돼요. 하지만 지도에 이미 있는 '시니어주거(시니어 주거 리츠)' 물길과 같은 이야기라서 새 물길이 아니라 그 물길에 붙어요. 업종 전체 주가는 평범하고 금리가 역풍이에요.",
  "add": {
-  "id": "build",
+  "id": "j-well-eab3a0eba0",
   "d": "2026-12-12",
   "verdict": "partial",
-  "sum": "돈은 분명히 빠지고 있어요. 가장 그럴듯한 이유는 인공지능 투자 둔화 걱정이 시공주로 번진 거예요. 하지만 세 회사 수주잔고가 사상 최대이고, 선거·금리 이유와 섞여 있어서 확정하지 않아요.",
+  "sum": "이유(수요는 늘고 공급은 바닥 → 입주율·이익 상승)는 입주율 90.4%와 두 큰 리츠의 실적으로 확인돼요. 하지만 지도에 이미 있는 '시니어주거(시니어 주거 리츠)' 물길과 같은 이야기라서 새 물길이 아니라 그 물길에 붙어요. 업종 전체 주가는 평범하고 금리가 역풍이에요.",
   "dam": [
    {
-    "b": "시공 인력",
-    "d": "2026-12-04",
-    "t": "오픈AI 매출 정체 보도로 데이터센터 투자 속도에 의문이 생겼어요",
-    "hit": "나스닥 -2.4%, 오픈AI 투자 영향이 큰 종목 -8~12%",
+    "b": "",
+    "d": "2026-10-27",
+    "t": "실적은 좋았지만 순이익과 매출이 예상보다 낮아 주가가 떨어졌어요",
+    "hit": "웰타워 주가 약 -5.8%, 약 240달러에서 227달러 아래로",
     "who": [
      {
-      "n": "Bloomberg",
-      "d": "2026-12-04",
-      "u": "https://www.bloomberg.com/news/articles/2026-12-04/openai-is-falling-behind-internal-revenue-target-wsj-says"
-     }
-    ]
-   },
-   {
-    "b": "시공 인력",
-    "d": "2026-11-03",
-    "t": "중간선거 뒤 주마다 데이터센터 규제가 세질 수 있다는 걱정이에요",
-    "hit": "번스타인 추정 규제 위험 계획 249→306기가와트, 전체 영향은 2~4% (2차 출처)",
-    "who": [
-     {
-      "n": "Benzinga",
-      "d": "2026-11-03",
-      "u": "https://www.benzinga.com/analyst-stock-ratings/analyst-color/26/11/63002288/ai-stocks-got-hammered-after-midterms-but-this-analyst-says-the-panic-is-overblown"
+      "n": "Bisnow",
+      "d": "2026-10-27",
+      "u": "https://www.bisnow.com/news/national/senior-housing/welltower-stock-slumps-despite-ballooning-senior-housing-profits"
      }
     ]
    }
   ],
   "memo": [
    {
-    "b": "시공 인력",
-    "d": "2026-10-29",
-    "t": "콴타 3분기 매출 120.1억 달러(1년 전 76.3억), 수주잔고 637억 달러로 최대예요. 765킬로볼트 큰 송전선은 아직 잔고에 거의 안 들어갔어요.",
-    "s": "Quanta Services 3분기 ",
-    "u": "https://www.morningstar.com/news/pr-newswire/20261029da84216/quanta-services-reports-third-quarter-2026-results"
+    "b": "",
+    "d": "2026-10-26",
+    "t": "웰타워 기존 시설 이익률 31.7%로 1년 새 3.1%p 올랐어요. 방이 차면 이익이 매출보다 빨리 늘어요",
+    "s": "웰타워 3분기 실적 발표 통화(벤징가",
+    "u": "https://www.benzinga.com/news/26/10/62622115/welltower-q3-2026-earnings-call-transcript"
    },
    {
-    "b": "시공 인력",
-    "d": "2026-10-22",
-    "t": "컴포트시스템즈 수주잔고 178.1억 달러(1년 전 93.8억)예요. 그래도 내년 전망을 안 내고 재무책임자가 바뀐다는 소식에 시간외 거래에서 6% 넘게 빠졌어요.",
-    "s": "Zacks",
-    "u": "https://www.zacks.com/stock/news/3014213/comfort-systems-q3-earnings-revenues-beat-estimates-backlog-surges"
+    "b": "",
+    "d": "2026-10-21",
+    "t": "214개 시장에서 짓기로 계획만 된 시니어 주거가 8만 8,283채예요. 계획은 늘지만 실제 착공은 아직 적어요",
+    "s": "WRE News(NIC 자료)",
+    "u": "https://wrenews.com/senior-housing-planning-pipeline-88283-units-nic-october-2026/"
    },
    {
-    "b": "시공 인력",
-    "d": "2026-12-10",
-    "t": "컴포트시스템즈 이사가 평균 1,144달러에 주식을 팔았고, 스티펠은 목표가를 1,808→1,482달러로 낮췄어요.",
-    "s": "MarketBeat",
-    "u": "https://www.marketbeat.com/instant-alerts/price-comfort-systems-usa-nyse-fix-stock-price-down-71-on-insider-selling-2026-12-10/"
+    "b": "",
+    "d": "2026-11-23",
+    "t": "2026년 하반기는 거래는 활발하지만 입주율 상승은 고르지 않고 개발은 느리다는 정리 글이에요",
+    "s": "Senior Housing News",
+    "u": "https://seniorhousingnews.com/2026/11/23/senior-living-deals-uneven-occupancy-gains-and-slow-development-shape-second-half-of-2026/"
    }
   ]
  },
  "use": [
+  21.0,
   18.0,
-  18.0,
-  19.0,
+  21.0,
   18.0
  ]
 }

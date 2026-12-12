@@ -1,7 +1,7 @@
 {
- "t": "2026-12-12T18:27:29+09:00",
+ "t": "2026-12-12T20:27:27+09:00",
  "n": 400,
- "new": 2,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -844,7 +844,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 65
+   "more": 66
   },
   {
    "d": "2026-12-07 23:44",
@@ -1455,7 +1455,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-08 11:55",
@@ -1470,7 +1470,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-08 12:00",
@@ -1625,7 +1625,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 32
   },
   {
    "d": "2026-12-08 16:08",
@@ -1669,7 +1669,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 641
+   "more": 643
   },
   {
    "d": "2026-12-08 16:42",
@@ -1684,7 +1684,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 53
+   "more": 54
   },
   {
    "d": "2026-12-08 16:43",
@@ -1940,7 +1940,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 00:50",
@@ -1983,7 +1983,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-09 03:40",
@@ -2068,7 +2068,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-09 06:10",
@@ -2139,7 +2139,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 845
+   "more": 853
   },
   {
    "d": "2026-12-09 07:58",
@@ -2212,7 +2212,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-09 08:52",
@@ -2256,7 +2256,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 461
+   "more": 464
   },
   {
    "d": "2026-12-09 09:23",
@@ -2286,7 +2286,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 643
+   "more": 649
   },
   {
    "d": "2026-12-09 09:32",
@@ -2331,7 +2331,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 60
+   "more": 61
   },
   {
    "d": "2026-12-09 09:42",
@@ -2656,7 +2656,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-09 14:26",
@@ -2756,7 +2756,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-09 16:27",
@@ -2870,7 +2870,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-09 19:41",
@@ -2941,7 +2941,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-09 20:25",
@@ -2956,7 +2956,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-09 20:36",
@@ -3044,6 +3044,21 @@
    "big": false
   },
   {
+   "d": "2026-12-10 00:03",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, AI데이터센터 냉각 선도기업 미국 모덱서스 인수… AI 시대 미래 신성장 동력 확보 - 국민뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE0xOE1FdmsyVjVfTWZ4NFFMdDVRRENiWHRZemRYQ05BbkxTZjhYZXA0UnZZNmNGeDNLb1B0bGtkX3lCUE0xcFF5UENn?oc=5",
+   "src": "국민뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
    "d": "2026-12-10 00:05",
    "s": "MRK",
    "nm": "머크 MRK",
@@ -3112,7 +3127,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-10 00:46",
@@ -3127,7 +3142,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-10 00:51",
@@ -3198,7 +3213,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-10 01:20",
@@ -3438,7 +3453,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-10 06:32",
@@ -3511,20 +3526,6 @@
    "big": false
   },
   {
-   "d": "2026-12-10 07:06",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 美 모덱서스 19조 인수…글로벌 공조 사업 승부수 > 시애틀 뉴스/핫이슈 - SeattleN",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1zU0taZm5DMDNCRjYyNlhMWHlUOEdCbFdoSUJxNlJCMkZ5R24yZ3owSkZYb2d3REV3Zmh0ZHI3WGRxRUxCZzlPTTc0N1pMSkpTdGthWVdCd0lSU01HaGpHUkFXNlB6SnNtamVOY0tzRWY?oc=5",
-   "src": "SeattleN",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-10 07:26",
    "s": "034730.KS",
    "nm": "SK",
@@ -3593,7 +3594,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 49
+   "more": 51
   },
   {
    "d": "2026-12-10 08:00",
@@ -3678,7 +3679,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 113
+   "more": 118
   },
   {
    "d": "2026-12-10 09:14",
@@ -3693,7 +3694,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 37
   },
   {
    "d": "2026-12-10 09:28",
@@ -3764,7 +3765,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 120
+   "more": 125
   },
   {
    "d": "2026-12-10 11:01",
@@ -3779,7 +3780,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-10 11:17",
@@ -4046,7 +4047,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-10 17:31",
@@ -4609,7 +4610,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-11 08:03",
@@ -4638,7 +4639,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-11 08:53",
@@ -4653,7 +4654,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-11 09:00",
@@ -4710,7 +4711,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-11 09:54",
@@ -4781,7 +4782,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-11 10:40",
@@ -4866,7 +4867,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-11 11:06",
@@ -4881,7 +4882,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-11 11:17",
@@ -5036,7 +5037,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-11 14:03",
@@ -5051,7 +5052,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-11 14:11",
@@ -5136,7 +5137,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 31
   },
   {
    "d": "2026-12-11 15:38",
@@ -5207,7 +5208,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 16:43",
@@ -5320,7 +5321,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-11 20:47",
@@ -5335,7 +5336,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-11 21:55",

@@ -1,248 +1,6 @@
 [
  {
   "d": "2026-12-06",
-  "id": "health",
-  "k": "헬스케어",
-  "new": false,
-  "q": "헬스케어로 온 돈은 아직 머물러 있나, 이유는 기술주에서 빠진 돈과 인수·수주 회복이 맞나",
-  "reason": "공부 뒤 큰 소식 1건: Merck (MRK) Completes $11.3 Billion Acquisition Of Bio Techn",
-  "flowing": "yes",
-  "flow_note": "헬스케어 ETF는 석 달 +8.5%로 2등이고, 기술 -14%·반도체 -22%와 크게 갈려요. 지도 종목 11개 중 9개가 50일선 위예요. 다만 한 달은 +0.6%로 쉬는 중이에요.",
-  "num": {
-   "n": 11,
-   "r1m": 0.6,
-   "r3m": 14.4,
-   "a50": 9,
-   "a200": 10,
-   "a50h": [
-    9,
-    6,
-    9
-   ],
-   "acc": 26,
-   "dis": 17,
-   "pw": 3,
-   "tr": "up"
-  },
-  "hyp": [
-   {
-    "t": "기술주에서 빠진 돈이 방어 업종인 헬스케어로 옮겨 왔어요",
-    "for": [
-     "석 달 수익: 헬스케어 ETF +8.5%, 기술 -14.0%, 반도체 -22.3% (위 숫자, 2026-12-04)",
-     "10월 헬스케어 ETF +9.5%, 기술주에서 돈이 빠지며 오름 (Seeking Alpha, 2026-11 초)",
-     "스캔 후보 322개 중 헬스케어 61개로 2등, 미너비니 추천 목록 183개 중 헬스케어가 약 4분의 1 (위 숫자)"
-    ],
-    "against": [
-     "필수소비재 +10.2%가 더 세요. 헬스케어만의 흐름이라기보다 방어 업종 전체로 피난 온 돈이에요",
-     "최근 20일 헬스케어 ETF +0.2%, 지도 종목 한 달 가운데 값 +0.6%로 지도 전체 +2.8%보다 약해요"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "큰 회사들이 인수를 늘리고 임상 대행 수주가 살아났어요",
-    "for": [
-     "아이콘 3분기 순수주 31.5억 달러로 매출보다 1.56배 많음(1년 전 1.02), 총수주 +26.9% (아이콘 발표, 2026-10-27)",
-     "릴리, 11월에 칼리트릭스(최대 15억 달러)·로쿠스23(최대 7.25억 달러) 인수 발표 (피어스바이오텍, 2026-11-23)",
-     "독일 머크, 바이오테크니 113억 달러 인수 마무리 (회사 발표, 2026-12-02)",
-     "업종 그룹 점수 1등이 임상 대행(92점), 연구 장비(88점)·진단(82점)도 위쪽이에요 (위 숫자)"
-    ],
-    "against": [
-     "아이콘 3분기 매출 -2.9%, 세금·이자 떼기 전 이익 -13.1%예요. 주문은 늘었지만 실적은 아직이에요",
-     "릴리의 인수는 임상 전 단계 작은 회사가 많아요. 큰 인수가 줄줄이 나왔다고는 아직 말하기 어려워요"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "약값·관세 합의로 큰 제약사 걱정이 덜어졌어요",
-    "for": [
-     "최혜국 약값 합의(다른 나라보다 비싸게 받지 않기로 한 약속)를 맺은 제약사가 26곳, 합의하면 2029-01-20까지 관세 0% (업계지, 2026-09)"
-    ],
-    "against": [
-     "8~9월에 이미 나온 지난 소식이에요. 큰 제약 업종 그룹은 38위, 머크 MRK는 석 달 -3.3%로 힘이 약해요"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "found",
-  "sum": "돈은 아직 헬스케어에 머물러 있어요. 기술주에서 빠져나온 피난 돈이 첫째 이유이고, 큰 회사의 인수와 임상 대행 수주가 살아난 게 둘째 이유예요. 힘은 큰 제약보다 임상 대행·진단·연구 장비 쪽이 세요. 다만 수주가 매출로 바뀌기 전이고, 최근 한 달은 쉬고 있어요.",
-  "why": "기술·반도체가 석 달 -14~-22% 빠지는 동안 헬스케어 ETF는 +8.5%였어요. 아이콘 3분기 수주는 매출의 1.56배였고, 릴리·독일 머크는 바이오와 연구 장비 회사를 사들였어요. 힘은 임상 대행·진단 쪽이 세요. 다만 수주가 아직 매출로 바뀌지 않았고, 최근 한 달은 쉬는 중이에요.",
-  "wrong": "기술주가 다시 50일선 위로 올라오고 헬스케어 ETF가 50일선 아래로 내려가요. 또는 임상 대행 4분기 수주가 매출보다 적어지거나(1배 아래) 해약이 늘어요.",
-  "next": "1월 중순 JP모건 헬스케어 행사의 인수 발표, 2월 아이콘·아이큐비아 4분기 수주가 매출의 1.2배를 넘는지, 헬스케어 ETF가 50일선을 지키는지 봐요.",
-  "chain": [
-   {
-    "n": "임상 대행",
-    "sub": "수주 회복",
-    "note": "바이오 돈과 큰 회사의 인수가 늘면 임상 시험을 맡기는 일이 먼저 늘어요. 주문이 쌓이는 곳이에요",
-    "cos": [
-     "메드페이스 MEDP",
-     "아이콘 ICLR",
-     "아이큐비아 IQV"
-    ],
-    "why": [
-     {
-      "nm": "메드페이스 MEDP",
-      "why": "바이오 임상 전문, 이익 4분기 연속 +17~37%"
-     },
-     {
-      "nm": "아이콘 ICLR",
-      "why": "3분기 수주가 매출의 1.56배, 주문 잔고 245억 달러. 석 달 +30.7%"
-     },
-     {
-      "nm": "아이큐비아 IQV",
-      "why": "임상 대행 1등 회사, 50일선 위. 석 달 -1.0%로 아직 쉬는 중"
-     }
-    ]
-   },
-   {
-    "n": "진단 검사",
-    "sub": "검사 수요",
-    "note": "검사 건수가 늘면 바로 매출이 돼요. 이익이 실제로 느는 곳과 기대만 큰 곳이 갈려요",
-    "cos": [
-     "퀘스트 DGX",
-     "나테라 NTRA"
-    ],
-    "why": [
-     {
-      "nm": "퀘스트 DGX",
-      "why": "이익 +12~29%, 매출 +7~10%로 빨라지는 중. 1년 고점과 0.4% 차이"
-     },
-     {
-      "nm": "나테라 NTRA",
-      "why": "3분기 매출 7.94억 달러로 예상보다 많았지만 영업손실. 한 달 -21.6%"
-     }
-    ]
-   },
-   {
-    "n": "새 약 바이오",
-    "sub": "인수 대상",
-    "note": "큰 제약사가 특허 만료를 메우려 새 약 회사를 사요. 사는 쪽과 팔리는 쪽 모두 걸려 있어요",
-    "cos": [
-     "일라이릴리 LLY",
-     "키닉사 KNSA",
-     "이튼 ETON"
-    ],
-    "why": [
-     {
-      "nm": "일라이릴리 LLY",
-      "why": "인수에 가장 적극적이에요. 매출 +39~56%, 이익도 늘어요. 석 달 +24.1%"
-     },
-     {
-      "nm": "키닉사 KNSA",
-      "why": "석 달 +39.8%, 1년 고점과 2.2% 차이, 업종 안 9등"
-     },
-     {
-      "nm": "이튼 ETON",
-      "why": "한 달 +42.3%, 1년 고점과 0.7% 차이, 업종 안 6등"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "드러켄밀러: 나테라 비중 29.2%(다른 집계 31.5%)는 맞음. 헬스케어 전체 29%→40%는 확인 못 함",
-   "미너비니: 릴리·머크가 추천 목록(기관 선호형)에 들어 있는 건 맞음. 실제로 가졌는지는 확인 못 함",
-   "솔로몬: 릴리가 로쿠스23을 최대 7.25억 달러에 인수 맞음(2026-11-23). 같은 달 칼리트릭스(최대 15억 달러)도 발표",
-   "새 소식 머크: 바이오테크니를 산 곳은 독일 머크(Merck KGaA)예요. 미국 머크 MRK가 아니라서 회사가 다름",
-   "지도 이유: 10월 헬스케어 ETF +9.5% 맞음. 26개 제약사 합의도 맞음(2026-09 업계지, 집계마다 수는 다름)"
-  ],
-  "src": [
-   {
-    "t": "Merck KGaA completes $11.3B Bio-Techne acquisition",
-    "u": "https://stockanalysis.com/news/merck-kgaa-completes-bio-techne-acquisition/",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "Druckenmiller's Duquesne: Natera at 29%, Seagate Stake Up",
-    "u": "https://stockhub.kr/en/insights/duquesne-13f-2026-q3",
-    "d": "2026-11-16"
-   },
-   {
-    "t": "Natera stock falls on Q3 results, CEO exit",
-    "u": "https://seekingalpha.com/news/4668067-natera-stock-falls-q3-results-ceo-exit",
-    "d": "2026-11-06"
-   },
-   {
-    "t": "Lilly buys preclinical LoQus23 in $725M deal",
-    "u": "https://www.fiercebiotech.com/biotech/eli-lilly-inks-725m-loqus23-deal-zero-huntingtons-target",
-    "d": "2026-11-23"
-   },
-   {
-    "t": "ICON Reports Third Quarter 2026 Results",
-    "u": "https://www.iconplc.com/news-events/press-releases/icon-reports-third-quarter-2026-results",
-    "d": "2026-10-27"
-   },
-   {
-    "t": "Healthcare sector rallies in October amid rotation away from technology stocks",
-    "u": "https://seekingalpha.com/news/4661759-healthcare-sector-rallies-in-october-amid-rotation-away-from-technology-stocks",
-    "d": "2026-11-01"
-   },
-   {
-    "t": "FAQ: Inside the latest MFN deals signed by nine drugmakers",
-    "u": "https://www.pharmaceuticalcommerce.com/view/faq-inside-the-latest-mfn-deals-signed-by-nine-drugmakers",
-    "d": "2026-09-09"
-   },
-   {
-    "t": "Nine more drugmakers cut pricing deals with Trump",
-    "u": "https://www.axios.com/2026/08/31/trump-new-drug-price-deals",
-    "d": "2026-08-31"
-   }
-  ],
-  "px": {
-   "LLY": 1424.07,
-   "MRK": 144.56,
-   "207940.KS": 1314000.0,
-   "068270.KS": 218000.0,
-   "IQV": 265.18,
-   "ICLR": 215.42,
-   "MEDP": 638.37,
-   "NTRA": 306.53,
-   "DGX": 270.37,
-   "KNSA": 108.9,
-   "ETON": 72.16
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "진단 검사",
-    "d": "2026-11-06",
-    "t": "나테라 3분기 이익이 예상보다 나쁘고 최고경영자가 물러난다고 발표",
-    "hit": "그날 -14.6%, 11-16에 또 -9.6%. 한 달 -21.6%. 드러켄밀러 비중 약 29%인 종목",
-    "who": [
-     {
-      "n": "Seeking Alpha",
-      "d": "2026-11-06",
-      "t": "나테라 3분기 이익이 예상보다 나쁘고 최고경영자가 물러난다고 발표",
-      "u": "https://seekingalpha.com/news/4668067-natera-stock-falls-q3-results-ceo-exit"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "임상 대행",
-    "d": "2026-10-27",
-    "t": "아이콘 3분기: 총수주 37.9억 달러(+26.9%), 해약 6.4억 달러, 주문 잔고 245억 달러. 1년 매출 전망을 81~82억 달러로 올림",
-    "s": "ICON 발표",
-    "u": "https://www.iconplc.com/news-events/press-releases/icon-reports-third-quarter-2026-results"
-   },
-   {
-    "b": "",
-    "d": "2026-12-02",
-    "t": "독일 머크가 바이오테크니를 주당 73달러 현금으로 인수를 마쳤어요. 회사 역사에서 두 번째로 큰 인수이고, 3년째부터 해마다 약 1.4억 유로를 아낀대요",
-    "s": "CHEManager",
-    "u": "https://chemanager-online.com/en/news/merck-completes-acquisition-of-bio-techne"
-   },
-   {
-    "b": "새 약 바이오",
-    "d": "2026-11-23",
-    "t": "릴리가 헌팅턴병 약을 만드는 임상 전 단계 회사 로쿠스23을 최대 7.25억 달러에 사요. 11월 들어 칼리트릭스(최대 15억 달러)에 이은 두 번째 인수예요",
-    "s": "Fierce Biotech",
-    "u": "https://www.fiercebiotech.com/biotech/eli-lilly-inks-725m-loqus23-deal-zero-huntingtons-target"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-06",
   "id": "war",
   "k": "에너지·해운",
   "new": false,
@@ -12443,6 +12201,149 @@
     "t": "컴포트시스템즈 이사가 평균 1,144달러에 주식을 팔았고, 스티펠은 목표가를 1,808→1,482달러로 낮췄어요.",
     "s": "MarketBeat",
     "u": "https://www.marketbeat.com/instant-alerts/price-comfort-systems-usa-nyse-fix-stock-price-down-71-on-insider-selling-2026-12-10/"
+   }
+  ],
+  "applied": false
+ },
+ {
+  "d": "2026-12-12",
+  "id": "j-well-eab3a0eba0",
+  "k": "시니어주거",
+  "new": true,
+  "q": "베이비붐 세대가 80세에 들어서는데 새 공급이 바닥이라 시니어 주거로 돈이 오나, 이게 새 물길인가?",
+  "reason": "지도에 없는 후보 · Claude 판단가 2026-12-04에 한 이야기",
+  "flowing": "mixed",
+  "flow_note": "추천 목록에서 웰타워는 매출 +38~41%, 상대강도 79로 세요. 하지만 리츠 그룹은 52점(130종목), 부동산 ETF는 석 달 +1.9%로 업종 전체는 평범해요. 목록에 오른 건 웰타워·NHP 둘뿐이에요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "80세 이상 수요는 느는데 새로 짓는 곳이 없어 입주율과 방값이 올라요",
+    "for": [
+     "전국 입주율 3분기 90.4%, 2014년 뒤 처음 90% 넘음 (NIC 미국 노인주거투자센터, 2026-10)",
+     "웰타워 기존 시설 이익 +21%, 입주율 +3.2%p, 방값 +5.3% (웰타워 3분기 발표, 2026-10-26)",
+     "벤타스 기존 시설 이익 +16%, 입주율 +2.9%p, 17분기 연속 두 자릿수 (벤타스 발표, 2026-10-27)",
+     "짓는 중 2만1천 채 아래, 2019년 꼭대기 약 6만1천 채 (마커스앤드밀리챕, 2026-10)"
+    ],
+    "against": [
+     "브룩데일 10월 입주율 83.5%, 1년 새 +0.9%p뿐이라 회사마다 차이가 커요 (브룩데일 3분기 발표, 2026)",
+     "은행 대출이 돌아오고 내년에 착공이 조금 늘 거라는 전망 (그린스트리트, 2026-10-26)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "큰 리츠가 시설을 사들이며 덩치를 키워요(매출 대부분이 인수에서 나와요)",
+    "for": [
+     "웰타워 매출 +38~41%인데 기존 시설 매출은 +9.1%라 나머지는 인수로 보여요 (추천 목록·3분기 발표)",
+     "벤타스 올해 시니어 주거 52억 달러 인수 완료 (벤타스 발표, 2026-10-27)"
+    ],
+    "against": [
+     "좋은 실적에도 웰타워 주가가 약 5.8% 떨어져, 인수가 주가로 이어지는지는 불분명해요 (비즈나우, 2026-10)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "금리가 올라 실적은 좋아도 주가와 새 공급을 함께 눌러요",
+    "for": [
+     "9월 기준금리 인상 뒤 개발 자금 구하기가 더 어려워짐 (마커스앤드밀리챕, 2026-10)",
+     "웰타워 3월 20일 금리 인상 걱정에 -5%, 195.94달러 (ts2.tech, 2026-03)"
+    ],
+    "against": [
+     "금리가 오르면 새 공급이 더 막혀 기존 시설엔 오히려 좋을 수도 있어요"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "이유(수요는 늘고 공급은 바닥 → 입주율·이익 상승)는 입주율 90.4%와 두 큰 리츠의 실적으로 확인돼요. 하지만 지도에 이미 있는 '시니어주거(시니어 주거 리츠)' 물길과 같은 이야기라서 새 물길이 아니라 그 물길에 붙어요. 업종 전체 주가는 평범하고 금리가 역풍이에요.",
+  "why": "",
+  "wrong": "입주율이 90% 근처에서 멈추거나, 착공이 크게 늘거나, 웰타워 기존 시설 이익 증가율이 한 자릿수로 떨어지면 이 이야기가 약해진 거예요.",
+  "next": "2027년 1월 초 NIC 4분기 입주율(90.4% 위인지)과 착공 수, 2월 말 웰타워 4분기 실적과 2027년 기존 시설 이익 전망(+15% 넘는지)을 봐요.",
+  "chain": [],
+  "chk": [
+   "기존 시설 이익 +21%, 입주율 +3.2%p: 맞음 (웰타워 3분기 기존 시설 이익 +21.0%, 평균 입주율 +320bp)",
+   "매출 대부분이 인수: 맞음 (총매출 +38~41%, 기존 시설 매출 +9.1%로 계산해 본 결과)",
+   "금리 역풍: 맞음 (9월 금리 인상이 개발 자금을 막았다는 보도, 3월 금리 걱정에 주가 -5%)",
+   "붐빔(사람이 몰림): 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "Welltower Reports Third Quarter 2026 Results",
+    "u": "https://welltower.com/investors/press-release-details/?id=811",
+    "d": "2026-10-26"
+   },
+   {
+    "t": "Ventas Reports 2026 Third Quarter Results",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000740260/000074026026000026/q32026earningsrelease.htm",
+    "d": "2026-10-27"
+   },
+   {
+    "t": "Senior Housing Occupancy Nears Record High as Primary Markets Surpass 90%",
+    "u": "https://www.nic.org/blog/senior-housing-occupancy-nears-record-high-as-primary-markets-surpass-90/",
+    "d": "2026-10-01"
+   },
+   {
+    "t": "Seniors Housing Outlook 2026: Demand Rises as Supply and Affordability Tighten",
+    "u": "https://www.marcusmillichap.com/research/special-report/2026/10/seniors-housing-outlook-2026-demand-rises-as-supply-and-affordability-tighten",
+    "d": "2026-10-01"
+   },
+   {
+    "t": "Not a Full Wave: Inside Green Street's Senior Living Development Forecast",
+    "u": "https://seniorhousingnews.com/2026/10/26/not-a-full-wave-inside-green-streets-senior-living-development-forecast/",
+    "d": "2026-10-26"
+   },
+   {
+    "t": "Brookdale Senior Living 3Q26 Earnings Release",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001332349/000133234926000070/a3q26earningsrelease.htm",
+    "d": "2026-11-01"
+   },
+   {
+    "t": "Welltower Stock Slumps Despite $21B Buying Spree, Soaring Income",
+    "u": "https://www.bisnow.com/news/national/senior-housing/welltower-stock-slumps-despite-ballooning-senior-housing-profits",
+    "d": "2026-10-27"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-10-27",
+    "t": "실적은 좋았지만 순이익과 매출이 예상보다 낮아 주가가 떨어졌어요",
+    "hit": "웰타워 주가 약 -5.8%, 약 240달러에서 227달러 아래로",
+    "who": [
+     {
+      "n": "Bisnow",
+      "d": "2026-10-27",
+      "u": "https://www.bisnow.com/news/national/senior-housing/welltower-stock-slumps-despite-ballooning-senior-housing-profits"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-10-26",
+    "t": "웰타워 기존 시설 이익률 31.7%로 1년 새 3.1%p 올랐어요. 방이 차면 이익이 매출보다 빨리 늘어요",
+    "s": "웰타워 3분기 실적 발표 통화(벤징가",
+    "u": "https://www.benzinga.com/news/26/10/62622115/welltower-q3-2026-earnings-call-transcript"
+   },
+   {
+    "b": "",
+    "d": "2026-10-21",
+    "t": "214개 시장에서 짓기로 계획만 된 시니어 주거가 8만 8,283채예요. 계획은 늘지만 실제 착공은 아직 적어요",
+    "s": "WRE News(NIC 자료)",
+    "u": "https://wrenews.com/senior-housing-planning-pipeline-88283-units-nic-october-2026/"
+   },
+   {
+    "b": "",
+    "d": "2026-11-23",
+    "t": "2026년 하반기는 거래는 활발하지만 입주율 상승은 고르지 않고 개발은 느리다는 정리 글이에요",
+    "s": "Senior Housing News",
+    "u": "https://seniorhousingnews.com/2026/11/23/senior-living-deals-uneven-occupancy-gains-and-slow-development-shape-second-half-of-2026/"
    }
   ],
   "applied": false
