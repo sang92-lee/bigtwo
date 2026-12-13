@@ -153,6 +153,11 @@ export default {
 //   손절선: 닿음 = 그날 정규장 저가 ≤ 손절선 (내 주식 탭 '팔기'와 같은 잣대. 책은 정규장 값이라 장전·장후 값은 안 봄)
 //     근접 = 지금 값이 손절선 3% 안. 같은 손절선으로는 처음 닿을 때 한 번(손절선 아래에 계속 있어도 다시 안 울림),
 //     3% 위로 올라갔다 다시 닿으면 또. 근접은 5% 위로 올라갔다 다시 오면 또. 상태(st: 종목|손절선 → 0 조용·1 근접 알림·2 닿음 알림)는 앱이 들고 다님, 서버는 저장 안 함
+//     알리는 때 (2026-12-13 해기 "토 일요일 아침은 … 이런 알람 안 해도 되잖아" "주말 알람 디테일도 잘 해봐"): 그 종목의 장이 열린 날, 장 시작부터 마감 1시간 뒤까지,
+//       그날 값이 왔을 때만(talkNow + 값의 날짜 = 거래소 오늘). 밤·주말·휴장일에는 앱을 열거나 손절선이 바뀌어 다시 물어도 알리지 않고 상태도 그대로 둠
+//       → 다음 장이 열리면 그날 값으로 다시 봄. 전에는 토·일 아침에 앱을 열면 금요일 값으로 '손절 근접·팔기'가 다시 울릴 수 있었음
+//     새 손절선(상태가 없는 종목|손절선)은 처음 본 날의 그때 저가를 같이 적어 둠(상태 '단계|날짜|저가'): 손절선을 올리기 전에 찍힌 저가로 '팔기'가 울리던 것을 막음.
+//       그날은 그보다 낮은 저가가 새로 나오거나 지금 값이 손절선 아래일 때만 닿음. 날이 바뀌면 표식을 뗌
 //   살 값: 정규장 시작 20분 뒤부터 마감 10분 뒤까지만 봄. 근접 = 살 값 아래 2% 안, 넘음 = 살 값 위 5% 안(5%를 넘으면 책은 쫓지 않아 안 알림).
 //     넘었을 때 거래량이 이 속도로 마감하면 평소(50일 평균)의 1.4배 이상이면 '사는 자리', 아니면 '살 값 넘음'(거래량 약함).
 //     같은 살 값으로는 단계마다 한 번. 살 값 아래 2% 밖으로 내려가면 넘음을, 5% 밖으로 내려가면 근접을 다시 알림. 상태(st: 종목|B|살 값 → '근접 알림|넘음 단계')
@@ -165,18 +170,22 @@ async function stopsCheck(d, env, ctx, now = Date.now()) {
   const fmOf = kr => v => kr ? Math.round(v).toLocaleString('en-US') + '원' : '$' + (+v).toFixed(2);
   const tn = x => !x.name || x.name === x.s ? x.s : isKr(x.s) ? x.name : `${x.name}(${x.s})`;   // 제목의 종목: 이름(티커)
   await Promise.all(list.map(async x => {
-    const kr = isKr(x.s), k = x.s + '|' + x.stop, old = Math.max(0, Math.min(2, +st0[k] || 0));
+    const kr = isKr(x.s), k = x.s + '|' + x.stop, raw = st0[k], o = String(raw == null ? '' : raw).split('|'), old = Math.max(0, Math.min(2, +o[0] || 0));
     const q = await ask(x.s);
-    if (!q) { st[k] = old; items.push({s: x.s, stop: x.stop, err: 1}); return; }
+    if (!q) { if (raw != null) st[k] = raw; items.push({s: x.s, stop: x.stop, err: 1}); return; }
     const fm = fmOf(kr);
-    const when = q.day === mkt(kr, now).date ? '' : q.day.slice(5).replace('-', '/') + ' ';
-    const hit = q.low <= x.stop || q.px <= x.stop, near = !hit && q.px <= x.stop * 1.03;
+    // 조용한 때(밤·주말·휴장일): 알리지 않고 상태도 그대로 둠 → 다음 장이 열리면 그날 값으로 다시 봄
+    if (!talkNow(kr, now) || q.day !== mkt(kr, now).date) { if (raw != null) st[k] = raw; items.push({s: x.s, stop: x.stop, px: q.px, low: q.low, day: q.day, lv: old}); return; }
+    // 이 손절선을 처음 본 날(bd)의 그때 저가(bl): 손절선을 정하기 전에 찍힌 저가는 닿은 게 아님
+    let bd = o[1] || '', bl = +o[2] || 0; if (raw == null) { bd = q.day; bl = q.low; }
+    const early = bd === q.day && q.low >= bl;
+    const hit = (q.low <= x.stop && !early) || q.px <= x.stop, near = !hit && q.px <= x.stop * 1.03;
     let lv = old;
-    if (hit) { if (lv < 2) notes.push({id: x.s, lv: 2, title: `내 주식 팔기 · ${tn(x)}`, body: `지금 ${fm(q.px)} · 손절선 ${fm(x.stop)} 닿음\n${when}장중 저가 ${fm(q.low)}. 미너비니 규칙: 전량 팔아요.`}); lv = 2; }
+    if (hit) { if (lv < 2) notes.push({id: x.s, lv: 2, title: `내 주식 팔기 · ${tn(x)}`, body: `지금 ${fm(q.px)} · 손절선 ${fm(x.stop)} 닿음\n장중 저가 ${fm(q.low)}. 미너비니 규칙: 전량 팔아요.`}); lv = 2; }
     else if (near) { if (lv === 0) { notes.push({id: x.s, lv: 1, title: `내 주식 손절 근접 · ${tn(x)}`, body: `지금 ${fm(q.px)} · 손절선 ${fm(x.stop)}까지 ${((q.px / x.stop - 1) * 100).toFixed(1)}%\n스톱 주문이 걸려 있는지 확인해요.`}); lv = 1; } }
     else if (q.px > x.stop * 1.05) lv = 0;
     else if (lv === 2) lv = 1;   // 3~5% 위로 올라옴: 다시 닿으면 또 알림, 근접은 이미 알린 셈
-    st[k] = lv;
+    st[k] = bd === q.day ? lv + '|' + bd + '|' + bl : lv;
     items.push({s: x.s, stop: x.stop, px: q.px, low: q.low, day: q.day, lv});
   }));
   await Promise.all(buys.map(async x => {
@@ -229,6 +238,8 @@ function etOff(ms) { try { ETF = ETF || new Intl.DateTimeFormat('en-US', {timeZo
 function mkt(kr, ms) { const off = kr ? 9 : etOff(ms), t = new Date(ms + off * 3600e3); return {dow: t.getUTCDay(), min: t.getUTCHours() * 60 + t.getUTCMinutes(), date: t.toISOString().slice(0, 10)}; }
 // 정규장 + 마감 뒤 10분(마지막 값까지): 한국 09:00~15:40, 미국 09:30~16:10 (현지, 월~금)
 function inSess(kr, ms) { const m = mkt(kr, ms); return m.dow >= 1 && m.dow <= 5 && (kr ? m.min >= 540 && m.min < 940 : m.min >= 570 && m.min < 970); }
+// 손절선 알림을 보내는 때: 정규장 시작부터 마감 1시간 뒤까지 (한국 09:00~16:30, 미국 09:30~17:00 현지, 월~금). 마감 직후 확인이 한 번 빠져도 다시 물을 틈
+function talkNow(kr, ms) { const m = mkt(kr, ms); return m.dow >= 1 && m.dow <= 5 && (kr ? m.min >= 540 && m.min < 990 : m.min >= 570 && m.min < 1020); }
 function nextOpen(kr, ms) {
   const o = kr ? 540 : 570, d0 = Date.parse(mkt(kr, ms).date + 'T00:00:00Z');
   for (let k = 0; k < 9; k++) { const day = d0 + k * 864e5, w = new Date(day).getUTCDay(); if (w < 1 || w > 5) continue;
