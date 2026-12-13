@@ -1,53 +1,6 @@
 {
- "t": "2026-12-13T07:48:26+09:00",
+ "t": "2026-12-13T12:28:39+09:00",
  "ok": true,
- "how": "Claude Code·Max 구독",
- "msg": "Medical Specialities 공부: 근거 부족 · 반대 의견 1 · 공부한 내용 2",
- "id": "g-medical-specialities",
- "verdict": "partial",
- "sum": "검사·진료 건수가 늘어 실적 전망이 오르고, 기술주에서 헬스케어로 돈이 옮긴 게 함께 보여요. 다만 이건 지도에 이미 있는 '헬스케어' 물길의 검사·진료 갈래예요. 그래서 새 물길로 올리지 않아요.",
- "add": {
-  "id": "g-medical-specialities",
-  "d": "2026-12-13",
-  "verdict": "partial",
-  "sum": "검사·진료 건수가 늘어 실적 전망이 오르고, 기술주에서 헬스케어로 돈이 옮긴 게 함께 보여요. 다만 이건 지도에 이미 있는 '헬스케어' 물길의 검사·진료 갈래예요. 그래서 새 물길로 올리지 않아요.",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-09-21",
-    "t": "메디케어가 2027년부터 검사 775개 값 15% 삭감 잠정안 발표",
-    "hit": "퀘스트는 매출의 약 1%(1억2천만 달러) 영향 추정, 발표 때 퀘스트 -4.2%·랩코프 -3%",
-    "who": [
-     {
-      "n": "The Company Chronicl",
-      "d": "2026-09-21",
-      "t": "메디케어가 2027년부터 검사 775개 값 15% 삭감 잠정안 발표",
-      "u": "https://thecompanychronicle.com/story/cms-medicare-lab-fee-cuts-2027-quest-labcorp-stocks-fall-labcorp-reaffirms"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-10-28",
-    "t": "랩코프 3분기 매출 38.1억 달러(+6.9%), 제약사 대상 검사 부문은 인수 뺀 성장 +9.6%, 1년 전망 올림",
-    "s": "Labcorp 발표(Finviz)",
-    "u": "https://finviz.com/news/409788/labcorp-reports-strong-2026-third-quarter-results-raises-full-year-2026-guidance"
-   },
-   {
-    "b": "",
-    "d": "2026-11-05",
-    "t": "콘센트라 1년 전망 매출 23.6~23.8억 달러로 올림, 다만 진료 한 건당 매출 증가는 2분기 4.6%에서 3.3%로 느려짐",
-    "s": "Concentra 8-K(SEC)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0002014596/000201459626000070/cghpearningsrelease-9302026.htm"
-   }
-  ]
- },
- "use": [
-  7.0,
-  30.0,
-  8.0,
-  30.0
- ]
+ "how": "skip",
+ "msg": "오늘 몫을 다 써서 쉼: 오늘 한 주 한도의 15.0% 씀 (하루 몫 14%) · 5시간 0% · 한 주 37.0%"
 }
