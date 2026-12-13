@@ -1,5 +1,5 @@
 {
- "t": "2026-12-13T18:41:47+09:00",
+ "t": "2026-12-14T00:27:28+09:00",
  "n": 400,
  "new": 5,
  "fails": 0,
@@ -117,77 +117,6 @@
   "CIEN": "Ciena"
  },
  "items": [
-  {
-   "d": "2026-12-07 14:24",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스 34만3500원 보합…북미·유럽 핵심부품 수주 - 잡포스트",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9zVWFkdDcxbjJJbEVNZVcyOU5NLXpVdmdhYlloOFRLb3ktazV5TUpUTW5pY0RIWDAweUZBMUhvaU5meE13TFdYSGlDQXNOTmlBS0xfc0gySFVpcnpjWVl6eWw5MjlRYW95Y3JNb2hn0gFyQVVfeXFMT0pkSVdYOW1rbjdKa1ZPaGN3ajR2R0JOam1LOTlLRlphSVBCUFJBd1dQT2VndFR5eDRjaWFCQ19RTF9xYlREMU9GQVpCVVRYcnBibmZDa3JOckl2clVPLXQ5V2JZM3JzVnZBYUNnM3Q1RGN3?oc=5",
-   "src": "잡포스트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 14:25",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, 칠레 호위함·잠수함 수주 추진…현지 건조·기술이전 제안 - 시사포커스",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5QRGlmYTNKazA4Um83WXc0cmVGNHVoTUJvVkFQbXZYWEhmdXRYNHQ5TXBZZmExcU1WSmVReTF1ajY4WnpxaUZEc1Q3SWIzbFZya3V4WEVLWTdRWXFkeTBxNDMyU0FLUmlfWk9WQUhMOA?oc=5",
-   "src": "시사포커스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 14:26",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG씨엔에스 수주 2349억원, 매출 대비 3.83% - 데일리인베스트",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE95bmtXYjdTOFhjR3BTX2xCMUktamdIMzBrcWFhWm80Ri0tWEwwR2k3SHJEQmFjekZvU01WOXJKRVotRDZsX2ZjR0JDc0VVUlB5cTdNcTl1WEcxWnBvX2JoNTI2aHpKM25pemJmdNIBb0FVX3lxTE9wQmdVWmJZRmtRYkxyT20zTmxJOUZxR3pnVW56c1NoYUFWaGVKYnZJa2d4V29lejNTcTBWbnVQNnVLdjhtZVJ0azZiNlY2ZFhoLXRKVnNyR1RWMW9ZNjhwVmRjSkIzV09rNEhmU2dwcw?oc=5",
-   "src": "데일리인베스트",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-07 14:46",
-   "s": "253450.KQ",
-   "nm": "스튜디오드래곤",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "스튜디오드래곤, Netflix 오리지널 하렘의 남자들 제작 공급 계약 체결 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFAyUktyZWhfZzJ5TklLUkN6ZE9FWkhKSUVuVjYybjlMMEdWY0NFcldOclhBSXlyYWhaeFlWZ2xlTlhNMzBvOU0zRzlQTXlUVy1Gck80MUpoTmNDM29kal9JYkc0cXVuTjR4OUlwNXQyempXQQ?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 38
-  },
-  {
-   "d": "2026-12-07 14:55",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "“LS전선 수주 7.9조 쌓이는데…모회사 LS, 원가율 89.7%·현금 유출 ‘이중고’” - 뉴스퀘스트",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1DVTBnOWkxel9Qd0VIeXVxR2hDR0ZxcnhESllOSzh5eFpwaktWMF92cG5rajdqeUU4X2NISEpVTjZRN1oxTzVtc3NDOXNBVWdGZHh5cmFZQVVmUkZJLUV1Zml6TmJMY1hzSmtpY3R1UQ?oc=5",
-   "src": "뉴스퀘스트",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-07 15:04",
    "s": "042660.KS",
@@ -1328,7 +1257,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 47
+   "more": 48
   },
   {
    "d": "2026-12-08 16:08",
@@ -1686,7 +1615,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 39
+   "more": 40
   },
   {
    "d": "2026-12-09 03:40",
@@ -1915,7 +1844,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-09 08:52",
@@ -2644,7 +2573,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-09 20:25",
@@ -2845,7 +2774,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-10 00:51",
@@ -2916,7 +2845,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 54
+   "more": 55
   },
   {
    "d": "2026-12-10 01:20",
@@ -2945,7 +2874,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 41
+   "more": 45
   },
   {
    "d": "2026-12-10 02:06",
@@ -3694,7 +3623,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-10 16:39",
@@ -4146,7 +4075,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 05:00",
@@ -4203,7 +4132,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 06:39",
@@ -4415,7 +4344,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-11 08:53",
@@ -4430,7 +4359,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 23
   },
   {
    "d": "2026-12-11 08:54",
@@ -4445,7 +4374,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-11 09:00",
@@ -4516,7 +4445,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-11 09:54",
@@ -4587,7 +4516,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-11 10:40",
@@ -4658,7 +4587,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-11 11:06",
@@ -4673,7 +4602,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-11 11:17",
@@ -4814,7 +4743,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 35
   },
   {
    "d": "2026-12-11 14:03",
@@ -4829,7 +4758,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 41
   },
   {
    "d": "2026-12-11 14:11",
@@ -4914,7 +4843,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 49
+   "more": 50
   },
   {
    "d": "2026-12-11 15:38",
@@ -4929,7 +4858,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-11 15:41",
@@ -5029,7 +4958,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-11 18:00",
@@ -5115,7 +5044,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-11 21:55",
@@ -5690,7 +5619,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-13 05:55",
@@ -5791,6 +5720,20 @@
    "big": true
   },
   {
+   "d": "2026-12-13 15:26",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대중공업, 美 중국 건조 유조선 신규 편입 제한…수주 경쟁 청신호 - 토요경제",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE10bzhRTGw4bmxiRFZkOE40YS1xdTVoZzkzU2dXWlYyUE9naXY5azJXZmxReER0XzlUSWstZUMxRGxfNWJQVjl0Z2otQXcydkpycWo4b2lKQVdOZmF1N09JLdIBb0FVX3lxTE9YUVUyaHh3UGpuVVZPVU41SVZpRFNHLUVnQlAtMjRUQVppM1VqU19pU3RWNWNpalFWUEdXYkVabVUzckVVSGJwSG5Gb3FqV3lQeWs2OTY3YkFCRzB6ckFPcXpBQlZuV3FWWk1ncDZ2NA?oc=5",
+   "src": "토요경제",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-13 16:32",
    "s": "267250.KS",
    "nm": "HD현대",
@@ -5802,6 +5745,62 @@
    "src": "울산최초, 최고의 조간신문",
    "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-13 21:08",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Here's What a $12,000 Investment in Tesla Could Be Worth Now That SpaceX Is No Longer Acquiring the Company",
+   "u": "https://www.fool.com/investing/2026/12/13/here-s-what-a-usd12-000-investment-in-tesla-could-be-worth-now-that-spacex-is-no-longer-acquiring-the-company/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-13 21:52",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "Sandisk Is “Building Some Inventory” for Data Center SSDs, Says Its CFO. Is That a Warning or a Head Start?",
+   "u": "https://www.tikr.com/blog/sandisk-is-building-some-inventory-for-data-center-ssds-says-its-cfo-is-that-a-warning-or-a-head-start?ref=yahoofinance&tlnk=yf-261213-5qmx6238&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-13 22:35",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Broadcom’s Mystery AI Chip Customer: “Perhaps the Fifth Is xAI,” per Susquehanna. That’s a Warning for Nvidia",
+   "u": "https://www.tikr.com/blog/broadcoms-mystery-ai-chip-customer-perhaps-the-fifth-is-xai-per-susquehanna-thats-a-warning-for-nvidia?ref=yahoofinance&tlnk=yf-261213-jp738c27&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-13 22:35",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Broadcom’s Mystery AI Chip Customer: “Perhaps the Fifth Is xAI,” per Susquehanna. That’s a Warning for Nvidia",
+   "u": "https://www.tikr.com/blog/broadcoms-mystery-ai-chip-customer-perhaps-the-fifth-is-xai-per-susquehanna-thats-a-warning-for-nvidia?ref=yahoofinance&tlnk=yf-261213-jp738c27&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
