@@ -2426,7 +2426,7 @@ function clJudge(J){const cf={'높음':0,'중간':1,'낮음':2},yes=Object.entri
     no.length?el('div',{class:'dsec'},[el('b',{text:'안 산다'}),...no.map(([s,y])=>el('p',{class:'t15',text:`· ${y.nm||nmBig(s)}${y.t?' · '+md(y.t.slice(0,10)):''}: ${y.why}`}))]):null])]);
   return jd}
 const GSK='tt-guess',loadGuess=()=>{try{return JSON.parse(localStorage.getItem(GSK)||'{}')}catch(e){return{}}},saveGuess=g=>{try{localStorage.setItem(GSK,JSON.stringify(g))}catch(e){}syncPush();pushDone()};
-// 저녁 9시 공부 알림(안드로이드 앱): 오늘 먼저 맞히기·일지·수련을 했는지 앱에 넘겨준다
+// 평일 저녁 9시 공부 알림(안드로이드 앱, 토·일은 안 울림): 오늘 먼저 맞히기·일지·수련을 했는지 앱에 넘겨준다
 function pushDone(){try{const N=window.TrendNative;if(!N||!N.setDone)return;const T=today(),H=loadMine().filter(h=>+h.qty>0),g=loadGuess()[T]||{};let sk=false;try{sk=!!localStorage.getItem('tt-gskip-'+T)}catch(e){}
   N.setDone(JSON.stringify({d:T,guess:(!H.length||sk||H.every(h=>g[h.s]))?1:0,jnl:loadJ()[T]?1:0,train:P&&P.days&&P.days[T]?1:0}))}catch(e){}}
 // 매일 일지: 날마다 미너비니가 한 것 / 내가 한 것 / 한 줄 메모 / 두 계좌 수익률. 위에 두 줄 그래프
