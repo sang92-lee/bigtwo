@@ -2918,7 +2918,7 @@ function findRow(y,have){const s=y.s,kr=/\.K[SQ]$/.test(s),code=s.replace(/\.K[S
   w.append(b);return w}
 // 오늘: 앱을 열면 가장 먼저 보는 화면. 시장 날씨 → 겨루기 카드(이름·접기 없이 늘 펴져 있음) → 다른 탭으로 가는 줄
 //   12/13 해기 "오늘 순서 이건 없애줘 · 내가 이거대로 하진 않거든": 오늘 순서(체크 목록)를 뺌.
-//   12/13 해기 "오늘의 내 종목도 내 주식 중복이지 없애도 되겠다": 내 종목 줄은 내 주식 탭 한 곳에만. 여기는 할 일이 있는 날에만 '내 주식 할 일 N개' 가는 줄 하나
+//   12/13 해기 "오늘의 내 종목도 내 주식 중복이지 없애도 되겠다": 내 종목 줄은 내 주식 탭 한 곳에만. 할 일 개수 줄도 "빼자"로 뺌 — 오늘에는 내 종목 얘기를 두지 않음
 //   12/13 해기 "겨루기라는 이름도 없애 버려 · 고정해 둬야 · 오늘 페이지의 의미 있는 부분이지": 겨루기 카드는 제목 줄 없이 늘 보임(engBox)
 async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stale=()=>tab!=='today'||todayTab.rt!==RT;
   tab='today';setTabs();header();const V=$('view');V.replaceChildren();
@@ -2930,20 +2930,14 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
   if(stale())return;
   if(M){const v=MKV0=mktVerdict(M);mb.fill(v,1)}else mb.remove();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
-  const NAV=[];
   if(D){const nb=D.brk.length,nn=(D.near||[]).length;
     // 추천 종목·1단계 목록은 물길 탭 '신호 전 후보' 한 곳에만 (12/13 해기 "중복인 것도 많아 보이고" → "한 곳에만"). 여기는 몇 개인지와 가는 줄만
     const nf=((D.focus&&D.focus.length?D.focus:D.near)||[]).length,n1=(D.st1||[]).length;
-    NAV.push(nf+n1?navRow(`추천 후보 ${nf}개 · 1단계 ${n1}개`,'물길 탭에서 보기',()=>{flowTab.want='신호 전 후보';flowTab()}):null,navRow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개`,'관심 탭에서 전부 보기',()=>watch($('view'))))}
+    buy.append(navList([nf+n1?navRow(`추천 후보 ${nf}개 · 1단계 ${n1}개`,'물길 탭에서 보기',()=>{flowTab.want='신호 전 후보';flowTab()}):null,navRow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개`,'관심 탭에서 전부 보기',()=>watch($('view')))]))}
   const H=loadMine(),R=[];
   await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);
     R.push({s:h.s,a:r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),t:r.out[0][0],why:r.out[0][2].split(/[.\n]/)[0],g:q.price/h.cost-1,gn:pxNow(q)/h.cost-1,h,q,r})}catch(e){}}));
   if(stale())return;
-  // 내 주식 할 일: 종목 줄 대신 몇 개인지와 가는 줄만. 먼저 맞히기를 하는 동안엔 답이 보이니 가려 둠(.gz)
-  {const act=R.filter(x=>+x.h.qty>0&&x.a!=='보유'),OV=loadOv().filter(o=>o.inv),own=R.filter(x=>+x.h.qty>0&&OV.some(o=>o.s===x.s&&x.q.price<=o.inv)).length,K={};
-   act.forEach(x=>{const k=({'손절선 올렸어요':'손절 올림','일부 이익 실현':'일부 팔기','비중 줄이기':'줄이기'})[x.a]||x.a;K[k]=(K[k]||0)+1});
-   if(act.length||own){const r=navRow(act.length?`내 주식 할 일 ${act.length}개`:'내가 정한 조건이 왔어요',[...Object.entries(K).map(([k,n])=>`${k} ${n}`),act.length&&own?`내가 정한 조건 ${own}`:null].filter(Boolean).join(' · ')||'내 주식 탭에서 보기',()=>mine($('view')));r.classList.add('gz');NAV.unshift(r)}}
-  if(NAV.some(Boolean))buy.append(navList(NAV));
   let engP=null,engEl=null;
   // 장중 실시간 (12/08 해기 "실시간으로 보여주면 좋잖아 장중에"): 겨루기 카드만 새 가격으로 다시 그려 바꿔 끼움(liveTick이 1분마다 부름). 펼친 칸 안에서 무언가 열어 보는 중이면 건너뜀
   todayTab.live=async()=>{if(stale()||!engEl||!engEl.isConnected||todayTab.busy)return;const open=()=>engEl.querySelector('.engp details[open],.engp .ehr[aria-expanded="true"]');if(open())return;
@@ -2952,7 +2946,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
       if(c&&!stale()&&engEl.isConnected&&!open()){c.classList.add('gz');c.hidden=engEl.hidden;engEl.replaceWith(c);engEl=c}}catch(e){}todayTab.busy=0};
   if(D&&MKV0){const ph=holdH(engBox(null,[el('div',{class:'card sub',cx:'loading',text:'조회 중… 종목 가격을 불러와 계산하고 있어요'})]),'eng'+(engCard.sel||''));ph.classList.add('gz');if(!ph.classList.contains('hold'))ph.classList.add('hold0','eng');ph.hidden=!!todayTab.blind;buy.before(ph);engP=engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c);keepH(c,'eng'+(engCard.sel||''));engEl=c}else ph.remove()}).catch(e=>{console.error(e);if(ph.isConnected)ph.replaceWith(engBox(null,[el('div',{class:'card sub',text:'두 계좌를 불러오지 못했어요 ('+String(e&&e.message||e).slice(0,80)+'). 새로고침해 보고, 그래도 안 되면 이 화면을 보내 주세요.'})]))})}
 
-  // 먼저 맞히기: 미너비니 답(겨루기 카드·내 주식 할 일 줄)을 보기 전에 종목마다 내 답부터 고른다. 맞힌 비율이 쌓임
+  // 먼저 맞히기: 미너비니 답(겨루기 카드)을 보기 전에 종목마다 내 답부터 고른다. 맞힌 비율이 쌓임
   {const T=today(),GA=loadGuess(),day=GA[T]||(GA[T]={}),cat=a=>a==='팔기'?'전량 팔기':/절반 팔기|비중 줄이기|일부 이익/.test(a)?'일부 팔기':a.startsWith('손절선 올')?'손절 올림':'보유',OPT=['보유','손절 올림','일부 팔기','전량 팔기'];
    const Q=R.filter(x=>+x.h.qty>0),left=()=>Q.filter(x=>!day[x.s]);todayTab.blind=false;
    if(Q.length&&left().length){todayTab.blind=true;const setH=h=>V.querySelectorAll('.gz').forEach(e=>{e.hidden=h});setH(true);
