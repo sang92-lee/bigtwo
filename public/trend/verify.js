@@ -186,6 +186,127 @@ window.TTV = (() => {
     return res;
   }
 
+  // ⑨ 마감 (2026-12-13 해기 "그냥 내가 하라고 해서 하는 게 아닌 변태 디자인 마감이 필요해 · 애플 디자이너라면 검증 기능 넣어"):
+  //   눈으로는 지나치기 쉬운 어긋남을 화면마다 숫자로 잼. 시킨 곳만 고치는 게 아니라 검사가 먼저 찾아냄
+  //   굵기(400·600·700만) · 카드 가장자리 · 카드 사이 간격 · 카드 안쪽 옆 여백 · 거의 맞다 만 글줄(1~3px) · 나란한 숫자의 소수 자리 · 그래프 오른쪽 끝 · 모서리 둥글기 · 글자 대비
+  const CARD = '.card,.mm,.hcard,.dlist,.rows';
+  const rgb = s => { const m = /rgba?\(([^)]+)\)/.exec(s || ''); if (!m) return null; const a = m[1].split(/[,\s/]+/).filter(Boolean).map(Number); return { r: a[0], g: a[1], b: a[2], a: a.length > 3 ? a[3] : 1 }; };
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+  const mode = a => { const m = new Map(); a.forEach(v => m.set(v, (m.get(v) || 0) + 1)); let b = null, n = 0; m.forEach((c, v) => { if (c > n) { n = c; b = v; } }); return b; };
+  const half = v => Math.round(v * 2) / 2;
+  function textLeft(e) { for (const n of e.childNodes) { if (n.nodeType === 3 && n.nodeValue.trim()) { const r = document.createRange(); r.selectNodeContents(n); const q = [...r.getClientRects()].find(x => x.width > 0); if (q) return q; } } return null; }
+  // 위아래로 쌓인 칸인가(옆으로 나란히 놓인 칸은 왼쪽·오른쪽 여백이 달라도 됨)
+  const stacked = e => { const p = e.parentElement; if (!p) return false; const s = getComputedStyle(p); return s.display === 'block' || (/flex/.test(s.display) && /^column/.test(s.flexDirection)) || (/grid/.test(s.display) && s.gridTemplateColumns.trim().split(/\s+/).length === 1 && !/column/.test(s.gridAutoFlow)); };
+  function finish(root) {
+    const out = [], V = root || view(), W = innerWidth, R = e => e.getBoundingClientRect(), seen = new Set();
+    const add = (rule, why, e, t) => { const k = rule + '|' + why + '|' + (e ? path(e) : ''); if (seen.has(k) || out.length >= 80) return; seen.add(k); out.push({ rule, why, at: e ? path(e) : '', text: txt(t != null ? t : e && e.textContent, 22) }); };
+    // 1) 굵기
+    for (const scope of [V, document.querySelector('header'), document.querySelector('nav')]) { if (!scope) continue; const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+      for (let t; (t = w.nextNode());) { if (!t.nodeValue.trim()) continue; const pe = t.parentElement; if (!vis(pe) || pe.closest('svg,.sr')) continue; const fw = +getComputedStyle(pe).fontWeight; if (![400, 600, 700].includes(fw)) add('굵기', '굵기 ' + fw, pe); } }
+    // 2) 카드 가장자리 · 3) 카드 사이 간격
+    const kids = [...V.children].filter(e => vis(e) && !/fixed|absolute|sticky/.test(getComputedStyle(e).position)), wide = kids.filter(e => R(e).width > W * 0.5);
+    if (wide.length > 1) { const L0 = mode(wide.map(e => half(R(e).left))), R0 = mode(wide.map(e => half(R(e).right)));
+      wide.forEach(e => { const r = R(e); if (Math.abs(r.left - L0) > 0.6 || Math.abs(r.right - R0) > 0.6) add('가장자리', '왼쪽 ' + half(r.left) + ' · 오른쪽 끝에서 ' + half(W - r.right) + ' (다른 칸은 ' + L0 + ' · ' + half(W - R0) + ')', e); });
+      if (Math.abs(L0 - (W - R0)) > 0.6) add('가장자리', '화면 왼쪽 여백 ' + L0 + ' · 오른쪽 여백 ' + half(W - R0), wide[0], '');
+      const gaps = []; for (let i = 1; i < kids.length; i++) gaps.push([half(R(kids[i]).top - R(kids[i - 1]).bottom), kids[i]]);
+      if (gaps.length > 1) { const G0 = mode(gaps.map(g => g[0])); gaps.forEach(([g, e]) => { if (Math.abs(g - G0) > 1) add('간격', '위 칸과 ' + g + ' (다른 칸은 ' + G0 + ')', e); }); } }
+    // 4) 카드 안쪽 옆 여백 · 5) 거의 맞다 만 글줄 · 8) 모서리
+    const cards = [...V.querySelectorAll(CARD)].filter(c => vis(c) && !(c.parentElement && c.parentElement.closest(CARD))), rad = [];
+    for (const c of cards) { const cr = R(c), cs = getComputedStyle(c); if (cr.width < W * 0.5) continue; rad.push([parseFloat(cs.borderTopLeftRadius) || 0, c]);
+      const xs = [], inner = cr.width - 2 * (parseFloat(cs.paddingLeft) || 0); let T = 1e9, B = 1e9, T2 = 1e9, B2 = 1e9, bad = null;
+      const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+      for (let t; (t = w.nextNode());) { if (!t.nodeValue.trim()) continue; const pe = t.parentElement; if (!vis(pe) || pe.closest('svg,.sr,details:not([open])>:not(summary)')) continue; const rg = document.createRange(); rg.selectNodeContents(t);
+        const tp = pe.closest('button,a[href],[role=button],summary'), rs = tp && tp !== c && c.contains(tp) ? [R(tp)] : rg.getClientRects();
+        for (const q of rs) { if (q.width <= 0 || q.top < cr.top - 1 || q.bottom > cr.bottom + 1) continue; T = Math.min(T, q.top - cr.top); B = Math.min(B, cr.bottom - q.bottom); }
+        for (const q of rg.getClientRects()) { if (q.width <= 0 || q.top < cr.top - 1 || q.bottom > cr.bottom + 1) continue; T2 = Math.min(T2, q.top - cr.top); B2 = Math.min(B2, cr.bottom - q.bottom); } }
+      for (const e of c.querySelectorAll('*')) { if (!vis(e) || e.closest('.sr') || (e.closest('svg') && e.tagName.toLowerCase() !== 'svg')) continue; const q = R(e), s = getComputedStyle(e), b = rgb(s.backgroundColor), box = e.tagName.toLowerCase() === 'svg' || /^(IMG|INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || (b && b.a > 0.04) || s.backgroundImage !== 'none';
+        if (box && q.top >= cr.top - 1 && q.bottom <= cr.bottom + 1 && !/absolute|fixed/.test(s.position)) { T = Math.min(T, q.top - cr.top); B = Math.min(B, cr.bottom - q.bottom); T2 = Math.min(T2, q.top - cr.top); B2 = Math.min(B2, cr.bottom - q.bottom); }
+        if (!bad && box && q.width >= inner * 0.7 && q.width < cr.width - 1 && !/absolute|fixed/.test(s.position) && !/^inline/.test(s.display) && e.parentElement === c && stacked(e)) { const l = q.left - cr.left, r = cr.right - q.right; if (Math.abs(l - r) > 1.5) bad = [l, r, e]; } }
+      if (bad) add('안쪽 여백', '왼쪽 ' + half(bad[0]) + ' · 오른쪽 ' + half(bad[1]), bad[2]);
+      if ((parseFloat(cs.paddingTop) || 0) > 0 && T < 40 && B < 40 && Math.min(Math.abs(T - B), Math.abs(T2 - B2), Math.abs(T - B2), Math.abs(T2 - B)) > 3) add('안쪽 여백', '위 ' + half(T) + ' · 아래 ' + half(B), c);
+      // 글줄: 카드에서 가장 흔한 왼쪽 끝(둘)에서 1~3px만 어긋난 글
+      for (const e of c.querySelectorAll('*')) { if (!vis(e) || e.closest('svg,.sr')) continue; if (/center|right|end/.test(getComputedStyle(e).textAlign) || !/[0-9A-Za-z가-힣]/.test(e.textContent)) continue; const q = textLeft(e), pv = e.previousSibling; if (pv && ((pv.nodeType === 3 && pv.nodeValue.trim()) || (pv.nodeType === 1 && vis(pv) && q && R(pv).bottom > q.top + 2 && R(pv).right <= q.left + 1))) continue; if (q && q.left - cr.left < cr.width * 0.45) xs.push([half(q.left - cr.left), e]); }
+      const cnt = new Map(); xs.forEach(([x]) => cnt.set(x, (cnt.get(x) || 0) + 1)); const top = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).filter(x => x[1] >= 3);
+      xs.forEach(([x, e]) => { for (const [x0, n0] of top) { const d = Math.abs(x - x0); if (d >= 1 && d <= 3 && (cnt.get(x) || 0) * 3 <= n0) add('글줄', '왼쪽 끝이 ' + x + ' (다른 글은 ' + x0 + ')', e); } }); }
+    if (rad.length > 1) { const r0 = mode(rad.map(x => x[0])); rad.forEach(([r, c]) => { if (Math.abs(r - r0) > 0.5 && r < R(c).height / 2 - 1) add('모서리', '둥글기 ' + r + ' (다른 카드는 ' + r0 + ')', c, ''); }); }
+    // 6) 나란한 숫자의 소수 자리: 형제 칸 셋 이상이 저마다 % 숫자 하나씩일 때 자릿수가 같아야 함
+    for (const p of V.querySelectorAll('*')) { if (p.children.length < 3 || !vis(p) || p.closest('svg')) continue; const ds = [], ks = [...p.children].filter(vis);
+      for (const k of ks) { const m = (k.textContent || '').match(/\d+(?:\.\d+)?%/g); if (!m || m.length !== 1) { ds.length = 0; break; } ds.push((m[0].split('.')[1] || '%').length - 1); }
+      if (ds.length >= 3 && new Set(ds).size > 1) add('소수 자리', '나란한 숫자의 소수 자리가 다름', p); }
+    // 7) 그래프 오른쪽 끝: 그린 것이 그림 칸 오른쪽 끝에 닿아야 옆 칸·단추와 끝이 맞음
+    for (const sv of V.querySelectorAll('svg[viewBox]')) { if (!vis(sv)) continue; const r = R(sv); if (r.width < 200) continue; const vb = sv.viewBox.baseVal; let bb; try { bb = sv.getBBox(); } catch (e) { continue; }
+      const gap = (vb.x + vb.width - (bb.x + bb.width)) * r.width / vb.width; if (gap > 3) add('그래프 끝', '오른쪽 끝이 ' + half(gap) + 'px 안쪽', sv, sv.getAttribute('aria-label') || ''); }
+    // 9) 대비: 글자색과 바탕색(단색일 때만). 큰 글(24px↑, 굵으면 18.7px↑)은 3, 나머지는 4.5
+    { const w = document.createTreeWalker(V, NodeFilter.SHOW_TEXT), pairs = new Set();
+      for (let t; (t = w.nextNode());) { if (!t.nodeValue.trim()) continue; const pe = t.parentElement; if (!vis(pe) || pe.closest('svg,.sr')) continue; const cs = getComputedStyle(pe), fg = rgb(cs.color); if (!fg || fg.a < 0.99) continue;
+        let bg = null, skip = false; for (let x = pe; x; x = x.parentElement) { const s = getComputedStyle(x); if (s.backgroundImage !== 'none' || +s.opacity < 1) { skip = true; break; } const b = rgb(s.backgroundColor); if (b && b.a > 0.98) { bg = b; break; } if (b && b.a > 0.02) { skip = true; break; } }
+        if (skip || !bg) continue; const a = lum(fg), b = lum(bg), cr = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), px = parseFloat(cs.fontSize), big = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 600), need = big ? 3 : 4.5;
+        if (cr < need) { const k = cs.color + '|' + bg.r + ',' + bg.g + ',' + bg.b; if (pairs.has(k)) continue; pairs.add(k); add(cr < 3 ? '대비' : '대비 낮음', cr.toFixed(2) + ' (기준 ' + need + ') 글 ' + cs.color.replace(/\s/g, '') + ' · 바탕 rgb(' + bg.r + ',' + bg.g + ',' + bg.b + ')', pe); } } }
+    return out;
+  }
+
+  // ⑩ 쓰는 느낌 (2026-12-13 해기 "UX도"): 눌렀을 때의 느낌과 화면 흐름을 숫자로 잼
+  //   눌림 표시(:active)가 있는가 · 누를 수 있게 생겼는데 단추가 아닌 것 · 이름 없는 단추 · 누르는 자리끼리 겹침 · 맨 아래 글이 아래 탭에 가림 · 화면 길이(서너 장) · 단추의 파란 글자
+  const TAPS = 'button,a[href],[role=button],summary';
+  let ACT = null;
+  function actives() { if (ACT) return ACT; ACT = []; const walk = rules => { for (const r of rules) { if (r.cssRules && !r.selectorText) { walk(r.cssRules); continue; } if (!r.selectorText || !r.selectorText.includes(':active')) continue; r.selectorText.split(',').forEach(s => { const i = s.indexOf(':active'); if (i < 0) return; const head = s.slice(0, i).trim(), rest = s.slice(i + 7).match(/^(?::[\w-]+(?:\([^)]*\))?)*/)[0]; ACT.push((head || '*') + rest); }); } };
+    for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch (e) {} } return ACT; }
+  function ux(root) {
+    const out = [], V = root || view(), W = innerWidth, R = e => e.getBoundingClientRect(), seen = new Set();
+    const add = (rule, why, e, t) => { const k = rule + '|' + why + '|' + (e ? path(e) : ''); if (seen.has(k) || out.length >= 80) return; seen.add(k); out.push({ rule, why, at: e ? path(e) : '', text: txt(t != null ? t : e && (e.textContent || e.getAttribute('aria-label')), 22) }); };
+    const scopes = [V, document.querySelector('header'), document.querySelector('nav')].filter(Boolean), taps = [];
+    scopes.forEach(s => s.querySelectorAll(TAPS).forEach(e => { if (vis(e) && !e.closest('.sr') && !e.disabled) taps.push(e); }));
+    const A = actives();
+    for (const e of taps) {
+      // 1) 눌림 표시: 누르는 순간 바뀌는 모습(:active)이 스타일에 있어야 함. 고른 상태(aria-pressed·aria-current)인 것은 이미 눌린 모습이라 뺌
+      if (!/true|page/.test(e.getAttribute('aria-pressed') || e.getAttribute('aria-current') || '') && !A.some(s => { try { return e.matches(s); } catch (x) { return false; } })) add('눌림 표시', '눌러도 모습이 안 바뀜', e);
+      // 2) 이름 없는 단추
+      if (!(e.textContent || '').trim() && !e.getAttribute('aria-label') && !e.getAttribute('title')) add('이름 없음', '읽어 줄 이름이 없는 단추', e, '');
+      // 3) 단추 안의 단추
+      if (e.parentElement && e.parentElement.closest(TAPS)) add('겹침', '단추 안에 단추', e);
+      // 4) 단추의 파란 글자 (오름·내림 색 숫자는 뺌)
+      if (!(rgb(getComputedStyle(e).backgroundColor) || { a: 0 }).a) { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { if (!t.nodeValue.trim()) continue; const pe = t.parentElement; if (!vis(pe) || pe.closest('svg,.sr,.pos,.neg,.up,.dn')) continue; const c = rgb(getComputedStyle(pe).color); if (c && c.b > c.r + 70 && c.b > c.g + 25) { add('파란 글자', '단추 글자가 파랑', pe); break; } } }
+    }
+    // 5) 누르는 자리끼리 겹침 (서로 안팎이 아닌데 4px 넘게 겹침)
+    for (let i = 0; i < taps.length; i++) { const a = taps[i], ra = R(a); for (let j = i + 1; j < taps.length; j++) { const b = taps[j]; if (a.contains(b) || b.contains(a)) continue; const rb = R(b), ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+      if (ox > 4 && oy > 4 && getComputedStyle(a).position !== 'fixed' && getComputedStyle(b).position !== 'fixed' && !a.closest('nav') && !b.closest('nav')) add('겹침', '누르는 자리가 ' + Math.round(ox) + '×' + Math.round(oy) + ' 겹침: "' + txt(b.textContent, 10) + '"', a); } }
+    // 6) 누를 수 있게 생겼는데(손가락 모양) 단추가 아님
+    for (const e of V.querySelectorAll('*')) { if (!vis(e) || e.closest(TAPS + ',label,input,select,textarea,.sr')) continue; if (getComputedStyle(e).cursor !== 'pointer') continue; const p = e.parentElement; if (p && getComputedStyle(p).cursor === 'pointer') continue; if (e.getAttribute('tabindex') != null && e.getAttribute('role')) continue; add('단추 아님', '누르는 곳인데 단추가 아님(읽어 주기·글쇠로 못 누름)', e); }
+    // 7) 맨 아래 글이 아래 탭에 가리지 않게: 끝까지 내렸을 때 마지막 내용이 탭 위로 올라와야 함
+    { const nav = document.querySelector('nav'); if (nav && vis(nav) && getComputedStyle(nav).position === 'fixed') { const kids = [...V.children].filter(vis), last = kids[kids.length - 1]; if (last) { const lb = R(last).bottom + scrollY, room = document.documentElement.scrollHeight - innerHeight + R(nav).top; if (lb > room + 1) add('아래 가림', '끝까지 내려도 마지막 ' + Math.round(lb - room) + 'px가 아래 탭에 가림', last); } } }
+    // 8) 화면 길이: 탭 하나가 화면 네 장(폰 한 장 800)을 넘지 않게
+    { const pages = document.documentElement.scrollHeight / 800; if (pages > 4.05) add('화면 길이', '화면 ' + pages.toFixed(1) + '장 (기준 4장)', null, ''); }
+    return out;
+  }
+  // ⑪ 눌러 보기 · 느낌: 펼쳐지는 것을 하나씩 눌러 ① 바로 반응하나 ② 누른 곳 바로 아래에서 펼쳐지나 ③ 누른 줄이 제자리에 있나 ④ 펼친 곳이 화면 안에 보이나 ⑤ 다시 누르면 처음 그대로 접히나
+  async function taps(max) {
+    max = max || 6; const out = [], sleep = ms => new Promise(r => setTimeout(r, ms)), R = e => e.getBoundingClientRect(), V = view(), seen = new Set();
+    const add = (rule, why, name) => { const k = rule + '|' + name; if (seen.has(k)) return; seen.add(k); out.push({ rule, why, at: '', text: name }); };
+    const list = () => [...view().querySelectorAll('.rowwrap > .rowi[aria-expanded], .kv > button[aria-expanded], .ehr[aria-expanded]')].filter(vis); let n = 0;
+    const kinds = new Map();
+    for (let i = 0; i < list().length && n < max; i++) { let b = list()[i]; if (!b || b.getAttribute('aria-expanded') === 'true') continue; const kind = tag(b); if ((kinds.get(kind) || 0) >= 2) continue; kinds.set(kind, (kinds.get(kind) || 0) + 1); n++;
+      b.scrollIntoView({ block: 'center' }); await sleep(120);
+      const name = txt(b.textContent, 14), solo = !list().some(x => x !== b && x.getAttribute('aria-expanded') === 'true'), top0 = R(b).top, h0 = document.documentElement.scrollHeight, y0 = scrollY; let first = null; const hit = new Set(), t0 = performance.now();
+      const mo = new MutationObserver(ms => { if (first == null) first = performance.now() - t0; ms.forEach(m => { m.addedNodes.forEach(x => { if (x.nodeType === 1) hit.add(x); }); if (m.type === 'attributes' && m.target !== b && !b.contains(m.target)) hit.add(m.target); }); });
+      mo.observe(V, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'open', 'style'] });
+      b.click(); await sleep(420); mo.disconnect();
+      b = list().find(x => txt(x.textContent, 14) === name) || b;
+      if (first == null) { add('반응', '눌러도 아무것도 안 바뀜', name); continue; }
+      if (first > 100) add('반응', '누르고 ' + Math.round(first) + 'ms 뒤에야 바뀜 (기준 100ms)', name);
+      if (b.getAttribute('aria-expanded') !== 'true') { add('반응', '눌렀는데 펼침 상태(aria-expanded)가 안 바뀜', name); continue; }
+      const rb = R(b), near = [b.nextElementSibling, (b.closest('.kv') || b).nextElementSibling].filter(x => x && vis(x) && R(x).height > 16), news = near.length ? near : [...hit].filter(x => x.isConnected && vis(x) && R(x).height > 16 && !x.contains(b));
+      if (news.length) { const below = news.map(x => R(x)).filter(r => r.top >= rb.top - 1), topN = below.length ? Math.min(...below.map(r => r.top)) : null, host = b.closest('.kv') || b, hb = R(host).bottom;
+        if (topN == null) add('펼침 자리', '펼친 내용이 누른 곳 위쪽에서 열림', name);
+        else { if (topN - hb > 24) add('펼침 자리', '펼친 내용이 누른 곳에서 ' + Math.round(topN - hb) + 'px 떨어져 열림 (기준 24px)', name);
+          const nav = document.querySelector('nav'), floor = nav && vis(nav) ? R(nav).top : innerHeight; if (topN > floor - 48) add('펼침 자리', '펼친 내용이 화면 아래로 가려 안 보임', name); } }
+      if (Math.abs(rb.top - top0 - (y0 - scrollY)) > 2 && Math.abs(rb.top - top0) > 2) add('제자리', '누른 줄이 ' + Math.round(rb.top - top0) + 'px 움직임', name);
+      b.click(); await sleep(320); b = list().find(x => txt(x.textContent, 14) === name) || b;
+      if (b.getAttribute('aria-expanded') === 'true') add('접기', '다시 눌러도 안 접힘', name);
+      else if (solo && Math.abs(document.documentElement.scrollHeight - h0) > 2) add('접기', '접은 뒤 화면 길이가 ' + Math.round(document.documentElement.scrollHeight - h0) + 'px 달라짐', name); }
+    scrollTo(0, 0); await sleep(60);
+    return out;
+  }
+
   const screen = () => { const s = small(); return { wraps: wraps(), overflow: overflow(), smallText: s.fs, smallTap: s.tap, junk: junk() }; };
 
   // ── 한 화면을 기준대로 다 검사 ── o.refresh: 당겨서 새로 받기도 봄 · o.pre: 검사 전에 돌릴 동작(글로 된 코드) · o.slow: 느린 통신으로 연 화면
@@ -206,6 +327,10 @@ window.TTV = (() => {
     if (scr.junk.length) fails.push('깨진 글 ' + scr.junk.length + '곳: ' + ex(scr.junk, x => x.text));
     if (scr.smallText.length) fails.push('글씨가 ' + LIM.font + 'px보다 작음 ' + scr.smallText.length + '곳: ' + ex(scr.smallText, x => x.px + 'px "' + x.text + '" [' + x.at + ']'));
     if (scr.smallTap.length) fails.push('누르는 자리가 ' + LIM.tap + 'px보다 작음 ' + scr.smallTap.length + '곳: ' + ex(scr.smallTap, x => x.size + ' "' + x.text + '" [' + x.at + ']'));
+    // 마감 · 쓰는 느낌: 어긋나면 걸리는 것(굵기·가장자리·간격·소수 자리·그래프 끝·모서리·대비 3 아래·눌림 표시·이름 없는 단추·겹침·단추 아님·아래 가림·글줄)과 살펴볼 것(안쪽 여백·대비 3~4.5·화면 길이·파란 글자)
+    const FIN_SOFT = /^(안쪽 여백|대비 낮음|화면 길이|파란 글자)$/, finAll = finish().concat(ux()), finBy = {};
+    finAll.forEach(x => (finBy[x.rule] = finBy[x.rule] || []).push(x));
+    Object.keys(finBy).forEach(k => { const a = finBy[k], msg = '마감 · ' + k + ' ' + a.length + '곳: ' + ex(a, x => x.why + (x.at ? ' [' + x.at + ']' : '') + (x.text ? ' "' + x.text + '"' : '')); (FIN_SOFT.test(k) ? warns : fails).push(msg); });
     const lt = await late(2500);
     // 접힌 칸(▸ 자세히 보기 같은 것)을 다 펼친 상태에서도 줄바꿈·넘침·깨진 글·작은 글씨를 한 번 더 봄
     let opened = 0;
@@ -227,7 +352,9 @@ window.TTV = (() => {
       if (pr.junk.length) fails.push('눌러서 펼쳤을 때 깨진 글 ' + pr.junk.length + '곳: ' + pr.junk.slice(0, 3).join(' / '));
       if (pr.overflow.length) fails.push('눌러서 펼쳤을 때 넘치거나 잘림 ' + pr.overflow.length + '곳: ' + pr.overflow.slice(0, 2).join(' / '));
       if (pr.stuck.length) fails.push("눌러서 펼쳤는데 6초가 지나도 '불러오는 중' " + pr.stuck.length + '곳: ' + pr.stuck.slice(0, 3).join(', '));
-      if (pr.wraps.length) fails.push('눌러서 펼쳤을 때 줄바꿈 ' + pr.wraps.length + '곳: ' + pr.wraps.slice(0, 2).join(' / ')); }
+      if (pr.wraps.length) fails.push('눌러서 펼쳤을 때 줄바꿈 ' + pr.wraps.length + '곳: ' + pr.wraps.slice(0, 2).join(' / '));
+      const tp = await taps(6); await settle(300, 5000); S.long.splice(nl2); S.loaf.splice(nf2);
+      if (tp.length) fails.push('눌렀을 때 느낌 ' + tp.length + '곳: ' + ex(tp, x => x.rule + ' · ' + x.why + ' "' + x.text + '"')); }
     let rf = null;
     if (o.refresh) { rf = await refresh(3000);
       if (rf.err) fails.push('새로 받기: ' + rf.err);
@@ -244,10 +371,10 @@ window.TTV = (() => {
     else if (pf.longTasks.max >= 100) warns.push('긴 작업 ' + pf.longTasks.max + 'ms (폰은 컴퓨터보다 몇 배 느림)' + lw);
     if (bad.length) fails.push('느린 요청 ' + bad.length + '개: ' + ex(bad, r => sec(r.ms) + '초 ' + r.u));
     if (meh.length) warns.push('0.8초 넘는 요청 ' + meh.length + '개: ' + ex(meh, r => sec(r.ms) + '초 ' + r.u));
-    return { ok: !fails.length, fails, warns, nums: { loadMs, shift: shift0, preMs, opened, pressed: pr ? pr.rows + pr.tiles : null, refreshMs: rf && rf.ms, requests: pf.requests, kb: pf.totalKb, longMax: pf.longTasks.max, htmlMs: pf.html.ms }, lim: LIM };
+    return { ok: !fails.length, fails, warns, nums: { finish: finAll.length, loadMs, shift: shift0, preMs, opened, pressed: pr ? pr.rows + pr.tiles : null, refreshMs: rf && rf.ms, requests: pf.requests, kb: pf.totalKb, longMax: pf.longTasks.max, htmlMs: pf.html.ms }, lim: LIM };
   }
 
   // 주소에 ?verify= 가 있으면 읽히자마자 모으기 시작. &slow=300 이면 통신도 늦춤
   try { if (/[?&]verify=/.test(location.search)) { install(); const m = location.search.match(/[?&]slow=(\d+)/); if (m && +m[1] > 0) slow(+m[1]); } } catch (e) {}
-  return { LIM, install, settle, wraps, overflow, small, junk, late, refresh, perf, screen, slow, tab, cold, forget, press, check, seen: () => S.junkSeen };
+  return { LIM, install, settle, wraps, overflow, small, junk, late, refresh, perf, screen, slow, tab, cold, forget, press, finish, ux, taps, check, seen: () => S.junkSeen };
 })();
