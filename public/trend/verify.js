@@ -242,6 +242,15 @@ window.TTV = (() => {
         let bg = null, skip = false; for (let x = pe; x; x = x.parentElement) { const s = getComputedStyle(x); if (s.backgroundImage !== 'none' || +s.opacity < 1) { skip = true; break; } const b = rgb(s.backgroundColor); if (b && b.a > 0.98) { bg = b; break; } if (b && b.a > 0.02) { skip = true; break; } }
         if (skip || !bg) continue; const a = lum(fg), b = lum(bg), cr = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), px = parseFloat(cs.fontSize), big = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 600), need = big ? 3 : 4.5;
         if (cr < need) { const k = cs.color + '|' + bg.r + ',' + bg.g + ',' + bg.b; if (pairs.has(k)) continue; pairs.add(k); add(cr < 3 ? '대비' : '대비 낮음', cr.toFixed(2) + ' (기준 ' + need + ') 글 ' + cs.color.replace(/\s/g, '') + ' · 바탕 rgb(' + bg.r + ',' + bg.g + ',' + bg.b + ')', pe); } } }
+    // 10) 목록 줄 높이 (12/13 해기 "이런 줄바꿈 아쉽지 않아?"): 같은 목록의 줄은 높이가 같아야 함. 줄바꿈으로 더 높아진 줄이 열에 하나를 넘으면 걸림, 그 아래는 살펴볼 것
+    for (const L of V.querySelectorAll('.rows')) { if (!vis(L)) continue; const rs = [...L.querySelectorAll(':scope > .rowwrap > .rowi')].filter(b => vis(b) && b.querySelector('.l')); if (rs.length < 4) continue;
+      const h0 = mode(rs.map(b => Math.round(R(b).height))), tall = rs.filter(b => R(b).height > h0 + 4); if (!tall.length) continue;
+      add(tall.length > rs.length * 0.1 ? '목록 줄' : '목록 줄 조금', rs.length + '줄 가운데 ' + tall.length + '줄이 줄바꿈으로 더 높음 (보통 ' + h0 + ' · 이 줄 ' + Math.round(R(tall[0]).height) + ')', tall[0]); }
+    // 11) 한 줄이어야 하는 이름표: 더 보기 줄 · 묶음 이름 · 묶음 위 한 줄 설명이 두 줄로 갈리면 걸림
+    for (const e of V.querySelectorAll('.rowi .more, .gh > span:first-child, .pacct')) { if (!vis(e) || e.closest('.sr')) continue; const lh = parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.4, q = textLeft(e) || R(e); let n = 1; { const rg = document.createRange(); rg.selectNodeContents(e); const ys = new Set([...rg.getClientRects()].filter(x => x.width > 0).map(x => Math.round(x.top / 4))); n = Math.max(1, ys.size); }
+      if (n > 1 && R(e).height > lh * 1.5) add('이름표 줄바꿈', '한 줄이어야 할 이름표가 ' + n + '줄', e); }
+    // 12) 영어 그대로: 설명 줄에 번역 안 된 영어 낱말 둘 이상
+    for (const e of V.querySelectorAll('.rowi .mini')) { if (!vis(e)) continue; const m = e.textContent.replace(/\u2060/g, '').split(/\s*·\s+/).find(t => /^[A-Za-z][A-Za-z&\/ ]+ [A-Za-z&\/ ]+$/.test(t.trim())); if (m) add('영어 그대로', '번역 안 된 글 "' + txt(m, 30) + '"', e); }
     return out;
   }
 
@@ -327,8 +336,8 @@ window.TTV = (() => {
     if (scr.junk.length) fails.push('깨진 글 ' + scr.junk.length + '곳: ' + ex(scr.junk, x => x.text));
     if (scr.smallText.length) fails.push('글씨가 ' + LIM.font + 'px보다 작음 ' + scr.smallText.length + '곳: ' + ex(scr.smallText, x => x.px + 'px "' + x.text + '" [' + x.at + ']'));
     if (scr.smallTap.length) fails.push('누르는 자리가 ' + LIM.tap + 'px보다 작음 ' + scr.smallTap.length + '곳: ' + ex(scr.smallTap, x => x.size + ' "' + x.text + '" [' + x.at + ']'));
-    // 마감 · 쓰는 느낌: 어긋나면 걸리는 것(굵기·가장자리·간격·소수 자리·그래프 끝·모서리·대비 3 아래·눌림 표시·이름 없는 단추·겹침·단추 아님·아래 가림·글줄)과 살펴볼 것(안쪽 여백·대비 3~4.5·화면 길이·파란 글자)
-    const FIN_SOFT = /^(안쪽 여백|대비 낮음|화면 길이|파란 글자)$/, finAll = finish().concat(ux()), finBy = {};
+    // 마감 · 쓰는 느낌: 어긋나면 걸리는 것(굵기·가장자리·간격·소수 자리·그래프 끝·모서리·대비 3 아래·눌림 표시·이름 없는 단추·겹침·단추 아님·아래 가림·글줄)과 살펴볼 것(안쪽 여백·대비 3~4.5·화면 길이·파란 글자·목록 줄 조금·영어 그대로). 목록 줄(열에 하나 넘게 줄바꿈으로 높아짐)·이름표 줄바꿈도 걸림
+    const FIN_SOFT = /^(안쪽 여백|대비 낮음|화면 길이|파란 글자|목록 줄 조금|영어 그대로)$/, finAll = finish().concat(ux()), finBy = {};
     finAll.forEach(x => (finBy[x.rule] = finBy[x.rule] || []).push(x));
     Object.keys(finBy).forEach(k => { const a = finBy[k], msg = '마감 · ' + k + ' ' + a.length + '곳: ' + ex(a, x => x.why + (x.at ? ' [' + x.at + ']' : '') + (x.text ? ' "' + x.text + '"' : '')); (FIN_SOFT.test(k) ? warns : fails).push(msg); });
     const lt = await late(2500);
