@@ -1,138 +1,6 @@
 [
  {
   "d": "2026-12-07",
-  "id": "g-integrated-freight-logis",
-  "k": "국제물류",
-  "new": true,
-  "q": "통합 화물·물류 업종이 왜 업종 순위 17위까지 올라왔고, 새 물길인가요?",
-  "reason": "지도에 없는 후보 · 업종 그룹 17위(78점)인데 지도 밖 추천 종목 2개",
-  "flowing": "mixed",
-  "flow_note": "업종 그룹 130개 중 17위(78점), 추천 목록 RLGT·EXPD는 이익·매출이 빨라져요. 하지만 산업재 ETF 3달 -2.4%·200일선 아래, 항공화물 47점·트럭 33점이라 운송 전체는 약해요.",
-  "num": {
-   "n": 0,
-   "pw": 0,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "AI 서버·반도체 장비를 비행기로 실어 나르는 수요가 늘었다",
-    "for": [
-     "EXPD 3분기 매출 +42%(41억1천만 달러), 항공 매출 +51%, 항공 톤수 +13%, 하이퍼스케일러 수요가 큰 동력 (회사 발표 2026-11-03)",
-     "대만·한국·일본·동남아발 서버·칩 장비가 태평양 항공 수요를 이끈다 (C.H. Robinson 11월 시장 보고 2026-11-05)",
-     "45주차 아시아→미국 항공 운임 작년보다 +44%, 대만 AI 수출로 미국행 물량 +7% (WorldACD, 2026-11 초)"
-    ],
-    "against": [
-     "11월 북미행 항공 물량은 10월보다 약 -4%로, 물량보다 운임이 오른 것 (Xeneta 11월 자료, 2026-11)",
-     "추천 목록의 EXPD 매출 +16%와 회사 발표 +42%가 달라 데이터 점검이 필요해요"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "태풍·홍해·호르무즈 우회로 운임이 올라 주선사 마진이 커졌다",
-    "for": [
-     "아시아 항만에 태풍이 세 번 이어져 혼잡, 연말까지 이어질 것 (EXPD 발표 2026-11-03)",
-     "홍해·호르무즈 차질로 해상 운임이 높게 유지, 태풍 전세기가 영업이익에 100만~200만 달러 더함 (RLGT 실적 발표 2026-11-09)"
-    ],
-    "against": [
-     "RLGT 스스로 길이 정상화되면 해상·항공 마진이 줄 수 있다고 경고 (2026-11-09)",
-     "선사들이 수에즈 통항을 늘려 선복이 늘 전망 (Drewry, 날짜 확인 못 함)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "관세 복잡성·관세 환급 업무로 통관 대행 수요가 늘었다",
-    "for": [
-     "EXPD 통관 대행 매출 +29.4%(14억6천만 달러), 3분기 연속 두 자릿수 (2026-11-03)",
-     "대법원이 국제비상경제권법 관세 무효 판결(2026-02-20), 환급 대상 1,600억 달러 넘음 (SupplyChainBrain 등)"
-    ],
-    "against": [
-     "관세가 안정되면 통관 부서가 한가해질 것이라는 업계 전망, 환급 업무 매출 숫자는 확인 못 함"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "AI 서버 항공 화물과 태풍·우회 운임 덕에 국제 주선사 실적이 빨라진 건 출처 둘 이상으로 확인돼요. 다만 지도에 이미 있는 '운송' 물길의 한 갈래(국제 주선·항공 화물)이고, AI 화물 쪽은 '데이터센터'에도 닿아요. 운임 효과가 일시적일 수 있어 partial로 둬요.",
-  "why": "",
-  "wrong": "1~2월 아시아→미국 항공 운임과 물량이 함께 꺾이고, EXPD 항공 톤수 증가가 멈추면 태풍·우회가 만든 일시적인 반짝 효과였다는 뜻이에요.",
-  "next": "2027년 2월 RLGT 2분기·EXPD 4분기 실적에서 항공 톤수와 하이퍼스케일러 언급, WorldACD 아시아→미국 운임 +44%가 유지되는지",
-  "chain": [],
-  "chk": [
-   "지도에 적힌 근거가 없어 확인할 것이 없음",
-   "추천 목록 EXPD 최근 분기 매출 +16%는 회사 발표 +42%(2026-11-03)와 숫자가 다름"
-  ],
-  "src": [
-   {
-    "t": "Expeditors Reports Third Quarter 2026 EPS of $2.65",
-    "u": "https://www.nasdaq.com/press-release/expeditors-reports-third-quarter-2026-eps-265-2026-11-03",
-    "d": "2026-11-03"
-   },
-   {
-    "t": "Expeditors Q3 2026 profit rises 55% (8-K)",
-    "u": "https://www.stocktitan.net/sec-filings/EXPD/8-k-expeditors-international-of-washington-inc-reports-material-event-8dc67312ba79.html",
-    "d": "2026-11-03"
-   },
-   {
-    "t": "Radiant Logistics results for first fiscal quarter ended Sep 30, 2026",
-    "u": "https://finviz.com/news/419422/radiant-logistics-announces-results-for-the-first-fiscal-quarter-ended-september-30-2026",
-    "d": "2026-11-09"
-   },
-   {
-    "t": "Radiant (RLGT) Q1 2027 Earnings Call Transcript",
-    "u": "https://nasdaq.com/articles/radiant-rlgt-q1-2027-earnings-call-transcript",
-    "d": "2026-11-09"
-   },
-   {
-    "t": "C.H. Robinson Edge Report Nov 2026 Air",
-    "u": "https://www.chrobinson.com/en-us/resources/insights-and-advisories/north-america-freight-insights/nov-2026-freight-market-update/air/",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "C.H. Robinson Q3 2026 earnings summary",
-    "u": "https://www.chrobinson.com/about-us/newsroom/news/2026/q3-2026-earnings-summary",
-    "d": "2026-10-28"
-   },
-   {
-    "t": "Post-IEEPA, Practical Steps for Importers and Customs Brokers",
-    "u": "https://www.supplychainbrain.com/technology/sc-finance-revenue-management/blog/15882118/post-ieepa-practical-steps-for-importers-and-customs-brokers",
-    "d": "2026-03-01"
-   },
-   {
-    "t": "Global air cargo traffic falls 2% as rates continue to increase",
-    "u": "https://www.stattimes.com/amp/air-cargo/global-air-cargo-traffic-falls-2-as-rates-continue-to-increase-1361323",
-    "d": "2026-11-15"
-   }
-  ],
-  "px": {},
-  "how": "Claude Code·Max 구독",
-  "dam": [],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-10-28",
-    "t": "C.H. Robinson 3분기 매출 +29.5%(53억6천만 달러), 북미 물량 +3.5%로 업계 지수(-0.3%)보다 14분기 연속 셈. 다만 비용이 늘어 주가는 떨어졌어요",
-    "s": "C.H. Robinson 실적 요약",
-    "u": "https://www.chrobinson.com/about-us/newsroom/news/2026/q3-2026-earnings-summary"
-   },
-   {
-    "b": "",
-    "d": "2026-11-09",
-    "t": "Radiant 매출 +23.4%(2억8천만 달러), 영업이익(EBITDA) +79%, 데이터센터 관련 고객 10곳 넘음. 빚을 빼면 순부채 0",
-    "s": "Radiant 실적 발표",
-    "u": "https://finviz.com/news/419422/radiant-logistics-announces-results-for-the-first-fiscal-quarter-ended-september-30-2026"
-   },
-   {
-    "b": "",
-    "d": "2026-11-30",
-    "t": "데이터센터 관련 세계 항공 화물은 한 달 약 10만7천 톤으로 추정돼요(Aevean 추정)",
-    "s": "shattered.io",
-    "u": "https://shattered.io/ai-data-centre-airfreight-boom-107000-tonnes-a-month-nov-30/"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-07",
   "id": "g-food-distributors",
   "k": "식자재유통",
   "new": true,
@@ -12488,6 +12356,218 @@
     "t": "협정 다음 날 스튜디오드래곤과 에이스토리가 상한가였어요. 드라마 제작사가 가장 먼저 반응했어요",
     "s": "브릿지경제",
     "u": "https://www.viva100.com/article/20261119500426"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-14",
+  "id": "agent",
+  "k": "AI 에이전트",
+  "new": false,
+  "q": "에이전트 길목(망·보안·신원)으로 정말 돈이 오고, 왜 지금 오나?",
+  "reason": "공부 뒤 큰 소식 1건: Sandisk Is “Building Some Inventory” for Data Center SSDs, S",
+  "flowing": "mixed",
+  "flow_note": "팔로알토(RS 97, 업종 2위/130)와 세일포인트(석 달 +23.8%)는 50일선 위로 세요. 메모리 4개는 석 달 -18~-56%, 소프트웨어 ETF -9%예요. 50일선 위는 5→4개, 큰 거래량 상승 26/하락 29예요.",
+  "num": {
+   "n": 11,
+   "r1m": 0.8,
+   "r3m": 3.8,
+   "a50": 4,
+   "a200": 7,
+   "a50h": [
+    2,
+    5,
+    4
+   ],
+   "acc": 26,
+   "dis": 29,
+   "pw": 2,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "에이전트가 늘수록 보안·신원 검사가 먼저 돈이 돼요",
+    "for": [
+     "팔로알토 차세대 보안 반복매출 +66%, 97억3000만 달러. 에이전트 트래픽 약 9배 (회사 발표·2026-11)",
+     "세일포인트 AI 반복매출이 한 분기에 약 5000만 달러 늘어 1억2000만 달러 넘음. 연말 목표 1억 조기 돌파 (회사 발표·2026-12-08)",
+     "팔로알토 RS 97·업종 2위, 세일포인트 50일선 위 (12/11 숫자)"
+    ],
+    "against": [
+     "팔로알토: 트래픽으로 돈 받기는 6~9개월 뒤 (실적 발표 통화)",
+     "옥타: 에이전트 신원 사업은 아직 의미 있는 크기가 아님 (2026-12-01)",
+     "토마브라보가 실적 날 세일포인트 6억3600만 달러어치 매도 (247wallst·2026-12-11)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "에이전트 요청이 망(클라우드플레어)을 먼저 바쁘게 해요",
+    "for": [
+     "3분기 매출 7억8250만 달러 +39%, 4년 새 가장 빠름. 에이전트 요청 1년 새 1700% 넘게 증가 (회사 발표·2026-11-05)",
+     "망 트래픽 절반 넘게가 사람이 아님. 4분기 안내 8억4500만~8억4600만 (회사 발표)"
+    ],
+    "against": [
+     "주가 50일선 아래. 12/9 해킹 소문(회사 부인)에 -7% (Trefis·2026-12-10)",
+     "금리 인상 걱정에 비싼 소프트웨어 주가 함께 빠짐 (StockStory·2026-12-09)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "에이전트가 토큰을 늘려 메모리 수요가 커져요",
+    "for": [
+     "앤트로픽 연환산 매출 약 810억 달러 (지도 공부 내용, 이번엔 재확인 안 함)"
+    ],
+    "against": [
+     "번스타인: 메모리 값 6~12개월 안 고점 경고, 샌디스크 -12% (2026-12-07)",
+     "트렌드포스 낸드 계약값 전망 하향, 메모리 4종목 모두 200일선 아래"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 에이전트 보안·신원(팔로알토·세일포인트)에 숫자와 주가로 함께 와요. 클라우드플레어는 실적은 맞지만 주가가 금리·소문에 약해요. 메모리는 이 물길과 따로 빠져요. 도큐사인은 비중 17.4%는 맞지만 매출 +9.6%에 에이전트 매출 숫자가 없어 갈래에서 빼요.",
+  "why": "에이전트가 일하면 누가 무엇을 해도 되는지 검사하는 보안·신원이 먼저 바빠져요. 팔로알토 에이전트 트래픽 약 9배·차세대 보안 반복매출 +66%, 세일포인트 AI 반복매출 1억2000만 달러 돌파(한 분기 +5000만)예요. 클라우드플레어도 매출 +39%예요. 다만 트래픽으로 돈 받기는 6~9개월 뒤예요.",
+  "wrong": "팔로알토 2분기나 세일포인트 4분기에 AI 반복매출 증가가 멈추거나, 클라우드플레어 4분기 매출이 8억4500만 달러에 못 미치고 팔로알토·세일포인트가 큰 거래량으로 50일선을 깨면 틀린 거예요.",
+  "next": "12/17 마이크론 1분기. 2027년 2월 클라우드플레어 4분기 8억4600만 넘나·팔로알토 2분기. 3월 세일포인트 반복매출 13억9000만·옥타 8억3700만~8억4100만.",
+  "chain": [
+   {
+    "n": "에이전트 신원",
+    "sub": "보안·권한",
+    "note": "에이전트마다 신분증과 권한 검사가 필요해요. 사람 대신 쓴 만큼 받는 과금이 열리면 보안 회사가 먼저 돈을 벌어요.",
+    "cos": [
+     "팔로알토 PANW",
+     "세일포인트",
+     "옥타 OKTA"
+    ],
+    "why": [
+     {
+      "nm": "팔로알토 PANW",
+      "why": "에이전트 트래픽 약 9배, 차세대 보안 반복매출 +66%(97억3000만), AI 보안 약 1억7000만 달러"
+     },
+     {
+      "nm": "세일포인트",
+      "why": "AI 반복매출 1억2000만 달러 넘음(한 분기 +5000만), 구독 반복매출 +37%"
+     },
+     {
+      "nm": "옥타 OKTA",
+      "why": "매출 +12%, AI 고객 두 배. 에이전트 매출은 아직 미미, 내년에 공개 예정"
+     }
+    ]
+   },
+   {
+    "n": "에이전트 길",
+    "sub": "망·트래픽",
+    "note": "에이전트 요청은 모두 망을 지나요. 요청이 늘면 망 회사 매출이 먼저 빨라져요.",
+    "cos": [
+     "클라우드플레어 NET"
+    ],
+    "why": [
+     {
+      "nm": "클라우드플레어 NET",
+      "why": "매출 +39%(4년 새 최고), 에이전트 요청 1700%+, 연 안내 29억6300만~29억6400만"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "클라우드플레어 3분기 매출 +39%·4년 새 최고·에이전트 요청 1700% 넘게: 맞음",
+   "팔로알토 에이전트 트래픽 약 9배·차세대 보안 반복매출 +66%(97억3000만)·과금 6~9개월 뒤: 맞음",
+   "클라우드플레어 계약 잔고: 전체 28억7700만 +34%로 나옴. 1년 안 몫 +37%는 확인 못 함",
+   "클라우드플레어 4분기 안내 8억4500만~8억4600만·연 29억6300만~29억6400만: 맞음",
+   "세일포인트 구독 반복매출 9억1600만 +37%·전체 13억 +25%·매출 3억2900만 +17%·안내 13억9000만: 맞음"
+  ],
+  "src": [
+   {
+    "t": "Cloudflare Announces Third Quarter 2026 Financial Results",
+    "u": "https://finviz.com/news/417855/cloudflare-announces-third-quarter-2026-financial-results",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "Cloudflare revenue gains 39% to $782.5M, fastest growth in nearly four years",
+    "u": "https://ppc.land/cloudflare-revenue-gains-39-to-782-5m-fastest-growth-in-nearly-four-years/",
+    "d": "2026-11-06"
+   },
+   {
+    "t": "Palo Alto Networks Reports Fiscal First Quarter 2027 Financial Results",
+    "u": "https://www.benzinga.com/node/63413814",
+    "d": "2026-11"
+   },
+   {
+    "t": "SailPoint Announces Fiscal Third Quarter 2027 Results",
+    "u": "https://www.sailpoint.com/press-releases/sailpoint-announces-fiscal-third-quarter-2027-results",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "Thoma Bravo Cashed Out $636 Million of SailPoint Stock on Earnings Day",
+    "u": "https://247wallst.com/investing/2026/12/11/thoma-bravo-cashed-out-636-million-of-sailpoint-stock-on-earnings-day/",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "Okta Announces Third Quarter Fiscal Year 2027 Financial Results",
+    "u": "https://finviz.com/news/428822/okta-announces-third-quarter-fiscal-year-2027-financial-results",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "Docusign Announces Third Quarter Fiscal 2027 Financial Results",
+    "u": "https://finviz.com/news/429938/docusign-announces-third-quarter-fiscal-2027-financial-results-company-increases-fiscal-year-2027-guidance-for-revenue-arr-and-iams-percentage-of-total-arr",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Why Did Cloudflare Stock Fall?",
+    "u": "https://www.trefis.com/stock/net/articles/633707/why-did-cloudflare-stock-fall/2026-12-10",
+    "d": "2026-12-10"
+   }
+  ],
+  "px": {
+   "000660.KS": 1165000.0,
+   "SNDK": 85.59,
+   "005930.KS": 175900.0,
+   "MU": 756.75,
+   "NET": 309.43,
+   "OKTA": 195.5,
+   "PANW": 439.82,
+   "SAIL": 24.61,
+   "PLTR": 179.83,
+   "EXLS": 44.25,
+   "SHOP": 161.28
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "에이전트 길",
+    "d": "2026-12-09",
+    "t": "금리 인상 걱정으로 비싼 클라우드·보안 소프트웨어 주가가 함께 빠짐",
+    "hit": "클라우드플레어가 12/9 -7.02%(349.60달러), 12/11 -4.76% 더 빠졌어요",
+    "who": [
+     {
+      "n": "StockStory",
+      "d": "2026-12-09",
+      "u": "https://stockstory.org/us/stocks/nyse/net/news/why-up-down/cloudflare-rubrik-rapid7-netskope-and-jfrog-shares-plummet-what-you-need-to-know"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "에이전트 신원",
+    "d": "2026-12-08",
+    "t": "세일포인트가 에이전트 제품 정식 출시 첫 분기에 AI 반복매출을 약 5000만 달러 더해 1억2000만 달러를 넘겼어요. 연말 목표 1억 달러를 일찍 넘었어요",
+    "s": "Start with Identity(",
+    "u": "https://startwithidentity.com/blog/2026-12-08-sailpoint-q3-fiscal-2027-arr-rose-25-percent-to-1-30-billion-as-saas-arr-grew-37-percent/"
+   },
+   {
+    "b": "에이전트 길",
+    "d": "2026-11-05",
+    "t": "클라우드플레어 망 트래픽의 절반 넘게가 이제 사람이 아니에요. 한 해 10만 달러 넘게 내는 고객은 5006곳으로 +25%예요",
+    "s": "Zacks",
+    "u": "https://www.zacks.com/stock/news/3025614/"
+   },
+   {
+    "b": "에이전트 신원",
+    "d": "2026-12-01",
+    "t": "옥타 남은 계약 잔고가 50억1900만 달러로 +17%예요. 대표는 에이전트 사업이 내년엔 크기를 따로 공개할 만큼 커진다고 봤어요",
+    "s": "MarketBeat(실적 통화)",
+    "u": "https://www.marketbeat.com/instant-alerts/transcript-what-okta-okta-said-on-its-q3-earnings-call-2026-12-01/"
    }
   ],
   "applied": true
