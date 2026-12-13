@@ -75,7 +75,7 @@ h2{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:
 .card{background:var(--card);border:0;border-radius:var(--r-card);padding:var(--pad);box-shadow:var(--shadow)}.grp>.dlist,.grp>.mm{box-shadow:var(--shadow)}:is(.card,.rows,.dlist,.mm,.rowd,.hcard,.tools) :is(.card,.rows,.hcard,.mm,.dlist){box-shadow:none}
 .grp{display:grid;gap:8px;margin-top:10px}.grp>.card{margin:0}
 .gh{display:flex;align-items:center;gap:8px;padding:4px 16px 0}.gh.sm{padding-top:8px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--muted)}.gh .ghn{margin-left:auto;font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}.gh.fold{min-height:44px;padding-top:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.gh.fold::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 0 auto;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(2px) rotate(-135deg);transition:transform .2s ease}.gh.fold:has(.ghn)::after{margin-left:0}.grp.shut>.gh.fold::after{transform:translateY(-3px) rotate(45deg)}.grp.shut>:not(.gh){display:none}
-.gn{margin:-4px 16px 2px;font-size:15px;color:var(--muted);line-height:1.4;white-space:pre-line}
+.gn{margin:-4px 16px 2px;font-size:15px;color:var(--muted);line-height:1.4;white-space:pre-line}.grp>.gn:first-child{margin-top:8px}
 .cnt{font-size:14px;font-weight:600;color:var(--brand-text);background:var(--brand-soft);border-radius:999px;padding:1px 9px;letter-spacing:0}
 
 /* 접는 칸 (addbox) — 설정 앱 줄 */
@@ -224,7 +224,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 @media (max-width:360px){.pf{grid-template-columns:1fr;justify-items:center}}
 .pen{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;align-items:center}.pen+.pen{border-top:.5px solid var(--line)}
 .pen b{font-size:16px;font-weight:600;line-height:1.3}.pen small{grid-column:1/3;font-size:15px;color:var(--muted)}.pen em{font-style:normal;font-size:16px;font-weight:600;text-align:right;white-space:nowrap}
-.pacct{font-size:15px;color:var(--muted);font-weight:600;padding:10px 0 0}.rotrow{cursor:default}.rotrow .cmd{grid-column:1/3;display:flex;justify-content:space-between;width:100%;gap:12px;font-size:15px}
+.pacct{font-size:15px;color:var(--muted);font-weight:600;padding:10px 0 0}
 .micard{display:grid;gap:10px}.mihero{display:grid;gap:2px}.mihero .lab{font-size:15px;font-weight:400;color:var(--muted)}.mihero b{font-size:40px;font-weight:700;line-height:1.15;letter-spacing:-.02em}.mihero .dl{font-size:17px;font-weight:600}.mihero .sub{margin-top:2px}.mitop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.mirow{display:flex;align-items:center;gap:6px;margin-top:6px}.lg-ln{display:inline-block;width:16px;border-top:2px solid var(--brand);margin:0 2px 0 5px}.lg-ln.dash{border-top:1.5px dashed var(--muted)}.tg.txt{padding-left:9px}.minum b{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.02em}.minum span{font-size:15px;color:var(--muted)}.miside{display:grid;justify-items:end;gap:2px}.miside b{font-size:22px;font-weight:700}.mich svg{display:block;width:100%;height:120px;border-radius:8px}.grp>.pacct{padding:6px 16px 0}
 .finds{display:grid;background:var(--soft);border-radius:10px;overflow:hidden}.finds:empty{display:none}
 .finds button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;border:0;background:none;padding:11px 14px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer}
@@ -2287,11 +2287,12 @@ function claudeNow(S){const row=el('div',{class:'ar'}),hm=d=>`${String(d.getHour
       'claude-judge':['판단 중','새 신호를 판단하고 있어요'],'preopen':['판단 중','장 전 가격으로 언제 살지 고르고 있어요'],'acct-fill':['체결 중','주문을 장 시작가로 채우고 있어요']};
     const x=R.map(r=>[M[r[0]],r]).find(y=>y[0]);if(!x)return;const[[k,b],r]=x;put(k,'run',b,r[1]==='queued'?'곧 시작해요':`${hm(new Date(r[2]))}부터`)})();
   return row}
+// 오늘 탭 겨루기 카드의 겉 틀: 제목 줄·접기 없이 상태 한 줄(판단 시각)과 카드만
+const engBox=(note,kids)=>el('section',{class:'grp'},[note?el('p',{class:'gn',cx:'dots',text:note}):'',...kids]);
 async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
-  const T='겨루기';
   // 2026-12-04: 미너비니·Claude 계좌는 서버가 매일 아침 운용(acct.json). 폰은 보여 주기만 하고, 나의 값만 폰에서 셈
   const S=await loadAcctS();
-  if(!S||!S.mm)return grp(T,null,null,[el('div',{class:'card sub',text:'미너비니·Claude 계좌는 매일 아침 스캔 뒤 서버가 사고팔아요. 첫 운용이 올라오면 여기에 보여요.'})]);
+  if(!S||!S.mm)return engBox(null,[el('div',{class:'card sub',text:'미너비니·Claude 계좌는 매일 아침 스캔 뒤 서버가 사고팔아요. 첫 운용이 올라오면 여기에 보여요.'})]);
   loadCJ();quote('SPY').catch(()=>{});
   // 환율을 먼저 받음: 전에는 환율이 늦게 오면 어림값(1,350원)으로 셈해서 같은 화면이 열 때마다 1%쯤 달라졌음 (12/08)
   try{FXV=(await quote('KRW=X')).price}catch(e){}
@@ -2384,7 +2385,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const at=iso=>{if(!iso)return'';const d=new Date(iso),p=n=>String(n).padStart(2,'0');return`${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
     // 12/10 해기 "디테일하게": 늘 떠 있는 설명은 한 줄까지 → 같은 날이면 시각만, 순서대로 판단 · 장 전 · 체결 · 지금
   const hm=(a,b)=>a&&b&&at(a).slice(0,5)===at(b).slice(0,5)?at(a).slice(6):at(a);
-  return grp(T,null,[`판단 ${at(S.t)} (${md(E.asof)} 종가)`,S.pt&&S.pt>(S.t||'')?`장 전 ${hm(S.pt,S.t)}`:null,S.ft&&S.ft>(S.t||'')?`체결 ${hm(S.ft,S.t)}`:null,LV?`지금 ${at(Date.now()).slice(6)} 값`:null].filter(Boolean).join(' · '),[el('div',{class:'mm'},[claudeNow(S),kv,gph,el('div',{class:'row',cx:'vsjb'},[jb]),pane])])}
+  return engBox([`판단 ${at(S.t)} (${md(E.asof)} 종가)`,S.pt&&S.pt>(S.t||'')?`장 전 ${hm(S.pt,S.t)}`:null,S.ft&&S.ft>(S.t||'')?`체결 ${hm(S.ft,S.t)}`:null,LV?`지금 ${at(Date.now()).slice(6)} 값`:null].filter(Boolean).join(' · '),[el('div',{class:'mm'},[claudeNow(S),kv,gph,el('div',{class:'row',cx:'vsjb'},[jb]),pane])])}
 // ===== 신호마다 누가 골랐나: 같은 그물(SEPA 신호)에서 모델 · Claude · 나의 선택과 그 뒤 결과. 오늘 신호는 내가 먼저 고르기 전엔 Claude 답을 가린다 =====
 const PKK='tt-pick',loadPick=()=>{try{return JSON.parse(localStorage.getItem(PKK)||'{}')}catch(e){return{}}},savePick=p=>{try{localStorage.setItem(PKK,JSON.stringify(p))}catch(e){}syncPush()};
 function sigBox(E,C,J,PX,redraw){const ALL=((PX&&PX.hits)||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.s<b.s?-1:1),H=ALL.slice(0,40);if(!H.length)return null;
@@ -2915,13 +2916,13 @@ function findRow(y,have){const s=y.s,kr=/\.K[SQ]$/.test(s),code=s.replace(/\.K[S
         d0.replaceChildren(wCmds(r,!have.has(s)),chartBox(s,q,r),ab,tossBtn({s}));d0.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(det===d0)d0.replaceChildren(el('div',{class:'sub',text:/short/.test(String(e&&e.message))?'상장한 지 1년이 안 돼서 차트 점검은 아직 못 해요. 가격 기록이 1년 쌓이면 볼 수 있어요.':'가격을 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.'}))}})()}},
     [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:kr?(nm||code):s}),(kr?nm:koShort(nm))?el('span',{class:'ko'},[nmT(kr?code:koShort(nm))]):null]),y.mkt?el('span',{class:'mini',text:y.mkt}):null]),el('span',{class:'r'},[add])]);
   w.append(b);return w}
-// 오늘: 앱을 열면 가장 먼저 보는 화면. 시장 날씨 → 내 종목 할 일 → 겨루기 → 다른 탭으로 가는 줄
-//   12/13 해기 "오늘 순서 이건 없애줘 · 내가 이거대로 하진 않거든" "오늘 탭을 잘 정리해 봐": 오늘 순서(체크 목록)를 빼고, 내 주식 탭과 겹치던 총자산 네 칸도 뺌.
-//   오늘 순서에만 있던 '내가 정한 조건이 왔어요'는 그 종목 줄에, 손절이 다 맞을 때 잃는 돈은 목록 끝 줄에 둠
+// 오늘: 앱을 열면 가장 먼저 보는 화면. 시장 날씨 → 겨루기 카드(이름·접기 없이 늘 펴져 있음) → 다른 탭으로 가는 줄
+//   12/13 해기 "오늘 순서 이건 없애줘 · 내가 이거대로 하진 않거든": 오늘 순서(체크 목록)를 뺌.
+//   12/13 해기 "오늘의 내 종목도 내 주식 중복이지 없애도 되겠다": 내 종목 줄은 내 주식 탭 한 곳에만. 여기는 할 일이 있는 날에만 '내 주식 할 일 N개' 가는 줄 하나
+//   12/13 해기 "겨루기라는 이름도 없애 버려 · 고정해 둬야 · 오늘 페이지의 의미 있는 부분이지": 겨루기 카드는 제목 줄 없이 늘 보임(engBox)
 async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stale=()=>tab!=='today'||todayTab.rt!==RT;
   tab='today';setTabs();header();const V=$('view');V.replaceChildren();
   const mb=mktCard();V.append(mb);const SW=stage(V,mb);warm(loadMine().map(h=>h.s));   // 아래 칸들은 다 만들어질 때까지 가려 둠(먼저 맞히기·겨루기가 나중에 끼어들어 화면이 밀렸음)
-  const todo=el('div',{class:'rows'},[el('div',{class:'card sub loading',text:'불러오는 중…'})]),G1=grp('내 종목',null,null,[todo]);V.append(G1);
   const buy=el('div',{cx:'st8'});V.append(buy);
   let M=null;try{M=await loadMkt()}catch(e){}
   try{await flowIndex()}catch(e){}
@@ -2929,57 +2930,42 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
   if(stale())return;
   if(M){const v=MKV0=mktVerdict(M);mb.fill(v,1)}else mb.remove();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
+  const NAV=[];
   if(D){const nb=D.brk.length,nn=(D.near||[]).length;
     // 추천 종목·1단계 목록은 물길 탭 '신호 전 후보' 한 곳에만 (12/13 해기 "중복인 것도 많아 보이고" → "한 곳에만"). 여기는 몇 개인지와 가는 줄만
     const nf=((D.focus&&D.focus.length?D.focus:D.near)||[]).length,n1=(D.st1||[]).length;
-    buy.append(navList([nf+n1?navRow(`추천 후보 ${nf}개 · 1단계 ${n1}개`,'물길 탭에서 보기',()=>{flowTab.want='신호 전 후보';flowTab()}):null,navRow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개`,'관심 탭에서 전부 보기',()=>watch($('view')))]))}
-  const H=loadMine(),L=[],R=[];
-  await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);L.push({s:h.s,d:(h.trades&&h.trades[0]&&h.trades[0][0])||h.date||null,qty:+h.qty||0,px:q.price,cost:h.cost});
+    NAV.push(nf+n1?navRow(`추천 후보 ${nf}개 · 1단계 ${n1}개`,'물길 탭에서 보기',()=>{flowTab.want='신호 전 후보';flowTab()}):null,navRow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개`,'관심 탭에서 전부 보기',()=>watch($('view'))))}
+  const H=loadMine(),R=[];
+  await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);
     R.push({s:h.s,a:r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),t:r.out[0][0],why:r.out[0][2].split(/[.\n]/)[0],g:q.price/h.cost-1,gn:pxNow(q)/h.cost-1,h,q,r})}catch(e){}}));
   if(stale())return;
-  {const nt=extNote(R.map(x=>x.q)),g0=G1.querySelector('.gn')||G1.querySelector('.gh');if(nt&&g0)g0.after(el('p',{class:'gn',text:nt}))}
-  const act=R.filter(x=>x.a!=='보유').sort((a,b)=>(a.t==='bad'?0:1)-(b.t==='bad'?0:1));
-  const goMine=x=>{(LSTATE.mine||(LSTATE.mine={g:'전체',q:''})).open=x.s;mine($('view'))};
-  const hopen=(wrap,btn,x)=>{const o=wrap.querySelector('.rowd');if(o){o.remove();btn.setAttribute('aria-expanded','false');return}
-    btn.setAttribute('aria-expanded','true');const h=x.h,q=x.q;
-    wrap.append(el('div',{class:'rowd'},[el('div',{class:'kv'},[['평단',mnyKv(h,h.cost)],[q.ext?q.ext.k:'현재가',mnyKv(h,pxNow(q))],['손절',h.stop?mnyKv(h,h.stop):'없음'],['수익',pct(x.gn)]].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===3?(sgnc(x.gn)):i===2?'down':i===0?'avg':'',text:v})]))),
-      mmCmds(h,q,x.r,null,null),ovrBox(h,q,x.r),tradeForm(h,q,null,()=>todayTab())]))};
-  const hrow=x=>{const wrap=el('div',{class:'rowwrap'}),btn=el('button',{type:'button',class:'rowi','aria-expanded':'false',...avA(x.s),onclick:()=>hopen(wrap,btn,x)},
-    [el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:nmBig(x.s)}),nmSmall(x.s)?el('span',{class:'ko'},[nmT(nmSmall(x.s))]):'']),el('span',{class:'mini',text:x.why})]),
-     el('span',{class:'r'},[el('span',{class:'chip '+(x.t==='bad'?'bad':x.t==='ok'?'ok':'meh'),text:({'손절선 올렸어요':'손절 올림','일부 이익 실현':'일부 팔기','비중 줄이기':'줄이기'})[x.a]||x.a}),el('span',{class:'chip',cx:x.gn>0?'pos':x.gn<0?'neg':'',text:pct(x.gn)})])]);wrap.append(btn);return wrap};
-  {const BL=loadBal(),fx=FXV||BL.fx||1350,won=v=>v>=1e8?(v/1e8).toFixed(2)+'억':Math.round(v/1e4).toLocaleString()+'만',OV=loadOv().filter(o=>o.inv);
-   const VAL=x=>+x.h.qty>0?x.h.qty*x.q.price*(isKR(x.s)?1:fx):0,stk=R.reduce((a,x)=>a+VAL(x),0),cash=Math.max(0,BL.cash||0),tot=stk+cash,nh=R.filter(x=>+x.h.qty>0).length;
-   const LS=R.reduce((a,x)=>{const st=+x.h.stop||0;return a+(+x.h.qty>0&&st&&st<x.q.price?x.h.qty*(x.q.price-st)*(isKR(x.s)?1:fx):0)},0),ord=x=>x.a==='보유'?2:x.t==='bad'?0:1;
-   const hrow2=x=>{const w=hrow(x),m=w.querySelector('.mini'),v=VAL(x),st=+x.h.stop||0;if(m){const pnl=+x.h.qty>0&&x.h.cost?x.h.qty*(pxNow(x.q)-x.h.cost)*(isKR(x.s)?1:fx):null,big=tot>0&&v/tot>0.25,I=indOf(x.s);
-     // 12/05 해기 "어디는 줄바꿈이고": 줄마다 같은 세 줄 — ① 수익 · 비중 ② 손절 ③ 업종 (360px에서도 한 줄씩 들어가는 길이)
-     setT(m,[pnl!=null?`수익 ${pnl>=0?'+':'-'}${won(Math.abs(pnl))}원`:'',tot>0&&v?`비중 ${(v/tot*100).toFixed(0)}%`:''].filter(Boolean).join(' · ')||'수량을 넣으면 수익이 나와요');
-     m.after(el('span',{class:'mini',text:(st?(st>=x.q.price?'손절선 지남':`손절 ${pp(st/x.q.price-1)}`):'손절선 없음')+(big?' · 비중 많아요':'')}),...(I?[el('span',{class:'mini',text:`${indKo(I.i)} 업종 ${I.gr}위`})]:[]),...(OV.some(o=>o.s===x.s&&+x.h.qty>0&&x.q.price<=o.inv)?[el('span',{class:'mini',text:'내가 정한 조건이 왔어요'})]:[]))}return w};
-   todo.replaceChildren(...(!H.length?[el('div',{class:'card sub',text:'내 주식 탭에 종목을 넣으면 여기에 오늘 할 일이 떠요.'})]:R.slice().sort((a,b)=>ord(a)-ord(b)||VAL(b)-VAL(a)).map(hrow2)));
-   if(H.length&&tot>0&&LS)todo.append(el('div',{class:'rowwrap'},[el('div',{class:'rowi',cx:'rotrow'},[el('div',{class:'cmd'},[el('span',{text:'손절이 다 맞으면'}),el('b',{class:'info',text:`-${won(LS)}원 · ${(LS/tot*100).toFixed(1)}%`})])])]));
-   G1.querySelector('.gh').append(el('span',{class:'cnt',text:String(nh||R.length)}))}
+  // 내 주식 할 일: 종목 줄 대신 몇 개인지와 가는 줄만. 먼저 맞히기를 하는 동안엔 답이 보이니 가려 둠(.gz)
+  {const act=R.filter(x=>+x.h.qty>0&&x.a!=='보유'),OV=loadOv().filter(o=>o.inv),own=R.filter(x=>+x.h.qty>0&&OV.some(o=>o.s===x.s&&x.q.price<=o.inv)).length,K={};
+   act.forEach(x=>{const k=({'손절선 올렸어요':'손절 올림','일부 이익 실현':'일부 팔기','비중 줄이기':'줄이기'})[x.a]||x.a;K[k]=(K[k]||0)+1});
+   if(act.length||own){const r=navRow(act.length?`내 주식 할 일 ${act.length}개`:'내가 정한 조건이 왔어요',[...Object.entries(K).map(([k,n])=>`${k} ${n}`),act.length&&own?`내가 정한 조건 ${own}`:null].filter(Boolean).join(' · ')||'내 주식 탭에서 보기',()=>mine($('view')));r.classList.add('gz');NAV.unshift(r)}}
+  if(NAV.some(Boolean))buy.append(navList(NAV));
   let engP=null,engEl=null;
   // 장중 실시간 (12/08 해기 "실시간으로 보여주면 좋잖아 장중에"): 겨루기 카드만 새 가격으로 다시 그려 바꿔 끼움(liveTick이 1분마다 부름). 펼친 칸 안에서 무언가 열어 보는 중이면 건너뜀
   todayTab.live=async()=>{if(stale()||!engEl||!engEl.isConnected||todayTab.busy)return;const open=()=>engEl.querySelector('.engp details[open],.engp .ehr[aria-expanded="true"]');if(open())return;
     todayTab.busy=1;try{ACP=null;const S=await loadAcctS(),syms=new Set(['SPY','KRW=X',...R.map(x=>x.s),...(S&&S.mm?[...S.mm.pos,...((S.cl&&S.cl.pos)||[])].map(p=>p.s):[])]);syms.forEach(k=>{delete QC[k]});
       await Promise.all(R.map(async x=>{try{x.q=await quote(x.s)}catch(e){}}));const c=await engCard(D,R,R.length===H.length);
       if(c&&!stale()&&engEl.isConnected&&!open()){c.classList.add('gz');c.hidden=engEl.hidden;engEl.replaceWith(c);engEl=c}}catch(e){}todayTab.busy=0};
-  if(D&&MKV0){const ph=holdH(grp('미너비니와 겨루기',null,null,[el('div',{class:'card sub',cx:'loading',text:'조회 중… 종목 가격을 불러와 계산하고 있어요'})]),'eng'+(engCard.sel||''));ph.classList.add('gz');if(!ph.classList.contains('hold'))ph.classList.add('hold0','eng');ph.hidden=!!todayTab.blind;G1.after(ph);engP=engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c);keepH(c,'eng'+(engCard.sel||''));engEl=c}else ph.remove()}).catch(e=>{console.error(e);if(ph.isConnected)ph.replaceWith(grp('미너비니와 겨루기',null,null,[el('div',{class:'card sub',text:'겨루기를 불러오지 못했어요 ('+String(e&&e.message||e).slice(0,80)+'). 새로고침해 보고, 그래도 안 되면 이 화면을 보내 주세요.'})]))})}
+  if(D&&MKV0){const ph=holdH(engBox(null,[el('div',{class:'card sub',cx:'loading',text:'조회 중… 종목 가격을 불러와 계산하고 있어요'})]),'eng'+(engCard.sel||''));ph.classList.add('gz');if(!ph.classList.contains('hold'))ph.classList.add('hold0','eng');ph.hidden=!!todayTab.blind;buy.before(ph);engP=engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c);keepH(c,'eng'+(engCard.sel||''));engEl=c}else ph.remove()}).catch(e=>{console.error(e);if(ph.isConnected)ph.replaceWith(engBox(null,[el('div',{class:'card sub',text:'두 계좌를 불러오지 못했어요 ('+String(e&&e.message||e).slice(0,80)+'). 새로고침해 보고, 그래도 안 되면 이 화면을 보내 주세요.'})]))})}
 
-  // 먼저 맞히기: 미너비니 답(내 종목·겨루기)을 보기 전에 종목마다 내 답부터 고른다. 맞힌 비율이 쌓임
+  // 먼저 맞히기: 미너비니 답(겨루기 카드·내 주식 할 일 줄)을 보기 전에 종목마다 내 답부터 고른다. 맞힌 비율이 쌓임
   {const T=today(),GA=loadGuess(),day=GA[T]||(GA[T]={}),cat=a=>a==='팔기'?'전량 팔기':/절반 팔기|비중 줄이기|일부 이익/.test(a)?'일부 팔기':a.startsWith('손절선 올')?'손절 올림':'보유',OPT=['보유','손절 올림','일부 팔기','전량 팔기'];
    const Q=R.filter(x=>+x.h.qty>0),left=()=>Q.filter(x=>!day[x.s]);todayTab.blind=false;
-   if(Q.length&&left().length){todayTab.blind=true;G1.classList.add('gz');const setH=h=>V.querySelectorAll('.gz').forEach(e=>{e.hidden=h});setH(true);
+   if(Q.length&&left().length){todayTab.blind=true;const setH=h=>V.querySelectorAll('.gz').forEach(e=>{e.hidden=h});setH(true);
      const box=el('div',{class:'card',cx:'st12'}),foot=el('div',{class:'sub'});
      const done=()=>{todayTab.blind=false;setH(false);skip.remove();const m=Q.filter(x=>day[x.s]).length,n=Q.filter(x=>day[x.s]&&day[x.s][0]===day[x.s][1]).length,all=Object.values(loadGuess()).flatMap(d=>Object.values(d)).slice(-60),ok=all.filter(v=>v[0]===v[1]).length;
-       foot.textContent=m?`오늘 ${n}/${m} 맞힘 · 최근 ${all.length}개 중 ${Math.round(ok/all.length*100)}% · 아래에 미너비니 답이 열렸어요`:'건너뛰었어요. 아래에 답이 열렸어요'};
+       foot.textContent=m?`오늘 ${n}/${m} 맞힘 · 최근 ${all.length}개 중 ${Math.round(ok/all.length*100)}%`:'건너뛰었어요. 미너비니 답은 내 주식 탭에 있어요.'};
      const row=x=>{const w=el('div',{cx:'st8'}),bar=el('div',{class:'fbar',role:'group','aria-label':nmBig(x.s)+' 내 답'});
        OPT.forEach(o=>bar.append(el('button',{type:'button','aria-pressed':'false',text:o,onclick:()=>{const a=cat(x.a);day[x.s]=[o,a];saveGuess(GA);bar.replaceWith(el('p',{class:'t15',cx:'m0',text:o===a?`내 답 ${o} · 미너비니도 ${a} ✓`:`내 답 ${o} · 미너비니는 ${a}`}));if(!left().length)done()}})));
        w.append(el('b',{text:`${nmBig(x.s)} · 수익 ${pct(x.g)}`}),bar);return w};
-     const skip=el('button',{type:'button',class:'linkbtn',text:'건너뛰고 답 보기',onclick:()=>{try{localStorage.setItem('tt-gskip-'+T,'1')}catch(e){}done();pushDone()}});
+     const skip=el('button',{type:'button',class:'linkbtn',text:'건너뛰기',onclick:()=>{try{localStorage.setItem('tt-gskip-'+T,'1')}catch(e){}done();pushDone()}});
      box.append(...left().map(row),skip,foot);
-     const GQ=grp('먼저 맞히기',left().length,'다 고르면 미너비니 답이 열려요',[box]);if(mb.isConnected)mb.after(GQ);else V.prepend(GQ)}}
+     const GQ=grp('먼저 맞히기',left().length,null,[box]);if(mb.isConnected)mb.after(GQ);else V.prepend(GQ)}}
   pushDone();
-  const rc=D?rotCmd(L.filter(x=>x.qty>0)):null;if(rc&&!/오늘은.없음/.test(rc.textContent))todo.append(el('div',{class:'rowwrap'},[el('div',{class:'rowi',cx:'rotrow'},[rc])]));
   // 겨루기 카드가 금방 오면 같이 엶: 높이를 아는 폰은 0.35초까지(그 뒤엔 잡아 둔 자리에 채워짐), 처음이라 모르면 1.2초까지 기다림
   if(engP&&!todayTab.blind)await Promise.race([engP,new Promise(r=>setTimeout(r,heldH('eng'+(engCard.sel||''))?350:1200))]);
   SW.open();
