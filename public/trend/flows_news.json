@@ -1,7 +1,7 @@
 {
- "t": "2026-12-13T17:04:20+09:00",
+ "t": "2026-12-13T18:41:47+09:00",
  "n": 400,
- "new": 1,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -117,49 +117,6 @@
   "CIEN": "Ciena"
  },
  "items": [
-  {
-   "d": "2026-12-07 14:12",
-   "s": "LYB",
-   "nm": "라이온델바젤 LYB",
-   "f": "war",
-   "fk": "에너지·해운",
-   "b": "화학",
-   "t": "LyondellBasell Industries Faces $100 Million Hit as Tight Supply Supports 2027 Outlook",
-   "u": "https://www.marketbeat.com/instant-alerts/event-lyondellbasell-industries-faces-100-million-hit-as-tight-supply-supports-2027-outlook-2026-12-06/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 14:16",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG씨엔에스, 엘지경영개발원과 2349억원 규모 공급계약 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFByQTE1NFFrTTEtdmNybVhZS0plUmpVWEZyM1F6eDUyZWZHZ0x6V1d5WnFXazBOZmZxaEs3ZlR1NWlrVkxXdHpMOEw0dlplalBSNkxleTFRekpNVmsxSmhPVURxbHF1TnVHaTRvaXgxUkRSZDQ?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 11
-  },
-  {
-   "d": "2026-12-07 14:17",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "M&A·R&D 승부수…삼성·LG전자, 'AI 인프라' HVAC 영토 확장 속도 - 매일일보",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9lUGRBTXRDRW1nZEpyLVU3X1dwTGtXMWFKZVZnWlpXSDRVd0hDT19kdnJkV2ZqbG40SzlYQ294RG1rZXNNS1QzNFJPTDAzbmduV2sxZzl4cl84MXhiMTI0S19fc1A?oc=5",
-   "src": "매일일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-07 14:24",
    "s": "012330.KS",
@@ -1216,7 +1173,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-08 12:00",
@@ -1371,7 +1328,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 46
+   "more": 47
   },
   {
    "d": "2026-12-08 16:08",
@@ -1729,7 +1686,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 39
   },
   {
    "d": "2026-12-09 03:40",
@@ -1885,7 +1842,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 907
+   "more": 908
   },
   {
    "d": "2026-12-09 07:58",
@@ -1958,7 +1915,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-09 08:52",
@@ -2002,7 +1959,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 482
+   "more": 483
   },
   {
    "d": "2026-12-09 09:23",
@@ -2687,7 +2644,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-09 20:25",
@@ -2888,7 +2845,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-10 00:51",
@@ -2959,7 +2916,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 53
+   "more": 54
   },
   {
    "d": "2026-12-10 01:20",
@@ -2988,7 +2945,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 39
+   "more": 41
   },
   {
    "d": "2026-12-10 02:06",
@@ -3526,7 +3483,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 64
+   "more": 65
   },
   {
    "d": "2026-12-10 11:17",
@@ -3737,7 +3694,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-10 16:39",
@@ -3823,7 +3780,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-10 18:00",
@@ -4177,6 +4134,21 @@
    "big": false
   },
   {
+   "d": "2026-12-11 03:55",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션, 4724억원 규모 FSRU 1척 수주 - 비건뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9XdGM1dUl1SWdoX0FiYmRVZXFGWWtpMFY3UTFEbWhWYmZkV05jcmxSMFVRVW94WmFxcHd2bk5Ea1NsMUY2TnM3cndGVWtqTE5SeWNlVzB1a2VHQWVqVUdJc1RNM2sxUQ?oc=5",
+   "src": "비건뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
    "d": "2026-12-11 05:00",
    "s": "000660.KS",
    "nm": "SK하이닉스",
@@ -4230,7 +4202,8 @@
    "src": "핀포인트뉴스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-11 06:39",
@@ -4413,7 +4386,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-11 08:03",
@@ -4442,7 +4415,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-11 08:53",
@@ -4457,7 +4430,22 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 21
+  },
+  {
+   "d": "2026-12-11 08:54",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG생활건강, 비건 화장품 퓨리토서울 인수 보도에 \"검토 중이나 미확정\" - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE43RVJtZFc5eWRBSFNhZUp1WGZ4enJ0YnUtQ3owOVc1UTNHSFJEdl9WaFR4RE9Lb0NyOENtVk1wTnFMaUhEVWtrZG9BUTJpWnhpVU1GQUJmN1ZCcjVRaVhneUUzc29jZU1LajJINjlqTnBOUQ?oc=5",
+   "src": "톱스타뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-11 09:00",
@@ -4528,7 +4516,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-11 09:54",
@@ -4599,7 +4587,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-11 10:40",
@@ -4644,20 +4632,6 @@
    "big": false
   },
   {
-   "d": "2026-12-11 10:49",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, 오만 선사 초대형 원유운반선 연속 수주…노후선 교체 훈풍 - 민주신문",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE96SEJsWXh1NDhXdl9lUk1MN2hZdWN1cFg3bnhwcENZZTUwMnVVN2pMSnRqWHVadTBNVVp0S1JaeW5pN3ZkUElTSDVneC1TOFU3T05OYXByaVNIRWRHV3VhMGYtcVJoR1dG0gFrQVVfeXFMTVlrd05ud3lVWFZ3TGlUUlFCWEF3Wml5M3FPMkFNVk5kLV9JWndhNXV5cXQxRVRYRl9ybnZWLWZTQkVuUWFrVTR0LTRWdms5SVhnZ0Z4TmN5emZjbjVIRmx3RTZiRWVmeVktSzA?oc=5",
-   "src": "민주신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-11 10:50",
    "s": "SNDK",
    "nm": "샌디스크 SNDK",
@@ -4684,7 +4658,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-11 11:06",
@@ -4699,7 +4673,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-11 11:17",
@@ -4840,7 +4814,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 32
   },
   {
    "d": "2026-12-11 14:03",
@@ -4855,7 +4829,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 39
   },
   {
    "d": "2026-12-11 14:11",
@@ -4940,7 +4914,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 49
   },
   {
    "d": "2026-12-11 15:38",
@@ -4955,7 +4929,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-11 15:41",
@@ -4972,26 +4946,26 @@
    "big": false
   },
   {
+   "d": "2026-12-11 15:41",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "SK하이닉스, 중국 충칭공장 매각설 일축···글로벌 생산망 유지 - 폴리뉴스 Polinews",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE53ZW5CNXRRVkhpZ2wwMmgzdGFkNmZoX2tiamtKb21UVWJhSzRRbWpoNDIxUTRCN1ZKeDhWaXkxSjFsMVVpWFNUYkdERXZiaTNLNEVMVHhoYXdhS2F2VnRqc05qTXlVTTk4dEZIWWtn?oc=5",
+   "src": "폴리뉴스 Polinews",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-11 15:55",
    "s": "041510.KQ",
    "nm": "에스엠",
    "f": "culture",
    "fk": "문화·엔터",
    "b": "음악·공연",
-   "t": "에스엠국일, LG엔솔 장비 공급사 대진기계 370억에 인수 - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5qWkVQNW9LbG4zTm14endRT3F1RHpTZ0xJTVlPc2pYV3k2U1EySmIzX2JYR3ZTWHFyQXl3UVoyaHVUTUF1LVJtcXdpT1ZrbUYtc19Ydm5USjRGZGdw?oc=5",
-   "src": "뉴스핌",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-11 15:55",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
    "t": "에스엠국일, LG엔솔 장비 공급사 대진기계 370억에 인수 - 뉴스핌",
    "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5qWkVQNW9LbG4zTm14endRT3F1RHpTZ0xJTVlPc2pYV3k2U1EySmIzX2JYR3ZTWHFyQXl3UVoyaHVUTUF1LVJtcXdpT1ZrbUYtc19Ydm5USjRGZGdw?oc=5",
    "src": "뉴스핌",
@@ -5055,7 +5029,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-11 18:00",
@@ -5141,7 +5115,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-11 21:55",
@@ -5716,7 +5690,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-13 05:55",
@@ -5775,6 +5749,20 @@
    "big": false
   },
   {
+   "d": "2026-12-13 10:17",
+   "s": "000500.KS",
+   "nm": "가온전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "[전력망의 승부수]① AI 데이터센터가 바꾼 가온전선…북미 수주 1조원 시대 - 아시아타임즈",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1UQlpJN3pacFpiUExmUHJTMmNCdUROZzJFRGEtSnNxOWNqVU1ObGJaaXYxQ1owWGNrSl9RVGFKaG9BVGNLQjVaSDJqT1lqeWs5X0dZZVJqNHpkczFpLWc?oc=5",
+   "src": "아시아타임즈",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-13 10:18",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -5801,6 +5789,20 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-13 16:32",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대중공업 수주 목표 97.4% 달성…올해도 연말 판가름 - 울산매일 - 울산최초, 최고의 조간신문",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA0a0IyMUQ0TThrQk1NdFhkcTBheURDcHdDTVlPNHgxUjRtcVJJWk9QbmhIQXVrZDMxTDMxMUdUX19KOHVkUjJBWXlNMmxyWF9UUUpWVi1iZW1xZXZOdUpodXRCY3RfbEI0NUHSAW5BVV95cUxOODhjTzVhYmdSR0FGM1lzNmFtbHNFSXlSd25JcGZsTkxYM1RZNUM2dENhWHZJUXNxWnVNS3hBNUdTR1BWQjNFRmh0WEJ4TjVKZXpYNzVnRkY0WDhVeEdrWDA1bVpVWG8zSTdNUnliZw?oc=5",
+   "src": "울산최초, 최고의 조간신문",
+   "ma": false,
+   "warn": false,
+   "big": false
   }
  ]
 }
