@@ -80,6 +80,8 @@ function draw(){const n=R.rows.filter(r=>r.ok!=null).length;
     const nums=[];if(x.loadMs!=null)nums.push('다 채워지기 '+sec(x.loadMs)+'초');if(x.shift!=null)nums.push('화면 밀림 '+(+x.shift).toFixed(2));if(x.pressed)nums.push('눌러 본 것 '+x.pressed+'개');if(x.refreshMs!=null)nums.push('새로 받기 '+sec(x.refreshMs)+'초');if(x.slowMs!=null)nums.push('느린 통신 '+sec(x.slowMs)+'초');if(x.requests!=null)nums.push('요청 '+x.requests+'개 · '+x.kb+'KB');if(x.longMax)nums.push('가장 긴 작업 '+x.longMax+'ms');
     if(nums.length)add('n',nums.join(' · '));(r.fails||[]).forEach(t=>add('f',t));(r.warns||[]).forEach(t=>add('w',t));return d}))}
 (async()=>{const list=S.filter(x=>!ONLY.length||ONLY.includes(x[0]));R.total=list.length;
+  // 처음 여는 브라우저에서는 앱이 스스로 한 번 다시 열림(서비스 워커가 자리 잡을 때). 그 전에 검사를 걸면 창이 바뀌어 끝나지 않으니, 먼저 한 번 열어 자리 잡을 때까지(길어야 6초) 기다림
+  if(list.length&&'serviceWorker' in navigator&&!navigator.serviceWorker.controller){try{await open(list[0][0],0);for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,200));let on=false;try{on=!!fr.contentWindow.navigator.serviceWorker.controller}catch(e){}if(on)break}await new Promise(r=>setTimeout(r,1200))}catch(e){}}
   for(const [demo,name,rf,sl,pre,tst] of list){const row={demo,name,ok:null,fails:[],warns:[],nums:{}};R.rows.push(row);draw();
     try{if(tst){const w=await open(demo,0);await w.TTV.settle(700,25000);const m=await w.eval('(async()=>{'+tst+'})()');if(m)row.fails.push(m);row.ok=!row.fails.length;row.ok?R.pass++:R.fail++;draw();continue}
       const w=await open(demo,0),r=await w.TTV.check({refresh:!!rf&&!FAST,pre,press:PRESS});row.fails=r.fails;row.warns=r.warns;row.nums=r.nums;
