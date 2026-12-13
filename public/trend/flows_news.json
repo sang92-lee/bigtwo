@@ -1,7 +1,7 @@
 {
- "t": "2026-12-13T12:27:36+09:00",
+ "t": "2026-12-13T14:27:28+09:00",
  "n": 400,
- "new": 6,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -117,48 +117,6 @@
   "CIEN": "Ciena"
  },
  "items": [
-  {
-   "d": "2026-12-07 11:36",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Cathie Wood Believes Bitcoin Could Resume Its Rally, But This Tesla Critic Warns Againts Buying The Dip",
-   "u": "https://stocktwits.com/news-articles/markets/cryptocurrency/cathie-wood-bitcoin-btc-rebound-gary-black-no-intrinsic-value/cN5WT4oR9tQ?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 13:09",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, 칠레 해양방산展 참가…현지 호위함·잠수함 수주 정조준 - 뉴스1",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1mRW01cVFrMzJkQ1NfNzMtWkFDR1A0ekpIZFd5dXAxZDhmcDRGTFVzQmlCWE12R0M3U29VSW5fZW43amlMSDNoZDFtSDBtbkxISG9BcTNfRnNHck83cFNFSlhVNmg?oc=5",
-   "src": "뉴스1",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 14:04",
-   "s": "009540.KS",
-   "nm": "HD한국조선해양",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "HD한국조선해양 수주 목표 99.2% 돌파, 한·중·일 대형 가스선 수주전 새 국면 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNYU1fQzlVdFlwa0NIVUVhaU11WDhiOHBNa01FT3B1eU1NRUhxcVExUzBncElreEtuOWkzS1dDNjIyNHlrQ1R0MWwwX2NKTWVncXdMMVZicm9zeGMzbnZVMndic1dPSTFnOG41WnZYYXdzQTFyeTBBa3l1aERvWWdWS3NB?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-07 14:05",
    "s": "000660.KS",
@@ -1257,7 +1215,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-08 11:55",
@@ -1272,7 +1230,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-08 12:00",
@@ -1427,7 +1385,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 43
+   "more": 44
   },
   {
    "d": "2026-12-08 16:08",
@@ -1471,7 +1429,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 654
+   "more": 655
   },
   {
    "d": "2026-12-08 16:42",
@@ -1785,7 +1743,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 35
+   "more": 36
   },
   {
    "d": "2026-12-09 03:40",
@@ -1941,7 +1899,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 903
+   "more": 905
   },
   {
    "d": "2026-12-09 07:58",
@@ -2014,7 +1972,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-09 08:52",
@@ -2058,7 +2016,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 479
+   "more": 480
   },
   {
    "d": "2026-12-09 09:23",
@@ -2088,7 +2046,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 679
+   "more": 681
   },
   {
    "d": "2026-12-09 09:32",
@@ -2743,7 +2701,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-09 20:25",
@@ -2858,7 +2816,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-10 00:05",
@@ -2944,7 +2902,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-10 00:51",
@@ -3015,7 +2973,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 50
+   "more": 51
   },
   {
    "d": "2026-12-10 01:20",
@@ -3044,7 +3002,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 35
   },
   {
    "d": "2026-12-10 02:06",
@@ -3269,7 +3227,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-10 06:32",
@@ -3481,7 +3439,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 140
+   "more": 141
   },
   {
    "d": "2026-12-10 09:14",
@@ -3567,7 +3525,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 152
+   "more": 153
   },
   {
    "d": "2026-12-10 11:01",
@@ -3582,7 +3540,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 58
+   "more": 60
   },
   {
    "d": "2026-12-10 11:17",
@@ -3792,7 +3750,8 @@
    "src": "블로터",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-10 16:39",
@@ -3849,7 +3808,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-10 17:31",
@@ -4274,6 +4233,20 @@
    "big": false
   },
   {
+   "d": "2026-12-11 06:32",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "[코스피·코스닥 전 거래일(10일) 주요공시는... 한화오션, 이번엔 4700억 LNG-FSRU 수주 3.7조 잭팟 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5DUVZLU2RlaUNUU3I2WDYzWVlnTm9pS2MxTGR0RVdkeUd6QU01eTc2ZTd6RWRwU0FoRTFPU1o0NzRpanZQWVdwaGgtQUJIc1BzUTlxSWRGWG5TVlc0UnZZQ3NzbTZ6SXV6aXdYQUlpV3ZaYXPSAXdBVV95cUxNekM3WlJFZWFYOWtYcFAtQzIxVkViQTZTdDVLMk4ydXQ2cGJpZS1BdDVpem1NcGU0YVhUMjNqSHlZVjFIRHl1amxVczRoVUxnaFlRcjNwbkZHYkE2LTJpWTF1TkFfc2x3RzZtclhlak94UVZpWXlBNA?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-11 06:39",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -4454,7 +4427,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 08:03",
@@ -4483,7 +4456,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-11 08:53",
@@ -4498,7 +4471,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-11 09:00",
@@ -4543,6 +4516,20 @@
    "big": false
   },
   {
+   "d": "2026-12-11 09:40",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노베이션, 비톨에 한국 정유 자회사 지분 매각 검토 - TradingView",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0zOVhTeGxWWW9IMDMzRG9abmR0UE5ka1BELWVsYjgwR3NzUTVUcnNHWkVRZlNuaEtGbmplM25Tdl82Q0dkamd3M1pUOVF3cGhTaGxaanh4dVpyTjBPMVkzbXJFLXFzSW9fWm1wZ2dMOF9GbnNfYmFJ?oc=5",
+   "src": "TradingView",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-11 09:49",
    "s": "003550.KS",
    "nm": "LG",
@@ -4555,7 +4542,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-11 09:54",
@@ -4626,7 +4613,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-11 10:40",
@@ -4711,7 +4698,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-11 11:06",
@@ -4726,7 +4713,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-11 11:17",
@@ -4741,20 +4728,6 @@
    "ma": false,
    "warn": true,
    "big": false
-  },
-  {
-   "d": "2026-12-11 11:20",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, 이틀새 11척 3.7조원 수주…올해 누적 15조원 - 중앙일보",
-   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9aSEpMSlB6eWZjLUJiUXM4Z2ZGZkFKc01ZeVhxUVM2eWRiRWV4VUsxT0xPWl9CeUhwWEhrMlNrRC1GWFZGbFhUcGRadDd5MEZTX0dWa1Nn?oc=5",
-   "src": "중앙일보",
-   "ma": false,
-   "warn": false,
-   "big": true
   },
   {
    "d": "2026-12-11 11:30",
@@ -4881,7 +4854,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 23
   },
   {
    "d": "2026-12-11 14:03",
@@ -4896,7 +4869,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 33
   },
   {
    "d": "2026-12-11 14:11",
@@ -4981,7 +4954,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-11 15:38",
@@ -4996,7 +4969,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-11 15:41",
@@ -5096,7 +5069,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-11 18:00",
@@ -5182,7 +5155,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 21:55",
@@ -5743,7 +5716,21 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
+  },
+  {
+   "d": "2026-12-13 05:55",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "아시아나항공, 대한항공에 인수되며 38년 역사 마무리 - 데일리바이트(DAILY BYTE)",
+   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbTk0eDNsLVRTNzdrVEFwdUI2SWY2YUJzem01OTFoVEVfQXhDUjBpZ0JmQkt1VzVBNXV5WndEUEZCWmhZT1JpR0kzOU5WN1ZBWGI2aE1HeEp1R1VwVDZLUk9PSE1MdWJXTGQ0ckZCMkxSYkMzMG4xMkp0eFhYb1VlOXVhR0FXb2ZmblA3ZGVEV1haV3JyMEE?oc=5",
+   "src": "데일리바이트(DAILY BYTE)",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-13 06:03",
@@ -5770,6 +5757,20 @@
    "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBtVzVBeWU2TnV3R1ltellmUnRfdWRHRWhHOWZRcDRCUDBHYmxIN2lCNjBRenJWakFITjhCYUNncHZaaXVQMFp6X3NuWnliSGRzQkN1ME1UUXhlMVNTRnI2SHBmejBTSUhobGZlbHJMTDE?oc=5",
    "src": "리드경제",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-13 08:43",
+   "s": "253450.KQ",
+   "nm": "스튜디오드래곤",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "스튜디오드래곤, ‘스토브리그’ 제작사 길픽쳐스 인수 - JTBC",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9wMVUzX2R4M1RkMi1FOHk4RUt2Vm9iaU53akp6aVhnQ041a3NxT3hKQVJkTEs4WGxIYlp5MHJfNEdTdklic2JRMVJGYmVDandPSEsyTQ?oc=5",
+   "src": "JTBC",
+   "ma": true,
    "warn": false,
    "big": false
   },
