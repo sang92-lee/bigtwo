@@ -1,7 +1,7 @@
 {
- "t": "2026-12-13T16:29:07+09:00",
+ "t": "2026-12-13T17:04:20+09:00",
  "n": 400,
- "new": 2,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1216,7 +1216,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-08 12:00",
@@ -1371,7 +1371,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 45
+   "more": 46
   },
   {
    "d": "2026-12-08 16:08",
@@ -1415,7 +1415,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 656
+   "more": 657
   },
   {
    "d": "2026-12-08 16:42",
@@ -1729,7 +1729,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 37
+   "more": 38
   },
   {
    "d": "2026-12-09 03:40",
@@ -1885,7 +1885,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 906
+   "more": 907
   },
   {
    "d": "2026-12-09 07:58",
@@ -1958,7 +1958,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-09 08:52",
@@ -2002,7 +2002,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 481
+   "more": 482
   },
   {
    "d": "2026-12-09 09:23",
@@ -2687,7 +2687,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-09 20:25",
@@ -2888,7 +2888,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-10 00:51",
@@ -2959,7 +2959,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 52
+   "more": 53
   },
   {
    "d": "2026-12-10 01:20",
@@ -2988,7 +2988,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 37
+   "more": 39
   },
   {
    "d": "2026-12-10 02:06",
@@ -3526,7 +3526,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 62
+   "more": 64
   },
   {
    "d": "2026-12-10 11:17",
@@ -3737,7 +3737,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-10 16:39",
@@ -3794,7 +3794,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-10 17:31",
@@ -4219,6 +4219,20 @@
    "big": false
   },
   {
+   "d": "2026-12-11 06:32",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "[코스피·코스닥 전 거래일(10일) 주요공시는... 한화오션, 이번엔 4700억 LNG-FSRU 수주 3.7조 잭팟 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5DUVZLU2RlaUNUU3I2WDYzWVlnTm9pS2MxTGR0RVdkeUd6QU01eTc2ZTd6RWRwU0FoRTFPU1o0NzRpanZQWVdwaGgtQUJIc1BzUTlxSWRGWG5TVlc0UnZZQ3NzbTZ6SXV6aXdYQUlpV3ZaYXPSAXdBVV95cUxNekM3WlJFZWFYOWtYcFAtQzIxVkViQTZTdDVLMk4ydXQ2cGJpZS1BdDVpem1NcGU0YVhUMjNqSHlZVjFIRHl1amxVczRoVUxnaFlRcjNwbkZHYkE2LTJpWTF1TkFfc2x3RzZtclhlak94UVZpWXlBNA?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-11 06:39",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -4399,7 +4413,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-11 08:03",
@@ -4428,7 +4442,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-11 08:53",
@@ -4443,7 +4457,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-11 09:00",
@@ -4514,7 +4528,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 09:54",
@@ -4585,7 +4599,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-11 10:40",
@@ -4670,7 +4684,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-11 11:06",
@@ -4685,7 +4699,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-11 11:17",
@@ -4700,20 +4714,6 @@
    "ma": false,
    "warn": true,
    "big": false
-  },
-  {
-   "d": "2026-12-11 11:20",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, 이틀새 11척 3.7조원 수주…올해 누적 15조원 - 중앙일보",
-   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9aSEpMSlB6eWZjLUJiUXM4Z2ZGZkFKc01ZeVhxUVM2eWRiRWV4VUsxT0xPWl9CeUhwWEhrMlNrRC1GWFZGbFhUcGRadDd5MEZTX0dWa1Nn?oc=5",
-   "src": "중앙일보",
-   "ma": false,
-   "warn": false,
-   "big": true
   },
   {
    "d": "2026-12-11 11:30",
@@ -4840,7 +4840,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 29
   },
   {
    "d": "2026-12-11 14:03",
@@ -4855,7 +4855,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 37
   },
   {
    "d": "2026-12-11 14:11",
@@ -4940,7 +4940,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 48
   },
   {
    "d": "2026-12-11 15:38",
@@ -4955,7 +4955,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 15:41",
@@ -5055,7 +5055,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 18:00",
@@ -5141,7 +5141,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-11 21:55",
@@ -5716,7 +5716,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-13 05:55",
