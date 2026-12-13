@@ -148,7 +148,7 @@ window.TTV = (() => {
   // ⑧ 느린 통신 흉내: 받아 오는 요청마다 ms씩 늦춤(폰 통신처럼). 요청이 줄줄이 이어진 화면일수록 크게 느려져서, 어디가 느린지 드러남. slow(0)이면 되돌림
   let F0 = null;
   function slow(ms) { if (!F0) F0 = window.fetch.bind(window); window.fetch = ms > 0 ? (...a) => new Promise(r => setTimeout(r, ms)).then(() => F0(...a)) : F0; return ms; }
-  // 탭을 눌러 다 채워질 때까지 걸린 시간 (id: tToday·tFlow·tHome·tMkt·tWatch·tMine)
+  // 탭을 눌러 다 채워질 때까지 걸린 시간 (id: tToday·tFlow·tHome·tWatch·tMine)
   async function tab(id) { const b = document.getElementById(id); if (!b) return { err: 'no tab ' + id }; const t0 = performance.now(); b.click(); const r = await settle(600, 25000); return { ms: Math.max(0, Math.round(r.ms)), timeout: r.timeout, total: Math.round(performance.now() - t0) }; }
   // 기억해 둔 자료를 비우고 탭을 처음 여는 것처럼 열기: 걸린 시간과 그동안 화면이 밀린 점수
   async function cold(id) { forget(); const n0 = S.cls.length, r = await tab(id); return { ms: r.ms, timeout: r.timeout, shift: shiftSum(n0), shifts: S.cls.slice(n0).filter(c => c.v >= 0.01).slice(0, 6) }; }
