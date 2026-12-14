@@ -1,7 +1,7 @@
 {
- "t": "2026-12-14T20:27:24+09:00",
+ "t": "2026-12-14T22:27:37+09:00",
  "n": 400,
- "new": 2,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -119,62 +119,6 @@
   "SNOW": "Snowflake"
  },
  "items": [
-  {
-   "d": "2026-12-08 10:33",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "이재현 CJ그룹, 대한통운 인수 15년…‘매출 25조’ 목표 절반도 못 미쳐 - 뉴스필드",
-   "u": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQYWd2S1J3R19MS0hGNTAxclVuQWYzZ2M3djhXR0dhNWRPaUZhMnR0N1JFQl9QMWV3eDlfcmdjT0UyNkp6eFpWWEx5UWpBNXFJQUY5QUpDU21aQWFOY1RmQWtjemg1LXZwQk5ZbHV5MzRHaEFHVjB3aWZ1OFZwQXpXVmtFbEZBbzRKSUJUdXhsb2Y5MTVCdk1qeF9wOFdBV3dFcXVNZkhNemwzOXBLRlVZWEJuYkFWeXREUnEyeGQ0RDFnRjhVYWZmMzB0X2lxdndYdF9xa1ktaVpFcVNzNERBNjRZbEIweWdUN2VwaWg4eWlfdE9vV21pT2ZVTHR0dGdCRnlpX3prQlozXzRlWTdFWVJReHhHVWc?oc=5",
-   "src": "뉴스필드",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-08 10:36",
-   "s": "251970.KQ",
-   "nm": "펌텍코리아",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "[리포트 브리핑]펌텍코리아, '계절성 없는 성장, 증설로 이어간다' 목표가 108,000원 - 유안타증권 - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBvd2ZfSVFERFdBWjgwWC1KeVMwbmw3WVBGRnZVdnZfNEhzb2Fod3BrTmZxTTBmOTdpZ09NYV9mRkVUUVBQelQ0blNYcV9NNXdITE5PRmo3MkVLVE15?oc=5",
-   "src": "뉴스핌",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 11:10",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "LS일렉트릭, 콜옵션에 592억 원…LB PE 잔여 지분 37.23% - 한국M&A경제신문",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBSVGNpMk5tZE1HTjRlZkxnaER2aVRDVmZYdEhVVlBkdThudDVHNVAwZVBNc2FlVXZxRTRnbV8zaUVibHhBdW9MeEQxRXFSV3RVUVdwbWpNNER4SnZoUjBJZ3Bxa2RjSC14Vmc?oc=5",
-   "src": "한국M&A경제신문",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-08 11:18",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "TSLA Stock ‘Definitely Moving Lower’ Without SpaceX Deal, Analyst Warns — CFO Plans Share Sale, Retail Sees More Long-Term Trouble",
-   "u": "https://stocktwits.com/news-articles/markets/equity/tsla-stock-lower-without-spacex-deal-analyst-cfo-share-sale-retail-trouble/cN507wKR9uI?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-08 11:31",
    "s": "005930.KS",
@@ -1718,7 +1662,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-09 20:25",
@@ -3220,7 +3164,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 05:00",
@@ -3888,7 +3832,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 56
   },
   {
    "d": "2026-12-11 14:03",
@@ -4103,7 +4047,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-11 18:00",
@@ -4189,7 +4133,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-11 21:55",
@@ -4400,7 +4344,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-12 07:15",
@@ -4529,6 +4473,21 @@
    "big": false
   },
   {
+   "d": "2026-12-12 11:29",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "채무보증 2.6조 짊어진 DL케미칼…Fnc 매각·카리플렉스 투자유치로 돌파구 - 파이낸셜포스트",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBLaWh2LVZVcmk2b3VzVVhnZW5ETHZPcE11M09DNGNhR1dQVTk4UEQ2RVp5bDBUZm05UWlsR0FXdGRfVUhVSndMeEpNR2hsQ0RUX04wVzBiSnZ1aE91WkJxSkdwdTFwOTRwdWdqTWlRWHNEMEE2?oc=5",
+   "src": "파이낸셜포스트",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
    "d": "2026-12-12 11:32",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -4597,20 +4556,6 @@
    "ma": false,
    "warn": false,
    "big": false
-  },
-  {
-   "d": "2026-12-12 12:03",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "채무보증 2.6조 짊어진 DL케미칼…Fnc 매각·카리플렉스 투자유치로 돌파구 By FinancialPost - Investing.com 한국어",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpVlBtTFV1SjB1ZXRQWEJITGJZdGt4RVRNbU1yWkllTDFwcFNNRnFMOVRaTWpOeFJscjNuZHkwT2pjakRhWXFNM09RSWY3NmpXU2hkRkluVHE2cjM2VVVxRUNVUnJBRnF3NUVMdGlHNXc?oc=5",
-   "src": "Investing.com 한국어",
-   "ma": true,
-   "warn": false,
-   "big": true
   },
   {
    "d": "2026-12-12 12:04",
@@ -4779,7 +4724,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-13 05:55",
@@ -4891,7 +4836,8 @@
    "src": "한국정경신문",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-13 15:26",
@@ -4920,7 +4866,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 146
+   "more": 197
   },
   {
    "d": "2026-12-13 16:32",
@@ -5075,7 +5021,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-14 03:30",
@@ -5244,7 +5190,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-14 08:05",
@@ -5273,7 +5219,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 16
   },
   {
    "d": "2026-12-14 08:10",
@@ -5316,7 +5262,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 29
   },
   {
    "d": "2026-12-14 09:55",
@@ -5331,7 +5277,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-14 09:57",
@@ -5346,7 +5292,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-14 09:59",
@@ -5361,7 +5307,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 8
   },
   {
    "d": "2026-12-14 10:09",
@@ -5432,7 +5378,8 @@
    "src": "www.cio.com",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-14 11:03",
@@ -5587,7 +5534,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-14 14:43",
@@ -5772,6 +5719,20 @@
    "big": false
   },
   {
+   "d": "2026-12-14 17:48",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "iM증권 \"현대모비스 램프 사업 물적분할, 일정대로 진행 가능성 높아\" - 브레이크뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE52RkZoWlpRSEZNalZtbDR6dHp4dE90b0x3NnpRYW85NnBQUUdLVG9uMmg1Nl95d2I3R2tCdEFjMFM2UQ?oc=5",
+   "src": "브레이크뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-14 18:45",
    "s": "003490.KS",
    "nm": "대한항공",
@@ -5798,6 +5759,48 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-14 20:32",
+   "s": "MRVL",
+   "nm": "마벨 MRVL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Get Paid Now To Buy Marvell Stock Much Lower",
+   "u": "https://www.trefis.com/stock/mrvl/articles/634480/get-paid-now-to-buy-marvell-stock-much-lower/2026-12-14?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 21:15",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Marvell Drops 8% Before Raising Guidance While Broadcom Rides a $125B AI Run Rate",
+   "u": "https://247wallst.com/investing/2026/12/14/marvell-drops-8-before-raising-guidance-while-broadcom-rides-a-125b-ai-run-rate/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-14 21:15",
+   "s": "MRVL",
+   "nm": "마벨 MRVL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Marvell Drops 8% Before Raising Guidance While Broadcom Rides a $125B AI Run Rate",
+   "u": "https://247wallst.com/investing/2026/12/14/marvell-drops-8-before-raising-guidance-while-broadcom-rides-a-125b-ai-run-rate/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }

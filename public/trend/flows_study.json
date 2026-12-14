@@ -1,238 +1,6 @@
 [
  {
   "d": "2026-12-07",
-  "id": "exp",
-  "k": "공연·여행",
-  "new": false,
-  "q": "공연은 오고 여행은 갈린다는 이유가 숫자와 사실로 맞나, 여행이 약한 건 수요 때문인가 연료 때문인가",
-  "reason": "공부 뒤 큰 소식 1건: 대한항공-아시아나 ‘합병’, 제주국제공항 카운터 이전 - 제주의소리",
-  "flowing": "mixed",
-  "flow_note": "라이브네이션 1년 고점 -0.7%·RS 80, 놀이·오락 업종 22위/130, 추천 목록에 경험 소비 8종목. 항공 업종 47점, 묶음 50일선 위 6→4개, 한 달 -2.8%로 시장보다 약해요.",
-  "num": {
-   "n": 6,
-   "r1m": -2.8,
-   "r3m": 5.2,
-   "a50": 4,
-   "a200": 4,
-   "a50h": [
-    6,
-    5,
-    4
-   ],
-   "acc": 16,
-   "dis": 4,
-   "pw": 3,
-   "tr": "down"
-  },
-  "hyp": [
-   {
-    "t": "공연 수요가 실적으로 확인됨(관객·표 판매가 늘어남)",
-    "for": [
-     "라이브네이션 3분기 매출 101억달러 +19%, 관객 6,110만 명 +19% (분기 보고서, 2026-11-05)",
-     "2026년 공연 표 판매 +13%(10/19 기준), 3분기 선수금 38억달러 +8% 기록 (실적 발표, 2026-11-05)",
-     "놀이·오락 업종 74점 22위/130, 영화·엔터 88점, 라이브네이션 RS 80·200일선 위 (지도 숫자 12/4)"
-    ],
-    "against": [
-     "선수금 +8%로 매출 +19%보다 느려 내년 성장 속도는 낮아질 수 있음 (실적 발표, 2026-11-05)",
-     "라이브네이션 석 달 +10.5%로 아주 강하진 않고 이익 증가율이 분기마다 들쭉날쭉함 (지도 숫자)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "여행 수요보다 연료비가 항공사 이익을 깎는 게 진짜 이유",
-    "for": [
-     "델타 올해 이익 전망 6.50~7.50→5.10~5.60달러(-24%), 연료비 약 60억달러 늘어남, 프리미엄 매출 +18% (알자지라, 2026-10-09)",
-     "미국 제트유 하루 평균 갤런당 4.90달러, 기록상 최고 (NPR, 2026-10-23)",
-     "대한항공 3분기 매출 +25.9%인데 영업이익률 9.4%→8.3%, 고유가 탓 (MTN, 2026-10-15)"
-    ],
-    "against": [
-     "부킹 4분기 객실 박수 +1~3% 전망, 분기 끝에 국제 여행 수요 둔화라고 말함 (쿼터, 2026-11-03)",
-     "항공 업종 47점·유나이티드 200일선 아래, 연료 말고 수요도 약할 수 있음 (지도 숫자)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "부킹 매출 -1%는 여행 수요가 식는 신호",
-    "for": [
-     "부킹 4분기 조정 매출 0~2% 전망, 주가 석 달 -21.9%·200일선 아래 (쿼터 2026-11-03, 지도 숫자)"
-    ],
-    "against": [
-     "-1%는 FTC 관련 9억달러 차감 때문, 조정 매출 +9%·총예약 +10%·객실 박수 +7% (부킹 실적 발표, 2026-11-03)",
-     "힐튼 3분기 객실당 매출 +5.8%, 올해 전망 4~4.5%로 올림 (호텔다이브, 2026-10-27)"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "found",
-  "sum": "공연은 라이브네이션 분기 보고서와 주가 힘이 함께 받쳐줘서 이유가 확인됐어요. 여행은 수요보다 연료비가 항공사 이익을 깎는 쪽이 커요. 호텔은 객실당 매출이 오르며 버티고, 부킹 매출 -1%는 회계상 차감 탓이 커요. 다만 4분기 예약 속도는 느려졌어요.",
-  "why": "라이브네이션 3분기 관객·매출 +19%, 표 판매 +13%(11/5)로 공연에 돈이 와요. 여행은 수요가 남았지만 제트유 최고가(10/23 4.90달러)로 델타가 이익 전망을 24% 낮췄어요. 힐튼 객실당 매출은 +5.8%로 버텨요. 부킹 매출 -1%는 회계상 차감 탓이고, 4분기 예약 속도는 느려졌어요.",
-  "wrong": "라이브네이션 2027년 표 판매나 선수금이 한 자릿수 아래로 꺾이고 주가가 50일선 아래로 가면 공연도 식은 거예요. 제트유가 내려도 항공 주가가 못 오르면 연료가 아니라 수요 문제예요.",
-  "next": "12/7 얼리전트 투자자의 날 여러해 목표, 12/17 통합 대한항공 출범 뒤 주가, 2월 라이브네이션 선수금(3분기 38억달러 +8%)과 부킹 객실 박수 +1~3% 달성 여부",
-  "chain": [
-   {
-    "n": "공연",
-    "sub": "관객·표값",
-    "note": "큰 공연장과 표 판매를 함께 쥔 곳이 병목이에요. 관객이 늘면 표·후원·식음료 매출이 같이 늘어요.",
-    "cos": [
-     "라이브네이션 LYV"
-    ],
-    "why": [
-     {
-      "nm": "라이브네이션 LYV",
-      "why": "3분기 매출 +19%, 관객 6,110만 +19%, 선수금 38억달러 +8%. 1년 고점 -0.7%"
-     }
-    ]
-   },
-   {
-    "n": "호텔",
-    "sub": "객실 단가",
-    "note": "새 호텔이 적게 지어지는데 출장·단체 손님이 늘어 객실 값이 올라요. 브랜드 수수료를 받는 곳이 벌어요.",
-    "cos": [
-     "힐튼 HLT"
-    ],
-    "why": [
-     {
-      "nm": "힐튼 HLT",
-      "why": "3분기 객실당 매출 +5.8%, 점유율 75.8%. 올해 전망 4~4.5%로 올림. 추천 목록 RS 79"
-     }
-    ]
-   },
-   {
-    "n": "항공",
-    "sub": "연료비 싸움",
-    "note": "수요는 있지만 연료값이 이익을 깎아요. 합병으로 좌석 공급을 쥐거나 정유소를 가진 곳이 덜 다쳐요.",
-    "cos": [
-     "대한항공",
-     "얼리전트 ALGT",
-     "델타 DAL"
-    ],
-    "why": [
-     {
-      "nm": "대한항공",
-      "why": "3분기 매출 5조448억 +25.9%, 영업익 4212억 +11.9%. 12/17 아시아나 합병"
-     },
-     {
-      "nm": "얼리전트 ALGT",
-      "why": "선컨트리 통합 진행 중, 올해 조정 주당이익 6달러 넘게 유지. 석 달 +18.4%"
-     },
-     {
-      "nm": "델타 DAL",
-      "why": "프리미엄·마일리지 매출 각 +18%, 정유소 이익 약 7억달러. 이익 전망은 24% 낮춤"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "라이브네이션 관객 +19%·매출 +19%·표 판매 +13%(11/5): 맞음 (분기 보고서, 표 판매는 10/19 기준)",
-   "해외 관객 +29%·북미 +13%: 맞음 (Music Business Worldwide)",
-   "늘어난 관객 절반 넘게가 남의 큰 경기장(+40% 넘게): 확인 못 함",
-   "부킹 3분기 매출 -1%: 숫자는 맞음. FTC 관련 9억달러 차감 탓이고 조정 매출 +9%. 예상 +4~6%는 확인 못 함",
-   "제트유 10월 평균 갤런당 4.64달러 최고: 확인 못 함. 대신 10/23 하루 평균 4.90달러 최고(Argus)는 확인"
-  ],
-  "src": [
-   {
-    "t": "Live Nation Entertainment Form 10-Q (Q3 2026)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "Live Nation Q3 2026 earnings release (8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000052/lyv-2026q3xex991er.htm",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "Live Nation generated $10.1B in Q3, up 19% YoY",
-    "u": "https://musicbusinessworldwide.com/live-nation-generated-10-1b-in-q3-up-19-yoy-as-international-markets-overtook-the-us-in-fan-attendance-this-year",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "Booking Holdings Q3 2026 earnings release (8-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001075531/000107553126000044/q3-26bkngearningsrelease.htm",
-    "d": "2026-11-03"
-   },
-   {
-    "t": "Booking Holdings Q3 2026 earnings summary",
-    "u": "https://quartr.com/events/booking-holdings-inc-bkng-q3-2026_o0mILQyw",
-    "d": "2026-11-03"
-   },
-   {
-    "t": "Jet fuel prices hit a record and holiday airfares soar higher",
-    "u": "https://www.tpr.org/2026-10-23/jet-fuel-prices-hit-a-record-and-holiday-airfares-soar-higher",
-    "d": "2026-10-23"
-   },
-   {
-    "t": "Rising fuel costs slashed Delta's profit outlook despite strong demand",
-    "u": "https://www.aljazeera.com/economy/2026/10/9/rising-fuel-costs-slashed-deltas-profit-outlook-despite-strong-demand",
-    "d": "2026-10-09"
-   },
-   {
-    "t": "Hilton raises full-year RevPAR outlook after strong Q3",
-    "u": "https://www.hoteldive.com/news/hilton-raises-full-year-revpar-outlook-after-strong-q3/872934/",
-    "d": "2026-10-27"
-   },
-   {
-    "t": "대한항공, 3분기 영업이익 4212억…전년비 12%↑",
-    "u": "https://news.mtn.co.kr/article/2026101516173926933",
-    "d": "2026-10-15"
-   },
-   {
-    "t": "대한항공-아시아나 합병 최종 인가…12월17일 '통합 대한항공' 출범",
-    "u": "https://www.hankyung.com/article/202606258615i",
-    "d": "2026-06-25"
-   }
-  ],
-  "px": {
-   "LYV": 191.65,
-   "BKNG": 150.5,
-   "DAL": 83.38,
-   "UAL": 106.96,
-   "003490.KS": 30650.0,
-   "ALGT": 92.58
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-11-03",
-    "t": "부킹 4분기 예약 속도 둔화 전망, 분기 끝에 국제 여행 수요가 식음",
-    "hit": "부킹 4분기 객실 박수 +1~3%, 조정 매출 0~2% 전망(3분기 +7%·+9%에서 둔화)",
-    "who": [
-     {
-      "n": "Quartr",
-      "d": "2026-11-03",
-      "t": "부킹 4분기 예약 속도 둔화 전망, 분기 끝에 국제 여행 수요가 식음",
-      "u": "https://quartr.com/events/booking-holdings-inc-bkng-q3-2026_o0mILQyw"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "호텔",
-    "d": "2026-10-27",
-    "t": "힐튼 3분기 객실당 매출 +5.8%, 점유율 75.8%, 하루 방값 +3.9%. 올해 전망을 3~3.5%에서 4~4.5%로 올렸어요",
-    "s": "Hotel Dive",
-    "u": "https://www.hoteldive.com/news/hilton-raises-full-year-revpar-outlook-after-strong-q3/872934/"
-   },
-   {
-    "b": "항공",
-    "d": "2026-10-15",
-    "t": "대한항공 3분기 매출 5조448억(+25.9%, 분기 최대), 영업익 4212억(+11.9%). 해외발·환승 손님과 반도체 화물이 늘었어요",
-    "s": "MTN",
-    "u": "https://news.mtn.co.kr/article/2026101516173926933"
-   },
-   {
-    "b": "항공",
-    "d": "2026-10-09",
-    "t": "델타 3분기 연료비 41억달러(+62%). 4분기 연료값을 갤런당 4.25달러로 봐요(3분기 3.61달러). 수요는 버티는데 연료가 이익을 깎아요",
-    "s": "Al Jazeera",
-    "u": "https://www.aljazeera.com/economy/2026/10/9/rising-fuel-costs-slashed-deltas-profit-outlook-despite-strong-demand"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-07",
   "id": "culture",
   "k": "문화·엔터",
   "new": false,
@@ -12510,5 +12278,209 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-14",
+  "id": "g-restaurants",
+  "k": "캐주얼외식",
+  "new": false,
+  "q": "캐주얼 식당 손님이 느는 진짜 이유가 '패스트푸드와의 값 차이 축소'인가, 그리고 돈이 정말 이쪽으로 오나",
+  "reason": "공부한 적 없음",
+  "flowing": "mixed",
+  "flow_note": "6종목 한 달 가운데 값 +4.9%(지도 전체 -0.1%), 50일선 위 2→5개. 하지만 석 달 -0.1%, 캐주얼 3곳은 1년 고점서 -15~-19%, CAKE 한 달 -10.9%. 레스토랑 그룹 75점(25위)·식자재유통 83점(7위).",
+  "num": {
+   "n": 6,
+   "r1m": 4.9,
+   "r3m": -0.1,
+   "a50": 5,
+   "a200": 6,
+   "a50h": [
+    2,
+    5,
+    5
+   ],
+   "acc": 12,
+   "dis": 10,
+   "pw": 3,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "패스트푸드값이 올라 값 차이가 줄자 가성비 캐주얼로 옮겨 감",
+    "for": [
+     "칠리스 손님 +6.4%(업계보다 720bp 앞섬), CAKE 손님 +9.5%, BJ's 손님 +8.3% (각 실적 발표, 10/27~11/5)",
+     "맥도날드 미국 비교매출 -0.2%, 패스트푸드 전체 손님 3분기 -2.6%(RMS 집계) (AP, 2026-11-04)",
+     "블랙박스 페르난데스: 최근 캐주얼이 패스트푸드보다 손님 증가가 앞서고, 패스트푸드값 인상이 값 차이를 좁힘 (Vinetur, 2026-12-04)"
+    ],
+    "against": [
+     "외식 전체 손님 -1.9%, 매출 +1.7%는 값 인상 덕 — 파이 자체는 줄어요 (Vinetur, 2026-12-04)",
+     "맥도날드는 9~10월 비교매출이 다시 플러스, 묶음 할인으로 반격 중 (AP, 2026-11-04)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "업종 흐름이 아니라 몇몇 브랜드의 실행력(가성비 메뉴·광고) 덕",
+    "for": [
+     "같은 회사 안 매기아노스 -3.4%, 노스 이탈리아 -3% (브링커 10/28·CAKE 10/27 발표)",
+     "CAKE 손님 +9.5%가 캐주얼 지수보다 940bp 앞섬 → 캐주얼 업계 손님은 약 0% (계산값)"
+    ],
+    "against": [
+     "서로 다른 세 회사가 같은 분기에 손님 +6~9%, 블랙박스도 업종 단위로 캐주얼이 패스트푸드를 앞선다고 봄 (2026-12-04)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "작년 4분기가 약해서 생긴 기저효과",
+    "for": [
+     "CAKE 2025년 4분기 비교매출 -2.2%·손님 약 -4%, 캐주얼 지수도 3→4분기 410bp 하락 (Restaurant Business, 2026년 2월)"
+    ],
+    "against": [
+     "칠리스 3년 누적 비교매출 +52%, 작년 3분기 +21% 위에서 또 +10% — 쉬운 비교만으론 설명 안 돼요 (NRN, 10/28)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "회사 셋의 손님 증가, 맥도날드·패스트푸드 손님 감소, 블랙박스 설명이 같은 방향이라 '패스트푸드 대신 가성비 캐주얼' 이유는 확인돼요. 다만 캐주얼 업계 전체 손님은 거의 제자리(계산값)라 몇몇 가성비 브랜드가 몫을 가져가는 모양이고, 주가는 석 달째 제자리예요.",
+  "why": "패스트푸드값이 올라 값 차이가 줄자 손님이 가성비 좋은 캐주얼 식당으로 옮겨요. 칠리스 손님 +6.4%, 치즈케이크 +9.5%, BJ's +8.3%인데 맥도날드 미국 비교매출 -0.2%, 패스트푸드 손님 -2.6%예요. 블랙박스도 같은 이유를 댔어요. 다만 외식 전체 손님은 줄고 캐주얼 안에서도 가성비 브랜드만 이겨요.",
+  "wrong": "맥도날드 묶음 할인 전국 출시 뒤 패스트푸드 손님이 플러스로 돌고, 칠리스·치즈케이크 손님 증가가 2~3%대로 꺾이면 이유가 약해져요. 캐주얼 주가가 200일선 아래로 가도 신호예요.",
+  "next": "2027년 1월 말~2월: 칠리스(회사 목표 한 자릿수 중반)·CAKE 4분기 손님 수, 맥도날드 4분기 미국 비교매출과 묶음 할인 효과",
+  "chain": [
+   {
+    "n": "캐주얼다이닝",
+    "sub": "가성비 식당",
+    "note": "값 대비 양·질로 패스트푸드 손님을 뺏는 자리예요. 캐주얼 업계 손님은 제자리인데 몇 브랜드만 +6~9%라, 같은 업종 안에서도 이기는 곳만 돈을 벌어요.",
+    "cos": [
+     "브링커 인터내셔널 EAT",
+     "BJ's 레스토랑 BJRI",
+     "치즈케이크팩토리 CAKE"
+    ],
+    "why": [
+     {
+      "nm": "브링커 인터내셔널 EAT",
+      "why": "칠리스 비교매출 +10.1%(손님 +6.4%), 22분기 연속 성장, 연 주당이익 목표 13.30~13.90달러로 올림"
+     },
+     {
+      "nm": "BJ's 레스토랑 BJRI",
+      "why": "손님 +8.3%, 매장 이익률 12.5%→14.7%, 연 비교매출 목표 약 4.7%로 올림"
+     },
+     {
+      "nm": "치즈케이크팩토리 CAKE",
+      "why": "비교매출 +15.2%(손님 +9.5%), 매출 10.33억 달러(작년 9.07억). 노스 이탈리아 -3%, 한 달 주가 -10.9%"
+     }
+    ]
+   },
+   {
+    "n": "식자재유통",
+    "sub": "식당 납품",
+    "note": "체인보다 독립 식당 납품이 늘어요. 외식 손님 전체가 줄어도 독립 식당 몫을 넓히는 유통사가 이익을 내요.",
+    "cos": [
+     "US 푸즈 USFD",
+     "셰프스웨어하우스 CHEF"
+    ],
+    "why": [
+     {
+      "nm": "US 푸즈 USFD",
+      "why": "독립식당 물량 +5.0%(22분기 연속 몫 증가), 체인 -1.5%, 조정 영업현금이익 +9.9%, 매출 +2.1%"
+     },
+     {
+      "nm": "셰프스웨어하우스 CHEF",
+      "why": "고급 독립식당 납품. 지도 숫자 이익 +52%·매출 +11%(3분기 발표는 검색으로 확인 못 함)"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "맥도날드 미국 비교매출 -0.2%(11/4): 맞음. 첫 감소지만 9~10월은 다시 플러스였어요",
+   "칠리스 +10.1%: 맞음(10/28, 회계 2027년 1분기). 손님 +6.4%, 값 +3.7%",
+   "치즈케이크팩토리 +15.2%: 맞음(10/27). 손님 +9.5%가 대부분",
+   "BJ's 손님 +8.3%: 맞음. 비교매출은 +8.1%, 객단가 -0.2%",
+   "블랙박스 손님 -1.9%·매출 +1.7%와 '캐주얼이 패스트푸드를 앞섬': 맞음(Vinetur 12/4 재인용, 원문은 확인 못 함)"
+  ],
+  "src": [
+   {
+    "t": "Brinker International Reports First Quarter Fiscal 2027 Results",
+    "u": "https://www.franchising.com/news/20261028_brinker_international_reports_first_quarter_fiscal_2027_results_and_updates.html",
+    "d": "2026-10-28"
+   },
+   {
+    "t": "Brinker's 2027 off to a strong start as Chili's compounds same-store sales growth",
+    "u": "https://www.nrn.com/casual-dining/brinker-s-2027-off-to-a-strong-start-as-chili-s-compounds-year-over-year-sales-growth",
+    "d": "2026-10-28"
+   },
+   {
+    "t": "Cheesecake Factory Q3 2026 Earnings Call Transcript",
+    "u": "https://www.benzinga.com/node/62641425",
+    "d": "2026-10-27"
+   },
+   {
+    "t": "BJ's (NASDAQ:BJRI) delivers impressive Q3 2026",
+    "u": "https://stockstory.org/us/stocks/nasdaq/bjri/news/earnings/bjs-nasdaqbjri-delivers-impressive-q3-2026",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "McDonald's US sales fall as more customers struggle with the high cost of living (AP)",
+    "u": "https://www.wcax.com/2026/11/04/mcdonalds-us-sales-fall-more-customers-struggle-with-high-cost-living/?outputType=amp",
+    "d": "2026-11-04"
+   },
+   {
+    "t": "U.S. Restaurant Visits Fell 1.9% Through Early November, Black Box Intelligence Found",
+    "u": "https://www.vinetur.com/en/20261204112635/us-restaurant-visits-fell-19-through-early-november-black-box-intelligence-found.html",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "US Foods reports 10% rise in Q3 adjusted EBITDA as revenue falls below estimates",
+    "u": "https://finviz.com/news/417136/us-foods-reports-10-rise-in-q3-adjusted-ebitda-as-revenue-falls-below-estimates",
+    "d": "2026-09-26"
+   }
+  ],
+  "px": {
+   "CAKE": 97.73,
+   "EAT": 214.76,
+   "BJRI": 61.92,
+   "ARMK": 58.65,
+   "CHEF": 109.22,
+   "USFD": 112.81
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "캐주얼다이닝",
+    "d": "2026-10-28",
+    "t": "칠리스가 다음 분기부터 비교매출이 한 자릿수 중반으로 느려진다고 예고",
+    "hit": "브링커(칠리스): 1분기 +10.1%에서 4~6%대로 둔화 예상, 손님은 플러스 유지 목표",
+    "who": [
+     {
+      "n": "Nation's Restaurant ",
+      "d": "2026-10-28",
+      "u": "https://www.nrn.com/casual-dining/brinker-s-2027-off-to-a-strong-start-as-chili-s-compounds-year-over-year-sales-growth"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "식자재유통",
+    "d": "2026-09-26",
+    "t": "9/26 끝난 분기 US 푸즈 독립식당 물량 +5.0%, 체인 -1.5%. 체인(패스트푸드 포함)은 줄고 동네 식당 납품은 늘어요. 연 매출 목표는 4~6%→4~5%로 좁힘",
+    "s": "US Foods 3분기 발표(finv",
+    "u": "https://finviz.com/news/417136/us-foods-reports-10-rise-in-q3-adjusted-ebitda-as-revenue-falls-below-estimates"
+   },
+   {
+    "b": "캐주얼다이닝",
+    "d": "2026-11-05",
+    "t": "BJ's는 손님이 늘면서 매장 이익률도 12.5%→14.7%로 올라 매장 이익 5,290만 달러(+1,150만). 손님 증가가 이익으로 이어져요",
+    "s": "StockStory",
+    "u": "https://stockstory.org/us/stocks/nasdaq/bjri/news/earnings/bjs-nasdaqbjri-delivers-impressive-q3-2026"
+   },
+   {
+    "b": "캐주얼다이닝",
+    "d": "2026-10-27",
+    "t": "치즈케이크팩토리 손님 +9.5%가 캐주얼 지수보다 940bp 앞섬. 계산하면 캐주얼 업계 전체 손님은 거의 0%라, 이기는 브랜드만 이겨요",
+    "s": "Benzinga 실적 통화 기록",
+    "u": "https://www.benzinga.com/node/62641425"
+   }
+  ],
+  "applied": true
  }
 ]
