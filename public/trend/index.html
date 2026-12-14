@@ -410,7 +410,7 @@ async function fillKo(L){await KOP;let M0={};try{M0=JSON.parse(localStorage.getI
   for(const s of need){const r=NIDX&&NIDX.l.find(r=>r[0]===s);if(r){rememberName(s,r[1]);n++;continue}
     const L=await netFind(s.replace(/\.K[SQ]$/,''));if(L===null)continue;const x=L.find(y=>y.s===s);if(x&&x.name){rememberName(s,x.name);n++}else M0[s]=Date.now()}
   if(need.length)try{localStorage.setItem('tt-nomiss',JSON.stringify(M0))}catch(e){}return n}
-const koPatch=root=>root.querySelectorAll('.rowi[data-s]').forEach(b=>{const s=b.dataset.s,t1=b.querySelector('.t1');if(!t1)return;const tk=t1.querySelector('.tk'),k=nmSmall(s);if(tk)tk.textContent=nmBig(s);if(!k)return;const o=t1.querySelector('.ko');if(o)o.textContent=k;else t1.append(el('span',{class:'ko',text:k}))});
+const koPatch=root=>root.querySelectorAll('.rowi[data-s]').forEach(b=>{const s=b.dataset.s,t1=b.querySelector('.t1');if(!t1)return;const tk=t1.querySelector('.tk'),k=nmSmall(s),same=(e,v)=>e.textContent.replace(/[\s\u2060]/g,'')===String(v).replace(/[\s\u2060]/g,'');if(tk&&!same(tk,nmBig(s)))tk.textContent=nmBig(s);if(!k)return;const o=t1.querySelector('.ko');if(o){if(!same(o,k))o.textContent=k}else t1.append(el('span',{class:'ko',text:k}))});
 function symInput(inp){const box=el('div',{class:'finds'});let t=0;
   inp.addEventListener('input',()=>{clearTimeout(t);const v=inp.value.trim();inp.dataset.sym='';if(!/[가-힣]/.test(v)){box.replaceChildren();return}
     t=setTimeout(async()=>{const L=await findSym(v);if(inp.value.trim()!==v)return;box.replaceChildren(...L.map(x=>el('button',{type:'button',onclick:()=>{inp.value=x.s;inp.dataset.sym=x.s;rememberName(x.s,x.name);box.replaceChildren()}},[el('b',{text:x.name}),el('span',{text:`${x.s} · ${x.mkt}`})])))},250)});
@@ -2949,7 +2949,7 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
   if(D){const nb=D.brk.length,nn=(D.near||[]).length;
     // 추천 종목·1단계 목록은 물길 탭 '신호 전 후보' 한 곳에만 (12/13 해기 "중복인 것도 많아 보이고" → "한 곳에만"). 여기는 몇 개인지와 가는 줄만
     const nf=((D.focus&&D.focus.length?D.focus:D.near)||[]).length,n1=(D.st1||[]).length;
-    buy.append(navList([nf+n1?navRow(`추천 후보 ${nf}개 · 1단계 ${n1}개`,'물길 탭에서 보기',()=>{flowTab.want='신호 전 후보';flowTab()}):null,navRow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개`,'관심 탭에서 전부 보기',()=>watch($('view')))]))}
+    buy.append(navList([nf+n1?navRow(`추천 후보 ${nf}개 · 1단계 ${n1}개`,D.mk&&D.mk.bad?'지금은 지켜만 봐요 · 물길 탭':'물길 탭에서 보기',()=>{flowTab.want='신호 전 후보';flowTab()}):null,navRow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개`,D.mk&&D.mk.bad?'조정장엔 안 사요 · 관심 탭':'관심 탭에서 전부 보기',()=>watch($('view')))]))}
   const H=loadMine(),R=[];
   await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);
     R.push({s:h.s,a:r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),t:r.out[0][0],why:r.out[0][2].split(/[.\n]/)[0],g:q.price/h.cost-1,gn:pxNow(q)/h.cost-1,h,q,r})}catch(e){}}));
@@ -2996,7 +2996,10 @@ async function agradeCard(V){const D=await loadAG();await KOP;if(!D)return null;
   fillN();
   const tyBar=TYL.length>1?el('div',{class:'fbar',cx:'g3',role:'group','aria-label':'종목 유형'},[[null,'전체'],...TYL.map(k=>[k,TYS[k]])].map(([k,t])=>el('button',{type:'button','aria-pressed':String(TF===k),onclick:e=>{TF=k;[...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));fillN()}},[tx(t),k?el('b',{text:String(N.filter(x=>x.ty===k).length)}):null]))):null;
   return grp(T,D.brk.length+N.length,sub,[
-    (()=>{const OKb=D.brk.filter(mmOK),NOb=D.brk.filter(x=>!mmOK(x));return el('div',{},[el('div',{class:'pacct',text:OKb.length?(D.mk&&D.mk.bad?`돌파한 종목 ${OKb.length} · 조정장이라 지금은 안 사요`:`사는 자리 ${OKb.length} (미너비니 기준 통과)`):'미너비니 기준으로 사는 자리 없음 · 오늘은 기다려요'}),OKb.length?el('div',{class:'rows'},OKb.map(x=>row(x,'brk'))):null,
+    (()=>{const OKb=D.brk.filter(mmOK),bad=!!(D.mk&&D.mk.bad),n=bad?0:OKb.length,sec=(k,t)=>el('div',{class:'sec'},[el('span',{text:k}),el('span',{text:t})]);
+      // 답 카드: 오늘 살 종목이 몇 개인지 크게, 없으면 왜·언제 다시·그때 볼 후보를 칸으로. 미너비니(모델) 기준
+      return el('div',{cx:'st12'},[hcard({tag:'div',ic:'watch',col:'var(--orange)',name:'오늘 살 종목',when:'미너비니 기준',val:n?n+'개':'없음',kids:[el('div',{class:'fb'},bad?[sec('이유','조정장엔 새로 사지 않아요'),sec('현금','들고 기다려요'),sec('언제 다시','팔로스루 데이가 나온 뒤'),sec('그때 후보',(hasCg?`A ${NA.length}개`:`${N.length}개`)+(OKb.length?` · 이미 돌파 ${OKb.length}개`:''))]:n?[sec('시장',D.mk&&D.mk.ok?'상승장 · 정상 크기':'보통 장 · 평소의 절반 크기'),sec('사는 자리','살 값에서 5% 안 · 거래량 1.4배')]:[sec('이유','기준을 통과해 돌파한 종목이 없어요'),sec('할 일','코앞 종목이 살 값을 넘는 날을 기다려요')])]}),
+        OKb.length?el('div',{class:'pacct',text:bad?`이미 돌파한 종목 ${OKb.length} · 지켜만 봐요`:`사는 자리 ${OKb.length}`}):null,OKb.length?el('div',{class:'rows'},OKb.map(x=>row(x,'brk'))):null,
       ])})(),
     N.length?el('div',{class:'pacct',text:hasF?(hasCo?(hasCg?`A 살 후보 ${NA.length} · B 지켜봄 ${NB.length}${NL.length?' · 차트 대장 '+NL.length:''}`:`돌파 직전 ${N.length} · SEPA 회사 ${NA.length} · 회사 기준 밖·전망 꺾임 ${NC.length}`):`돌파 직전 ${N.length} · A(SEPA 3~4점, 정상 크기) ${NA.length} · B(1~2점, 절반) ${NB.length} · C(0점, 안 삼) ${NC.length}`):`피벗 코앞 ${N.length} · 돌파를 기다리는 후보`}):null,tyBar,N.length?nearBox:null,
     ...(D.st1&&D.st1.length?[el('div',{class:'pacct',text:`1단계에서 올라오는 종목 ${D.st1.length} · 사지 않고 지켜봐요`}),st1Fold(D,have),st1Help(D)]:[])])}
@@ -3233,17 +3236,19 @@ function mktVerdict(M){
   let pilot=false;if(V3&&MD&&!MD.bad&&MD.since!=null&&MD.since<=125){const st=new Date(Date.now()-MD.since*1.45*864e5).toISOString().slice(0,10);let won=false;try{won=loadClosed().some(c=>c.ret>0&&c.end>=st)||loadMine().some(h=>QC[h.s]&&QC[h.s].price/h.cost-1>=0.10)}catch(e){}pilot=!won}
   const exp=tone==='ok'?'75~100%':tone==='meh'?'25~50%':'0~25%',rk=MD?(M.ag.risk||0.025)*(MD.ok?1.25:MD.bad?(V3?0:0.5):0.5)*STRK()*(pilot&&MD.ok?0.5:1):tone==='ok'?0.025:tone==='meh'?0.02:0.01; // 15년 계좌 시뮬레이션(8번 평균 연 20%): 기본 2% × 시장(좋음 1.25 · 나쁨 0.5), 파워 플레이는 좋은 장에 3.5%
   const big=MD?(MD.ok?'상승장':MD.bad?'조정장':'보통 장'):word;
+  // 12/14 해기 "사야 할 종목들이 잘 안 보이는 게 흠 · 장이 안 좋아서 현금 보유가 할 일이라는 건지 어렵네": 답을 문장 속에 묻지 않고 이름표 칸으로. 모델(책) 기준이고 결정은 해기 몫
+  const cells=!MD?null:MD.bad&&V3?[['새로 사기','안 사요 · 미너비니 기준'],['현금','들고 기다려요'],['보유 종목','손절선을 현재가 -5%로 올려요'],['언제 다시','팔로스루 데이가 나온 뒤']]:MD.ok?[['새로 사기',pilot?'절반 크기로 시작해요 · 미너비니 기준':'크게 사는 때예요 · 미너비니 기준'],['크기',lossTxt(1.25)]]:[['새로 사기','작게 사요 · 미너비니 기준'],['크기','평소의 절반 · 주식은 계좌의 절반까지'],['손실 한도',lossTxt(0.5)]];
   let ev='',evs='';try{const sp=M.ag.mi&&M.ag.mi.spy;if(sp&&sp.length>=200){const c=sp[sp.length-1],m200=sp.slice(-200).reduce((a,b)=>a+b,0)/200,hi=Math.max(...sp);evs=`S&P500 200일선 ${c>m200?'위':'아래'} · 고점에서 ${((c/hi-1)*100).toFixed(1)}%`+(B&&B.n!=null?`\n대장주 돌파 ${B.n}개 · ${B.bad?'적음':B.good?'많음':'보통'}`:'');ev=`S&P500이 200일선 ${c>m200?'위':'아래'}예요(고점에서 ${((c/hi-1)*100).toFixed(1)}%)`+(B&&B.n!=null?`. 최근 대장주 돌파 ${B.n}개로 ${B.bad?'적어요':B.good?'많아요':'보통이에요'}`:'')+'.'}}catch(e){}
-  return{big,ev,evs,sc,tone,word,act:act+(pilot&&tone==='ok'?' 조정장이 끝난 직후라 절반 크기로 시작해요. 산 종목이 +10% 가거나 이익으로 팔면 정상 크기로 돌아가요.':''),pilot,why,exp,expMax:tone==='ok'?1:tone==='meh'?0.5:0,rk,v3:V3,maxpos:(M.ag&&String(M.ag.ver||'')>='v3'&&M.ag.maxpos)||(V3?6:8)}
+  return{big,ev,evs,cells,sc,tone,word,act:act+(pilot&&tone==='ok'?' 조정장이 끝난 직후라 절반 크기로 시작해요. 산 종목이 +10% 가거나 이익으로 팔면 정상 크기로 돌아가요.':''),pilot,why,exp,expMax:tone==='ok'?1:tone==='meh'?0.5:0,rk,v3:V3,maxpos:(M.ag&&String(M.ag.ver||'')>='v3'&&M.ag.maxpos)||(V3?6:8)}
 }
 // 시장 날씨 카드(오늘): 긴 문단 대신 '할 일'·'근거' 이름표 칸 — 시장 화면과 같은 판정을 한눈에 (2026-12-03 마감)
 // 맨 위 시장 날씨 카드(오늘 탭): 전에 본 판정(MKV0)이 있으면 그걸로 바로 채워서 '…' → 글로 바뀌는 게 안 보이게. 새 자료가 오면 fill(v,1)로 달라진 것만 바꿈.
 // 새 자료를 기다리는 동안은 data-wait(당겨서 새로 받기가 이게 없어질 때까지 기다림)
 const mktCard=()=>{const mb=hcard({ic:'mkt',col:'var(--orange)',name:'시장 날씨',val:'…',note:'불러오는 중',go:()=>market($('view')),flame:1});mb.dataset.wait='1';
-  mb.fill=(v,done)=>{const b=mb.querySelector('.hv b'),w=v.big||v.word,k=v.tone+'|'+v.act+'|'+(v.evs||'');if(b&&b.textContent!==w)b.textContent=w;
-    if(mb.dataset.k!==k){mb.dataset.k=k;mb.classList.remove('t-ok','t-meh','t-bad');mb.classList.add('t-'+v.tone);(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn,.hfb'))}if(done){delete mb.dataset.wait;try{localStorage.setItem('tt-mkv',JSON.stringify({big:v.big,word:v.word,tone:v.tone,act:v.act,evs:v.evs}))}catch(e){}}};
+  mb.fill=(v,done)=>{const b=mb.querySelector('.hv b'),w=v.big||v.word,k=v.tone+'|'+v.act+'|'+(v.evs||'')+'|'+(v.cells?v.cells.length:0);if(b&&b.textContent!==w)b.textContent=w;
+    if(mb.dataset.k!==k){mb.dataset.k=k;mb.classList.remove('t-ok','t-meh','t-bad');mb.classList.add('t-'+v.tone);(h=>h&&h.replaceWith(mktNote(v)))(mb.querySelector('.hn,.hfb'))}if(done){delete mb.dataset.wait;try{localStorage.setItem('tt-mkv',JSON.stringify({big:v.big,word:v.word,tone:v.tone,act:v.act,evs:v.evs,cells:v.cells}))}catch(e){}}};
   {let v0=MKV0;if(!v0)try{v0=JSON.parse(localStorage.getItem('tt-mkv')||'null')}catch(e){}if(v0&&v0.tone)mb.fill(v0)}return mb};
-const mktNote=(v,k2)=>el('div',{class:'fb hfb'},[el('div',{class:'sec'},[el('span',{text:'할 일'}),el('span',{text:v.act})]),v.evs?el('div',{class:'sec'},[el('span',{text:k2||'근거'}),el('span',{cx:'dots',text:v.evs})]):null]);
+const mktNote=(v,k2)=>el('div',{class:'fb hfb'},[...(v.cells?v.cells.map(([a,b])=>el('div',{class:'sec'},[el('span',{text:a}),el('span',{text:b})])):[el('div',{class:'sec'},[el('span',{text:'할 일'}),el('span',{text:v.act})])]),v.evs?el('div',{class:'sec'},[el('span',{text:k2||'근거'}),el('span',{cx:'dots',text:v.evs})]):null]);
 // 관심 탭 맨 위 카드 (12/13 해기 "관심에도 시장 날씨가 있네 · 중복이잖아 · 다른 걸 넣든가"): 시장 날씨 대신 내 관심 종목이 지금 어디쯤인지.
 //   큰 글 = 사는 자리(조정장엔 '돌파') N · 코앞 N · 기다림, 할 일 한 줄, 살 값에 가까운 순 셋. 색은 시장 판정을 따름(조정장 = 짙은 빨강). 점검이 끝나면 fill()로 달라진 것만 바꿈
 const wCard=()=>{const c=hcard({tag:'div',ic:'watch',name:'내 관심',val:'…',note:'점검하는 중',flame:1});
