@@ -1,7 +1,7 @@
 {
- "t": "2026-12-14T10:13:37+09:00",
+ "t": "2026-12-14T12:27:38+09:00",
  "n": 400,
- "new": 19,
+ "new": 12,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -119,163 +119,6 @@
   "SNOW": "Snowflake"
  },
  "items": [
-  {
-   "d": "2026-12-07 22:56",
-   "s": "MOD",
-   "nm": "모덱서스 MOD",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "냉각",
-   "t": "Samsung Nears $15 Billion Acquisition Of Modexus; Stock Soars 50%",
-   "u": "https://finance.yahoo.com/m/7395f2ac-5353-30b6-9bbb-4fbad3bdd48a/samsung-nears-%2415-billion.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 69
-  },
-  {
-   "d": "2026-12-07 23:44",
-   "s": "GEV",
-   "nm": "GE버노바 GEV",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "GE Vernova Secures Contract to Supply Three Gas Turbines for 150 MW Canadian Power Project",
-   "u": "https://investorshub.advfn.com/market-news/article/41355/ge-vernova-secures-contract-to-supply-three-gas-turbines-for-150-mw-canadian-power-project?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 23:50",
-   "s": "SNDK",
-   "nm": "샌디스크 SNDK",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "Sandisk Sinks 12% as Bernstein Warns Memory Prices Will “Peak in 6/12 Months”",
-   "u": "https://www.tikr.com/blog/sandisk-sinks-12-as-bernstein-warns-memory-prices-will-peak-in-6-12-months?ref=yahoofinance&tlnk=yf-261207-7h25qfcr&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "more": 7
-  },
-  {
-   "d": "2026-12-08 00:11",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Tesla-SpaceX merger off, more issues for Nvidia, OpenAI slowdown hurts Microsoft",
-   "u": "https://finance.yahoo.com/video/tesla-spacex-merger-off-more-issues-for-nvidia-openai-slowdown-hurts-microsoft-151151789.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 00:11",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Tesla-SpaceX merger off, more issues for Nvidia, OpenAI slowdown hurts Microsoft",
-   "u": "https://finance.yahoo.com/video/tesla-spacex-merger-off-more-issues-for-nvidia-openai-slowdown-hurts-microsoft-151151789.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 00:11",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Tesla-SpaceX merger off, more issues for Nvidia, OpenAI slowdown hurts Microsoft",
-   "u": "https://finance.yahoo.com/video/tesla-spacex-merger-off-more-issues-for-nvidia-openai-slowdown-hurts-microsoft-151151789.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 01:00",
-   "s": "DIS",
-   "nm": "디즈니 DIS",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "Disney (DIS) Upgraded to Buy: Here's Why",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/disney-dis-upgraded-buy-heres-160008821.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 01:35",
-   "s": "BE",
-   "nm": "블룸에너지 BE",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "Bloom Energy Is Up 60% on a SpaceX Contract That Doesn’t Exist Yet",
-   "u": "https://www.barchart.com/story/news/9171748/bloom-energy-is-up-60-on-a-spacex-contract-that-doesnt-exist-yet?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 01:55",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 미국 모덱서스 인수 근접 ‘20조 원 규모 빅딜 예상’ - 아세안익스프레스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5Hbjk4eU02bzQ5bFJiVFBMV3lsMHJVNFpyZENOSURnWWpfaXJfNkpVd1dFbXZYbHZvcGJtbHZQZUFXMFFwbVRITzV6NjNHMUN4UkI4Y2UxNVVWbTAzTTJ1b0xaUTEtR18z?oc=5",
-   "src": "아세안익스프레스",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 65
-  },
-  {
-   "d": "2026-12-08 02:03",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Jim Cramer Says Nvidia Isn’t the Next Fannie Mae. The Financial Crisis of 2008 Offers Investors a Warning Anyway.",
-   "u": "https://247wallst.com/investing/2026/12/07/jim-cramer-says-nvidia-isnt-the-next-fannie-mae-the-financial-crisis-of-2008-offers-investors-a-warning-anyway/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 02:41",
-   "s": "BRK-B",
-   "nm": "버크셔 BRK-B",
-   "f": "fin",
-   "fk": "금융",
-   "b": "",
-   "t": "Switzerland’s Lindt Would Like to Buy Berkshire’s See’s Candies. Could It Happen?",
-   "u": "https://finance.yahoo.com/m/29472319-df28-384a-9fe6-39122543b9f3/switzerland%E2%80%99s-lindt-would.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-08 02:42",
    "s": "SNDK",
@@ -1500,7 +1343,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-09 08:52",
@@ -2229,7 +2072,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-09 20:25",
@@ -2530,7 +2373,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 54
+   "more": 55
   },
   {
    "d": "2026-12-10 02:06",
@@ -3279,7 +3122,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-10 16:39",
@@ -3731,7 +3574,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 05:00",
@@ -4030,7 +3873,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-11 09:00",
@@ -4101,7 +3944,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-11 09:54",
@@ -4243,7 +4086,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-11 11:06",
@@ -4258,7 +4101,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-11 11:17",
@@ -4399,7 +4242,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 43
+   "more": 46
   },
   {
    "d": "2026-12-11 14:03",
@@ -4414,7 +4257,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 47
+   "more": 49
   },
   {
    "d": "2026-12-11 14:11",
@@ -4499,7 +4342,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 54
+   "more": 56
   },
   {
    "d": "2026-12-11 15:38",
@@ -4614,7 +4457,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-11 18:00",
@@ -4700,7 +4543,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-11 21:55",
@@ -4911,7 +4754,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-12 07:15",
@@ -5276,7 +5119,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-13 05:55",
@@ -5419,6 +5262,21 @@
    "big": false
   },
   {
+   "d": "2026-12-13 18:00",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산건설, 서울 천호8구역 재개발 수주…올해 도시정비사업 6조원 돌파 - jinju.news",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQbHBVTHYyT0x3aVJUSF91Z1p2clhLZ3FvTlItYlhoZUduWm5haGRoSEdUUmF3VEdWaGlvajFqcWNFRkhjUjkzNmJ2RkpSWWRIejl2ZGkwYzdKZ0d2ZVRvNFJGX184d0pZUEk2RjlPaDdnQQ?oc=5",
+   "src": "jinju.news",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 34
+  },
+  {
    "d": "2026-12-13 21:08",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -5543,7 +5401,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-14 03:30",
@@ -5712,7 +5570,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-14 08:05",
@@ -5741,7 +5599,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 3
   },
   {
    "d": "2026-12-14 08:10",
@@ -5770,22 +5628,35 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 8
   },
   {
-   "d": "2026-12-14 09:40",
+   "d": "2026-12-14 09:55",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "[M&A 캘린더] [12월 14~18일] 현대모비스, 14일 램프사업 분할 매수청구권 마감 - 딜사이트",
+   "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5yY25xOWtMeC1tQmQ5bHVTZGljejBiSF9TMEFHSXgtb3d4ZGg1Z3NCR3lBUHRVVnNKRW5HQllWdmVUaHhDWGVvSEh2ME50b28?oc=5",
+   "src": "딜사이트",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 09:57",
    "s": "000150.KS",
    "nm": "두산",
    "f": "",
    "fk": "",
    "b": "",
-   "t": "두산건설, 천호8구역 재개발 수주⋯올해 도시정비사업 6조원 돌파 - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE15MUJuUm5ybjNWall2SHgyUG5LQjMwVGhnZHJWcmRJTjFoZ01oeFIybWkzZjlEWERoMldxQjFBQzJ6MVdsTDVVaDBTQ2pvLU1XaktMZA?oc=5",
-   "src": "이투데이",
+   "t": "두산건설, 서울 강동 천호8구역 2301억원 수주 - 중앙이코노미뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE12b2hndi1OY1YwV3dpMHA3R3ZTcHcyVWhoUllyRmt3UTJKN0w4LS04c2czajBtdjdWbi1fTFEwZ1B1WHVNTjNQX3B1WGJIYnhKbm50QUFJZW92MXh0Qk8tWDQyRFpoMlprZFlSR3NkQ1ZJdw?oc=5",
+   "src": "중앙이코노미뉴스",
    "ma": false,
    "warn": false,
-   "big": true,
-   "more": 8
+   "big": true
   },
   {
    "d": "2026-12-14 10:01",
@@ -5799,7 +5670,134 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
+   "big": true,
+   "more": 2
+  },
+  {
+   "d": "2026-12-14 10:03",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산퓨얼셀, HyAxiom에 PAFC 연료전지 CSA 공급 계약 체결 - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9oZFVWMDNmNWpKdE5sU1BwZDBCSXRCRWlvM0NhSTdoc2hwUFpGRjMxZ1RLT3VHR1M5WGRva3dSeXZoeTllX0ppb0tvejdrVDQtMTlxSTgwY0FiakdOTUhkbENDTjE2UjVGYU1MX2ZNWW1RZw?oc=5",
+   "src": "톱스타뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 10:14",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "두산 SK실트론 2조3000억 인수…반도체로 3대 축 구축 - 자본시장뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zQ2RIS0p2cHNvUjJkODZRZDhzbzdDVXJqUDBsWm90N0xMSFctT3RoTHZuTDA4NjdWcmZURldGbnBQbjhSc2piODIzMW5lQ3F6ZkRCYk94WlQzSk1jUlhiWkF5c1NKbE1f?oc=5",
+   "src": "자본시장뉴스",
+   "ma": true,
+   "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-14 10:14",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산 SK실트론 2조3000억 인수…반도체로 3대 축 구축 - 자본시장뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zQ2RIS0p2cHNvUjJkODZRZDhzbzdDVXJqUDBsWm90N0xMSFctT3RoTHZuTDA4NjdWcmZURldGbnBQbjhSc2piODIzMW5lQ3F6ZkRCYk94WlQzSk1jUlhiWkF5c1NKbE1f?oc=5",
+   "src": "자본시장뉴스",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-14 10:17",
+   "s": "068270.KS",
+   "nm": "셀트리온",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "코스피 하락에도 5개월 새 27% 뛴 셀트리온…외국인 지분율 합병 후 최고 - 매일경제",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE85N3lUbDdJa3ZKRGZ6MmVjbWZnS25mdFpBQTN0WFZPQmI3eGRaWkROSUdldmxjQ3dETG55cTM2bzdEUE50SDkzVWwyY3RpUU1IMFE?oc=5",
+   "src": "매일경제",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 10:33",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, 모덱서스 인수로 북미 데이터센터 냉각 시장 확대 - www.cio.com",
+   "u": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxNbEZlTDVZWnAtc1lINjJHY2dSWmVHbFVfZEU2RmF1STBtcVF0WUpNUWxRVEw0WWNhaVlfSE8xY0VxVC1QZ2QtRm1HMUZoaXlIREpNTmw0M3V6RUZ0UzJybk0xNnl5YTRZMDhpdEJwMHpwSFp0VHdQTzQ2NzlEejBCemtSZFd5SC1EQTVsTDgtS21uT0t1Mzg5bmF4RFpsdHA3bXlLVWljMWZxSFA1NEFUUld6dGFxeEpwSlVIdml1T1E4d1BmSzRiNTBVX1MwYUxwdWpoWTNpYUZHaW5hS1V2amlHaE53TWNKNUNUb0lDMjh1cXNFZU5pMG42aDVkZ0w5YURNeDV6SngwTi00NkpKWE9zSGpSOXBHTzB1enRQSE5FTWpaVm9xXzhic3dlZ18zZmw1TGw2QlM5NFNydG9WT2dxU0thcDZXRzVyTndqZWNNNkFFOFZETWZn?oc=5",
+   "src": "www.cio.com",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 11:03",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "5-star analyst revamps Nvidia target, warns stock hasn’t bottomed",
+   "u": "https://www.thestreet.com/investing/stocks/stonex-cuts-nvidia-target-warns-stock-bottom?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 11:13",
+   "s": "000500.KS",
+   "nm": "가온전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "가온전선 美 자회사 LSCUS, 수주급증에 내년 매출 목표 2兆로 상향 - 블로터",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE94VVJRUEtQNWNFS3pqN3llcnhzTU0zQXJ6SXktZ3dhLU1wRHBPZWZqaUN2Zy1Td0VraXRVN1JrblZ6M3NGMEVSLVdwcUE3LU9HcU1ZdmtmNjc1ZFZPbms4N3NSYmZOVWtR0gFsQVVfeXFMUElkbjB5cXowVlF4QnpGV1N2bk5wNGdDMDJJcjdCbGZmTXgwUDhEenZsRHM4Q3pIbmQ2b05tZVdUOGlJcGNYc3FTWFJORThYVkFMNHdCYWNPX09Ob01MeHd3ekNITFlvajZWOU9M?oc=5",
+   "src": "블로터",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 11:20",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Did Jensen Huang's Bombshell Testimony in Front of Congress Lead SpaceX and Tesla to Call Off Their Merger?",
+   "u": "https://www.fool.com/investing/2026/12/13/did-jensen-huang-s-bombshell-testimony-in-front-of-congress-lead-spacex-and-tesla-to-call-off-their-merger/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 11:43",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG엔솔 46시리즈 배터리, 中 체리차용 팩 첫 출하…수주 1년 반 만 - 파이낸셜포스트",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBxUnhqaDVBdkpQa1NGMlhBeHlSSThOV2lFNjFEMkdQdEgyN0JERWl0VktFSXdsSGhKZDRZZDZiT1hoOUQzaWNsWDhJSHBOMEx2MDYzeXFUV19NSUxwS09fclJmMFlLNHNiWVdjX2NYSDBkVGpN?oc=5",
+   "src": "파이낸셜포스트",
+   "ma": false,
+   "warn": false,
+   "big": false
   }
  ]
 }
