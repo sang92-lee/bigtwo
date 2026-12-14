@@ -1,8 +1,8 @@
 {
- "t": "2026-12-14T22:27:37+09:00",
+ "t": "2026-12-15T00:27:27+09:00",
  "n": 400,
- "new": 5,
- "fails": 0,
+ "new": 4,
+ "fails": 1,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -119,65 +119,6 @@
   "SNOW": "Snowflake"
  },
  "items": [
-  {
-   "d": "2026-12-08 11:31",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자·SK하이닉스 국내 투자 확대에 코스닥 장비기업 수주 확대 '호재' - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ZZ193VVhSLWdEQks2cVpxVXRnWi1reWxxLVQ3cWJ5ckpybnNZVF9ZLXozNDFFczVURE9reVBlSnQyWlNJOGt4dThFSnZ6RlI2SlpXbWhlSVR2MWxY?oc=5",
-   "src": "뉴스핌",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 11:31",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자·SK하이닉스 국내 투자 확대에 코스닥 장비기업 수주 확대 '호재' - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ZZ193VVhSLWdEQks2cVpxVXRnWi1reWxxLVQ3cWJ5ckpybnNZVF9ZLXozNDFFczVURE9reVBlSnQyWlNJOGt4dThFSnZ6RlI2SlpXbWhlSVR2MWxY?oc=5",
-   "src": "뉴스핌",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
-  {
-   "d": "2026-12-08 11:31",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "삼성전자·SK하이닉스 국내 투자 확대에 코스닥 장비기업 수주 확대 '호재' - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ZZ193VVhSLWdEQks2cVpxVXRnWi1reWxxLVQ3cWJ5ckpybnNZVF9ZLXozNDFFczVURE9reVBlSnQyWlNJOGt4dThFSnZ6RlI2SlpXbWhlSVR2MWxY?oc=5",
-   "src": "뉴스핌",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 5
-  },
-  {
-   "d": "2026-12-08 11:40",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산건설, 도시정비수주 6조 '눈앞'…\"창사 이래 최대 실적\" - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBMRlJ0MUtlQ2w0OWFad3d0Yl9icGJVenQ1dTJfbkp4ckRBaDZ4QjFyOXBIQWhKNGQ2MmxkZmVJYmV1S2ZpZm5ja21NaVd0Z1lWcG92UV8yZGN0TVdDOFhHeFVJQm5pcUlOOEHSAW9BVV95cUxNNGxTVGw4NmZsM3BlalR3d2hzYVptYmhpM1RGZkhGY0d3LU1zbU9qV0FjREhkYnk2Mm1lckFpdWMwX0oxQlozR0NvTVpDc2F3Ylc3VmZmZ1hBRjUwUGl1NlQ2RndqbTZvdnltcVdMU0E?oc=5",
-   "src": "머니투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 25
-  },
   {
    "d": "2026-12-08 11:55",
    "s": "003490.KS",
@@ -1662,7 +1603,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-09 20:25",
@@ -3164,7 +3105,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-11 05:00",
@@ -3832,7 +3773,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 56
+   "more": 58
   },
   {
    "d": "2026-12-11 14:03",
@@ -4047,7 +3988,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-11 18:00",
@@ -4133,7 +4074,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-11 21:55",
@@ -4724,7 +4665,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-13 05:55",
@@ -4837,7 +4778,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-13 15:26",
@@ -4866,7 +4807,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 197
+   "more": 249
   },
   {
    "d": "2026-12-13 16:32",
@@ -5038,6 +4979,20 @@
    "big": false
   },
   {
+   "d": "2026-12-14 05:00",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[이번주 재개발ㆍ재건축] 현대 15조ㆍGS 11조 수주 눈앞…정비사업 역대 최대 실적 예고 - 대한경제",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtckwtYU5zeDA2VXBTY0xBcUVqZlRxTEd5d293UVEwaEx0MDEyaWs5RFFRWmdFY2NyaEI1U1dHdlFCaGR5ZDgxN013OTVUM1FBSnBJR1o2SHpYZEMxc29KWS1xNTQ5emxIUXBEUjZJYlNWLUk?oc=5",
+   "src": "대한경제",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-14 06:00",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -5190,7 +5145,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-14 08:05",
@@ -5219,7 +5174,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 19
   },
   {
    "d": "2026-12-14 08:10",
@@ -5262,7 +5217,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 33
   },
   {
    "d": "2026-12-14 09:55",
@@ -5277,7 +5232,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-14 09:57",
@@ -5292,7 +5247,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-14 09:59",
@@ -5307,7 +5262,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 11
   },
   {
    "d": "2026-12-14 10:09",
@@ -5379,7 +5334,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-14 11:03",
@@ -5534,7 +5489,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-14 14:43",
@@ -5801,6 +5756,49 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-14 23:18",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Microsoft President Drops Stark Warning on Growing AI Threat",
+   "u": "https://finance.yahoo.com/technology/ai/articles/microsoft-president-drops-stark-warning-141858697.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 23:29",
+   "s": "TMO",
+   "nm": "써모피셔 TMO",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "진단·장비",
+   "t": "High Potency API Contract Manufacturing Market Forecast to Grow from $8.80 Billion (2026) to $15.64 Billion by 2032, Profiling Lonza, Thermo Fisher, Siegfried, ",
+   "u": "https://finance.yahoo.com/healthcare/articles/high-potency-api-contract-manufacturing-142900999.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
+   "d": "2026-12-14 23:45",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "Rocket Lab stock rises on $591M Viasat satellite bus contract",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-stock-rises-591m-144545108.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
   }
  ]
 }
