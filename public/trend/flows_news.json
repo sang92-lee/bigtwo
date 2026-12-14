@@ -1,7 +1,7 @@
 {
- "t": "2026-12-14T12:27:38+09:00",
+ "t": "2026-12-14T14:27:20+09:00",
  "n": 400,
- "new": 12,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -119,62 +119,6 @@
   "SNOW": "Snowflake"
  },
  "items": [
-  {
-   "d": "2026-12-08 02:42",
-   "s": "SNDK",
-   "nm": "샌디스크 SNDK",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "SanDisk Shares Tumble as Wall Street Warns NAND Prices Could Peak by 2027",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/sandisk-shares-tumble-wall-street-174242841.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 03:11",
-   "s": "SNDK",
-   "nm": "샌디스크 SNDK",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "A 65-Year-Old Who Bought 1,000 SanDisk Shares at $228 a Year Ago Just Watched a Memory-Price Warning From Bernstein’s Mark Li Send It Down 12%. Here’s What’s Le",
-   "u": "https://247wallst.com/investing/2026/12/07/a-65-year-old-who-bought-1000-sandisk-shares-at-228-a-year-ago-just-watched-a-memory-price-warning-from-bernsteins-mark-li-send-it-down-12-heres-whats-left-of-his-591000-gain/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 04:03",
-   "s": "MRVL",
-   "nm": "마벨 MRVL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Marvell Stocks Fall 5.48% as Chip Rout Overrides $22 Billion Outlook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/marvell-stocks-fall-5-48-190317277.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-08 04:10",
-   "s": "010140.KS",
-   "nm": "삼성중공업",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "삼성중공업, 2억 4800만 달러 LNG선 수주…싱가포르 푸루스 시리즈 5척 확보 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOV05ka1V5NTR2SUQ4YWFEaEtrZ2VRT3dNNzl4eUFObTlJRHJOTzBEbmxYN19DNEZEUHdXanhzM0FJbndtVjRkd0tzSDg2VXNzQTM3M0p4c001NmVQRGhET19vOWtwMERuSUtnSk9ZOTBwbGprQ3MzUjRKMkxWZ2NEdVRn?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-08 05:59",
    "s": "010120.KS",
@@ -1343,7 +1287,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-09 08:52",
@@ -2072,7 +2016,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-09 20:25",
@@ -2373,7 +2317,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 55
+   "more": 56
   },
   {
    "d": "2026-12-10 02:06",
@@ -3122,7 +3066,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-10 16:39",
@@ -3574,7 +3518,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-11 05:00",
@@ -3873,7 +3817,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-11 09:00",
@@ -3944,7 +3888,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-11 09:54",
@@ -4086,7 +4030,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-11 11:06",
@@ -4101,7 +4045,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-11 11:17",
@@ -4242,7 +4186,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 46
+   "more": 48
   },
   {
    "d": "2026-12-11 14:03",
@@ -4257,7 +4201,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 51
   },
   {
    "d": "2026-12-11 14:11",
@@ -4342,7 +4286,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 56
+   "more": 58
   },
   {
    "d": "2026-12-11 15:38",
@@ -4457,7 +4401,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-11 18:00",
@@ -4543,7 +4487,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-11 21:55",
@@ -4754,7 +4698,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-12 07:15",
@@ -5119,7 +5063,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-13 05:55",
@@ -5274,7 +5218,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 77
   },
   {
    "d": "2026-12-13 21:08",
@@ -5401,7 +5345,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-14 03:30",
@@ -5570,7 +5514,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-14 08:05",
@@ -5599,7 +5543,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 5
   },
   {
    "d": "2026-12-14 08:10",
@@ -5628,7 +5572,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 13
   },
   {
    "d": "2026-12-14 09:55",
@@ -5671,7 +5615,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-14 10:03",
@@ -5772,6 +5716,20 @@
    "big": false
   },
   {
+   "d": "2026-12-14 11:13",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "\"삼성전자, 4분기 실적마저 꺾인다\" 목표주가 27만원…CJ, 올리브영 상장 대신 합병 추진 예상 [株토피아] - 파이낸셜뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAwMVJxVHFENXFiMkx3anZ2d0NldGdaZzRXNTJ6UWNNNmNHMG9lVllweWZ4YzVJVEV1clJ2TWh3Wk9kMmMzNTBMWFR3WE5ZYnRyT0Jyd2hKVkN4QQ?oc=5",
+   "src": "파이낸셜뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-14 11:20",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -5796,6 +5754,48 @@
    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBxUnhqaDVBdkpQa1NGMlhBeHlSSThOV2lFNjFEMkdQdEgyN0JERWl0VktFSXdsSGhKZDRZZDZiT1hoOUQzaWNsWDhJSHBOMEx2MDYzeXFUV19NSUxwS09fclJmMFlLNHNiWVdjX2NYSDBkVGpN?oc=5",
    "src": "파이낸셜포스트",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 13:29",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[GS건설 재편 3년]③ 역대급 정비 수주…건축·주택 반등 '채비' - 블로터",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1iT2tmNlpaVDVQNE82RnlSWkRMZFhldDRNYm1nUW1lSWFrR2hwWm4tVVNKUnhXbklkdG5nVXJ3S0NVdzZhdkF6UXBTVHdza1JIRVZYTVEtYk5KMml1NnY2d0U2RW14d3ZQ0gFsQVVfeXFMT3MxOS1xaGlvejZfWDhCZ0cyV1M2X2JtTDkxTDdwTGtDZEhsTU1SSWpsaEV4TmRXSURMWG1SUjA4aGY0QVpvYkJlYkRMLUVjYzVTQlFLWHlPOFN0UE5McFBPbWhlX2c0a1lsU1Zl?oc=5",
+   "src": "블로터",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 14:08",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[MTN NOW] 아스트라제네카, 美 리듬 인수 협상 진전…LG화학 비만약 기술수출 향방은 - MTN 머니투데이방송",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5IdW1kRllOWTFQTl9FWUdIalhZXzZqYXczRk1PeEd4dXR4YVNLeWZOWTZqa3BkRERienF4S19rRW1rT3huWXZ4alVJODJ0VEhfWlhYYlZRNXF1QzdvYlBF?oc=5",
+   "src": "MTN 머니투데이방송",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 14:13",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "‘아름다운 사람들’ 이젠 안녕…아시아나항공, 17일 대한항공에 흡수합병 - 문화일보",
+   "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ya3h5U1V2T2ZqY1RQTjlVQWR5Um1PWGlFN3VvazRoRnI0RTFZNjM0bzIxTGNOaXZoeFdVcVFqY3F4VDVRT0o0aDJLUlpSUWs3?oc=5",
+   "src": "문화일보",
+   "ma": true,
    "warn": false,
    "big": false
   }
