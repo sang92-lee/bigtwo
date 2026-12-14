@@ -1,7 +1,7 @@
 {
- "t": "2026-12-14T04:27:35+09:00",
+ "t": "2026-12-14T10:13:37+09:00",
  "n": 400,
- "new": 0,
+ "new": 19,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -115,283 +115,10 @@
   "DHR": "Danaher",
   "REGN": "Regeneron",
   "CIEN": "Ciena",
-  "ORCL": "Oracle"
+  "ORCL": "Oracle",
+  "SNOW": "Snowflake"
  },
  "items": [
-  {
-   "d": "2026-12-07 16:10",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "CJ제일제당 핵심소재 김대현 '전분당 매각' 속도 내나, '피드앤케어 매각' 경험으로 돌파구 찾는다 - 비즈니스포스트",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE92ZzBaVjVzaUF0OXNDVE5VUVhrUHZJRHU4czMxc1Y5aVZjZ0diQTNSZ1pINlR3Sjl6VFNuSmdOanlhcFhKT3kyWG8zNGpuemNfTE1jZlZLdjZDZ29udDctMm1sSGI3dkVDcDJFQ1JCUVRCOEU?oc=5",
-   "src": "비즈니스포스트",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 13
-  },
-  {
-   "d": "2026-12-07 16:29",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "[속보] 테스, SK하이닉스와 184억원 규모 반도체 제조장비 공급계약 - CBC뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9kbWF1UmRQT2VNSnlIM3NQTG14U2NiVEJITlplbkI5cnRmbzFKTXlMMVV2eVJud3VvRUdrUnZQaU9oT0JoVFA4REJUU3l3ek5tT2ZObklJUERCUWNmTW00cDNMcWtVMHN3?oc=5",
-   "src": "CBC뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 2
-  },
-  {
-   "d": "2026-12-07 16:36",
-   "s": "009540.KS",
-   "nm": "HD한국조선해양",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "김형관 HD한국조선해양 사장, 첫해 성적표 '청신호'…수주·실적 순항 - 1코노미뉴스",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA4RFhiMEJ0TUZYdXRka0o1T2tHSHZRV1BqZEpkSktlUnJqV2hyb0tTRXFiVXFac3J3OXFscTlsdGlYU3Y0U3pyS1ktMXZ0WGVvTy1ZbWdSamVIeUtVTm1XeUJrc1RIQ3g3ZjlCSFBjSmQ?oc=5",
-   "src": "1코노미뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 16:40",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "",
-   "t": "빚 4590억 줄이고도···DL, 알짜 호텔·화학 자산 매각 '속도' - 시사저널e",
-   "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBwTFZwb3ZxY1ktUHVDdlJuVmVnbXZ1a2hZdTRtOUlESWRZNm0xWFRPZW5YRWhXTkJHSC1nc2FSbTRVeWhGd2lGemc5OGRjd2hYZ3hFamxma0FSRmxpTzAwekozaFhTNk1lc2V0Rk1YcHluUk5jSEHSAXZBVV95cUxQcExWcG92cWNZLVB1Q3ZSblZlZ212dWtoWXU0bTlJRElkWTZtMVhUT2VuWEVoV05CR0gtZ3NhUm00VXloRndpRnpnOThkY3doWGd4RWpsZmtBUkZsaU8wMHpKM2hYUzZNZXNldEZNWHB5blJOY0hB?oc=5",
-   "src": "시사저널e",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-07 16:40",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "",
-   "t": "“유동성 차입금 3.4조·이자보상배율 1.1배…GS건설, 이니마 매각·AIDC 1조 착공으로 반전 기대” - 뉴스퀘스트",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBaZ3labmxaV3JRaGJtVk9aaVJna05kOWxwTkRzdlRrOURjdUZJWE1DWVRFZkNNSGtUaGFqRTJHN2hfMHVoemVVaHh1WHI3TGlNRUp0aUpXVjY4UUFSTGJqMkRYMGZDTXp3Ny10NWRWdw?oc=5",
-   "src": "뉴스퀘스트",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-07 16:41",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "테스, SK하이닉스와 184억 규모 공급계약 체결 - 이데일리",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVTVmSzNMM3dBc09XdGQyVWI0YWtXcU9faEpTU0RDMkdNdUNPc1NfMkU2U0tZSjA3X0FhTWhzU19sWU5TY0xvY29wUUM4cy1qMEpneElHb2N2cm9jQjBoNXMyT2JEVHpNYVEyeGVBRk1xT09FSzA1RGNjSVE0OHA2UA?oc=5",
-   "src": "이데일리",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-07 16:50",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "아시아나항공, 대한항공과 합병 절차로 주권 매매거래정지 예고 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE0zQ1pFS2xXSkZhaUpQZXBlU0gzOGJjMXVfa256N1F5UVZzX1doNGl4bVY3aDVXV2JyVUpfeVk4NUN4TFItVlFjd2ZmWS1jMTNvOFR4UF9sTnVYWTYyd2FGcHNheGJFcDFlU0xKNEVlb0wzUQ?oc=5",
-   "src": "톱스타뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 16:52",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "케이엔알시스템, 현대모비스 인도 공장 '핸들 품질' 검증 맡는다...94만달러 수주 - 생생비즈플러스",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ZWlRzMXdnZHJkX3BPd3IzSXlVZ0pfS3FVbFM5c080bk95VUJsaHZWRG1WaVNTR1MySVluc1huakZTMEM1SXNOckZGc3JCUkRWQklKMDU1Sk16alV2WEhJaEN1VEpVYkwxNDFFeQ?oc=5",
-   "src": "생생비즈플러스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 24
-  },
-  {
-   "d": "2026-12-07 17:07",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "DL이앤씨, D타워 효제 타워2 책임임차...선매각 위한 승부수 - 코어비트",
-   "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41OEZhYXdHSXJBRjVIdzYwdXBXMEd1R0hJUEJ6bnBlQTBLSUF1Z3RvTEhNcUxoR1BKTmMtSEtzbjdtYmNMaUtCNWlBd0VVQ1Jw?oc=5",
-   "src": "코어비트",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 17:10",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노, SKIET 흡수합병 속도…3500억 매수청구 부담 변수 - 뉴스1",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9nTU9hZTl3dTV6ZFZHckdTb2Yydkh5TTFYQ0RrNU1Db3cya0x0cTh2RHRpT1Jaa0R3bnJPUWoyZm5mdWx5Q1VGMEVrUUFBQk9BT1R2OVdIa2NXdFoxMHJ0ZXNtSTY?oc=5",
-   "src": "뉴스1",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 8
-  },
-  {
-   "d": "2026-12-07 17:36",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노·SKIET 합병 절차 재개…내년 2월 1일 합병 추진 - 매일일보",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5sOU1iRUNwN3JCenpQenRiMjZOWVdjS2R3a3M3TXVZM2xHRzg4dTNqZnMwZXVERjVxYUtsVHk0TGxFMm5SNTBYR3ppVC04b2FqNFBJU1B5UTgtY1pPbG9sTUtySF8?oc=5",
-   "src": "매일일보",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 19
-  },
-  {
-   "d": "2026-12-07 17:50",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "AI 전력난에 인허가 단축한 美…LS·대한전선 수주 곳간 커진다 - 아시아투데이",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xSE1NSVRvWHFETkgzbTUxZ1B6UVpxcmlJQnFIaVJlanBmM3hLN3Q2RXd1Q1FCc0ZKS3YydTBYRnY0WGNsQUtKOGREV0tNM09xOV9hR096QWd4SlVFMjI1TThuczFjeS1aWWc3V21R?oc=5",
-   "src": "아시아투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 17:50",
-   "s": "001440.KS",
-   "nm": "대한전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "AI 전력난에 인허가 단축한 美…LS·대한전선 수주 곳간 커진다 - 아시아투데이",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xSE1NSVRvWHFETkgzbTUxZ1B6UVpxcmlJQnFIaVJlanBmM3hLN3Q2RXd1Q1FCc0ZKS3YydTBYRnY0WGNsQUtKOGREV0tNM09xOV9hR096QWd4SlVFMjI1TThuczFjeS1aWWc3V21R?oc=5",
-   "src": "아시아투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 18:10",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Here's What Tesla Shares Could Be Worth After a SpaceX Merger",
-   "u": "https://www.fool.com/investing/2026/12/07/here-s-what-tesla-shares-could-be-worth-after-a-spacex-merger/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": true,
-   "big": false,
-   "more": 2
-  },
-  {
-   "d": "2026-12-07 18:56",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Nvidia stock warning: Citi cuts price target 20% on governance worries and AI chip curbs",
-   "u": "https://finance.yahoo.com/markets/stocks/article/nvidia-stock-warning-citi-cuts-price-target-20-on-governance-worries-and-ai-chip-curbs-095636674.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 19:43",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "‘Senior Management Failed to Set an Appropriate Tone at the Top’: Jensen Huang’s Nvidia Just Sent Shareholders a Warning in Its Own Words. What It Means for a 6",
-   "u": "https://247wallst.com/investing/2026/12/07/senior-management-failed-to-set-an-appropriate-tone-at-the-top-jensen-huangs-nvidia-just-sent-shareholders-a-warning-in-its-own-words-what-it-means-for-a-62-year-old-with-580000-in-the-stock/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 21:00",
-   "s": "UNP",
-   "nm": "유니언퍼시픽 UNP",
-   "f": "trans",
-   "fk": "운송",
-   "b": "",
-   "t": "DOJ delays comment on high-stakes Union Pacific-Norfolk Southern railroad merger until January 15",
-   "u": "https://finance.yahoo.com/economy/policy/articles/doj-delays-high-stakes-union-120000705.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-07 21:18",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Tesla and SpaceX call off merger talks after failing to agree to terms",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/tesla-spacex-call-off-merger-121838226.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
-  {
-   "d": "2026-12-07 22:41",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Stock Market Today: Dow Flat, Nasdaq Falls As Tesla, SpaceX End Merger Talks; Nvidia Plunges (Live Coverage)",
-   "u": "https://finance.yahoo.com/m/090cd144-8c47-3db5-9ba5-d9ee03843c8f/stock-market-today%3A-dow-flat%2C.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
   {
    "d": "2026-12-07 22:56",
    "s": "MOD",
@@ -1773,7 +1500,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-09 08:52",
@@ -2502,7 +2229,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-09 20:25",
@@ -2703,7 +2430,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-10 00:51",
@@ -2803,7 +2530,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 52
+   "more": 54
   },
   {
    "d": "2026-12-10 02:06",
@@ -3552,7 +3279,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-10 16:39",
@@ -4004,7 +3731,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-11 05:00",
@@ -4273,7 +4000,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-11 08:53",
@@ -4288,7 +4015,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-11 08:54",
@@ -4303,7 +4030,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-11 09:00",
@@ -4374,7 +4101,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-11 09:54",
@@ -4445,7 +4172,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-11 10:40",
@@ -4516,7 +4243,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-11 11:06",
@@ -4531,7 +4258,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-11 11:17",
@@ -4672,7 +4399,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 43
   },
   {
    "d": "2026-12-11 14:03",
@@ -4687,7 +4414,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 45
+   "more": 47
   },
   {
    "d": "2026-12-11 14:11",
@@ -4772,7 +4499,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 52
+   "more": 54
   },
   {
    "d": "2026-12-11 15:38",
@@ -4887,7 +4614,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-11 18:00",
@@ -4973,7 +4700,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-11 21:55",
@@ -5183,7 +4910,8 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-12 07:15",
@@ -5548,7 +5276,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-13 05:55",
@@ -5647,6 +5375,20 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-13 13:56",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자 인수 소식에 삼성공조 급등…증시 흔드는 ‘이름 착각 투자’ - 전남일보|진일보",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5pRjh5ZFRONjBFRDZrVkZrckt2OGF2U3A4S2tRTzNBcTlnblJvNU5YMFVxbFI5aEstQW5PUy1OLVE5UHE5ckc2UUtNa0pIdktUX0RBaUQwSmZHd3l5bFpVX1RGZWI4NWpvUlNWVUNqZw?oc=5",
+   "src": "전남일보|진일보",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-13 15:26",
@@ -5800,7 +5542,264 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-14 03:30",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Cathie Wood Keeps Buying SpaceX Stock as Tesla Merger Collapses",
+   "u": "https://www.barchart.com/story/news/9266490/cathie-wood-keeps-buying-spacex-stock-as-tesla-merger-collapses?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-14 06:00",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "[위클리 분석] 삼성전자 모덱서스 인수가 주당 267.35달러, 보도 전 종가보다 87.5% 높은 값 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE96WHBfYzJwV25jZDBrZ2daa0xabXhmMkNPYjEyeXVNNzRSUUlrMXdLNVRuVTh0ZGwyX0FtQ05JcW8tOXRfVGVtZjR0VXA5THY2R25JVzhvTUFOTlZBLU02ZmxTYmF0Zi13bXBsenJUZXVTSU0?oc=5",
+   "src": "데이터투자",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 06:10",
+   "s": "010120.KS",
+   "nm": "LS ELECTRIC",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "[2026 LS그룹 10대 뉴스] 구본규·구원경 등 오너 3세 보폭 확대...K전력기기 슈퍼 사이클에 실적·수주 '好好' - 소비자가 만드는 신문",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0xWlZlNXIySXJKUDljcmVWNXliR2E2ckhoOEE2cmVJaWt5X2NVaHI2aXRkSDhUZmQycGpMLUU4WU9GTGY4UUhuSjg3aVpPVWVWVWF4MjRxbGMwRFpMejhkeVc2NWhMcjlmSklpTkVXV1hCSTQ?oc=5",
+   "src": "소비자가 만드는 신문",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 06:10",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[2026 HD현대그룹 10대 뉴스] 정기선 체제 본격화, 미국·인도 조선시장 진출 속도...수주잔고 역대 최대 - 소비자가 만드는 신문",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BNGhUcEduVHpXNmh5clZkakJocGhseXYwUXpoRG1rX0VDVEdhbEpOTlNIalkxWUtxWVdTYjNIOGlpRXJ5MDhrWktlNkhIVVZDWmtiRTlMSHRIVk51SVVoeXBKdFNYblNncHVpOUtyeU5TRWs?oc=5",
+   "src": "소비자가 만드는 신문",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-14 06:30",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[디깅노트] 중국은 아는데 한국 주주는 모르는 SK이노의 매각 - 블로터",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1ieVJ5N1AyajEyOW92ZWZLOWxreGxKclZFU2tPZjlxNkVjam9wVnZfa1Y3SW96QkhlSFNDdWliR1J5cml4aEVXM2lGVm1TNjdwQU5kVnFrYU9OcTJudGJnbFI4Y1BsSm9a0gFsQVVfeXFMTXFCMXhoenBPbW5BdzcwY2ktanYtS3UxTkladTBVZ2w5Y3lzTUpwdERlMzJzREp6NURkR0tVYjZLOFJwUlR4al9ucXFRcTRITmpSa2pTUG1wZjdlQ0FRcmdLcWlSSUs3RkJfOHZG?oc=5",
+   "src": "블로터",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 07:23",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Steve Ballmer Borrowed to Buy $46 Million of Microsoft Stock at 33 After a 27% Fall in 1989. Those Shares Would Be Worth About $60 Billion Today, and Microsoft ",
+   "u": "https://247wallst.com/investing/2026/12/13/steve-ballmer-borrowed-to-buy-46-million-of-microsoft-stock-at-33-after-a-27-fall-in-1989-those-shares-would-be-worth-about-60-billion-today-and-microsoft-just-fell-21-from-its-record/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-14 07:30",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Not Nvidia. Not Broadcom. This AI Chipmaker Just Posted Record Revenue and Raised Its Outlook.",
+   "u": "https://www.fool.com/investing/2026/12/13/not-nvidia-not-broadcom-this-ai-chip-just-posted-record-revenue-and-raised-its-outlook/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 07:30",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Not Nvidia. Not Broadcom. This AI Chipmaker Just Posted Record Revenue and Raised Its Outlook.",
+   "u": "https://www.fool.com/investing/2026/12/13/not-nvidia-not-broadcom-this-ai-chip-just-posted-record-revenue-and-raised-its-outlook/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 07:55",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "1988년 ‘서울항공’부터 38년... 아시아나항공, 17일 대한항공 흡수합병으로 역사 속으로 - 인사이트",
+   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5DYkxIYnpWbHo2TDdtOFFqNWctV0lXVEVwWEM4bWFub3F2ZzA4Q1c2bVJFTWdFSE1iMl9kWFlGVDdvMnBlRjJHZC1sY25IUQ?oc=5",
+   "src": "인사이트",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 07:57",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "iM證 CJ, 올리브영 합병 가능성 커져…목표가 17만5000원 - 아주경제",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10ZXdkTmpsaHp1dkY2cWx0aFA0N2M3d3gzWnNmMUV3M1VRU1lBenZIVjEzTlY4SlVRWFc5T1l4ZV9SNEEyLXU2Z0dKSjV0X2RNSFJUNElUMDJSZ9IBWEFVX3lxTE1IRFpYQi05bktSRm54NmVENTlocEEzd08wc1o4QTFERnJLWWw5QXpsYWt2LVd1aEt4X0h6MWpmZWQ5VVhnZmZXRC1ZNVN0bmp0cjZxX3hZbEQ?oc=5",
+   "src": "아주경제",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 07:59",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "\"CJ, 올리브영 상장 대신 합병으로 지배구조 개편 전망\"-iM - 한국경제",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBEaFh6aXI0RGJ5dkFGT0c2N0E1ZmlOZnZpWTBJWFdBeWJENVJCbEV1d0x6QnVydHdSaDlYQVFCX3R0UDZTZWx1ZVVZZDg5Qzh2RmI2Zld3V0k1dw?oc=5",
+   "src": "한국경제",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 08:03",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "iM證 “CJ, 합병 공정가액 도입에 밸류업 기대…목표가 17만5000원으로 하향” - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdlFWV3VEVGRPbVhDZGtkZTBEbExKTmhYRXdBWjN6dFlSSXpQOHRwVFJXcXJYSDZFOElic2FYX3BnX2puMkczdVMwbkFocGlWa3NTSkRvTjZtMmprb0doSTVuNWZDLUV0dE9NejRrcWZVVjZjRnlmQTlxYzRsSkNBNU1NNmRkeExw0gGcAUFVX3lxTFBhdWRyWl92S1Y3S19HVFIwRWg1RVRRV2tmU2U2M1AxUTVIZkk1S3MzelRNZVJiRURDQmdvYjJpRTlTMkdnN1RfV2hKLVNRSlRlb0llTk1JbUVacGZ5bXl6cGR0dmZsODBpYkVpM2lmMmg2VXlTLUx6ZkVIOTZlNnAtSjJNTUd6LWpQczBoNVlLdWVvd2k2WWNEU196eA?oc=5",
+   "src": "Chosunbiz",
+   "ma": true,
+   "warn": true,
+   "big": false,
+   "more": 2
+  },
+  {
+   "d": "2026-12-14 08:05",
+   "s": "005380.KS",
+   "nm": "현대차",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "",
+   "t": "현대위아, 방산 매각 후 열관리·로봇사업 성장-현대차證 - PRESS9",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9TUlJjaUtMa3lmVW4tblppRTNrUzJfLTYyWE9HZlcxTm5wX3JQSjhYVjNZcjZRT2N4anQtaWdaODJaNGZFTWlfbFRZWW10QU04Z1FBNThLRHpFVUlxcXdmZVVzUnQ?oc=5",
+   "src": "PRESS9",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 08:06",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ, 올리브영 합병으로 기업가치 제고 기대-iM證 - PRESS9",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1jZE1GZ1c5VTc4VGVJUjY4R1BEX09oSkpvNWV2ZDhKSngyY2p3aEgwRnM3NDdoX2VzQjBYWkF0RXJMT1ZPR0FTV1Y0aDkxU05DSFVMN2JxRlNDbDh0akQwa0F0UUJldw?oc=5",
+   "src": "PRESS9",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-14 08:10",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG화학 비만신약 도입사 AZ 인수 임박설…로열티 1%에 특허 가산 3%p - 메디코파마",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5HZ0tITXdkeV9GNG4xSkduUTFWZVBvMDF2SExIVnRHUEhLaVo4aDFwT1d2UFpreHRZZDZWQXNEamRncUU5Vk5UejVGVXlNYWltUXVWdzVDU3pjenk1czAxM1RzMDN5cVBnRkFGTGxOajk0UQ?oc=5",
+   "src": "메디코파마",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 08:26",
+   "s": "010120.KS",
+   "nm": "LS ELECTRIC",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "한국금융지주, 카디프생명 인수 재무 영향 제한적-LS證 - PRESS9",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBsTGJzZ2Vibl9oVlpiYzF5MmIyM1lXZWlESUxaSWJBOHc5LTlpWE1HX1lsay12NVl1cW5xR0RCOU9mcmg3dzNQTGF1dkZxVUZtdGhYS1BvYWF4dFpvRnNUaWtQblQ?oc=5",
+   "src": "PRESS9",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 4
+  },
+  {
+   "d": "2026-12-14 09:40",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산건설, 천호8구역 재개발 수주⋯올해 도시정비사업 6조원 돌파 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE15MUJuUm5ybjNWall2SHgyUG5LQjMwVGhnZHJWcmRJTjFoZ01oeFIybWkzZjlEWERoMldxQjFBQzJ6MVdsTDVVaDBTQ2pvLU1XaktMZA?oc=5",
+   "src": "이투데이",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 8
+  },
+  {
+   "d": "2026-12-14 10:01",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산퓨얼셀, PAFC 연료전지 공급 계약 428억 원…매출액 대비 9.41% - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5hM3ZOak1FVHdiZTdUZkozaDhzNzBhWDJibTMyejdZcWQ2M3RjRWRDS1JwNWJTa3p6LUg3LXFkbERZLVdZd1NCUXFsdDhTNC1IaEpmQW5GSm1hNk9SaDJlVmtlNV9KazFvNldYUw?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }
