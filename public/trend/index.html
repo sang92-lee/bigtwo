@@ -2252,7 +2252,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();const F=
     openPg=()=>{const f=L.find(z=>z.id===cur);if(!f)return;if(enter())bkB('물길',()=>closePg(true));else if(sec&&!via){via=sec;sy2=window.scrollY;bkB(sec.t,backSec)}only(det);if(h1())h1().textContent=f.k;window.scrollTo(0,0)},
     closePg=nav=>{if(!pg)return;pg=false;sec=via=null;if(nav)navRoot();const b=document.querySelector('header>.back');if(b)b.remove();if(h1())h1().textContent='물길';cur=null;bsel=null;pageW.hidden=true;listW.hidden=false;draw();window.scrollTo(0,sy)},
     openFlow=i=>{const f=L[i];if(!f)return;cur=f.id;bsel=null;studyMark(SD,f.id);itOpen();seen([fKey(f),oKey(f),...(NW.some(x=>x[1]===f.id&&x[2]===null)?f.br.map(b=>bKey(f,b)):[])]);draw();openPg()};
-  flowTab.back=()=>{if(pg&&via){navDeep();backSec()}else closePg(false)};flowTab.open=openFlow;flowTab.sec=openSec;
+  flowTab.back=()=>{if(pg&&via){navDeep();backSec()}else closePg(false)};flowTab.open=openFlow;flowTab.openId=id=>openFlow(L.findIndex(f=>f.id===id));flowTab.sec=openSec;
   draw();listW.append(...[grp('지금의 물길',L.length,`${md(F.asof)} 기준`,[top,newsBox,trkBox,el('details',{class:'addbox more'},[el('summary',{text:'물 높이와 이 지도 읽는 법'}),el('p',{class:'sub',cx:'mt8',text:F.pwnote}),b0d?el('p',{class:'sub',cx:'mt8',text:'지도 칸의 점선이 '+md(b0d)+' 물 높이예요. 점선 위 진한 물은 그 뒤 차오른 만큼, 점선 아래 빗금은 빠진 자리예요.'}):null,el('p',{class:'sub',cx:'mt8',text:F.note})])]),SEC.length?el('section',{class:'grp'},[navList(SEC.map(z=>navRow(z.t,null,()=>openSec(z.g),z.n)))]):null].filter(Boolean));return el('div',{},[listW,pageW])}
 async function flowTab(){navRoot();tab='flow';setTabs();header();const V=$('view');V.replaceChildren(el('div',{class:'card sub loading',text:'불러오는 중…'}));const want=flowTab.want;flowTab.want=null;const c=await flowCard();if(tab!=='flow')return;V.replaceChildren(c||el('div',{class:'card sub',text:'물길 자료를 못 불러왔어요.'}));
   if(want&&flowTab.sec)flowTab.sec(want)}
@@ -2954,10 +2954,9 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
   if(stale())return;
   if(M){const v=MKV0=mktVerdict(M);mb.fill(v,1)}else mb.remove();
   const D=M&&M.ag&&M.ag.model?M.ag:null,have=new Set(loadW().map(x=>x.s));
-  if(D){const nb=D.brk.length,nn=(D.near||[]).length;
-    // 추천 종목·1단계 목록은 물길 탭 '신호 전 후보' 한 곳에만 (12/13 해기 "중복인 것도 많아 보이고" → "한 곳에만"). 여기는 몇 개인지와 가는 줄만
-    const nf=((D.focus&&D.focus.length?D.focus:D.near)||[]).length,n1=(D.st1||[]).length;
-    buy.append(navList([nf+n1?navRow(`추천 후보 ${nf}개 · 1단계 ${n1}개`,D.mk&&D.mk.bad?'지금은 지켜만 봐요 · 물길 탭':'물길 탭에서 보기',()=>{flowTab.want='신호 전 후보';flowTab()}):null,navRow(`오늘 돌파 ${nb}개 · 피벗 코앞 ${nn}개`,D.mk&&D.mk.bad?'조정장엔 안 사요 · 관심 탭':'관심 탭에서 전부 보기',()=>watch($('view')))]))}
+  // 지금 주도 업종 (12/14 해기 "주도주에서 놀고 싶어" · "간결해야 돼"): 개수 줄 대신 센 물길 세 곳과 그 대장만. 새 잣대가 아니라 물길 지도의 물 높이(3 이상 · 줄지 않음)를 그대로 씀
+  try{const g=await leadGrp();if(stale())return;if(g)buy.append(g)}catch(e){console.error(e)}
+  if(D)buy.append(navList([navRow('신호 전 후보','물길 탭에서 봐요',()=>{flowTab.want='신호 전 후보';flowTab()}),navRow('오늘 돌파 · 피벗 코앞','관심 탭에서 봐요',()=>watch($('view')))]));
   const H=loadMine(),R=[];
   await Promise.all(H.map(async h=>{try{const q=await quote(h.s),r=autoStop(h,q);
     R.push({s:h.s,a:r.out[0][1].replace('오늘 할 일: ','').replace(/ →.*/,''),t:r.out[0][0],why:r.out[0][2].split(/[.\n]/)[0],g:q.price/h.cost-1,gn:pxNow(q)/h.cost-1,h,q,r})}catch(e){}}));
@@ -2988,6 +2987,17 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
   if(engP&&!todayTab.blind)await Promise.race([engP,new Promise(r=>setTimeout(r,heldH('eng'+(engCard.sel||''))?350:1200))]);
   SW.open();
 }
+// 지금 주도 업종 (오늘 탭): 물길 지도에서 살아 있고(새로 생김·흐르는 중) 물 높이 3 이상에 줄지 않는 곳을 센 순서로 세 곳. 대장은 그 물길에서 50일선 위로 타는 중인 종목 가운데 고점에 가장 가까운 것
+async function leadGrp(){const [F,P]=await Promise.all([loadFlows(),loadFlowPx()]);if(!F||!F.flows||!P||!P.f)return null;
+  const TK=F.tk||{},A=f=>(P.f[f.id]||{}).all,sh=a=>a&&a.n?a.a50h[2]/a.n:0;
+  const L=F.flows.filter(f=>['new','run'].includes(f.st)&&(f.pw||0)>=3&&f.tr!=='down'&&A(f)&&A(f).a50h).sort((x,y)=>y.pw-x.pw||sh(A(y))-sh(A(x))||A(y).r1m-A(x).r1m).slice(0,3);
+  if(!L.length)return null;
+  const lead=f=>{const C=[...new Set([...f.br.flatMap(b=>b.cos),...(f.big||[])])].map(c=>({c,t:TK[c]&&P.t[TK[c].s]})).filter(x=>x.t&&x.t.a50&&x.t.st==='ride').sort((x,y)=>y.t.off-x.t.off).map(x=>x.c.replace(/ [A-Z.]{1,6}$/,''));
+    if(!C.length)return '대장 아직 없음';return '대장 '+(C[1]&&(C[0]+C[1]).length<=11?C[0]+' · '+C[1]:C[0])};
+  const row=f=>{const a=A(f);return el('div',{class:'rowwrap'},[el('button',{type:'button',class:'rowi',onclick:()=>{flowTab().then(()=>{if(flowTab.openId)flowTab.openId(f.id)})}},[
+    el('span',{class:'l'},[el('span',{class:'t1'},[el('b',{class:'tk',text:f.k})]),el('span',{class:'mini',text:lead(f)})]),
+    el('span',{class:'r'},[el('span',{class:'chip',text:`한 달 ${a.r1m>=0?'+':''}${a.r1m}%`}),el('span',{class:'chip',text:`50일선 위 ${a.a50h[2]}/${a.n}`})])])])};
+  return grp('지금 주도 업종',null,null,[el('div',{class:'pacct',text:`물길 지도 기준 · ${F.asof.slice(5).replace('-','/')}`}),el('div',{class:'rows'},L.map(row))])}
 // 한국 추천 (관심 탭 세 번째 칸): 오늘 돌파 · 피벗 코앞 · 자리 기다림. 맨 위 카드에 시장 사실과 미국 추천과 다른 점을 밝힘
 async function agradeKR(){const D=await loadAGK();await KOP;if(!D)return null;
   const have=new Set(loadW().map(x=>x.s)),B=D.brk||[],N=D.near||[],W=D.base||[],sub=`${D.asof.slice(5).replace('-','/')} 종가`,sec=(k,t)=>el('div',{class:'sec'},[el('span',{text:k}),el('span',{text:t})]);
