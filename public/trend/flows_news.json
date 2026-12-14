@@ -1,7 +1,7 @@
 {
- "t": "2026-12-14T16:27:31+09:00",
+ "t": "2026-12-14T18:27:26+09:00",
  "n": 400,
- "new": 10,
+ "new": 12,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -119,134 +119,6 @@
   "SNOW": "Snowflake"
  },
  "items": [
-  {
-   "d": "2026-12-08 08:43",
-   "s": "001440.KS",
-   "nm": "대한전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "대한전선, 정보보호·지속가능조달 국제표준 획득…글로벌 수주 경쟁력 강화 - 아주경제",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kSzJncE1SamhOWnpFazh4b2VNR3dpX2RPNGlVeGJLS3RkUDB6MTNRWWRjT2Rsd0NmQ1J5N1d1SHFZc2NVRmlZa093dEdFTzRYajVZX283RlFpQdIBWEFVX3lxTFAzVEcyZjVkNnozNEVNUl8tU1JoZUxsRHFCWEFDX3ViWEtCay0yZ1NYRl9Bc3NFbWNpOF9FM05HMDhpOFZka0dxeWVPTE9meld1eFlCbUZPTmY?oc=5",
-   "src": "아주경제",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
-  {
-   "d": "2026-12-08 09:14",
-   "s": "001440.KS",
-   "nm": "대한전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "전력망 투자 슈퍼사이클…대한전선, 글로벌 수주 영토 넓힌다 - 아시아경제",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9kUzRqbmpTYWpiVHV5YWVxTDFzZWM0cUJBM3o1cmhubU9nbVBhLTlSMVlDc3hCVnNHSEtHZGgtbmlsSWFOQWtRUlozOWtER2V1Zkp5WklhTDRiQS1LRDU1bw?oc=5",
-   "src": "아시아경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 09:17",
-   "s": "COST",
-   "nm": "코스트코 COST",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "",
-   "t": "Money expert warns Costco shoppers about a big-ticket purchase",
-   "u": "https://www.thestreet.com/retail/clark-howard-says-never-buy-this-from-costco?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "more": 1
-  },
-  {
-   "d": "2026-12-08 09:17",
-   "s": "COST",
-   "nm": "코스트코 COST",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "",
-   "t": "Clark Howard warns Costco members about one costly mistake",
-   "u": "https://www.thestreet.com/retail/clark-howard-says-never-buy-this-from-costco?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 09:20",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "",
-   "t": "현대건설·삼성물산·GS건설, 도시정비 수주 나란히 역대 최대 - 파이낸셜포스트",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5CY25JRG5fbHNEOUIyNWV5LVJNTkRoYmpEX1B1VElRMWo1TXUxblJlbnAzc1pFTGgweVRoMjVzVGdfalZGdmhtbTVjbEEwZ3o0cEZaM2FiVnJCZDJoTE1wWWNyczJiZ3lxanJLUXdDMUF2WDJj?oc=5",
-   "src": "파이낸셜포스트",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-08 09:30",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SKIET 합병 재개…반대 주주 매수가격 30% 높였다 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBSclA2TzBCVnpvandsMXFTUTQySno1Vm9wSFJWblNPaUFUX3h6bVEtZlRCTnJDLW9zRUxZUGpkMHVMdjVEbDdRdFFWLVJpMjVvLVRxWlVCd05sQWxvRDVRWkRXckdwaXM?oc=5",
-   "src": "자본시장뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 09:33",
-   "s": "COST",
-   "nm": "코스트코 COST",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "",
-   "t": "Berkshire Hathaway Sold Its Costco Stake in 2020. Charlie Munger Kept His Own Shares and Said, ‘I’m Never Going to Sell a Share.’ Costco Just Paid Holders a $30",
-   "u": "https://247wallst.com/investing/2026/12/07/berkshire-hathaway-sold-its-costco-stake-in-2020-charlie-munger-kept-his-own-shares-and-said-im-never-going-to-sell-a-share-costco-just-paid-holders-a-30-special-dividend-twice-the-size-of/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 09:33",
-   "s": "BRK-B",
-   "nm": "버크셔 BRK-B",
-   "f": "fin",
-   "fk": "금융",
-   "b": "",
-   "t": "Berkshire Hathaway Sold Its Costco Stake in 2020. Charlie Munger Kept His Own Shares and Said, ‘I’m Never Going to Sell a Share.’ Costco Just Paid Holders a $30",
-   "u": "https://247wallst.com/investing/2026/12/07/berkshire-hathaway-sold-its-costco-stake-in-2020-charlie-munger-kept-his-own-shares-and-said-im-never-going-to-sell-a-share-costco-just-paid-holders-a-30-special-dividend-twice-the-size-of/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 09:42",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "",
-   "t": "GS ITM, 비콘 '스마트팩토리 MES구축' 수주 - 철강금속신문",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9QeFZWNUgyMElwNVpHd196bFVfS1d4cTZwNVpPa0JReEpsMEs2MnRvcWpyOFRoWTUweXZnTEU3NENjOHNySFNxc0ZtclhBLWhnSWpPcXQ0U3Q4VzFfWEJaUWRpQWxmMXBxcHc?oc=5",
-   "src": "철강금속신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-08 09:57",
    "s": "267250.KS",
@@ -1874,7 +1746,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-09 20:25",
@@ -3376,7 +3248,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-11 05:00",
@@ -4044,7 +3916,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 52
   },
   {
    "d": "2026-12-11 14:03",
@@ -4259,7 +4131,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-11 18:00",
@@ -4345,7 +4217,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-11 21:55",
@@ -4556,7 +4428,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-12 07:15",
@@ -4935,7 +4807,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-13 05:55",
@@ -4994,6 +4866,20 @@
    "big": false
   },
   {
+   "d": "2026-12-13 09:14",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, 2년간 M&A 25조원…추가 빅딜 기대감 - 뉴스투데이",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE00dl9wWjlBQUExX2huVTJWNVpCdnlpMUZ6N3JZMTZiZlFSc2x2MnQ3N193cWM4ME1kd3pSOGFKZW0weVpBNXV3MUJDdjB6cFp6UTBMRVhFemk3U1J4RWc?oc=5",
+   "src": "뉴스투데이",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-13 10:17",
    "s": "000500.KS",
    "nm": "가온전선",
@@ -5036,20 +4922,6 @@
    "big": true
   },
   {
-   "d": "2026-12-13 13:56",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자 인수 소식에 삼성공조 급등…증시 흔드는 ‘이름 착각 투자’ - 전남일보|진일보",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5pRjh5ZFRONjBFRDZrVkZrckt2OGF2U3A4S2tRTzNBcTlnblJvNU5YMFVxbFI5aEstQW5PUy1OLVE5UHE5ckc2UUtNa0pIdktUX0RBaUQwSmZHd3l5bFpVX1RGZWI4NWpvUlNWVUNqZw?oc=5",
-   "src": "전남일보|진일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-13 15:26",
    "s": "267250.KS",
    "nm": "HD현대",
@@ -5076,7 +4948,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 47
+   "more": 96
   },
   {
    "d": "2026-12-13 16:32",
@@ -5089,6 +4961,20 @@
    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA0a0IyMUQ0TThrQk1NdFhkcTBheURDcHdDTVlPNHgxUjRtcVJJWk9QbmhIQXVrZDMxTDMxMUdUX19KOHVkUjJBWXlNMmxyWF9UUUpWVi1iZW1xZXZOdUpodXRCY3RfbEI0NUHSAW5BVV95cUxOODhjTzVhYmdSR0FGM1lzNmFtbHNFSXlSd25JcGZsTkxYM1RZNUM2dENhWHZJUXNxWnVNS3hBNUdTR1BWQjNFRmh0WEJ4TjVKZXpYNzVnRkY0WDhVeEdrWDA1bVpVWG8zSTdNUnliZw?oc=5",
    "src": "울산최초, 최고의 조간신문",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-13 18:55",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG생활건강, 퓨리토서울 인수 검토…해외 수익 기반 확대 모색 : 네이버 블로그 - Naver Blog",
+   "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZVFNRXpCRDk5T2Z6bkduMmJOaHFtT2ZmMUN0MmVQNGpxdmxxdUMyaGdJYlN5RmVlb0tvS3IzcF9kRUVYcU5BWldzeERpRktKWXUtbUd4QWFCWjE1TXc2SV9wclc5NmVtRG8xRFowWExHWHotMklCTl9BeGo4RUtVaGhKX01EVTRENTV1X2wwOA?oc=5",
+   "src": "Naver Blog",
+   "ma": true,
    "warn": false,
    "big": false
   },
@@ -5217,7 +5103,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-14 03:30",
@@ -5386,7 +5272,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-14 08:05",
@@ -5414,8 +5300,8 @@
    "src": "PRESS9",
    "ma": true,
    "warn": false,
-   "big": false,
-   "more": 7
+   "big": true,
+   "more": 10
   },
   {
    "d": "2026-12-14 08:10",
@@ -5432,6 +5318,20 @@
    "big": false
   },
   {
+   "d": "2026-12-14 08:19",
+   "s": "222800.KQ",
+   "nm": "심텍",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "태성, 심텍 ‘SOCAMM’ Via Fill 동도금장비 수주 - 이머니뉴스",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1wQl9JaE0wZ1UwWjg2d0xVU3Frb29JalpnV1RBb2pRWTN2cGJQNUZTR0pyOXVHQ2thTHJuWmtpbkFxT3dCMlpjNUNMck9YNkhNMmdxY1ZlZkxkZVNQa3drcDR6RTBUWVV5ZHJKNzFVQWw?oc=5",
+   "src": "이머니뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-14 08:26",
    "s": "010120.KS",
    "nm": "LS ELECTRIC",
@@ -5444,7 +5344,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 21
   },
   {
    "d": "2026-12-14 09:55",
@@ -5459,7 +5359,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-14 09:57",
@@ -5473,36 +5373,38 @@
    "src": "중앙이코노미뉴스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
-   "d": "2026-12-14 10:01",
+   "d": "2026-12-14 09:59",
    "s": "000150.KS",
    "nm": "두산",
    "f": "",
    "fk": "",
    "b": "",
-   "t": "두산퓨얼셀, PAFC 연료전지 공급 계약 428억 원…매출액 대비 9.41% - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5hM3ZOak1FVHdiZTdUZkozaDhzNzBhWDJibTMyejdZcWQ2M3RjRWRDS1JwNWJTa3p6LUg3LXFkbERZLVdZd1NCUXFsdDhTNC1IaEpmQW5GSm1hNk9SaDJlVmtlNV9KazFvNldYUw?oc=5",
-   "src": "파이낸스투데이",
+   "t": "두산퓨얼셀, 428억원 규모 PAFC 연료전지 CSA 공급 계약 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5KMWs4MWhjMm1iWkt2b0RMLVR5WTJQU2VJWEJyVnJPblprVlJEVVVXUUJpTXJJY09EMURtWlFkZ2xSeUtwa0xwYVQ2RzFRRTExVFdRZ0xsaUhGYm51ZFNScjJwdnp5ektSa3lZdlRqbEJmVlk?oc=5",
+   "src": "데이터투자",
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 3
   },
   {
-   "d": "2026-12-14 10:03",
+   "d": "2026-12-14 10:09",
    "s": "000150.KS",
    "nm": "두산",
    "f": "",
    "fk": "",
    "b": "",
-   "t": "두산퓨얼셀, HyAxiom에 PAFC 연료전지 CSA 공급 계약 체결 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9oZFVWMDNmNWpKdE5sU1BwZDBCSXRCRWlvM0NhSTdoc2hwUFpGRjMxZ1RLT3VHR1M5WGRva3dSeXZoeTllX0ppb0tvejdrVDQtMTlxSTgwY0FiakdOTUhkbENDTjE2UjVGYU1MX2ZNWW1RZw?oc=5",
-   "src": "톱스타뉴스",
+   "t": "두산퓨얼셀, HyAxiom과 428억 연료전지 공급 계약 - 한스경제",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5VWWZoUFVVYkN1VE9XNEM0UXNESTNIdFZ2N2xOTXN3U2o4Q0Z3NVNkbm1NcHFjNVFkNW1jLS1qRXNfM0FRNi03RVlySzZyUTVUYXJ6aFN0X29hblZtU2FfY1JhUlhGdmlVYUFJ0gFvQVVfeXFMTzlhenplRkxSV0dLcWRseGRvR0lWVnJDVTJfNXNBVUtIMDZEdERaeHJ2T0pkazVYenZBLUZLeDNWLTVidUJtUmpNV3VuT2plQXJjQk5ldzZDeGYzV1dFMVJjdWhOd1dEYVJwYmtOT1I4?oc=5",
+   "src": "한스경제",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-14 10:14",
@@ -5713,7 +5615,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-14 14:43",
@@ -5796,6 +5698,104 @@
    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE91Rml3bmJ0aGYtT3lNb3IzdnNDcGJkUEp0SENRdHhFRjYtM1VNMl9lTUZrQzNUdDhhTUROdmF1WGhBZ1cybVVmSDV4SHBXTmwyNXpmX0lvdnJVRHZSNFRDWVdFTFZQbUJNNmc?oc=5",
    "src": "서울파이낸스",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 16:24",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션·삼성중 올해 수주 실적 순항 - 경남도민일보",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA3OS1XeWVDOHE0TDN5SEZLUnRtSDhjVk5lWFNMMWFKMmF3VXBhekN2aEJVMm5Bb3RGaEp5Z0dSekFveGF0aHgxMG9fbUhFTndkUHFiOTBxbU5US1Zjckh6eTE2eDg0OTRTNWc?oc=5",
+   "src": "경남도민일보",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 16:40",
+   "s": "207940.KS",
+   "nm": "삼성바이오로직스",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "삼성바이오로직스 인수 앞둔 폴리펩타이드 실적 개선 청신호, 존 림 비만·당뇨병 치료제 시장 진출 탄력 - 비즈니스포스트",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1xdmw5RUJRYVMyM1dkTlhwbFpOOXliN3RyeThtTTM1elBVbjM5bENyV19sVmFJUmlVM3dOTDMwTU9CMnF4REdZd09oX0lMVjQySHdwVWtheF9tU0tRVkNWSHRUNXktbUVXalgwRWs1NGRkSTQ?oc=5",
+   "src": "비즈니스포스트",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 16:42",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "[마켓H] 8조원 순현금 앞세운 현대모비스…램프 매각 강행 전망 - 한스경제",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1OSVVraC12UmFaUGhSeWhySnc1S3RYZlJZZVpTSkZ3bk5HdmJqTkhzVGlFSzNVRDBONkNaWFU2OUtIMHJyYlV0TVpvdGNsVFNMVm9MdE5ULTVtWDVJdllidGJyenZiSEV2QVVSOdIBb0FVX3lxTE9IR1lZOVBPbktZUDVRSndBWXBBWU9QeHJGemlCSkpwcVU5aG5VM3FmZDNURmZfLU5JM2tnNWRJTS1JRVMwS05tSF9oU0ZjRWZjLUFKdkR6LTVjeTdtOTFNengxZzhZWlNfNmJ4VmVVaw?oc=5",
+   "src": "한스경제",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-14 16:55",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Nvidia Should Lower Its Guidance In 2027 To Help Semiconductor Industry Bottom, Says Klay Group Analyst",
+   "u": "https://stocktwits.com/news-articles/markets/equity/nvidia-should-lower-its-guidance-in-2027-to-help-semiconductor-industry-bottom-says-klay-group-analyst/cN5vnppR9Co?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 17:00",
+   "s": "053800.KQ",
+   "nm": "안랩",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "[2026 우수 정보보호 기술 성과] 안랩클라우드메이트, 생성형 AI 보안 기술로 대기업 잇단 수주 - 전자신문",
+   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBkR2tiY2VxYU5Zb3JBcHJNQzVjYjEta0lRalU1Q3JzYS1yN0FjN0d6VGp3V3RwQUU1S1lzTnh6RmZKMmVBcXA4ZzUtYlYzZw?oc=5",
+   "src": "전자신문",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 17:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK스토아 인수 나선 퀸잇 \"홈쇼핑 방송 전후 시장 잡겠다\" - 한국경제",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4zVlhJbmNDdjNKWTdJNG04VWJzVXNScGcwX3pHWlhuMlgxQ3pSSEFkdDFrVHZPS1phaHVpWUtlMXhyWDU0S3VLYV9OMUlhTGxUN29uUkZtYkdadw?oc=5",
+   "src": "한국경제",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 17:11",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "DL이앤씨, 정비사업 PF 보증 20% 축소…수주역량 확대 - 블로터",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1FYWpHS3lvaHJELVNxTlpQVXRtNlpKVVpLQzNkN3l2VWdEQzdJbFBKeEl6Q2Q3cVNEY1J4NVh4YW5naUloYnRQd1U5Y2h3QzVMTW9HQ1Y2RVJlLVBQRTBRTUd2WF9RdXAx0gFsQVVfeXFMTzljWmhjZVVDRWJEOVBhYWt5ZW9hQnhBM3pYWkZCUUdNWUx4U0l2cXV1Nk4tQktHWU5lZHBWei1IZ1ZvRnhVNzJWQ1FmYTU0ZEc4NWJnSVZnRVFDWGJ0am1Dd2hqRnpyRF9FVXl3?oc=5",
+   "src": "블로터",
+   "ma": false,
    "warn": false,
    "big": false
   }
