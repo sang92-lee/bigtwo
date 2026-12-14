@@ -1,8 +1,8 @@
 {
- "t": "2026-12-15T00:27:27+09:00",
+ "t": "2026-12-15T02:27:35+09:00",
  "n": 400,
- "new": 4,
- "fails": 1,
+ "new": 11,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -119,147 +119,6 @@
   "SNOW": "Snowflake"
  },
  "items": [
-  {
-   "d": "2026-12-08 11:55",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "대한항공, 아시아나 합병 앞두고 9일까지 공동운항편 예약 정보 이관 - 토요경제",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1fMktVRWNlRTdQcW4wTzNGQnVzcTdKSzhVVlJoRkZGcERXMlprUVVVRU5NZzI4QU9KT3AtdTViOHk5YWRQYk9jM3o3bHJpR0lPMC00c1YyQUdyd0tsTnl6ZWZjNS1zeC1XbVZyX2RpNNIBb0FVX3lxTE1fMktVRWNlRTdQcW4wTzNGQnVzcTdKSzhVVlJoRkZGcERXMlprUVVVRU5NZzI4QU9KT3AtdTViOHk5YWRQYk9jM3o3bHJpR0lPMC00c1YyQUdyd0tsTnl6ZWZjNS1zeC1XbVZyX2RpNA?oc=5",
-   "src": "토요경제",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 29
-  },
-  {
-   "d": "2026-12-08 12:00",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "中 BOE \"LG전자 TV 인수 소통조차 없었다\" 매각설 정면 일축 - 한국신용신문",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91RDFyMTN1SGNUelh1U3hPNXpMajB2c3N1WHdRNExSVkNUc2xLb0I5V25DQk9hZzl1X3kzZkpKR3FQQUdKTmlZcWItaXgyX2dSOFBuTzRtS0hGWnVLUWlrR2pxQkpadGg3ZThV?oc=5",
-   "src": "한국신용신문",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 13:21",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Shenzhen Camsense, 삼성전자 로봇용 센서 수주에 주가 급등 - Investing.com 한국어",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9aTTJfRVlHdnhBY1VpSzdfZlkxbTBEZEx5WTlHdGdMUHBvWUxDR2MtUXhGOUZhc3oxRnlTVVVSakdGWTkyQVJQdFBwQWpScl9USDBBc3FtQWo4V1BOYXljcm90NXd6ZW5qTUx2dnh5bzI?oc=5",
-   "src": "Investing.com 한국어",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 13:25",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션 제친 독일 TKMS, 수주잔고 35조 원 돌파...'이익률 7% 시대' 1년 앞당겼다 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaFZQa0pDMng2aFpVeVlKZ1lQSkozaVg4U29ZeUNNdU9pVldCNUhvVGdsdkE0U1lBNnBQLTU1LTMxYVdROWV6aEpCOGNvQ2RvOWxJR2s1S2JOT3NEWTBtUFNPZ0laQXdZSUx2WTZRa0hTY25XY2ctNjlXUEFyVHhwWg?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-08 13:35",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "[재계 포커스] 역대 최대 실적 SK이노베이션, 분리막까지 직접 챙긴다···SKIET 합병 본격화 - 폴리뉴스 Polinews",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBOVmNkWHd5dy1hdEFFazdEeldrMTlITl9MZTROTEdSOU5PSjdmSzBHQTlJeGVNYWdySkJwVGZBZld4SkRVNGt6SFVhcTVFemVVOTNndkdKY2ZQamU0YXREY3YxTjkzU3VrVEd0SG5B?oc=5",
-   "src": "폴리뉴스 Polinews",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-08 13:55",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "현대·삼성·GS, 정비사업 수주 나란히 역대 최대…GS도 첫 10조 눈앞 - 더팩트",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBwamFhdURQMnJ5Q08xYVpGM2k0SmNGSGs2M0lFNmVyYUt2TlYzSU1XNmE3Mi1aZTVwZW15MXlXWWVXNlJsTXpqVnBteHc5TmdYQVBlN0RhNnQ1d9IBVEFVX3lxTE9tMlQ5NGhsT2ltNVpsSVN3Y19NNlhoMVRobmVwUHMyUGY4QlRETXZGZDkyVUhVUFVESElPa2Mxd01TaXRFVk81b2xwbUdsSk5RU2lCeQ?oc=5",
-   "src": "더팩트",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-08 14:24",
-   "s": "MRVL",
-   "nm": "마벨 MRVL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Astera Labs Dropped 15% in a Week After Marvell’s UALink Warning. BMO Still Sees $375",
-   "u": "https://www.tikr.com/blog/astera-labs-dropped-15-in-a-week-after-marvells-ualink-warning-bmo-still-sees-375?ref=yahoofinance&tlnk=yf-261208-3jpcw4r9&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 15:24",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "HD현대重·미포 합병 1년…넥스트 스텝 주목 - 데일리한국",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1sWW4yRTRTazl4UnlHc1VDUkptZ2tWd1J1cEs5YzJjcE1EdTYzaWFHZzUxZ3dsdVNwUDg4cjdHeWFpQld2dXY3cTJrZ2J1NlJMNl9KZUxHUldod0RleTQxOElLQUhKd21tTUdRV2hzUdIBc0FVX3lxTE5ZWU5ZMklTVDJfUVdOek5Ja3lDNjdDZ2JPeXdnSndmUU1qQWF4aDB4MWRhMVF2WkRjeXBmclBnMXQ5Z1BSbXlGbXRTaDZUci1qZEpyUWd0QlFPdlJmb0RBdnl6dGFXVG1Md2puMTgya3Zqbms?oc=5",
-   "src": "데일리한국",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 15:30",
-   "s": "192820.KS",
-   "nm": "코스맥스",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "코스맥스, 인도 사무소 법인 전환…현지 화장품 수주 본격화 - 뉴스1",
-   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB5Z1IzUHdpNlBGZ3Awam1VS3lNMXAwY2trcGF0NE1wbjNUeVdKX3p1cy1NdGhRVVprNGx5VUpYNV81SFp6alZYang1VHo3MklrQ3BKTmtYRkR0QVRKZndN?oc=5",
-   "src": "뉴스1",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 15:43",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "멜콘, SK하이닉스와 61억 원 공급계약…최근 매출액 대비 14.62% - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wYk52N3ZEX2hzbS1oSEc0SXVRUHNVVFpSSU02YmZDOE9yU2xVbjI4RlgybWo4cExKOGtFUmgzYU83cmdDSHNTMG11ZExhQ0dCQjE2RGpybzc4cDRyQnlZOHRzWEYwY3hzNmJHUw?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-08 15:43",
    "s": "034730.KS",
@@ -1603,7 +1462,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-09 20:25",
@@ -3105,7 +2964,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-11 05:00",
@@ -3773,7 +3632,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 60
   },
   {
    "d": "2026-12-11 14:03",
@@ -3988,7 +3847,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-11 18:00",
@@ -4074,7 +3933,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-11 21:55",
@@ -4665,7 +4524,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-13 05:55",
@@ -4778,7 +4637,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-13 15:26",
@@ -4807,7 +4666,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 249
+   "more": 302
   },
   {
    "d": "2026-12-13 16:32",
@@ -5145,7 +5004,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-14 08:05",
@@ -5174,7 +5033,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 22
   },
   {
    "d": "2026-12-14 08:10",
@@ -5217,7 +5076,22 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 37
+  },
+  {
+   "d": "2026-12-14 09:25",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "[심층분석] 두산건설, 도시정비 수주 6조원 돌파…서울 재개발 시장 공략과 수익성 확보가 과제 - 뉴스밸류",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zdVNmM0R0b3VvQ1luWGl4NWRBNnl0ZTdTbmlrVnljaTRGQjNvemJOMzBzdVk4dFc2NUphYnFjVks3NWxxdG51YkF2YktxMlF2cVJmb2pySEZRWUtGTFBOcGYyU2ZxZ1l5elE?oc=5",
+   "src": "뉴스밸류",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-14 09:55",
@@ -5232,7 +5106,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-14 09:57",
@@ -5247,7 +5121,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-14 09:59",
@@ -5262,22 +5136,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
-  },
-  {
-   "d": "2026-12-14 10:09",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산퓨얼셀, HyAxiom과 428억 연료전지 공급 계약 - 한스경제",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5VWWZoUFVVYkN1VE9XNEM0UXNESTNIdFZ2N2xOTXN3U2o4Q0Z3NVNkbm1NcHFjNVFkNW1jLS1qRXNfM0FRNi03RVlySzZyUTVUYXJ6aFN0X29hblZtU2FfY1JhUlhGdmlVYUFJ0gFvQVVfeXFMTzlhenplRkxSV0dLcWRseGRvR0lWVnJDVTJfNXNBVUtIMDZEdERaeHJ2T0pkazVYenZBLUZLeDNWLTVidUJtUmpNV3VuT2plQXJjQk5ldzZDeGYzV1dFMVJjdWhOd1dEYVJwYmtOT1I4?oc=5",
-   "src": "한스경제",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 1
+   "more": 13
   },
   {
    "d": "2026-12-14 10:14",
@@ -5334,7 +5193,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-14 11:03",
@@ -5489,7 +5348,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-14 14:43",
@@ -5784,7 +5643,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-14 23:45",
@@ -5798,6 +5657,148 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-15 00:30",
+   "s": "MRVL",
+   "nm": "마벨 MRVL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Lumentum Soars 6% as BofA Upgrades Acquirer Marvell, Says Its Drop “Overcompensates for Financial/Integration Risks”",
+   "u": "https://www.tikr.com/blog/lumentum-soars-6-as-bofa-upgrades-acquirer-marvell-says-its-drop-overcompensates-for-financial-integration-risks?ref=yahoofinance&tlnk=yf-261214-83pj3xp5&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-15 00:30",
+   "s": "LITE",
+   "nm": "루멘텀 LITE",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Lumentum Soars 6% as BofA Upgrades Acquirer Marvell, Says Its Drop “Overcompensates for Financial/Integration Risks”",
+   "u": "https://www.tikr.com/blog/lumentum-soars-6-as-bofa-upgrades-acquirer-marvell-says-its-drop-overcompensates-for-financial-integration-risks?ref=yahoofinance&tlnk=yf-261214-83pj3xp5&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 00:35",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Tesla Trades at About 200 Times Earnings and Just Lost Its Takeover Premium. Here's the Price at Which I'd Finally Buy.",
+   "u": "https://www.fool.com/investing/2026/12/14/tesla-trades-at-about-200-times-earnings-and-just-lost-its-takeover-premium-here-s-the-price-at-which-i-d-finally-buy/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 00:50",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "IREN Sinks 12% on Broadcom’s Neocloud Warning. A $6 Billion Funding Gap Makes It Worse",
+   "u": "https://www.tikr.com/blog/iren-sinks-12-on-broadcoms-neocloud-warning-a-6-billion-funding-gap-makes-it-worse?ref=yahoofinance&tlnk=yf-261214-mc7cx2qr&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": true
+  },
+  {
+   "d": "2026-12-15 00:53",
+   "s": "MRVL",
+   "nm": "마벨 MRVL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Jim Cramer Tracks Marvell’s Sales Outlook From $18 Billion to “More Than $22 Billion”",
+   "u": "https://www.tikr.com/blog/marvell-22-billion-sales-outlook-jim-cramer-mrvl-stock?ref=yahoofinance&tlnk=yf-261214-w4q4r6h4&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-15 00:53",
+   "s": "MRVL",
+   "nm": "마벨 MRVL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "The Lumentum Merger Creates “$10 Billion in Operating Income”, Says Marvell’s CEO. Now It Has to Close",
+   "u": "https://www.tikr.com/blog/marvell-lumentum-merger-10-billion-synergies-mrvl-stock?ref=yahoofinance&tlnk=yf-261214-pp6m93p7&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-15 00:53",
+   "s": "LITE",
+   "nm": "루멘텀 LITE",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "The Lumentum Merger Creates “$10 Billion in Operating Income”, Says Marvell’s CEO. Now It Has to Close",
+   "u": "https://www.tikr.com/blog/marvell-lumentum-merger-10-billion-synergies-mrvl-stock?ref=yahoofinance&tlnk=yf-261214-pp6m93p7&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-15 00:53",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "‘That Elon Guy Is Really Difficult to Deal With,’ Says Elon Musk. Tesla Just Gained 5% a Week After SpaceX Merger Talks Collapsed",
+   "u": "https://247wallst.com/investing/2026/12/14/that-elon-guy-is-really-difficult-to-deal-with-says-elon-musk-tesla-just-gained-5-a-week-after-spacex-merger-talks-collapsed/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 00:54",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Opinion: OpenAI Could Get “Absorbed by an Acquirer, Likely Microsoft,” per Ed Elson. Would Microsoft Holders Want That?",
+   "u": "https://www.tikr.com/blog/openai-acquisition-microsoft-stock-ed-elson?ref=yahoofinance&tlnk=yf-261214-mcrgr9rj&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 01:26",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Bank of America Sends a Chilling Warning to Nvidia Stock Investors",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/bank-america-sends-chilling-warning-162621427.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
