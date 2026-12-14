@@ -1,7 +1,7 @@
 {
- "t": "2026-12-14T18:27:26+09:00",
+ "t": "2026-12-14T20:27:24+09:00",
  "n": 400,
- "new": 12,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -119,34 +119,6 @@
   "SNOW": "Snowflake"
  },
  "items": [
-  {
-   "d": "2026-12-08 09:57",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "",
-   "t": "배보다 잘 나가는 엔진…HD현대중공업, 수주·수익성 '쌍끌이' - MTN 머니투데이방송",
-   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9RSTk5ZWZrc0xnRy02ajFzRTR6SGZlTV8wUVM1LTNlVE9KRTFJZ0Z2TVlsdWZQd09Cb0Y5U1UyUnVydGhqa0Z4bjdMc1BLV3VXZmppei1nanNhODlSSjdj?oc=5",
-   "src": "MTN 머니투데이방송",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-08 10:15",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "코오롱글로벌, 삼성전자 평택 P5 전력구공사 1110억원 수주 - 토요경제",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5Ib2Q3R0F4YkVVU0FYd0YtTExma2NIdklBdmdXNVdONTkzSHFiT1JWWDVYeVBWU3JXVGMzTzJ3dEVjUTNfSGhzTVo0bzNTTnVjVVRaX2xDN0ZUbjh0Zl9XUtIBb0FVX3lxTE42MmlieXoxMVljcE9LQWczNkxkZ1V5V3ZiS25XSTRza1NoWW1oLWN0LWdwQThNVXkyUlpnQTBacGJ0NGJId3N1SlBxOVFmZlBWcHNrZ0VtZjJacWRGUG42bHRTNk9aWmFpT3g5NGNEWQ?oc=5",
-   "src": "토요경제",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-08 10:33",
    "s": "035760.KQ",
@@ -1746,7 +1718,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-09 20:25",
@@ -3248,7 +3220,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-11 05:00",
@@ -3916,7 +3888,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 52
+   "more": 54
   },
   {
    "d": "2026-12-11 14:03",
@@ -4131,7 +4103,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-11 18:00",
@@ -4217,7 +4189,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-11 21:55",
@@ -4428,7 +4400,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-12 07:15",
@@ -4807,7 +4779,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-13 05:55",
@@ -4948,7 +4920,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 96
+   "more": 146
   },
   {
    "d": "2026-12-13 16:32",
@@ -5103,7 +5075,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-14 03:30",
@@ -5272,7 +5244,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-14 08:05",
@@ -5301,7 +5273,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 13
   },
   {
    "d": "2026-12-14 08:10",
@@ -5344,7 +5316,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 25
   },
   {
    "d": "2026-12-14 09:55",
@@ -5359,7 +5331,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-14 09:57",
@@ -5374,7 +5346,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-14 09:59",
@@ -5389,7 +5361,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 5
   },
   {
    "d": "2026-12-14 10:09",
@@ -5615,7 +5587,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-14 14:43",
@@ -5795,6 +5767,34 @@
    "t": "DL이앤씨, 정비사업 PF 보증 20% 축소…수주역량 확대 - 블로터",
    "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1FYWpHS3lvaHJELVNxTlpQVXRtNlpKVVpLQzNkN3l2VWdEQzdJbFBKeEl6Q2Q3cVNEY1J4NVh4YW5naUloYnRQd1U5Y2h3QzVMTW9HQ1Y2RVJlLVBQRTBRTUd2WF9RdXAx0gFsQVVfeXFMTzljWmhjZVVDRWJEOVBhYWt5ZW9hQnhBM3pYWkZCUUdNWUx4U0l2cXV1Nk4tQktHWU5lZHBWei1IZ1ZvRnhVNzJWQ1FmYTU0ZEc4NWJnSVZnRVFDWGJ0am1Dd2hqRnpyRF9FVXl3?oc=5",
    "src": "블로터",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 18:45",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "[세모경] 아시아나 38년 날개 접는다…대한항공과 합병 효과 기대 - JTBC",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB0LW5OZVN5SThzTVpLb0xKODlyd1lveHhqR050SzFvUVdUYjhhZVllc0Q2WXFneFFMOTZrbXRtSkYyVW53Ri1qQ1p6QnZmUFNZb09QdQ?oc=5",
+   "src": "JTBC",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-14 20:21",
+   "s": "KMI",
+   "nm": "킨더모건 KMI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "US pipeline player Kinder Morgan issues 2027 financial outlook",
+   "u": "http://www.intellinews.com/us-pipeline-player-kinder-morgan-issues-2027-financial-outlook/?.tsrc=rss",
+   "src": "Yahoo",
    "ma": false,
    "warn": false,
    "big": false
