@@ -1,7 +1,7 @@
 {
- "t": "2026-12-15T22:27:28+09:00",
+ "t": "2026-12-16T00:27:23+09:00",
  "n": 400,
- "new": 3,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -120,48 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-09 11:12",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Microsoft Security Chief Warns AI Attacks Demand AI Defenses",
-   "u": "https://www.marketbeat.com/instant-alerts/event-microsoft-security-chief-warns-ai-attacks-demand-ai-defenses-2026-12-08/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 11:40",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "반도체 계열사까지 2.3조에 매각 추진…최태원, SK하이닉스 넘어 ‘AI 제국’ 승부수 - 데일리25",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBqYlNjUTdkUl9LQkJSMjlfeERrX2xBck05MHpRQ3o2NDVUZk5vSGxiTDlUOG5qOTc3N3dKRHZoanhyQTd1N2ZhUU9kRjg2Z3FuendUMU9WNzFLSjhMU09qQXlXUkQ5bFVQVFNNcQ?oc=5",
-   "src": "데일리25",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-09 11:40",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "반도체 계열사까지 2.3조에 매각 추진…최태원, SK하이닉스 넘어 ‘AI 제국’ 승부수 - 데일리25",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBqYlNjUTdkUl9LQkJSMjlfeERrX2xBck05MHpRQ3o2NDVUZk5vSGxiTDlUOG5qOTc3N3dKRHZoanhyQTd1N2ZhUU9kRjg2Z3FuendUMU9WNzFLSjhMU09qQXlXUkQ5bFVQVFNNcQ?oc=5",
-   "src": "데일리25",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-09 12:21",
    "s": "RKLB",
@@ -2103,7 +2061,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-11 05:00",
@@ -2771,7 +2729,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 76
+   "more": 78
   },
   {
    "d": "2026-12-11 14:03",
@@ -3142,7 +3100,8 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-12 00:14",
@@ -3663,7 +3622,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-13 05:55",
@@ -3776,7 +3735,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-13 15:26",
@@ -3805,7 +3764,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 679
+   "more": 718
   },
   {
    "d": "2026-12-13 16:32",
@@ -4144,7 +4103,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-14 08:05",
@@ -4173,7 +4132,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 46
+   "more": 49
   },
   {
    "d": "2026-12-14 08:10",
@@ -4216,7 +4175,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 69
+   "more": 73
   },
   {
    "d": "2026-12-14 09:25",
@@ -4231,7 +4190,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-14 09:55",
@@ -4246,7 +4205,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-14 09:57",
@@ -4261,7 +4220,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-14 09:59",
@@ -4276,7 +4235,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-14 10:14",
@@ -4333,7 +4292,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-14 10:45",
@@ -4362,7 +4321,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-14 10:55",
@@ -4377,7 +4336,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-14 11:03",
@@ -4532,7 +4491,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-14 14:43",
@@ -4827,7 +4786,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-14 23:45",
@@ -4842,7 +4801,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-15 00:30",
@@ -5125,7 +5084,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 31
   },
   {
    "d": "2026-12-15 08:26",
@@ -5140,7 +5099,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 59
+   "more": 70
   },
   {
    "d": "2026-12-15 09:01",
@@ -5281,7 +5240,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-15 09:54",
@@ -5310,7 +5269,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-15 10:18",
@@ -5339,7 +5298,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-15 10:21",
@@ -5354,7 +5313,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-15 10:21",
@@ -5411,7 +5370,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 35
   },
   {
    "d": "2026-12-15 12:57",
@@ -5580,7 +5539,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-15 15:57",
@@ -5623,7 +5582,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-15 16:06",
@@ -5638,7 +5597,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-15 16:28",
@@ -5695,6 +5654,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-15 17:06",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산에너빌리티, 최대주주 두산 주식담보계약 확대…SK실트론 인수 관련 1조5000억원 규모 - CBC뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5obHVTUmRfQU03bm9XMWVGUmxLdlB6R0FYRTlrSE12NXdOaFkyZmI5Nk1JMFd2cndiUThhT0E2aFNFTmx6eGVTbkhYZjIzaVFELWJfRmhobV9meFJWdjBqTkpvU082QVVD?oc=5",
+   "src": "CBC뉴스",
+   "ma": true,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-15 17:16",
@@ -5781,16 +5754,44 @@
    "big": false
   },
   {
-   "d": "2026-12-15 22:11",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산, SK실트론 인수에 '그룹 핵심' 에너빌리티 지분 3분의 1 담보로 - 디일렉",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8zWmtBcFVFQnBWQWhfNzZqQmlZZTRGMzd1T0daRDZleGc0bnF5Mlo0SjRmM0VPOVF5bHJPU0ZnNTUxUTJVNWVMdVRJa29oODMySl9TNE9feUIxUDZfSnlpTjFWRmhYdw?oc=5",
-   "src": "디일렉",
-   "ma": true,
+   "d": "2026-12-15 22:15",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "Unveiling Micron (MU) Q1 Outlook: Wall Street Estimates for Key Metrics",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/unveiling-micron-mu-q1-outlook-131530785.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 23:09",
+   "s": "VRT",
+   "nm": "버티브 VRT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "How Sales Outlook Hike Will Impact Vertiv Stock Investors",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/sales-outlook-hike-impact-vertiv-140941491.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 23:37",
+   "s": "CBRS",
+   "nm": "세레브라스 CBRS",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "추론 분업",
+   "t": "AI Supercomputer Market Outlook Report 2026-2030 | Capitalize on 20.8% CAGR Against NVIDIA, AMD, Google, AWS and Cerebras",
+   "u": "https://finance.yahoo.com/technology/ai/articles/ai-supercomputer-market-outlook-report-143700602.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
    "warn": false,
    "big": false
   }
