@@ -1,7 +1,7 @@
 {
- "t": "2026-12-15T14:27:27+09:00",
+ "t": "2026-12-15T16:27:35+09:00",
  "n": 400,
- "new": 8,
+ "new": 9,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -120,137 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-09 07:04",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "여의도 삼익·은하 1258가구 재건축, GS건설 1조원대 수주 - 데일리 이코노미",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8tUUVPZmFTQlFJam5wc0VkazJWWDhhVS16MzdGOXM2ZTdGa3NDSzhSX3pzSVpvLTZ4ZTByUXRZVnZMcEE0Q0psREpOUnhia3VaSTI0dnFycm1fSXhsZjU4bzNTQzl1djRMU3Vv?oc=5",
-   "src": "데일리 이코노미",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-09 07:56",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "[1보] 삼성전자, 미국 데이터센터 냉각업체 모덱서스 19조원에 인수 - 연합뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9FWjNwOFFybHRsc3hkUTNTQVlTZUpGbXpkNUFFWmhpQXU3OVFDV3VDVkdkRzRRd3RJUTJKeGpXVndfUzhPdl9LRmFCRDQtWW53aHJSdzRCYkFCYUnSAWBBVV95cUxNSjlCSjVVUWJmVXRJbkVqX0dyd2lZdThpcGxTOF9YeWg0bk5YcF9sM19aeEpmbWNCU1NORXNCbDB6dndqZmplMXUzdDZjVkZGM3dicHljRHdHUkFNa3JOOXo?oc=5",
-   "src": "연합뉴스",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 908
-  },
-  {
-   "d": "2026-12-09 07:58",
-   "s": "207940.KS",
-   "nm": "삼성바이오로직스",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "KB증권 “삼성바이오로직스, 펩타이드로 수주 확대 기대…목표가↓” - 팝콘뉴스",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA3dVBlQzBqaVJyOXVKeTFBc3hwalBxUUFmREREUnV4ZGpqVjdNamRtd1pUbGxpdjhzN3VTeEVNTmhPUThRbnZ4Ty1XZzE3cTlNdUQzT2hsb1NTYU1jMVRfS3pGejl5SEFOZzZGMjZxMNIBckFVX3lxTE1HbFpaa2VHMzZJLVdTczNIbmd2ZEZRa3lDenF3eWxSS2dTNzBQTTF6T2dUYktrQU83TTI5aW90QVNSc2lVSE5iUXN0ZWFFYVhOTEtLOUM3MlM4eFlCWUZuZlU5Wlc2QWlkMldQQk5YTGFjZw?oc=5",
-   "src": "팝콘뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 08:00",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "주택사업 정상화 속 자회사 매각 \"쌍끌이\"…GS건설, 재무구조 개선 본격화 - 청년일보",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE92dVZlUDNadWYxYVI5cUhzNlNKZ1V3dy1zdUN1cG5fcFRyRzk2Y0FvWm9GbFljd1FpVHgwSU5sNU5qbFpld0hiRXM5SUhPanRVdTJlM0NnMWV4d243MUFHSFRGTE9wSmc?oc=5",
-   "src": "청년일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 08:08",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG씨엔에스, GPUaaS·DC·금융 차세대 수주로 성장 - 알파경제",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBsX3NNWHNFSU1GaEFQdkdTSUtuWWVBLU1oeDdTMGh3QXlsRmNhc05Sanl3VFpPTGpTV0hESXBBa2ZrQTFtLVRERXlnZjVSZ1oxRktrbnhIWXhhNzZtbFhvSnFWNzRrbTk1S1ZQUml3?oc=5",
-   "src": "알파경제",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 59
-  },
-  {
-   "d": "2026-12-09 08:08",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 美 모덱서스 19조에 인수…프리마켓서 하락 출발 - 한국경제",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ybVdQa19iVlBNekpoaE1sSlkwUUI2LUYxNVZ4QzBjM05nMzF1dEdtVHZRTFB5WGlUSjI3N2hxcWs4c0c0UjlmUnJ4Qk9WMTJhNFVPblNZc2tYUQ?oc=5",
-   "src": "한국경제",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 15
-  },
-  {
-   "d": "2026-12-09 08:14",
-   "s": "207940.KS",
-   "nm": "삼성바이오로직스",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "삼성바이오로직스, 내년 매출 7조...폴리펩타이드 인수 효과-KB證 - PRESS9",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBzbEh0QWxhd3k4djdBbC1fUmg3ZlV0VWROTnJYRUZPT2tsbTJOVWQyRE03d2hDazJzc0lhNHRlZUwyZk44SlVIV043ckx4aURSMzJacF9qSTlmXzJkTnNycV8xVHA?oc=5",
-   "src": "PRESS9",
-   "ma": true,
-   "warn": true,
-   "big": true,
-   "more": 31
-  },
-  {
-   "d": "2026-12-09 08:52",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG씨엔에스, AI 인프라·금융권 수주 확대…성장 동력 '다변화' - 프라임경제",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE53WTJDTHg3TEFzdFNvQXA2VS1peWdOb1Y5cWdaRkRzS013OW5kZm5penlGWTE2TEZ0dTh1NThyTXd6MVlmaUJBc2x4MnhEQ25jc2h4SWtvU2xVTlY4UjE2Uk41bmVmYWJpX3F2UnFoMEp5QQ?oc=5",
-   "src": "프라임경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 09:00",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산건설, 올해 5.9조 시공권 확보…6조 수주 목표 눈앞 - 아시아투데이",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9GbXY3NlRiU1dOUDYxaWRUTnVlTlNzVUlZaDdNdnJuei1uaFV0UDdGbWRlVHZxM091SlN1TlNwQ3NhSWRFTUZlbk4yX1dVQzIzMVdGRHdtY1A0aktuUmxlOUlGX2t3T1hqYjRrZkJB?oc=5",
-   "src": "아시아투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 11
-  },
   {
    "d": "2026-12-09 09:22",
    "s": "042660.KS",
@@ -2451,7 +2320,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-11 05:00",
@@ -3119,7 +2988,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 68
+   "more": 70
   },
   {
    "d": "2026-12-11 14:03",
@@ -4124,7 +3993,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-13 15:26",
@@ -4153,7 +4022,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 507
+   "more": 552
   },
   {
    "d": "2026-12-13 16:32",
@@ -4323,7 +4192,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-14 05:00",
@@ -4492,7 +4361,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 21
+   "more": 23
   },
   {
    "d": "2026-12-14 08:05",
@@ -4521,7 +4390,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 37
   },
   {
    "d": "2026-12-14 08:10",
@@ -4564,7 +4433,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 53
+   "more": 57
   },
   {
    "d": "2026-12-14 09:25",
@@ -4579,7 +4448,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-14 09:55",
@@ -4594,7 +4463,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-14 09:57",
@@ -4609,7 +4478,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-14 09:59",
@@ -4624,7 +4493,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-14 10:14",
@@ -4681,7 +4550,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-14 10:45",
@@ -4710,7 +4579,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-14 10:55",
@@ -4725,7 +4594,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-14 11:03",
@@ -4880,7 +4749,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-14 14:43",
@@ -5175,7 +5044,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-14 23:45",
@@ -5190,7 +5059,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-15 00:30",
@@ -5205,7 +5074,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-15 00:30",
@@ -5402,7 +5271,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-15 06:51",
@@ -5473,7 +5342,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 11
   },
   {
    "d": "2026-12-15 08:26",
@@ -5488,7 +5357,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 27
   },
   {
    "d": "2026-12-15 09:01",
@@ -5575,6 +5444,20 @@
    "big": false
   },
   {
+   "d": "2026-12-15 09:30",
+   "s": "LLY",
+   "nm": "일라이릴리 LLY",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "비만약",
+   "t": "Eli Lilly Just Announced a $30 Billion Buyback and a Dividend Increase. Don’t Rush to Buy LLY Stock, Though.",
+   "u": "https://www.barchart.com/story/news/9281730/eli-lilly-just-announced-a-30-billion-buyback-and-a-dividend-increase-dont-rush-to-buy-lly-stock-though?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-15 09:40",
    "s": "000150.KS",
    "nm": "두산",
@@ -5643,7 +5526,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-15 10:18",
@@ -5672,7 +5555,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-15 10:21",
@@ -5729,6 +5612,21 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-15 12:09",
+   "s": "036460.KS",
+   "nm": "한국가스공사",
+   "f": "war",
+   "fk": "에너지·해운",
+   "b": "",
+   "t": "제논, 한국가스공사 23억 원 규모 AI 고도화 사업 수주 - elec4",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ua3dEY19DMjRpSWsxRUs4bEctbFV4ZEZwR1NxTUZQMHk4N0t2eDVYSFBNODM1MHhBSHlkYTlxMXh1eU8wUWJlTmg3UEpoWUpwMTA3NU9UM1JKUHZKd0R5TXdMbkFqVndiS25hNjd3?oc=5",
+   "src": "elec4",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 4
   },
   {
    "d": "2026-12-15 12:57",
@@ -5796,6 +5694,105 @@
    "t": "AZ, 리듬파마 인수 초읽기…LG화학 희귀비만약 품나 - 데일리팜",
    "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB4ZjlkaXFNQm5SeW9BdGtwZTg0LWtKaWdPaTZHOFdFTWdEYjZFNUY0MFdlU1pGQmpCVklaak5yRmRFcGgxYmFGSkE2X0RjLWpwR0c5ZHFB?oc=5",
    "src": "데일리팜",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 14:38",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "한·페루 정상회담 앞두고 K방산 기대감 고조...HD현대重·현대로템 5조원 수주 탄력받나 - 중앙이코노미뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5VY3JJWkVyeUFuVHRxY3JtdENxTEg3OHdTSFU4Q2JWNjJhNjVNdXJwdjBHdVJWZUNJMEZxV19CbGR2eVg4NXJiZVBwSWZnSGR2TmxSVGRvUmY4TXZWa09fZ09hTUd1ZWFaWlJQNlZNZjNqUQ?oc=5",
+   "src": "중앙이코노미뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-15 14:43",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG는 생산 시설 늘리고, 삼성은 역대급 인수… 美 AI 냉각 시장 공략 가속 - 더퍼블릭",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1CdHlHdmNWeEE2eTdRY0dGRzNPTzF6QWhvQ3F4T2hLS1ZGQkxHVzUzVDliaWNnLWsyU2JqcU9JSGt3TnhFT0lqSjM4b3BTRWRMeWduTGtGYlZGRHN5QVJ6TFp2bjFqTlFOM0lr0gFvQVVfeXFMUGxDaExuRm1Zc2t4WnFNX2Zqd3F6Q1o1UlBJdEdkUTVDaGNnNFFpakdDenBpWVM3WmlxLTBBRjlnUWpveEdmR25BUWxnTVpmbW5oSENkcHpqVDhVWVoyYXVNWVhxaVctNHJ1bE5KRlo4?oc=5",
+   "src": "더퍼블릭",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 15:17",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "머큐리, LG유플러스와 125억 원 공유기 공급계약…계약기간 2027년 말까지 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UdzBvZFhlMEZ4ZVF4OTExOUwyLWVMRUtCOEotTUN4clRHR2xfTy1CY013OXp3c0FlVzhMVF9LQUplcWh6NlZnNDVJZjA0Q1JDLU9JeWVWb3FfNVJMaUtVTmkwNkRzeGNsWHFEbA?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-15 15:48",
+   "s": "278470.KS",
+   "nm": "에이피알",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "에이피알, 에이피알팩토리 합병기일 2027년 6월 30일로 정정…종료보고일은 7월 5일 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA4c0VkNHNodXhTbTZWamF5cnpDX2VzcjlnZ2J6V281MW9CRG1uYmpPSTNsVUhvTmlNejBlamZXS0c2ajNmcDFQTXVlS245NHZEX0FTYUFHb0VaU1JGZ3dWRFoySFg5aEhnekxWUw?oc=5",
+   "src": "파이낸스투데이",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-15 15:57",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "두산 두산에너빌리티 주식 담보로 1조 원 차입한다 : SK실트론 인수자금 조달 구체화 - 허프포스트코리아",
+   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE8xeVVyckl3RXRINWVjREViQUZ2aVZVdkFvMTJ2MWpBVkRXT3ZJRWtaemJSY1FCTVBZblBXUjRhU0NyMUpYdEF3cm0zeW9ZbnlpYzViNzEydw?oc=5",
+   "src": "허프포스트코리아",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-15 15:57",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산 두산에너빌리티 주식 담보로 1조 원 차입한다 : SK실트론 인수자금 조달 구체화 - 허프포스트코리아",
+   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE8xeVVyckl3RXRINWVjREViQUZ2aVZVdkFvMTJ2MWpBVkRXT3ZJRWtaemJSY1FCTVBZblBXUjRhU0NyMUpYdEF3cm0zeW9ZbnlpYzViNzEydw?oc=5",
+   "src": "허프포스트코리아",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-15 16:02",
+   "s": "278470.KS",
+   "nm": "에이피알",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "에이피알, 브랜드501 인수 차입금 150,000백만원 확정… 하나은행·HSBC서 조달 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44UTFWQ29kd040UEUwdXBZR1ZnYlRXakg2MjVobF9QVUcya1FySnlqczlScDJ4dXphS3FZWWJlVVlHX3VtSFRHdUs1TXRVZDFwdFpPNlktSTlyVVZZSHVSalFBNnh0Z2NvdXNOdg?oc=5",
+   "src": "파이낸스투데이",
    "ma": true,
    "warn": false,
    "big": false
