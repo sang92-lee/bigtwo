@@ -1,60 +1,45 @@
 {
- "t": "2026-12-16T07:46:05+09:00",
+ "t": "2026-12-16T08:38:03+09:00",
  "ok": true,
  "how": "Claude Code·Max 구독",
- "msg": "Office Equipment/Supplies/Services 공부: 근거 부족 · 반대 의견 1 · 공부한 내용 3",
- "id": "g-office-equipment-supplie",
+ "msg": "우주 공부: 근거 부족 · 공부한 내용 3",
+ "id": "space",
  "verdict": "partial",
- "sum": "업종 순위가 높은 건 HNI의 스틸케이스 인수 효과와 NATL의 인수 대상 값 때문이 커요. 두 회사의 이야기는 서로 달라요. 사무실 출근 수요 가설은 밀러놀 9월 주문 +9% 하나뿐이고 반대 근거도 있어 지도를 고치지 않아요. 기존 물길의 갈래도 아니에요.",
+ "sum": "허가·구글·엔비디아 소식으로 우주 데이터센터 이야기는 사실로 확인돼요. 하지만 주가는 석 달 -24%이고, 큰 거래량은 내린 날이 많아요. 새로 확인한 로켓랩·이리듐 허가(12-15)는 위성통신 쪽 현금이에요. 돈이 왜 오는지보다 아직 안 온다는 쪽이 더 분명해서 '부분적'으로 둬요.",
  "add": {
-  "id": "g-office-equipment-supplie",
+  "id": "space",
   "d": "2026-12-16",
   "verdict": "partial",
-  "sum": "업종 순위가 높은 건 HNI의 스틸케이스 인수 효과와 NATL의 인수 대상 값 때문이 커요. 두 회사의 이야기는 서로 달라요. 사무실 출근 수요 가설은 밀러놀 9월 주문 +9% 하나뿐이고 반대 근거도 있어 지도를 고치지 않아요. 기존 물길의 갈래도 아니에요.",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-09-22",
-    "t": "밀러놀이 올해 매출 전망을 낮췄어요",
-    "hit": "1분기 매출 9.23억 달러(-3.4%), 연간 매출 전망 38.8억~40.3억 달러로 낮춤, 북미 기업용 주문 -1.7%",
-    "who": [
-     {
-      "n": "MillerKnoll Q1 FY202",
-      "d": "2026-09-22",
-      "t": "밀러놀이 올해 매출 전망을 낮췄어요",
-      "u": "https://finviz.com/news/394096/millerknoll-inc-reports-first-quarter-fiscal-2027-results"
-     }
-    ]
-   }
-  ],
+  "sum": "허가·구글·엔비디아 소식으로 우주 데이터센터 이야기는 사실로 확인돼요. 하지만 주가는 석 달 -24%이고, 큰 거래량은 내린 날이 많아요. 새로 확인한 로켓랩·이리듐 허가(12-15)는 위성통신 쪽 현금이에요. 돈이 왜 오는지보다 아직 안 온다는 쪽이 더 분명해서 '부분적'으로 둬요.",
+  "dam": [],
   "memo": [
    {
     "b": "",
-    "d": "2026-11-04",
-    "t": "HNI가 스틸케이스를 합친 뒤 3분기 매출 15.9억 달러(+133%), 합치면서 아낄 돈은 영업이익 1.3억 달러 넘게 볼 거래요",
-    "s": "HNI Q3 2026 results ",
-    "u": "https://www.morningstar.com/news/globe-newswire/9868229/hni-corporation-reports-third-quarter-2026-results"
+    "d": "2026-12-15",
+    "t": "연방통신위원회가 로켓랩의 이리듐 인수(주당 54달러, 기업가치 약 80억 달러)를 허가했어요. 처음 예상한 2027년 중반보다 빨라 12-17쯤 마무리돼요",
+    "s": "Rocket Lab 8-K",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001819994/000175392626002424/g086076_ex99-1.htm"
    },
    {
-    "b": "",
-    "d": "2026-02-26",
-    "t": "브링크스가 NATL을 빚 포함 66억 달러에 사기로 했어요(주당 50.40달러 수준). 아직 안 끝나서 2027년 1월 초 마무리를 기다려요",
-    "s": "Brink's to Acquire N",
-    "u": "https://finviz.com/news/324237/brinks-to-acquire-ncr-atleos-for-66-billion-creating-leading-financial-technology-infrastructure-company"
+    "b": "방열·전력",
+    "d": "2026-11-16",
+    "t": "텍사스 환경청이 스타베이스에 가스터빈 35대(750메가와트) 허가를 냈어요. 연료전지 허가는 아직 심사 중이에요",
+    "s": "TechCrunch",
+    "u": "https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/"
    },
    {
-    "b": "",
-    "d": "2026-09-22",
-    "t": "밀러놀 9월 첫 3주 주문이 작년보다 9% 늘었어요. 해외 기업용 주문은 1분기에 +17.3%였어요",
-    "s": "MarketBeat MillerKno",
-    "u": "https://www.marketbeat.com/instant-alerts/transcript-millerknoll-q1-earnings-call-highlights-2026-09-22/"
+    "b": "발사",
+    "d": "2026-12-05",
+    "t": "스페이스X 주가 132.01달러였어요. 1년 범위는 104.83~225.64달러로, 고점보다 약 41% 낮아요",
+    "s": "Investing.com",
+    "u": "https://uk.investing.com/equities/spacex-historical-data"
    }
   ]
  },
  "use": [
-  13.0,
-  52.0,
-  14.0,
+  15.0,
+  53.0,
+  15.0,
   53.0
  ]
 }
