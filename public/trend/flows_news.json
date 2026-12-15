@@ -1,7 +1,7 @@
 {
- "t": "2026-12-16T00:27:23+09:00",
+ "t": "2026-12-16T02:27:27+09:00",
  "n": 400,
- "new": 4,
+ "new": 7,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -120,105 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-09 12:21",
-   "s": "RKLB",
-   "nm": "로켓랩 RKLB",
-   "f": "space",
-   "fk": "우주",
-   "b": "발사",
-   "t": "RKLB Stock Slips Overnight Despite NASA Contract Win — Retail Bulls See More To The Deal Than Its $37M Price Tag",
-   "u": "https://stocktwits.com/news-articles/markets/equity/rklb-stock-nasa-contract-win-retail-bulls-more-to-deal-than-37m-price-tag/cN5jKY1R9ve?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 12:35",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[산업 레이더] HD현대·대한해운·가온전선, 상생·성장 행보…아동시설 개선·배식 봉사·美 수주 - 더밸류뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1PSTZab1R1eFdRRFktX0loOV9Bei1JcFZEQlg2Z3E5YWJINW9EcnJ2cEo5MGp0bkhPTzJWdWFWbmlXZFQ0RnVSZHNsbW5lNEVfSE10Xw?oc=5",
-   "src": "더밸류뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 12:51",
-   "s": "207940.KS",
-   "nm": "삼성바이오로직스",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "5공장 가동에 펩타이드 더한 삼성바이오로직스…“내년 수주 회복 주목” - 쿠키메디",
-   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA1TTBEaFIwNW1IRU1mTkVUcGRzRk04TkxhNnpGSzNDenlIcUlkRmlSZEhUNmp4ZEpfcVlRMlJlUmxTUjZrWlFRWUh4Vm01bm9jeTRpMG02X00tWnZrUzlsSW1iSQ?oc=5",
-   "src": "쿠키메디",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 12:54",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "대한항공·아시아나항공 12월 17일 공식 합병… 노선 변경, 항공권 및 마일리지 전환 규정 총정리 - VOCO News",
-   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4tTEs4emJST3FuYnVlZDVTZHBPNVRMeWdCOGdHaUZXdlpadUhZV3lUSFRIUkRmVjB2VjNOYlV1d1duYXU2dWoxdFdiZ1VJeW5BOWdaSUtQbGtyeTVPbmQzLXVTNVBCb0hTcWd1cTI4YktYQVMwTV92a044TQ?oc=5",
-   "src": "VOCO News",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 13:00",
-   "s": "GEV",
-   "nm": "GE버노바 GEV",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "Warning for GE Vernova: Power Orders Could “Start to Decline in 2027,” per Julian Mitchell",
-   "u": "https://www.tikr.com/blog/warning-for-ge-vernova-power-orders-could-start-to-decline-in-2027-per-julian-mitchell?ref=yahoofinance&tlnk=yf-261209-gf9h7762&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 13:25",
-   "s": "001440.KS",
-   "nm": "대한전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "호반그룹, 2027년 임원 인사…대한전선 글로벌 사업·건설 수주 강화 - SBS Biz",
-   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wYjg3bzJuTENGN053TGxxQ0dKZW5pVmRpeVN3Q0t5WVppSzdSWFpUV0YzaktnWXZ6dU9UNC1PaVlfV3ZjRThGdUdmc0c2VW14R1kybW56Z2zSAVhBVV95cUxNcGI4N28ybkxDRjdOd0xscUNHSmVuaVZkaXlTd0NLeVlaaUs3UlhaVFdGM2pLZ1l2enVPVDQtT2lZX1d2Y0U4RnVHZnNHNlVteEdZMm1uemds?oc=5",
-   "src": "SBS Biz",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 13:52",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "알체라, 현대모비스와 딥러닝 학습용 데이터 공급 계약 체결 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFAyaG5WYV9XMFRXMF9abHRBZEJxbkgwQXN5ZjQ4d1JGVW93TEw2eTFBSFJLUldEZjRRcjc0QndiT1ZqblRYZ2pJaEtFcGcwcWdnTDd1Tm5mNHdWM3ZMT3p4RWhuWVdrVm42LTkyVFJoTXc2QQ?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 54
-  },
   {
    "d": "2026-12-09 13:56",
    "s": "078930.KS",
@@ -2061,7 +1962,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-11 05:00",
@@ -2729,7 +2630,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 78
+   "more": 80
   },
   {
    "d": "2026-12-11 14:03",
@@ -3622,7 +3523,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-13 05:55",
@@ -3735,7 +3636,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-13 15:26",
@@ -3764,7 +3665,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 718
+   "more": 758
   },
   {
    "d": "2026-12-13 16:32",
@@ -4103,7 +4004,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-14 08:05",
@@ -4132,7 +4033,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 51
   },
   {
    "d": "2026-12-14 08:10",
@@ -4175,7 +4076,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 73
+   "more": 77
   },
   {
    "d": "2026-12-14 09:25",
@@ -4205,7 +4106,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-14 09:57",
@@ -4220,7 +4121,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-14 09:59",
@@ -4292,7 +4193,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-14 10:45",
@@ -4321,7 +4222,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-14 10:55",
@@ -4336,7 +4237,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-14 11:03",
@@ -4491,7 +4392,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-14 14:43",
@@ -4786,7 +4687,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-14 23:45",
@@ -4801,7 +4702,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-15 00:30",
@@ -5084,7 +4985,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 36
   },
   {
    "d": "2026-12-15 08:26",
@@ -5099,7 +5000,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 70
+   "more": 80
   },
   {
    "d": "2026-12-15 09:01",
@@ -5240,7 +5141,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-15 09:54",
@@ -5269,7 +5170,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-15 10:18",
@@ -5298,7 +5199,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-15 10:21",
@@ -5313,7 +5214,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-15 10:21",
@@ -5370,7 +5271,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 35
+   "more": 44
   },
   {
    "d": "2026-12-15 12:57",
@@ -5438,6 +5339,20 @@
    "t": "AZ, 리듬파마 인수 초읽기…LG화학 희귀비만약 품나 - 데일리팜",
    "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB4ZjlkaXFNQm5SeW9BdGtwZTg0LWtKaWdPaTZHOFdFTWdEYjZFNUY0MFdlU1pGQmpCVklaak5yRmRFcGgxYmFGSkE2X0RjLWpwR0c5ZHFB?oc=5",
    "src": "데일리팜",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 14:36",
+   "s": "437730.KQ",
+   "nm": "삼현",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "[단독] 삼현, 방산에 다 쏟는다…전용 공장 짓고 M&A 추진 [배창학의 방산인사이드] - 한국경제TV",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1VMlBTbTVHekROd19UZXR6c2VQUFNfc19NV01mMW11V2NxMU84MUxQR21RTERXaEd3N01xTFM1S3VUWlZSXzk4WTJBRElab0lBa29tbkVMS2kwbDRrQ2RZNThZb0Q1ZHBRU3pOWVdHWEJLUks2VEJ3?oc=5",
+   "src": "한국경제TV",
    "ma": true,
    "warn": false,
    "big": false
@@ -5539,7 +5454,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-15 15:57",
@@ -5582,7 +5497,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-15 16:06",
@@ -5597,7 +5512,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-15 16:28",
@@ -5712,6 +5627,20 @@
    "big": false
   },
   {
+   "d": "2026-12-15 18:52",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG엔솔, 미국서 16억달러 규모 ESS 배터리 수주 소식에 '급등' - TradingView",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5oT2tNdHczTWUxM2dlQTFQWGgzc2tiM1FRNHh5RlJ2Mi00V2pmX1ExUVlVdEJzVGs0WUJpMHYxaTlxc0ZiVkZSMkc3QTd0dFBQRlNkWDlzdXRZal9vUW5tUTVWakhaNmZ6?oc=5",
+   "src": "TradingView",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-15 18:55",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -5790,6 +5719,76 @@
    "b": "추론 분업",
    "t": "AI Supercomputer Market Outlook Report 2026-2030 | Capitalize on 20.8% CAGR Against NVIDIA, AMD, Google, AWS and Cerebras",
    "u": "https://finance.yahoo.com/technology/ai/articles/ai-supercomputer-market-outlook-report-143700602.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 00:56",
+   "s": "UNP",
+   "nm": "유니언퍼시픽 UNP",
+   "f": "trans",
+   "fk": "운송",
+   "b": "",
+   "t": "UNP Earns Multiple Customer Awards for Service Excellence",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/unp-earns-multiple-customer-awards-155600035.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 01:00",
+   "s": "CSX",
+   "nm": "CSX",
+   "f": "trans",
+   "fk": "운송",
+   "b": "철도",
+   "t": "All You Need to Know About CSX (CSX) Rating Upgrade to Buy",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/know-csx-csx-rating-upgrade-160007304.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 01:00",
+   "s": "CRL",
+   "nm": "찰스리버 CRL",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "Charles River (CRL) Upgraded to Buy: What Does It Mean for the Stock?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/charles-river-crl-upgraded-buy-160006531.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 01:00",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "아스트라제네카, LG화학 파트너 리듬 최대 112억 달러에 인수 계약 - 더파마뉴스",
+   "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNaVJCVmwxVXNMTkpjNktJVHMxUWhoQkZlcHZnUFFHcElhdkY2SV9pZlVJQnBlZW5naERCWThqcnJGS3JFT1Y2d1RfYVg4Y2NhRXAxV2lFRHYyVGhaWjk0eTdfLXJCcVZQRFhoMHBjT29GdUU4djVsRV82MHIyNS1EVzV2aGFqRXNYUDE4UTBXOA?oc=5",
+   "src": "더파마뉴스",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-16 01:44",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Top Midday Stories: Nvidia Halts Shipments of Lower-End Chips to China; Oracle Q2 Earnings, Guidance Top Estimates",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-nvidia-halts-164444039.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
