@@ -1,7 +1,7 @@
 {
- "t": "2026-12-15T20:27:21+09:00",
+ "t": "2026-12-15T22:27:28+09:00",
  "n": 400,
- "new": 4,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -120,49 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-09 10:10",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "'HD현대·삼성중공업 수주 경쟁' 호주 최대 가스전 해양플랜트 초기연구 업체 2곳 압축 - 더구루",
-   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5CYnU4TWVUY1Q5S0llaGsxVExlWTZpY3FhMG9JTWFfZDZNc2hlcy1pNHd2YTNKclY4WWdXM1U3VFYtS3RrNXVjUzJHamk0OU9MZHNKdHczb1VaRGttbjFoa0lKMA?oc=5",
-   "src": "더구루",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 28
-  },
-  {
-   "d": "2026-12-09 11:00",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "받을 주식 가치는 떨어지고, 거부권은 없고…SKIET 합병의 딜레마 - 쿠키뉴스",
-   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0tLWtEa3Q1QXlZTFBudUZmSW9qRkVGOVUydHFrMXlFb2ZFeTEtcHVteExZMEZndXU0VFZOOGd6ZDM4U3FTOHVSb1RFQUJFSEVMSnJVRzJnU2R4WjdHTVBjVmVJLVJGcWpVd1B3Vm9mampjUTVCVXU0VFprLUM?oc=5",
-   "src": "쿠키뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 11:11",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "시평 26위 '두산건설'의 이변. 6조원 수주 문턱까지 오른 세 가지 원동력은? - 글로벌에픽",
-   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE40SlFLNEU4d2hTSVE5T0Qtbk14UGd1RWtwNVFZMXJZMFZzR2RTVkRzYW55UnRkTTQ5RkptMTFfeVZtLWg4eC1UNjVPM1cyZnhqdS03OHVLcXZIWE80NUlYWlNIQTRKRFpTajJOTUZrcDRqVVlhVWFBdXkzbjI?oc=5",
-   "src": "글로벌에픽",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-09 11:12",
    "s": "MSFT",
@@ -2146,7 +2103,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-11 05:00",
@@ -2814,7 +2771,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 74
+   "more": 76
   },
   {
    "d": "2026-12-11 14:03",
@@ -3706,7 +3663,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-13 05:55",
@@ -3819,7 +3776,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-13 15:26",
@@ -3848,7 +3805,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 637
+   "more": 679
   },
   {
    "d": "2026-12-13 16:32",
@@ -4187,7 +4144,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-14 08:05",
@@ -4216,7 +4173,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 43
+   "more": 46
   },
   {
    "d": "2026-12-14 08:10",
@@ -4259,7 +4216,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 65
+   "more": 69
   },
   {
    "d": "2026-12-14 09:25",
@@ -4289,7 +4246,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-14 09:57",
@@ -4304,7 +4261,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-14 09:59",
@@ -4376,7 +4333,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-14 10:45",
@@ -4405,7 +4362,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-14 10:55",
@@ -4420,7 +4377,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-14 11:03",
@@ -4575,7 +4532,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-14 14:43",
@@ -4870,7 +4827,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-14 23:45",
@@ -4885,7 +4842,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-15 00:30",
@@ -5097,7 +5054,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-15 06:51",
@@ -5168,7 +5125,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 26
   },
   {
    "d": "2026-12-15 08:26",
@@ -5183,7 +5140,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 59
   },
   {
    "d": "2026-12-15 09:01",
@@ -5324,7 +5281,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-15 09:54",
@@ -5353,7 +5310,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-15 10:18",
@@ -5382,7 +5339,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-15 10:21",
@@ -5397,7 +5354,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-15 10:21",
@@ -5454,7 +5411,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 27
   },
   {
    "d": "2026-12-15 12:57",
@@ -5623,7 +5580,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-15 15:57",
@@ -5666,7 +5623,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-15 16:06",
@@ -5681,7 +5638,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-15 16:28",
@@ -5793,6 +5750,48 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 20:58",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "HBM4E Could Bring “53% More Revenue per Stack,” per Shay Boloor. Micron’s Guidance Should Show the Same Lift",
+   "u": "https://www.tikr.com/blog/hbm4e-53-percent-more-revenue-per-stack-micron?ref=yahoofinance&tlnk=yf-261215-j77m5g48&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 21:45",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "Micron Stock’s New Resilience Defies Memory Warning",
+   "u": "https://finance.yahoo.com/m/8f862a59-e1ad-360c-8edb-6e552982d534/micron-stock%E2%80%99s-new-resilience.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 22:11",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산, SK실트론 인수에 '그룹 핵심' 에너빌리티 지분 3분의 1 담보로 - 디일렉",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8zWmtBcFVFQnBWQWhfNzZqQmlZZTRGMzd1T0daRDZleGc0bnF5Mlo0SjRmM0VPOVF5bHJPU0ZnNTUxUTJVNWVMdVRJa29oODMySl9TNE9feUIxUDZfSnlpTjFWRmhYdw?oc=5",
+   "src": "디일렉",
+   "ma": true,
+   "warn": false,
    "big": false
   }
  ]
