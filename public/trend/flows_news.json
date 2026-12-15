@@ -1,5 +1,5 @@
 {
- "t": "2026-12-15T16:27:35+09:00",
+ "t": "2026-12-15T18:27:29+09:00",
  "n": 400,
  "new": 9,
  "fails": 0,
@@ -120,138 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-09 09:22",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, LNG운반선 10척 3조2,222억 원 수주…매출액 대비 25.2% - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NWE5aSndFYTRRanQ2NnA5Q3lCSHlpSjZNXzFEREd2eVdqSWo5Umlhd1pmMHRIR2VBOHBfcnZQdmtoeG8tdDRyTG1UZXEyUkw1TFNwS2d1aTVkYTZFd0pVWF9kaTQySFY0YUJzcw?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 483
-  },
-  {
-   "d": "2026-12-09 09:23",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, 매출 25.2% 규모 LNGC 10척 공사 수주 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFA5UWJmOVEyLUZsd0xuczEtWTJNQXhvaWY5eGx0WnFxWGozVDdEOEt5Nmwtb0pIUHdSU2J5LXU4OWR4WTBmWkdFYU84Z3JaOXYtSWkwVjJZLXVLZHVaUmpMQ1ByOFFHczJnSWs4YlZGdi1Hdw?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 13
-  },
-  {
-   "d": "2026-12-09 09:27",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, 3.2조원 '통 큰 수주'…LNG선 10척 확보 - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA5OFk4V1FUbXloRm44VEFaTUdhcVM3SzhZWXlQUzZEY2FDUXBVMFhVRDNpYlN5bkloLVdZTGFtV0E5clRzTkl3czR1SXk4eTBqX0dCWA?oc=5",
-   "src": "이투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 682
-  },
-  {
-   "d": "2026-12-09 09:32",
-   "s": "000500.KS",
-   "nm": "가온전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "가온전선, 美 AI 데이터센터 대형 수주 잇따라…장기계약 매출 본격화에 성장 전망도 ‘맑음’ - 직썰",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBPRFBkVDRFSjVYSWg2SmoyMkx0bVpScXRvVGhYcTYzbmRyX0Ezb0V0UWxFUDM3OWpLVXprOEJiZEFsRU55ZzRVdlZZSC1IY3pNd0FsX1ZqaFU4YmNLaFktMk1xc2p3QkEw0gFsQVVfeXFMUGRodF9Rc2FCbGFkeExzZWZYVnhLemprX1pYTEhVNG1XMk53aDF4al9NSE1NZ2lzRjlwVWF4Y2hOX3c3a3Q4UzBERWZ3ZzItc1MySkxnQkpCNURCU3FFeGQ4N1phbXJGOXo1NzJQ?oc=5",
-   "src": "직썰",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 28
-  },
-  {
-   "d": "2026-12-09 09:37",
-   "s": "000500.KS",
-   "nm": "가온전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "가온전선, 美 AI 데이터센터서 1340억 수주…수주잔고 1조원 돌파 눈앞 - 아시아투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5nX2s1UnhBMnA2bTNrR0tJZ2tlSjhwTmZtS1FYTHhFWkxPb1FJVl96TFNEMGUwY3Ewb25aTHdzb0dJWGNTSjB2QWozclExT19uVjYzSnpwVEIxaEhMcTc3RjZYUklvNUpDcFBEcQ?oc=5",
-   "src": "아시아투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 65
-  },
-  {
-   "d": "2026-12-09 09:41",
-   "s": "000500.KS",
-   "nm": "가온전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "가온전선, 美 초대형 AI 데이터센터에 1,340억 원 규모 버스덕트 단독 수주 - 통신일보",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9iTnkxSnhrTUdwM1dWSkRQQmFXYW85LUpDenpqeFVkUDFXbTJLajJRWk5aTFY0NmtNOUZ3MDc4QTFGbnBzVG1xWGNfbTlqUk1yVE5nQi1qNHQ3bGpILXI2eHFubkRvTGNjSHc?oc=5",
-   "src": "통신일보",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 66
-  },
-  {
-   "d": "2026-12-09 09:42",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG전자 TV 매각설은 부인했지만…LCD 패널 93% 중국산 의존 - 더트래커",
-   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1kbzJ6Q2FRMnBSRnNZZkpWdF9QdnlqcXpfeS1DNHVqUnlNOGc0d2ctR0lCSTliOVB6dFJ4ZWx3dENRbzFBOVZxaVpPVzF1eWVFNVlCSlFSMGM?oc=5",
-   "src": "더트래커",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 09:55",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자 10곳·SK하이닉스 14곳…메모리 장기공급계약 '탄탄' - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9FNFlOemhSUWg3NEItM2tvaGFkZHlOTmNYVDNXTUtDTHh1LUZVLWRsSE9jRXp5Z1lMMVFPcnR1bEN1dVBRM2xuRWJGRXRXTVE4b2h0WTQ3R3NQeVFEUnJtbmRtcFVoeDBhb0hRQ21YeW4wWjAtRmRF0gF3QVVfeXFMT0U0WU56aFJRaDc0Qi0za29oYWRkeU5OY1hUM1dNS0NMeHUtRlUtZGxIT2NFenlnWUwxUU9ydHVsQ3V1UFEzbG5FYkZFdFdNUThvaHRZNDdHc1B5UURScm1uZG1wVWh4MGFvSFFDbVh5bjBaMC1GZEU?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 09:55",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자 10곳·SK하이닉스 14곳…메모리 장기공급계약 '탄탄' - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9FNFlOemhSUWg3NEItM2tvaGFkZHlOTmNYVDNXTUtDTHh1LUZVLWRsSE9jRXp5Z1lMMVFPcnR1bEN1dVBRM2xuRWJGRXRXTVE4b2h0WTQ3R3NQeVFEUnJtbmRtcFVoeDBhb0hRQ21YeW4wWjAtRmRF0gF3QVVfeXFMT0U0WU56aFJRaDc0Qi0za29oYWRkeU5OY1hUM1dNS0NMeHUtRlUtZGxIT2NFenlnWUwxUU9ydHVsQ3V1UFEzbG5FYkZFdFdNUThvaHRZNDdHc1B5UURScm1uZG1wVWh4MGFvSFFDbVh5bjBaMC1GZEU?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-09 09:55",
    "s": "034730.KS",
@@ -2320,7 +2188,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-11 05:00",
@@ -2988,7 +2856,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 70
+   "more": 72
   },
   {
    "d": "2026-12-11 14:03",
@@ -3993,7 +3861,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-13 15:26",
@@ -4022,7 +3890,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 552
+   "more": 596
   },
   {
    "d": "2026-12-13 16:32",
@@ -4192,7 +4060,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-14 05:00",
@@ -4349,7 +4217,7 @@
    "big": false
   },
   {
-   "d": "2026-12-14 08:03",
+   "d": "2026-12-14 08:00",
    "s": "035760.KQ",
    "nm": "CJ ENM",
    "f": "culture",
@@ -4361,7 +4229,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 23
+   "more": 2
   },
   {
    "d": "2026-12-14 08:05",
@@ -4390,7 +4258,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 40
   },
   {
    "d": "2026-12-14 08:10",
@@ -4433,7 +4301,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 57
+   "more": 61
   },
   {
    "d": "2026-12-14 09:25",
@@ -4448,7 +4316,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-14 09:55",
@@ -4463,7 +4331,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-14 09:57",
@@ -4478,7 +4346,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-14 09:59",
@@ -4550,7 +4418,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-14 10:45",
@@ -4579,7 +4447,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-14 10:55",
@@ -4594,7 +4462,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-14 11:03",
@@ -4749,7 +4617,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-14 14:43",
@@ -5044,7 +4912,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-14 23:45",
@@ -5059,7 +4927,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-15 00:30",
@@ -5074,7 +4942,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-15 00:30",
@@ -5271,7 +5139,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-15 06:51",
@@ -5342,7 +5210,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 16
   },
   {
    "d": "2026-12-15 08:26",
@@ -5357,7 +5225,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 37
   },
   {
    "d": "2026-12-15 09:01",
@@ -5526,7 +5394,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-15 10:18",
@@ -5555,7 +5423,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-15 10:21",
@@ -5569,7 +5437,8 @@
    "src": "더팩트",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-15 10:21",
@@ -5626,7 +5495,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 11
   },
   {
    "d": "2026-12-15 12:57",
@@ -5741,6 +5610,34 @@
    "big": true
   },
   {
+   "d": "2026-12-15 15:45",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "연말 초대형 M&A 성과에 삼성전자·SK하이닉스 '눈길' - 한국아이닷컴",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5zZmRTWTUtOTlPUjh6S19LSTFTbmxwMzNUTFo1ajlwOGdRNmVfaUh5YlFhUUN6R0VqOURSWmpJWC01c3U0ME0zUzNTclBrQnd2bmxyeV9kNmJnU2dKUkk4aGlDUDZJb1RmdGVB0gFvQVVfeXFMUFRlb0puQ05iTXNNVXNzLVRGRVlWMW9XYkpIMjB0RUJ4elpWb282M1VtaEwtTTZUeGVqNGdHaEszRi1FR2Z4RUNNeVRzZlVlSDNSanRJV29DT052em0yVnZ0RmdqZGN6Wkk4RC1mUEhv?oc=5",
+   "src": "한국아이닷컴",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 15:45",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "연말 초대형 M&A 성과에 삼성전자·SK하이닉스 '눈길' - 한국아이닷컴",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5zZmRTWTUtOTlPUjh6S19LSTFTbmxwMzNUTFo1ajlwOGdRNmVfaUh5YlFhUUN6R0VqOURSWmpJWC01c3U0ME0zUzNTclBrQnd2bmxyeV9kNmJnU2dKUkk4aGlDUDZJb1RmdGVB0gFvQVVfeXFMUFRlb0puQ05iTXNNVXNzLVRGRVlWMW9XYkpIMjB0RUJ4elpWb282M1VtaEwtTTZUeGVqNGdHaEszRi1FR2Z4RUNNeVRzZlVlSDNSanRJV29DT052em0yVnZ0RmdqZGN6Wkk4RC1mUEhv?oc=5",
+   "src": "한국아이닷컴",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-15 15:48",
    "s": "278470.KS",
    "nm": "에이피알",
@@ -5753,7 +5650,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-15 15:57",
@@ -5795,7 +5692,107 @@
    "src": "파이낸스투데이",
    "ma": true,
    "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
+   "d": "2026-12-15 16:06",
+   "s": "278470.KS",
+   "nm": "에이피알",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "에이피알, 생산 자회사 합병 6개월 연기...내년 6월 통합 마무리 - 팝콘뉴스",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5BWUQ4WXB0RFV5WlFvMmpEWWxXc0hLZ3RnMkVGZ1ZxY04ybUJHSFo0bDZQUnZYcVJDTXRJMWRZTF9DSVNYalhoclp1ZmpHV0lCbkFmOVpKUWZTeEsxUllGMHBxSHRHZ3kyODhfWnZJWdIBckFVX3lxTE54ZkNEc2F0SkdvWWJYT2RYT3I4M0k4NVRGNWNnRXVMMHZwYmN2c05YUG5YbWxvV3RILXRGX2dqOERaaWY5UjkxN3JTMG1UYWFRaWxCSUREZEVQa1V3RWNtalhTWk1hZjg4SzVqVzhuV3cxdw?oc=5",
+   "src": "팝콘뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-15 16:28",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "현대건설 GS건설 등 건설사 9곳 담합·리베이트 의혹 : 삼성물산 '클린수주' 전략 빛 보나 - 허프포스트코리아",
+   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9ubGlqdHF2bmItWjhfZk9QdzktWXk0UEdFSkVia3p3c3RKTHZmRDVNR3ZGNHRLclJXNXNJVmlNMDZfdy16WHlIZVczQVM2R2luY3dHTHIzcw?oc=5",
+   "src": "허프포스트코리아",
+   "ma": false,
+   "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-15 16:28",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG전자, AI 냉각솔루션 사업 가치 ‘Up’…수주잔고 3조 돌파 - ER 이코노믹리뷰",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1CcTVhQ3dvSVhIc29yLTZVZlBYbDRZbkw3RWtJY210ZGwxS1lJYkN2Z1ozWkx6NXFWakk5a0s1LXB0SnpEczUzcGdST3hZYkUtNlF3ejJIWHJlMVp2NFdUckU3eUpPY05TSTd6SA?oc=5",
+   "src": "ER 이코노믹리뷰",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-15 16:50",
+   "s": "068270.KS",
+   "nm": "셀트리온",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "셀트리온, SC 전환 기술로 CDMO 확장…자체 제품 넘어 외부 수주 나선다 - 더트래커",
+   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1nX3FUZWc1UlRoSU5RYjJMSVp6cWJVaEV5UHBLd0hHMVpKdjFfeWVUa1BSNDZlUm5ONzVOWWtqWnNRUDN6aVp3Wmg5Q0FYSDZsQlJid1VOVW0?oc=5",
+   "src": "더트래커",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 17:00",
+   "s": "005380.KS",
+   "nm": "현대차",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "",
+   "t": "현대차그룹 美 배터리 합작사 부품 공급계약 해지…북미 전동화 생산 전략 변화 - 글로벌이코노믹",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOOU5udWc1TTJndl90T1REUGlUNTJmSzFWUVRYLW5DVTVwT2VrWFN0UENHejZQV0hoM0l0eXkzd1A1RkE3ZTdac2ktay1PWVJDSVZvektkV2h0X1BIU2tKVlY1MVNsbjhlOEsyazdtZ0cta29RZ0JHZmU5d19vZnVIN05wMjk?oc=5",
+   "src": "글로벌이코노믹",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-15 17:16",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK실트론 인수용 1조원 실탄 장전한 ㈜두산…연말 자본 재편 ’디테일’ By FinancialPost - Investing.com 한국어",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5sc19BWkY0ckdfVkhNaGNpN25JRHNTQjl2XzVvNG10bEk3NTRHTzB2MmFhUlkxQkUtN3hPM01DeWl5NWRfdVpMRVBVcXFwVnYwVDdTZG41aGU4SlJ6S1ZRXzNjV3g4OTNOdzFZOFJ4VnM?oc=5",
+   "src": "Investing.com 한국어",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-15 17:16",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK실트론 인수용 1조원 실탄 장전한 ㈜두산…연말 자본 재편 ’디테일’ By FinancialPost - Investing.com 한국어",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5sc19BWkY0ckdfVkhNaGNpN25JRHNTQjl2XzVvNG10bEk3NTRHTzB2MmFhUlkxQkUtN3hPM01DeWl5NWRfdVpMRVBVcXFwVnYwVDdTZG41aGU4SlJ6S1ZRXzNjV3g4OTNOdzFZOFJ4VnM?oc=5",
+   "src": "Investing.com 한국어",
+   "ma": true,
+   "warn": false,
+   "big": true
   }
  ]
 }
