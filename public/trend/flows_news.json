@@ -1,7 +1,7 @@
 {
- "t": "2026-12-16T02:27:27+09:00",
+ "t": "2026-12-16T04:27:33+09:00",
  "n": 400,
- "new": 7,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -120,63 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-09 13:56",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 중랑구 사가정역 도심복합사업 품었다…올해 정비사업 수주 8조9572억원 역대 최대 - 데일리하우징",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE55ZmJ1R0ZQVFVPYWVVM2x5TDNuSE85Y0JBeHQ1UTluVEVPa0pHVE1kMVFwR3U3UW95VEdkdENjWmxncXNoWFZhcWd3UTU5UG1ReTUyN1ozVk9ENXNZQURNdm9RNU1IZkE1b0pzUA?oc=5",
-   "src": "데일리하우징",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-09 14:01",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "DL그룹, 메종글래드 제주 2200억에 매각 - 한스경제",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBNclV3QzRtZGxIMzVoeWNUcjhVMlpvSWxfU1dvTGVTUGdudDdka2pyV0dVZlhsdmJYb01IN203N01MWmZnaFBBWnUxOE9wWEROS0drLVNqaHFnZXdLUFg0cHBvbXdtdlk3Zmx30gFvQVVfeXFMTl9LU3hQU1BHcGRyVlhYMF9TTHpDbmx2MGhYdW5tdGsyNzRHMndwck9sRzZCRjJxTUx2eXB4M2dnV2NPVnRYVmhweWowZlZ3MU1xbF8zbWNPbXRjXy1UeW1rVE5SNG5jSGJPQ2VjZGYw?oc=5",
-   "src": "한스경제",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-09 14:04",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "알체라, 현대모비스와 8억9800만원 규모 공급계약…지난해 매출액 대비 6.07% - CBC뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5IeFQ5cFpwMG85d1NUVG1jNW9WaTRJdUlwSHVsdWY4QVBpc01xbUtPZmkzbUNIcmUtTC1BM0xrSXBCM254MDdLT1FGeXFfNXJRTG1aU3VkOFV4YUt1eTRWUEFsS1ZYX2pY?oc=5",
-   "src": "CBC뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-09 14:12",
-   "s": "MOD",
-   "nm": "모덱서스 MOD",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "냉각",
-   "t": "Modexus Stock Rockets After Samsung’s $14.5B Buyout",
-   "u": "https://stocktwits.com/news-articles/markets/equity/modexus-stock-rockets-after-samsung-s-14-5-b-buyout/cN5jlFxR9vW?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 30
-  },
   {
    "d": "2026-12-09 14:26",
    "s": "298040.KS",
@@ -1962,7 +1905,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-11 05:00",
@@ -2630,7 +2573,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 80
+   "more": 82
   },
   {
    "d": "2026-12-11 14:03",
@@ -3523,7 +3466,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-13 05:55",
@@ -3636,7 +3579,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-13 15:26",
@@ -3665,7 +3608,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 758
+   "more": 798
   },
   {
    "d": "2026-12-13 16:32",
@@ -4004,7 +3947,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-14 08:05",
@@ -4033,7 +3976,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 53
   },
   {
    "d": "2026-12-14 08:10",
@@ -4076,7 +4019,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 77
+   "more": 81
   },
   {
    "d": "2026-12-14 09:25",
@@ -4106,7 +4049,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-14 09:57",
@@ -4121,7 +4064,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-14 09:59",
@@ -4193,7 +4136,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-14 10:45",
@@ -4222,7 +4165,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-14 10:55",
@@ -4237,7 +4180,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-14 11:03",
@@ -4392,7 +4335,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-14 14:43",
@@ -4687,7 +4630,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-14 23:45",
@@ -4702,7 +4645,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-15 00:30",
@@ -4914,7 +4857,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-15 06:51",
@@ -4985,7 +4928,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 41
   },
   {
    "d": "2026-12-15 08:26",
@@ -5000,7 +4943,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 80
+   "more": 90
   },
   {
    "d": "2026-12-15 09:01",
@@ -5141,7 +5084,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-15 09:54",
@@ -5170,7 +5113,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-15 10:18",
@@ -5199,7 +5142,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-15 10:21",
@@ -5214,7 +5157,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-15 10:21",
@@ -5271,7 +5214,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 53
   },
   {
    "d": "2026-12-15 12:57",
@@ -5454,7 +5397,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-15 15:57",
@@ -5497,7 +5440,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-15 16:06",
@@ -5512,7 +5455,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-15 16:28",
@@ -5781,6 +5724,20 @@
    "big": true
   },
   {
+   "d": "2026-12-16 01:30",
+   "s": "PLTR",
+   "nm": "팔란티어 PLTR",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "에이전트 일터",
+   "t": "Palantir CEO Alex Karp Calls Anthropic’s Dario Amodei ‘Absolute Titan’, But Warns Against One AI Giant Ruling Them All",
+   "u": "https://finance.yahoo.com/technology/ai/articles/palantir-ceo-alex-karp-calls-163005956.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
    "d": "2026-12-16 01:44",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -5789,6 +5746,48 @@
    "b": "",
    "t": "Top Midday Stories: Nvidia Halts Shipments of Lower-End Chips to China; Oracle Q2 Earnings, Guidance Top Estimates",
    "u": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-nvidia-halts-164444039.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 02:12",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "Rocket Lab (RKLB) Wins $2.6 Billion Commercial Satellite Contract",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-rklb-wins-2-171252651.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-16 02:25",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Tesla gets green light to sell its assisted driving software across the EU",
+   "u": "https://finance.yahoo.com/technology/ai/articles/tesla-gets-green-light-sell-172556414.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 03:09",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Broadcom (AVGO) Could Be 43% Undervalued After Fresh Earnings And Guidance",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-could-43-undervalued-180923575.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
