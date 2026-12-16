@@ -1,7 +1,7 @@
 {
- "t": "2026-12-16T14:27:30+09:00",
+ "t": "2026-12-16T16:27:28+09:00",
  "n": 400,
- "new": 12,
+ "new": 10,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -120,132 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-10 02:14",
-   "s": "BE",
-   "nm": "블룸에너지 BE",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "Bloom Energy (BE) Stock Could Be Reasonable Given Its Cash Flow Outlook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-stock-could-reasonable-171403852.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 02:18",
-   "s": "RKLB",
-   "nm": "로켓랩 RKLB",
-   "f": "space",
-   "fk": "우주",
-   "b": "발사",
-   "t": "SpaceX Wins Its “36th Mission” Under the Space Force’s Lane 1 Contract. Rocket Lab Builds the Satellites; SpaceX Flies Them",
-   "u": "https://www.tikr.com/blog/spacex-wins-its-36th-mission-under-the-space-forces-lane-1-contract-rocket-lab-builds-the-satellites-spacex-flies-them?ref=yahoofinance&tlnk=yf-261209-7qq34c89&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 02:38",
-   "s": "ASML",
-   "nm": "에이에스엠엘 ASML",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "ASML Drops Sobering Warning for Semiconductor Investors",
-   "u": "https://finance.yahoo.com/technology/articles/asml-drops-sobering-warning-semiconductor-173844735.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 03:37",
-   "s": "TMO",
-   "nm": "써모피셔 TMO",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "진단·장비",
-   "t": "Pharmaceutical Contract Manufacturing Market Forecast to Grow from $164.71 Billion (2026) to $297.88 Billion by 2032, Profiling Lonza, Thermo Fisher Scientific,",
-   "u": "https://finance.yahoo.com/healthcare/articles/pharmaceutical-contract-manufacturing-market-forecast-183700388.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-10 04:00",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션 '3.2조' 잭팟… 2년째 연간 수주액 100억弗 돌파 - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93WWxxa0cyVkdkNzhVYUlmTFA5dS1LcnF2cTZUbkU4UUhMaW4yWl9HVTRtV1A2NWdtajJ1aEQ4aGN4dVJ3TlB2cE05Vk1iVzVWZnRYcUlmaTU2bHpoLXI3blFJVGNWamE1dDFHUtIBckFVX3lxTE1IZ3pvWnROZkVBOHNnWXpleU11Q0RwdnBCRU1lRUhYUC1EdHg3VTh6UC04ZHA0MWNhSjJOZ1pMdnhuUGc5SWJ1NHhYVVRoT1pSRFRieWV0NU9IR1lLX2V5eVQwbi1nNmxERWNaUm84SVlmUQ?oc=5",
-   "src": "머니투데이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-10 04:16",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자 '19조원 냉각회사 인수' 베팅은 '시간을 산 것' - 뉴스버스",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBoZkxFSHFqRVJOY0hiWTgxSU0tQ1RDWG0wVzF4Ti1EUjdteUtHeTBJUFJLeG9HRFdOSE8tbTBWazVwVmZlSWdveWlYckQ1QzAzN1dKX2FhZjY5TS03eEtPS2JPZFl3WE9xQ1HSAW5BVV95cUxNMDA0dzZ0b19rbmc1dERNQ2pybkpFSnpRZTdiWmdmZlZfVmk2d3NTZ1BQZXM1VGZtekF1SmdEOFJXNVhWVmJOSzE3QzIwenZuNUxfQ2JUM0dOZGJPRDJYMHYtWDduYzlyOVpaak9uUQ?oc=5",
-   "src": "뉴스버스",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-10 04:25",
-   "s": "PANW",
-   "nm": "팔로알토 PANW",
-   "f": "sec",
-   "fk": "보안",
-   "b": "위협 탐지",
-   "t": "Palo Alto CEO Warns Of 'Y2K-Scale' Cryptography Shift, Says 'Sooner We Start, The Better'",
-   "u": "https://stocktwits.com/news-articles/markets/equity/palo-alto-ceo-warns-of-y2-k-scale-cryptography-shift-says-sooner-we-start-the-better-1/cN5k3L9R9D5?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 05:00",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "\"투트랙 전략 통했다\"… 두산건설, 수주·분양 '겹경사' - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBQUW1mYmtTOWlaNF9QZGl5OFV3VXRmMG00VDM3TVBKdkR2a3ZuNW9md1hiSDNNeGZvb3AyNlN1VlN3R09LWXBkdjVBSnJiTXAxR0tqYWFtVUdUcFpkZkpDRkJYTW5DdjNieEHSAW9BVV95cUxQaVZ4c1dCWUdCd0VRRElObEhlUUE2WXFiWURSSkthTVZwUm94TUxBMWtlZHg2RVBLLWx6NFFOUTN2bW02eTdEejRKTVJNNGphUWxhR0QtUnBVUkJWaXhqYVhMWEU3Rko4eFB1UGFQY1E?oc=5",
-   "src": "머니투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 05:12",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Tesla (TSLA) Could Be 39% Below Fair Value On Merger Talks Collapse",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-could-39-below-201215296.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-10 05:14",
    "s": "AMAT",
@@ -2951,7 +2825,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-13 15:26",
@@ -2980,7 +2854,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 900
+   "more": 929
   },
   {
    "d": "2026-12-13 16:32",
@@ -3319,7 +3193,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-14 08:05",
@@ -3348,7 +3222,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 60
+   "more": 63
   },
   {
    "d": "2026-12-14 08:10",
@@ -3391,7 +3265,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 93
+   "more": 97
   },
   {
    "d": "2026-12-14 09:25",
@@ -3421,7 +3295,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-14 09:57",
@@ -3436,7 +3310,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-14 09:59",
@@ -3508,7 +3382,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 27
   },
   {
    "d": "2026-12-14 10:45",
@@ -3537,7 +3411,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 24
   },
   {
    "d": "2026-12-14 10:55",
@@ -3552,7 +3426,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-14 11:03",
@@ -3679,7 +3553,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-14 14:13",
@@ -3708,7 +3582,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-14 14:43",
@@ -4003,7 +3877,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-14 23:45",
@@ -4018,7 +3892,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-15 00:30",
@@ -4188,7 +4062,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-15 03:13",
@@ -4231,7 +4105,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-15 06:51",
@@ -4302,7 +4176,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 56
+   "more": 61
   },
   {
    "d": "2026-12-15 08:26",
@@ -4317,7 +4191,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 125
+   "more": 137
   },
   {
    "d": "2026-12-15 09:01",
@@ -4458,7 +4332,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-15 09:54",
@@ -4487,7 +4361,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-15 10:18",
@@ -4531,7 +4405,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-15 10:21",
@@ -4588,7 +4462,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 82
+   "more": 93
   },
   {
    "d": "2026-12-15 12:57",
@@ -4715,7 +4589,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-15 15:21",
@@ -4800,7 +4674,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-15 15:57",
@@ -4815,7 +4689,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-15 15:57",
@@ -4830,7 +4704,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-15 16:02",
@@ -4845,7 +4719,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-15 16:06",
@@ -4860,7 +4734,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-15 16:28",
@@ -5353,6 +5227,20 @@
    "big": false
   },
   {
+   "d": "2026-12-16 08:05",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS서초타워 인수전에서 발 빼는 한화갤러리아, H스퀘어 매각 전까지 투자 숨고르기 - SPI - 상업용 부동산 콘텐츠 & 데이터 애널리틱스",
+   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE05eWU1ZG9MTXdYUlBVUTExUGRKdFhaZGJQM1NHakJJd1E5dmlzVUtlcUpRYmxrYlcyUWV2T1U1TjVPTEszYm9WM0dFRDdNSmR6Z1dYTFc0cGM3c1k?oc=5",
+   "src": "상업용 부동산 콘텐츠 & 데이터 애널리틱스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-16 08:13",
    "s": "042660.KS",
    "nm": "한화오션",
@@ -5379,7 +5267,22 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 74
+   "more": 118
+  },
+  {
+   "d": "2026-12-16 08:28",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, 미국 5위 주택 건설사 '메리티지 홈즈'와 가전 독점 공급 계약 - 신아일보",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE10S2d5WF8zV1Z3d2VVdzFTZ1B1SVl4cmo4d3k4ajFYM2NxcUxRSC1Oc3p0akxOdTZKQjF4dFNhQ2VJVnRMVzhHUmd1VnJCMno5X2lJSURZcEVNdlNVbDJVMVBaWWRGMlhycmp1dEZwaFo?oc=5",
+   "src": "신아일보",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 11
   },
   {
    "d": "2026-12-16 08:29",
@@ -5481,21 +5384,6 @@
    "big": false
   },
   {
-   "d": "2026-12-16 08:51",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 미국 대형 건설사 '메리티지 홈즈'와 가전 독점 공급 계약 - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8zTUxleGJmbUZaRFY3a3NsUEVGbW8tU0M0REpzZnpCYzJCT1psM1BVeUtCcl9BMVg4di1wVkJrcjdPSGRUc3hKNVVtSEpSUTRFZnNYd2xPanBhVDlJMEpoOWZ2NEp6QjdvUVJOY9IBckFVX3lxTE9iV0IxY1pFLXN0ejFvbXBsRm5SVzZxcVpaS210OG5nUXRnSzdYS25EUmVDSDlhQjVGMENNdk9RYjlla2xiMTV1VlhncFdwTVNQbHpHNTlMY3lKZFQ1WmExR1JjckRuYWRxSHBTV2tKOWI1QQ?oc=5",
-   "src": "머니투데이",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 17
-  },
-  {
    "d": "2026-12-16 08:55",
    "s": "010120.KS",
    "nm": "LS ELECTRIC",
@@ -5538,6 +5426,20 @@
    "big": true
   },
   {
+   "d": "2026-12-16 09:05",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, 美대형 건설사와 가전 공급계약…AI 주거경험 - 한국아이닷컴",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBUNUFpMEFOLV85V01MV2MzdXNWQ3c1S08yTUpHUzBNWG9xV3Rrd2pCTnFKQU5jeU5fbHpkd2k2cDJIWmhTVFRGUVd3T1dkYmduOWItWjNObFJkNmF6eDBCVzRSZS16dndTQk5N0gFvQVVfeXFMT0dXeGl5ZlowU2ZfeklWTXQ5R0ZDRGtmQm1vMnJTOVFNSEZjT1dtSGxodVA4SmRRWHRQNmFkUDBzdDIyc2RUNVZUU1RfMXdBQkxFS2pLWTZsYTMtSHdZVDlwNGhZcUNOYjJEZWh2SHVN?oc=5",
+   "src": "한국아이닷컴",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-16 09:25",
    "s": "003490.KS",
    "nm": "대한항공",
@@ -5577,7 +5479,8 @@
    "src": "더구루",
    "ma": true,
    "warn": true,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-16 10:00",
@@ -5636,15 +5539,15 @@
    "big": false
   },
   {
-   "d": "2026-12-16 11:32",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS서초타워 인수전에서 발 빼는 한화갤러리아, H스퀘어 매각 전까지 투자 숨고르기 - SPI - 상업용 부동산 콘텐츠 & 데이터 애널리틱스",
-   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE05eWU1ZG9MTXdYUlBVUTExUGRKdFhaZGJQM1NHakJJd1E5dmlzVUtlcUpRYmxrYlcyUWV2T1U1TjVPTEszYm9WM0dFRDdNSmR6Z1dYTFc0cGM3c1k?oc=5",
-   "src": "상업용 부동산 콘텐츠 & 데이터 애널리틱스",
+   "d": "2026-12-16 10:58",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ 이재현 회장 승계, 자본시장 규제 강화…합병 '오너일가 지배력↑·주주가치↓?' - 잡포스트",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9BN1llTkZOU0ZKOGZFOF83SzJwUkRjR2RJQURDZ3FGM3hidjdPOUJXeGlpLTJkbHotZS1HXzUyeXFrUy1Ja3pFMVVHNlFRdWhCWnJocS1sNEZmQVdjNzRCT3EwdG1uSk5LSUpHOE930gFyQVVfeXFMT2pvOFBBcE16SWVTVS0wVXdBeFhWbWVqR2lsMmt0Z3Y1SHYySFdpSWJCNjRQOUdjZmtNWXhDV2ZMUTJ1RHR4dDAzaEVzYjRSMHEyb1VGSFdLRXNYWndkYUl0a1JZc3Y0Ql8wbnBRZXB4SURB?oc=5",
+   "src": "잡포스트",
    "ma": true,
    "warn": false,
    "big": false
@@ -5745,7 +5648,8 @@
    "src": "파이낸스투데이",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-16 14:18",
@@ -5788,6 +5692,104 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-16 14:57",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "[두산건설 재도약]② 신규 수주 6조…공공주택서 찾은 돌파구 - 블로터",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9MWndfTzVUejN3LW9FZWx3QUZxTUdzdGdROHBqdDRyNDQ5SEI5bnlFcVY5RTljcXFqTGtDVnRHbWdpVE1KTGRjUmZWWjlJU0wyeDBmNVFFTEFQMjNXYnRaX0NlMUNVdGJm0gFsQVVfeXFMT0ZDbkdVSk04WmIzOFhLeEtqaUdfTkhWdGp6NnBoOGJhSTMwZThWblRGNlNtdFU4MTFWTVNUaHAwOGt2cWhnQ0tadWJxbHNFMnBDV1ZzWkg0NTV3WjZBb1l1MHZZLTExMHZ1alN3?oc=5",
+   "src": "블로터",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-16 15:00",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI, 헝가리 공장 증설 2028년 가동…LFP 배터리 병행 생산 - 한국신용신문",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84U0sxUXNTbEVlQVNlMFFiSDFRXzZ6bElRcGw5NXd1MUVrYkxtX2NVRVVCamdiNU5xZ1hCTDVIMGVVUGhLQS1nOXlFUHlxcFJZQ3BrVnBXY1pqV1ZlaHgzNHhaX3NVN2FocUJn?oc=5",
+   "src": "한국신용신문",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 15:29",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "원전·가스터빈 쌍끌이…두산에너빌리티, 글로벌 수주 보폭 넓힌다 - 미디어펜",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5uVHcwZjhUT0YtYldqN3diX3ZBMGF2ZGFCYW9XSzdqQnRXZGFwOUtGU0pkVkZtVUVSTUs4N1BsQlFHQXFUV1dKLVRGc3hBY2Q3ckRva9IBWEFVX3lxTE1DZTRvTzVEOWlRQXFtVkQ0Znp5TVhSNm9EaVIwWTQtT2lfMFlsTXphZFhHT09aV3ZYOTJ4eTZuNmxqb1BwMzd1eHozQ0xiUVVIdGJPZ05SOVQ?oc=5",
+   "src": "미디어펜",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 15:41",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ대한통운 ‘오네’ 챗봇 개인정보 유출… 인수인 이름·동 단위 주소·일부 연락처 반출 - 내외경제TV",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9pTFcwY0k1bC05N3YwTjRGRHNOSEVQTTZLY1NJcGRoeTgxMUxtSzZHQUlDU1NrZUwxSnZ0YlEtX3U5d21hVnlOWlozTW9hVkRmSHJGSF9FQmppeElXNnF0X0JURnB5T2xObkxB?oc=5",
+   "src": "내외경제TV",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 15:42",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "6000억 호텔 통매각 접은 DL… 제주 팔고 서울 중심 호텔사업 재편 - 머니투데이",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zRHV2eFhNVzIwcDRTcWFibnBrOU5nODllU3ladmVnMjlsNk94WVlwSkMtY3pUNmo5X1ctSjhaR0Viem5pQnQ4Y29xTTRhV1lHZlVjam1GV3pBNHAyczZOSjJvTmRaMlZ0Q0HSAW9BVV95cUxOaG1ueFJ0TFB4UHZoM2Z4YkVYb3pMaEp2Rng0VDZ2UGFsRHFodG9wT2cweXFwdGFlWk05UGplOXM3SzVpNmtFQmZ0UjRGWGRsZXdSUDBVVGUxQnloUWtOVFZmVHJ4THFrTEEzTUhxajQ?oc=5",
+   "src": "머니투데이",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-16 15:51",
+   "s": "009540.KS",
+   "nm": "HD한국조선해양",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "HD한국조선해양, 11월 누계 수주 1,909백만불…전년 동기 755백만불 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ydERsRy1YZHJXdURzTWxOSGlHbHhrYVNjbktjbzNRRU9VWk42WTd6SkRxTGpMQ3RaWTAwc3FCTDRwSV9NanNDZnpEd3NCOG1NamRlWktKdVhtZlFqTXRaNVRNQWdnT3NzOGtsXw?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 16:18",
+   "s": "267260.KS",
+   "nm": "HD현대일렉트릭",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "미래에셋證 \"HD현대일렉트릭, 5919억원 증설 투자…장기 수주 호조 지속\" - 매일일보",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1RZEExcmY0TTNET0xLdWpOQ2xFeXpHTXhfbmpwTGJYcWtLZVljNXJpaG9KWUY5RHdwc3VhczQyNFJSWlp2SXlFSks1TkRZdC16b2VaLW5XMVBaanlIdWhIS1VrYmQ?oc=5",
+   "src": "매일일보",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }
