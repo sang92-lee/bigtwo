@@ -1,7 +1,7 @@
 {
- "t": "2026-12-16T23:42:47+09:00",
+ "t": "2026-12-17T00:27:26+09:00",
  "n": 400,
- "new": 1,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -120,49 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-10 08:27",
-   "s": "000500.KS",
-   "nm": "가온전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "가온전선-LS전선, 美 AI 데이터센터 버스덕트 단일 공급계약 체결...장애인 일자리 창출 사내카페 개소 - 여성소비자신문",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBGNUtyVWNySTVDUkJpUW9zOGY5SFBwaE5NSEZRM2FibXVfT29GNE9zVU54SEQxdFA4a3U0MnpmNlA5Y1RvcmRDc0RyVFh4bVRUQWNzNmU3dndHNzEyMFdqQU5BczAzbFU?oc=5",
-   "src": "여성소비자신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 08:28",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "삼성물산·현대건설·DL이앤씨, SMR 개발 단계부터 참여…후속 수주 겨냥 - 파이낸셜포스트",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9yVnRsd3dyWVZWQUtMekZIdXM4NEdLMEFDcXV0aTRnYlBVTWRJSmlnbnZ3Zmw3Sno4LVBMZHMxWFA2RlZudlh4Yk1wT1pPYlFINlNtQVlKcS1TWjVrTmN3bjlzWjNSR2FIRXk2c0dwLWktdXlf?oc=5",
-   "src": "파이낸셜포스트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 08:46",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "지에프아이, 삼성SDI 수주 수혜 기대 - 한스경제",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5QY3c2LUljRG5oREc3VnVRVUx4aFV1R0tndlQtS2lyTl94TjczVTIzR2JEc3BfckxEYXlqQmxITmlmSmtTdHdaNjhjMTNIcHhBVUtoUXNRellrajlIRm84ZkRQbFNEdGlFel9B?oc=5",
-   "src": "한스경제",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 141
-  },
   {
    "d": "2026-12-10 09:14",
    "s": "000150.KS",
@@ -2599,7 +2556,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-13 15:26",
@@ -2628,7 +2585,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1031
+   "more": 1058
   },
   {
    "d": "2026-12-13 16:32",
@@ -2967,7 +2924,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 28
+   "more": 30
   },
   {
    "d": "2026-12-14 08:05",
@@ -2996,7 +2953,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 75
+   "more": 78
   },
   {
    "d": "2026-12-14 08:10",
@@ -3039,7 +2996,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 113
+   "more": 117
   },
   {
    "d": "2026-12-14 09:25",
@@ -3069,7 +3026,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-14 09:57",
@@ -3084,7 +3041,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-14 09:59",
@@ -3156,7 +3113,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 37
   },
   {
    "d": "2026-12-14 10:45",
@@ -3185,7 +3142,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-14 10:55",
@@ -3200,7 +3157,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-14 11:03",
@@ -3327,7 +3284,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-14 14:13",
@@ -3356,7 +3313,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-14 14:43",
@@ -3665,7 +3622,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-14 23:45",
@@ -3680,7 +3637,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-15 00:30",
@@ -3893,7 +3850,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-15 06:51",
@@ -3922,6 +3879,20 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-15 07:38",
+   "s": "000500.KS",
+   "nm": "가온전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "가온전선, 540억 규모 미 AI DC 케이블 추가 수주 - 뉴스통",
+   "u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUU8tU1FxRE9HSEZVUFRub00xSmhfWW9qYjNOVTQ1Q2R2RmViQmlIRC0xZ0xEaF83TFRnZHBlTHZsU1k3T0VoVWxoYnRJVXR0QmZwU3VMd1F5VzYybnBMLW5vRGlFYlFCZVdLSVh3eVhONUQzeUdRWUNiOWRqQk5hc19IN2hJT1B3TnZaYXNyQVVEamJ2aHF0djU4MTdjZlBMSDVBamh2Uk94Q3EzSzd0Rkc2RUp6cTFMNWNvNm5XaE9TQWtYZE1B?oc=5",
+   "src": "뉴스통",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-15 08:10",
@@ -3964,7 +3935,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 81
+   "more": 86
   },
   {
    "d": "2026-12-15 08:20",
@@ -3993,7 +3964,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 180
+   "more": 190
   },
   {
    "d": "2026-12-15 09:01",
@@ -4134,7 +4105,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-15 09:54",
@@ -4207,7 +4178,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-15 10:21",
@@ -4250,7 +4221,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 137
+   "more": 148
   },
   {
    "d": "2026-12-15 12:57",
@@ -4377,7 +4348,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-15 15:21",
@@ -4462,7 +4433,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-15 15:57",
@@ -4477,7 +4448,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-15 15:57",
@@ -4492,7 +4463,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-15 16:02",
@@ -4507,7 +4478,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-15 16:06",
@@ -4522,7 +4493,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-15 16:28",
@@ -5056,7 +5027,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-16 07:54",
@@ -5113,7 +5084,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 304
+   "more": 349
   },
   {
    "d": "2026-12-16 08:28",
@@ -5128,7 +5099,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 64
+   "more": 79
   },
   {
    "d": "2026-12-16 08:29",
@@ -5200,7 +5171,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-16 08:39",
@@ -5259,6 +5230,20 @@
    "big": true
   },
   {
+   "d": "2026-12-16 08:58",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자, 美대형 건설사와 가전 공급계약…AI 주거경험 - 데일리한국",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1mazR0czVzOWE5V3U3QnZMYTFGemdkQ1J0Zlg5QWxWVTI4X1NIb3pxRzRCUExqOGw1dGFlYU1rME1NWUxTd0ppb3ZTWXlKRVlCaUxoNFhEZVNncFdZbzhVLUFmLVNkNXNsbUN5S0V6ONIBc0FVX3lxTE5nWUdMQWNiVDFFUEdnM25sbU9UdzJSUTIzMTY0NW9QUmhuaS15S1hpU0JOSWVsU1F1MHhoeTBUUGZiNE1QZFhxZlJVNDdFcVB1dEJjdjdYb0w2bnM4blZYQU1RSk9fcE14NlRpOXVacHpjS28?oc=5",
+   "src": "데일리한국",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-16 09:04",
    "s": "267260.KS",
    "nm": "HD현대일렉트릭",
@@ -5285,20 +5270,6 @@
    "ma": false,
    "warn": false,
    "big": true
-  },
-  {
-   "d": "2026-12-16 09:05",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 美대형 건설사와 가전 공급계약…AI 주거경험 - 한국아이닷컴",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBUNUFpMEFOLV85V01MV2MzdXNWQ3c1S08yTUpHUzBNWG9xV3Rrd2pCTnFKQU5jeU5fbHpkd2k2cDJIWmhTVFRGUVd3T1dkYmduOWItWjNObFJkNmF6eDBCVzRSZS16dndTQk5N0gFvQVVfeXFMT0dXeGl5ZlowU2ZfeklWTXQ5R0ZDRGtmQm1vMnJTOVFNSEZjT1dtSGxodVA4SmRRWHRQNmFkUDBzdDIyc2RUNVZUU1RfMXdBQkxFS2pLWTZsYTMtSHdZVDlwNGhZcUNOYjJEZWh2SHVN?oc=5",
-   "src": "한국아이닷컴",
-   "ma": false,
-   "warn": false,
-   "big": false
   },
   {
    "d": "2026-12-16 09:25",
@@ -5341,7 +5312,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-16 10:00",
@@ -5525,7 +5496,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-16 14:18",
@@ -5652,7 +5623,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-16 16:18",
@@ -5790,6 +5761,34 @@
    "b": "",
    "t": "Zscaler Sinks 10% in a Week as Michael Burry Warns CrowdStrike’s Model Is “Vulnerable as AI Iterates”",
    "u": "https://www.tikr.com/blog/zscaler-sinks-10-in-a-week-as-michael-burry-warns-crowdstrikes-model-is-vulnerable-as-ai-iterates?ref=yahoofinance&tlnk=yf-261216-qcfw4fvh&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 23:56",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Natural Language Processing for Customer Services Market Outlook, 2032 | AWS, Google, IBM, Microsoft, Genesys and Zendesk Dominate",
+   "u": "https://finance.yahoo.com/technology/ai/articles/natural-language-processing-customer-services-145600992.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 00:07",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Elon Musk says Charlie Munger listed ‘all the ways Tesla would fail,’ and he agreed with one grim warning",
+   "u": "https://www.thestreet.com/investing/elon-musk-says-charlie-munger-listed-all-the-ways-tesla-would-fail-and-he-agreed-with-one-grim-warning?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": true,
