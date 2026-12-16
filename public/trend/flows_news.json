@@ -1,7 +1,7 @@
 {
- "t": "2026-12-17T04:27:26+09:00",
+ "t": "2026-12-17T08:15:33+09:00",
  "n": 400,
- "new": 4,
+ "new": 10,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -117,149 +117,11 @@
   "CIEN": "Ciena",
   "ORCL": "Oracle",
   "SNOW": "Snowflake",
-  "ANT": "Anthropic"
+  "ANT": "Anthropic",
+  "JBL": "Jabil",
+  "LSCC": "Lattice"
  },
  "items": [
-  {
-   "d": "2026-12-10 13:56",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "대한항공, 합병도 전에 미주 운임 최대 13.9% 기습 인상 … LA 11.6%↑ - KNEWSLA",
-   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBOSVJvX0lSNXBXQlZGLTNfcDd1TEhWUTBRUnNYMkZBV0pXVmQzcTBaeS1NR3hkMVFHRGVISGZiMENKRkFzbV9LeEhBWm9Yc1JSZzcxWHEzYVU?oc=5",
-   "src": "KNEWSLA",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 14:16",
-   "s": "001440.KS",
-   "nm": "대한전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "대한전선 2만1,200원 강보합…싱가포르 초고압 수주 - 잡포스트",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE0xZ2NlT0dMV3ZSTVJkUTM3RFlIRE16RHVheFVjdnRvYndEaDNnald0ZXhPcDFFX3BOajEwSFloVFk5TjVEOGhySi1CUjZON1BOUFo1cGNqWi1FWXZCbzVNVzBldjhWUUUwVkFJaEgzZzZVUdIBckFVX3lxTE0xZ2NlT0dMV3ZSTVJkUTM3RFlIRE16RHVheFVjdnRvYndEaDNnald0ZXhPcDFFX3BOajEwSFloVFk5TjVEOGhySi1CUjZON1BOUFo1cGNqWi1FWXZCbzVNVzBldjhWUUUwVkFJaEgzZzZVUQ?oc=5",
-   "src": "잡포스트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 14:33",
-   "s": "062040.KS",
-   "nm": "산일전기",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "산일전기 13만7,650원…미국향 변압기 공급계약 공개 - 잡포스트",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1XOVFfcjN6LXIyNXZQWU54T1lOS0ZFNXdONVZhM2hVVkxSTEJWX0k4SHVFZUppaTJoVm82ckdBVllWT0twV2dKMVNKX0kwUjJjS05oWHpwYzlPbEl0VmQwUWZGc2N2dlY4RHJUSHpxa0xhd9IBckFVX3lxTE1XOVFfcjN6LXIyNXZQWU54T1lOS0ZFNXdONVZhM2hVVkxSTEJWX0k4SHVFZUppaTJoVm82ckdBVllWT0twV2dKMVNKX0kwUjJjS05oWHpwYzlPbEl0VmQwUWZGc2N2dlY4RHJUSHpxa0xhdw?oc=5",
-   "src": "잡포스트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 14:37",
-   "s": "000500.KS",
-   "nm": "가온전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "가온전선 26만원 강보합…미국 데이터센터 케이블 추가 수주 - 잡포스트",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE42eUVZWVdNYm9RblhMeEotZE51WXl1d1hIbU5hb0hadDNqZi1pNHIxTlVOM2tNT003Ti1HT1lKRngwdlpnbGhPN1RaOFZUMjktQWZHXzdEMEQ5Yk85X1BncHYteXlZOG9WODlSNVRyQWtYUdIBckFVX3lxTE42eUVZWVdNYm9RblhMeEotZE51WXl1d1hIbU5hb0hadDNqZi1pNHIxTlVOM2tNT003Ti1HT1lKRngwdlpnbGhPN1RaOFZUMjktQWZHXzdEMEQ5Yk85X1BncHYteXlZOG9WODlSNVRyQWtYUQ?oc=5",
-   "src": "잡포스트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 14:49",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "통합 HD현대重 1년···매출·이익 뛰었지만 함정 수주는 숙제 - 뉴스웨이",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ZVUl2UVZuN3VMRk0yUzFQU3JSVzZDYlVlVTBVRl9SaHN4RTF3YWhKTnJQbVAwdzhqb2NSYmd2clJTenNGWEFRdG1XM2ZKV09iWV9LNE0wdnFHX01qSUp3RGxMYWNTeWF1SlE?oc=5",
-   "src": "뉴스웨이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 15:17",
-   "s": "267260.KS",
-   "nm": "HD현대일렉트릭",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "변압기 이어 ESS까지 판 커졌다…HD현대일렉트릭·디케이티 수주 훈풍 - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5CLUdBdWkwNnV5aERpbG5RLUZtbEJ4NmtXc0ZjZ3Bqb2JQUU9uU0FISmpsbXJ3Z0JxdDcwTTFTN3E3dkdRMTRCTHFBa0N2ZEZlU252Wms0VFNydXhVOGFFVF9wSU9ocDhxc0oyckZpZ24wMFXSAXdBVV95cUxQNzBZM2lBeU9GbTl3Y1I4UGdDLTdQWDlidDhXblBQWF9YX3Y0bTA2Njc3VGZ6MjI0S1hEZ1hHbXNiazZ1YWlnR0w5TmJPaHI5QkRPQ3Fkd2RvbTdhamg4N2RtSGdUUTZNZDNNTWtLT1B4eUNDMUxJQQ?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 15:17",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "변압기 이어 ESS까지 판 커졌다…HD현대일렉트릭·디케이티 수주 훈풍 - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5CLUdBdWkwNnV5aERpbG5RLUZtbEJ4NmtXc0ZjZ3Bqb2JQUU9uU0FISmpsbXJ3Z0JxdDcwTTFTN3E3dkdRMTRCTHFBa0N2ZEZlU252Wms0VFNydXhVOGFFVF9wSU9ocDhxc0oyckZpZ24wMFXSAXdBVV95cUxQNzBZM2lBeU9GbTl3Y1I4UGdDLTdQWDlidDhXblBQWF9YX3Y0bTA2Njc3VGZ6MjI0S1hEZ1hHbXNiazZ1YWlnR0w5TmJPaHI5QkRPQ3Fkd2RvbTdhamg4N2RtSGdUUTZNZDNNTWtLT1B4eUNDMUxJQQ?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 15:48",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "브로드컴 AI 칩 매출 3배 넘게 급증… 삼성전자, 메모리·파운드리 ‘패키지 수주’ 노린다 - Chosunbiz",
-   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUGp1U1ZuMmxSdnFJdE5ZT01uYTg3YWJ6N2h3MV9SVlcwcGRtcnNHM1hYWV81SlRRanUtTllKVUU5ZnVVNElzY2lMNTA1ZVg0Q0NleGtDdzg3TGFkeWxqN1J6REYzSU85RGJZV0tZYk01aXlNYWJCZVBOQ1FWejF6QUJR0gGWAUFVX3lxTE1VTnJBX2NhUmRqMzFSMzN2NXF5OEdwWWUtNkJSRGtyWGlhMEhRNjRSMWh3ZTNyOXRzY0FhZTR3SGl0czBCX2U5ZTJpSjRxT2JJekl0MUg1cEhWVno1UU5FMGx2WVd4eEZQZWdrcmpDZmUtd1hCX3RITlJQUHpxNVMxN2RPVzR5S0huMjRxaldnRUZYYXQtUQ?oc=5",
-   "src": "Chosunbiz",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 15:51",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK디스커버리, 혈액제제 공급 계약금액 557억 원으로 정정…2027년 추가 물량 확정 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5EbXYxSHNYdDhSd2g0TkhlajBzNTFxRlBPaUFyTkhzcXNwRV9HNVJvczNodG9OUUo4aS1xX29rTzZ0ZC0tMFE5dnd0dHJxUC1ELXhLOXJsdF9iN3F4YThOcEFyY1Fkd1VmekNURQ?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-10 16:20",
-   "s": "108490.KQ",
-   "nm": "로보티즈",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "“수주잔고 100만개 쌓였는데 3분기 적자전환…로보티즈, ‘CAPA 한계·비용 폭증’ 이중고” - 뉴스퀘스트",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1RVVFrRFZ4bFVNM21DWVJRWmEtdW02a050dWM0QnktRUxCMnFlbVRuQ2tkZTNxUjYzOTdvT0JWd0plVDhGazBtUVU4bENVM2dEYTZFUzNrQnNpNTBYQVc4eDM4dkt6Q09fcGZiNzkyNA?oc=5",
-   "src": "뉴스퀘스트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-10 16:24",
    "s": "000210.KS",
@@ -2399,7 +2261,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-13 15:26",
@@ -2428,7 +2290,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1114
+   "more": 1143
   },
   {
    "d": "2026-12-13 16:32",
@@ -2767,7 +2629,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-14 08:05",
@@ -2796,7 +2658,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 84
+   "more": 87
   },
   {
    "d": "2026-12-14 08:10",
@@ -2839,7 +2701,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 125
+   "more": 129
   },
   {
    "d": "2026-12-14 09:25",
@@ -2869,7 +2731,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-14 09:57",
@@ -2884,7 +2746,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-14 09:59",
@@ -2956,7 +2818,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 43
   },
   {
    "d": "2026-12-14 10:45",
@@ -2985,7 +2847,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-14 10:55",
@@ -3000,7 +2862,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-14 11:03",
@@ -3127,7 +2989,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-14 14:13",
@@ -3156,7 +3018,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 38
   },
   {
    "d": "2026-12-14 14:43",
@@ -3341,6 +3203,20 @@
    "big": false
   },
   {
+   "d": "2026-12-14 17:00",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스, 램프 분할안 가결∙∙∙매수청구 2,300억 원 넘으면 철회 가능 - 한국M&A경제신문",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBuNWFFalJCNzlxN2EteFFVMVRxS0dOWjZ4RnlQSG82X1BnOVdkWmlvS0Uwd0pYaFFmR3lfeHdSQ01nRU1yeENrOFF1Q0hya2RxeEpMVFFMaGZ6QjlBeDN3Q3Ztb3ZIQ2QyOFE?oc=5",
+   "src": "한국M&A경제신문",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-14 17:11",
    "s": "000210.KS",
    "nm": "DL",
@@ -3465,7 +3341,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-14 23:45",
@@ -3693,7 +3569,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-15 06:51",
@@ -3778,7 +3654,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 96
+   "more": 101
   },
   {
    "d": "2026-12-15 08:20",
@@ -3792,7 +3668,8 @@
    "src": "핀포인트뉴스",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-15 08:26",
@@ -3807,7 +3684,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 211
+   "more": 222
   },
   {
    "d": "2026-12-15 09:01",
@@ -3948,7 +3825,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-15 09:54",
@@ -3977,7 +3854,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-15 10:18",
@@ -4021,7 +3898,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-15 10:21",
@@ -4064,7 +3941,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 170
+   "more": 180
   },
   {
    "d": "2026-12-15 12:57",
@@ -4205,7 +4082,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-15 15:21",
@@ -4290,7 +4167,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-15 15:57",
@@ -4305,7 +4182,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-15 15:57",
@@ -4320,7 +4197,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-15 16:02",
@@ -4335,7 +4212,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-15 16:06",
@@ -4350,7 +4227,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-15 16:28",
@@ -4685,9 +4562,10 @@
    "t": "Rocket Lab (RKLB) Wins $2.6 Billion Commercial Satellite Contract",
    "u": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-rklb-wins-2-171252651.html?.tsrc=rss",
    "src": "Yahoo",
-   "ma": false,
+   "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-16 02:25",
@@ -4941,7 +4819,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 440
+   "more": 486
   },
   {
    "d": "2026-12-16 08:28",
@@ -4956,7 +4834,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 108
+   "more": 122
   },
   {
    "d": "2026-12-16 08:29",
@@ -5028,7 +4906,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-16 08:39",
@@ -5169,7 +5047,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-16 10:00",
@@ -5353,7 +5231,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-16 14:18",
@@ -5480,7 +5358,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-16 16:18",
@@ -5706,7 +5584,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-17 02:00",
@@ -5789,6 +5667,133 @@
    "u": "https://www.fool.com/investing/2026/12/16/broadcom-just-raised-2027-guidance-heres-why-this-could-kickstart-a-monster-rally/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 04:13",
+   "s": "NTRA",
+   "nm": "나테라 NTRA",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "진단 검사",
+   "t": "Natera (NTRA) Stock Looks Rich Against Its Cash Flow Outlook",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/natera-ntra-stock-looks-rich-191355577.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 06:00",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "‘통합 대한항공’ 17일 공식 출범...아시아나항공 인수 결의 6년 1개월 만 - 코리아리포트",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1uSE5ncmpvdW4weWxTd1RhbkUxZ3llZVB4ZUFBZEV4cm8wd3B1V0g5WFkwbzJJakZzdm9LVkJUZUY2QjNvTXJ6ZUZZOVljak9Pb2tMMmJ3WHhOYXVSN1FtampFTlRBVGQ1X2p4UVh2aGs?oc=5",
+   "src": "코리아리포트",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-17 06:00",
+   "s": "011070.KS",
+   "nm": "LG이노텍",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "삼성전기·LG이노텍, AI 기판에 10조원 베팅… 뒤늦은 증설 독 될까 - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUHozN28yT1BiYlROb0oxNF96ZVJXZDQtUVBXaVB1VnlXc1VHQ0RRX0VyWHRBcGtZNko3cHg1SW16NzA0Ym1GcUoteWc4dTN4a2FrRFhKUWdYYjI0cjdDZGwxTVR5R3RBUkxHT21FejJwQVhpREVVb3dRMGRJaHBuU0dB0gGWAUFVX3lxTE04MC1jRHAwbno2bUdFTjl2TkVXWXh0VFhBaDFmQ19jbnBENTZ6d09ENm12anl4N0NXSlEydHZFTjg2ZGpDM21KT3VCMVFRelZTbFlNbjRZWl9GU24wUzZibjF5dS1VY01LNWR6RUJ6b1RabnpjdndJRTZ0SFNtd2F2Mjd4VDRWaVZiZHdQTUc0c0tnWHU5QQ?oc=5",
+   "src": "Chosunbiz",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-17 06:06",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "Could Sandisk “Go to Like a Negative PE Ratio?” Josh Brown Asks. Its Contract Penalties Say Not Soon",
+   "u": "https://www.tikr.com/blog/could-sandisk-go-to-like-a-negative-pe-ratio-josh-brown-asks-its-contract-penalties-say-not-soon?ref=yahoofinance&tlnk=yf-261216-pf9766r4&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 06:13",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "최태원의 뚝심·집념으로 일군 SK하이닉스 인수 15년...존폐 위기 딛고 '슈퍼사이클'로 보답했다 - 소비자가 만드는 신문",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1lUDdHSUZOQVcyNy0tNjRVWnVUVUZ4elhSdDNDVlkybTA0eDkzWEJqUU5iNnNwaG92MXZXQTJZU3BIR09Fd0lZQ1ZaRnZGLWEyMDljTk93WFpLc1ZqdkRwcUJGZXVFT3NoTkJqbEs2Q0JZeTg?oc=5",
+   "src": "소비자가 만드는 신문",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 06:13",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "최태원의 뚝심·집념으로 일군 SK하이닉스 인수 15년...존폐 위기 딛고 '슈퍼사이클'로 보답했다 - 소비자가 만드는 신문",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1lUDdHSUZOQVcyNy0tNjRVWnVUVUZ4elhSdDNDVlkybTA0eDkzWEJqUU5iNnNwaG92MXZXQTJZU3BIR09Fd0lZQ1ZaRnZGLWEyMDljTk93WFpLc1ZqdkRwcUJGZXVFT3NoTkJqbEs2Q0JZeTg?oc=5",
+   "src": "소비자가 만드는 신문",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 07:00",
+   "s": "004370.KS",
+   "nm": "농심",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K푸드",
+   "t": "신동원 농심 회장, 친족회사 ‘세우’ 인수 하더니… “1년만에 배당만 198억, 벌써 20% 회수” - CEO스코어데일리",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1kMU9XZHdFWmJjMjlydmhWUVFiTWhKbHM0MG9tYjNvcW5yZ3lXM25VX3k4SlR3WGFfVGhzaEtqSE1sVjhEMU5XVllJRS1XM05SU0Y3Y0s0ZmZqME83VGJfaVF1QWFoZkd2?oc=5",
+   "src": "CEO스코어데일리",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-17 07:49",
+   "s": "009540.KS",
+   "nm": "HD한국조선해양",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "HD한국조선해양, 상선·엔진기계 수주 호조..연간 목표 초과 달성 - 한국정경신문",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBhN09ncktaNmFXMHVERG8wWHV6VmxydjhadU5wQ0xZM3hYeEVVclZ0LUpVaW5qdEdpSWh6c3ZZMjJFM3lKUEtYMmRPckFSbkV0MHc?oc=5",
+   "src": "한국정경신문",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 07:52",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "Stock Market Today, Dec. 16: Rocket Lab Falls After FCC Clears Iridium Acquisition Amid Financing Questions",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-rocket-lab-falls-after-fcc-clears-iridium-acquisition-amid-financing-questions/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
    "warn": false,
    "big": false
   }
