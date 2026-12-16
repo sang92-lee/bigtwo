@@ -1,7 +1,7 @@
 {
- "t": "2026-12-16T22:27:24+09:00",
+ "t": "2026-12-16T23:42:47+09:00",
  "n": 400,
- "new": 3,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -2599,7 +2599,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-13 15:26",
@@ -2628,7 +2628,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1003
+   "more": 1031
   },
   {
    "d": "2026-12-13 16:32",
@@ -2967,7 +2967,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 26
+   "more": 28
   },
   {
    "d": "2026-12-14 08:05",
@@ -2996,7 +2996,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 72
+   "more": 75
   },
   {
    "d": "2026-12-14 08:10",
@@ -3039,7 +3039,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 109
+   "more": 113
   },
   {
    "d": "2026-12-14 09:25",
@@ -3069,7 +3069,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-14 09:57",
@@ -3084,7 +3084,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-14 09:59",
@@ -3156,7 +3156,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 35
   },
   {
    "d": "2026-12-14 10:45",
@@ -3185,7 +3185,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 32
   },
   {
    "d": "2026-12-14 10:55",
@@ -3200,7 +3200,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-14 11:03",
@@ -3327,7 +3327,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-14 14:13",
@@ -3356,7 +3356,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-14 14:43",
@@ -3665,7 +3665,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-14 23:45",
@@ -3680,7 +3680,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-15 00:30",
@@ -3893,7 +3893,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-15 06:51",
@@ -3964,7 +3964,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 76
+   "more": 81
   },
   {
    "d": "2026-12-15 08:20",
@@ -3993,7 +3993,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 170
+   "more": 180
   },
   {
    "d": "2026-12-15 09:01",
@@ -4134,7 +4134,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-15 09:54",
@@ -4163,7 +4163,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-15 10:18",
@@ -4207,7 +4207,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-15 10:21",
@@ -4250,7 +4250,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 126
+   "more": 137
   },
   {
    "d": "2026-12-15 12:57",
@@ -4377,7 +4377,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-15 15:21",
@@ -4462,7 +4462,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-15 15:57",
@@ -4477,7 +4477,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-15 15:57",
@@ -4492,7 +4492,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-15 16:02",
@@ -4507,7 +4507,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-15 16:06",
@@ -4522,7 +4522,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-15 16:28",
@@ -5056,7 +5056,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-16 07:54",
@@ -5113,7 +5113,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 258
+   "more": 304
   },
   {
    "d": "2026-12-16 08:28",
@@ -5128,7 +5128,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 50
+   "more": 64
   },
   {
    "d": "2026-12-16 08:29",
@@ -5200,7 +5200,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-16 08:39",
@@ -5341,7 +5341,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-16 10:00",
@@ -5381,6 +5381,20 @@
    "t": "마이크론 2030년 매출 35% 상한 계약…삼성·SK엔 2035년 수주 타진설 - 글로벌이코노믹",
    "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSnd1ODlOZlBmY29GX3F0bndCeXVxTjVxTGEtRnFYREZiLVZTRWhoUm5EWVdrSVRFbDdFX0NNLVV2THFyNWV6alB3aWdRRVFuZlNTVmFXUFdUa25SMmVPTTZyTWJPTUdjdWJxS3dCeXBZNzhpYVNmakFmMXhwWmJaQ0lR?oc=5",
    "src": "글로벌이코노믹",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 10:36",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "삼성전자·엔비디아 나란히 연저점 경신... “수급·분배락 진정과 마이크론 가이던스가 관건” [화요 끝장토론] - 한국경제TV",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9oeFJKc0U5YUdOdWJid28yU1hvOEFWSGxOR1JTRFRoa1VBR3JPRW5kOWpWaEpmLXlUY0ZLUDZvRng2a1FRU3hGSVp5dUxUUkpMTlhaOFlQVk8yeTViNVhseDJCSmRXT1lUM1JFeG95UG51M3IzWXl3?oc=5",
+   "src": "한국경제TV",
    "ma": false,
    "warn": false,
    "big": false
@@ -5456,20 +5470,6 @@
    "big": true
   },
   {
-   "d": "2026-12-16 12:28",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 美 주택 건설시장 영토 확장…현지 5대 건설사 가전 독점 공급 계약 - 오늘경제",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBjY0t6OHM2ZzU0Z0FSRXV2SmYteHlHcnY0VEpOQThRYzlOaVdlNzdWd2ptUDdrY1IyZGVsekFDdnpzOHdLLWlNLUlrTjJGS1FHaEN0VlFIR3lBY2FwTzZ0anBIQmt3OTgtaWh1UG9oNjhyZXM?oc=5",
-   "src": "오늘경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-16 12:42",
    "s": "003490.KS",
    "nm": "대한항공",
@@ -5525,7 +5525,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-16 14:18",
@@ -5652,7 +5652,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-16 16:18",
