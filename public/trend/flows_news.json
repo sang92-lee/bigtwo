@@ -1,7 +1,7 @@
 {
- "t": "2026-12-17T02:27:35+09:00",
+ "t": "2026-12-17T04:27:26+09:00",
  "n": 400,
- "new": 7,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -120,62 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-10 11:17",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "브로드컴, 맞춤형 칩 매출 245% 급증..'탈 엔비디아'에 삼성·SK하이닉스 수주 탄력 - 한국정경신문",
-   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9IRkNNWXRXV3Rwenl6RV9HYmhibFQtYXBlQlhINHdUZWNSNU1VX0xxVTJUN240aU41RjZ4anlzclc5WDY0Nmo1RGlZcWpOSHI2NGc?oc=5",
-   "src": "한국정경신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 12:44",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "3차 ESS 중앙계약시장 PCS 수주 윤곽... HD현대플라스포 등 국내 3사 석권 - 전기신문",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9SaEhqT1VCSEFISHBKakxkc2JESE85TlpENks5Y2xhZFVRN1RmVVluYlJUTkVZelBHR2k1TS1uMGt1b2ZUa1hIdHlvRmpmQlR5Y0dRdXlSRTNlMHNEdmQ5MEsxb25xOTZWeGQ1atIBcEFVX3lxTE5oRlFGV24waUxyZ0kxcm9qUWJ5Y2tRaXNXczBBMVNKNUJpTG95YWZ0WGp2b3BTUGJhYmlfSEozRGpsVGJOdkYyWUppcS1fV1BtUHJfbVcwVEdiNXZmX0hIb1A3MWxUSDJFVG5pWUJncEE?oc=5",
-   "src": "전기신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 13:19",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "CRWV, IREN, NBIS Dip As Nvidia Warns Neocloud Funding Risks, Says ‘Adverse Market Conditions’ Could Further Constrain Financing",
-   "u": "https://stocktwits.com/news-articles/markets/equity/crwv-iren-nbis-dip-as-nvidia-warns-of-neocloud-funding-risks-says-adverse-market-conditions-could-further-constrain-financing/cN5ZpWwR9DS?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 13:19",
-   "s": "CRWV",
-   "nm": "코어위브 CRWV",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "CRWV, IREN, NBIS Dip As Nvidia Warns Neocloud Funding Risks, Says ‘Adverse Market Conditions’ Could Further Constrain Financing",
-   "u": "https://stocktwits.com/news-articles/markets/equity/crwv-iren-nbis-dip-as-nvidia-warns-of-neocloud-funding-risks-says-adverse-market-conditions-could-further-constrain-financing/cN5ZpWwR9DS?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-10 13:56",
    "s": "003490.KS",
@@ -2455,7 +2399,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-13 15:26",
@@ -2484,7 +2428,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1086
+   "more": 1114
   },
   {
    "d": "2026-12-13 16:32",
@@ -2823,7 +2767,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-14 08:05",
@@ -2852,7 +2796,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 81
+   "more": 84
   },
   {
    "d": "2026-12-14 08:10",
@@ -2895,7 +2839,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 121
+   "more": 125
   },
   {
    "d": "2026-12-14 09:25",
@@ -2925,7 +2869,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-14 09:57",
@@ -2940,7 +2884,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-14 09:59",
@@ -3012,7 +2956,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 41
   },
   {
    "d": "2026-12-14 10:45",
@@ -3041,7 +2985,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-14 10:55",
@@ -3056,7 +3000,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-14 11:03",
@@ -3183,7 +3127,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-14 14:13",
@@ -3212,7 +3156,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 37
   },
   {
    "d": "2026-12-14 14:43",
@@ -3521,7 +3465,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-14 23:45",
@@ -3749,7 +3693,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-15 06:51",
@@ -3834,7 +3778,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 91
+   "more": 96
   },
   {
    "d": "2026-12-15 08:20",
@@ -3863,7 +3807,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 201
+   "more": 211
   },
   {
    "d": "2026-12-15 09:01",
@@ -4004,7 +3948,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-15 09:54",
@@ -4033,7 +3977,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-15 10:18",
@@ -4077,7 +4021,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-15 10:21",
@@ -4120,7 +4064,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 159
+   "more": 170
   },
   {
    "d": "2026-12-15 12:57",
@@ -4235,6 +4179,20 @@
    "big": false
   },
   {
+   "d": "2026-12-15 15:03",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산건설, 분양 호조·정비사업 수주 확대…사업 다각화로 경쟁력 강화 - 일요경제",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9DREJ1eUx0U3hMZTJUWDdfNy14VGdIRlVhT0JzcXJFdWxPb3BNenBNbndRbEY1d0hfWGNCUU12NGcwYXpZWFl6SDFQM3V2OTRGUkRZS3ZBblEzUVRIRWhnaVVLMFU5aWdrQm05eEdn?oc=5",
+   "src": "일요경제",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-15 15:17",
    "s": "003550.KS",
    "nm": "LG",
@@ -4247,7 +4205,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-15 15:21",
@@ -4332,7 +4290,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-15 15:57",
@@ -4347,7 +4305,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-15 15:57",
@@ -4362,7 +4320,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-15 16:02",
@@ -4377,7 +4335,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-15 16:06",
@@ -4392,7 +4350,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-15 16:28",
@@ -4505,7 +4463,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-15 18:25",
@@ -4926,7 +4884,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-16 07:54",
@@ -4983,7 +4941,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 395
+   "more": 440
   },
   {
    "d": "2026-12-16 08:28",
@@ -4998,7 +4956,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 93
+   "more": 108
   },
   {
    "d": "2026-12-16 08:29",
@@ -5070,7 +5028,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-16 08:39",
@@ -5211,7 +5169,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-16 10:00",
@@ -5395,7 +5353,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-16 14:18",
@@ -5522,7 +5480,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-16 16:18",
@@ -5736,6 +5694,21 @@
    "big": false
   },
   {
+   "d": "2026-12-17 01:24",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대마린솔루션, 'Goltens' 인수에 3379억 현금출자 - 엔지오프레스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9MQnhscmRBR3RtYTBZLWd2bFRyQWUxUWphZTJSbzhHallKaWtvRGxrdmtjT2VLU1Rwd2JYV2k4YkRQQ0hZUzByanljZ2NPcFNzbkNBREhNSEpqbDA2NjRsUkc2MUtJeWdt0gFsQVVfeXFMTzU5bnROQ0V1Uno4bENxV0hQNTlSZl9MMXRXcmNWQUdTeXhvREpfODBNSGhyTl85VkdnSW1HTXFhUzlCeDF2SXF3OEZNYUFBSkh5LWZweHFLVDV4dEd2TldGRTNmV1I1T3c4a09s?oc=5",
+   "src": "엔지오프레스",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
    "d": "2026-12-17 02:00",
    "s": "PANW",
    "nm": "팔로알토 PANW",
@@ -5790,6 +5763,34 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-17 03:57",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "알루코, SK온 헝가리 공급계약 443억원으로 정정 - 비건뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA5bk5Sd201Nk5wMmJremlNSFktWERSNVhjbUZDWVZMUEQxVmVmdEdsZnRvdlkyUTFLUWhrcHNiVTBrbDFRNU1hMUNLdnlyb045eFBiM1FkWHFaeE04UE1vS2hxNXRDZw?oc=5",
+   "src": "비건뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-17 04:05",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Broadcom Just Raised 2027 Guidance. Here's Why This Could Kickstart a Monster Rally.",
+   "u": "https://www.fool.com/investing/2026/12/16/broadcom-just-raised-2027-guidance-heres-why-this-could-kickstart-a-monster-rally/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
   }
  ]
 }
