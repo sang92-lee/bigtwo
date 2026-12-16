@@ -1,7 +1,7 @@
 {
- "t": "2026-12-16T16:27:28+09:00",
+ "t": "2026-12-16T18:27:26+09:00",
  "n": 400,
- "new": 10,
+ "new": 9,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -120,119 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-10 05:14",
-   "s": "AMAT",
-   "nm": "어플라이드 AMAT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "위로 쌓기",
-   "t": "Applied Materials (AMAT) Highlights Fab Expansion Outlook At December Investor Conference",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/applied-materials-amat-agreed-252-201401694.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 06:00",
-   "s": "009540.KS",
-   "nm": "HD한국조선해양",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "HD한국조선해양, 한 달 새 2.2조원 수주…中 추격에도 '가스선 강자' 입증 - 경인방송 뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9zLVU0U2dYTVlNR0tVc0ZlamdTMTRfSWpFNm0wa2prSzVicmJnX2NjZ0lzVlZNaE5KUFg3VE5PTTVKSXJsTEMweFBwNnJUWTFZSzdGM2l4R3hRa19MdVduY3BIZjLSAWhBVV95cUxOY0Y0UGZYcC1pTEpiMWRUbnppcXBla1dPdm1hT2tUbkRzTEkwUzhwT1dYeWNMQjdiN1JEVllDajhEZnBjSURaTlZiUnJkWkQ4OFlaNUpSdDNxekI1OE9fekY1YVFxYnhKUg?oc=5",
-   "src": "경인방송 뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-10 06:05",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "데이터센터 냉각시장 2.6배로…삼성은 M&A·LG는 자체기술 - 연합뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9qNm5kcGNVLVdNWDJwQTJ4TU13a0ZYeE82WWRmbC15T1gwcFkxODE3aGZZbjVCeUVWNE1nNnpQeWJuX3JNVnlxQ2lMWHpUOFhxbW1EMnRHTkZLc2vSAWBBVV95cUxOSVA1R1VzYXZxWk5aZml2TmhYSHhwWjE1UnpreDluTXJTdk9XZlFaaGhVQ3M2OThBeG1VWl9IWmZrTkxRclBON2s4UVpxRUUyUEdYNmRXQnVEV2wtcWlWOFQ?oc=5",
-   "src": "연합뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 06:16",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "AI 데이터센터 냉각시장 커진다…삼성은 인수, LG는 기술 승부 - 재경일보",
-   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9IZUVSMHNUbGJiTEFmSWN1a1VRekNuVXJyT1FmUXBnNUdORTJVSGRYNjhrb2ZiSXdZWVlGclhtTl96S2hUeVNYOUVlWQ?oc=5",
-   "src": "재경일보",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 30
-  },
-  {
-   "d": "2026-12-10 06:32",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "MU Stock Warning: Why This Analyst Just Downgraded Micron Stock",
-   "u": "https://www.barchart.com/story/news/9214166/mu-stock-warning-why-this-analyst-just-downgraded-micron-stock?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 06:52",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Broadcom surges as AI chip growth drives stronger-than-expected outlook",
-   "u": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 07:00",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "시가합병 막차 탄 SK이노…'3000억 PRS' 정리 놓고 물밑 채비 - 인베스트조선",
-   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbF9wbVJXOFV4bnE3VkxFN1lhYUY5MlV5dTlMRlRWSjljM2txZ29SNVRjSnZLdGFWbVpQczBPN21ETDdiZlozWHExWWEtQVQwRHNjTUZVLXljMW1HWGUxX2ZQTGxsLVotUGVFWWRxTGFfWkIyc3Jlc0Q4ZWlsMXRVdWJZUQ?oc=5",
-   "src": "인베스트조선",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-10 07:01",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "Stock Market Today, Dec. 9: Nasdaq Gains as Micron Soars 11% Despite Fed's Warning of More Rate Hikes",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-nasdaq-gains-as-micron-soars-11-despite-fed-s-warning-of-more-rate-hikes/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-10 07:26",
    "s": "034730.KS",
@@ -2825,7 +2712,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-13 15:26",
@@ -2854,7 +2741,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 929
+   "more": 952
   },
   {
    "d": "2026-12-13 16:32",
@@ -3193,7 +3080,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-14 08:05",
@@ -3222,7 +3109,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 66
   },
   {
    "d": "2026-12-14 08:10",
@@ -3265,7 +3152,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 97
+   "more": 101
   },
   {
    "d": "2026-12-14 09:25",
@@ -3295,7 +3182,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-14 09:57",
@@ -3310,7 +3197,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-14 09:59",
@@ -3382,7 +3269,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 29
   },
   {
    "d": "2026-12-14 10:45",
@@ -3411,7 +3298,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 26
   },
   {
    "d": "2026-12-14 10:55",
@@ -3426,7 +3313,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-14 11:03",
@@ -3553,7 +3440,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-14 14:13",
@@ -3582,7 +3469,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-14 14:43",
@@ -3709,6 +3596,20 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-14 16:54",
+   "s": "241840.KQ",
+   "nm": "에이스토리",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "에이스토리, 드라마 파괴지황 국내 방영권 공급 계약 체결 - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9qSUgxdmFIbk56R0ZzbDJKTUFZYml6VEd2Y093eEs0WGxMRU1DNGFPN1BjU3NUb08xOVI2eFVscHZscmIzWHR3TElqbHdDY1M5WlBLTE5JemQwckhwRHBBSXBFdmJHV3ZjNGZrWEpWTGNKQQ?oc=5",
+   "src": "톱스타뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-14 16:55",
@@ -3877,7 +3778,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-14 23:45",
@@ -3892,7 +3793,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-15 00:30",
@@ -4062,7 +3963,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-15 03:13",
@@ -4105,7 +4006,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-15 06:51",
@@ -4176,7 +4077,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 61
+   "more": 66
+  },
+  {
+   "d": "2026-12-15 08:20",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "[대한항공·아시아나 합병(上)] 통합 대한항공 17일 출범...매출 23조원 '메가 캐리어' 탄생의 의미와 과제 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5vckZMSzI2TU5PVU9paUltVFU2akJTdUNEMU1aV0U3RVpZVUMtOE44eDV6YjRyajBGUEMybE1wX0l0OEJzY0pBNGpNMTFQWjBqVXVmQjlvMl8xSUx1OWJhM3FoLWN1azRQLWlYRzYwcDVIQUHSAXdBVV95cUxONml5V1g0SloweE56TzNKUXJ4WXVxNFN1UHpPdkQxYVFmQ3drMlhUUjc3ZDdSOGpHVXRScTZQRThGNHA1VTRCRVE3TjVacVV0T0lNRlQ5NGhoc1JIX3ZDemFlQ0NobW1Eazlpcjl3YmR0UTlYWkI4OA?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": true,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-15 08:26",
@@ -4191,7 +4106,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 137
+   "more": 149
   },
   {
    "d": "2026-12-15 09:01",
@@ -4332,7 +4247,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-15 09:54",
@@ -4405,7 +4320,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-15 10:21",
@@ -4436,20 +4351,6 @@
    "big": false
   },
   {
-   "d": "2026-12-15 11:30",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "[여행의 시간들] 제2민항 탄생에서 대한항공 합병까지…격동했던 아시아나항공 38년 - 관광레저신문",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA1OHh6ZEtPcDNpeThJU1lIaW5GeVBYSFdXTXVYcUJTbmZ4QW5fMlozWGF5S1hBbW9hUzE0U2ZVTkJMRUlxX2ktM0t2UXNyQWJRaGhJQ1p3T2QtLUp0MUgwV0tLVGhPdUdBUWc?oc=5",
-   "src": "관광레저신문",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-15 12:09",
    "s": "036460.KS",
    "nm": "한국가스공사",
@@ -4462,7 +4363,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 93
+   "more": 104
   },
   {
    "d": "2026-12-15 12:57",
@@ -4589,7 +4490,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-15 15:21",
@@ -4674,7 +4575,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-15 15:57",
@@ -4689,7 +4590,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-15 15:57",
@@ -4704,7 +4605,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-15 16:02",
@@ -4719,7 +4620,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-15 16:06",
@@ -4734,7 +4635,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-15 16:28",
@@ -5267,7 +5168,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 118
+   "more": 165
   },
   {
    "d": "2026-12-16 08:28",
@@ -5282,7 +5183,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 23
   },
   {
    "d": "2026-12-16 08:29",
@@ -5384,6 +5285,20 @@
    "big": false
   },
   {
+   "d": "2026-12-16 08:54",
+   "s": "010140.KS",
+   "nm": "삼성중공업",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "삼성중공업, 美 전투함 MRO 입찰 합류...K-조선 3사 수주경쟁 본격화 - 코리아리포트",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSUFJKLTBPUkpqeFlHX1VNcmhZdjI2S1ZEaEJtdHBTRU9XY2tpNlRsNG9taFlBcWg5d3l4cEJaWDZOR0Y2MUhQY0R1cDl4S0xkeUpUVl9FZmJISnNyRnBKZVV4dXkyYnAxWmNwRXEzNjM?oc=5",
+   "src": "코리아리포트",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-16 08:55",
    "s": "010120.KS",
    "nm": "LS ELECTRIC",
@@ -5480,7 +5395,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-16 10:00",
@@ -5649,7 +5564,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-16 14:18",
@@ -5790,6 +5705,90 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-16 16:41",
+   "s": "010120.KS",
+   "nm": "LS ELECTRIC",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "LS에코에너지, 덴마크 케이블 공급계약 428억 원으로 정정…기간 2027년 4월까지 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wak1RYWhESVhfRHFHZHU3ZVltZENqaGE3aVVlWFVSd0dsTENpNUdhR1FJTTk0cl8zS1JLZDB6ZG52eGNvN1U1c2JXZEo3M3oyWmxGT29peUlFSDVaZXVuSHJuZTR0R0E4UkswVQ?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-16 16:55",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "두산, SK실트론 인수 자금 1조원 조달 확정…반도체 사업 영토 확장 - 메디컬투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1tNDlYUzdvdUZZUEQ2LWZBX2twZGtFWUQ1dzl6bXpoQ2pqbjBnWGpMcGFnd1BTMC16ZGl1LTdwSTVIVzM1TlBuUDV2ZEFQYVBSdnNEc2drOExUVjVTbHFfbXZjYXhRRUF2Wk5qTQ?oc=5",
+   "src": "메디컬투데이",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-16 16:55",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산, SK실트론 인수 자금 1조원 조달 확정…반도체 사업 영토 확장 - 메디컬투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1tNDlYUzdvdUZZUEQ2LWZBX2twZGtFWUQ1dzl6bXpoQ2pqbjBnWGpMcGFnd1BTMC16ZGl1LTdwSTVIVzM1TlBuUDV2ZEFQYVBSdnNEc2drOExUVjVTbHFfbXZjYXhRRUF2Wk5qTQ?oc=5",
+   "src": "메디컬투데이",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-16 16:58",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "인지컨트롤스 매출 7천억 돌파와 현대모비스 1485억 수주 팩트 체크 - 블로그차트",
+   "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUkFCaWZQQWxITFNWdHBsLWM0Sm13c2llLUFZZDUtRTJtVkZVMS1JclNOWVdZbTQyUDNtZEV1WFctTVJQTDk1X3lwQ3IyU2tPbXFuUVhlb3o5V3NrZ19Gbko0X3I5TjMxWmdTVXZfQ0VFUHdNQVJOQkVuaXFGOTgySGJBRElnaXV5NkxMbVg1UXFHNjluaUJWLVNYSlhPQ3ZSVnRLYmRmcUZDMDA?oc=5",
+   "src": "블로그차트",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-16 17:03",
+   "s": "009540.KS",
+   "nm": "HD한국조선해양",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "HD한국조선해양, 지난달 누적 수주 19억달러…연간 목표 140% 달성 - 조세일보",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1jUnM1QUJqUGdLUHllTGhQQlN3aTRUbEk0VVh1cnJfTXNsSWJES2pPcW5VQi1TSzZTck95anBjcktwYUpHbGVyVm9PSlpvOWRpMDJ0RUpDTXh6MHBkVUItWmtCd1RJdVBkaGtURXMzSjdmX3Ix?oc=5",
+   "src": "조세일보",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 17:07",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대마린솔루션, 골텐스 인수 매수인 지위 종속회사로 이전… 간접취득 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1NS3hTM00xdGp3THJNU1NGWUZnMlNfRzVPR3R5cWdldDY3cUhyUUJZZHBYUUxFYklrRVg2LVNKTjNHaVJOZlVaZUJQdW1CNERyTTdENnVpTWVpTWE3WjlCb3cwQngza2JCVXprMA?oc=5",
+   "src": "파이낸스투데이",
+   "ma": true,
+   "warn": false,
+   "big": false
   }
  ]
 }
