@@ -1,7 +1,7 @@
 {
- "t": "2026-12-16T20:27:26+09:00",
+ "t": "2026-12-16T22:27:24+09:00",
  "n": 400,
- "new": 7,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -120,34 +120,6 @@
   "ANT": "Anthropic"
  },
  "items": [
-  {
-   "d": "2026-12-10 08:27",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "가온전선-LS전선, 美 AI 데이터센터 버스덕트 단일 공급계약 체결...장애인 일자리 창출 사내카페 개소 - 여성소비자신문",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBGNUtyVWNySTVDUkJpUW9zOGY5SFBwaE5NSEZRM2FibXVfT29GNE9zVU54SEQxdFA4a3U0MnpmNlA5Y1RvcmRDc0RyVFh4bVRUQWNzNmU3dndHNzEyMFdqQU5BczAzbFU?oc=5",
-   "src": "여성소비자신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-10 08:27",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, EPS로부터 중형 LPG운반선 2척 수주설…1억5,600만달러 규모 - 해사신문",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5kTnpaSXNYQWw0T3NnMXpUcTJnNDJERmlMeG1STUt5RnNTSHk4OU5DdklPNkZVZDZjZ09QSG1fZjhYaV9EQUV6SVd6MHozUWZEWjh4N1FtNWN4MENibi1pM2Z5cG1laDZrSm53?oc=5",
-   "src": "해사신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-10 08:27",
    "s": "000500.KS",
@@ -2627,7 +2599,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-13 15:26",
@@ -2656,7 +2628,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 979
+   "more": 1003
   },
   {
    "d": "2026-12-13 16:32",
@@ -2995,7 +2967,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 24
+   "more": 26
   },
   {
    "d": "2026-12-14 08:05",
@@ -3024,7 +2996,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 69
+   "more": 72
   },
   {
    "d": "2026-12-14 08:10",
@@ -3067,7 +3039,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 105
+   "more": 109
   },
   {
    "d": "2026-12-14 09:25",
@@ -3097,7 +3069,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-14 09:57",
@@ -3112,7 +3084,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-14 09:59",
@@ -3184,7 +3156,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 33
   },
   {
    "d": "2026-12-14 10:45",
@@ -3213,7 +3185,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 30
   },
   {
    "d": "2026-12-14 10:55",
@@ -3228,7 +3200,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-14 11:03",
@@ -3355,7 +3327,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-14 14:13",
@@ -3384,7 +3356,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-14 14:43",
@@ -3693,7 +3665,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-14 23:45",
@@ -3708,7 +3680,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-15 00:30",
@@ -3921,7 +3893,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-15 06:51",
@@ -3992,7 +3964,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 71
+   "more": 76
   },
   {
    "d": "2026-12-15 08:20",
@@ -4021,7 +3993,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 160
+   "more": 170
   },
   {
    "d": "2026-12-15 09:01",
@@ -4162,7 +4134,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-15 09:54",
@@ -4235,7 +4207,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-15 10:21",
@@ -4278,7 +4250,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 115
+   "more": 126
   },
   {
    "d": "2026-12-15 12:57",
@@ -4405,7 +4377,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-15 15:21",
@@ -4490,7 +4462,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-15 15:57",
@@ -4505,7 +4477,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-15 15:57",
@@ -4520,7 +4492,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-15 16:02",
@@ -4535,7 +4507,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-15 16:06",
@@ -4550,7 +4522,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-15 16:28",
@@ -4649,6 +4621,21 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-15 17:31",
+   "s": "011070.KS",
+   "nm": "LG이노텍",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "LG이노텍, 반도체 기판에 3조원 투자…국내 신공장 짓고 베트남 증설 - 팍스경제TV",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9jWkJqRUFkTS03QjRULUFEbi0tUUpmaDdDc2Z2OUJFNnJzaDdCYzBVemI0eTk0bEtMaE51ck5qYS1henN3X2ZjSng3dkhabVB1a3JKb3JmUVJsb2lLZnNDVzlwc0Z2Unl5?oc=5",
+   "src": "팍스경제TV",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-15 18:25",
@@ -5069,7 +5056,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-16 07:54",
@@ -5126,7 +5113,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 211
+   "more": 258
   },
   {
    "d": "2026-12-16 08:28",
@@ -5141,7 +5128,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 50
   },
   {
    "d": "2026-12-16 08:29",
@@ -5213,7 +5200,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-16 08:39",
@@ -5242,20 +5229,6 @@
    "ma": true,
    "warn": false,
    "big": false
-  },
-  {
-   "d": "2026-12-16 08:50",
-   "s": "011070.KS",
-   "nm": "LG이노텍",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "LG이노텍, 국내·베트남 등에 3조 대규모 투자 - 한국아이닷컴",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE04RnMtcjNwdXdtLTdnMDJXWW9NZjl6ay15VGNhTlNoWUxlLVE0OVloVHdxYkhHWEJ6TmxqVF9aMmdHTDdjQXF2SWhJRG5qcElTTlljVjFOX0laOHpMM2JENVV0OEJfVDdmQzY00gFvQVVfeXFMTk5GYWtGakRvd2RQTjFieVptOG5qTVo1aUF0VzZpazR4a1c2bWotalViOHg4UE9keXUwYmlPRzBKbGNXRHdSYUp4dlI2WlZZTUlZVVZhMHFDaGhNc1BBaXowMEE4NTcwZ3k4T0VxSkNr?oc=5",
-   "src": "한국아이닷컴",
-   "ma": false,
-   "warn": false,
-   "big": true
   },
   {
    "d": "2026-12-16 08:54",
@@ -5368,7 +5341,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-16 10:00",
@@ -5552,7 +5525,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-16 14:18",
@@ -5678,7 +5651,8 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-16 16:18",
@@ -5790,6 +5764,35 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-16 20:30",
+   "s": "CRWD",
+   "nm": "크라우드스트라이크 CRWD",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "Zscaler Sinks 10% in a Week as Michael Burry Warns CrowdStrike’s Model Is “Vulnerable as AI Iterates”",
+   "u": "https://www.tikr.com/blog/zscaler-sinks-10-in-a-week-as-michael-burry-warns-crowdstrikes-model-is-vulnerable-as-ai-iterates?ref=yahoofinance&tlnk=yf-261216-qcfw4fvh&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-16 20:30",
+   "s": "ZS",
+   "nm": "지스케일러 ZS",
+   "f": "sec",
+   "fk": "보안",
+   "b": "",
+   "t": "Zscaler Sinks 10% in a Week as Michael Burry Warns CrowdStrike’s Model Is “Vulnerable as AI Iterates”",
+   "u": "https://www.tikr.com/blog/zscaler-sinks-10-in-a-week-as-michael-burry-warns-crowdstrikes-model-is-vulnerable-as-ai-iterates?ref=yahoofinance&tlnk=yf-261216-qcfw4fvh&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
