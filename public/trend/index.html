@@ -1908,10 +1908,10 @@ function dlogBox(h){const L=(loadDL()[h.s]||[]).slice(-10).reverse();if(!L.lengt
 // ===== 미너비니 계좌(그림자): 시작한 날 내 총자산·내 종목 그대로에서 출발해, 앱이 매일 말하는 대로 기계적으로 운용 → 내 계좌와 수익률 비교 =====
 // 12/08: 장중에 1분마다 다시 그리면서 저장도 1분마다 돌지 않게 — 안 바뀌었으면 저장·기기 맞춤을 건너뜀. 지금 값(live)은 분마다 바뀌니 이 기기에만(tt-live) 따로 둠
 const ENK='tt-eng',LVK='tt-live',loadEng=()=>{try{const e=JSON.parse(localStorage.getItem(ENK)||'null');if(e)try{e.live=JSON.parse(localStorage.getItem(LVK)||'null')}catch(_){}return e}catch(e){return null}},saveEng=e=>{try{localStorage.setItem(LVK,JSON.stringify(e.live||null));const s=JSON.stringify({...e,live:undefined});if(localStorage.getItem(ENK)===s)return;localStorage.setItem(ENK,s)}catch(_){}syncPush()};
-// 미국 종목 장전·장후 값 (2026-12-09 해기 "종가 말고 지금 시간 가격으로" → "오키", 보기만): 보유 종목 줄의 가격·수익만 이 값으로. 손절·돌파·계좌 매매·계좌 크기는 정규장 종가(q.price) 그대로
+// 미국 종목 장전·장후 값 (2026-12-09 해기 "종가 말고 지금 시간 가격으로" → "오키", 보기만): 보유 종목 줄의 가격·수익만 이 값으로. 손절·돌파·계좌 매매·계좌 크기는 정규장 종가(q.price) 그대로. 12/16 해기 "겨루기도 내 자산이랑 같은 실시간 값": 겨루기 카드의 지금 값도 이 값으로(넷 다 같이)
 const pxNow=q=>q&&q.ext?q.ext.p:q.price,extNote=Q=>{const e=Q.map(q=>q&&q.ext).find(Boolean);return e?`미국 종목은 ${e.k} 값 · 손절은 정규장 값`:null};
 const isKR=s=>/\.K[SQ]$/.test(s),fxNow=()=>FXV||loadBal().fx||1350;
-function myTotal(R){const b=loadBal(),fx=fxNow();return R.filter(x=>+x.h.qty>0).reduce((a,x)=>a+x.h.qty*x.q.price*(isKR(x.s)?1:fx),0)+(b.cash||0)-(b.loan||0)}
+function myTotal(R,now){const b=loadBal(),fx=fxNow();return R.filter(x=>+x.h.qty>0).reduce((a,x)=>a+x.h.qty*(now?pxNow(x.q):x.q.price)*(isKR(x.s)?1:fx),0)+(b.cash||0)-(b.loan||0)}
 async function engValue(E){const fx=fxNow();let v=E.cash-(E.loan||0);for(const p of E.pos){let px=p.last||p.cost;try{px=(await quote(p.s)).price}catch(e){}p.last=px;v+=p.qty*px*(isKR(p.s)?1:fx)}return v}
 function engStart(R){const b=loadBal(),T=today();
   const pos=R.filter(x=>+x.h.qty>0).map(x=>({s:x.s,cost:x.h.cost,qty:+x.h.qty,stop:x.h.stop||null,log:(x.h.log||[]).slice(),trades:(x.h.trades||[[x.h.date||T,'매수',+x.h.qty,x.h.cost,'']]).slice(),cur:isKR(x.s)?'KRW':'USD',date:x.h.date||null}));
@@ -2028,9 +2028,12 @@ let ACP=null;const loadAcctS=()=>ACP||(ACP=fetch('acct.json?d='+new Date().toISO
 // 지금 값 (12/08 해기 "오늘자 수익률이 없어"): 서버는 아침에 종가로만 적어서 밤 장중에는 그래프가 지난 종가에서 멈춰 있었고, '나'만 지금 값이라 같은 날끼리 견주지 못했음.
 // 서버 기록(asof) 뒤에 새 장(a)이 있으면 그 장의 지금 가격으로 계좌 값을 폰에서 셈. 서버 계좌는 안 건드리고(보여 주기만), 아침 판단이 오면 그 값으로 바뀜.
 // 아침 운용과 같게: 그 장에서 손절선에 닿은 종목은 손절 값(시작가가 더 낮으면 시작가)으로 셈
-async function acctLive(A,a,fx){let v=A.cash;const hit=[],pos=await Promise.all((A.pos||[]).map(async p=>{let px=p.last||p.cost;try{const q=await quote(p.s);let i=q.T.length-1;while(i>0&&bD(q,i)>a)i--;px=q.bars[i][3];
-    if(p.stop){let j=i;while(j>0&&(p.chk?bD(q,j-1)>p.chk:bD(q,j-1)>=p.date))j--;for(;j<=i&&(p.chk?bD(q,j)>p.chk:bD(q,j)>=p.date);j++)if(q.bars[j][2]<=p.stop){px=Math.min(q.bars[j][0],p.stop);hit.push(acNm(p));break}}}catch(e){}
+async function acctLive(A,a,fx){let v=A.cash;const hit=[],pos=await Promise.all((A.pos||[]).map(async p=>{let px=p.last||p.cost,sh=0;try{const q=await quote(p.s);let i=q.T.length-1;while(i>0&&bD(q,i)>a)i--;px=q.bars[i][3];
+    if(p.stop){let j=i;while(j>0&&(p.chk?bD(q,j-1)>p.chk:bD(q,j-1)>=p.date))j--;for(;j<=i&&(p.chk?bD(q,j)>p.chk:bD(q,j)>=p.date);j++)if(q.bars[j][2]<=p.stop){px=Math.min(q.bars[j][0],p.stop);hit.push(acNm(p));sh=1;break}}
+    if(!sh&&q.ext&&i===q.T.length-1)px=q.ext.p}catch(e){}
     v+=p.qty*px*(isKR(p.s)?1:fx);return{...p,last:px}}));return{v:Math.round(v),pos,hit}}
+// 새 장은 아직 없는데 장 밖 값(장전·장후·주간거래)만 있을 때 (12/16 해기 "겨루기도 내 자산이랑 같은 실시간 값"): 서버가 적은 종가 값에 그 차이만 더함
+async function acctExt(A,fx){let v=(A.hist.at(-1)||[])[1]||0;const pos=await Promise.all((A.pos||[]).map(async p=>{let px=p.last||p.cost;try{const q=await quote(p.s);if(q.ext){v+=p.qty*(q.ext.p-q.price)*(isKR(p.s)?1:fx);px=q.ext.p}}catch(e){}return{...p,last:px}}));return{v:Math.round(v),pos,hit:[]}}
 // 앱에 비추기: 겨루기·일지·진척이 쓰는 모양(tt-eng, tt-cl) 그대로 서버 계좌를 옮겨 둠. '나'의 값(hist[2])만 폰에서 채움
 function mirE(E,S,mv,lv){const st=S.start,A=S.mm;if(!E||E.srv!==st.d){let my=mv;const o=E&&E.hist&&E.hist.find(x=>x[0]===st.asof);if(o&&o[2]>0)my=o[2];E={srv:st.d,start:{d:st.d,my,e0:st.cash},hist:[]}}
   const old=new Map((E.hist||[]).map(x=>[x[0],x])),L=A.hist.length-1;
@@ -2309,10 +2312,12 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   loadCJ();quote('SPY').catch(()=>{});
   // 환율을 먼저 받음: 전에는 환율이 늦게 오면 어림값(1,350원)으로 셈해서 같은 화면이 열 때마다 1%쯤 달라졌음 (12/08)
   try{FXV=(await quote('KRW=X')).price}catch(e){}
-  let mv=myTotal(R);const mOk=full&&mv>0;if(!mOk)mv=(E&&E.live&&E.live.m)||(E&&E.hist&&(E.hist.at(-1)||[])[2])||(E&&E.start&&E.start.my)||mv;
+  let mv=myTotal(R,1);const mOk=full&&mv>0;if(!mOk)mv=(E&&E.live&&E.live.m)||(E&&E.hist&&(E.hist.at(-1)||[])[2])||(E&&E.start&&E.start.my)||mv;
   // 지금 값: 서버가 적은 종가(asof) 뒤에 새 장이 있으면 그 장의 지금 가격으로 두 계좌를 셈 (acctLive)
   let SQ=null,LV=null;try{SQ=await quote('SPY')}catch(e){}
-  {const a=SQ?bD(SQ,SQ.T.length-1):'';if(a>(S.mm.asof||'')){try{const fx=fxNow(),[e,c]=await Promise.all([acctLive(S.mm,a,fx),S.cl?acctLive(S.cl,a,fx):null]);LV={a,d:addDays(a,1),E:e,C:c}}catch(e){}}}
+  {const a=SQ?bD(SQ,SQ.T.length-1):'';if(a>(S.mm.asof||'')){try{const fx=fxNow(),[e,c]=await Promise.all([acctLive(S.mm,a,fx),S.cl?acctLive(S.cl,a,fx):null]);LV={a,d:addDays(a,1),E:e,C:c}}catch(e){}}
+   // 새 장이 열리기 전(장전·주간거래)에도 넷을 같은 때의 값으로: 다음 장 날짜로 '지금 값' 점을 하나 둠
+   else if(S.mm.asof&&S.mm.hist.length&&((SQ&&SQ.ext)||R.some(x=>x.q&&x.q.ext))){try{let n=addDays(S.mm.asof,1);while([0,6].includes(new Date(n+'T00:00').getDay()))n=addDays(n,1);const fx=fxNow(),[e,c]=await Promise.all([acctExt(S.mm,fx),S.cl&&S.cl.hist.length?acctExt(S.cl,fx):null]);LV={a:n,d:addDays(n,1),E:e,C:c}}catch(e){}}}
   E=mirE(E,S,mv,LV?{a:LV.a,d:LV.d,e:LV.E.v,c:LV.C?LV.C.v:null}:null);
   if(mOk){const sig='v3|'+S.start.asof+'|'+JSON.stringify(R.map(x=>trades0(x.h)))+'|'+loadClosed().length+'|'+(loadBal().cash||0)+(LV?'|'+LV.a:'');if(E.start.mySig!==sig){try{
     // 출발 값과 지난 날의 '나' 점을 매매일지로 함께 다시 셈 (12/05 해기 "한번 입력 잘못돼서 그래프도 개판": 그날 적어 둔 값은 기록을 고쳐도 안 바뀌었음). 맨 끝 점은 지금 값
@@ -2320,7 +2325,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
     if(m>0){E.start.my=m;E.start.mySig=sig;E.start.myL={L:A[0].L,cash:A[0].cash};if(E.hist[0])E.hist[0][2]=m;mid.forEach((x,i)=>{const o=A[i+1];if(o&&o.v>0)x[2]=o.v});saveEng(E)}}catch(e){}}}
   const h=E.hist,ev=LV?LV.E.v:(h.at(-1)||[])[1]||S.start.cash;
   let J=null;try{J=await loadCJ()}catch(e){}const C=mirC(S),cv=LV&&LV.C?LV.C.v:(C.hist.at(-1)||[])[1]||S.start.cash,cW=C.wait||0;
-  const e0=E.start.e0,m0=E.start.my,er=ev/e0-1,mr=m0>0&&mv>0?mv/m0-1:null;let sr=null;try{if(SQ)sr=spRet(SQ,h[0][0],LV?LV.a:E.asof)}catch(e){}
+  const e0=E.start.e0,m0=E.start.my,er=ev/e0-1,mr=m0>0&&mv>0?mv/m0-1:null;let sr=null;try{if(SQ)sr=LV?pxNow(SQ)/spClose(SQ,h[0][0])-1:spRet(SQ,h[0][0],E.asof)}catch(e){}
   // 숫자 칸: 넷 다 겨루기를 시작한 날(11/30)부터 지금까지 수익률. Claude는 12/02에 들어왔지만 11/30에 시작한 걸로 침(그 전은 현금 = 0%). 칸마다 지금 금액
   const c0=C?clBase(C,cv):null,amt=v=>won(v).replace(/원$/,'');
   // 2026-12-03 해기 "수익률만 나오고, 나·미너비니·Claude를 클릭하면 정보가 아래 나오게": 처음엔 수익률 네 칸만. 칸(id가 있는 것)을 누르면 그 계좌가 바로 아래(pane)에 펼쳐지고, 다시 누르면 접힘.
@@ -2391,7 +2396,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
     // 12/10 해기 "디테일하게": 늘 떠 있는 설명은 한 줄까지 → 같은 날이면 시각만, 순서대로 판단 · 장 전 · 체결 · 지금
   const hm=(a,b)=>a&&b&&at(a).slice(0,5)===at(b).slice(0,5)?at(a).slice(6):at(a);
   const when=[`판단 ${at(S.t)} (${md(E.asof)} 종가)`,S.pt&&S.pt>(S.t||'')?`장 전 ${hm(S.pt,S.t)}`:null,S.ft&&S.ft>(S.t||'')?`체결 ${hm(S.ft,S.t)}`:null,LV?`지금 ${at(Date.now()).slice(6)} 값`:null].filter(Boolean).join(' · ');
-  const BLm=loadBal(),myA={pos:R.filter(x=>+x.h.qty>0).map(x=>({s:x.s,qty:+x.h.qty,cost:x.h.cost,last:x.q.price,stop:x.h.stop,nm:KO[x.s]}))},cashM=BLm.cash>0&&mv>0?Math.round(BLm.cash/mv*100)+'%':'안 넣음';
+  const BLm=loadBal(),myA={pos:R.filter(x=>+x.h.qty>0).map(x=>({s:x.s,qty:+x.h.qty,cost:x.h.cost,last:pxNow(x.q),stop:x.h.stop,nm:KO[x.s]}))},cashM=BLm.cash>0&&mv>0?Math.round(BLm.cash/mv*100)+'%':'안 넣음';
   const myDid=(()=>{const T0=today(),a=[];try{[...loadMine(),...loadClosed()].forEach(x=>(x.trades||[]).forEach(t=>{if(t[0]===T0&&(t[1]==='매수'||t[1]==='매도'))a.push(`${nmBig(x.s)} ${t[2]}주 ${t[1]==='매수'?'샀어요':'팔았어요'}${t[4]?' · '+t[4]:''}`)}))}catch(e){}return a})();
   const PANE={e:()=>[didS(last,doE,'한 일이 없어요',when),holdS(LV?LV.E:E,ev,cashP),past(E),feeS(acT(S.mm))],
     m:()=>[didS(null,myDid,'오늘 기록한 매매가 없어요'),holdS(myA,mv,cashM),myNow(),myStart(),feeS(myT()),sigEl],
@@ -2455,7 +2460,7 @@ function vsHist(E,C){const e0=E.start.e0||E.start.my||(E.hist[0]||[])[1]||1,m0=E
   // 지금 값 점(E.live, engCard가 적어 둠): 서버가 아직 안 적은 장. 서버 기록이 그 장까지 오면 안 붙임
   const lv=E.live;if(lv&&H.length&&lv.a>E.hist.at(-1)[0])H.push({d:lv.d,a:lv.a,live:1,e:lv.e/e0-1,m:m0>0&&lv.m>0?lv.m/m0-1:undefined,c:C&&C.hist.length&&lv.c?lv.c/clBase(C,C.hist[0][1])-1:undefined});return H}   // Claude도 11/30에 시작한 걸로: 들어오기 전 날은 현금(0%)   // 시작한 날은 0% (첫 기록은 그날 여러 번 덮어써져서 값이 흔들렸음)
 // 겨루기 그래프 (2026-12-04 해기 '그래프 있던 달력 어떻게 가, 불편해': 카드에도 바로 보이게). S&P500은 SPY로 H에 채움. {tiles:이름·수익률 칸, g:그래프}
-async function vsGraph(E,H){let SQ=null;try{SQ=await quote('SPY')}catch(e){}if(SQ)H.forEach((x,i)=>{x.s=i?spRet(SQ,H[0].a,x.a):0});
+async function vsGraph(E,H){let SQ=null;try{SQ=await quote('SPY')}catch(e){}if(SQ)H.forEach((x,i)=>{x.s=!i?0:x.live?pxNow(SQ)/spClose(SQ,H[0].a)-1:spRet(SQ,H[0].a,x.a)});
   // 겨루기 그래프: 이름과 숫자는 위 칸에, 그래프에는 눈금(%)과 날짜만. 선 끝 글자는 겹쳐서 뺌
   const SER=[...(H.some(x=>x.m!=null)?[['m','나','or']]:[]),['e','미너비니','bl']];if(H.some(x=>x.c!=null))SER.push(['c','Claude','pu']);if(SQ)SER.push(['s','S&P500','gr']);const COL={or:'--orange',bl:'--blue',gr:'--green',pu:'--purple'},lastI=k=>{for(let i=H.length-1;i>=0;i--)if(H[i][k]!=null)return i;return H.length-1},val=k=>H[lastI(k)][k]||0;
   const W=340,Hh=176,PL=38,PR=4,PT=10,PB=22,vs=H.flatMap(x=>SER.map(([k])=>x[k]||0)),lo0=Math.min(0,...vs),hi0=Math.max(0,...vs),rg=(hi0-lo0)||0.01,st=[0.0025,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1].find(t=>rg/t<=4)||1,lo=Math.floor(lo0/st-1e-9)*st,hi=Math.ceil(hi0/st+1e-9)*st,sp=(hi-lo)||st;
