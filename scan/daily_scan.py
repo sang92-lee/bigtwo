@@ -55,6 +55,11 @@ print('young', len(young))
 spy = dl(['SPY'])
 spy = spy['SPY'].dropna() if isinstance(spy.columns, pd.MultiIndex) else spy.dropna()
 print('priced', len(frames))
+# 야후가 최근 하루를 빈칸으로 줄 때가 있음(12/16 저녁: 12/15 일봉 값이 빈칸 → 12/14 종가로 되돌아감). 이미 돈 날보다 앞선 종가면 파일을 그대로 둠
+try: _last = max(h.get('asof', '') for h in json.load(open(HIST)))
+except Exception: _last = ''
+if _last and str(spy.index[-1].date()) < _last:
+    print('야후 종가가 %s까지만 옴 · 이미 %s까지 돌았음 → 파일을 그대로 둠' % (spy.index[-1].date(), _last)); sys.exit(0)
 
 def rs(c):
     r = lambda k: c[-1] / c[max(0, len(c) - 1 - k)] - 1
