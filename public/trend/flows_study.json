@@ -1,175 +1,5 @@
 [
  {
-  "d": "2026-12-10",
-  "id": "space",
-  "k": "우주",
-  "new": false,
-  "q": "우주 데이터센터 이야기에 돈이 정말 들어오고 있나, 들어온다면 왜 지금인가요?",
-  "reason": "공부 뒤 큰 소식 3건: 한화에어로스페이스, 오스탈 미국 사업부 인수 추진…가격·방식·시점 미확정 - 파이낸스투데이 / 한화에어로스페이스, 오스탈USA 인수 실사 마무리·협상 진행 - 데일리바이트",
-  "flowing": "no",
-  "flow_note": "지도 회사 2곳 석 달 가운데 값 -18.0%(지도 전체 -1.7%), 큰 거래량 상승일 3/하락일 6, 200일선 위 0개예요. 로켓랩만 50일선 위로 올라섰어요. 항공우주 업종 그룹은 39점이에요. 추천 목록에서 우주 회사는 확인되지 않았어요.",
-  "num": {
-   "n": 2,
-   "r1m": 4.1,
-   "r3m": -18.0,
-   "a50": 1,
-   "a200": 0,
-   "a50h": [
-    0,
-    0,
-    1
-   ],
-   "acc": 3,
-   "dis": 6,
-   "pw": 2,
-   "tr": "up"
-  },
-  "hyp": [
-   {
-    "t": "연방통신위원회 허가와 엔비디아 우주용 연산 장비로 이야기가 구체해졌어요",
-    "for": [
-     "연방통신위원회가 위성 최대 100만 기를 조건부 허가, 고도 500~1,002km (CNBC·Via Satellite 2026-11-25)",
-     "엔비디아·스페이스X가 우주용 베라 루빈 연산 장비 '카이버 갤럭시' 공개, 땅 장비의 3분의 1 크기 (Forbes 2026-12-02)"
-    ],
-    "against": [
-     "첫 우주 데이터센터 기한 2033년, 10만 기는 2035년이에요. 스타마인드 첫 발사도 2027년 말 목표예요 (telecoms.com·Space.com)",
-     "그래도 지도 회사 석 달 -18.0%, 큰 거래량 하락일 6 대 상승일 3이에요 (위 숫자 2026-12-09)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "땅의 전력이 병목이라 돈이 땅의 연료전지로 먼저 갔어요",
-    "for": [
-     "스페이스X가 텍사스에 블룸 연료전지 약 4.3기가와트 대기 허가 신청, 공사 시작 예정 2026-12-31 (Power Magazine, 신청 2026-11-13)",
-     "블룸 에너지 주가가 2026-11-30 하루 +18% (Crypto Briefing·DCD 2026-11-30)"
-    ],
-    "against": [
-     "두 회사 모두 계약을 공식 확인하지 않았고, 허가 여부 보도도 엇갈려요 (DCD·Power Magazine 2026-12)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "스페이스X 상장·합병 소식이 우주 회사 쪽 돈을 끌었다가 빠졌어요",
-    "for": [
-     "아크 인베스트가 상장 첫날 스페이스X 약 329만 주(5억 달러 넘게)를 샀어요 (CoinDesk 2026-06-15)"
-    ],
-    "against": [
-     "테슬라 합병 협상이 2026-12-07 끝났고, 주식 매도 제한 기간도 풀렸어요. 12-09 종가 137.98달러로 공모가 135달러 근처예요 (Benzinga·JournalArta)"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "허가(11/25)와 엔비디아 우주용 연산 장비 공개(12/1)로 이야기는 더 구체해졌어요. 하지만 주가 숫자는 아직 돈이 안 온다고 말해요. 스페이스X도 공모가 근처예요. 매출은 2027년 말 이후라 '부분적'으로 둬요. 한화에어로스페이스의 오스탈 소식은 배 사업이라 이 물길과는 상관이 적어요.",
-  "why": "",
-  "wrong": "스페이스X가 공모가 135달러 아래로 계속 머물고, 로켓랩이 다시 50일선 아래로 내려가요. 블룸 주문 발표나 텍사스 허가가 안 나오면 이야기만 있고 돈은 없는 거예요.",
-  "next": "텍사스 대기 허가 결정과 블룸·스페이스X 계약 발표(공사 예정 2026-12-31)를 봐요. 로켓랩 4분기 실적(2027년 2월 말)도 확인해요. 스페이스X가 135달러 위를 지키는지도 봐요.",
-  "chain": [],
-  "chk": [
-   "연방통신위원회 2026-11-25 위성 100만 기 조건부 허가, 고도 500~1,002km: 맞음 (CNBC·Via Satellite)",
-   "'10개월 만에 허가': 신청 날짜를 확인 못 함",
-   "'10만 기로 땅 데이터센터 5분의 1 넘는 연산력': 확인 못 함. 확인된 건 2035년까지 10만 기를 쏘라는 허가 조건뿐이에요",
-   "블루오리진 5만 기 신청: 맞음. 정확히는 51,600기, 2026-03-19 신청, 아직 심사 중이에요",
-   "모건스탠리 블룸 메모: 메모 자체는 확인 못 함. 스페이스X의 4.3기가와트 허가 신청은 맞음, 계약은 미확인이에요"
-  ],
-  "src": [
-   {
-    "t": "SpaceX wins FCC approval to deploy 1 million orbital data center satellites",
-    "u": "https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html",
-    "d": "2026-11-25"
-   },
-   {
-    "t": "FCC Approves SpaceX's 1-Million Satellite Orbital Data Center Constellation",
-    "u": "https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/",
-    "d": "2026-11-25"
-   },
-   {
-    "t": "Nvidia And SpaceX Take AI Data Centers Into Space",
-    "u": "https://www.forbes.com/sites/jonmarkman/2026/12/02/nvidia--spacex-unveil-kyber-galaxy-to-put-72-rubin-gpus-in-orbit/",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "SpaceX gets the FCC's blessing for a million orbital data centres",
-    "u": "https://www.telecoms.com/satellite/spacex-gets-the-fcc-s-blessing-for-a-million-orbital-data-centres",
-    "d": "2026-11-26"
-   },
-   {
-    "t": "SpaceX Seeks Texas Air Permit for Fuel Cells to Power Planned Starbase Supercomputing Cent",
-    "u": "https://www.powermag.com/spacex-seeks-texas-air-permit-for-fuel-cells-to-power-planned-starbase-supercomputing-center/",
-    "d": "2026-11-13"
-   },
-   {
-    "t": "Bloom Energy shares surge on SpaceX Starbase permit filing",
-    "u": "https://cryptobriefing.com/bloom-energy-shares-surge-spacex-permit/",
-    "d": "2026-11-30"
-   },
-   {
-    "t": "SpaceX Stock Drops As Tesla Merger Talks Collapse",
-    "u": "https://www.benzinga.com/markets/tech/26/12/63910095/spacex-stock-drops-as-tesla-merger-talks-collapse",
-    "d": "2026-12-07"
-   },
-   {
-    "t": "SpaceX (SPCX) Rises 2.11% After IPO Lockup Expiry and Halted Tesla Merger Talks",
-    "u": "https://journalarta.com/en/2026/12/10/spacex-spcx-rises-2-11-after-ipo-lockup-expiry-and-halted-tesla-merger-talks/",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Cathie Wood's Ark Invest bought 3.3 million SpaceX shares on its IPO day",
-    "u": "https://www.coindesk.com/markets/2026/06/15/ark-invest-bought-more-than-usd500-million-worth-of-spacex-shares-on-ipo-day",
-    "d": "2026-06-15"
-   },
-   {
-    "t": "Jeff Bezos' Blue Origin enters the space data center game",
-    "u": "https://www.techcrunch.com/2026/03/20/jeff-bezos-blue-origin-enters-the-space-data-center-game/",
-    "d": "2026-03-19"
-   }
-  ],
-  "px": {
-   "RKLB": 58.06,
-   "012450.KS": 722000.0
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "발사",
-    "d": "2026-12-07",
-    "t": "테슬라 합병 협상이 끝나고, 상장 뒤 주식 매도 제한 기간도 풀렸어요",
-    "hit": "스페이스X 주가가 장중 약 128달러까지 밀렸다가 12-09 137.98달러예요. 테슬라는 10% 넘게 빠졌어요",
-    "who": [
-     {
-      "n": "Benzinga",
-      "d": "2026-12-07",
-      "u": "https://www.benzinga.com/markets/tech/26/12/63910095/spacex-stock-drops-as-tesla-merger-talks-collapse"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "위성 제조",
-    "d": "2026-12-01",
-    "t": "엔비디아가 스페이스X와 우주용 연산 장비 '카이버 갤럭시'를 설계했어요. 베라 루빈 NVL72를 땅 장비의 3분의 1 크기로 줄였고, 스타마인드 위성에 실어요(첫 발사 2027년 말 목표)",
-    "s": "Forbes",
-    "u": "https://www.forbes.com/sites/jonmarkman/2026/12/02/nvidia--spacex-unveil-kyber-galaxy-to-put-72-rubin-gpus-in-orbit/"
-   },
-   {
-    "b": "",
-    "d": "2026-11-25",
-    "t": "허가 조건은 첫 우주 데이터센터 2033년, 10만 기 2035년, 100만 기 2040년까지예요. 10만 기만 해도 스타십 약 2,000~3,300번 발사가 필요하다는 계산이 있어요",
-    "s": "telecoms.com",
-    "u": "https://www.telecoms.com/satellite/spacex-gets-the-fcc-s-blessing-for-a-million-orbital-data-centres"
-   },
-   {
-    "b": "방열·전력",
-    "d": "2026-11-30",
-    "t": "텍사스 연료전지 허가 신청이 알려진 날 블룸 에너지 주가가 하루 +18% 올랐어요. 우주보다 땅 전력에 돈이 먼저 붙었어요",
-    "s": "Crypto Briefing",
-    "u": "https://cryptobriefing.com/bloom-energy-shares-surge-spacex-permit/"
-   }
-  ],
-  "applied": false
- },
- {
   "d": "2026-12-11",
   "id": "exp",
   "k": "공연·여행",
@@ -12407,5 +12237,165 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-16",
+  "id": "fin",
+  "k": "금융",
+  "new": false,
+  "q": "연준·한은이 금리를 올리는데 왜 금융으로 돈이 안 오고 오히려 빠지나?",
+  "reason": "공부 뒤 큰 소식 1건: [초점] 3.1조 붓고도 적자인데 인니선 “인수 논의”…이재근 KB금융 회장의 ‘부코핀 부메랑’ - 알파경제",
+  "flowing": "no",
+  "flow_note": "금융 ETF(XLF) 20일 -8.6%, 석 달 -5.3%로 50·200일선 아래예요. 큰 은행 업종 36점, 손보 60점이에요. 4종목 중 50일선 위는 버크셔 하나, 큰 거래량 오른 날 3·내린 날 6이에요.",
+  "num": {
+   "n": 4,
+   "r1m": -9.2,
+   "r3m": -13.0,
+   "a50": 1,
+   "a200": 2,
+   "a50h": [
+    2,
+    1,
+    1
+   ],
+   "acc": 3,
+   "dis": 6,
+   "pw": 1,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "금리가 더 오래 높을 거라는 걱정(경기·신용)이 은행을 누름",
+    "for": [
+     "연준 12/9 인상(4.00~4.25%), 2027년 말 4.6% 전망. 다음 날 은행지수 -3%, 8월보다 21%↓ (뉴스랜턴·여러 보도 2026-12-10)",
+     "한은 인상에도 12/10~14 3거래일 하나 -9.63%, KB -6.36%. 경기둔화 걱정·외국인 매도 (스페셜타임스 2026-12)",
+     "XLF 20일 -8.6%, 큰 은행 업종 36점 (아래 숫자)"
+    ],
+    "against": [
+     "은행지수 하락의 약 73%는 연준 결정 전에 나옴 (The Private Banker 2026-12-12)",
+     "뱅크오브아메리카는 12월 콘퍼런스에서 대출 손실이 '큰일 아님'이라고 함. 실제 부실 숫자는 아직 없음"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "AI 데이터센터 돈줄 걱정·거래 수수료 감소가 투자은행을 누름",
+    "for": [
+     "블루아울, 250억 달러 아시아 데이터센터 매각 보류(블룸버그 보도). 같은 날 골드만·모건스탠리가 은행 하락 앞장 (Benzinga 2026-12-10)",
+     "7월 고점 대비 골드만 -31%, 모건스탠리 -29% (Private Banker 2026-12-12)"
+    ],
+    "against": [
+     "그날 11개 업종 모두 하락해서 매각 보류만 탓하기 어려움",
+     "가장 많이 빠진 곳은 소비자 대출 은행 캐피털원(-35%)으로 AI와 거리가 멂"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "금융 안에서도 보험·거래소·결제는 버팀",
+    "for": [
+     "버크셔 석 달 +8.6%, 50일선 위. 손보 업종 60점 대 큰 은행 36점 (아래 숫자)",
+     "추천 목록에 손보 PLMR·SLDE, 거래소 NDAQ, 보험중개 AJG, MORN, V, MA는 있고 은행은 없음"
+    ],
+    "against": [
+     "버크셔도 한 달 -4.8%이고, 왜 버티는지(금리와의 관계)는 검색으로 확인 못 함"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "금리는 정말 올랐지만, 금융으로 돈이 오지 않고 빠지는 중이에요. '더 오래 높은 금리 → 경기·신용 걱정'과 'AI 돈줄·거래 수수료 걱정'이 맞서고, 둘 다 반대 근거가 있어요. 실제 부실 숫자가 아직 없어서 하나로 정하지 못했어요.",
+  "why": "",
+  "wrong": "금리가 이유가 아니라면, 연준이 2027년 인상을 줄인다는 신호를 줘도 은행이 오르지 않을 거예요. 1월 실적에서 대손충당금이 크게 늘면 금리보다 신용 문제가 본체예요.",
+  "next": "1월 중순 미국 대형 은행 4분기 실적(대손충당금·순이자이익), 은행지수 146~153 회복 여부, 1월 연준·한은 회의(날짜 확인 필요)를 봐요.",
+  "chain": [],
+  "chk": [
+   "헤지펀드 금융 비중 10년 최고: 확인 못 함. 모건스탠리 3분기 분석에선 기술·헬스케어·에너지가 앞이고 금융은 작은 순매수예요",
+   "연준 12/9 0.25%p 인상 4.00~4.25%(12대 0), 2027년 말 4.6%: 맞음 (2차 보도 여러 곳)",
+   "연준 위원 18명 중 17명이 두세 번 더: 확인 못 함. 가운데 값이 2027년 두 번 더 인상인 것만 확인했어요",
+   "한은 3.00%→3.25% 인상: 맞음 (11월 26일 금통위로 보도)",
+   "은행지수 하루 -3%, 152.90, 8월보다 -21.1%: 대체로 맞음. 12/15엔 146.16, 25% 가까이 아래라는 보도도 있어요"
+  ],
+  "src": [
+   {
+    "t": "Eight Major U.S. Bank Stocks Enter Bear Market After Fed's Hawkish December Rate Hike",
+    "u": "https://newslantern.com/news/27738/2026-12-10/eight-major-u-s-bank-stocks-enter-bear-market-after-fed-s-hawkish",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "KBW Bank Index Falls More Than 20% Below Its August Peak as Fed Hikes and New Capital Rule",
+    "u": "https://leprivatebanker.com/2026/12/12/kbw-bank-index-falls-more-than-20-below-its-august-peak-as-fed-hikes-and-new-capital-rules-fail-to-stem-the-slide/",
+    "d": "2026-12-12"
+   },
+   {
+    "t": "Goldman down 31%, Bank of America 30%: eight big bank stocks are in a bear market",
+    "u": "https://thecompanychronicle.com/story/bank-stocks-bear-market-kbw-index-december-11-2026",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "Blue Owl's $25 Billion Data Center Deal Stalls As Buyers Balk At Valuation",
+    "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64041438/blue-owls-25-billion-data-center-deal-stalls-as-buyers-balk-at-valuation",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "기준금리 인상에도 은행주 약세…경기둔화 우려에 외국인 매도",
+    "u": "https://www.specialtimes.co.kr/news/articleView.html?idxno=498169",
+    "d": "2026-12-14"
+   },
+   {
+    "t": "한국투자증권 \"12월 은행주 비중 확대 적기.. KB금융 최선호주\"",
+    "u": "https://www.g-enews.com/article/Economy/2026/12/20261207092505336544093b5d4e_1",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "[초점] 3.1조 붓고도 적자인데 인니선 \"인수 논의\"…이재근 KB금융 회장의 '부코핀 부메랑'",
+    "u": "https://www.alphabiz.co.kr/news/articleView.html?idxno=203847",
+    "d": "2026-12-16"
+   }
+  ],
+  "px": {
+   "JPM": 294.09,
+   "BRK-B": 561.38,
+   "105560.KS": 135700.0,
+   "138040.KS": 119100.0
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-12-10",
+    "t": "블루아울이 250억 달러 아시아 데이터센터 매각 보류, AI 돈줄 걱정이 투자은행으로 번짐",
+    "hit": "블루아울 주가 -4.4%. 매각 희망가는 5월 300억 달러 넘게에서 200~250억 달러로 내려옴",
+    "who": [
+     {
+      "n": "Benzinga",
+      "d": "2026-12-10",
+      "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64041438/blue-owls-25-billion-data-center-deal-stalls-as-buyers-balk-at-valuation"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-12-14",
+    "t": "한은이 금리를 올렸는데도 12/10~14 3거래일 하나 -9.63%, 우리 -8.97%, 신한 -6.69%, KB -6.36%. 고위험 주택담보대출 위험가중치를 3배로 올리는 규제도 겹쳤어요",
+    "s": "스페셜타임스",
+    "u": "https://www.specialtimes.co.kr/news/articleView.html?idxno=498169"
+   },
+   {
+    "b": "",
+    "d": "2026-12-15",
+    "t": "인도네시아 협동조합 장관이 2027년까지 KB뱅크(옛 부코핀) 과반 인수를 목표로 논의했다고 말했고, 국민은행은 부인했어요. 투입 3.1조 원, 누적 적자 1.8조 원(언론 추산)",
+    "s": "알파경제",
+    "u": "https://www.alphabiz.co.kr/news/articleView.html?idxno=203847"
+   },
+   {
+    "b": "",
+    "d": "2026-12-12",
+    "t": "미국이 은행 자본 규제를 약 350억 달러 줄이는 개정을 확정했는데도 은행주 하락을 못 막았어요",
+    "s": "The Private Banker",
+    "u": "https://leprivatebanker.com/2026/12/12/kbw-bank-index-falls-more-than-20-below-its-august-peak-as-fed-hikes-and-new-capital-rules-fail-to-stem-the-slide/"
+   }
+  ],
+  "applied": false
  }
 ]
