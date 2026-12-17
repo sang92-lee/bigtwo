@@ -63,9 +63,16 @@ for s in syms:
                         break
             if sp is None and tight(t+1) <= 0.12 and 0 <= piv(t+1)/cv[t]-1 <= 0.03: sp = '피벗 코앞'
     except Exception: pass
+    # 센 물길 사는 자리 (2026-12-18 해기 "1등 수익률 방식 클로드 계좌에 이식"): 정배열(추세 조건)인 종목이 오른 날 20일 고점을 넘고 거래량이 50일 평균의 1.3배 이상. 물 높이 4↑인지는 앱이 지도에서 봄.
+    #   해기 "지도가 생긴 이후부터 기준으로 만들자": 지도가 생긴 12/02~12/17(12거래일, 지도 종목 138개, 조합 1,280개)에서 가장 잘 나온 조합(+14.2%, 낙폭 -6.7%, S&P500 -3.7%). 손절·크기·절반 팔기는 앱(index.html clFlow)에서 정함.
+    #   그 구간에선 눌림목·10일 고점을 더해도 결과가 같았고(돈이 네 종목에 다 들어감) 더 사기는 나빴어서 돌파만, 더 사기 없이
+    fs = None
+    try:
+        if tt and cv[t] > cv[t-1] and vv[t] >= 1.3*vv[t-50:t].mean() and cv[t] > hv[t-20:t].max(): fs = '돌파'
+    except Exception: pass
     # 손절(스캔과 같은 식): 10일 저점 아래 1%, 단 산 값의 -8%보다 깊지 않고 -3%보다 얕지 않게 — Claude 계좌가 물길 종목(한국 포함)을 살 때 씀
     stp = round(min(max(float(x['Low'].tail(10).min())*0.99, px*0.92), px*0.97), 2) if sp else None
-    T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, h50=h50, acc=acc, dis=dis, st=st, **({'sp': sp, 'stop': stp} if sp else {}))
+    T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, h50=h50, acc=acc, dis=dis, st=st, **({'sp': sp, 'stop': stp} if sp else {}), **({'fs': fs, 'fd': str(x.index[-1].date())} if fs else {}))
     last[s] = str(x.index[-1].date())
 def agg(names):
     xs = [T[TK[c]['s']] for c in names if c in TK and TK[c]['s'] in T]
