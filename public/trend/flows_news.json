@@ -1,7 +1,7 @@
 {
- "t": "2026-12-17T12:27:28+09:00",
+ "t": "2026-12-17T14:27:26+09:00",
  "n": 400,
- "new": 24,
+ "new": 7,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -122,90 +122,6 @@
   "LSCC": "Lattice"
  },
  "items": [
-  {
-   "d": "2026-12-11 01:12",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Morgan Stanley’s Adam Jonas Says SpaceX May Need a $1 Trillion Lead Over Tesla to Revive Merger Talks. Here’s What It Means for a 60-Year-Old With $100,000 in S",
-   "u": "https://247wallst.com/investing/2026/12/10/morgan-stanleys-adam-jonas-says-spacex-may-need-a-1-trillion-lead-over-tesla-to-revive-merger-talks-heres-what-it-means-for-a-60-year-old-with-100000-in-spacex/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 01:30",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자는 모덱서스 솔루션을 145억 달러 현금으로 인수하는 방안을 제안했다. - Vietnam.vn",
-   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcFFRVUJwN2RhWHd4SjhEVUowSlBmMVNWYVU0TVcxaEYwcjltelRBWGRlaExfcmtZZ0dUQkJ0QXhiNDhCb3YtSFpmTXVWRTNHZEFMVE84ODFuUXhDODFkbHNjOGxWSm9ub2xCVFhINkx0X3phWHZoZjhsdXNGRl95T0RVN1FqQXhBT3FmdERrbnhZNVBEaW9jOXEyUmJ2WlZLRi1MLVZfWk82UWhBWlBnS2lyWQ?oc=5",
-   "src": "Vietnam.vn",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-11 01:35",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK Rapid, 겨울 이적시장서 대규모 매각 없다…Markus Katzer 단장 \"대량 방출 없다\" - 懂球帝",
-   "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1PTkdGZG5xQ2tNNU9lVTFiYU1ERVF3dTFjNUpuaG5XQ2JnU2NCOVNXbk9ST1lnODRjTjBMVzZpZFZpZEEzNjFQLWd5VUZNREE?oc=5",
-   "src": "懂球帝",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 01:36",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "The Veiled Warning for Elon Musk and SpaceX Buried in Nvidia’s New 10-Q",
-   "u": "https://www.tikr.com/blog/the-veiled-warning-for-elon-musk-and-spacex-buried-in-nvidias-new-10-q?ref=yahoofinance&tlnk=yf-261210-xvqqwcrj&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 01:58",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "SpaceX Tried to Buy Tesla. If They Try Again, It Should Be the Other Way Around.",
-   "u": "https://www.fool.com/investing/2026/12/10/spacex-tried-to-buy-tesla-if-they-try-again-it-should-be-the-other-way-around/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 02:11",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Top Midday Stories: Nscale Pauses Work on Anthropic Data Center; Broadcom's Q4 Earnings, Q1 Guidance Top Estimates",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-nscale-pauses-171139144.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-11 02:17",
    "s": "AVGO",
@@ -1935,7 +1851,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-13 15:26",
@@ -1964,7 +1880,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1156
+   "more": 1163
   },
   {
    "d": "2026-12-13 16:32",
@@ -2303,7 +2219,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 37
+   "more": 38
   },
   {
    "d": "2026-12-14 08:05",
@@ -2332,7 +2248,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 88
+   "more": 89
   },
   {
    "d": "2026-12-14 08:10",
@@ -2405,7 +2321,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-14 09:57",
@@ -2420,7 +2336,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-14 09:59",
@@ -2492,7 +2408,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 45
+   "more": 47
   },
   {
    "d": "2026-12-14 10:45",
@@ -2663,7 +2579,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-14 14:13",
@@ -2721,6 +2637,21 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-14 14:50",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "다보링크, LG유플러스와 GAPD-7500R WIFI 공유기 서울 용산구 공급 계약 - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFBnbUxuTzRpdE5rYW1mNUpkemVtM3RXckh0ajlKZ2RWN2lDSXRkV1ZEWkdCNk5qamRWZkJGR2E0Y1JzeHkwVFNQMnV4ckFna24zWGN4RVZvbmlZUHRqQmR6MTdkYlBTNlVsRm13RnVhN3ZRQQ?oc=5",
+   "src": "톱스타뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-14 14:58",
@@ -3015,7 +2946,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-14 23:45",
@@ -3243,7 +3174,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-15 06:51",
@@ -3328,7 +3259,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 105
+   "more": 109
   },
   {
    "d": "2026-12-15 08:20",
@@ -3343,7 +3274,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-15 08:26",
@@ -3358,7 +3289,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 228
+   "more": 234
   },
   {
    "d": "2026-12-15 09:01",
@@ -3499,7 +3430,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-15 09:54",
@@ -3528,7 +3459,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-15 10:18",
@@ -3572,7 +3503,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-15 10:21",
@@ -3615,7 +3546,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 188
+   "more": 196
   },
   {
    "d": "2026-12-15 12:57",
@@ -3756,7 +3687,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-15 15:21",
@@ -3841,7 +3772,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-15 15:57",
@@ -3856,7 +3787,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-15 15:57",
@@ -3871,7 +3802,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-15 16:02",
@@ -3886,7 +3817,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-15 16:06",
@@ -3901,7 +3832,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-15 16:28",
@@ -4239,7 +4170,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-16 02:25",
@@ -4493,7 +4424,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 529
+   "more": 572
   },
   {
    "d": "2026-12-16 08:28",
@@ -4508,7 +4439,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 137
+   "more": 152
   },
   {
    "d": "2026-12-16 08:29",
@@ -4594,7 +4525,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-16 08:39",
@@ -4735,7 +4666,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-16 10:00",
@@ -4919,7 +4850,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-16 14:18",
@@ -5046,7 +4977,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-16 16:18",
@@ -5130,7 +5061,8 @@
    "src": "파이낸스투데이",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-16 18:48",
@@ -5258,7 +5190,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-17 02:00",
@@ -5315,7 +5247,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-17 03:57",
@@ -5372,7 +5304,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 7
   },
   {
    "d": "2026-12-17 06:00",
@@ -5471,7 +5403,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-17 07:52",
@@ -5626,7 +5558,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-17 09:09",
@@ -5641,7 +5573,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 3
   },
   {
    "d": "2026-12-17 09:17",
@@ -5697,7 +5629,8 @@
    "src": "제민일보",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-17 10:19",
@@ -5756,18 +5689,19 @@
    "big": false
   },
   {
-   "d": "2026-12-17 10:50",
+   "d": "2026-12-17 10:41",
    "s": "005930.KS",
    "nm": "삼성전자",
    "f": "dc",
    "fk": "데이터센터",
    "b": "메모리",
-   "t": "미래컴퍼니, 삼성전자와 24억2000만원 규모 반도체 제조 장비 공급계약 - 디지털투데이",
-   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15LTgtUDNpZjB6V2FVWUtDWXJHN2lmSFg3c3BrR0tjeTdHcHpmLWdrWkMwUjU4a1djalhTYTlRV0g5cHY0a2k1d1pzWkFJUTg0Vk0tTlVIZG11RlNhN2YtanZxZ21Yd2RtN3dpMVdvd1NaLTFVU3RkZm5yRQ?oc=5",
-   "src": "디지털투데이",
+   "t": "미래컴퍼니, 삼성전자에 반도체 제조 장비 공급 계약 - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5KY0JOYUVUaUx3bk8wR2dPLUhtbVFDdGl3Z1Awc25kM1AwMmtPQmFOb09PZjNYLU5HUXVlMXhWMzB2NTd4OUhFNVR2UDBCaUJ0NzFXZ2ZWQjFzMEg0V2EyVC1nYW10TERLbmJjRDk5UDFDdw?oc=5",
+   "src": "톱스타뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-17 11:14",
@@ -5793,6 +5727,77 @@
    "t": "합병보다 어려운 ‘합병 이후’…통합 대한항공 앞에 놓인 시험대 - 헤럴드경제",
    "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5XUEtKMVBxU3FjU1luYWdDaldKSEdtdTBuYzZDSXpJYkJ0S180YW1jWnp1a1dzTzh4YWdkRWVOY2sxd2xoMjRROTB5Vkx5dGszU1dxbDl3?oc=5",
    "src": "헤럴드경제",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 12:55",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션 3조 규모 LNG운반선 10척 수주에 ‘취소 옵션’ 붙은 이유는 - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZ3RTdk0zUmhDSGVrMGdONTJoUWJGdHgwSUVUTWM1U25LYVdzYXo2N2NvYTdidlRmYXhGOUV5UUprOWNvVjl5Z1hWazFheUxkXzh0V1g0Zi1feWx5dVI4MGR6eHdhdFUxcEItdXFOaDV0WVlwUUdYVWJjdXlLVlhweUN1Y0jSAZgBQVVfeXFMUHNHck5pMHB0X3d3bjItbzM4cURsZHdHTUJ1dVJaUXAzWkszVWZJN0RhMUZWd3J1NnZHQUNjVEd0N2NDdHlEMFkwYXJaaW01cGlLR2ZDLWZvT1N1LURBSHF0MjRwM0taU2dnUHBZQllhamItTWZGdjhQVFE2UkdmalRDVU81YzVIWVVpY1NGOXE2SjdYNDJSa1Q?oc=5",
+   "src": "Chosunbiz",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-17 13:24",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "[단독] 현대모비스 램프 매각에 1조6000억 매수청구…철회 기준 7배 - 데일리안",
+   "u": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOT1NLWG5QRjdqVF9Zai1OR0tLTUQwSWU1U0NLWFVQLW5SVXc4OTFJeVM1aDdDS2RiUi12eXNmWncyOW1MaXRGQURRV01SMWRoSHkzSW8wOFcwc2hvS0N4Qi0xcW5MTV9feUc3WXlBSVF6WkgxaG9XVHg3QXV4RHV6OXBNUGRxMjZ0LWM1czFyT3o5NG51WXJLNzFhcFB4dXVPN2ZQU2EzOUdNdlZaQUZlcGNadkJKQmx5QmpTby1DZVRuWnl0NDJfck9LNDZEZ1BFTHFvd0hsa3VYN2ZuOVdub3oxcjdYZzRlMkpjWUFTa0M0dU90cER2cw?oc=5",
+   "src": "데일리안",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-17 13:49",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 방배13구역 재건축 1조2,088억 원 수주…실착공일부터 51개월 공사 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9OemwySFUtd05INkpLNnJJaGEwRE9ESnpoODFYd3BKR0RyN1BMMzFDUzZkejVEZDVDX2FXWjZzY29wRmROUC1ZMHo1ODdEX1oyZGlxVV9WVzkwSkpTbC1ueTE4YkxibHAta2RRRQ?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 2
+  },
+  {
+   "d": "2026-12-17 14:01",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산에너빌리티, 일감 1년 새 10조원 증가..수주잔고 27조원 육박 - 한국정경신문",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5xS0tBQUZGczhGaWhSUUxHcHl6eWxIZ2YwaExVSDhLUnNjdWk5cmUtaGhUV2hOcVhnWDQ0cnhBVko4dHJBb21wclpQOEt6TUx6aUE?oc=5",
+   "src": "한국정경신문",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-17 14:20",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대중공업, 미국 조선소 인수·지분투자 미확정 재공시 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5qMFExd3piampCM1RSQ3hfRFllZkJUR3FaQzNZaVdwR1BJTHdMNXlFYzZFRzdzT3BhTHN5Rkx4RVdYeFdjQmlpelBJazlEcjEtZXBLWnU5ek5RY1M4cEgwcEJ2S25XZWtVTndyUGFiRWVfUHM?oc=5",
+   "src": "데이터투자",
    "ma": true,
    "warn": false,
    "big": false
