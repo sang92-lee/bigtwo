@@ -1,7 +1,7 @@
 {
- "t": "2026-12-17T19:16:11+09:00",
+ "t": "2026-12-17T20:27:26+09:00",
  "n": 400,
- "new": 0,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -122,48 +122,6 @@
   "LSCC": "Lattice"
  },
  "items": [
-  {
-   "d": "2026-12-11 09:00",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산건설, 올해 17개 사업장 시공권 확보…수주·분양 성과 이어가 - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB5UUxXcUpueUszLVhWS1lFdVlsemE2ajgyVW5QSkNyWWo2dGhBc3pMQ2laNGlmQThkTk1pRUQ5NTZWWjhfeXlkajUtd1Y1V04xVnVxTV8tMk1RaHVv?oc=5",
-   "src": "뉴스핌",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 09:05",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "이상균·조민수 HD현대중공업 공동대표, 합병으로 넘어온 미포 잠수부 사망…검찰 압수수색 - CEO저널",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kWTFPV1hvdEkwXzBqRjhvcEp3cWcwMWxVUV9Kc0RIQkV6a1NNWkExbExNS0JHcEtuOElTSEhhYlJZbVdkLXI5bWVqV0FCem55VTJ1X2EyaUc1THZHV2Zyem5MQmRhakXSAWtBVV95cUxOVTcwRTcxSkRoZWt0Y0xfV3paQ00tQmwxRVdub2x3azVaWndFeUQ0b1FMQllFaGhqZWNvRktKZUk1ZzRsS1J1SUQ0ZlJEZldidW91cjFSTWRmYzdGdU9vUEFFcHUxTG41YmtTdw?oc=5",
-   "src": "CEO저널",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 09:27",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션 이틀 새 LNG 2건…조선 3사 수주 목표 눈앞 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JdFk1bG5EaFJFSDBMZ0ZiYU1rTEZmSjFjUFpkTTY1TXh5YURZT2JJTW5EeUhscmJuaXBTaDJTaUJsZi0xUTdRTlIteEJzWTBCN29NQlhfb0laaXAwNndfU1E1bm0wcWc?oc=5",
-   "src": "자본시장뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-11 09:40",
    "s": "034730.KS",
@@ -1965,7 +1923,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-14 09:57",
@@ -2052,7 +2010,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 52
   },
   {
    "d": "2026-12-14 10:45",
@@ -2223,7 +2181,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-14 14:13",
@@ -2590,7 +2548,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-14 23:45",
@@ -2818,7 +2776,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-15 06:51",
@@ -2903,7 +2861,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 121
+   "more": 125
   },
   {
    "d": "2026-12-15 08:20",
@@ -2918,7 +2876,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-15 08:26",
@@ -2933,7 +2891,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 259
+   "more": 266
   },
   {
    "d": "2026-12-15 09:01",
@@ -3074,7 +3032,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-15 09:54",
@@ -3103,7 +3061,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-15 10:18",
@@ -3147,7 +3105,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-15 10:21",
@@ -3190,7 +3148,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 211
+   "more": 213
   },
   {
    "d": "2026-12-15 12:57",
@@ -3331,7 +3289,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-15 15:21",
@@ -3416,7 +3374,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-15 15:57",
@@ -3461,7 +3419,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-15 16:06",
@@ -3476,7 +3434,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-15 16:28",
@@ -3814,7 +3772,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-16 02:25",
@@ -4068,7 +4026,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 698
+   "more": 740
   },
   {
    "d": "2026-12-16 08:28",
@@ -4083,7 +4041,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 195
+   "more": 209
   },
   {
    "d": "2026-12-16 08:29",
@@ -4169,7 +4127,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-16 08:39",
@@ -4310,7 +4268,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-16 10:00",
@@ -4494,7 +4452,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-16 14:18",
@@ -4621,7 +4579,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-16 16:18",
@@ -4706,7 +4664,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-16 18:48",
@@ -4834,7 +4792,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-17 02:00",
@@ -4892,7 +4850,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-17 03:57",
@@ -4949,7 +4907,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 30
   },
   {
    "d": "2026-12-17 06:00",
@@ -5048,7 +5006,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-17 07:52",
@@ -5133,7 +5091,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-17 08:45",
@@ -5204,7 +5162,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-17 09:09",
@@ -5219,7 +5177,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 20
   },
   {
    "d": "2026-12-17 09:17",
@@ -5276,7 +5234,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-17 10:19",
@@ -5333,7 +5291,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-17 10:38",
@@ -5348,7 +5306,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-17 11:01",
@@ -5419,7 +5377,21 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 14
+  },
+  {
+   "d": "2026-12-17 13:58",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설 수주 1.2088조원, 매출 대비 9.71% - 데일리인베스트",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE90aUVCaFZhTkd6VHRPVGsycmtqamFFMjI4TjdudkVtQjUzbFhTTWh3MzFkb1pyWjZvNDJxeFlpNmZLeDdlcDdqOWJ6WUQ3THFTX3ZwbS1MeEtuVU1fTm5rempwNDNUYVRtNGpn0gFvQVVfeXFMTk9KUndqT1phb0htMFl1TWw3Y3llNmpHTjNqTGRxUHVFbHFOYkJKMUVCanFFbFpLZGpyMkY1NVhteWJCYlE4TldOeEFJLXFHdGRzaDQtR0IwQk9MTFhaM2RkMkV2ZDlNX2dmZHVIdmtJ?oc=5",
+   "src": "데일리인베스트",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-17 14:01",
@@ -5476,7 +5448,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 7
   },
   {
    "d": "2026-12-17 14:25",
@@ -5491,7 +5463,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-17 14:31",
@@ -5534,7 +5506,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 19
   },
   {
    "d": "2026-12-17 14:43",
@@ -5549,7 +5521,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 18
   },
   {
    "d": "2026-12-17 14:44",
@@ -5564,7 +5536,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 15
   },
   {
    "d": "2026-12-17 14:59",
@@ -5607,7 +5579,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 41
   },
   {
    "d": "2026-12-17 15:04",
@@ -5681,6 +5653,20 @@
    "big": true
   },
   {
+   "d": "2026-12-17 15:52",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "삼성전자 전영현 미국 텍사스 파운드리 180조 투자 승부수 : TSMC와 수주·인력 경쟁 치열해진다 - 허프포스트코리아",
+   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE55ZnZ1SGtIb1dQak1QdVlRWnpZc2FPMld2M0NxeXI4OC11elVNLVNyU3pYaFZZd1FqSjRIbjhhN1B2dHl4U254UUdaZVBTTnh2S0lxMFU5NA?oc=5",
+   "src": "허프포스트코리아",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-17 15:53",
    "s": "000210.KS",
    "nm": "DL",
@@ -5735,7 +5721,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-17 17:20",
@@ -5806,7 +5792,21 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 9
+  },
+  {
+   "d": "2026-12-17 18:21",
+   "s": "BRK-B",
+   "nm": "버크셔 BRK-B",
+   "f": "fin",
+   "fk": "금융",
+   "b": "",
+   "t": "Zacks Industry Outlook Highlights Berkshire Hathaway, Chubb, Progressive, Travelers Companies and Allstate",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-industry-outlook-highlights-berkshire-092100508.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
   }
  ]
 }
