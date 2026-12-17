@@ -1,7 +1,7 @@
 {
- "t": "2026-12-17T16:27:22+09:00",
+ "t": "2026-12-17T18:27:27+09:00",
  "n": 400,
- "new": 18,
+ "new": 11,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -122,108 +122,6 @@
   "LSCC": "Lattice"
  },
  "items": [
-  {
-   "d": "2026-12-11 07:44",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "美 제조업 리쇼어링·설비투자 훈풍…두산로보틱스·레인보우로보틱스 ‘수주 시계’ 빨라지나 - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1TQTV5aUhXYXQ4eWNhd181Ykc2WGRwMzFqQzBrVnZyQ1hfdkU0Uk5UaS1aaHZ4cGtKZDUxM3A1Tm40SXB3bzNKNHFIVVJfSzhlc25uX0JWY2FGbld4VzdPMEd2Z0ZFdk1XLVp5WkxfdWE4dE3SAXdBVV95cUxOdkR6dUlNREloS0JtdjdBZUtuRUFrVVQta18wMk9WcW9TYmx1ZlFzTGZpOEV3M19FZ1FvRzNtdGRFZGZfUUQ5TVZHcWVMT0pBcUM3emtka3ViSEM4cGZmWmlGeV9fVEpDX3M2TnFCUndqdTMzaC13aw?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 07:45",
-   "s": "LAES",
-   "nm": "실SQ LAES",
-   "f": "sec",
-   "fk": "보안",
-   "b": "암호 바꾸기",
-   "t": "SEALSQ Expects FY2026 Revenue of At Least $28.5 Million Increasing by 56% as Compared to FY2025; Announced Initial FY2027 Guidance, with Revenue Expected to be ",
-   "u": "https://finance.yahoo.com/technology/articles/sealsq-expects-fy2026-revenue-least-224500765.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 08:02",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Stock Market Today, Dec. 10: Broadcom Jumps on Strong Fiscal Q4 Results and AI Revenue Guidance",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-broadcom-jumps-on-strong-fiscal-q4-results-and-ai-revenue-guidance/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 15
-  },
-  {
-   "d": "2026-12-11 08:03",
-   "s": "PLTR",
-   "nm": "팔란티어 PLTR",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "에이전트 일터",
-   "t": "Palantir CEO Alex Karp warns one AI model to rule them all would be 'disastrous' for the US",
-   "u": "https://finance.yahoo.com/technology/article/palantir-ceo-alex-karp-warns-one-ai-model-to-rule-them-all-would-be-disastrous-for-the-us-230349858.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 08:09",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산건설의 이유 있는 성장…수주부터 분양까지 이어지는 성과 - 스포츠동아",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9mN3ZqUVJ6bV9naWtITkY3VE9YbGoyRW82ZHFvdEctTDRLcXUxZ2o4UjlaWGtmSmlpTEplVTItOGNsUGc2WlpESjcxQmktUlhnN3dRU05VMHU5Z3VEMDlvMUVmU3hsNTVOWDBSSm5aUWE2eDQ?oc=5",
-   "src": "스포츠동아",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 29
-  },
-  {
-   "d": "2026-12-11 08:53",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG생활건강, 퓨리토서울 지분 인수 검토…구체적으로 결정된 사항 없어 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE40TnhLNEJIZnJHaUVRVzdxdnU4eVlnVkItY2tLRUpaMUoxYTZRN05vbkQ1UEY5SE1iRE53cXJWTGJVT2tCaTNYV25sSzNYYWxzQTFMME5ma2xfS2RjVjVqZ0sxREhoOW83bHhuaw?oc=5",
-   "src": "파이낸스투데이",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 28
-  },
-  {
-   "d": "2026-12-11 08:54",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG생활건강, 비건 화장품 퓨리토서울 인수 보도에 \"검토 중이나 미확정\" - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE43RVJtZFc5eWRBSFNhZUp1WGZ4enJ0YnUtQ3owOVc1UTNHSFJEdl9WaFR4RE9Lb0NyOENtVk1wTnFMaUhEVWtrZG9BUTJpWnhpVU1GQUJmN1ZCcjVRaVhneUUzc29jZU1LajJINjlqTnBOUQ?oc=5",
-   "src": "톱스타뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 8
-  },
   {
    "d": "2026-12-11 09:00",
    "s": "000150.KS",
@@ -1626,7 +1524,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1167
+   "more": 1168
   },
   {
    "d": "2026-12-13 16:32",
@@ -2067,7 +1965,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-14 09:57",
@@ -2154,7 +2052,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 50
   },
   {
    "d": "2026-12-14 10:45",
@@ -2325,7 +2223,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-14 14:13",
@@ -2692,7 +2590,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-14 23:45",
@@ -2920,7 +2818,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-15 06:51",
@@ -3005,7 +2903,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 113
+   "more": 117
   },
   {
    "d": "2026-12-15 08:20",
@@ -3020,7 +2918,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-15 08:26",
@@ -3035,7 +2933,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 241
+   "more": 250
   },
   {
    "d": "2026-12-15 09:01",
@@ -3176,7 +3074,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-15 09:54",
@@ -3205,7 +3103,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-15 10:18",
@@ -3249,7 +3147,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-15 10:21",
@@ -3292,7 +3190,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 204
+   "more": 209
   },
   {
    "d": "2026-12-15 12:57",
@@ -3433,7 +3331,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-15 15:21",
@@ -3518,7 +3416,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-15 15:57",
@@ -3563,7 +3461,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-15 16:06",
@@ -3578,7 +3476,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-15 16:28",
@@ -3916,7 +3814,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-16 02:25",
@@ -4170,7 +4068,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 615
+   "more": 656
   },
   {
    "d": "2026-12-16 08:28",
@@ -4185,7 +4083,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 167
+   "more": 181
   },
   {
    "d": "2026-12-16 08:29",
@@ -4271,7 +4169,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-16 08:39",
@@ -4412,7 +4310,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-16 10:00",
@@ -4596,7 +4494,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-16 14:18",
@@ -4723,7 +4621,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-16 16:18",
@@ -4808,7 +4706,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-16 18:48",
@@ -4936,7 +4834,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-17 02:00",
@@ -4979,7 +4877,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-17 02:13",
@@ -4994,7 +4892,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-17 03:57",
@@ -5051,7 +4949,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 18
   },
   {
    "d": "2026-12-17 06:00",
@@ -5150,7 +5048,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-17 07:52",
@@ -5235,7 +5133,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-17 08:45",
@@ -5306,7 +5204,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-17 09:09",
@@ -5321,7 +5219,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 12
   },
   {
    "d": "2026-12-17 09:17",
@@ -5378,7 +5276,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-17 10:19",
@@ -5434,22 +5332,37 @@
    "src": "디지털데일리",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
-   "d": "2026-12-17 10:41",
+   "d": "2026-12-17 10:38",
    "s": "005930.KS",
    "nm": "삼성전자",
    "f": "dc",
    "fk": "데이터센터",
    "b": "메모리",
-   "t": "미래컴퍼니, 삼성전자에 반도체 제조 장비 공급 계약 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5KY0JOYUVUaUx3bk8wR2dPLUhtbVFDdGl3Z1Awc25kM1AwMmtPQmFOb09PZjNYLU5HUXVlMXhWMzB2NTd4OUhFNVR2UDBCaUJ0NzFXZ2ZWQjFzMEg0V2EyVC1nYW10TERLbmJjRDk5UDFDdw?oc=5",
-   "src": "톱스타뉴스",
+   "t": "미래컴퍼니, 삼성전자와 24억원 규모 반도체 제조 장비 공급 계약 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5IYlN6SlFnakJic2YzOVZEYTVvX0RzUmh4Z1pVYkNTTUg1a3A3dkZoTnVBaVVpRHdmQlN1eGZ3bWwzMDUwbnNxbU9RU0pGaGlSNXFZUkRRbU5CYlpacEZhYmM3WHlZRWZVTHpXSG9PX0RnRms?oc=5",
+   "src": "데이터투자",
    "ma": false,
    "warn": false,
    "big": false,
    "more": 2
+  },
+  {
+   "d": "2026-12-17 11:01",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "노후 유조선 시세 169% 상승…한화오션 3조 2222억 원 LNG선 수주 - 글로벌이코노믹",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOUlEyUE9FSW9jT0xLQUpkQmM4Nl9pYk1rS0xFc2dLWkM5VkFOMkJ4eGd1QmJiNGlUTEc1bVdfNHJvSzdFVDNBSDJOWG1TQU9jX1g0blh1b180Umg2NVZ6VFItc2VoR0RzUkx6V2JxTEx6WUlYVm9KUS1QUGhyMExKMg?oc=5",
+   "src": "글로벌이코노믹",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-17 11:14",
@@ -5480,20 +5393,6 @@
    "big": false
   },
   {
-   "d": "2026-12-17 12:55",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션 3조 규모 LNG운반선 10척 수주에 ‘취소 옵션’ 붙은 이유는 - Chosunbiz",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZ3RTdk0zUmhDSGVrMGdONTJoUWJGdHgwSUVUTWM1U25LYVdzYXo2N2NvYTdidlRmYXhGOUV5UUprOWNvVjl5Z1hWazFheUxkXzh0V1g0Zi1feWx5dVI4MGR6eHdhdFUxcEItdXFOaDV0WVlwUUdYVWJjdXlLVlhweUN1Y0jSAZgBQVVfeXFMUHNHck5pMHB0X3d3bjItbzM4cURsZHdHTUJ1dVJaUXAzWkszVWZJN0RhMUZWd3J1NnZHQUNjVEd0N2NDdHlEMFkwYXJaaW01cGlLR2ZDLWZvT1N1LURBSHF0MjRwM0taU2dnUHBZQllhamItTWZGdjhQVFE2UkdmalRDVU81YzVIWVVpY1NGOXE2SjdYNDJSa1Q?oc=5",
-   "src": "Chosunbiz",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-17 13:24",
    "s": "012330.KS",
    "nm": "현대모비스",
@@ -5520,7 +5419,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 8
   },
   {
    "d": "2026-12-17 14:01",
@@ -5576,7 +5475,8 @@
    "src": "데이터투자",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 2
   },
   {
    "d": "2026-12-17 14:25",
@@ -5591,7 +5491,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-17 14:31",
@@ -5622,6 +5522,36 @@
    "big": false
   },
   {
+   "d": "2026-12-17 14:43",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "삼성전자·레인보우로보틱스 인수 미공개 정보로…24억 챙긴 12명 기소 - 이데일리",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcXNHSi0tUk9zV0UxaVU1M3NFU3A3VXJRMXQ0cmNPSkM4ODVrTTlXV3Qwei15NmpCdmJ4Rk9fb29iSl9NdjZIaUs5MWVyY0sxaFUtWFZlVXRhM2J0UXRCcWZMYmxTLWx0T1lOTkpkaWhfRGtzNl8yNU1UTU9tTWpnUQ?oc=5",
+   "src": "이데일리",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 6
+  },
+  {
+   "d": "2026-12-17 14:43",
+   "s": "277810.KQ",
+   "nm": "레인보우로보틱스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "삼성전자·레인보우로보틱스 인수 미공개 정보로…24억 챙긴 12명 기소 - 이데일리",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcXNHSi0tUk9zV0UxaVU1M3NFU3A3VXJRMXQ0cmNPSkM4ODVrTTlXV3Qwei15NmpCdmJ4Rk9fb29iSl9NdjZIaUs5MWVyY0sxaFUtWFZlVXRhM2J0UXRCcWZMYmxTLWx0T1lOTkpkaWhfRGtzNl8yNU1UTU9tTWpnUQ?oc=5",
+   "src": "이데일리",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 6
+  },
+  {
    "d": "2026-12-17 14:44",
    "s": "007660.KS",
    "nm": "이수페타시스",
@@ -5633,8 +5563,8 @@
    "src": "이데일리",
    "ma": true,
    "warn": false,
-   "big": false,
-   "more": 3
+   "big": true,
+   "more": 7
   },
   {
    "d": "2026-12-17 14:59",
@@ -5676,7 +5606,8 @@
    "src": "메디컬투데이",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 12
   },
   {
    "d": "2026-12-17 15:04",
@@ -5708,33 +5639,18 @@
    "more": 1
   },
   {
-   "d": "2026-12-17 15:23",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "인수 관련 기밀 빼돌려··· 삼성전자·레인보우로보틱스 내부자들 재판 行 - 조선일보",
-   "u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQmRzZEdHMllqcEZEQkNMZVNrRFp2SlJGZnA4OG5ZRlFKZjdiRmt1SFYtdHVJdkdEWHo0NUpYWnJYSkFHcGpCSzJBNXZjLVZGNWZhVDRrYlY3d3VQR3VpREJTWmh5V0VxY0gtU01BWWhDSUZwSlNXR1BiLVJjalBUZHNIUmV1UzZJSWdFSmRNZ2w?oc=5",
-   "src": "조선일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 15:31",
+   "d": "2026-12-17 15:44",
    "s": "277810.KQ",
    "nm": "레인보우로보틱스",
    "f": "robot",
    "fk": "로봇",
    "b": "완성 로봇",
-   "t": "레인보우로보틱스 인수 정보로 24억…삼성전자 임원 수행비서 등 12명 기소 - 파이낸셜뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBVUUxUMnozeEg4UURBbGt2Rkc1RV83SDlVUWstaXhQVnQzZUtEdjRYN1RTVWlneURTWGE5OXNib3FjOFVaQ0VFWF9vSGRsS3p2Rl9XQnZzNVpqdw?oc=5",
-   "src": "파이낸셜뉴스",
+   "t": "주가 23배 뛴 레인보우로보틱스…삼성 인수정보 미리 알고 부당이득 임직원 재판행 - 중앙이코노미뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1uNG9abUpvYkUyR1l2bHNnOGNYYUtzWHhfcEMtdmhkMGp1dTgtM3hrcWZmS2lvNm13eER2QzZlSm1vZWVQY2lLWnN6VnZvN3dyRl9EMm5CNE1tUF9PUEZ3Zi0tTlJTZVE0cEJDSVJLUDhUdw?oc=5",
+   "src": "중앙이코노미뉴스",
    "ma": true,
    "warn": false,
-   "big": false,
-   "more": 2
+   "big": false
   },
   {
    "d": "2026-12-17 15:45",
@@ -5805,6 +5721,92 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-17 16:49",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK이노베이션, 인천석유화학 지분 절반 9185억원에 비톨에 매각…공동경영 - 뉴시스",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XdWpJZ0Rld29JZUY4Qi15M2lUa1JwbjZicktpZDNzTi1hbVdPMEtlVlVCRGpWWmV3aVYtRWxNUGk4SW00SnhWOGZsUW8tb2hLWHZVZDFEZlNkNVlSS0plZdIBeEFVX3lxTE9udGxwWlh3cmFPSHVMME5Bdi1LWFBEV0l5X2EyMW9qZjU0b3VkclVLQk1sc3BXUU5TbXdYcWpNQWZQc1BNU1JjMC03cWxBSFJyWXpMVlhGbm5qTTFWbHY1N3ZweGdHZTAzYzc2YUdQWWdCd2NUc3lNTQ?oc=5",
+   "src": "뉴시스",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "more": 2
+  },
+  {
+   "d": "2026-12-17 17:20",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK이노베이션, 인천석화 지분 50% 매각…세계 최대 기업과 공동경영 [공시pick] - 조세일보",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE4xaG5nV0VFSEloLVpYUFZMdWx0RkV6RTlYZzVhY1hRVkJWWWEtX0tubXVXaG9PU2dFN1kyRmZlcmVSS091Q043elM4WDBGT1Z5UWcxS0ExaG84TUdrRWpqeUxjVlk3Nng1WnE2VWMwRkYzcnBk?oc=5",
+   "src": "조세일보",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 17:25",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "제너셈, SK하이닉스와 80억원 규모 공급 계약 - 이데일리",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNei1ROWxDdHkxUEVnRTFkcHNidS1TQWEyNUNOSkh3Tk9Ga3QtZ2s0V05zbDZhbTJwZjBTS3IwSTJzVkhlcmF5T2N0N3FXVVZ3dzZucjNVV1Z2MmRxcm1taUFzLTJMVC1aVC1RVGprbjdqUjBPUzVPWkFRRnhic3NuUQ?oc=5",
+   "src": "이데일리",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 17:25",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG엔솔, 배터리 수주 분석 2주→1시간…다음은 '실험실 자동화' - 머니투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9qN25ZRjktTmctR1dLRTFETHFyMkdyOGhZMV9xT18weFBpZHZZS1JxYkNOekY4cnM2RU9hTlZHVHZiajJTZUZEeWFqcHFCdnNfenJteE55X01BZk1leC1ZYWVWTlNwMzV0NFNGS9IBckFVX3lxTFA0X1lLTGZGVUFQanZSWkZlb09VcHc2bGdkV1FmSlhqVjV1YkhZN2dydU9Fel85RE9SdWtLWjM2WUN1SFFKcmwzODlDdlFXMk56VkhlbzlpRWxxUEswaGZLWWpscGVUdmVCTnlaelZnUl9WQQ?oc=5",
+   "src": "머니투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 17:25",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "제너셈, SK하이닉스와 80억원 규모 공급 계약 - 이데일리",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNei1ROWxDdHkxUEVnRTFkcHNidS1TQWEyNUNOSkh3Tk9Ga3QtZ2s0V05zbDZhbTJwZjBTS3IwSTJzVkhlcmF5T2N0N3FXVVZ3dzZucjNVV1Z2MmRxcm1taUFzLTJMVC1aVC1RVGprbjdqUjBPUzVPWkFRRnhic3NuUQ?oc=5",
+   "src": "이데일리",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 17:36",
+   "s": "010120.KS",
+   "nm": "LS ELECTRIC",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "LS일렉트릭, 100분기 연속 흑자·수주잔고 7조원 돌파…장기 성장 본격화 - 공감신문",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBvMF8tai1famFfTDl1NUFQZ1BlV0JXaGZWdW9QWEoycGs5c3ZHeU5oekFFTER6V1dONko5T0hHczJRZEtzaWRXVkpxM3Q5U3ZsaHYwckxLVkJtTlRXVzhIalN6TXJwWW5K?oc=5",
+   "src": "공감신문",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 3
   }
  ]
 }
