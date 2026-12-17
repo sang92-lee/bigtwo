@@ -182,7 +182,7 @@ def moved(f):
     return None
 def pw_week_ago(fid):
     old = [e for e in LV if days(e.get('d', '')) >= 6 and fid in (e.get('lv') or {})]
-    return old[0]['lv'][fid][0] if old else None   # 기록은 새것이 앞
+    return max(old, key=lambda e: e.get('t', ''))['lv'][fid][0] if old else None   # 엿새 넘은 것 중 가장 최근 것 (기록은 옛것이 앞 · 전에는 맨 처음 값을 집었음)
 def mismatch(f):
     pw, tr, st = int(f.get('pw') or 0), f.get('tr'), f.get('st')
     p0 = pw_week_ago(f['id'])
