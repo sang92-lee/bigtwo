@@ -1,7 +1,7 @@
 {
- "t": "2026-12-17T20:27:26+09:00",
+ "t": "2026-12-17T22:27:25+09:00",
  "n": 400,
- "new": 3,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -122,35 +122,6 @@
   "LSCC": "Lattice"
  },
  "items": [
-  {
-   "d": "2026-12-11 09:40",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노베이션, 비톨에 한국 정유 자회사 지분 매각 검토 - TradingView",
-   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0zOVhTeGxWWW9IMDMzRG9abmR0UE5ka1BELWVsYjgwR3NzUTVUcnNHWkVRZlNuaEtGbmplM25Tdl82Q0dkamd3M1pUOVF3cGhTaGxaanh4dVpyTjBPMVkzbXJFLXFzSW9fWm1wZ2dMOF9GbnNfYmFJ?oc=5",
-   "src": "TradingView",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 09:49",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG생활건강, '퓨리토서울' 4천억대 인수 추진…K뷰티 재편 가속 - 청년일보",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBGN3BmNkVTQW5tS3V2QjJfcVhDaUdVSnRhMk55amhaOXc1eXFwMy1WU2UyNDdMWVBlV1BUeGhtU0N0UXlCTldSMjhGcjZJYmoteV9FVU9vcXpILVptN3BTbXhfOW1sZ2c?oc=5",
-   "src": "청년일보",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 20
-  },
   {
    "d": "2026-12-11 09:54",
    "s": "278470.KS",
@@ -1923,7 +1894,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 35
+   "more": 36
   },
   {
    "d": "2026-12-14 09:57",
@@ -2010,7 +1981,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 52
+   "more": 53
   },
   {
    "d": "2026-12-14 10:45",
@@ -2181,7 +2152,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-14 14:13",
@@ -2548,7 +2519,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-14 23:45",
@@ -2776,7 +2747,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-15 06:51",
@@ -2861,7 +2832,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 125
+   "more": 129
   },
   {
    "d": "2026-12-15 08:20",
@@ -2876,7 +2847,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-15 08:26",
@@ -2891,7 +2862,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 266
+   "more": 275
   },
   {
    "d": "2026-12-15 09:01",
@@ -3032,7 +3003,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-15 09:54",
@@ -3061,7 +3032,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-15 10:18",
@@ -3105,7 +3076,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-15 10:21",
@@ -3148,7 +3119,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 213
+   "more": 215
   },
   {
    "d": "2026-12-15 12:57",
@@ -3289,7 +3260,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-15 15:21",
@@ -3374,7 +3345,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-15 15:57",
@@ -3419,7 +3390,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-15 16:06",
@@ -3434,7 +3405,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-15 16:28",
@@ -3772,7 +3743,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-16 02:25",
@@ -4026,7 +3997,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 740
+   "more": 783
   },
   {
    "d": "2026-12-16 08:28",
@@ -4041,7 +4012,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 209
+   "more": 223
   },
   {
    "d": "2026-12-16 08:29",
@@ -4127,7 +4098,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-16 08:39",
@@ -4268,7 +4239,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-16 10:00",
@@ -4452,7 +4423,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-16 14:18",
@@ -4579,7 +4550,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-16 16:18",
@@ -4664,7 +4635,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-16 18:48",
@@ -4792,7 +4763,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-17 02:00",
@@ -4907,7 +4878,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 37
   },
   {
    "d": "2026-12-17 06:00",
@@ -5006,7 +4977,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-17 07:52",
@@ -5091,7 +5062,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-17 08:45",
@@ -5162,7 +5133,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-17 09:09",
@@ -5177,7 +5148,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 25
   },
   {
    "d": "2026-12-17 09:17",
@@ -5234,7 +5205,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-17 10:19",
@@ -5291,7 +5262,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-17 10:38",
@@ -5306,7 +5277,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-17 11:01",
@@ -5377,7 +5348,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 17
   },
   {
    "d": "2026-12-17 13:58",
@@ -5448,7 +5419,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 10
   },
   {
    "d": "2026-12-17 14:25",
@@ -5463,7 +5434,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-17 14:31",
@@ -5506,7 +5477,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 26
   },
   {
    "d": "2026-12-17 14:43",
@@ -5521,7 +5492,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 25
   },
   {
    "d": "2026-12-17 14:44",
@@ -5536,7 +5507,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 18
   },
   {
    "d": "2026-12-17 14:59",
@@ -5579,7 +5550,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 58
   },
   {
    "d": "2026-12-17 15:04",
@@ -5721,7 +5692,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-17 17:20",
@@ -5792,7 +5763,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 12
   },
   {
    "d": "2026-12-17 18:21",
@@ -5805,6 +5776,34 @@
    "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-industry-outlook-highlights-berkshire-092100508.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 20:45",
+   "s": "ORCL",
+   "nm": "오라클 ORCL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "신생클라우드",
+   "t": "Oracle to Refund $13.3 Billion After AI Contract Cancellations",
+   "u": "https://finance.yahoo.com/technology/ai/articles/oracle-refund-13-3-billion-114549627.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-17 22:00",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG생활건강, 퓨리토서울 인수 추진 - 어패럴뉴스",
+   "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTE93TWhjZnNXRWlFSEs0eklNamRYNFg1eGc1clpDYWN3eDR4QzBzZ2xJelZiQUZEUTlwSjh5dFZjVG9wWmtYcHdmN3RjME1WdjlNQS1lcTNyUjNVUzlma04zWGpFZEpjOE9kdEczaUxUUWxocHpvcEE?oc=5",
+   "src": "어패럴뉴스",
+   "ma": true,
    "warn": false,
    "big": false
   }
