@@ -1,252 +1,6 @@
 [
  {
   "d": "2026-12-11",
-  "id": "sec",
-  "k": "보안",
-  "new": false,
-  "q": "12월 보안주 강세는 AI 공격으로 늘어난 실제 보안 지출 때문인가, 암호 경고에 따른 반짝 공포 매수인가?",
-  "reason": "공부 뒤 큰 소식 2건: Cloudflare CEO doubles down on Bitcoin warning without proof / ‘Never Seen A Threat Environment Like This Before’: Palo Alt",
-  "flowing": "yes",
-  "flow_note": "14개 모두 200일선 위, 한 달 가운데 +28.3%·석 달 +29.9%로 지도 전체(-0.1%·-4.8%)와 소프트웨어 ETF(석 달 -3.7%)보다 훨씬 세요. 다만 50일선 위가 14→11개로 줄었어요.",
-  "num": {
-   "n": 14,
-   "r1m": 28.3,
-   "r3m": 29.9,
-   "a50": 11,
-   "a200": 14,
-   "a50h": [
-    5,
-    14,
-    11
-   ],
-   "acc": 90,
-   "dis": 52,
-   "pw": 4,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "AI가 공격을 도와 지킬 곳이 늘고 보안 지출이 빨라짐",
-    "for": [
-     "크라우드스트라이크 새 반복 매출 4.19억 달러 +58%, 반복 매출 +27%로 5분기 연속 가속 (회사 발표 요약, 2026-11-23)",
-     "팔로알토 CEO 아로라 '이런 위협 환경은 처음', AI 공격에 대응 인력이 모자람 (바클레이스 행사, 2026-12-10)",
-     "팔로알토 업종 그룹 2위/130, 기술 ETF 석 달 -17.7% 속에서도 보안 14개 석 달 +29.9% (아래 숫자)"
-    ],
-    "against": [
-     "옥타 매출은 +12%뿐이고 4분기 이익 전망이 예상보다 낮아 시간외 -8.6% (2026-12-01)",
-     "올해 초에는 AI가 보안 회사 사업을 흔든다는 걱정으로 크게 빠졌어요 (Stocktwits, 2026-12-10)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "새 암호 교체가 2027년부터 여러 해 지출이 됨",
-    "for": [
-     "국가안보국이 새 암호로 '즉시 서둘러' 바꾸라고 권고, 빅테크 8곳이 바로 지지 성명 (CNBC, 2026-12-02~03)",
-     "미즈호가 2027년부터 여러 해 투자 주기를 들어 보안주 10곳 목표가를 올림 (CME Elite 요약, 2026-12 초)"
-    ],
-    "against": [
-     "미즈호도 장비 교체 없이 소프트웨어 업데이트로 끝날 수 있다고 적음",
-     "클라우드플레어 CEO의 비트코인 경고는 근거 없이 했다는 비판 (Decrypt·TheStreet, 2026-12-08~11)",
-     "매출 숫자로는 아직 안 보여요"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "한국은 해킹 사고와 2027년 정보보호 공시 확대가 겹침",
-    "for": [
-     "2027-01-01부터 코스피·코스닥 상장사 전체로 정보보호 공시 의무 확대 (데일리시큐)",
-     "11-25 코스피가 6% 넘게 빠진 날 안랩만 상한가 (서울경제, 2026-11 말)"
-    ],
-    "against": [
-     "안랩 석 달 +278%·지니언스 +333%인데 안랩 3분기 영업이익은 109억 원",
-     "지니언스는 공시 없이 급등했다는 보도가 반복, 안랩은 투자경고 종목으로 지정"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "found",
-  "sum": "돈은 여전히 와요. 바탕은 AI 공격으로 지킬 곳이 늘어 크라우드스트라이크 새 반복 매출이 +58% 빨라진 것이고, 팔로알토 CEO도 12-10에 같은 말을 했어요. 12-02 암호 경고는 주가에 불을 붙였지만 매출은 2027년부터 볼 일이에요. 50일선 위 종목이 줄어 열기는 조금 식었어요.",
-  "why": "AI가 공격을 돕고 에이전트가 늘어 지킬 곳이 커졌어요. 크라우드스트라이크 새 반복 매출이 4.19억 달러로 +58%, 반복 매출 증가는 5분기 연속 빨라졌어요. 12-10 팔로알토 CEO도 '이런 위협은 처음'이라 했어요. 12-02 국가안보국 암호 경고는 주가에 불을 붙였고, 매출로는 2027년부터 볼 일이에요.",
-  "wrong": "3월 초 크라우드스트라이크 새 반복 매출이 +45% 목표에 못 미치거나, 50일선 위 종목이 11개에서 7개 아래로 줄거나, 암호 교체가 업데이트로 끝나 장비 주문이 늘지 않으면 틀린 거예요.",
-  "next": "2027-01-01 한국 공시 확대 시행, 01-26 컴볼트 구독 반복 매출 12.05~12.15억, 2월 말 옥타 매출 8.37~8.41억, 3월 초 크라우드 반복 매출 67.12~67.16억 달러",
-  "chain": [
-   {
-    "n": "위협 탐지",
-    "sub": "AI 공격 방",
-    "note": "AI로 공격이 싸지고 많아지면 탐지·대응 인력이 먼저 모자라요. 여러 기능을 한 곳에서 파는 큰 플랫폼이 반복 매출을 가져가요.",
-    "cos": [
-     "크라우드스트라이크 CRWD",
-     "팔로알토 PANW",
-     "안랩",
-     "지니언스"
-    ],
-    "why": [
-     {
-      "nm": "크라우드스트라이크 CRWD",
-      "why": "새 반복 매출 4.19억 달러 +58%, 반복 매출 62.6억 +27%, 플렉스 27.9억 +100%. 지금은 50일선 아래"
-     },
-     {
-      "nm": "팔로알토 PANW",
-      "why": "CEO '이런 위협 환경은 처음'(12-10). 업종 2위, RS 97, 한 달 +34.6%"
-     },
-     {
-      "nm": "안랩",
-      "why": "3분기 매출 795억·영업이익 109억 원으로 늘었어요. 석 달 +278.5%라 이미 크게 오름, 투자경고 종목"
-     },
-     {
-      "nm": "지니언스",
-      "why": "석 달 +333.2%라 이미 크게 오름. 공시 없이 급등했다는 보도가 반복돼요"
-     }
-    ]
-   },
-   {
-    "n": "암호 바꾸기",
-    "sub": "새 암호 교체",
-    "note": "국가안보국 권고로 새 암호 교체 시계가 당겨졌어요. 인터넷 길목을 쥔 곳과 방화벽 회사가 먼저 팔 수 있어요. 매출은 아직 안 보여요.",
-    "cos": [
-     "클라우드플레어 NET",
-     "팔로알토 PANW",
-     "포티넷 FTNT"
-    ],
-    "why": [
-     {
-      "nm": "클라우드플레어 NET",
-      "why": "매출 +34~39%. 사람 트래픽 73%가 이미 새 암호이고, 완전 전환을 2027년으로 당김. 미즈호 목표가 375→415달러"
-     },
-     {
-      "nm": "팔로알토 PANW",
-      "why": "미즈호 목표가 440→510달러, 큰 수혜 후보로 꼽힘"
-     },
-     {
-      "nm": "포티넷 FTNT",
-      "why": "미즈호 수혜 후보에 들었지만 '시장보다 약함' 의견은 유지(목표가 140달러)"
-     }
-    ]
-   },
-   {
-    "n": "신원·권한",
-    "sub": "에이전트 신원",
-    "note": "AI 에이전트가 늘면 누가 무엇에 접근하는지 관리할 일이 커져요. 다만 지금 숫자는 약해요.",
-    "cos": [
-     "옥타 OKTA",
-     "라온시큐어"
-    ],
-    "why": [
-     {
-      "nm": "옥타 OKTA",
-      "why": "3분기 매출 8.34억 달러 +12%, 1년 전망은 올렸지만 4분기 이익 전망이 낮아요. 50일선 아래"
-     },
-     {
-      "nm": "라온시큐어",
-      "why": "석 달 +174.0%라 이미 크게 오름. 실적은 확인 못 함"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "크라우드스트라이크 새 반복 매출 +58%: 맞음(4.192억 달러, 2026-11-23 발표)",
-   "팔로알토 차세대 보안 반복 매출 +66%(인수분 포함): 이번 검색으로는 확인 못 함",
-   "12-02 국가안보국 권고, 12-03 빅테크 8곳 성명: 맞음. 성명은 권고 몇 시간 뒤에 나왔고, 메타 포함 여부는 보도마다 달라요",
-   "한국 2027-01-01 공시 확대: 맞음(스팩 뺀 코스피·코스닥 상장사 전체, 소기업은 2029년부터)",
-   "10월 금융권 해킹: 기사 제목만 봤어요('은행서 증권·가상자산까지 번진 해킹', 10-29). 자세한 내용은 확인 못 함"
-  ],
-  "src": [
-   {
-    "t": "'Do not ignore this': Tech giants urge post-quantum encryption after NSA cybersecurity war",
-    "u": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "'Never Seen A Threat Environment Like This Before': Palo Alto CEO Warns",
-    "u": "https://stocktwits.com/news-articles/markets/equity/never-seen-a-threat-environment-like-this-before-palo-alto-ceo-warns-as-cybersecurity-stocks-rally-on-rising-attacks-ai-fears/cN582IzR9U6",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "CrowdStrike Raises FY27 Net-New ARR Growth Outlook to 45%",
-    "u": "https://www.panabee.com/news/crowdstrike-earnings-q3-2027",
-    "d": "2026-11-23"
-   },
-   {
-    "t": "Mizuho Raises Price Targets on 10 Cybersecurity Stocks",
-    "u": "https://www.cmelitegroup.com/trends-and-insights/mizuho-raises-price-targets-on-10-cybersecurity-stocks-after-post-quantum-encryption-warning/",
-    "d": "2026-12-07"
-   },
-   {
-    "t": "Crypto World Turns on Cloudflare's 'Serial Vagueposter' Over Another Bitcoin Warning",
-    "u": "https://decrypt.co/384853/cloudflare-ceo-bitcoin-quantum-warning-backlash",
-    "d": "2026-12-08"
-   },
-   {
-    "t": "Cloudflare CEO warns Bitcoin encryption could be broken without quantum computers",
-    "u": "https://cryptobriefing.com/cloudflare-ceo-bitcoin-encryption-ai-warning/",
-    "d": "2026-12-08"
-   },
-   {
-    "t": "Michael Burry Follows Through On His Plan To Short PANW, CRWD",
-    "u": "https://stocktwits.com/news-articles/markets/equity/michael-burry-follows-through-on-his-plan-to-short-panw-crwd-amid-cybersecurity-rally-while-going-long-on-retail-plays/cN5KTJ6R9HU",
-    "d": "2026-12-08"
-   },
-   {
-    "t": "Okta Q3 Revenue $834M, AI Customers Double; Guide Drops Stock 8%",
-    "u": "https://aiweekly.co/alerts/okta-q3-revenue-834m-ai-customers-double-guide-drops-stock-8",
-    "d": "2026-12-01"
-   },
-   {
-    "t": "내년부터 코스피·코스닥 상장사 정보보호 공시 의무 확대",
-    "u": "https://www.dailysecu.com/news/articleView.html?idxno=209985",
-    "d": "2026-11-20"
-   },
-   {
-    "t": "안철수株 '뜨거운 12월'…안랩 50% 뜀박질",
-    "u": "https://m.sedaily.com/article/13275328",
-    "d": "2026-12-01"
-   }
-  ],
-  "px": {
-   "CRWD": 234.57,
-   "PANW": 439.12,
-   "ZS": 262.33,
-   "053800.KQ": 215000.0,
-   "CVLT": 168.75,
-   "OKTA": 196.28,
-   "042510.KQ": 24500.0,
-   "263860.KQ": 68100.0,
-   "NET": 330.87,
-   "LAES": 3.39,
-   "RBRK": 105.17,
-   "FTNT": 171.39,
-   "CHKP": 171.15,
-   "FFIV": 387.27
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-12-07",
-    "t": "미즈호가 보안주 10곳 목표가를 올렸어요(클라우드플레어 415·크라우드 300·팔로알토 510달러). 2027년부터 여러 해 교체 주기를 보지만 업데이트로 끝날 수도 있다고 했어요. 날짜는 12-04로 쓴 곳도 있어요",
-    "s": "CME Elite Group",
-    "u": "https://www.cmelitegroup.com/trends-and-insights/mizuho-raises-price-targets-on-10-cybersecurity-stocks-after-post-quantum-encryption-warning/"
-   },
-   {
-    "b": "암호 바꾸기",
-    "d": "2026-12-08",
-    "t": "클라우드플레어는 사람 트래픽 73%가 이미 새 암호이고, 완전 전환 목표를 2029년에서 2027년으로 당겼어요(보도 날짜 기준)",
-    "s": "Crypto Briefing",
-    "u": "https://cryptobriefing.com/cloudflare-ceo-bitcoin-encryption-ai-warning/"
-   },
-   {
-    "b": "위협 탐지",
-    "d": "2026-11-23",
-    "t": "크라우드스트라이크 반복 매출 62.6억 달러 +27%로 5분기 연속 빨라졌어요. 4분기 목표는 67.12~67.16억 달러예요",
-    "s": "Panabee",
-    "u": "https://www.panabee.com/news/crowdstrike-earnings-q3-2027"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-11",
   "id": "trans",
   "k": "운송",
   "new": false,
@@ -12365,5 +12119,203 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-17",
+  "id": "space",
+  "k": "우주",
+  "new": false,
+  "q": "우주 데이터센터 이야기는 사실인데, 왜 관련 주식으로 돈이 안 오고 오히려 빠지나?",
+  "reason": "공부 뒤 큰 소식 1건: Stock Market Today, Dec. 16: Rocket Lab Falls After FCC Clea",
+  "flowing": "no",
+  "flow_note": "두 종목 모두 50일선 아래, 석 달 -31.5%(지도 전체 -5.1%), 큰 거래량 상승일 3/하락일 7이에요. 업종 59점·항공우주 42점이고, 추천 121종목에 우주 회사가 없어요. 반도체 ETF는 석 달 -22.9%예요.",
+  "num": {
+   "n": 2,
+   "r1m": -0.6,
+   "r3m": -31.5,
+   "a50": 0,
+   "a200": 0,
+   "a50h": [
+    0,
+    1,
+    0
+   ],
+   "acc": 3,
+   "dis": 7,
+   "pw": 1,
+   "tr": "down"
+  },
+  "hyp": [
+   {
+    "t": "로켓랩은 이리듐 인수 자금(새 주식 발행) 걱정에 눌려 있다",
+    "for": [
+     "허가가 난 다음 날 로켓랩이 -5.66%, 53.79달러로 마감했고, 자금·희석 걱정이 이유로 보도됐어요 (Motley Fool, 2026-12-16)",
+     "인수 대금 54달러 중 27달러는 현금이고 나머지는 로켓랩 주식이에요. 주가가 정한 가격 범위 아래 끝(67.5달러)보다 낮아요 (Motley Fool, 2026-12-16)"
+    ],
+    "against": [
+     "9월에 19.4억 달러 주식 매각과 대출로 자금을 다 채웠다는 보도도 있어요. 추가 발행이 필요한지는 보도마다 달라요 (Stocktwits, 2026-09)",
+     "수주잔고는 35억 7천만 달러로 한 분기에 +52% 늘었어요(지도 기록). 장사 자체는 나빠지지 않았어요"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "AI 하드웨어가 팔리는 데다 스페이스X 주식 물량까지 풀려 이야기를 누른다",
+    "for": [
+     "반도체 ETF는 석 달 -22.9%, 기술 ETF는 -16.7%로 둘 다 50일선 아래예요(주어진 숫자). 우주 데이터센터는 AI 연산 이야기의 한 갈래예요",
+     "12-07 테슬라 합병 협상이 끝난 날 스페이스X가 약 3% 빠졌어요. 매도 제한이 풀린 주식은 7억 9,760만 주예요 (Stocktwits 2026-12 / 지도 기록 TIKR)"
+    ],
+    "against": [
+     "12-11까지 한 주 동안 스페이스X가 로켓랩보다 덜 빠졌다는 보도가 있어요(제목만 확인)",
+     "구글 선캐처와 엔비디아 장비 계획은 그대로예요. 이야기는 꺾이지 않았어요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "우주 데이터센터 매출은 2028년 뒤라 지금 실적이 받쳐 주지 않는다",
+    "for": [
+     "허가 조건상 첫 위성은 2033년까지면 되고, 회사는 2028년 이른 배치를 말해요 (Motley Fool, 2026-12-02)",
+     "텍사스 연료전지 허가는 2027년 상반기에 결정될 거라는 분석이 있어요. 허가가 났다는 보도와 엇갈려요 (TechJack, 2026-12)"
+    ],
+    "against": [
+     "예상보다 빨리 허가를 받았고, 엔비디아 장비 첫 발사도 2027년 4분기로 당겨졌어요(지도 기록)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "숫자로는 돈이 오지 않고 빠지고 있어요. 로켓랩은 이리듐 인수 허가 다음 날 -5.66%였어요. 자금·희석 걱정이 가장 분명한 이유이고, 반도체 약세와 스페이스X 물량 부담이 겹쳐 보여요. 그래도 이 물길로 돈이 오는 이유를 확인한 건 아니라서 지도는 그대로 둬요.",
+  "why": "",
+  "wrong": "반도체 ETF가 50일선을 되찾는데도 로켓랩·스페이스X가 50일선 아래에 머물면 시장 탓이 아니에요. 이야기 자체를 안 믿는 거예요. 반대로 거래량 큰 상승일이 하락일보다 많아지면 돈이 오기 시작한 신호예요.",
+  "next": "이리듐 인수 마무리와 새 주식 발행 여부(12-17), 텍사스 연료전지 허가(2027 상반기), 로켓랩 4분기 매출 2.7억~2.9억 달러(2027-02 말), 머스크 지분 해제(2027-06-12)를 봐요",
+  "chain": [
+   {
+    "n": "발사",
+    "sub": "올리는 값",
+    "note": "발사비가 땅과 비슷해져야 경제성이 맞아요. 지금 무거운 짐을 싸게 올릴 수 있는 곳은 스페이스X뿐이라 여기가 병목이에요.",
+    "cos": [
+     "스페이스X SPCX",
+     "로켓랩 RKLB"
+    ],
+    "why": [
+     {
+      "nm": "스페이스X SPCX",
+      "why": "스타마인드 위성 100만 기를 조건부로 허가받은 당사자예요. 지도에는 숫자가 없어요"
+     },
+     {
+      "nm": "로켓랩 RKLB",
+      "why": "3분기 매출 +73%, 수주잔고 35.7억 달러예요. 12-16 종가 53.79달러(-5.66%)예요"
+     }
+    ]
+   },
+   {
+    "n": "위성 제조",
+    "sub": "위성 몸체",
+    "note": "위성을 수천 기씩 찍어 내야 해서 위성 몸체를 대량으로 만드는 곳이 돈을 벌어요. 아직 우주 데이터센터용 주문은 확인 못 했어요.",
+    "cos": [
+     "로켓랩 RKLB"
+    ],
+    "why": [
+     {
+      "nm": "로켓랩 RKLB",
+      "why": "우주군 전송층 위성을 만들어요. 이리듐을 인수하면 위성망 운영까지 해요"
+     }
+    ]
+   },
+   {
+    "n": "방열·전력",
+    "sub": "땅의 전력",
+    "note": "우주 AI를 학습시킬 땅의 데이터센터 전력이 먼저 필요해요. 돈이 우주보다 땅 전력에 먼저 붙었어요.",
+    "cos": [
+     "블룸에너지 BE"
+    ],
+    "why": [
+     {
+      "nm": "블룸에너지 BE",
+      "why": "스타베이스 연료전지 약 4.3기가와트 신청이 알려진 날 하루 +18%였어요. 허가는 아직 확정 안 됐어요"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "연방통신위원회 11-25 위성 100만 기 조건부 허가, 첫 기한 2033년: 맞음 (Motley Fool 12-02)",
+   "'10개월 만에 허가', '10만 기로 지상 데이터센터의 5분의 1 넘는 연산력': 확인 못 함",
+   "이리듐 인수 주당 54달러·약 80억 달러, 12-17쯤 마무리: 맞음 (로켓랩 발표·Via Satellite 12-16). 실제 마무리는 확인 못 함",
+   "모건스탠리 블룸 연료전지 이야기: 11-13 4.3기가와트 대기 허가 신청은 맞음(Bloomberg). 모건스탠리가 말했는지는 확인 못 함",
+   "블루오리진 위성 5만 기 신청: 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "Stock Market Today, Dec. 16: Rocket Lab Falls After FCC Clears Iridium Acquisition Amid Fi",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-rocket-lab-falls-after-fcc-clears-iridium-acquisition-amid-financing-questions/",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "FCC Approves Rocket Lab's Acquisition of Iridium Communications",
+    "u": "https://investors.rocketlabcorp.com/news-releases/news-release-details/fcc-approves-rocket-labs-acquisition-iridium-communications",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "Rocket Lab Set to Close Iridium Acquisition With FCC Approval",
+    "u": "https://www.satellitetoday.com/finance/2026/12/16/rocket-lab-set-to-close-iridium-acquisition-with-fcc-approval/",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "FCC approves Rocket Lab-Iridium deal",
+    "u": "https://www.lightreading.com/regulatory-politics/fcc-approves-rocket-lab-iridium-deal",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "What We Now Know About SpaceX's Space Data Centers, aka the Million-Satellite Starmind",
+    "u": "https://fool.com/investing/2026/12/02/what-we-now-know-about-spacex-s-space-data-centers",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "SpaceX Bloom Energy 4.3GW Starbase TCEQ Starmind AI",
+    "u": "https://techjacksolutions.com/ai-brief/spacex-bloom-energy-4-3gw-starbase-tceq-starmind-ai/",
+    "d": "2026-12-01"
+   },
+   {
+    "t": "RKLB Fully Funds $8B Iridium Deal",
+    "u": "https://stocktwits.com/news-articles/markets/equity/rklb-stock-rocket-lab-iridium-deal-1-94-billion-atm-bridge-loan/cZtnB9BRBc5",
+    "d": "2026-09-01"
+   }
+  ],
+  "px": {
+   "RKLB": 53.79,
+   "012450.KS": 655000.0
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "발사",
+    "d": "2026-12-16",
+    "t": "이리듐 인수 자금 때문에 새 주식을 더 찍을 수 있다는 걱정",
+    "hit": "로켓랩이 57.02달러에서 53.79달러로 -5.66%였어요. 이리듐 주주가 받을 주식 몫의 값도 줄었어요",
+    "who": [
+     {
+      "n": "Motley Fool",
+      "d": "2026-12-16",
+      "u": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-rocket-lab-falls-after-fcc-clears-iridium-acquisition-amid-financing-questions/"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "발사",
+    "d": "2026-12-15",
+    "t": "연방통신위원회가 이리듐 인수를 허가하면서, 미뤄 달라거나 조건을 붙여 달라는 스페이스X·라이가도·글로벌스타의 요청을 모두 받아들이지 않았어요",
+    "s": "Light Reading",
+    "u": "https://www.lightreading.com/regulatory-politics/fcc-approves-rocket-lab-iridium-deal"
+   },
+   {
+    "b": "발사",
+    "d": "2026-12-16",
+    "t": "인수 대금 54달러 중 27달러는 현금이에요. 나머지 주식 몫은 로켓랩 주가 67.5~112.5달러 범위로 정해요. 지금 주가가 그보다 낮아 실제 받는 값이 약 50달러라는 보도가 있어요(한 곳만 확인)",
+    "s": "Trend and Ticker",
+    "u": "https://trendandticker.com/news/markets/aerospace/2026-12-16/rocket-lab-rklb-iridium-irdm-fcc-approval-offer-value"
+   }
+  ],
+  "applied": false
  }
 ]
