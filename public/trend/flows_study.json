@@ -1,183 +1,5 @@
 [
  {
-  "d": "2026-12-11",
-  "id": "robotaxi",
-  "k": "자율주행",
-  "new": false,
-  "q": "자율주행 소식(테슬라 중국 판매·유럽 표결·무인 택시)은 쏟아지는데 왜 관련 주식은 다 빠지나, 돈은 정말 이 물길로 오나",
-  "reason": "공부 뒤 큰 소식 2건: Arete Downgrades Uber, Lyft To ‘Sell,’ Warns Of Autonomous V / UBER Stock Nears Two-Year Low As Wells Fargo Warns Of Waymo,",
-  "flowing": "no",
-  "flow_note": "4종목 모두 50일·200일선 아래, 한 달 가운데 값 -6.8%(지도 전체 -0.1%). 큰 거래량 상승 4·하락 10. 자동차 업종 36점, 추천 140종목에 자율주행 종목은 0개예요.",
-  "num": {
-   "n": 4,
-   "r1m": -6.8,
-   "r3m": -17.6,
-   "a50": 0,
-   "a200": 0,
-   "a50h": [
-    2,
-    1,
-    0
-   ],
-   "acc": 4,
-   "dis": 10,
-   "pw": 1,
-   "tr": "down"
-  },
-  "hyp": [
-   {
-    "t": "무인 택시가 우버·리프트 몫을 먹는다는 걱정에 중개 플랫폼에서 돈이 빠져요",
-    "for": [
-     "웰스파고 12-11 우버 등급 하향, 목표 87→64달러. 웨이모·테슬라가 2028년 미국 승차 공유 13% 차지 전망 (Investing.com·MarketBeat)",
-     "아레테가 우버·리프트를 '팔자'로 낮춤, 우버 목표 74→46달러 (Stocktwits 12-09, 기사 날짜 확인 못 함)",
-     "웰스파고 오스틴 조사: 테슬라 무인 택시가 우버X보다 20% 넘게 싸요. 우버 60.49달러, 1년 최저 근처 (MarketBeat 12-11)"
-    ],
-    "against": [
-     "몫을 가져갈 테슬라(한 달 -8.4%)·알파벳(-5.3%)도 빠져서 돈이 옮겨 가는 흔적은 없어요",
-     "웰스파고도 우버 주가에 영향이 일부 반영됐다고 봤고, 우버 3분기 매출·이익은 예상보다 좋았어요"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "테슬라 운전 보조 판매가 시작돼 소프트웨어 매출로 돈이 와요",
-    "for": [
-     "중국 12-04 판매 시작, 6만4천 위안 한 번 결제, 3만2천 위안짜리 옛 기능은 내림 (CarNewsChina·TechNode 12-04)",
-     "프랑스 교통장관이 15일 유럽 표결 찬성 발표 (EVXL 12-05)"
-    ],
-    "against": [
-     "중국은 '일부 승인', AI4 차만, 켜지기까지 2~6주 (CarNewsChina 12-04)",
-     "유럽 표결은 열릴지조차 불확실, 프랑스 찬성해도 인구 기준 21%p 모자람 (EVXL 12-05). 테슬라 큰 거래량 상승일 0"
-    ],
-    "conf": "낮음"
-   },
-   {
-    "t": "기술주 전체가 빠지면서 자율주행 소식이 묻혔어요",
-    "for": [
-     "기술 상장지수펀드(XLK) 20일 -11.6%·3달 -17.7%, 알파벳 3달 -19.6%로 거의 같아요 (아래 숫자)",
-     "경기소비재(XLY) 20일 -5.5%, 50일선 아래 (아래 숫자)"
-    ],
-    "against": [
-     "우버 하락은 애널리스트 등급 하향 같은 우버만의 이유가 분명해요"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "소식은 진짜인데 돈은 오지 않아요. 무인 택시 경쟁 걱정으로 우버에서 돈이 빠지는 근거는 강하지만, 그 몫을 가져갈 테슬라·알파벳도 같이 빠져요. 돈이 들어오는 물길로 보기엔 아직 일러서 지도는 그대로 둬요.",
-  "why": "",
-  "wrong": "테슬라·알파벳이 기술주가 약한데도 큰 거래량을 실어 50일선을 되찾으면, 돈이 무인 택시 운영사로 실제로 옮겨 가는 거예요. 이 판정이 틀린 거고요.",
-  "next": "12-15 유럽 표결이 열리나(15개국·인구 65%), 중국 실제 사용(12월 중순~1월 중순), 우버 1년 최저 60.47달러 유지, 테슬라 50일선 회복",
-  "chain": [],
-  "chk": [
-   "테슬라 12-04 중국 6만4천 위안 판매 시작: 맞음. 다만 '일부 승인'이고 켜지기까지 2~6주예요 (CarNewsChina·TechNode 12-04)",
-   "프랑스 15일 표결 찬성: 맞음. 다만 표결이 열릴지 불확실하고, 인구 기준 21%p 부족 계산이 있어요 (EVXL 12-05)",
-   "모셔널·우버 라스베이거스 무인 유료 운행: 이번엔 검색 안 해서 확인 못 함 (지난 12-06 공부에서는 확인했어요)",
-   "포니에이아이 3분기 무인 택시 매출 1,780만 달러(+165%)·전체 4,460만 달러(+75%): 맞음 (SEC 6-K, 2026-11-18)",
-   "아레테 우버·리프트 '팔자': 맞음, 우버 목표 74→46달러·리프트 14→7달러. 기사 날짜는 확인 못 함"
-  ],
-  "src": [
-   {
-    "t": "Uber Technologies Downgraded by Wells Fargo to Equal Weight",
-    "u": "https://www.marketbeat.com/instant-alerts/analyst-uber-technologies-nyse-uber-downgraded-by-wells-fargo-company-to-equal-weight-2026-12-11/",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "Uber stock rating downgraded by Wells Fargo on mobility market concerns",
-    "u": "https://www.investing.com/news/analyst-ratings/uber-stock-rating-downgraded-by-wells-fargo-on-mobility-market-concerns-93CH-5081552",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "Arete Downgrades Uber, Lyft To 'Sell,' Warns Of Autonomous Vehicle Disruption",
-    "u": "https://stocktwits.com/news-articles/markets/equity/arete-downgrades-uber-lyft-to-sell-warns-of-autonomous-vehicle-disruption-what-investors-need-to-know/cN5jMZpR9w4",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "France Will Vote Yes on Tesla FSD Dec. 15, Leaving It 21 Points Short",
-    "u": "https://evxl.co/2026/12/05/france-tesla-fsd-yes-vote-december-15-eu-21-points-short/",
-    "d": "2026-12-05"
-   },
-   {
-    "t": "EU pushes back Tesla 'Full Self-Driving' vote meeting again, now set for December 15",
-    "u": "https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/",
-    "d": "2026-11-25"
-   },
-   {
-    "t": "Tesla starts pushing its FSD-based driver assistance to owners in China",
-    "u": "https://carnewschina.com/2026/12/04/tesla-starts-pushing-its-fsd-based-driver-assistance-to-owners-in-china-pulls-eap-from-its-website/",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "Tesla begins FSD-based assisted driving rollout in China",
-    "u": "https://technode.com/2026/12/04/tesla-begins-fsd-based-assisted-driving-rollout-in-china/",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "Pony AI Inc. Reports Third Quarter 2026 Financial Results (6-K)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001969302/000110465926129308/tm2629888d1_ex99-1.htm",
-    "d": "2026-11-18"
-   }
-  ],
-  "px": {
-   "TSLA": 347.87,
-   "UBER": 60.55,
-   "005380.KS": 271500.0,
-   "GOOGL": 271.98
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-12-11",
-    "t": "웰스파고가 무인 택시 경쟁을 이유로 우버·리프트 등급을 낮췄어요",
-    "hit": "우버 목표 87→64달러, 1년 최저 60.47달러 근처. 리프트 17→14달러. 12-08 모펫네이선슨도 우버 하향",
-    "who": [
-     {
-      "n": "MarketBeat",
-      "d": "2026-12-11",
-      "u": "https://www.marketbeat.com/instant-alerts/analyst-uber-technologies-nyse-uber-downgraded-by-wells-fargo-company-to-equal-weight-2026-12-11/"
-     }
-    ]
-   },
-   {
-    "b": "운전 보조 판매",
-    "d": "2026-11-25",
-    "t": "유럽연합이 테슬라 운전 보조 표결을 또 미뤄 12월 15일로 잡았어요",
-    "hit": "이미 회의 두 번에서 표결 없이 넘어갔어요. 부결되면 12개국의 나라별 인정이 무효가 될 수 있어요",
-    "who": [
-     {
-      "n": "Electrek",
-      "d": "2026-11-25",
-      "u": "https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "무인 택시",
-    "d": "2026-11-18",
-    "t": "포니에이아이 무인 택시는 9월 말 2,768대예요. 연말까지 20개 도시 3,500대가 목표고, 요금 매출은 약 400% 늘었어요",
-    "s": "Pony AI SEC 6-K",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001969302/000110465926129308/tm2629888d1_ex99-1.htm"
-   },
-   {
-    "b": "운전 보조 판매",
-    "d": "2026-12-04",
-    "t": "중국 운전 보조는 한 번에 6만4천 위안(약 9,600달러)을 내요. 산 뒤 켜지기까지 2~6주 걸리고, 핸들을 늘 잡아야 해요",
-    "s": "CarNewsChina",
-    "u": "https://carnewschina.com/2026/12/04/tesla-starts-pushing-its-fsd-based-driver-assistance-to-owners-in-china-pulls-eap-from-its-website/"
-   },
-   {
-    "b": "무인 택시",
-    "d": "2026-12-11",
-    "t": "웰스파고 조사: 오스틴에서 테슬라 무인 택시가 우버X보다 20% 넘게 싸요. 우버·리프트는 자율주행 협력사를 2029년까지 기다려야 한대요",
-    "s": "Investing.com",
-    "u": "https://www.investing.com/news/analyst-ratings/uber-stock-rating-downgraded-by-wells-fargo-on-mobility-market-concerns-93CH-5081552"
-   }
-  ],
-  "applied": false
- },
- {
   "d": "2026-12-12",
   "id": "robot",
   "k": "로봇",
@@ -12368,6 +12190,270 @@
     "t": "코스맥스가 이탈리아 생산 대행 회사 케미노바 지분 51% 인수 계약. 매출 약 180억, 연 2000만개 생산. 첫 유럽 공장이에요",
     "s": "한국경제",
     "u": "https://www.hankyung.com/article/202602237585g"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-18",
+  "id": "sec",
+  "k": "보안",
+  "new": false,
+  "q": "보안 물길에 아직 돈이 오나, 온다면 지금 가장 그럴듯한 이유는 무엇인가",
+  "reason": "공부 뒤 큰 소식 2건: Palo Alto Networks to Acquire Clutch Security to Discover an / Jim Cramer Warns AI Will Be “Dead Weight” for Everyone but C",
+  "flowing": "yes",
+  "flow_note": "14개 모두 200일선 위, 한 달 가운데 값 +39.3%예요(지도 전체 +3.7%). 50일선 위 12개, 큰 거래량 상승일 91·하락일 53이에요. 장비 업종이 130개 중 3·4위인데 소프트웨어 ETF는 석 달 -7.4%예요.",
+  "num": {
+   "n": 14,
+   "r1m": 39.3,
+   "r3m": 18.9,
+   "a50": 12,
+   "a200": 14,
+   "a50h": [
+    3,
+    13,
+    12
+   ],
+   "acc": 91,
+   "dis": 53,
+   "pw": 4,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "AI를 쓴 공격이 실제 피해로 번져 보안 지출이 '필수'가 됐다",
+    "for": [
+     "포춘: 상장사 12곳 넘게 해킹 공시(아멕스·다든 등), 프린시펄 퇴직연금 고객 약 2주 접속 막힘 (Fortune, 2026-12-15)",
+     "팔로알토 대표 아로라: '이런 위협은 처음', 대응 인력 300~400명이 한계래요 (바클레이스 기술 컨퍼런스, 2026-12-10)",
+     "숫자: 14개 중 12개 50일선 위, 장비 업종 그룹 3위·4위/130 (지도 숫자, 2026-12-16)"
+    ],
+    "against": [
+     "팁랭크스: 사건끼리 이어졌다는 증거도, 이번 사건에 AI를 썼다는 증거도 없대요 (TipRanks, 2026-12 중순)",
+     "소프트웨어 ETF 석 달 -7.4%, 크라우드·루브릭은 50일선 아래예요. 보안주라고 다 돈이 가진 않아요"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "국가안보국 양자 암호 권고로 장비·암호 교체를 앞당긴다",
+    "for": [
+     "국가안보국 권고(PP-26-4956): 새 암호로 '바로' 옮기라고 했어요 (NSA·CyberScoop, 2026-12-02)",
+     "다음 날 팔로알토 약 +14%, 큰 미국 보안주 4곳이 +13.2~14.3% 올랐어요 (Yahoo·Admiral Markets, 2026-12-03)"
+    ],
+    "against": [
+     "새 기한을 만든 게 아니라 원래 일정(2027·2030·2031년)을 다시 강조한 거예요 (Encryption Consulting·CSO Online, 12월)",
+     "버리: 양자 걱정만으로는 지금 주가가 설명 안 된대요. 팔로알토·크라우드 공매도를 늘렸어요 (투자 소식지, 2026-12-08)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "한국은 연쇄 해킹으로 소형 보안주에 돈이 몰린다",
+    "for": [
+     "LG CNS와 계열사 4곳 계정 유출이 알려진 날 안랩이 장중 +13.9~21.8% 올랐어요 (아주경제·글로벌이코노믹, 2026-12-17)",
+     "증권가 올해 영업이익 전망: 안랩 +27.6%, 지니언스 +74.3% (한국경제TV, 2026-12-14)"
+    ],
+    "against": [
+     "따로 나온 공시나 회사별 호재는 없대요. 안랩은 투자경고에서 풀렸지만 다시 지정될 수 있어요 (2026-12-17)",
+     "금융보안원 내년 예산 증가율이 15.2%·9.5%로 보도마다 달라요 (이코노미사이언스·머니투데이)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 아직 세게 와요. 가장 그럴듯한 이유는 AI 공격이 실제 피해로 번진 거예요. 포춘이 상장사 12곳 넘는 해킹 공시를 모았고, 팔로알토 대표도 처음 보는 위협이라 했어요. 양자 암호 권고는 새 기한이 아니라 원래 일정을 다시 강조한 거라 보조 이유예요. 다만 50일선 위가 13개에서 12개로 줄었고 크라우드·지스케일러가 흔들려요.",
+  "why": "AI를 쓴 공격이 실제 피해로 번졌어요. 12-15 포춘은 상장사 12곳 넘게 해킹을 공시했다고 했고, 팔로알토 대표는 12-10에 '이런 위협은 처음'이라고 했어요. 12-02 국가안보국 양자 암호 권고로 장비 교체 기대도 붙었어요. 한국은 연쇄 해킹에 소형 보안주가 한 달 +68~194%예요. 다만 소프트웨어 쪽은 약해요.",
+  "wrong": "공시된 해킹이 AI와 상관없다고 밝혀지거나, 1~2월 실적에서 보안 회사 전망이 안 오르면 이야기만 남은 거예요. 50일선 위가 12개에서 7개 아래로 줄거나, 안랩이 투자경고에 다시 걸린 뒤 큰 거래량으로 떨어지면 돈이 빠지는 신호예요.",
+  "next": "2027-01-01 국가안보 시스템 새 암호 구매 규칙 시행, 01-26 컴볼트 구독 반복 매출 12.05억 달러 이상, 2월 팔로알토 전망 145.2억 달러 유지, 50일선 위 12→7개 이하인지 봐요",
+  "chain": [
+   {
+    "n": "위협 탐지",
+    "sub": "공격 대응",
+    "note": "공격이 실제 사고가 되면 막고 치우는 사람과 도구가 모자라요. 팔로알토 대응팀도 한계래요. 사고 대응·탐지 회사가 먼저 돈을 벌어요.",
+    "cos": [
+     "팔로알토 PANW",
+     "안랩",
+     "지니언스",
+     "크라우드스트라이크 CRWD"
+    ],
+    "why": [
+     {
+      "nm": "팔로알토 PANW",
+      "why": "대응 인력 300~400명 풀가동. 석 달 +21.4%, 50일선 위, 큰 거래량 상승일 5/하락일 2, 업종 안 1등"
+     },
+     {
+      "nm": "안랩",
+      "why": "증권가 올해 영업이익 +27.6% 전망. 석 달 +384% 이미 크게 오름"
+     },
+     {
+      "nm": "지니언스",
+      "why": "증권가 올해 영업이익 +74.3% 전망. 석 달 +239% 이미 크게 오름"
+     },
+     {
+      "nm": "크라우드스트라이크 CRWD",
+      "why": "반복 매출 +27%로 빨라지는데 주가는 50일선 아래, 석 달 -4.3%예요"
+     }
+    ]
+   },
+   {
+    "n": "신원·권한",
+    "sub": "에이전트",
+    "note": "AI 에이전트가 늘수록 '누가 무엇을 열 수 있나' 관리가 병목이에요. 팔로알토가 클러치를 사들이고 옥타는 이익이 빨라져요.",
+    "cos": [
+     "옥타 OKTA",
+     "팔로알토 PANW",
+     "라온시큐어"
+    ],
+    "why": [
+     {
+      "nm": "옥타 OKTA",
+      "why": "이익 +133·20·76·179%, 매출 +11~12%, 주가 힘(RS) 97. 미너비니 목록에 들어 있어요"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "클러치 인수(11월 보도 약 5억 달러, 반복 매출 약 1천만 달러), 사이버아크와 함께 신원 보안을 키워요"
+     },
+     {
+      "nm": "라온시큐어",
+      "why": "석 달 +110.6% 이미 크게 오름, 50일선 위"
+     }
+    ]
+   },
+   {
+    "n": "암호 바꾸기",
+    "sub": "양자 내성",
+    "note": "2027-01-01부터 국가안보 시스템은 새 암호를 지원하는 장비만 살 수 있어요. 바꿔 주는 길목에 선 회사가 받아요.",
+    "cos": [
+     "클라우드플레어 NET",
+     "팔로알토 PANW",
+     "실SQ LAES"
+    ],
+    "why": [
+     {
+      "nm": "클라우드플레어 NET",
+      "why": "매출 +34·34·36·39%로 빨라지고 있어요. 사람 트래픽 73%가 이미 새 암호예요"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "권고 다음 날(12-03) 약 +14% 올랐어요"
+     },
+     {
+      "nm": "실SQ LAES",
+      "why": "한 달 +162%지만 1년 고점에서 -45.3%예요. 이익 숫자는 확인 못 함"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "팔로알토 1년 매출 전망 145.2~145.7억 달러: 이번에는 검색하지 않아 확인 못 함",
+   "금융보안원 예산 +15%: 숫자가 다름. 15.2%(이코노미사이언스·뉴스토마토)와 9.5%(머니투데이 10-19)로 갈리고, 금융권 전체가 아니라 금융보안원 예산이에요",
+   "12-02 국가안보국 암호 경고: 맞음(PP-26-4956). 다만 새 기한은 없고 원래 일정을 다시 강조한 거예요",
+   "고츠 9.5만 주(약 3,820만 달러) 매도, 직접 보유 30% 감소, 미리 정한 매도 계획 표시 없음: 맞음(12-02 공시)",
+   "버리 팔로알토·크라우드 공매도: 맞음. 12-08 투자 소식지에서 공매도를 늘렸다고 밝혔어요"
+  ],
+  "src": [
+   {
+    "t": "We have never seen a threat environment like this before: Dozens of publicly traded compan",
+    "u": "https://fortune.com/2026/12/15/companies-targeted-in-ai-cyber-attacks",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "Never Seen A Threat Environment Like This Before: Palo Alto CEO Warns As Cybersecurity Sto",
+    "u": "https://stocktwits.com/news-articles/markets/equity/never-seen-a-threat-environment-like-this-before-palo-alto-ceo-warns-as-cybersecurity-stocks-rally-on-rising-attacks-ai-fears/cN582IzR9U6",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "CrowdStrike, Palo Alto, and SailPoint Stocks Rise as Global Cyberattacks Fuel AI Security ",
+    "u": "https://www.tipranks.com/news/crowdstrike-palo-alto-and-sailpoint-stocks-rise-as-global-cyberattacks-fuel-ai-security-fears",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "NSA post-quantum cryptography advisory",
+    "u": "https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "NSA's PQC Advisory and the 2027 CNSA 2.0 Deadline",
+    "u": "https://www.encryptionconsulting.com/nsa-pqc-advisory-cnsa-2-0-2027-deadline/",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Palo Alto Networks Is Up 154% in 2026 as the NSA Pushes Post-Quantum Encryption",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-154-2026-125237056.html",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "Michael Burry Follows Through On His Plan To Short PANW, CRWD",
+    "u": "https://stocktwits.com/news-articles/markets/equity/michael-burry-follows-through-on-his-plan-to-short-panw-crwd-amid-cybersecurity-rally-while-going-long-on-retail-plays/cN5KTJ6R9HU",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "A Palo Alto Networks Director Just Sold 30% of His Direct Stake",
+    "u": "https://www.webull.com/news/16030176545498112",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "Palo Alto Networks to buy AI security startup Clutch for $500 million",
+    "u": "https://americanbazaaronline.com/2026/11/06/palo-alto-networks-to-buy-ai-security-startup-clutch-for-500-million-491739/",
+    "d": "2026-11-06"
+   },
+   {
+    "t": "[특징주] 해킹 피해 속출에 보안주 주목…안랩, 21%대 상승",
+    "u": "https://www.ajunews.com/view/20261217141025246",
+    "d": "2026-12-17"
+   }
+  ],
+  "px": {
+   "CRWD": 235.13,
+   "PANW": 455.27,
+   "ZS": 262.15,
+   "053800.KQ": 308000.0,
+   "CVLT": 173.18,
+   "OKTA": 209.54,
+   "042510.KQ": 27300.0,
+   "263860.KQ": 64700.0,
+   "NET": 348.51,
+   "LAES": 3.0,
+   "RBRK": 113.48,
+   "FTNT": 174.13,
+   "CHKP": 165.2,
+   "FFIV": 436.95
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "위협 탐지",
+    "d": "2026-12-17",
+    "t": "안랩 투자경고종목: 오늘 풀렸지만 주가가 더 뛰면 다시 지정될 수 있어요",
+    "hit": "안랩 12-16 장중 신고가 뒤 -10.91%(24.5만 원), 12-17 장중 +13.9~21.8%. 한 달 +194%라 다시 지정될 수 있어요",
+    "who": [
+     {
+      "n": "글로벌이코노믹",
+      "d": "2026-12-17",
+      "u": "https://www.g-enews.com/article/Economy/2026/12/20261217091812384744093b5d4e_1"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "위협 탐지",
+    "d": "2026-12-15",
+    "t": "포춘이 공시를 모아 보니 아멕스·스탠리블랙앤데커·다든 등 상장사 12곳 넘게 해킹을 밝혔어요. 올스테이트는 11-18에 침입을 알아채고 앱 여러 개를 내렸어요",
+    "s": "Fortune",
+    "u": "https://fortune.com/2026/12/15/companies-targeted-in-ai-cyber-attacks"
+   },
+   {
+    "b": "암호 바꾸기",
+    "d": "2026-12-02",
+    "t": "국가안보 시스템은 2027-01-01부터 새로 살 때 새 암호(CNSA 2.0)를 지원해야 해요. 옛 장비는 2030년 말까지 빼고, 2031년 말까지 완전히 바꿔야 해요",
+    "s": "Quantum Computing Re",
+    "u": "https://quantumcomputingreport.com/nsa-advises-immediate-acceleration-of-post-quantum-cryptography-transition-ahead-of-2027-cnsa-2-0-procurement-mandate/"
+   },
+   {
+    "b": "",
+    "d": "2026-10-09",
+    "t": "금융보안원이 해킹당해 금융사 약 48곳의 파일 130여 개가 빠져나간 것으로 보여요. 그 뒤 예산을 점검·중소 금융사 지원 쪽으로 다시 나누는 걸 검토해요",
+    "s": "머니투데이",
+    "u": "https://www.mt.co.kr/finance/2026/10/19/2026101914364712944"
    }
   ],
   "applied": true

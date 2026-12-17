@@ -1,7 +1,7 @@
 {
- "t": "2026-12-17T22:27:25+09:00",
+ "t": "2026-12-18T00:27:35+09:00",
  "n": 400,
- "new": 2,
+ "new": 8,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -122,119 +122,6 @@
   "LSCC": "Lattice"
  },
  "items": [
-  {
-   "d": "2026-12-11 09:54",
-   "s": "278470.KS",
-   "nm": "에이피알",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "에이피알의 3900억 인수 대상 브랜드501, 반복되는 광고 위반…국감 지적에도 또 행정처분 - 녹색경제신문",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5jVHFyakgwajZLdmpodk15a3FIakJITGpIei01MzdVVWs1MVJhemdKdVhYX2d1YkJfc2xNTjdGRWJYQ1pjM2JGakxCZUNWUGxQc1BTMmUzal9PYjBxT3hGRzVCWVVXUGs?oc=5",
-   "src": "녹색경제신문",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-11 10:10",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "[종목분석]현대모비스, 목표가 68만원 제시…램프 물적분할 매각 국면 주목 - 경제타임스",
-   "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5MMklyTnZhblhkall4Y0JPODd3Wl9yS3RLb3IwZjVqLWtFY19BX2F6ei1zelY1TUxKOF84Ylc1RGl3WW04QVZ5Sm1JclJnd1BGM2dr?oc=5",
-   "src": "경제타임스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 10:12",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Microsoft Is Down 8% in a Year. Is It Time to Sell, or Load Up?",
-   "u": "https://www.tikr.com/blog/microsoft-is-down-8-in-a-year-is-it-time-to-sell-or-load-up?ref=yahoofinance&tlnk=yf-261211-7p556c4m&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 10:38",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 뉴타운맨션삼호와 공급계약 체결 - 한국주택경제신문",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE85N3dUOW1sanZRVnBaV0VHSG92N1RQTjJoRUppRFJ3OElwVEFQY3pPeVBkZU5lNzdSTzcyWHhuTHdzSThZbTNLWHZuV1h6TlBLcExFT2E2QjJSQ0JjVUZqZm1jZm4yd3pi?oc=5",
-   "src": "한국주택경제신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 10:39",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "한국투자 \"미국 국방수권법 HD현대중공업에 호재, 석유제품운반선 수주 가능\" - 비즈니스포스트",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBmNU94RHBCcmpMbW5oQWZ4c2dxRGVVRk1IMnhwT3RBY0hQSVkweERZNzBuQTlVVGlxaGU0S01UVGtFd1V0a2N5ZnUtQl9XT0Nwb1U5bEZ3TURJU2xmdjhiajNkMTdweDY3a1JlM1VPWDYtM1k?oc=5",
-   "src": "비즈니스포스트",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 23
-  },
-  {
-   "d": "2026-12-11 10:40",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스 램프사업 분할 반발 근로자 341명 항고…법적 다툼 계속 - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9PcFZZeDJiUm1wQmJpTFAySGRtVWtLdFNIVFZBVVFuOXZ5emlEdHJWMjBBbFBULVdkRkpWMFpPVVRqR0wybjRlcERya1BaYWtUZ3BhVlVScXdDRFJMUFg5X3pnNllrWE1Dd2dsZVp3?oc=5",
-   "src": "이투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 10:43",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "디지털사이니지 키우는 삼성·LG, 공항·매장 수주 확대 - kmjournal",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBVaDNVWksxWVFYSmZETU1hVXg4NzdKOWc0eVA1eW1hUHlXYW54djZ2VktGX0dZTWFLTzM4dExnYUExTWxrS1ZkU1FjdGNRREJEVXNXWWJXNy1WOUlsRWpNSkxzbkJDY2lJa0RB?oc=5",
-   "src": "kmjournal",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-11 10:48",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "'5년 적자 끝' 대한항공 항공우주…대형 수주 뒤 '반복 수익' - 프라임경제",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9KZDNCR0hvRXJIQ0R1b1YtVG5JOXI1MkozTGRoRm1WRzdEa3ZYOHIxR1JfNjRickZsdlYteHlxRGFKS3ZlT2pZU3IwdXFMRVZSVWRQdEF2NWlLRlMtbmNsQzFHTUViNDFsUTlzNzdueGJMZw?oc=5",
-   "src": "프라임경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-11 10:50",
    "s": "SNDK",
@@ -1894,7 +1781,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 37
   },
   {
    "d": "2026-12-14 09:57",
@@ -1981,7 +1868,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 54
   },
   {
    "d": "2026-12-14 10:45",
@@ -2152,7 +2039,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-14 14:13",
@@ -2747,7 +2634,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-15 06:51",
@@ -2832,7 +2719,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 129
+   "more": 133
   },
   {
    "d": "2026-12-15 08:20",
@@ -2847,7 +2734,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-15 08:26",
@@ -2862,7 +2749,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 275
+   "more": 283
   },
   {
    "d": "2026-12-15 09:01",
@@ -3003,7 +2890,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-15 09:54",
@@ -3032,7 +2919,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-15 10:18",
@@ -3076,7 +2963,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-15 10:21",
@@ -3119,7 +3006,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 215
+   "more": 216
   },
   {
    "d": "2026-12-15 12:57",
@@ -3260,7 +3147,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-15 15:21",
@@ -3345,7 +3232,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-15 15:57",
@@ -3390,7 +3277,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-15 16:06",
@@ -3405,7 +3292,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-15 16:28",
@@ -3743,7 +3630,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-16 02:25",
@@ -3799,7 +3686,8 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-16 06:15",
@@ -3997,7 +3885,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 783
+   "more": 824
   },
   {
    "d": "2026-12-16 08:28",
@@ -4012,7 +3900,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 223
+   "more": 237
   },
   {
    "d": "2026-12-16 08:29",
@@ -4239,7 +4127,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-16 10:00",
@@ -4423,7 +4311,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-16 14:18",
@@ -4550,7 +4438,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-16 16:18",
@@ -4635,7 +4523,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-16 18:48",
@@ -4763,7 +4651,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-17 02:00",
@@ -4821,7 +4709,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-17 03:57",
@@ -4878,7 +4766,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 37
+   "more": 44
   },
   {
    "d": "2026-12-17 06:00",
@@ -4977,7 +4865,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-17 07:52",
@@ -5062,7 +4950,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-17 08:45",
@@ -5133,7 +5021,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-17 09:09",
@@ -5148,7 +5036,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 30
   },
   {
    "d": "2026-12-17 09:17",
@@ -5205,7 +5093,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-17 10:19",
@@ -5262,7 +5150,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-17 10:38",
@@ -5277,7 +5165,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-17 11:01",
@@ -5348,7 +5236,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 20
   },
   {
    "d": "2026-12-17 13:58",
@@ -5419,7 +5307,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 14
   },
   {
    "d": "2026-12-17 14:25",
@@ -5434,7 +5322,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-17 14:31",
@@ -5477,7 +5365,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 33
   },
   {
    "d": "2026-12-17 14:43",
@@ -5492,7 +5380,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 32
   },
   {
    "d": "2026-12-17 14:44",
@@ -5507,7 +5395,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 21
   },
   {
    "d": "2026-12-17 14:59",
@@ -5550,7 +5438,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 78
   },
   {
    "d": "2026-12-17 15:04",
@@ -5692,7 +5580,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 11
   },
   {
    "d": "2026-12-17 17:20",
@@ -5763,7 +5651,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 15
   },
   {
    "d": "2026-12-17 18:21",
@@ -5804,6 +5692,118 @@
    "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTE93TWhjZnNXRWlFSEs0eklNamRYNFg1eGc1clpDYWN3eDR4QzBzZ2xJelZiQUZEUTlwSjh5dFZjVG9wWmtYcHdmN3RjME1WdjlNQS1lcTNyUjNVUzlma04zWGpFZEpjOE9kdEczaUxUUWxocHpvcEE?oc=5",
    "src": "어패럴뉴스",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 22:53",
+   "s": "CIEN",
+   "nm": "시에나",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "Ciena Raises Its 2027 Outlook as Secured Supply Opens More Capacity",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/ciena-raises-2027-outlook-secured-135300737.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 23:00",
+   "s": "PANW",
+   "nm": "팔로알토 PANW",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "Palo Alto Networks to Acquire Clutch Security to Discover and Secure All AI Agent Identities Across the Enterprise",
+   "u": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-acquire-clutch-140000129.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 23:00",
+   "s": "JBL",
+   "nm": "자빌",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "JBL Q1 Earnings Call Highlights AI Growth and Raised Outlook",
+   "u": "https://finance.yahoo.com/technology/ai/articles/jbl-q1-earnings-call-highlights-140000282.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 23:18",
+   "s": "AMZN",
+   "nm": "아마존 AMZN",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Bernstein Warns Amazon Stock Could Face a 600-Basis-Point AWS Growth Hit by 2027",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/bernstein-warns-amazon-stock-could-141856257.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 23:32",
+   "s": "NET",
+   "nm": "클라우드플레어 NET",
+   "f": "sec",
+   "fk": "보안",
+   "b": "암호 바꾸기",
+   "t": "Jim Cramer Warns AI Will Be “Dead Weight” for Everyone but Cloudflare, Snowflake and Block. Their Margins Should Show It",
+   "u": "https://www.tikr.com/blog/jim-cramer-warns-ai-will-be-dead-weight-for-everyone-but-cloudflare-snowflake-and-block-their-margins-should-show-it?ref=yahoofinance&tlnk=yf-261217-ff9pqvrq&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-17 23:32",
+   "s": "SNOW",
+   "nm": "스노우플레이크",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "Jim Cramer Warns AI Will Be “Dead Weight” for Everyone but Cloudflare, Snowflake and Block. Their Margins Should Show It",
+   "u": "https://www.tikr.com/blog/jim-cramer-warns-ai-will-be-dead-weight-for-everyone-but-cloudflare-snowflake-and-block-their-margins-should-show-it?ref=yahoofinance&tlnk=yf-261217-ff9pqvrq&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 00:10",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Strategist buying Nvidia stock warns of a 5-year bear market",
+   "u": "https://www.thestreet.com/investing/strategist-buying-nvidia-stock-warns-of-a-5-year-bear-market?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 00:12",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "AI Model Risk Management Market Outlook Report, 2032 | IBM, Microsoft, Accenture, C3.ai, and DataRobot Dominate",
+   "u": "https://finance.yahoo.com/technology/ai/articles/ai-model-risk-management-market-151200815.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
    "warn": false,
    "big": false
   }
