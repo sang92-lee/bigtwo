@@ -1,7 +1,11 @@
 # 물길 스스로 공부하기 (GitHub Actions, 매일 아침 flow_make.py 뒤)
 # 해기 2026-12-03: "공부해 보는 것도 좋은 것 같아, 분석. 물길 자체 분석 메커니즘도 만들어 볼래?"
 # flow_make.py는 블로그·텔레그램이 말해 준 것을 지도에 옮긴다. 여기서는 Claude가 물길 하나를 골라 스스로 따져 본다.
-#  1) 대상(하루 하나): '아직 모름'(st unk)이고 공부한 적 없는 물길 → 공부한 지 7일 넘은 '아직 모름' → 숫자와 말이 어긋난 물길 → 2주 넘게 안 본 물길.
+#  1) 대상 — 오늘 것만 (해기 2026-12-17 "매일 오늘자 업데이트된 내용들로 공부 · 오늘자 내용으로 파악하고 싶어").
+#     그 전 7일은 하루 11~12건을 차례로 돌았고, 지도 밖 후보 13건은 모두 '근거 부족'이었음 → 범위가 끝없이 넓어졌음.
+#     이제: 오늘(어제 저녁 포함) 큰 소식·새 글이 붙었거나 물 높이·방향이 어제와 달라진 물길만. 하루 STUDY_N(기본 5)건까지.
+#     소식 없는 물길(들고 있는 종목 물길·아직 모름·어긋남·2주 넘게 안 봄)은 '밀린 것'으로 하루 하나만. 지도 밖 후보는 숫자로 돈이 보이는 것과 Claude 계좌가 고른 것만, 하루 하나.
+#     한 곳만 말한 이야기(flows_cand.json)는 공부하지 않고, 다른 곳이 같은 말을 해 flow_make가 지도에 올릴 때까지 기다림.
 #     FLOW_STUDY=물길id 로 고를 수 있음. 볼 게 없으면 조용히 끝남
 #     지도에 없는 물길 후보(해기 2026-12-04 "물길 공부도 알아서 하나씩")도 하루씩 번갈아 공부: 지도 물길 하루, 새 후보 하루.
 #     후보 = ① 숫자: 업종 그룹 상위 30위 안인데 지도에 없는 종목이 추천 목록(A·B)에 둘 이상 ② 글: 한 곳만 말해 쌓아 둔 이야기(flows_cand.json).
@@ -162,6 +166,20 @@ def days(d):
     except Exception: return 999
 last = {}
 for r in ST: last[r['id']] = max(last.get(r['id'], ''), r.get('d', ''))
+DAYMAX = int(os.environ.get('STUDY_N') or 5); TD = [r for r in ST if r.get('d') == TODAY]
+def fresh(f):
+    """지난 공부 뒤에 붙은 오늘·어제 글(짚은 글·반대 의견). Claude가 공부하며 붙인 건 뺌"""
+    d = last.get(f['id'], '')
+    return [w for o in [f] + (f.get('br') or []) for k in ('who', 'dam') for w in (o.get(k) or [])
+            if days(str(w.get('d') or '')) <= 1 and str(w.get('d') or '')[:10] > d and w.get('n') != WHO]
+def moved(f):
+    """물 높이·방향이 어제(오늘 전 마지막 기록)와 달라졌나. 기록 차례에 기대지 않고 적은 시각(t)으로 고름"""
+    old = sorted((e for e in LV if str(e.get('t') or '')[:10] < TODAY and (e.get('lv') or {}).get(f['id'])), key=lambda e: str(e.get('t') or ''))
+    if not old: return None
+    p0, t0 = (list(old[-1]['lv'][f['id']]) + ['flat'])[:2]; pw, tr = int(f.get('pw') or 0), f.get('tr', 'flat')
+    if pw != int(p0 or 0): return (-0.6, f"오늘 물 높이가 달라짐: {p0} → {pw}")
+    if tr != t0 and pw >= 1: return (-0.4, f"오늘 방향이 달라짐: {F['tr'].get(t0, t0)} → {F['tr'].get(tr, tr)}")
+    return None
 def pw_week_ago(fid):
     old = [e for e in LV if days(e.get('d', '')) >= 6 and fid in (e.get('lv') or {})]
     return old[0]['lv'][fid][0] if old else None   # 기록은 새것이 앞
@@ -198,8 +216,12 @@ def held_of(f):
     return sorted({TK[c]['s'] for c in cs if c in TK and TK[c].get('s') in HELD})
 def rank(f):
     d = last.get(f['id']); age = days(d) if d else 999
-    N = news_of(f['id'], d)
+    N = [x for x in news_of(f['id'], d) if days(x.get('d', '')) <= 1]
     if N and age >= 1: return (-1, -len(N), f"공부 뒤 큰 소식 {len(N)}건: " + ' / '.join(x['t'][:60] for x in N[-2:]))
+    W = fresh(f)
+    if W and age >= 1: return (-0.8, -len(W), f"오늘 새 글 {len(W)}건: " + ' / '.join(str(w.get('t') or '')[:50] for w in W[:2]))
+    mv = moved(f)
+    if mv and age >= 1: return (mv[0], -int(f.get('pw') or 0), mv[1])
     if f.get('st') == 'unk' and not d: return (0, 0, '아직 모르는 물길이고 공부한 적이 없음')
     H = held_of(f)
     if H and age >= 7: return (0.7, -age, f"두 계좌가 들고 있는 종목({', '.join(H)})의 물길 · 지난 공부 {age if d else '없음'}{'일 전' if d else ''}")
@@ -235,9 +257,12 @@ CAND = None
 pick = os.environ.get('FLOW_STUDY', '').strip()
 if not pick:
     mc = sorted(((rank(x), i, x) for i, x in enumerate(F['flows'])), key=lambda z: (z[0][0], z[0][1], z[1]))[0]
-    CL = cands(); was_c = bool(ST) and str(ST[-1].get('id', '')).startswith(('g-', 'i-', 'j-'))
-    if CL and mc[0][0] > 0.7 and (mc[0][0] == 9 or CL[0]['id'].startswith('j-') and mc[0][0] >= 1 or (not was_c and mc[0][0] >= 1)):   # 지도에 '공부한 적 없는 아직 모름'이 있으면 그게 먼저
-        CAND = CL[0]
+    if len(TD) >= DAYMAX: print('flow_study: 오늘 몫', DAYMAX, '건을 다 함'); status(True, 'skip', f'오늘 공부 {len(TD)}건을 다 했어요 (하루 {DAYMAX}건까지)'); sys.exit(0)
+    CL = [c for c in cands() if c['kind'] == 'num' or c['id'].startswith('j-')]
+    c_done = any(str(r.get('id', '')).startswith(('g-', 'i-', 'j-')) for r in TD); o_done = any(str(r.get('reason', '')).startswith('밀린 것') for r in TD)
+    if mc[0][0] > 0.5:   # 오늘 소식이 있는 물길(큰 소식·새 글·물 높이 바뀜·처음 보는 '아직 모름'·Claude 계좌의 새 갈래)이 먼저. 없으면 밀린 것 하나, 후보 하나
+        if CL and not c_done and (CL[0]['id'].startswith('j-') or o_done or mc[0][0] == 9): CAND = CL[0]
+        elif o_done or mc[0][0] == 9: print('flow_study: 오늘 소식이 있는 물길은 다 봄'); status(True, 'skip', '오늘 소식이 있는 물길은 다 봤어요'); sys.exit(0)
 if CAND:
     c = CAND
     if c['kind'] == 'num':
@@ -254,7 +279,7 @@ elif pick:
 else:
     c = mc
     if c[0][0] == 9: print('flow_study: 오늘은 공부할 물길이 없음'); status(True, 'skip', '오늘은 새로 공부할 물길이 없어요'); sys.exit(0)
-    f, reason = c[2], c[0][2]
+    f, reason = c[2], ('밀린 것 · ' if c[0][0] > 0.5 else '') + c[0][2]
 print('flow_study: 대상', f['id'], f.get('k'), '|', reason)
 
 
