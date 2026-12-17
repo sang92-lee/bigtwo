@@ -1,7 +1,7 @@
 {
- "t": "2026-12-18T02:17:19+09:00",
- "n": 400,
- "new": 6,
+ "t": "2026-12-18T02:27:29+09:00",
+ "n": 399,
+ "new": 0,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1695,7 +1695,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 39
   },
   {
    "d": "2026-12-14 09:57",
@@ -1782,7 +1782,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 55
+   "more": 56
   },
   {
    "d": "2026-12-14 10:45",
@@ -1953,7 +1953,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-14 14:13",
@@ -2548,7 +2548,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-15 06:51",
@@ -2633,7 +2633,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 137
+   "more": 141
   },
   {
    "d": "2026-12-15 08:20",
@@ -2648,7 +2648,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-15 08:26",
@@ -2663,7 +2663,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 292
+   "more": 301
   },
   {
    "d": "2026-12-15 09:01",
@@ -2804,7 +2804,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-15 09:54",
@@ -2833,7 +2833,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-15 10:18",
@@ -2877,7 +2877,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-15 10:21",
@@ -2920,7 +2920,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 217
+   "more": 218
   },
   {
    "d": "2026-12-15 12:57",
@@ -3061,7 +3061,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-15 15:21",
@@ -3146,7 +3146,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-15 15:57",
@@ -3191,7 +3191,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-15 16:06",
@@ -3206,7 +3206,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-15 16:28",
@@ -3601,7 +3601,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-16 06:15",
@@ -3799,7 +3799,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 866
+   "more": 907
   },
   {
    "d": "2026-12-16 08:28",
@@ -3814,7 +3814,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 251
+   "more": 265
   },
   {
    "d": "2026-12-16 08:29",
@@ -3931,20 +3931,6 @@
    "big": false
   },
   {
-   "d": "2026-12-16 08:54",
-   "s": "010140.KS",
-   "nm": "삼성중공업",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "삼성중공업, 美 전투함 MRO 입찰 합류...K-조선 3사 수주경쟁 본격화 - 코리아리포트",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSUFJKLTBPUkpqeFlHX1VNcmhZdjI2S1ZEaEJtdHBTRU9XY2tpNlRsNG9taFlBcWg5d3l4cEJaWDZOR0Y2MUhQY0R1cDl4S0xkeUpUVl9FZmJISnNyRnBKZVV4dXkyYnAxWmNwRXEzNjM?oc=5",
-   "src": "코리아리포트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-16 08:55",
    "s": "010120.KS",
    "nm": "LS ELECTRIC",
@@ -4041,7 +4027,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-16 10:00",
@@ -4225,7 +4211,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-16 14:18",
@@ -4352,7 +4338,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-16 16:18",
@@ -4437,7 +4423,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-16 18:48",
@@ -4565,7 +4551,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-17 02:00",
@@ -4680,7 +4666,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 51
+   "more": 58
   },
   {
    "d": "2026-12-17 06:00",
@@ -4779,7 +4765,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-17 07:52",
@@ -4864,7 +4850,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-17 08:45",
@@ -4935,7 +4921,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-17 09:09",
@@ -4950,7 +4936,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 42
   },
   {
    "d": "2026-12-17 09:17",
@@ -5007,7 +4993,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-17 10:19",
@@ -5064,7 +5050,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-17 10:38",
@@ -5079,7 +5065,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-17 11:01",
@@ -5150,7 +5136,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 26
   },
   {
    "d": "2026-12-17 13:58",
@@ -5221,7 +5207,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 22
   },
   {
    "d": "2026-12-17 14:25",
@@ -5236,7 +5222,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-17 14:31",
@@ -5279,7 +5265,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 47
   },
   {
    "d": "2026-12-17 14:43",
@@ -5294,7 +5280,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 39
+   "more": 46
   },
   {
    "d": "2026-12-17 14:44",
@@ -5309,7 +5295,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 27
   },
   {
    "d": "2026-12-17 14:59",
@@ -5352,7 +5338,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 99
+   "more": 120
   },
   {
    "d": "2026-12-17 15:04",
@@ -5494,7 +5480,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 17
   },
   {
    "d": "2026-12-17 17:20",
@@ -5565,7 +5551,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 21
   },
   {
    "d": "2026-12-17 18:21",
