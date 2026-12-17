@@ -29,6 +29,7 @@ const S=[
   ['today-eng','오늘 · 겨루기 계좌 있음',1,1],
   ['flow','물길',1,1],
   ['flow-open','물길 · 물길 하나 화면',0,0],
+  ['flow-open','동작 · 물길 하나: 상태 말이 겹치지 않고(이름표 칸 · 강도 줄엔 점과 방향만) 탭 막대 밑 가림막이 있음',0,0,null,"const L=[...document.querySelectorAll('#view .cmd.now>span')].map(x=>x.textContent.trim());if(!L.includes('상태'))return '상태 이름표 칸이 없음';const b=[...document.querySelectorAll('#view .verdict>b')].map(x=>x.textContent).find(t=>t.includes('물길')&&t.includes('강도'));if(!b)return '강도 줄이 없음';if(/얕음|고이는|흐름이 보임|세게 흐름|넘치는/.test(b))return '강도 줄에 물 높이 이름이 또 나옴: '+b;if(document.querySelector('#view .cmd.now .sub'))return '이름표 아래 설명 글이 남아 있음';const f=document.querySelector('.tfade');if(!f||getComputedStyle(f).position!=='fixed')return '탭 막대 밑 가림막이 없음';const g=glue('반도체·광부품');if(!g.includes(String.fromCharCode(8288)+'·'))return '가운뎃점 앞이 안 붙음';return ''"],
   ['flow-cand','물길 · 신호 전 후보 화면',0,0],
   ['home','단련장',0,0],
   ['home-pick','단련장 · 골라서 하기 화면',0,0],
