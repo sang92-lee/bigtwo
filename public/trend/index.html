@@ -1616,7 +1616,7 @@ async function fix1209(){const F='tt-fix1209';try{{const b=loadBal();if(b.cash<0
   if(localStorage.getItem(F))return;const M=loadMine(),L=M.filter(h=>h.trades&&h.trades.length===1&&h.trades[0][4]==='처음 넣은 보유'&&h.trades[0][0]>='2026-12-08');
   if(L.length){if(!FXV)try{FXV=(await quote('KRW=X')).price}catch(e){}const b=loadBal();for(const h of L){const t0=h.trades[0];t0[4]='';b.cash=Math.max(0,Math.round((b.cash||0)+tradeCash(h.s,t0)))}saveBal(b);saveMine(M)}
   localStorage.setItem(F,'1')}catch(e){}}
-// 12/17 해기 "종목 추가로 마벨을 넣었더니 추가 매수가 아니라 기존 게 사라지고 다 꼬였어": 전에는 이미 있는 종목을 '＋ 종목 추가'로 넣으면 수량·평단을 새 값으로 덮어쓰고 기록은 옛것 그대로 둠 → 이제 추가 매수로 합침.
+// 12/17 해기 "종목 추가로 넣었더니 추가 매수가 아니라 기존 게 사라지고 다 꼬였어": 전에는 이미 있는 종목을 '＋ 종목 추가'로 넣으면 수량·평단을 새 값으로 덮어쓰고 기록은 옛것 그대로 둠 → 이제 추가 매수로 합침.
 // 이미 꼬인 종목은 기록(옛 매수)과 지금 수량이 다름 → 지금 적힌 수량·값을 추가 매수 한 줄로 넣어 합침(qtyGap이 찾고 fixQty가 고침)
 const qtyGap=h=>{if(!h||!h.trades||!h.trades.length||!(+h.qty>0))return null;let q=0;for(const[,k,n]of h.trades)q=k==='매수'?q+n:Math.max(0,q-n);return q>0&&q!==+h.qty?q:null};
 function fixQty(s){const M=loadMine(),h=M.find(x=>x.s===s);if(!h||!qtyGap(h))return;const nq=+h.qty,np=+h.cost,last=h.trades[h.trades.length-1][0],d=h.date&&h.date>last?h.date:today();rebuild(h);saveMine(M);applyTrade(s,'매수',nq,np,d,'')}
