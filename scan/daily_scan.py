@@ -88,6 +88,8 @@ for _k in range(2):
             except Exception: pass
     STALE = _stale()
 print('stale', len(STALE), '/', len(frames))
+if len(STALE) > 0.05 * len(frames):   # 12/18 낮: 961/2728이 빈 채로 돌아 아침 신호 4개를 0개로 덮어씀 → 이럴 땐 아무것도 안 쓰고 멈춤(앞선 파일 지킴)
+    print('최근 하루가 빈 종목이 5%를 넘어 멈춤 · 앞선 파일을 그대로 둠'); sys.exit(3)
 
 def rs(c):
     r = lambda k: c[-1] / c[max(0, len(c) - 1 - k)] - 1
