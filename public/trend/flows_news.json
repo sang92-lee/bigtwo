@@ -1,7 +1,7 @@
 {
- "t": "2026-12-18T12:27:35+09:00",
+ "t": "2026-12-18T14:27:31+09:00",
  "n": 400,
- "new": 38,
+ "new": 8,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,118 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-12 08:29",
-   "s": "005380.KS",
-   "nm": "현대차",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "",
-   "t": "현대차의 아르헨티나 법인 과반 지분 인수와 33년 만의 직접 경영 전환 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNd2VFdnZQWDVGVlFuTkg1SnpFVVZ0dHViRFQwNDdSVlVTdFBIZEwtMGhhNG8zNzM3dWR4V0UzNkI5TjdXWUtZaDhIbDRPN3FYRFpnTTI3alV0azNzY3ZReGNrS1gxelYyZmVkMG14RmxfUGZlR0lBRDJya3ZrREhPSm5n?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-12 08:54",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "HD현대중공업, 초대형 가스운반선 2척 수주 초읽기 - 더구루",
-   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBocHAwMG9JU0N5WHMzcDNwd2lPUXZPVUpORk1ZZThUa1JRazFIbHQ4N2pFekQ0MXhNVGhXQjNXUS1ScUVrbnJaMFh6NU1aWkFVcWRoZFZBcXZMLVZtQ3pQRjhvRQ?oc=5",
-   "src": "더구루",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-12 08:55",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "5개국 법률 장벽 넘었다…CJ 사료·축산사업 1조원대 매각 이끈 광장 - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBya1pfamJsZ2NaTFZ1aERsT0dBaHNGS1hRaGE3eG5qcEFCTmRDODJLZThrMC1FN3JvVXRvbkFqM2RBY3dtS0sxQ1daRUl1TXREOVVsSnhMTEFKeEtxZ2tpWVdWcG93T3ZNUjZ30gFwQVVfeXFMTlVsWEl3Z1lLRFBKcFRBeGFzVHdSV1pRU2lsTm5UM2FDNEMybVZiLWlPWm9LWmpwOUNzOUFvQmNBZXIycVM1SU43ck44anBrWDROa1duZXZzZnRMbWRqbFNqejF2eVVRc0tyVkxKZ0RFdQ?oc=5",
-   "src": "머니투데이",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-12 09:09",
-   "s": "UBER",
-   "nm": "우버 UBER",
-   "f": "robotaxi",
-   "fk": "자율주행",
-   "b": "",
-   "t": "Zero To Sixty: Tesla And SpaceX Call Off Merger, Rivian Unveils Uber Robotaxi With Lost-Item Cameras And Lucid Details Sub-$50,000 Platform",
-   "u": "https://stocktwits.com/news-articles/markets/equity/zero-to-sixty-tesla-and-space-x-call-off-merger-rivian-unveils-uber-robotaxi-with-lost-item-cameras-and-lucid-details-sub-50-000-platform/cN5pybFR9zT?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-12 09:30",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, 올해 누적 수주 113억 달러 돌파 - 거제통영오늘신문",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBrblZIVXFZQWtTZ1k1Ylg1WUdNMzZZcEVXMVdweTVUenh2c1lVeUNhQnl1QmN3RkcxU2JmYTZ0ZEUxX05ISEJiWGpLY2I0SDM0WE9zc1loZng3OGhUMkFyN1VDMld4a2psUG5n?oc=5",
-   "src": "거제통영오늘신문",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-12 10:00",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 조 단위 인수 '전장·HVAC'에 방점…LG와 각축전 예고 - MTN 머니투데이방송",
-   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1NUG5yem1yNU5HOGliYjdNWGFKMGRQUThOcFNySU9KOFBUeWdXLThXWm1SLWZLdjZ2STIzek40SWhLb1BfREZ3RTVjWmlIVUhoZ0UtZEZMaGw3YURBMEpv?oc=5",
-   "src": "MTN 머니투데이방송",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-12 10:00",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "삼성전자, 조 단위 인수 '전장·HVAC'에 방점…LG와 각축전 예고 - MTN 머니투데이방송",
-   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1NUG5yem1yNU5HOGliYjdNWGFKMGRQUThOcFNySU9KOFBUeWdXLThXWm1SLWZLdjZ2STIzek40SWhLb1BfREZ3RTVjWmlIVUhoZ0UtZEZMaGw3YURBMEpv?oc=5",
-   "src": "MTN 머니투데이방송",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-12 10:37",
-   "s": "AMZN",
-   "nm": "아마존 AMZN",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Amazon's $5 delivery warning puts shoppers on alert",
-   "u": "https://www.thestreet.com/investing/amazons-5-dollar-delivery-warning?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-12 11:29",
    "s": "000210.KS",
@@ -1159,7 +1047,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 59
+   "more": 60
   },
   {
    "d": "2026-12-14 10:45",
@@ -2010,7 +1898,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 150
+   "more": 151
   },
   {
    "d": "2026-12-15 08:20",
@@ -2025,7 +1913,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-15 08:26",
@@ -2040,7 +1928,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 320
+   "more": 321
   },
   {
    "d": "2026-12-15 09:01",
@@ -2297,7 +2185,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 227
+   "more": 234
   },
   {
    "d": "2026-12-15 12:57",
@@ -2523,7 +2411,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-15 15:57",
@@ -2568,7 +2456,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-15 16:06",
@@ -2583,7 +2471,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-15 16:28",
@@ -2668,7 +2556,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 3
   },
   {
    "d": "2026-12-15 17:06",
@@ -2993,7 +2881,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-16 06:15",
@@ -3191,7 +3079,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1033
+   "more": 1076
   },
   {
    "d": "2026-12-16 08:28",
@@ -3206,7 +3094,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 306
+   "more": 316
   },
   {
    "d": "2026-12-16 08:29",
@@ -3292,7 +3180,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-16 08:39",
@@ -3419,7 +3307,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-16 10:00",
@@ -3603,7 +3491,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-16 14:18",
@@ -3815,7 +3703,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-16 18:48",
@@ -3943,7 +3831,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 27
   },
   {
    "d": "2026-12-17 02:00",
@@ -4058,7 +3946,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 80
+   "more": 88
   },
   {
    "d": "2026-12-17 06:00",
@@ -4157,7 +4045,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 28
   },
   {
    "d": "2026-12-17 07:52",
@@ -4242,7 +4130,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-17 08:45",
@@ -4313,7 +4201,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 28
   },
   {
    "d": "2026-12-17 09:09",
@@ -4328,7 +4216,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 60
+   "more": 66
   },
   {
    "d": "2026-12-17 09:17",
@@ -4385,7 +4273,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-17 10:19",
@@ -4442,7 +4330,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-17 10:38",
@@ -4457,7 +4345,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-17 11:01",
@@ -4514,7 +4402,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-17 13:49",
@@ -4529,7 +4417,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 41
   },
   {
    "d": "2026-12-17 13:58",
@@ -4600,7 +4488,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 38
   },
   {
    "d": "2026-12-17 14:25",
@@ -4615,7 +4503,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-17 14:31",
@@ -4658,7 +4546,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 68
+   "more": 75
   },
   {
    "d": "2026-12-17 14:43",
@@ -4673,7 +4561,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 67
+   "more": 74
   },
   {
    "d": "2026-12-17 14:44",
@@ -4688,7 +4576,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 41
   },
   {
    "d": "2026-12-17 14:48",
@@ -4705,6 +4593,20 @@
    "big": false
   },
   {
+   "d": "2026-12-17 14:50",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "[PF 인사이드] DL이앤씨, 홈플러스 울산점 매각 순항…재무적 파급은 - 블로터",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE15MERqeXdDYnMyYWxhWEpWMFJiZWplcEpmZm1LTmM3SHZUQkxaLTdsWDVrNGwxRUtwMElkRkV1RG1SU1M4YXdla2kzSVRfQmdyM3VYWlJKRDk0YnZtRHJpTmtyWGJVdERi0gFsQVVfeXFMTkNDZ2xwd3NCbm00SEFBSlkwYWJDVXROT09iMVh5amZCZjM1NF9QRE85T0llb3lHTVhBRzMtYnQ4dlY3bWZPaGJ3Wno2VUg0WFY3UlhyWmlPSjV4NlNPTDNtVzY2OHpFNDhyTXhP?oc=5",
+   "src": "블로터",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-17 14:59",
    "s": "034730.KS",
    "nm": "SK",
@@ -4717,7 +4619,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-17 14:59",
@@ -4732,7 +4634,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-17 14:59",
@@ -4747,7 +4649,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 184
+   "more": 206
   },
   {
    "d": "2026-12-17 15:04",
@@ -4835,20 +4737,6 @@
    "big": true
   },
   {
-   "d": "2026-12-17 15:53",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "[PF 인사이드] DL이앤씨, 홈플러스 울산점 매각 순항…재무적 파급은 - Daum",
-   "u": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE8tYV9pWlVVc0F0RS1VYUVwTTYtSWh6WG5ueXdfZk0ycGdXaV9PczMtTF9keS12R1pnOU90UDdTUWFGUkdOSlE?oc=5",
-   "src": "Daum",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-17 16:02",
    "s": "373220.KS",
    "nm": "LG에너지솔루션",
@@ -4861,7 +4749,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-17 16:02",
@@ -4876,7 +4764,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-17 16:49",
@@ -4891,7 +4779,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 29
   },
   {
    "d": "2026-12-17 17:20",
@@ -4905,7 +4793,8 @@
    "src": "조세일보",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-17 17:25",
@@ -4920,7 +4809,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 6
   },
   {
    "d": "2026-12-17 17:25",
@@ -4935,7 +4824,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-17 17:25",
@@ -4950,7 +4839,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-17 17:36",
@@ -4965,7 +4854,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 33
   },
   {
    "d": "2026-12-17 18:21",
@@ -5008,7 +4897,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-17 22:53",
@@ -5119,6 +5008,20 @@
    "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE54YU1Rb0hrREVUdzdlNWE0eVRqQzkwUzhuNVE0Uy1xdzVkSnR3a1JaUVNVbE5xdzRybnl6UVNHOXMzMm45OVdCaVE5SktZam9Ib2NuUTlNNEhKZkxJbXVXQWV2RHdYelFWX3VwLUlldUFzZw?oc=5",
    "src": "톱스타뉴스",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 00:03",
+   "s": "041510.KQ",
+   "nm": "에스엠",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "음악·공연",
+   "t": "\"에스엠, 디어유 지분 인수로 실적 개선 전망\"-IBK - TradingView",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Ta1hOVElrYlRGNV91XzhPOVZYc3lMc09Sa0xXZWh1bFBid2kxYXU3SlZBNERIUGRqU05YV1NPWElmMERRenhRUkxNVXFmd1dsd3hLSzFPTWhtcHFLUF9TZV9sLV9vS3l5?oc=5",
+   "src": "TradingView",
+   "ma": true,
    "warn": false,
    "big": false
   },
@@ -5457,7 +5360,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-18 09:01",
@@ -5472,7 +5375,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-18 09:08",
@@ -5487,7 +5390,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 25
   },
   {
    "d": "2026-12-18 09:10",
@@ -5502,7 +5405,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 14
   },
   {
    "d": "2026-12-18 09:13",
@@ -5643,7 +5546,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 45
   },
   {
    "d": "2026-12-18 10:09",
@@ -5658,7 +5561,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 14
   },
   {
    "d": "2026-12-18 10:13",
@@ -5809,6 +5712,105 @@
    "b": "최전선 모델",
    "t": "Jim Cramer gives blunt warning about Anthropic stock",
    "u": "https://www.thestreet.com/investing/stocks/jim-cramer-gives-blunt-warning-about-anthropic-stock?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 12:31",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "현대건설, 도시정비사업 수주 15조 원 돌파…GS건설은 CP 4년 연속 우수등급 - 뉴스티앤티",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xTTBOdVZQV21WdHlJSUcxaUVDRDVCYjBzMDV5WEt3UUVuaDRidjJCRGFuZXhvWktqblFkTFlZVWs1VnVHTEFyLW40cEVWX19ncy1jOWJ6d0h2SGZiQVNaZFVlM0ZGYXF2SlE?oc=5",
+   "src": "뉴스티앤티",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-18 12:58",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "[마켓트래커] SK실트론 인수 앞둔 두산그룹, 두산에너빌리티 주가 방어가 관건 - 이코노미트리뷴",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5pQmpKOTM5THRuaVZhWmR2UDRRTlB2U1NEaDRiZnhtbEUxUFE4dG9CY1dFWUlBRFF0Rjk1SWFXbExBZGRvSXZiVG05YkZ6MnJ6cmJ2bk92VGpDeHd6SERKZFhlOVVJY0oteC0zLTM0ZjlLUnlJdnlN?oc=5",
+   "src": "이코노미트리뷴",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 13:30",
+   "s": "010140.KS",
+   "nm": "삼성중공업",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "수주 호황 속 리스크 선제 차단…삼성중공업, 공정위 CP 평가 'AA' - 파이낸셜포스트",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9INEhKQVN1X1M4bGxSYjhZc0s0WmJRWDY3RURSdW91c1ZnLXZCdG01N2JCUFljUklnS1VScmp0ZXgyMXVHOFMwemRsXzdDNTRXVzh4RjBHbmFYUGl4eTBsQ19kMG1jOTRoc0diREFXSWxaMTg4?oc=5",
+   "src": "파이낸셜포스트",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 13:30",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[건설 Pick] GS건설·대우건설·현대건설, 준법경영·원자력 시공·도시정비 수주 - 라이센스뉴스",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5jWW1rUVhOaWR4UWJXbXZ6YS0wMGJ1eWo4Q3g3R29qajZFQm9kZnJqSDNUejB1aXUydHBrQ1plNkNUWTlGUWFoU0lkMmNIVGtvcjBMQmhRdnlvU21YT0hILVBUc0VSbGpXQ2ow?oc=5",
+   "src": "라이센스뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 13:40",
+   "s": "062040.KS",
+   "nm": "산일전기",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "산일전기, 유럽 변압기 공급계약 395억 원…계약기간 2032년 3월까지 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBMSlZEM1RkODZ4T2dtS01LNzltMHNhRHdMRXU0ZGt5YzBvOFMzd0xsZUczdFN2Q3FWa0hUaS1PbE5ETy1fMFU3dXd5QXU5MUtBc3U4LTVIc0h2TDBwUXRHUzRUTjBRbDIzb25Zaw?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
+   "d": "2026-12-18 13:49",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대중공업 장중 6.76% 상승…美 조선소 인수는 “확정 사항 없어” - 잡포스트",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5Jc1poSEhLekRGSXZBYXV2OXBYSEJrb2FnMVBBellvVG9pZEdPQXl2aTFRZlN5R29wOVctcUY4bGk4eGJ0MDFDVzR0ZWJfWURMODkxV1B5WEV3emItN0RTREtwYXU4UmNUUHdOYVBn0gFyQVVfeXFMT2EtSUc5WFF0bm5zWk9ocVhINWhYS2gxSWVjYkhsVVdXZEJTX0Jvb214QW56clJrNE5GTEw5U0RodXVzX205U2g1WDJaR2tPeTc2UkNCaElaMTJmb0g1TE9YTHowaW1Nb3ZZdEp4d3F3Mm5R?oc=5",
+   "src": "잡포스트",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 13:51",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Chamath Palihapitiya Warns AI ‘Downward Spiral’ Risks Recession — But Nvidia’s Chip Demand Defies Dot-Com Fears",
+   "u": "https://stocktwits.com/news-articles/markets/equity/chamath-palihapitiya-ai-downward-spiral-risks-recession-nvidia-chip-demand-defies-dot-com-fears/cNddaWbRaPJ?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": true,
