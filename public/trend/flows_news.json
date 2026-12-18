@@ -1,7 +1,7 @@
 {
- "t": "2026-12-18T18:27:31+09:00",
+ "t": "2026-12-18T18:56:01+09:00",
  "n": 400,
- "new": 9,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,48 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-13 06:15",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, 칠레 잠수함 수주에 '구리·리튬 대금 결제' 승부수 - 리드경제",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBtVzVBeWU2TnV3R1ltellmUnRfdWRHRWhHOWZRcDRCUDBHYmxIN2lCNjBRenJWakFITjhCYUNncHZaaXVQMFp6X3NuWnliSGRzQkN1ME1UUXhlMVNTRnI2SHBmejBTSUhobGZlbHJMTDE?oc=5",
-   "src": "리드경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-13 08:43",
-   "s": "253450.KQ",
-   "nm": "스튜디오드래곤",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "스튜디오드래곤, ‘스토브리그’ 제작사 길픽쳐스 인수 - JTBC",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9wMVUzX2R4M1RkMi1FOHk4RUt2Vm9iaU53akp6aVhnQ041a3NxT3hKQVJkTEs4WGxIYlp5MHJfNEdTdklic2JRMVJGYmVDandPSEsyTQ?oc=5",
-   "src": "JTBC",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-13 09:14",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 2년간 M&A 25조원…추가 빅딜 기대감 - 뉴스투데이",
-   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE00dl9wWjlBQUExX2huVTJWNVpCdnlpMUZ6N3JZMTZiZlFSc2x2MnQ3N193cWM4ME1kd3pSOGFKZW0weVpBNXV3MUJDdjB6cFp6UTBMRVhFemk3U1J4RWc?oc=5",
-   "src": "뉴스투데이",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-13 10:17",
    "s": "000500.KS",
@@ -1631,7 +1589,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-15 08:26",
@@ -1646,7 +1604,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 323
+   "more": 324
   },
   {
    "d": "2026-12-15 09:01",
@@ -1903,7 +1861,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 239
+   "more": 241
   },
   {
    "d": "2026-12-15 12:57",
@@ -2274,7 +2232,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-15 17:06",
@@ -2599,7 +2557,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-16 06:15",
@@ -2797,7 +2755,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1162
+   "more": 1205
   },
   {
    "d": "2026-12-16 08:28",
@@ -2812,7 +2770,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 335
+   "more": 344
   },
   {
    "d": "2026-12-16 08:29",
@@ -2898,7 +2856,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-16 08:39",
@@ -3039,7 +2997,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-16 10:00",
@@ -3223,7 +3181,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-16 14:18",
@@ -3563,7 +3521,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-17 02:00",
@@ -3678,7 +3636,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 103
+   "more": 111
   },
   {
    "d": "2026-12-17 06:00",
@@ -3777,7 +3735,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-17 07:52",
@@ -3862,7 +3820,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-17 08:45",
@@ -3933,7 +3891,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-17 09:09",
@@ -3948,7 +3906,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 80
+   "more": 87
   },
   {
    "d": "2026-12-17 09:17",
@@ -4005,7 +3963,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-17 10:19",
@@ -4062,7 +4020,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-17 10:38",
@@ -4077,7 +4035,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 28
   },
   {
    "d": "2026-12-17 11:01",
@@ -4134,7 +4092,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-17 13:49",
@@ -4149,7 +4107,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 53
   },
   {
    "d": "2026-12-17 13:58",
@@ -4220,7 +4178,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 50
   },
   {
    "d": "2026-12-17 14:25",
@@ -4235,7 +4193,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-17 14:31",
@@ -4278,7 +4236,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 89
+   "more": 96
   },
   {
    "d": "2026-12-17 14:43",
@@ -4293,7 +4251,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 88
+   "more": 95
   },
   {
    "d": "2026-12-17 14:44",
@@ -4308,7 +4266,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 52
   },
   {
    "d": "2026-12-17 14:48",
@@ -4381,7 +4339,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 250
+   "more": 272
   },
   {
    "d": "2026-12-17 15:04",
@@ -4481,7 +4439,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-17 16:02",
@@ -4496,7 +4454,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-17 16:49",
@@ -4511,7 +4469,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 38
   },
   {
    "d": "2026-12-17 17:20",
@@ -4526,7 +4484,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-17 17:25",
@@ -4541,7 +4499,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 21
   },
   {
    "d": "2026-12-17 17:25",
@@ -4556,7 +4514,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-17 17:25",
@@ -4571,7 +4529,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 12
   },
   {
    "d": "2026-12-17 17:36",
@@ -4586,7 +4544,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 42
   },
   {
    "d": "2026-12-17 18:21",
@@ -4629,7 +4587,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-17 22:53",
@@ -4658,7 +4616,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-17 23:00",
@@ -4827,6 +4785,21 @@
    "ma": false,
    "warn": true,
    "big": true
+  },
+  {
+   "d": "2026-12-18 01:49",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노베이션, SK인천석유화학 지분 50% 매각 - 디일렉",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBNdEVVSzNjSWNwSEtIVHJwZG12N2J2RG9tZFBNdE14NTZzVHpseFJTQ3VIWFd1WXZYdlM1ZlJRTnZKeHFYSUJCTjlzTm1ZbnNxSTNqVi1Ka3JLeGFpcERNOF9wdDFPQQ?oc=5",
+   "src": "디일렉",
+   "ma": true,
+   "warn": true,
+   "big": true,
+   "more": 5
   },
   {
    "d": "2026-12-18 02:55",
@@ -5011,20 +4984,6 @@
    "big": false
   },
   {
-   "d": "2026-12-18 07:57",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK인천석유화학 지분 50%, 글로벌 트레이더 비톨이 인수 - 에너지플랫폼뉴스",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5YLVhEVTBRR1Rvejh4VTV4OHZRZ0h3WDRYNzBncjRsazRzUFZ1dnlheFdrd21YSEtnUFNnWmVKZ3BiUTNpOTY4cUxrbkNyQ3ZFZFhXcWpFVU1kU05TQWpBMzhDSWR1cGlfaGRxVNIBcEFVX3lxTE5ha2txOGFUeFN1bExXVTJZTTEwQ1ZQMjBLZVN2SWE2WlB0LU54WnFETkpmTm9VbF9GU1FLMEprVkFwU0h2aEdTY3E2NE84eHpZdTlsZk9uZkhNY3VTYW1XOC1pTm0zdkg1dDlVdkNVMUg?oc=5",
-   "src": "에너지플랫폼뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-18 08:14",
    "s": "MU",
    "nm": "마이크론 MU",
@@ -5107,7 +5066,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-18 09:01",
@@ -5122,7 +5081,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-18 09:08",
@@ -5137,7 +5096,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 62
   },
   {
    "d": "2026-12-18 09:10",
@@ -5152,7 +5111,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 39
   },
   {
    "d": "2026-12-18 09:13",
@@ -5265,7 +5224,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 67
+   "more": 103
   },
   {
    "d": "2026-12-18 10:00",
@@ -5308,7 +5267,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-18 10:13",
@@ -5337,7 +5296,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 27
   },
   {
    "d": "2026-12-18 10:23",
@@ -5380,7 +5339,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 7
   },
   {
    "d": "2026-12-18 11:17",
@@ -5409,6 +5368,35 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-18 11:22",
+   "s": "005380.KS",
+   "nm": "현대차",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "",
+   "t": "LG전자 냉각 수주 3조원 추정…현대차증권, 목표가 26만원 유지 - Traders Union",
+   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcFFfY2JnWlgyOXhtdUE1NGlsQllLQlMxT3F5RmNOV0NfM1Vrd3hSV282SGxUX3hlbHZwdEhHbG1lLUJpRk53RmMtanpmTDRyWU54RUczU3BTTnVaSDdHNl9ZZjQ4T3lhekdxVU0wZTF4dm1mSUUwVzdBN2g4ei1MZ092ZWx2Zjl0Y3I3QU42NERNeWd2cXNxbm1nNmk?oc=5",
+   "src": "Traders Union",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-18 11:24",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노, 석화사업 지분 절반 비톨에 매각 - 이투뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBaRVJLUm11REp2TVpWVnk0TnlEV0pSZmZIeTJzTHlSX2N0MVF4TFk3RWk1MGYwMXZXTlRBZzhMTWpfcWpDMjNid2tHb2pzaUhNazZYdkpYSVNzWFRrbWhCcUloSnUtTE3SAWtBVV95cUxQdFpxd2Jfall5T1poZEtMcmZUdWlVNnotb0VaWm5YODByUWhnMmRhczByQ2FwSzVHa2xDUGRsQXR5MjVlZmJmV0Z6NGNmVVV5SmhRUjducU9qTmQ0QlJZVmR2WkNSMldhOW1MSQ?oc=5",
+   "src": "이투뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-18 11:25",
@@ -5549,7 +5537,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-18 13:42",
@@ -5677,7 +5665,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-18 15:52",
@@ -5748,7 +5736,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 3
   },
   {
    "d": "2026-12-18 17:03",
@@ -5819,6 +5807,20 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-18 18:34",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Micron guidance underwhelms; Bank of Japan lifts rates - what’s moving markets",
+   "u": "https://finance.yahoo.com/markets/articles/micron-guidance-underwhelms-bank-japan-093423379.html?.tsrc=rss",
+   "src": "what’s moving markets",
+   "ma": false,
+   "warn": false,
+   "big": false
   }
  ]
 }
