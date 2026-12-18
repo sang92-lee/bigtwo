@@ -1,176 +1,6 @@
 [
  {
   "d": "2026-12-12",
-  "id": "build",
-  "k": "건설",
-  "new": false,
-  "q": "건설(시공 인력) 물길로 돈이 오나, 아니면 왜 빠지나?",
-  "reason": "아직 모르는 물길이고 공부한 적이 없음",
-  "flowing": "no",
-  "flow_note": "3종목 모두 50일·200일선 아래, 큰 거래량 상승 11/하락 17. 업종 순위 126위/130, 송전선·관로 공사 그룹은 5점으로 꼴찌. 추천 144종목에 이 업종은 0개예요.",
-  "num": {
-   "n": 3,
-   "r1m": -4.1,
-   "r3m": -14.7,
-   "a50": 0,
-   "a200": 0,
-   "a50h": [
-    0,
-    1,
-    0
-   ],
-   "acc": 11,
-   "dis": 17,
-   "pw": 1,
-   "tr": "down"
-  },
-  "hyp": [
-   {
-    "t": "인공지능 투자 둔화 걱정이 데이터센터 시공주로 번졌어요",
-    "for": [
-     "반도체 ETF(SMH) 석 달 -21.1%, 기술 ETF(XLK) -15.2%로 같이 빠짐 (지도 숫자, 2026-12-11)",
-     "오픈AI 매출이 내부 목표보다 약 20% 낮다는 월스트리트저널 보도 뒤 나스닥 -2.4% (Bloomberg, 2026-12-04)",
-     "11월 25일 인공지능 매도 때 콴타 -8.1%, 엠코 -4.5%, 회사 소식은 없었음 (GuruFocus, 2026-11-25)"
-    ],
-    "against": [
-     "3분기 수주잔고 최대: 콴타 637억, 컴포트 178.1억, 엠코 185.7억 달러 (각 회사 실적 발표, 2026-10)",
-     "엠코 데이터센터 수주잔고 87.4억 달러로 1년 새 두 배 넘음 (엠코 실적 발표, 2026-10-29)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "중간선거 뒤 데이터센터 규제 걱정이 커졌어요",
-    "for": [
-     "번스타인: 규제 위험에 놓인 데이터센터 계획이 249→306기가와트로 늘어남 (Benzinga, 2026-11)"
-    ],
-    "against": [
-     "같은 번스타인 분석에서 전체 영향은 2~4%뿐이라고 봄, 원래 보고서는 확인 못 함"
-    ],
-    "conf": "낮음"
-   },
-   {
-    "t": "금리 5% 언저리와 비싼 주가 부담이에요",
-    "for": [
-     "10년 국채 금리가 12월 초 약 5%, 12월 11일 4.87~4.90% (시장 금리 자료, 2026-12-11)"
-    ],
-    "against": [
-     "금리에 민감한 부동산 ETF(XLRE)는 석 달 +1.9%로 50일선 위라서 금리 설명이 약해요"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "돈은 분명히 빠지고 있어요. 가장 그럴듯한 이유는 인공지능 투자 둔화 걱정이 시공주로 번진 거예요. 하지만 세 회사 수주잔고가 사상 최대이고, 선거·금리 이유와 섞여 있어서 확정하지 않아요.",
-  "why": "",
-  "wrong": "반도체가 반등하는데 건설주만 계속 50일선 아래에 있거나, 4분기 수주잔고가 줄면 인공지능 걱정이 아닌 건설 자체 문제(이익률·일감 감소)예요.",
-  "next": "2027년 2월 말쯤 4분기 실적에서 수주잔고가 콴타 637억·컴포트 178억·엠코 186억 달러보다 느는지, 50일선 위 종목 수가 0개에서 늘어나는지 봐요.",
-  "chain": [],
-  "chk": [
-   "지도의 '3종목 모두 50일선 아래로 빠지는 중' → 맞음. 컴포트시스템즈 12월 10일 -7%로 1,077달러, 1년 고점 2,073.99달러 (MarketBeat·GuruFocus)"
-  ],
-  "src": [
-   {
-    "t": "OpenAI Revenue Slowdown Report Fuels Global AI Selloff",
-    "u": "https://www.bloomberg.com/news/articles/2026-12-04/openai-is-falling-behind-internal-revenue-target-wsj-says",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "Quanta Services (PWR) Stock Is Down 8.1% Today in Broad AI-Led Selloff",
-    "u": "https://www.gurufocus.com/news/9220503/quanta-services-pwr-stock-is-down-81-today-in-broad-ailed-selloff",
-    "d": "2026-11-25"
-   },
-   {
-    "t": "Quanta Services Reports Third Quarter 2026 Results",
-    "u": "https://www.morningstar.com/news/pr-newswire/20261029da84216/quanta-services-reports-third-quarter-2026-results",
-    "d": "2026-10-29"
-   },
-   {
-    "t": "EMCOR Group Reports Record Third Quarter 2026 Results",
-    "u": "https://www.financialcontent.com/article/bizwire-2026-10-29-emcor-group-inc-reports-record-third-quarter-2026-results",
-    "d": "2026-10-29"
-   },
-   {
-    "t": "Comfort Systems USA Reports Third Quarter 2026 Results",
-    "u": "https://www.financialcontent.com/article/bizwire-2026-10-22-comfort-systems-usa-reports-third-quarter-2026-results",
-    "d": "2026-10-22"
-   },
-   {
-    "t": "AI Stocks Got Hammered After Midterms, but This Analyst Says the Panic Is Overblown",
-    "u": "https://www.benzinga.com/analyst-stock-ratings/analyst-color/26/11/63002288/ai-stocks-got-hammered-after-midterms-but-this-analyst-says-the-panic-is-overblown",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "Treasury Yields Snapshot: December 11, 2026",
-    "u": "https://seekingalpha.com/article/4977291-treasury-yields-snapshot-december-11-2026",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "Comfort Systems USA Stock Price Down 7.1% on Insider Selling",
-    "u": "https://www.marketbeat.com/instant-alerts/price-comfort-systems-usa-nyse-fix-stock-price-down-71-on-insider-selling-2026-12-10/",
-    "d": "2026-12-10"
-   }
-  ],
-  "px": {
-   "PWR": 596.07,
-   "EME": 639.48,
-   "FIX": 1098.47
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "시공 인력",
-    "d": "2026-12-04",
-    "t": "오픈AI 매출 정체 보도로 데이터센터 투자 속도에 의문이 생겼어요",
-    "hit": "나스닥 -2.4%, 오픈AI 투자 영향이 큰 종목 -8~12%",
-    "who": [
-     {
-      "n": "Bloomberg",
-      "d": "2026-12-04",
-      "u": "https://www.bloomberg.com/news/articles/2026-12-04/openai-is-falling-behind-internal-revenue-target-wsj-says"
-     }
-    ]
-   },
-   {
-    "b": "시공 인력",
-    "d": "2026-11-03",
-    "t": "중간선거 뒤 주마다 데이터센터 규제가 세질 수 있다는 걱정이에요",
-    "hit": "번스타인 추정 규제 위험 계획 249→306기가와트, 전체 영향은 2~4% (2차 출처)",
-    "who": [
-     {
-      "n": "Benzinga",
-      "d": "2026-11-03",
-      "u": "https://www.benzinga.com/analyst-stock-ratings/analyst-color/26/11/63002288/ai-stocks-got-hammered-after-midterms-but-this-analyst-says-the-panic-is-overblown"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "시공 인력",
-    "d": "2026-10-29",
-    "t": "콴타 3분기 매출 120.1억 달러(1년 전 76.3억), 수주잔고 637억 달러로 최대예요. 765킬로볼트 큰 송전선은 아직 잔고에 거의 안 들어갔어요.",
-    "s": "Quanta Services 3분기 ",
-    "u": "https://www.morningstar.com/news/pr-newswire/20261029da84216/quanta-services-reports-third-quarter-2026-results"
-   },
-   {
-    "b": "시공 인력",
-    "d": "2026-10-22",
-    "t": "컴포트시스템즈 수주잔고 178.1억 달러(1년 전 93.8억)예요. 그래도 내년 전망을 안 내고 재무책임자가 바뀐다는 소식에 시간외 거래에서 6% 넘게 빠졌어요.",
-    "s": "Zacks",
-    "u": "https://www.zacks.com/stock/news/3014213/comfort-systems-q3-earnings-revenues-beat-estimates-backlog-surges"
-   },
-   {
-    "b": "시공 인력",
-    "d": "2026-12-10",
-    "t": "컴포트시스템즈 이사가 평균 1,144달러에 주식을 팔았고, 스티펠은 목표가를 1,808→1,482달러로 낮췄어요.",
-    "s": "MarketBeat",
-    "u": "https://www.marketbeat.com/instant-alerts/price-comfort-systems-usa-nyse-fix-stock-price-down-71-on-insider-selling-2026-12-10/"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-12",
   "id": "j-well-eab3a0eba0",
   "k": "시니어주거",
   "new": true,
@@ -12552,6 +12382,260 @@
     "t": "엔스케일이 마이크로소프트에서 받을 돈 438억 달러는 2033년 12월까지의 한도예요. 약속한 날짜에 용량을 내줘야 받을 수 있어요",
     "s": "Data Center Knowledg",
     "u": "https://datacenterknowledge.com/build-design/microsoft-exits-nscale-data-center-deal-over-uk-power-delays"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-19",
+  "id": "sec",
+  "k": "보안",
+  "new": false,
+  "q": "보안주에 돈이 정말 오나, 오면 왜 지금 오나 (AI 해킹 피해인가, 양자 암호 교체인가, 인수·합병 기대인가)",
+  "reason": "공부 뒤 큰 소식 2건: Zscaler Stocks Jump 8.63%, Tracking CrowdStrike Under Their  / Zscaler Stocks Jump 8.63%, Tracking CrowdStrike Under Their ",
+  "flowing": "yes",
+  "flow_note": "14개 모두 50일선 위(한 달 전 4→11→14), 한 달 가운데 값 +44.5%로 지도 전체 +4.4%보다 훨씬 세요. 장비 업종이 1위(91점)예요. 다만 소프트웨어 ETF는 50일선 아래예요.",
+  "num": {
+   "n": 14,
+   "r1m": 44.5,
+   "r3m": 22.6,
+   "a50": 14,
+   "a200": 14,
+   "a50h": [
+    4,
+    11,
+    14
+   ],
+   "acc": 91,
+   "dis": 52,
+   "pw": 4,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "AI 공격이 실제 피해로 번져 보안이 꼭 써야 하는 돈이 됐다",
+    "for": [
+     "메릴랜드가 12-11 AI 해킹으로 실업급여 시스템이 멈춰 비상사태를 선포했어요. AP 보도로는 최소 17개 주가 당했어요 (Route Fifty·WJLA)",
+     "올스테이트가 12-15 공시에서 11-18부터 AI 공격을 받았다고 밝혔어요. 메트라이프·아텐·프린시펄도 24시간 안에 공시했어요 (CIO Dive)",
+     "팔로알토 대표가 12-07 '지금 공격이 어느 때보다 많다'며, 해커 한 명이 19개 회사를 동시에 공격한 사례를 들었어요 (Fortune)",
+     "한국은 LG에너지솔루션이 사이버 공격으로 공장을 멈췄고, 지니언스가 12-07 상한가(+29.96%)를 쳤어요 (세계일보 12-09)"
+    ],
+    "against": [
+     "올스테이트는 피해가 '중요하지 않다'며 중대 사고 항목(1.05)이 아닌 일반 항목(8.01)으로 공시했어요. 바로 예산이 늘어날지는 몰라요",
+     "팔로알토 대표도 '겁낼 필요는 없다'고 했어요. 소프트웨어 ETF는 석 달 -3.0%에 50일선 아래예요"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "AI가 신원 관리 대상(에이전트)을 늘려 신원 보안 인수가 붙는다",
+    "for": [
+     "팔로알토가 클러치 시큐리티를 현금 약 5억 달러와 조건부 추가금에 사는 협상을 해요 (TechCrunch 12월)",
+     "추천 목록 139개 가운데 보안이 7개(옥타·팔로알토·크라우드·클라우드플레어·컴볼트·루브릭·세일포인트)예요"
+    ],
+    "against": [
+     "클러치의 1년 반복 매출은 약 1천만 달러라 약 50배 값이에요. 매출보다 기대가 앞서요",
+     "인수 확정 발표는 확인 못 했어요(협상 보도만 있어요)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "양자 암호 교체 기한이 장비 교체를 앞당긴다",
+    "for": [
+     "국가안보 시스템은 2027-01-01부터 새로 사는 장비가 새 암호를 지원해야 해요 (지도에 적힌 내용)",
+     "장비 업종 그룹 1위(91점), 통신장비 3위(90점)로 장비 쪽 힘이 가장 세요"
+    ],
+    "against": [
+     "원래 있던 일정을 다시 강조한 것이에요. 버리는 'AI 위협이 양자보다 훨씬 빨리 온다'고 했어요 (TIKR 12-16)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 아직 세게 와요. 가장 그럴듯한 이유는 AI 공격이 실제 피해로 번진 거예요. 12월에 최소 17개 주의 실업급여 시스템과 보험사 4곳이 AI 공격을 공시했어요. 신원 보안 인수와 양자 암호는 보조 이유예요. 다만 피해 회사들이 '중요하지 않다'고 했고, 소프트웨어 쪽은 약해요.",
+  "why": "AI를 쓴 공격이 실제 피해로 번졌어요. 12-11 메릴랜드가 비상사태를 선포했고 최소 17개 주 실업급여 시스템이 당했어요. 12-15에는 올스테이트 등 보험사 4곳이 AI 공격을 공시했어요. 한국은 LG에너지솔루션 공장이 멈췄어요. 에이전트 신원 보안 인수와 양자 암호 기한은 보조 이유예요.",
+  "wrong": "새 공격 공시가 멈추고 피해 회사들이 계속 '중요하지 않다'고 하면 틀린 거예요. 한국 소형주만 오르고 미국 소프트웨어가 50일선 아래에 머물러도 그래요. 2월 실적에서 전망을 올리지 않아도 마찬가지예요.",
+  "next": "2027-01-01 새 암호 구매 규칙 시행, 01-26 컴볼트 구독 반복 매출 12.05억 달러 이상인지, 메릴랜드 실업급여 시스템 복구 여부, 50일선 위 14개가 10개 아래로 줄어드는지 봐요",
+  "chain": [
+   {
+    "n": "신원·권한",
+    "sub": "에이전트 신원",
+    "note": "AI 에이전트와 서비스 계정이 새 침입 문이에요. 누가 무엇에 접근하는지 관리하는 회사로 인수 돈이 몰려요",
+    "cos": [
+     "팔로알토 PANW",
+     "옥타 OKTA",
+     "세일포인트",
+     "라온시큐어"
+    ],
+    "why": [
+     {
+      "nm": "팔로알토 PANW",
+      "why": "2월 사이버아크 인수를 마쳤고 클러치를 사는 협상 중이에요. 석 달 +28.2%, RS 97"
+     },
+     {
+      "nm": "옥타 OKTA",
+      "why": "이익 +133·20·76·179%, 매출 +11~12%. 추천 목록 A등급이에요"
+     },
+     {
+      "nm": "세일포인트",
+      "why": "신원 관리 회사예요. 매출 +23·22·17·17%로 느려지는 중이고 RS 95예요"
+     },
+     {
+      "nm": "라온시큐어",
+      "why": "한국 인증 보안 회사예요. 석 달 +129.4%로 이미 크게 올랐어요"
+     }
+    ]
+   },
+   {
+    "n": "위협 탐지",
+    "sub": "공격 막기",
+    "note": "공격이 자동으로 빨라져 탐지·대응 인력이 모자라요. 쓰는 만큼 반복 매출이 느는 곳이 벌어요",
+    "cos": [
+     "크라우드스트라이크 CRWD",
+     "안랩",
+     "지니언스"
+    ],
+    "why": [
+     {
+      "nm": "크라우드스트라이크 CRWD",
+      "why": "반복 매출 62.6억 달러, +27%로 5분기 연속 빨라졌어요. 석 달 +1.5%로 주가는 약해요"
+     },
+     {
+      "nm": "안랩",
+      "why": "3분기 영업이익 109억 원이에요. 석 달 +403.1%로 이미 크게 올랐어요"
+     },
+     {
+      "nm": "지니언스",
+      "why": "12-07 상한가를 쳤어요. 석 달 +229.8%로 이미 크게 올랐어요"
+     }
+    ]
+   },
+   {
+    "n": "데이터 복구",
+    "sub": "랜섬웨어",
+    "note": "뚫린 뒤에도 빨리 되살리는 게 마지막 방어선이에요. 구독 매출이 느는 곳이 벌어요",
+    "cos": [
+     "루브릭 RBRK",
+     "컴볼트 CVLT"
+    ],
+    "why": [
+     {
+      "nm": "루브릭 RBRK",
+      "why": "매출 4.62억 달러, +32%. 구독 1년 치 +32%예요"
+     },
+     {
+      "nm": "컴볼트 CVLT",
+      "why": "구독 1년 치 11.04억 달러, +20%예요. 다음 실적은 01-26이에요"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "포춘 '상장사 12곳 넘게 공시': 숫자는 확인 못 함. 올스테이트 12-15 공시와 11-18 침입 탐지는 맞음. 아멕스 공시는 확인 못 함",
+   "팔로알토 대표 12-10 '처음 보는 위협': 날짜와 말이 다름. 12-07 포춘 행사에서 '공격이 어느 때보다 많다'고 했고 '겁낼 필요 없다'고도 했어요",
+   "메릴랜드 비상사태와 17개 주 피해: 맞음. 12-11 선포, AP 기준 최소 17개 주, 12-04 첫 탐지",
+   "지스케일러 +8.63%: 확인 못 함. 찾은 건 11-30 +8.76%(260.46달러)예요",
+   "팔로알토 클러치 인수: 뉴스 제목은 '인수'지만 TechCrunch는 협상(약 5억 달러)이라고 했어요. 확정은 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "Maryland declares state of emergency after unemployment systems hack",
+    "u": "https://www.route-fifty.com/cybersecurity/2026/12/maryland-declares-state-emergency-after-unemployment-systems-hack/417766/",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "Maryland among at least 17 states hit by AI attacks on unemployment systems, AP says",
+    "u": "https://wjla.com/news/local/maryland-among-at-least-17-states-hit-by-ai-attacks-on-unemployment-systems-ap-says",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "Allstate blames service disruptions on AI-driven cyberattacks",
+    "u": "https://bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "Allstate, MetLife, Athene insurance attacks AI",
+    "u": "https://www.ciodive.com/news/allstate-metlife-athene-insurance-attacks-AI/886090/",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "Nikesh Arora: Palo Alto Networks, AI cybersecurity, Brainstorm AI",
+    "u": "https://fortune.com/2026/12/07/nikesh-arora-palo-alto-networks-ai-cybersecurity-defenders-winning-brainstorm-ai/",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "Palo Alto Networks in talks to acquire Clutch Security",
+    "u": "https://techcrunch.com/?p=3185713",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "Zscaler Sinks 10% in a Week as Michael Burry Warns CrowdStrike's Model Is Vulnerable as AI",
+    "u": "https://www.tikr.com/blog/zscaler-sinks-10-in-a-week-as-michael-burry-warns-crowdstrikes-model-is-vulnerable-as-ai-iterates",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "지니언스 상한가, 잇단 해킹에 보안주 급등",
+    "u": "https://www.segye.com/newsView/20261209504445",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Zscaler Stock Price Surges Nearly 9% to $260.46",
+    "u": "https://www.kotakneo.com/news/stocks/zscaler-stock-price-surges-after-quarterly-results-and-crowdstrike-acquisition-deal/",
+    "d": "2026-12-01"
+   }
+  ],
+  "px": {
+   "CRWD": 241.1,
+   "PANW": 465.99,
+   "ZS": 268.91,
+   "053800.KQ": 325000.0,
+   "CVLT": 172.7,
+   "OKTA": 212.77,
+   "042510.KQ": 27800.0,
+   "263860.KQ": 64900.0,
+   "NET": 366.05,
+   "LAES": 2.9,
+   "RBRK": 119.68,
+   "FTNT": 179.48,
+   "CHKP": 166.93,
+   "FFIV": 441.85
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "위협 탐지",
+    "d": "2026-12-16",
+    "t": "버리가 '크라우드·팔로알토의 한 플랫폼 모델은 AI가 발전하면 취약하다'고 해 주가를 눌러요",
+    "hit": "지스케일러가 한 주 -10%였어요. 합병 비율(1.135주) 때문에 크라우드 이야기가 그대로 번져요",
+    "who": [
+     {
+      "n": "TIKR",
+      "d": "2026-12-16",
+      "u": "https://www.tikr.com/blog/zscaler-sinks-10-in-a-week-as-michael-burry-warns-crowdstrikes-model-is-vulnerable-as-ai-iterates"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-12-15",
+    "t": "올스테이트가 AI 공격을 공시했고 메트라이프·아텐·프린시펄도 24시간 안에 공시했어요. 보험사가 한꺼번에 당했어요",
+    "s": "CIO Dive",
+    "u": "https://www.ciodive.com/news/allstate-metlife-athene-insurance-attacks-AI/886090/"
+   },
+   {
+    "b": "위협 탐지",
+    "d": "2026-12-09",
+    "t": "LG에너지솔루션이 사이버 공격으로 국내외 공장을 멈췄어요. 지니언스는 12-07 상한가(7.07만 원) 뒤 12-08 -6.65%였어요",
+    "s": "세계일보",
+    "u": "https://www.segye.com/newsView/20261209504445"
+   },
+   {
+    "b": "신원·권한",
+    "d": "2026-12-17",
+    "t": "팔로알토가 에이전트 신원 보안 회사 클러치를 현금 약 5억 달러에 사는 협상 중이에요. 클러치의 1년 반복 매출은 약 1천만 달러예요",
+    "s": "TechCrunch",
+    "u": "https://techcrunch.com/?p=3185713"
    }
   ],
   "applied": true
