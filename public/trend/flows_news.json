@@ -1,7 +1,7 @@
 {
- "t": "2026-12-19T00:27:30+09:00",
+ "t": "2026-12-19T01:52:24+09:00",
  "n": 400,
- "new": 6,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,20 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-13 22:35",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Broadcom’s Mystery AI Chip Customer: “Perhaps the Fifth Is xAI,” per Susquehanna. That’s a Warning for Nvidia",
-   "u": "https://www.tikr.com/blog/broadcoms-mystery-ai-chip-customer-perhaps-the-fifth-is-xai-per-susquehanna-thats-a-warning-for-nvidia?ref=yahoofinance&tlnk=yf-261213-jp738c27&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-13 22:35",
    "s": "AVGO",
@@ -1461,7 +1447,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-15 08:26",
@@ -1476,7 +1462,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 329
+   "more": 331
   },
   {
    "d": "2026-12-15 09:01",
@@ -1733,7 +1719,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 244
+   "more": 245
   },
   {
    "d": "2026-12-15 12:57",
@@ -2104,7 +2090,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-15 17:06",
@@ -2627,7 +2613,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1330
+   "more": 1371
   },
   {
    "d": "2026-12-16 08:28",
@@ -2642,7 +2628,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 373
+   "more": 383
   },
   {
    "d": "2026-12-16 08:29",
@@ -2728,7 +2714,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-16 08:39",
@@ -2869,7 +2855,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-16 10:00",
@@ -3053,7 +3039,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-16 14:18",
@@ -3180,7 +3166,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-16 16:18",
@@ -3508,7 +3494,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 135
+   "more": 143
   },
   {
    "d": "2026-12-17 06:00",
@@ -3607,7 +3593,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-17 07:52",
@@ -3692,7 +3678,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-17 08:45",
@@ -3763,7 +3749,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-17 09:09",
@@ -3778,7 +3764,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 108
+   "more": 115
   },
   {
    "d": "2026-12-17 09:17",
@@ -3835,7 +3821,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-17 10:19",
@@ -3892,7 +3878,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-17 10:38",
@@ -3907,7 +3893,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-17 11:01",
@@ -3964,7 +3950,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-17 13:49",
@@ -3979,7 +3965,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 60
+   "more": 63
   },
   {
    "d": "2026-12-17 13:58",
@@ -4050,7 +4036,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 60
+   "more": 63
   },
   {
    "d": "2026-12-17 14:25",
@@ -4065,7 +4051,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-17 14:31",
@@ -4108,7 +4094,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 117
+   "more": 124
   },
   {
    "d": "2026-12-17 14:43",
@@ -4123,7 +4109,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 116
+   "more": 123
   },
   {
    "d": "2026-12-17 14:44",
@@ -4138,7 +4124,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 61
+   "more": 64
   },
   {
    "d": "2026-12-17 14:48",
@@ -4211,7 +4197,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 343
+   "more": 367
   },
   {
    "d": "2026-12-17 15:04",
@@ -4311,7 +4297,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-17 16:02",
@@ -4326,7 +4312,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-17 16:49",
@@ -4341,7 +4327,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 53
   },
   {
    "d": "2026-12-17 17:20",
@@ -4356,7 +4342,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-17 17:25",
@@ -4371,7 +4357,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 44
   },
   {
    "d": "2026-12-17 17:25",
@@ -4401,7 +4387,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 24
   },
   {
    "d": "2026-12-17 17:36",
@@ -4416,7 +4402,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 54
   },
   {
    "d": "2026-12-17 18:21",
@@ -4488,7 +4474,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-17 23:00",
@@ -4671,7 +4657,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 24
+   "more": 30
   },
   {
    "d": "2026-12-18 02:55",
@@ -4939,7 +4925,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-18 09:01",
@@ -4954,7 +4940,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-18 09:08",
@@ -4969,7 +4955,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 91
+   "more": 99
   },
   {
    "d": "2026-12-18 09:10",
@@ -4984,7 +4970,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 68
+   "more": 79
   },
   {
    "d": "2026-12-18 09:13",
@@ -5097,7 +5083,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 215
+   "more": 252
   },
   {
    "d": "2026-12-18 10:00",
@@ -5140,7 +5126,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-18 10:13",
@@ -5169,7 +5155,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 60
+   "more": 71
   },
   {
    "d": "2026-12-18 10:23",
@@ -5212,7 +5198,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 19
   },
   {
    "d": "2026-12-18 11:17",
@@ -5269,7 +5255,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-18 11:25",
@@ -5410,7 +5396,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-18 13:42",
@@ -5609,7 +5595,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 18
   },
   {
    "d": "2026-12-18 17:03",
@@ -5680,7 +5666,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-18 18:01",
@@ -5737,7 +5723,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-18 22:00",
@@ -5818,6 +5804,20 @@
    "b": "송전망",
    "t": "GE Vernova, GE Aerospace, and GE HealthCare: One Spinoff Left the Others Behind",
    "u": "https://247wallst.com/investing/2026/12/18/ge-vernova-ge-aerospace-and-ge-healthcare-one-spinoff-left-the-others-behind/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 00:20",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "TSMC’s November Revenue Surged Once Again. Is This a Signal to Buy Nvidia Stock?",
+   "u": "https://www.fool.com/investing/2026/12/18/tsmc-s-november-revenue-surged-once-again-is-this-a-signal-to-buy-nvidia-stock/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
