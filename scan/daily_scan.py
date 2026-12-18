@@ -72,6 +72,22 @@ try: _last = max(h.get('asof', '') for h in json.load(open(HIST)))
 except Exception: _last = ''
 if _last and str(spy.index[-1].date()) < _last:
     print('야후 종가가 %s까지만 옴 · 이미 %s까지 돌았음 → 파일을 그대로 둠' % (spy.index[-1].date(), _last)); sys.exit(0)
+# 종목마다도 같은 빈칸이 올 수 있음(묶음 하나만 빈칸이면 그 종목들은 조용히 어제 종가로 판단됨) → 최근 하루가 빈 종목을 세고, 많으면 두 번까지 다시 받음
+_stale = lambda: [s for s in frames if frames[s].index[-1] < spy.index[-1]]
+STALE = _stale()
+for _k in range(2):
+    if len(STALE) <= max(20, 0.02 * len(frames)): break
+    print('최근 하루가 빈 종목', len(STALE), '개 → 다시 받음'); time.sleep(90)
+    for i in range(0, len(STALE), 300):
+        part = STALE[i:i + 300]; raw = dl(part)
+        if raw is None: continue
+        for s in part:
+            try:
+                d = raw[s].dropna()
+                if len(d) >= 260 and d.index[-1] > frames[s].index[-1]: frames[s] = d
+            except Exception: pass
+    STALE = _stale()
+print('stale', len(STALE), '/', len(frames))
 
 def rs(c):
     r = lambda k: c[-1] / c[max(0, len(c) - 1 - k)] - 1
@@ -198,7 +214,7 @@ for x in res[:60]:
     elif len(miss) == 1 and len(N) < 12: N.append(item)
     time.sleep(0.3)
 
-out = dict(asof=today.isoformat(), n=len(frames), pass_=P, near=N, made=datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC'))
+out = dict(asof=today.isoformat(), n=len(frames), stale=len(STALE), pass_=P, near=N, made=datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC'))
 out['pass'] = out.pop('pass_')
 json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
 try: hist = json.load(open(HIST))

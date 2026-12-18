@@ -1,7 +1,7 @@
 # 물길 지도(public/trend/flows.json)에 걸린 미국·한국 종목의 가격과 수급을 매일 받아 flows_px.json으로 쓴다.
 # 물길 이름·갈래·강도 판단은 사람이(Claude가 글을 읽고) 정하고, 이 파일은 숫자만 갱신한다.
 # 상태: ride 물길 타는 중(50일선·200일선 위 + 한 달 오름 + 큰 거래량 상승일 ≥ 하락일) / turn 돌아서는 중(50일선 위 + 한 달 오름) / out 빠지는 중(50일선 아래 + 한 달 내림) / wait 그 사이
-import json, os, sys
+import json, os, sys, time
 import numpy as np, pandas as pd, yfinance as yf
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'public', 'trend')
 F = json.load(open(os.path.join(OUT, 'flows.json'))); TK = F.get('tk', {})
@@ -12,8 +12,22 @@ D = {}
 for mk in ('us', 'kr'):
     ss = sorted({v['s'] for v in TK.values() if v['m'] == mk})
     if not ss: continue
-    try: dd = yf.download(ss, period='2y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
-    except Exception as e: print('download fail', mk, e); continue
+    # 야후가 장이 끝나고 몇 시간 뒤 최근 하루를 빈칸으로 줄 때가 있음(12/18 다시 돌린 스캔: 미국이 12/17 → 12/16으로 뒤로 가 센 물길 신호가 사라짐)
+    #   → 이미 적힌 날짜보다 앞선 종가만 오면 세 번까지 다시 받고, 그래도 그러면 앞선 파일을 그대로 둠 (뒤로 가지 않게)
+    try: _prev = json.load(open(os.path.join(OUT, 'flows_px.json'))).get(mk) or ''
+    except Exception: _prev = ''
+    dd = None
+    for _k in range(3):
+        try: dd = yf.download(ss, period='2y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
+        except Exception as e: print('download fail', mk, e); dd = None
+        try: _new = max(str(dd[s]['Close'].dropna().index[-1].date()) for s in ss if s in dd.columns.get_level_values(0) and dd[s]['Close'].notna().any()) if dd is not None else ''
+        except Exception: _new = ''
+        if _new >= _prev: break
+        print('야후 종가가', mk, _new or '없음', '까지만 옴 · 이미', _prev, '→ 다시 받음'); dd = None
+        if _k < 2: time.sleep(90)
+    if dd is None:
+        if _prev: print('flows_px:', mk, '종가를 못 받아 앞선 파일을 그대로 둠'); sys.exit(3)
+        continue
     # 장이 아직 안 끝난 날의 막대(장중 가격)는 뺀다 — 손으로 돌리는 때가 장중이어도 종가만 쓰게
     import datetime as _dt
     from zoneinfo import ZoneInfo as _Z

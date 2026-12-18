@@ -31,8 +31,16 @@ def asof(f, *path):
 def check(mode, now=None):
     w = want(now)
     L = [('가격 스캔', asof('scan.json')), ('업종 순위', asof('ind.json')), ('모델 신호', asof('agrade.json'))]
-    if mode == 'all': L += [('미너비니 계좌', asof('acct.json', 'mm')), ('Claude 계좌', asof('acct.json', 'cl'))]
-    return w, [(k, a) for k, a in L if not (a[:2] == '20' and a[:10] >= w)]   # 더 새 날짜(장중에 돌린 날)는 멈춘 게 아님
+    if mode == 'all':
+        L += [('미너비니 계좌', asof('acct.json', 'mm')), ('Claude 계좌', asof('acct.json', 'cl'))]
+        try: L.append(('물길 가격(미국)', str(json.load(open(os.path.join(T, 'flows_px.json'))).get('us') or '')))   # 센 물길 신호가 이 날짜로 나옴
+        except Exception as e: L.append(('물길 가격(미국)', '못 읽음(%s)' % type(e).__name__))
+    bad = [(k, a) for k, a in L if not (a[:2] == '20' and a[:10] >= w)]   # 더 새 날짜(장중에 돌린 날)는 멈춘 게 아님
+    try:   # 야후가 최근 하루를 빈칸으로 준 종목이 20개 중 1개를 넘으면 그날 신호는 반쪽
+        s = json.load(open(os.path.join(T, 'scan.json'))); st, n = s.get('stale') or 0, s.get('n') or 0
+        if n and st > 0.05 * n: bad.append(('최근 하루가 빈 종목', '%d/%d개' % (st, n)))
+    except Exception: pass
+    return w, bad
 
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'scan'
