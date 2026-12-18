@@ -24,15 +24,27 @@ def num(x):
 
 # 1) 종목 목록: 나스닥 전체 목록 → 시총 3억$·주가 $10 이상. 실패하면 지난 목록을 쓴다.
 UFILE = os.path.join(HERE, 'universe.txt')
+IFILE = os.path.join(HERE, 'universe_ind.json')   # 종목 → 업종. 나스닥 목록을 못 받는 날 업종 순위·모델이 이걸로 돈다
 try:
-    rows = get('https://api.nasdaq.com/api/screener/stocks?tableonly=true&download=true', 60)['data']['rows']
+    # 나스닥 목록 서버가 가끔 응답을 안 줌(12/18 아침: 목록이 비어 업종 순위·모델이 멈추고 신호가 12/16 종가에 머묾) → 세 번까지 다시 받음
+    for _t in range(3):
+        try: rows = get('https://api.nasdaq.com/api/screener/stocks?tableonly=true&download=true', 60)['data']['rows']; break
+        except Exception as e:
+            if _t == 2: raise
+            print('universe retry', e); time.sleep(20)
     U = sorted({r['symbol'].strip() for r in rows if num(r['marketCap']) >= 3e8 and num(r['lastsale']) >= 10
                 and re.fullmatch(r'[A-Z]{1,5}', r['symbol'].strip())})
-    if len(U) > 1000: open(UFILE, 'w').write(' '.join(U))
+    if len(U) > 1000:
+        open(UFILE, 'w').write(' '.join(U))
+        json.dump({r['symbol'].strip(): (r.get('industry') or '').strip() for r in rows if (r.get('industry') or '').strip()},
+                  open(IFILE, 'w'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     RAWU = json.dumps({'data': {'rows': rows}})
 except Exception as e:
     print('universe fetch failed:', e)
-    U = open(UFILE).read().split(); RAWU = '{"data":{"rows":[]}}'
+    U = open(UFILE).read().split()
+    try: rows = [dict(symbol=k, industry=v) for k, v in json.load(open(IFILE)).items()]
+    except Exception as e2: print('saved industries failed:', e2); rows = []
+    RAWU = json.dumps({'data': {'rows': rows}}); print('지난 목록·업종으로 계속', len(U), len(rows))
 print('universe', len(U))
 
 # 2) 가격 3년치 (모델이 3년치로 15년 백테스트와 같은 판단을 냄) (나눠서 받기)

@@ -27,6 +27,9 @@ jobs:
       # 백테스트를 돌린 맥과 같은 판으로 고정 → 같은 코드, 같은 결과
       - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
       - run: python scan/daily_scan.py
+      # 날짜 점검(12/18): 가격·업종·모델 신호가 그날 종가가 아니면(바깥 자료가 삐끗해 어제 파일이 그대로 남음) 3분 쉬고 한 번 더 돈다
+      - name: 날짜 점검 · 멈췄으면 한 번 더
+        run: python scan/fresh_check.py scan || (sleep 180; python scan/daily_scan.py; python scan/fresh_check.py scan || echo "다시 돌려도 멈춰 있음 (맨 끝에서 작업을 빨갛게 끝냄)")
       # 한국 종목 훑기(12/14): 코스피·코스닥에 같은 차트 기준. 실패해도 앞선 파일을 그대로 두고 계속
       - run: python scan/kr_scan.py || echo "한국 스캔 실패 (앞선 파일 유지)"
       # 종목 이름표(검색용): 새로 상장한 종목·바뀐 이름을 반영. 못 받으면 앞선 파일을 그대로 둠
@@ -61,11 +64,14 @@ jobs:
         run: |
           git config user.name "trend-scan-bot"
           git config user.email "trend-scan-bot@users.noreply.github.com"
-          git add public/trend/scan.json public/trend/scan_hist.json public/trend/mkt.json public/trend/fund2.json public/trend/hist.json public/trend/surge.json public/trend/names_ko.json public/trend/names_all.json public/trend/ind.json public/trend/agrade.json public/trend/agrade_kr.json public/trend/codes_nv.json public/trend/bowl_log.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_track.json public/trend/claude.json public/trend/claude_run.json public/trend/claude_pick_run.json public/trend/acct.json public/trend/flows.json public/trend/flows_run.json public/trend/flows_lvlog.json scan/universe.txt
+          git add public/trend/scan.json public/trend/scan_hist.json public/trend/mkt.json public/trend/fund2.json public/trend/hist.json public/trend/surge.json public/trend/names_ko.json public/trend/names_all.json public/trend/ind.json public/trend/agrade.json public/trend/agrade_kr.json public/trend/codes_nv.json public/trend/bowl_log.json public/trend/flows_px.json public/trend/flows_hits.json public/trend/flows_track.json public/trend/claude.json public/trend/claude_run.json public/trend/claude_pick_run.json public/trend/acct.json public/trend/flows.json public/trend/flows_run.json public/trend/flows_lvlog.json scan/universe.txt scan/universe_ind.json
           git diff --cached --quiet || (git commit -m "추세 감별사: 매일 스캔 $(date -u +%Y-%m-%d)" && (git pull --rebase || python scan/rebase_fix.py) && (git push || ((git pull --rebase || python scan/rebase_fix.py) && git push)))
       # 앱이 쓸 종목의 가격 요청을 미리 한 번씩 불러 둠: 서버가 실적 발표일을 기억해 둬서, 앱에서 처음 여는 종목도 빨리 뜸 (실패해도 무시)
       - name: 가격 요청 미리 불러 두기
         run: python scan/warm_api.py || echo "미리 불러 두기 실패 (무시)"
+      # 맨 끝 날짜 점검: 신호나 두 계좌가 그날 종가가 아니면 이 작업을 실패로 끝내 GitHub이 알리게 함 (올릴 건 위에서 이미 올림)
+      - name: 날짜 점검 (멈춘 곳이 있으면 실패)
+        run: python scan/fresh_check.py all
       - name: 깨우기 표 지우기
         if: always() && github.event_name == 'push'
         run: git push -q origin ":refs/tags/${{ github.ref_name }}" || true
