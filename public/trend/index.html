@@ -2413,11 +2413,13 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
       el('span',{text:(pnl>=0?'+':'')+won(pnl).replace(/원$/,'')}),el('b',{class:g>0?'pos':g<0?'neg':'',text:pct(g)})]);
     return [b,more]};
   // Claude가 고른 순서 (12/10 해기 "거르지만 말고 전체 항목 중에 잘 고르는 것도"): 아침마다 그물 안 후보 전체에서 피벗을 넘으면 먼저 살 순서. 줄을 누르면 그 자리에서 왜·다음 순위보다 나은 점·사는 조건·틀렸다면이 펼쳐짐
+  // 유형(주도주·새내기주·턴어라운드…)은 스캔이 붙인 값. 세 목록 모두 종목 이름 아래 회색 한 줄로 (12/19 해기 "유형도 보이게 해줘")
+  const tyOf=s=>{for(const k of['brk','near','focus','st1','watch']){const x=((D&&D[k])||[]).find(z=>z.s===s);if(x&&x.ty)return TYK[x.ty]||''}return''},tyEl=t=>t?el('span',{class:'ehw',text:t}):null;
   const pickS=K=>{if(!K||!K.list)return null;
     const row=p=>{const dd=p.px&&p.piv?p.px/p.piv-1:null,
         more=el('div',{class:'ehd',hidden:true},[el('div',{class:'dlist'},[['왜 이 종목',p.why],['다음 순위보다 나은 점',p.edge],['사는 조건',p.trig],['틀렸다면',p.wrong],['물길',p.fl]].filter(x=>x[1]).map(([k,x])=>el('div',{class:'dsec'},[el('b',{text:k}),el('p',{class:'t15',cx:'m0',text:x})])))]),
         b=el('button',{type:'button',class:'ehr','aria-expanded':'false',onclick:()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));more.hidden=!o}},[
-          el('span',{class:'ehn'},[el('b',{text:`${p.rk}. ${(isKR(p.s)&&p.nm)||nmBig(p.s)}`})]),el('span',{text:dd==null?'-':dd>=0?'넘음':pct(dd)}),el('b',{text:p.conf})]);
+          el('span',{class:'ehn'},[el('b',{text:`${p.rk}. ${(isKR(p.s)&&p.nm)||nmBig(p.s)}`}),tyEl(tyOf(p.s))]),el('span',{text:dd==null?'-':dd>=0?'넘음':pct(dd)}),el('b',{text:p.conf})]);
       return[b,more]};
     return sec(`Claude가 고른 순서 · ${md(K.t.slice(0,10))}`,[K.sum?el('p',{class:'sub',cx:'m0',text:K.sum}):null,
       K.list.length?el('div',{class:'eht'},[el('div',{class:'ehh'},[el('span',{text:'순서 · 종목'}),el('span',{text:'피벗까지'}),el('span',{text:'확신'})]),...K.list.flatMap(row)]):el('p',{class:'ev',text:'오늘은 고를 만한 종목이 없어요'}),
@@ -2426,9 +2428,9 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   // 미너비니가 고른 순서 (12/18 해기 "미너비니가 고른 순서도 넣어줘"): Claude 칸과 같은 모양. 오늘 사는 신호(계좌가 사는 순서: SEPA 점수 → RS → 거래량) 다음에 회사 A 후보를 스캔 순서대로, 다섯까지
   const mmPickS=()=>{if(!D||!D.asof)return null;const sg=(D.brk||[]).filter(mmOK).sort((a,b)=>sepaSc(b,'brk')-sepaSc(a,'brk')||b.rs-a.rs||b.vol-a.vol),ss=new Set(sg.map(x=>x.s)),N=(D.focus&&D.focus.length?D.focus:D.near||[]).filter(x=>!ss.has(x.s)),L=[...sg.map(x=>[x,1]),...(N.some(x=>x.cg)?N.filter(x=>x.cg==='A'):N).map(x=>[x,0])].slice(0,5);
     const row=([x,on],i)=>{const KR=isKR(x.s),cur=v=>KR?Number(v).toLocaleString()+'원':'$'+v,dd=x.dist!=null?x.dist:x.px&&x.piv?x.px/x.piv-1:null,
-        more=el('div',{class:'ehd',hidden:true},[el('div',{class:'dlist'},[['유형',TYK[x.ty]],...ehTxt(x).split(' · ').filter(Boolean).map(t=>[t.slice(0,2),t.slice(3)]),['사는 조건',on?'오늘 사는 신호가 났어요':x.piv?`피벗 ${cur(x.piv)}를 거래량 1.4배 이상으로 넘으면`:''],['손절',x.stop?cur(x.stop):'']].filter(z=>z[1]).map(([k,t])=>el('div',{class:'dsec'},[el('b',{text:k}),el('p',{class:'t15',cx:'m0',text:t})])))]),
+        more=el('div',{class:'ehd',hidden:true},[el('div',{class:'dlist'},[...ehTxt(x).split(' · ').filter(Boolean).map(t=>[t.slice(0,2),t.slice(3)]),['사는 조건',on?'오늘 사는 신호가 났어요':x.piv?`피벗 ${cur(x.piv)}를 거래량 1.4배 이상으로 넘으면`:''],['손절',x.stop?cur(x.stop):'']].filter(z=>z[1]).map(([k,t])=>el('div',{class:'dsec'},[el('b',{text:k}),el('p',{class:'t15',cx:'m0',text:t})])))]),
         b=el('button',{type:'button',class:'ehr','aria-expanded':'false',onclick:()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));more.hidden=!o}},[
-          el('span',{class:'ehn'},[el('b',{text:`${i+1}. ${(KR&&x.nm)||nmBig(x.s)}`})]),el('span',{text:on?'신호':dd==null?'-':dd>=0?'넘음':pct(dd)}),el('b',{text:x.rs!=null?String(x.rs):'-'})]);
+          el('span',{class:'ehn'},[el('b',{text:`${i+1}. ${(KR&&x.nm)||nmBig(x.s)}`}),tyEl(TYK[x.ty])]),el('span',{text:on?'신호':dd==null?'-':dd>=0?'넘음':pct(dd)}),el('b',{text:x.rs!=null?String(x.rs):'-'})]);
       return[b,more]};
     return sec(`미너비니가 고른 순서 · ${md(D.asof)}`,L.length?el('div',{class:'eht'},[el('div',{class:'ehh'},[el('span',{text:'순서 · 종목'}),el('span',{text:'피벗까지'}),el('span',{text:'RS'})]),...L.flatMap(row)]):el('p',{class:'ev',text:'오늘은 고를 만한 종목이 없어요'}))};
   // Claude가 일찍 보는 종목 (12/18 해기 "고르도록 해봐 클로드한테"): 회사는 이미 좋아졌는데 차트는 막 1단계에서 올라서는 종목. 미리 공부하는 목록이고, 피벗을 거래량과 함께 넘는 날 Claude 계좌가 절반 크기로 삼(clEarly)
@@ -2436,7 +2438,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
     const row=p=>{const g=p.px&&p.px0?p.px/p.px0-1:null,
         more=el('div',{class:'ehd',hidden:true},[el('div',{class:'dlist'},[['무엇이 좋아졌나',p.why],['사는 조건',p.see],['틀렸다면',p.wrong],['처음 고른 날',p.d0?`${md(p.d0)} · $${p.px0}`:'']].filter(x=>x[1]).map(([k,x])=>el('div',{class:'dsec'},[el('b',{text:k}),el('p',{class:'t15',cx:'m0',text:x})])))]),
         b=el('button',{type:'button',class:'ehr','aria-expanded':'false',onclick:()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));more.hidden=!o}},[
-          el('span',{class:'ehn'},[el('b',{text:(isKR(p.s)&&p.nm)||nmBig(p.s)})]),el('span',{text:p.tp!=null?`${p.tp}/7`:'-'}),el('b',{class:g>0?'pos':g<0?'neg':'',text:g==null?'-':(g>=0?'+':'')+pp1(g)})]);
+          el('span',{class:'ehn'},[el('b',{text:(isKR(p.s)&&p.nm)||nmBig(p.s)}),tyEl(tyOf(p.s))]),el('span',{text:p.tp!=null?`${p.tp}/7`:'-'}),el('b',{class:g>0?'pos':g<0?'neg':'',text:g==null?'-':(g>=0?'+':'')+pp1(g)})]);
       return[b,more]};
     return sec('Claude가 일찍 보는 종목 · 피벗 넘으면 절반 크기',el('div',{class:'eht'},[el('div',{class:'ehh'},[el('span',{text:'종목'}),el('span',{text:'추세 조건'}),el('span',{text:'고른 뒤'})]),...L.flatMap(row)]))};
   const cashP=ev>0?((E.cash-(E.loan||0))/ev*100).toFixed(0)+'%':'';
