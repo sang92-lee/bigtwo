@@ -1,7 +1,7 @@
 {
- "t": "2026-12-19T01:52:24+09:00",
+ "t": "2026-12-19T02:27:35+09:00",
  "n": 400,
- "new": 1,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,48 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-13 22:35",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Broadcom’s Mystery AI Chip Customer: “Perhaps the Fifth Is xAI,” per Susquehanna. That’s a Warning for Nvidia",
-   "u": "https://www.tikr.com/blog/broadcoms-mystery-ai-chip-customer-perhaps-the-fifth-is-xai-per-susquehanna-thats-a-warning-for-nvidia?ref=yahoofinance&tlnk=yf-261213-jp738c27&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 00:09",
-   "s": "277810.KQ",
-   "nm": "레인보우로보틱스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "제2의 레인보우로보틱스 찾기 분주…삼성 인수설에 관련 테마주 '요동' - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzczFoOVI2WW5jekxUS3pLTGhwbG9wUGh2QWlLRkZ5dDQ0ZWpTQy1RckI0cVI0cG0yWHNrWHRjZjFnRTM5d3QybjF6QWZGS2ZQRFJ3VzFZME05MWRvOUpiUjFOMWdEQVFMVm9WeFlKSW9NTWZ4Q21n0gF3QVVfeXFMUDNzMWg5UjZZbmN6TFRLektMaHBsb3BQaHZBaUtGRnl0NDRlalNDLVFyQjRxUjRwbTJYc2tYdGNmMWdFMzl3dDJuMXpBZkZLZlBEUndXMVkwTTkxZG85SmJSMU4xZ0RBUUxWb1Z4WUpJb01NZnhDbWc?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 00:49",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "No Nvidia Chip Renter Should “Trade at Valuations Higher Than Nvidia,” Says Jim Chanos. A Warning for AMD and Broadcom",
-   "u": "https://www.tikr.com/blog/no-nvidia-chip-renter-should-trade-at-valuations-higher-than-nvidia-says-jim-chanos-a-warning-for-amd-and-broadcom?ref=yahoofinance&tlnk=yf-261213-qhqf6h98&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-14 00:49",
    "s": "AVGO",
@@ -1447,7 +1405,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-15 08:26",
@@ -1462,7 +1420,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 331
+   "more": 333
   },
   {
    "d": "2026-12-15 09:01",
@@ -2090,7 +2048,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-15 17:06",
@@ -2613,7 +2571,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1371
+   "more": 1412
   },
   {
    "d": "2026-12-16 08:28",
@@ -2628,7 +2586,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 383
+   "more": 393
   },
   {
    "d": "2026-12-16 08:29",
@@ -2714,7 +2672,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-16 08:39",
@@ -2855,7 +2813,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-16 10:00",
@@ -3039,7 +2997,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-16 14:18",
@@ -3166,7 +3124,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-16 16:18",
@@ -3494,7 +3452,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 143
+   "more": 151
   },
   {
    "d": "2026-12-17 06:00",
@@ -3593,7 +3551,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-17 07:52",
@@ -3678,7 +3636,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-17 08:45",
@@ -3749,7 +3707,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-17 09:09",
@@ -3764,7 +3722,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 115
+   "more": 122
   },
   {
    "d": "2026-12-17 09:17",
@@ -3821,7 +3779,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-17 10:19",
@@ -3878,7 +3836,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-17 10:38",
@@ -3893,7 +3851,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-17 11:01",
@@ -3950,7 +3908,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-17 13:49",
@@ -3965,7 +3923,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 66
   },
   {
    "d": "2026-12-17 13:58",
@@ -4036,7 +3994,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 63
+   "more": 66
   },
   {
    "d": "2026-12-17 14:25",
@@ -4051,7 +4009,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-17 14:31",
@@ -4094,7 +4052,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 124
+   "more": 131
   },
   {
    "d": "2026-12-17 14:43",
@@ -4109,7 +4067,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 123
+   "more": 130
   },
   {
    "d": "2026-12-17 14:44",
@@ -4124,7 +4082,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 67
   },
   {
    "d": "2026-12-17 14:48",
@@ -4197,7 +4155,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 367
+   "more": 391
   },
   {
    "d": "2026-12-17 15:04",
@@ -4297,7 +4255,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-17 16:02",
@@ -4312,7 +4270,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-17 16:49",
@@ -4327,7 +4285,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 57
   },
   {
    "d": "2026-12-17 17:20",
@@ -4342,7 +4300,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-17 17:25",
@@ -4357,7 +4315,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 49
   },
   {
    "d": "2026-12-17 17:25",
@@ -4387,7 +4345,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 27
   },
   {
    "d": "2026-12-17 17:36",
@@ -4402,7 +4360,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 57
   },
   {
    "d": "2026-12-17 18:21",
@@ -4474,7 +4432,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-17 23:00",
@@ -4657,7 +4615,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 30
+   "more": 36
   },
   {
    "d": "2026-12-18 02:55",
@@ -4925,7 +4883,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-18 09:01",
@@ -4940,7 +4898,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-18 09:08",
@@ -4955,7 +4913,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 99
+   "more": 107
   },
   {
    "d": "2026-12-18 09:10",
@@ -4970,7 +4928,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 79
+   "more": 91
   },
   {
    "d": "2026-12-18 09:13",
@@ -5083,7 +5041,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 252
+   "more": 289
   },
   {
    "d": "2026-12-18 10:00",
@@ -5126,7 +5084,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-18 10:13",
@@ -5155,7 +5113,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 71
+   "more": 82
   },
   {
    "d": "2026-12-18 10:23",
@@ -5198,7 +5156,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 22
   },
   {
    "d": "2026-12-18 11:17",
@@ -5255,7 +5213,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-18 11:25",
@@ -5396,7 +5354,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-18 13:42",
@@ -5595,7 +5553,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 22
   },
   {
    "d": "2026-12-18 17:03",
@@ -5666,7 +5624,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-18 18:01",
@@ -5723,7 +5681,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-18 22:00",
@@ -5818,6 +5776,48 @@
    "b": "",
    "t": "TSMC’s November Revenue Surged Once Again. Is This a Signal to Buy Nvidia Stock?",
    "u": "https://www.fool.com/investing/2026/12/18/tsmc-s-november-revenue-surged-once-again-is-this-a-signal-to-buy-nvidia-stock/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 01:58",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Credo Falls 5%, Applied Optoelectronics Down 6% as Micron’s $68 Billion Outlook Cools AI Chip Rally",
+   "u": "https://www.tikr.com/blog/credo-falls-5-applied-optoelectronics-down-6-as-microns-68-billion-outlook-cools-ai-chip-rally?ref=yahoofinance&tlnk=yf-261218-cf85pvjv&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-19 02:15",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "Rocket Lab Launches First Mission Under Record $266M Contract with U.S. Space Force",
+   "u": "https://finance.yahoo.com/technology/articles/rocket-lab-launches-first-mission-171500374.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 02:15",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Micron stock slumps as Wall Street says some guidance was 'underwhelming'",
+   "u": "https://finance.yahoo.com/markets/stocks/article/micron-stock-slumps-as-wall-street-says-some-guidance-was-underwhelming-171536827.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
