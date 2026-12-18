@@ -1949,11 +1949,9 @@ async function engStep(E,D,who){if(!D||!MKV0||E.asof>=D.asof)return false;const 
 // 앱을 안 연 날도 빠지지 않고, 언제 열어도 같은 결과. 두 계좌는 같은 날·같은 돈(2억)으로 시작. 나(해기 계좌)는 지금처럼 폰에서.
 // 하루 순서 (그날 종가까지의 막대만 씀): ① 전에 낸 주문을 그 다음 장 시작가로 체결 ② 손절선(걸어 둔 주문)에 닿았나 — 닿은 날 손절선 값(시작부터 아래면 시작가)
 //   ③ 종가로 미너비니 팔기 규칙 → 다음 장 시작에 팔 주문, 손절선 올리기는 바로 ④ 그날 신호 → 다음 장 시작에 살 주문
-// 조정장 (2026-12-18 해기 "너무 경직된 플레이야, 이건 미너비니 플레이가 아니야 · 바꿔"): 전에는 조정장에 아예 안 샀음(0주). 책[강연 요약 16]은 '작게 시험 매수 → 먹히면 키움 → 실패하면 멈춤'.
-//   · 시험 매수: 한 번 위험을 평소의 1/4로(한 종목 계좌의 6.25%까지 · 책 5~10%), 주식은 계좌의 25%까지. 시험 매수로 산 종목은 p.pil
-//   · 먹히면 키움: 시험 매수 종목이 종가로 +7%(책 +6~8%) 가면 정상 크기까지 더 살 주문(p.add), 그 뒤 주식 한도는 50%까지(책 25~50%)
-//   · 실패하면 멈춤: 시험 매수가 두 번 연달아 손해로 손절되면(A.pst) 닷새 쉼(A.psu). 들고 있는 시험 매수가 +6% 가면 다시 0부터. 조정장이 끝나면 지움
-//   · 1/4·두 번·닷새는 책에 그 숫자로 나온 게 아니라 책의 말을 옮긴 값. 백테스트로 정한 게 아님(해기 결정). 두 계좌에 똑같이 적용
+// 조정장 (2026-12-18 저녁 해기 "조정장에 너무 갇혀 있는 플레이는 일단 없애 · 너무 움직임이 없고 기회도 못 잡을 것 같아"): 조정장도 보통 장과 똑같이 삼(한 번 위험 절반, 주식은 계좌의 절반까지).
+//   책과 다른 점: 책은 조정장에 안 사거나 아주 작게 시험 매수만 함. 이 크기로 조정장에 사는 건 시험한 적 없음(해기 결정). 아침에 넣었던 1/4 시험 매수·두 번 손절이면 쉼은 뺌.
+//   그때 낸 시험 매수 주문(p.pil)은 그대로 체결되고, +7% 가면 정상 크기까지 더 삼(p.add)
 // 사는 크기는 주문 낼 때(종가) 미너비니 규칙으로 정하고, 시작가가 더 높으면 한 번 위험이 같게 줄임. 시작가가 피벗보다 5% 넘게 위면 쫓지 않고(R14), 손절선 아래로 열리면 안 삼.
 const bD=(q,i)=>new Date(q.T[i]*1000).toISOString().slice(0,10),acNm=p=>(isKR(p.s)&&p.nm)||nmBig(p.s);
 async function acctDay(A,D,who,fx){if(!D||!MKV0||(A.asof||'')>=D.asof)return false;
@@ -1966,8 +1964,8 @@ async function acctDay(A,D,who,fx){if(!D||!MKV0||(A.asof||'')>=D.asof)return fal
   const ups=[];
   for(const p of A.pos.slice()){let qq;try{qq=await q(p.s)}catch(e){continue}
     const i0=qq.T.findIndex((t,j)=>p.chk?bD(qq,j)>p.chk:bD(qq,j)>=p.date);
-    if(i0>=0&&p.stop){const j=qq.bars.slice(i0).findIndex(b=>b[2]<=p.stop);if(j>=0){const b=qq.bars[i0+j],sx=Math.min(b[0],p.stop);if(p.pil&&sx<p.cost){A.pst=(A.pst||0)+1;A.psu=0}sell(p,p.qty,sx,bD(qq,i0+j),'손절선에 닿음');continue}}
-    p.chk=qq.date;p.last=qq.price;if(p.pil&&qq.price>=p.cost*1.06)A.pst=0;
+    if(i0>=0&&p.stop){const j=qq.bars.slice(i0).findIndex(b=>b[2]<=p.stop);if(j>=0){const b=qq.bars[i0+j],sx=Math.min(b[0],p.stop);sell(p,p.qty,sx,bD(qq,i0+j),'손절선에 닿음');continue}}
+    p.chk=qq.date;p.last=qq.price;
     const r=coachHolding(p,qq),a=r.out[0][1].replace('오늘 할 일: ',''),so=(n,why)=>{n=Math.min(p.qty,Math.max(1,Math.round(n)));keep.push({side:'sell',s:p.s,nm:p.nm,n,d,why});did.push(`${acNm(p)} ${n}주 팔 주문 · 다음 장 시작가로 · ${why}`)};
     if((p.pil||p.pyr)&&!p.add&&qq.price>=p.cost*1.07&&!/^(팔기|절반 팔기|일부 이익 실현|비중 줄이기)/.test(a))ups.push([p,qq.price]);
     if(/^팔기/.test(a))so(p.qty,'미너비니: 팔기');
@@ -1979,19 +1977,18 @@ async function acctDay(A,D,who,fx){if(!D||!MKV0||(A.asof||'')>=D.asof)return fal
   A.pos=A.pos.filter(p=>p.qty>0);
   // ④ 살 주문 (크기는 종가로, 미너비니 규칙: 한 번 위험·종목당 25%·주식 비중 한도·하루 2종목·빈자리)
   const v=MKV0,eqW=A.cash+A.pos.reduce((x,p)=>x+p.qty*(p.last||p.cost)*k(p.s),0),eqU=eqW/fx,hv=new Set(A.pos.map(p=>p.s)),mx=v.maxpos||6;
-  const bad=v.tone==='bad',rkP=(D.risk||0.025)*0.25,stopd=bad&&(A.pst||0)>=2;if(!bad){A.pst=0;A.psu=0}
-  if(stopd){A.psu=(A.psu||0)+1;if((D.brk||[]).some(mmOK))did.push('조정장 시험 매수가 두 번 연달아 손절돼서 쉬어요');if(A.psu>=5){A.pst=1;A.psu=0}}
-  if(!stopd||who){const P0=who?await who(D,hv,did):(D.brk||[]).filter(x=>!hv.has(x.s)&&mmOK(x)).sort((a,b)=>sepaSc(b,'brk')-sepaSc(a,'brk')||b.rs-a.rs||b.vol-a.vol).map(x=>({s:x.s,px:x.px,stop:x.stop,k:x.co!=null?(x.g==='A'?1:0.66):sepaK(sepaG(x,'brk')),why:`${x.g}등급${flowTag(x.s)}`,o:x})),P=stopd?P0.filter(x=>x.full):P0,day=who?3:2;
-    const capX=bad?(A.pos.some(p=>p.add)?0.5:0.25):(v.expMax!=null?v.expMax:1),capU=eqU*capX;let invU=A.pos.reduce((a,p)=>a+p.qty*(p.last||p.cost)*k(p.s),0)/fx,cash=A.cash,nb=0,skip=0;
+  const corr=v.tone==='bad',rkM=corr?(D.risk||0.025)*0.5:(v.rk!=null?v.rk:0.025),capX=corr?0.5:(v.expMax!=null?v.expMax:1);delete A.pst;delete A.psu;
+  {const P=who?await who(D,hv,did):(D.brk||[]).filter(x=>!hv.has(x.s)&&mmOK(x)).sort((a,b)=>sepaSc(b,'brk')-sepaSc(a,'brk')||b.rs-a.rs||b.vol-a.vol).map(x=>({s:x.s,px:x.px,stop:x.stop,k:x.co!=null?(x.g==='A'?1:0.66):sepaK(sepaG(x,'brk')),why:`${x.g}등급${flowTag(x.s)}`,o:x})),day=who?3:2;
+    const capU=eqU*capX;let invU=A.pos.reduce((a,p)=>a+p.qty*(p.last||p.cost)*k(p.s),0)/fx,cash=A.cash,nb=0,skip=0;
     const pb=new Set(keep.filter(o=>o.side==='buy').map(o=>o.s));
     // 먹힌 시험 매수를 정상 크기(처음의 네 배, 한 종목 25%까지)로 키움. 손절선은 그대로
     for(const[p0,px]of ups){if(pb.has(p0.s))continue;const u=k(p0.s)/fx,py=!p0.pil,n=Math.min(py?Math.floor(p0.qty*0.5):p0.qty*3,Math.floor(eqU*(py?0.5:0.25)/(px*u))-p0.qty,Math.floor(cash/(px*k(p0.s))),Math.floor((eqU*(py?1:Math.max(capX,0.5))-invU)/(px*u)));if(n<1)continue;
       invU+=n*px*u;cash-=n*px*k(p0.s);pb.add(p0.s);keep.push({side:'buy',add:1,...(py?{be:1}:{}),s:p0.s,nm:p0.nm||null,n,d,px,stop:p0.stop,why:py?'오른 종목에 더 삼':'시험 매수가 먹혀서 더 삼',who:who?'Claude':'미너비니'});did.push(`${acNm(p0)} ${n}주 더 살 주문 · 다음 장 시작가로 · ${py?'산 뒤':'시험 매수가'} ${pct(px/p0.cost-1)} 갔어요`)}
     for(const x of P){if(pb.has(x.s))continue;if(A.pos.length+pb.size+nb>=mx)break;if(nb>=day){skip++;continue}const u=k(x.s)/fx,r0=(x.px-x.stop)*u;if(!(r0>0))continue;
-      const pl=bad&&!x.full,cU=x.full?eqU:capU,n=Math.min(Math.floor(eqU*(pl?rkP:x.rk!=null?x.rk:(v.rk!=null?v.rk:0.025))*x.k/r0),Math.floor(eqU*(pl?0.0625:0.25)/(x.px*u)),Math.floor(cash/(x.px*k(x.s))),Math.floor((cU-invU)/(x.px*u)));if(n<1){if(cU-invU<x.px*u)skip++;continue}
+      const cU=x.full?eqU:capU,n=Math.min(Math.floor(eqU*(x.rk!=null?x.rk:rkM)*x.k/r0),Math.floor(eqU*0.25/(x.px*u)),Math.floor(cash/(x.px*k(x.s))),Math.floor((cU-invU)/(x.px*u)));if(n<1){if(cU-invU<x.px*u)skip++;continue}
       nb++;invU+=n*x.px*u;cash-=n*x.px*k(x.s);const o=x.o||(D.brk||[]).find(y=>y.s===x.s)||{};
-      keep.push({side:'buy',s:x.s,nm:x.nm||null,n,d,px:x.px,piv:o.piv||null,stop:x.stop,why:x.why,who:who?'Claude':'미너비니',...(pl?{pil:1}:{}),...(x.pyr?{pyr:1}:{}),...(x.hf?{hf:1}:{})});
-      did.push(`${(isKR(x.s)&&x.nm)||nmBig(x.s)} ${n}주 살 주문 · 다음 장 시작가로 · ${x.why}${pl?' · 조정장 시험 매수(1/4 크기)':''} · 손절 ${mnyOf(cu(x.s),x.stop)}`)}
+      keep.push({side:'buy',s:x.s,nm:x.nm||null,n,d,px:x.px,piv:o.piv||null,stop:x.stop,why:x.why,who:who?'Claude':'미너비니',...(x.pyr?{pyr:1}:{}),...(x.hf?{hf:1}:{})});
+      did.push(`${(isKR(x.s)&&x.nm)||nmBig(x.s)} ${n}주 살 주문 · 다음 장 시작가로 · ${x.why}${corr&&!x.full?' · 조정장이지만 보통 장 크기':''} · 손절 ${mnyOf(cu(x.s),x.stop)}`)}
     if(skip)did.push(`살 자리 ${skip}개는 넘겼어요 · 하루 ${day}종목, 주식 비중 ${Math.round(capX*100)}%까지만`)}
   A.pend=keep;const val=A.cash+A.pos.reduce((x,p)=>x+p.qty*(p.last||p.cost)*k(p.s),0);
   A.tl.push([d,did.length?did:['할 일 없음 · 들고 가요'],today()]);A.tl=A.tl.slice(-120);
