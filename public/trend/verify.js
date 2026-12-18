@@ -229,9 +229,9 @@ window.TTV = (() => {
       const cnt = new Map(); xs.forEach(([x]) => cnt.set(x, (cnt.get(x) || 0) + 1)); const top = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).filter(x => x[1] >= 3);
       xs.forEach(([x, e]) => { for (const [x0, n0] of top) { const d = Math.abs(x - x0); if (d >= 1 && d <= 3 && (cnt.get(x) || 0) * 3 <= n0) add('글줄', '왼쪽 끝이 ' + x + ' (다른 글은 ' + x0 + ')', e); } }); }
     if (rad.length > 1) { const r0 = mode(rad.map(x => x[0])); rad.forEach(([r, c]) => { if (Math.abs(r - r0) > 0.5 && r < R(c).height / 2 - 1) add('모서리', '둥글기 ' + r + ' (다른 카드는 ' + r0 + ')', c, ''); }); }
-    // 6) 나란한 숫자의 소수 자리: 형제 칸 셋 이상이 저마다 % 숫자 하나씩일 때 자릿수가 같아야 함
+    // 6) 나란한 숫자의 소수 자리: 형제 칸 셋 이상이 저마다 % 숫자 하나씩일 때 자릿수가 같아야 함. 문장(30자 넘는 글)은 숫자 칸이 아니라서 안 봄 — 공부 글 속 확인된 숫자(+9.39% 등)를 표기 맞추려고 반올림하면 안 됨 (12/19)
     for (const p of V.querySelectorAll('*')) { if (p.children.length < 3 || !vis(p) || p.closest('svg')) continue; const ds = [], ks = [...p.children].filter(vis);
-      for (const k of ks) { const m = (k.textContent || '').match(/\d+(?:\.\d+)?%/g); if (!m || m.length !== 1) { ds.length = 0; break; } ds.push((m[0].split('.')[1] || '%').length - 1); }
+      for (const k of ks) { const kt = k.textContent || '', m = kt.match(/\d+(?:\.\d+)?%/g); if (!m || m.length !== 1 || kt.replace(/\s+/g, ' ').trim().length > 30) { ds.length = 0; break; } ds.push((m[0].split('.')[1] || '%').length - 1); }
       if (ds.length >= 3 && new Set(ds).size > 1) add('소수 자리', '나란한 숫자의 소수 자리가 다름', p); }
     // 7) 그래프 오른쪽 끝: 그린 것이 그림 칸 오른쪽 끝에 닿아야 옆 칸·단추와 끝이 맞음
     for (const sv of V.querySelectorAll('svg[viewBox]')) { if (!vis(sv)) continue; const r = R(sv); if (r.width < 200) continue; const vb = sv.viewBox.baseVal; let bb; try { bb = sv.getBBox(); } catch (e) { continue; }
