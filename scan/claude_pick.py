@@ -187,10 +187,10 @@ for p in L:
     prev = ([dict(v='yes' if s in (CJ.get('yes') or {}) else 'no', t=o.get('t'), fl=o.get('fl') or '', conf=o.get('conf') or '', why=o.get('why') or '')] + list(o.get('prev') or []))[:5] if o else None
     CJ.setdefault('yes', {})[s] = dict(nm=p['nm'], t=now, fl=p['fl'], conf=p['conf'], why=p['why'], wrong=p['wrong'], rk=p['rk'], pick=1, trig=p['trig'], by=by) | ({'prev': prev} if prev else {})
     (CJ.get('no') or {}).pop(s, None)
-# 지난번에 골랐는데 이번에 빠진 종목 = 안 산다(no), 이유와 함께 (안 그러면 옛 '산다'가 30일 동안 남음)
-for p in old.get('list') or []:
-    s = p.get('s'); y = (CJ.get('yes') or {}).get(s)
-    if not s or s in used or not (y and y.get('pick')): continue
+# 골랐던 종목이 이번 후보에 있는데 안 골랐으면 = 안 산다(no), 이유와 함께 (안 그러면 옛 '산다'가 30일 동안 남음)
+# 후보(그물)에 없어서 못 본 종목은 판단한 게 아니니 지난 '산다'를 그대로 둠 (피벗을 넘어 그물 밖으로 나간 날 '안 산다'가 되던 것, 12/18)
+for s, y in list((CJ.get('yes') or {}).items()):
+    if s in used or not y.get('pick') or s not in P: continue
     mw = next((z['why'] for z in MISS if z['s'] == s), '')
     CJ.setdefault('no', {})[s] = dict(nm=y.get('nm') or s, t=now, why=cl('고른 순서에서 뺐어요' + (': ' + mw if mw else ' · ' + (PK['chg'] or '다른 종목이 더 나아서')), 160), by=by,
                                       prev=([dict(v='yes', t=y.get('t'), fl=y.get('fl') or '', conf=y.get('conf') or '', why=y.get('why') or '')] + list(y.get('prev') or []))[:5])
