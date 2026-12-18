@@ -1,195 +1,6 @@
 [
  {
   "d": "2026-12-12",
-  "id": "robotaxi",
-  "k": "자율주행",
-  "new": false,
-  "q": "자율주행·무인 택시 소식이 쏟아지는데, 정말 이 물길로 돈이 들어오나요? 들어오지 않는다면 왜인가요?",
-  "reason": "공부 뒤 큰 소식 1건: Zero To Sixty: Tesla And SpaceX Call Off Merger, Rivian Unve",
-  "flowing": "no",
-  "flow_note": "4종목 모두 50·200일선 아래(50일선 위 2→1→0개), 큰 거래량 상승 4/하락 10, 한 달 -9.5%로 지도 전체 -0.9%보다 약해요. 자동차 업종 93위/130, 추천 목록 관련 종목 0개예요.",
-  "num": {
-   "n": 4,
-   "r1m": -9.5,
-   "r3m": -19.9,
-   "a50": 0,
-   "a200": 0,
-   "a50h": [
-    2,
-    1,
-    0
-   ],
-   "acc": 4,
-   "dis": 10,
-   "pw": 1,
-   "tr": "down"
-  },
-  "hyp": [
-   {
-    "t": "무인 택시 경쟁 걱정에 우버·리프트에서 돈이 빠지는 중이에요",
-    "for": [
-     "웰스파고 12-11 우버 87→64달러로 하향, 테슬라·웨이모 몫 2026년 2%→2028년 13% 전망 (Seeking Alpha·Bloomberg 12-11)",
-     "아레테 12-09 우버·리프트 '매도'로 하향, 한 주에 세 곳이 내림 (Stocktwits 12-09, Bloomberg 12-11)",
-     "우버 한 달 -14.6%, 석 달 -16.9%, 업종 안 39등/46 (지도 숫자)"
-    ],
-    "against": [
-     "돈을 가져가야 할 테슬라(-10.7%)·알파벳(-8.3%)도 같이 빠져서, 돈이 자율주행으로 옮겨 가는 흔적은 없어요",
-     "웰스파고도 13%를 2028년 일로 봐서, 실제 매출이 바뀌기까지 시간이 길어요"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "테슬라만의 악재(합병 무산·중국 반쪽 승인)가 겹쳤어요",
-    "for": [
-     "12-07 테슬라·스페이스엑스 합병 협상 무산, 테슬라 약 -8% (NPR·TechCrunch 12-07)",
-     "중국 판매는 손을 핸들에 올려야 하는 운전 보조 단계예요. 완전 승인을 받았는지 불분명해요 (CnEVPost·Electrek 12-04)"
-    ],
-    "against": [
-     "중국에서 실제로 돈 받고 팔기 시작한 건 새 매출이에요",
-     "프랑스 찬성으로 12-15 유럽 표결이 열릴 수 있어요 (EVXL 12-05)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "기술주가 통째로 빠지며 자율주행 소식이 묻혔어요",
-    "for": [
-     "반도체(SMH) 석 달 -21.1%, 기술(XLK) -15.2%, 둘 다 50·200일선 아래 (지도 숫자)",
-     "미국 시장 판단이 조정장이에요 (지도 숫자)"
-    ],
-    "against": [
-     "통신·미디어(XLC)는 20일 +3.2%인데 알파벳은 한 달 -8.3%라 시장 탓만은 아니에요",
-     "현대차는 한 달 +2.9%로 다르게 움직여요"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "이번 주 소식(중국 판매, 프랑스 찬성, 리비안·우버 차량 공개)은 진짜예요. 그런데 숫자로는 돈이 들어오지 않아요. 확인된 건 무인 택시 걱정에 우버에서 돈이 빠지는 쪽뿐이고, 그 몫을 받을 테슬라·알파벳도 같이 빠져요. 들어오는 이유를 찾지 못해서 지도는 그대로 둬요.",
-  "why": "",
-  "wrong": "제 판단이 틀렸다면 우버가 빠지는 동안 테슬라·알파벳이 거래량 실린 상승일과 함께 50일선을 되찾을 거예요. 12-15 유럽 표결 통과 뒤 자율주행 종목들이 같이 오를 거예요.",
-  "next": "12-15 유럽 표결(15개국·인구 65%), 2027-01 초 테슬라 4분기 인도량, 우버 1년 최저 60.47달러 유지, 2월 초 알파벳 실적의 웨이모 운행 수",
-  "chain": [],
-  "chk": [
-   "테슬라 중국 6만4천 위안 판매(12-04): 맞음. 손을 핸들에 올려야 하는 운전 보조이고, 같은 가격은 5월부터 올라 있었어요 (Electrek·CnEVPost)",
-   "프랑스 12-15 찬성: 맞음. 다만 찬성 13개국, 인구 43.86%로 기준(15개국·65%)에 못 미쳐요 (EVXL 12-05)",
-   "웰스파고 우버 87→64달러, 리프트 17→14달러: 맞음. 우버는 '시장 비중', 리프트는 '비중 축소'예요 (Seeking Alpha 12-11)",
-   "유럽 표결 12-15로 연기: 맞음. 의제에 '표결 가능'으로만 올라 있어 표결이 확정된 건 아니에요 (tesla-mag)",
-   "모셔널 라스베이거스 무인 유료 영업: 이번엔 다시 검색하지 못했어요 (12-06 공부에서는 확인함)"
-  ],
-  "src": [
-   {
-    "t": "Wells Fargo flags Tesla robotaxi threat, downgrades Uber and Lyft",
-    "u": "https://seekingalpha.com/news/4681579-wells-fargo-flags-tesla-robotaxi-threat-downgrades-uber-and-lyft",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "Uber, Lyft Downgraded by Analysts on Robotaxi Competition Concerns",
-    "u": "https://www.bloomberg.com/news/articles/2026-12-11/uber-uninvestable-lyft-a-short-analysts-warn-on-rideshares",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "Arete Downgrades Uber, Lyft To 'Sell'",
-    "u": "https://stocktwits.com/news-articles/markets/equity/arete-downgrades-uber-lyft-to-sell-warns-of-autonomous-vehicle-disruption-what-investors-need-to-know/cN5jMZpR9w4",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Tesla, SpaceX call off merger over disagreements on valuation",
-    "u": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
-    "d": "2026-12-07"
-   },
-   {
-    "t": "Tesla and SpaceX call off a merger — at least for now",
-    "u": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off",
-    "d": "2026-12-07"
-   },
-   {
-    "t": "Rivian unveils D2, its lidar-equipped Uber robotaxi, set to debut in 2028",
-    "u": "https://electrek.co/2026/12/09/rivian-unveils-d2-its-lidar-equipped-uber-set-to-debut-in-2028/",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Tesla China partial approval: assisted driving vs FSD",
-    "u": "https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "Tesla updates driver assistance options in China",
-    "u": "https://cnevpost.com/2026/12/04/tesla-updates-driver-assistance-options-china-imminent-fsd-roll-out/",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "France Will Vote Yes on Tesla FSD Dec. 15, Leaving It 21 Points Short",
-    "u": "https://evxl.co/2026/12/05/france-tesla-fsd-yes-vote-december-15-eu-21-points-short/",
-    "d": "2026-12-05"
-   },
-   {
-    "t": "EU may open Tesla FSD across the Union on December 15",
-    "u": "https://www.tesla-mag.com/en/tesla-fsd-eu-vote-december-15-tcmv/",
-    "d": "2026-12-01"
-   }
-  ],
-  "px": {
-   "TSLA": 349.17,
-   "UBER": 60.37,
-   "005380.KS": 271500.0,
-   "GOOGL": 268.85
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "무인 택시",
-    "d": "2026-12-09",
-    "t": "리비안이 만드는 우버 전용 무인 택시는 2028년에야 영업을 시작해요",
-    "hit": "샌프란시스코·마이애미부터 시작해요. 처음 1만 대, 최대 5만 대 계획이라 그 전엔 우버 쪽 무인 택시 매출이 작아요",
-    "who": [
-     {
-      "n": "Electrek",
-      "d": "2026-12-09",
-      "u": "https://electrek.co/2026/12/09/rivian-unveils-d2-its-lidar-equipped-uber-set-to-debut-in-2028/"
-     }
-    ]
-   },
-   {
-    "b": "",
-    "d": "2026-12-07",
-    "t": "테슬라·스페이스엑스 합병 협상이 가치 평가 차이로 깨졌어요",
-    "hit": "테슬라가 그날 약 8% 빠졌고 한 달 -10.7%예요. 테슬라는 협상용 특별위원회도 해산했어요",
-    "who": [
-     {
-      "n": "TechCrunch",
-      "d": "2026-12-07",
-      "u": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "무인 택시",
-    "d": "2026-12-11",
-    "t": "웰스파고는 테슬라·웨이모가 미국 차량 호출에서 차지하는 몫이 올해 2%에서 2028년 13%로 커진다고 봤어요. 우버 2028년 이익 전망은 8%, 리프트는 31% 낮췄어요",
-    "s": "Seeking Alpha",
-    "u": "https://seekingalpha.com/news/4681579-wells-fargo-flags-tesla-robotaxi-threat-downgrades-uber-and-lyft"
-   },
-   {
-    "b": "운전 보조 판매",
-    "d": "2026-12-05",
-    "t": "유럽 통과 기준은 27개국 중 15개국, 인구 65%예요. 프랑스를 더해도 13개국 43.86%라 독일 등 큰 나라가 더 찬성해야 해요",
-    "s": "EVXL",
-    "u": "https://evxl.co/2026/12/05/france-tesla-fsd-yes-vote-december-15-eu-21-points-short/"
-   },
-   {
-    "b": "무인 택시",
-    "d": "2026-11-28",
-    "t": "중국 무인 택시 회사 주가도 약해요. 포니에이아이는 올해 -77%로 공모가보다 74% 낮아요. 위라이드 무인 택시는 9월 말 2,300대가 넘어요",
-    "s": "Benzinga",
-    "u": "https://www.benzinga.com/opinion/26/11/63616607/is-weride-overtaking-rival-pony-ai"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-12",
   "id": "build",
   "k": "건설",
   "new": false,
@@ -12440,6 +12251,307 @@
     "t": "11월 농수산식품 수출 11.9억달러 +15.2%. 같은 달 화장품(+52.8%)보다 훨씬 느려요",
     "s": "새터데이경제",
     "u": "https://sateconomy.co.kr/news/view/1065607268857327"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-19",
+  "id": "dc",
+  "k": "데이터센터",
+  "new": false,
+  "q": "마이크론 사상 최대 실적 뒤 주가가 빠졌어요. '현금 칩은 버티고 빚으로 짓는 쪽은 막힌다'는 설명이 아직 맞나요?",
+  "reason": "공부 뒤 큰 소식 2건: Stanley Druckenmiller Opened a New Western Digital Stake in  / Amazon Warns of 5,000 Jobs at Risk as New York Approves Deli",
+  "flowing": "mixed",
+  "flow_note": "53종목 중 50일선 위가 한 달 새 3→23개로 늘었어요. 그래도 큰 거래량 하락일(231)이 상승일(152)보다 많고, 반도체 ETF는 석 달 -18.3%, 반도체 그룹은 71위예요. 추천 목록엔 아리스타·브로드컴 정도만 있어요.",
+  "num": {
+   "n": 53,
+   "r1m": 4.7,
+   "r3m": -17.0,
+   "a50": 23,
+   "a200": 11,
+   "a50h": [
+    3,
+    6,
+    23
+   ],
+   "acc": 152,
+   "dis": 231,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "큰손 현금으로 사는 칩은 늘고, 빚으로 짓는 돈이 막혔어요",
+    "for": [
+     "마이크론 12/17 사상 최대 분기, 다음 분기 매출 안내 665~695억 달러·총이익률 87% (SEC 8-K·모틀리풀 2026-12-17)",
+     "연준 12/09 0.25%포인트 올려 4.00~4.25%, 2027년 두 번 더 올릴 수 있다는 그림 (그린리프트러스트·센트럴뱅킹 2026-12-09)",
+     "엔비디아가 아마존에 칩값을 364일 뒤 받아요. 칩값 받는 날 51→64일 (파이낸셜타임스 보도 인용, The Next Web 2026-12)",
+     "아리스타 매출 +58%·RS 91, 업종 그룹 3위(위 숫자)"
+    ],
+    "against": [
+     "마이크론은 최대 실적에도 12/18 약 9~11% 빠졌어요 (야후파이낸스 2026-12-18)",
+     "오라클은 실적 다음 날 약 +10%였고 부도보험료도 내려왔어요(지도 메모)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "메모리 값이 꼭대기에 닿았다는 걱정이 칩 쪽을 누르고 있어요",
+    "for": [
+     "마이크론이 수출 규제·중국 휴대폰·PC 수요 약화로 낸드가 약하다고 함, 샌디스크 약 -10% (야후파이낸스 2026-12-18)",
+     "다음 분기 총이익률이 이번 분기와 거의 같아 값이 꼭대기라는 해석 (모틀리풀 2026-12-17)"
+    ],
+    "against": [
+     "마이크론은 데이터센터 수요로 2027·2028년까지 공급이 빠듯하다고 봐요 (야후파이낸스 2026-12-18)",
+     "고대역폭 메모리 2027년 물량은 대부분 계약됐다고 했어요 (10월 실적, 2026-10-01)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "전기가 안 들어와 데이터센터가 늦어지는 것도 병목이에요",
+    "for": [
+     "마이크로소프트가 엔스케일 영국 러프턴(50메가와트) 부지에서 빠졌어요. 전기는 2030년대 초·중반에야 넉넉히 들어온대요 (DCD 2026-10-18)",
+     "HD현대일렉트릭 한 달 +32%, 큰 거래량 상승일 7/하락일 4(위 숫자)"
+    ],
+    "against": [
+     "마이크로소프트는 '한 부지만의 결정'이라 했고 이유는 공식 확인이 안 됐어요 (네트워크월드 2026-10)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "큰손 현금으로 사는 칩 수요는 마이크론의 사상 최대 분기와 더 큰 안내로 다시 확인됐어요. 연준 인상, 오라클 분기 현금흐름 -244억 달러, 엔비디아의 1년 외상은 빚줄이 막혔다는 근거예요. 다만 마이크론까지 12/18 크게 빠져 시장 숫자로는 아직 돈이 돌아왔다고 말하기 어려워요.",
+  "why": "큰손 현금으로 사는 칩은 아직 늘어요. 마이크론은 12/17 사상 최대 분기를 내고 다음 분기 매출을 665~695억 달러로 안내했어요. 막힌 건 빚으로 짓는 돈이에요. 연준이 12/09 올렸고 2027년 두 번 더 올릴 수 있대요. 오라클 분기 현금흐름은 -244억 달러이고, 엔비디아는 아마존에 칩값을 364일 뒤에 받아요.",
+  "wrong": "브로드컴·아리스타·마이크론이 큰 거래량으로 50일선 아래로 깨지고 큰손 투자 안내가 줄면 칩 수요 쪽이 틀린 거예요. 코어위브·오라클이 큰 거래량으로 오르면 빚줄이 풀린 거예요.",
+  "next": "1월 말 연준 추가 인상 여부, 1월 말 마이크로소프트·메타 투자 안내, 엔스케일 1분기 자금, 2월 엔비디아 칩값 받는 날(64일보다 늘었나), 3월 마이크론 매출 665억 달러 넘나",
+  "chain": [
+   {
+    "n": "현금 칩",
+    "sub": "큰손이 삼",
+    "note": "현금 많은 큰손이 사는 칩·네트워크·메모리는 주문이 계속 늘어요. 빚줄 걱정을 덜 받는 자리예요.",
+    "cos": [
+     "아리스타 ANET",
+     "브로드컴 AVGO",
+     "마이크론 MU"
+    ],
+    "why": [
+     {
+      "nm": "아리스타 ANET",
+      "why": "AI 네트워크 장비. 매출 +58%, 이익 +82%, RS 91, 1년 고점과 거의 같아요"
+     },
+     {
+      "nm": "브로드컴 AVGO",
+      "why": "맞춤형 칩. 석 달 +9%, 50일선 위. 단, 고객 칩 임대 보증이 걸려 있어요"
+     },
+     {
+      "nm": "마이크론 MU",
+      "why": "메모리. 다음 분기 매출 안내 665~695억 달러. 12/18 낸드 걱정으로 약 9~11% 하락"
+     }
+    ]
+   },
+   {
+    "n": "빚 짓기",
+    "sub": "돈줄 막힘",
+    "note": "빌린 돈으로 데이터센터를 짓는 곳이에요. 금리가 오르고 보증이 필요해져 가장 먼저 막혀요.",
+    "cos": [
+     "오라클 ORCL",
+     "코어위브 CRWV"
+    ],
+    "why": [
+     {
+      "nm": "오라클 ORCL",
+      "why": "분기 영업현금 64억에 투자 308억 달러. 석 달 -18.4%"
+     },
+     {
+      "nm": "코어위브 CRWV",
+      "why": "신생 클라우드. 석 달 -36.6%, 업종 안 114등/115"
+     }
+    ]
+   },
+   {
+    "n": "전력 기기",
+    "sub": "전기 병목",
+    "note": "전기가 안 들어와 데이터센터가 늦어져요. 변압기·전력 기기를 만드는 곳이 돈을 벌어요.",
+    "cos": [
+     "HD현대일렉트릭",
+     "효성중공업",
+     "LS ELECTRIC"
+    ],
+    "why": [
+     {
+      "nm": "HD현대일렉트릭",
+      "why": "변압기. 한 달 +32.1%, 큰 거래량 상승일 7/하락일 4"
+     },
+     {
+      "nm": "효성중공업",
+      "why": "변압기·송전. 한 달 +21.9%, 50일선 위"
+     },
+     {
+      "nm": "LS ELECTRIC",
+      "why": "전력 기기. 한 달 +28.2%, 큰 거래량 상승일 7/하락일 4"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "연준 12/09 인상 4.00~4.25%, 2027년 두 번 더 올릴 수 있다는 그림: 맞음 (그린리프트러스트·센트럴뱅킹·인베스팅라이브). 연준 원문은 못 봄",
+   "오라클 잉여현금흐름 -244억 달러: 그 숫자를 그대로 적은 기사는 못 찾음. 분기 영업현금 64억 − 투자 308억으로 계산하면 맞음",
+   "엔비디아가 아마존에 칩값을 1년 뒤 받음: 맞음. 364일, 메타는 90일 (파이낸셜타임스 보도 인용). 원문은 못 봄",
+   "브로드컴·아리스타·마이크론 50일선 위: 12/17 숫자로 맞음. 마이크론은 12/18 약 9~11% 빠져 바뀔 수 있음",
+   "50일선 위 1주 전 6개 → 24개: 숫자가 다름. 지금 숫자는 23개"
+  ],
+  "src": [
+   {
+    "t": "Micron Q1 FY2027 press release (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "Micron Is Down on Earnings. Should You Buy the Dip?",
+    "u": "https://www.fool.com/investing/2026/12/17/micron-is-down-on-earnings-should-you-buy-the-dip/",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "SanDisk Plunges 10% After Micron Says Export Curbs and Weak Consumer Demand Are Hitting NA",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/sandisk-plunges-10-micron-says-154315868.html",
+    "d": "2026-12-18"
+   },
+   {
+    "t": "Stanley Druckenmiller Opened a New Western Digital Stake… Sliding 5% on Micron's Demand Wa",
+    "u": "https://247wallst.com/investing/2026/12/18/stanley-druckenmiller-opened-a-new-western-digital-stake-in-the-third-quarter-today-its-sliding-5-on-microns-demand-warning/",
+    "d": "2026-12-18"
+   },
+   {
+    "t": "FOMC Update: Unanimous Raise, Two Hikes Signaled for 2027",
+    "u": "https://greenleaftrust.com/news/fomc-update-unanimous-raise-two-hikes-signaled-for-2027/",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Fed delivers 25bp hike at final meeting of 2026",
+    "u": "https://www.centralbanking.com/node/7978186",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Nvidia gives Amazon up to a year to pay for AI chips, FT reports",
+    "u": "https://thenextweb.com/news/nvidia-amazon-year-payment-terms",
+    "d": "2026-12"
+   },
+   {
+    "t": "Microsoft pulls out of delayed Nscale data center in Loughton, Essex",
+    "u": "https://datacenterdynamics.com/en/news/microsoft-pulls-out-of-delayed-nscale-data-center-in-loughton-essex",
+    "d": "2026-10-18"
+   },
+   {
+    "t": "Nscale Loses Microsoft Deal as Power Delays Threaten AI",
+    "u": "https://datacenterknowledge.com/build-design/microsoft-exits-nscale-data-center-deal-over-uk-power-delays",
+    "d": "2026-10-18"
+   }
+  ],
+  "px": {
+   "NVDA": 137.77,
+   "TSM": 357.07,
+   "AVGO": 389.05,
+   "MSFT": 439.2,
+   "AMZN": 259.43,
+   "GOOGL": 279.92,
+   "005930.KS": 178100.0,
+   "000660.KS": 1225000.0,
+   "VRT": 190.33,
+   "ETN": 331.68,
+   "267260.KS": 549000.0,
+   "010120.KS": 154900.0,
+   "CARR": 49.14,
+   "MOD": 253.21,
+   "MRVL": 176.69,
+   "COHR": 287.37,
+   "LITE": 699.42,
+   "FN": 393.01,
+   "MTSI": 271.1,
+   "009150.KS": 977000.0,
+   "AMKR": 33.56,
+   "222800.KQ": 109500.0,
+   "353200.KS": 84900.0,
+   "042700.KS": 177800.0,
+   "AMAT": 326.57,
+   "TER": 255.2,
+   "058470.KQ": 54700.0,
+   "095340.KQ": 118600.0,
+   "CRWV": 51.61,
+   "BE": 212.21,
+   "WMB": 70.37,
+   "KMI": 31.79,
+   "ET": 18.68,
+   "126340.KQ": 105500.0,
+   "089890.KQ": 29400.0,
+   "006400.KS": 470000.0,
+   "373220.KS": 352500.0,
+   "000500.KS": 237000.0,
+   "001440.KS": 20600.0,
+   "298040.KS": 2189000.0,
+   "062040.KS": 141400.0,
+   "GEV": 805.2,
+   "PWR": 652.51,
+   "LRCX": 199.65,
+   "KLAC": 151.3,
+   "ASML": 1396.2,
+   "240810.KQ": 75600.0,
+   "084370.KQ": 77800.0,
+   "281820.KS": 112100.0,
+   "ORCL": 120.01,
+   "ANET": 219.67,
+   "420770.KQ": 89400.0,
+   "MU": 859.81
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "메모리",
+    "d": "2026-12-18",
+    "t": "마이크론이 수출 규제와 중국 휴대폰·PC 수요 약화로 낸드가 약하다고 했어요",
+    "hit": "마이크론 약 9~11%, 샌디스크 약 10%, 웨스턴디지털 약 5% 하락. 웰스파고는 샌디스크 목표가 163→100달러",
+    "who": [
+     {
+      "n": "Yahoo Finance",
+      "d": "2026-12-18",
+      "u": "https://finance.yahoo.com/markets/stocks/articles/sandisk-plunges-10-micron-says-154315868.html"
+     }
+    ]
+   },
+   {
+    "b": "송전망",
+    "d": "2026-10-18",
+    "t": "전기가 안 들어와 마이크로소프트가 엔스케일 영국 데이터센터에서 빠졌어요",
+    "hit": "50메가와트, 엔비디아 GB300 칩 약 2만 3천 개 계획이 멈췄어요. 전기는 2030년대 초·중반에야 넉넉히 들어온대요",
+    "who": [
+     {
+      "n": "DatacenterDynamics",
+      "d": "2026-10-18",
+      "u": "https://datacenterdynamics.com/en/news/microsoft-pulls-out-of-delayed-nscale-data-center-in-loughton-essex"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "메모리",
+    "d": "2026-12-17",
+    "t": "마이크론이 사상 최대 분기를 냈어요. 다음 분기 매출 안내 665~695억 달러, 총이익률 87%, 주당이익 42.5~44.5달러. 자사주 매입 한도는 360억 달러 늘렸어요",
+    "s": "Micron 8-K(SEC)·Motl",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm"
+   },
+   {
+    "b": "자본",
+    "d": "2026-12",
+    "t": "아마존은 칩 구매용으로 2028년까지 최대 800억 달러를 담보 대출로 빌릴 수 있게 해 뒀어요(분기 보고서, 보도 인용)",
+    "s": "The Next Web",
+    "u": "https://thenextweb.com/news/nvidia-amazon-year-payment-terms"
+   },
+   {
+    "b": "신생클라우드",
+    "d": "2026-10-18",
+    "t": "엔스케일이 마이크로소프트에서 받을 돈 438억 달러는 2033년 12월까지의 한도예요. 약속한 날짜에 용량을 내줘야 받을 수 있어요",
+    "s": "Data Center Knowledg",
+    "u": "https://datacenterknowledge.com/build-design/microsoft-exits-nscale-data-center-deal-over-uk-power-delays"
    }
   ],
   "applied": true

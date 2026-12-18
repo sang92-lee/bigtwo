@@ -1,7 +1,7 @@
 {
- "t": "2026-12-19T02:27:35+09:00",
+ "t": "2026-12-19T04:27:54+09:00",
  "n": 400,
- "new": 3,
+ "new": 10,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,106 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-14 00:49",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "No Nvidia Chip Renter Should “Trade at Valuations Higher Than Nvidia,” Says Jim Chanos. A Warning for AMD and Broadcom",
-   "u": "https://www.tikr.com/blog/no-nvidia-chip-renter-should-trade-at-valuations-higher-than-nvidia-says-jim-chanos-a-warning-for-amd-and-broadcom?ref=yahoofinance&tlnk=yf-261213-qhqf6h98&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 01:06",
-   "s": "ORCL",
-   "nm": "오라클 ORCL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "신생클라우드",
-   "t": "Oracle (ORCL) Chair Larry Ellison Testifies On Troubled $27 Billion VA Contract",
-   "u": "https://finance.yahoo.com/healthcare/articles/oracle-orcl-chair-larry-ellison-160628350.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-14 01:52",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Prediction: Tesla and SpaceX Restart Merger Talks After June 12, 2027",
-   "u": "https://www.fool.com/investing/2026/12/13/prediction-tesla-spacex-restart-merger-talks-after-june-12-2027/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 7
-  },
-  {
-   "d": "2026-12-14 03:30",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Cathie Wood Keeps Buying SpaceX Stock as Tesla Merger Collapses",
-   "u": "https://www.barchart.com/story/news/9266490/cathie-wood-keeps-buying-spacex-stock-as-tesla-merger-collapses?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 6
-  },
-  {
-   "d": "2026-12-14 05:00",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[이번주 재개발ㆍ재건축] 현대 15조ㆍGS 11조 수주 눈앞…정비사업 역대 최대 실적 예고 - 대한경제",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtckwtYU5zeDA2VXBTY0xBcUVqZlRxTEd5d293UVEwaEx0MDEyaWs5RFFRWmdFY2NyaEI1U1dHdlFCaGR5ZDgxN013OTVUM1FBSnBJR1o2SHpYZEMxc29KWS1xNTQ5emxIUXBEUjZJYlNWLUk?oc=5",
-   "src": "대한경제",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-14 06:00",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "[위클리 분석] 삼성전자 모덱서스 인수가 주당 267.35달러, 보도 전 종가보다 87.5% 높은 값 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE96WHBfYzJwV25jZDBrZ2daa0xabXhmMkNPYjEyeXVNNzRSUUlrMXdLNVRuVTh0ZGwyX0FtQ05JcW8tOXRfVGVtZjR0VXA5THY2R25JVzhvTUFOTlZBLU02ZmxTYmF0Zi13bXBsenJUZXVTSU0?oc=5",
-   "src": "데이터투자",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 06:10",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "[2026 LS그룹 10대 뉴스] 구본규·구원경 등 오너 3세 보폭 확대...K전력기기 슈퍼 사이클에 실적·수주 '好好' - 소비자가 만드는 신문",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0xWlZlNXIySXJKUDljcmVWNXliR2E2ckhoOEE2cmVJaWt5X2NVaHI2aXRkSDhUZmQycGpMLUU4WU9GTGY4UUhuSjg3aVpPVWVWVWF4MjRxbGMwRFpMejhkeVc2NWhMcjlmSklpTkVXV1hCSTQ?oc=5",
-   "src": "소비자가 만드는 신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-14 06:10",
    "s": "267250.KS",
@@ -1405,7 +1305,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-15 08:26",
@@ -1420,7 +1320,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 333
+   "more": 335
   },
   {
    "d": "2026-12-15 09:01",
@@ -2048,7 +1948,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 21
   },
   {
    "d": "2026-12-15 17:06",
@@ -2571,7 +2471,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1412
+   "more": 1453
   },
   {
    "d": "2026-12-16 08:28",
@@ -2586,7 +2486,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 393
+   "more": 403
   },
   {
    "d": "2026-12-16 08:29",
@@ -2672,7 +2572,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-16 08:39",
@@ -2813,7 +2713,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-16 10:00",
@@ -2997,7 +2897,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-16 14:18",
@@ -3124,7 +3024,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-16 16:18",
@@ -3452,7 +3352,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 151
+   "more": 159
   },
   {
    "d": "2026-12-17 06:00",
@@ -3551,7 +3451,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-17 07:52",
@@ -3636,7 +3536,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-17 08:45",
@@ -3707,7 +3607,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-17 09:09",
@@ -3722,7 +3622,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 122
+   "more": 129
   },
   {
    "d": "2026-12-17 09:17",
@@ -3779,7 +3679,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-17 10:19",
@@ -3836,7 +3736,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-17 10:38",
@@ -3851,7 +3751,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-17 11:01",
@@ -3908,7 +3808,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-17 13:49",
@@ -3923,7 +3823,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 66
+   "more": 68
   },
   {
    "d": "2026-12-17 13:58",
@@ -3994,7 +3894,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 66
+   "more": 69
   },
   {
    "d": "2026-12-17 14:25",
@@ -4009,7 +3909,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-17 14:31",
@@ -4052,7 +3952,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 131
+   "more": 138
   },
   {
    "d": "2026-12-17 14:43",
@@ -4067,7 +3967,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 130
+   "more": 137
   },
   {
    "d": "2026-12-17 14:44",
@@ -4082,7 +3982,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 67
+   "more": 71
   },
   {
    "d": "2026-12-17 14:48",
@@ -4155,7 +4055,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 391
+   "more": 415
   },
   {
    "d": "2026-12-17 15:04",
@@ -4255,7 +4155,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-17 16:02",
@@ -4270,7 +4170,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-17 16:49",
@@ -4285,7 +4185,22 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 61
+  },
+  {
+   "d": "2026-12-17 17:11",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노베이션, 인천석화 지분 50% 비톨에 9천억원 매각 - 연합뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBBeGtrSlMzcWFfcGpaTEtVNldaQmhmdDctQ2tuTjkzUk9OWEhCVmVmbnpXczZzVmdaU0xfNlotMFVqTmh2R21UVWs4Y21Id1pJWENIZUtxakJnQ2dqVDdSX9IBYEFVX3lxTFBBeGtrSlMzcWFfcGpaTEtVNldaQmhmdDctQ2tuTjkzUk9OWEhCVmVmbnpXczZzVmdaU0xfNlotMFVqTmh2R21UVWs4Y21Id1pJWENIZUtxakJnQ2dqVDdSXw?oc=5",
+   "src": "연합뉴스",
+   "ma": true,
+   "warn": true,
+   "big": true,
+   "more": 6
   },
   {
    "d": "2026-12-17 17:20",
@@ -4300,7 +4215,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-17 17:25",
@@ -4315,7 +4230,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 49
+   "more": 55
   },
   {
    "d": "2026-12-17 17:25",
@@ -4345,7 +4260,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 30
   },
   {
    "d": "2026-12-17 17:36",
@@ -4360,7 +4275,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 60
   },
   {
    "d": "2026-12-17 18:21",
@@ -4432,7 +4347,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-17 23:00",
@@ -4601,21 +4516,6 @@
    "ma": false,
    "warn": true,
    "big": true
-  },
-  {
-   "d": "2026-12-18 01:49",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노베이션, SK인천석유화학 지분 50% 매각 - 디일렉",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBNdEVVSzNjSWNwSEtIVHJwZG12N2J2RG9tZFBNdE14NTZzVHpseFJTQ3VIWFd1WXZYdlM1ZlJRTnZKeHFYSUJCTjlzTm1ZbnNxSTNqVi1Ka3JLeGFpcERNOF9wdDFPQQ?oc=5",
-   "src": "디일렉",
-   "ma": true,
-   "warn": true,
-   "big": true,
-   "more": 36
   },
   {
    "d": "2026-12-18 02:55",
@@ -4800,6 +4700,20 @@
    "big": false
   },
   {
+   "d": "2026-12-18 07:57",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK인천석유화학 지분 50%, 글로벌 트레이더 비톨이 인수 - 에너지플랫폼뉴스",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5YLVhEVTBRR1Rvejh4VTV4OHZRZ0h3WDRYNzBncjRsazRzUFZ1dnlheFdrd21YSEtnUFNnWmVKZ3BiUTNpOTY4cUxrbkNyQ3ZFZFhXcWpFVU1kU05TQWpBMzhDSWR1cGlfaGRxVNIBcEFVX3lxTE5ha2txOGFUeFN1bExXVTJZTTEwQ1ZQMjBLZVN2SWE2WlB0LU54WnFETkpmTm9VbF9GU1FLMEprVkFwU0h2aEdTY3E2NE84eHpZdTlsZk9uZkhNY3VTYW1XOC1pTm0zdkg1dDlVdkNVMUg?oc=5",
+   "src": "에너지플랫폼뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-18 08:14",
    "s": "MU",
    "nm": "마이크론 MU",
@@ -4883,7 +4797,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
+  },
+  {
+   "d": "2026-12-18 09:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노베이션, SK인천석유화학 50% 지분 매각 9185억원 확보 - 벤처타임즈",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE54R0RwUHp0ZHpiaVNKQ2ZzSzZlMFRuUlF0NVVjWDJ0b3hHLWJ1dkdiTGRIRkVTZEVieDBBMVl6SGJXZmtMcU1hc3dycEVCR1JvQzVkak1RYWU0NGRwdE1yWlhLUlFyUQ?oc=5",
+   "src": "벤처타임즈",
+   "ma": true,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-18 09:01",
@@ -4898,7 +4826,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-18 09:08",
@@ -4913,7 +4841,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 107
+   "more": 115
   },
   {
    "d": "2026-12-18 09:10",
@@ -4928,7 +4856,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 91
+   "more": 102
   },
   {
    "d": "2026-12-18 09:13",
@@ -5041,7 +4969,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 289
+   "more": 326
   },
   {
    "d": "2026-12-18 10:00",
@@ -5084,7 +5012,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-18 10:13",
@@ -5113,7 +5041,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 82
+   "more": 95
   },
   {
    "d": "2026-12-18 10:23",
@@ -5156,21 +5084,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
-  },
-  {
-   "d": "2026-12-18 11:17",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "[SK 석화 리밸런싱]④ 인천석화 몸값 1.8조…조건부 매각의 셈법 - 블로터",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAxUDBxU3JXUnNCeG8wbEJoNGJiQlM2amljekFGQ09rcDRxMk1pVjZOcGVHaUlaLVZ6M01IMDU1QmJZLUczWUZmbzRISExSN25vUjFJMkVTZWJyLUgyRXdNbEwtUzJjLTVv0gFsQVVfeXFMTnUwbEs2WmYtUzNYNGZwQk04ZjV0aG9jQTN4Wmg3NTNEZm5sTkZEV1NNazZZaXNHb2N4dTJSQ0FtcnI2RmJUTU56VUtmb2Y4Ri1aZU1tOGM0eFMycGxPWE5WOGQ5WlR1QnpqTEJ1?oc=5",
-   "src": "블로터",
-   "ma": true,
-   "warn": false,
-   "big": true
+   "more": 25
   },
   {
    "d": "2026-12-18 11:18",
@@ -5199,21 +5113,6 @@
    "ma": false,
    "warn": false,
    "big": true
-  },
-  {
-   "d": "2026-12-18 11:24",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노, 석화사업 지분 절반 비톨에 매각 - 이투뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBaRVJLUm11REp2TVpWVnk0TnlEV0pSZmZIeTJzTHlSX2N0MVF4TFk3RWk1MGYwMXZXTlRBZzhMTWpfcWpDMjNid2tHb2pzaUhNazZYdkpYSVNzWFRrbWhCcUloSnUtTE3SAWtBVV95cUxQdFpxd2Jfall5T1poZEtMcmZUdWlVNnotb0VaWm5YODByUWhnMmRhczByQ2FwSzVHa2xDUGRsQXR5MjVlZmJmV0Z6NGNmVVV5SmhRUjducU9qTmQ0QlJZVmR2WkNSMldhOW1MSQ?oc=5",
-   "src": "이투뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 6
   },
   {
    "d": "2026-12-18 11:25",
@@ -5354,7 +5253,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-18 13:42",
@@ -5439,7 +5338,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-18 14:33",
@@ -5553,7 +5452,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 26
   },
   {
    "d": "2026-12-18 17:03",
@@ -5581,7 +5480,8 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-18 17:11",
@@ -5624,7 +5524,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-18 18:01",
@@ -5681,7 +5581,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-18 22:00",
@@ -5821,6 +5721,104 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 02:56",
+   "s": "CRWD",
+   "nm": "크라우드스트라이크 CRWD",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "Zscaler Stocks Jump 8.63%, Tracking CrowdStrike Under Their Merger Deal",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/zscaler-stocks-jump-8-63-175647295.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 02:56",
+   "s": "ZS",
+   "nm": "지스케일러 ZS",
+   "f": "sec",
+   "fk": "보안",
+   "b": "",
+   "t": "Zscaler Stocks Jump 8.63%, Tracking CrowdStrike Under Their Merger Deal",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/zscaler-stocks-jump-8-63-175647295.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 02:58",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It’s Sliding 5% on Micron’s Demand Warning",
+   "u": "https://247wallst.com/investing/2026/12/18/stanley-druckenmiller-opened-a-new-western-digital-stake-in-the-third-quarter-today-its-sliding-5-on-microns-demand-warning/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 03:03",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "Anthropic Climbs 4% to a Record High as Index Funds Get Ready to Buy Ahead of Its Nasdaq-100 Debut. It’s Up 48% in a Month",
+   "u": "https://247wallst.com/investing/2026/12/18/anthropic-climbs-4-to-a-record-high-as-index-funds-get-ready-to-buy-ahead-of-its-nasdaq-100-debut-its-up-48-in-a-month/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 03:09",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Broadcom (AVGO) Stock May Be 28% Below Fair Value After Raised AI Outlook",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-stock-may-28-180933185.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 03:21",
+   "s": "UNP",
+   "nm": "유니언퍼시픽 UNP",
+   "f": "trans",
+   "fk": "운송",
+   "b": "",
+   "t": "Support statements withdrawn in $85B Union Pacific-Norfolk Southern merger after STB review",
+   "u": "https://finance.yahoo.com/economy/policy/articles/support-statements-withdrawn-85b-union-182110517.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-19 03:26",
+   "s": "AMZN",
+   "nm": "아마존 AMZN",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Amazon Warns of 5,000 Jobs at Risk as New York Approves Delivery Protection Act",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/amazon-warns-5-000-jobs-182632453.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
