@@ -22,7 +22,7 @@ def run(D, spy, raw, Q, log=None):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         exec(src, g)
-        # 백테스트 최고 엔진 그대로(겹침 0 안 삼). 시뮬의 마지막 날 상태를 잡는다.
+        # 시뮬의 마지막 날 상태를 잡는다. '겹침 0 안 삼'(아홉 특징 중 하나도 없으면 안 삼)은 책에 출처가 없어 뺌 — 2026-12-18 해기 "빼", exp79: 500만↑ 비용 뒤 12.0 → 13.4%, 신호 +18%
         LAST = {}
         osim = g['sim']
         def sim(*a, **k):
@@ -34,7 +34,7 @@ def run(D, spy, raw, Q, log=None):
             return sim(risk=kw.pop('risk', 0.0175), **kw)
         g['go'] = go
         g['JIT'] = 0
-        g['eng'](drop=(g['SCORE'] == 0), sure=g['V2_SURE'])
+        g['eng'](drop=None, sure=g['V2_SURE'])
     if log: open(log, 'w').write(buf.getvalue())
     k = g['NI'] - 1; cols = g['cols']; CV, LV = g['CV'], g['LV']
     PR, SCORE = g['PR'], g['SCORE']; PPv = g['PPv']; MS = g['B3']['ms']
