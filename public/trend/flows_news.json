@@ -1,7 +1,7 @@
 {
- "t": "2026-12-18T22:27:57+09:00",
+ "t": "2026-12-19T00:27:30+09:00",
  "n": 400,
- "new": 2,
+ "new": 6,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,91 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-13 15:26",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "HD현대중공업, 美 중국 건조 유조선 신규 편입 제한…수주 경쟁 청신호 - 토요경제",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE10bzhRTGw4bmxiRFZkOE40YS1xdTVoZzkzU2dXWlYyUE9naXY5azJXZmxReER0XzlUSWstZUMxRGxfNWJQVjl0Z2otQXcydkpycWo4b2lKQVdOZmF1N09JLdIBb0FVX3lxTE9YUVUyaHh3UGpuVVZPVU41SVZpRFNHLUVnQlAtMjRUQVppM1VqU19pU3RWNWNpalFWUEdXYkVabVUzckVVSGJwSG5Gb3FqV3lQeWs2OTY3YkFCRzB6ckFPcXpBQlZuV3FWWk1ncDZ2NA?oc=5",
-   "src": "토요경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-13 16:00",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산건설, 서울 천호8구역 재개발 수주…올해 도시정비사업 6조원 돌파 - 진주인터넷뉴스",
-   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1LXzVGcFExdkFiYVpieEFnaDhZOXlERjI2dGpJREk4MzJmNHp1eU5ZSTdxU2lxT2paZ29UbUtLRnVFTndGNDFWQzQxY1Y2RlJRR052bkFIak10VkdrRmNRbnd0QkpGeEd4S2NENWNRekFfckVXMzJ3?oc=5",
-   "src": "진주인터넷뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 1169
-  },
-  {
-   "d": "2026-12-13 16:32",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "HD현대중공업 수주 목표 97.4% 달성…올해도 연말 판가름 - 울산매일 - 울산최초, 최고의 조간신문",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA0a0IyMUQ0TThrQk1NdFhkcTBheURDcHdDTVlPNHgxUjRtcVJJWk9QbmhIQXVrZDMxTDMxMUdUX19KOHVkUjJBWXlNMmxyWF9UUUpWVi1iZW1xZXZOdUpodXRCY3RfbEI0NUHSAW5BVV95cUxOODhjTzVhYmdSR0FGM1lzNmFtbHNFSXlSd25JcGZsTkxYM1RZNUM2dENhWHZJUXNxWnVNS3hBNUdTR1BWQjNFRmh0WEJ4TjVKZXpYNzVnRkY0WDhVeEdrWDA1bVpVWG8zSTdNUnliZw?oc=5",
-   "src": "울산최초, 최고의 조간신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-13 18:55",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG생활건강, 퓨리토서울 인수 검토…해외 수익 기반 확대 모색 : 네이버 블로그 - Naver Blog",
-   "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZVFNRXpCRDk5T2Z6bkduMmJOaHFtT2ZmMUN0MmVQNGpxdmxxdUMyaGdJYlN5RmVlb0tvS3IzcF9kRUVYcU5BWldzeERpRktKWXUtbUd4QWFCWjE1TXc2SV9wclc5NmVtRG8xRFowWExHWHotMklCTl9BeGo4RUtVaGhKX01EVTRENTV1X2wwOA?oc=5",
-   "src": "Naver Blog",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-13 21:08",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Here's What a $12,000 Investment in Tesla Could Be Worth Now That SpaceX Is No Longer Acquiring the Company",
-   "u": "https://www.fool.com/investing/2026/12/13/here-s-what-a-usd12-000-investment-in-tesla-could-be-worth-now-that-spacex-is-no-longer-acquiring-the-company/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-13 21:52",
-   "s": "SNDK",
-   "nm": "샌디스크 SNDK",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "Sandisk Is “Building Some Inventory” for Data Center SSDs, Says Its CFO. Is That a Warning or a Head Start?",
-   "u": "https://www.tikr.com/blog/sandisk-is-building-some-inventory-for-data-center-ssds-says-its-cfo-is-that-a-warning-or-a-head-start?ref=yahoofinance&tlnk=yf-261213-5qmx6238&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-13 22:35",
    "s": "NVDA",
@@ -1546,7 +1461,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-15 08:26",
@@ -1561,7 +1476,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 327
+   "more": 329
   },
   {
    "d": "2026-12-15 09:01",
@@ -1818,7 +1733,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 243
+   "more": 244
   },
   {
    "d": "2026-12-15 12:57",
@@ -2189,7 +2104,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-15 17:06",
@@ -2514,7 +2429,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-16 06:15",
@@ -2712,7 +2627,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1289
+   "more": 1330
   },
   {
    "d": "2026-12-16 08:28",
@@ -2727,7 +2642,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 364
+   "more": 373
   },
   {
    "d": "2026-12-16 08:29",
@@ -2813,7 +2728,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-16 08:39",
@@ -2954,7 +2869,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-16 10:00",
@@ -3138,7 +3053,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-16 14:18",
@@ -3265,7 +3180,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-16 16:18",
@@ -3593,7 +3508,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 127
+   "more": 135
   },
   {
    "d": "2026-12-17 06:00",
@@ -3692,7 +3607,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-17 07:52",
@@ -3777,7 +3692,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-17 08:45",
@@ -3848,7 +3763,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-17 09:09",
@@ -3863,7 +3778,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 101
+   "more": 108
   },
   {
    "d": "2026-12-17 09:17",
@@ -3920,7 +3835,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-17 10:19",
@@ -3977,7 +3892,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-17 10:38",
@@ -3992,7 +3907,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-17 11:01",
@@ -4049,7 +3964,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-17 13:49",
@@ -4064,7 +3979,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 60
   },
   {
    "d": "2026-12-17 13:58",
@@ -4135,7 +4050,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 57
+   "more": 60
   },
   {
    "d": "2026-12-17 14:25",
@@ -4150,7 +4065,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-17 14:31",
@@ -4193,7 +4108,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 110
+   "more": 117
   },
   {
    "d": "2026-12-17 14:43",
@@ -4208,7 +4123,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 109
+   "more": 116
   },
   {
    "d": "2026-12-17 14:44",
@@ -4223,7 +4138,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 61
   },
   {
    "d": "2026-12-17 14:48",
@@ -4296,7 +4211,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 319
+   "more": 343
   },
   {
    "d": "2026-12-17 15:04",
@@ -4396,7 +4311,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-17 16:02",
@@ -4411,7 +4326,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-17 16:49",
@@ -4426,7 +4341,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 45
+   "more": 49
   },
   {
    "d": "2026-12-17 17:20",
@@ -4441,7 +4356,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-17 17:25",
@@ -4456,7 +4371,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 38
   },
   {
    "d": "2026-12-17 17:25",
@@ -4486,7 +4401,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 21
   },
   {
    "d": "2026-12-17 17:36",
@@ -4501,7 +4416,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 48
+   "more": 51
   },
   {
    "d": "2026-12-17 18:21",
@@ -4573,7 +4488,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-17 23:00",
@@ -4756,7 +4671,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 18
+   "more": 24
   },
   {
    "d": "2026-12-18 02:55",
@@ -5024,7 +4939,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-18 09:01",
@@ -5039,7 +4954,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-18 09:08",
@@ -5054,7 +4969,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 82
+   "more": 91
   },
   {
    "d": "2026-12-18 09:10",
@@ -5069,7 +4984,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 68
   },
   {
    "d": "2026-12-18 09:13",
@@ -5182,7 +5097,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 178
+   "more": 215
   },
   {
    "d": "2026-12-18 10:00",
@@ -5225,7 +5140,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-18 10:13",
@@ -5254,7 +5169,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 60
   },
   {
    "d": "2026-12-18 10:23",
@@ -5297,7 +5212,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 16
   },
   {
    "d": "2026-12-18 11:17",
@@ -5354,7 +5269,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-18 11:25",
@@ -5495,7 +5410,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-18 13:42",
@@ -5694,7 +5609,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 14
   },
   {
    "d": "2026-12-18 17:03",
@@ -5765,7 +5680,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-18 18:01",
@@ -5810,6 +5725,21 @@
    "big": false
   },
   {
+   "d": "2026-12-18 21:48",
+   "s": "UBER",
+   "nm": "우버 UBER",
+   "f": "robotaxi",
+   "fk": "자율주행",
+   "b": "",
+   "t": "Darden stock jumps on sales outlook beat, Uber partnership",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/darden-stock-climbs-annual-sales-124830124.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
    "d": "2026-12-18 22:00",
    "s": "OLN",
    "nm": "Olin OLN",
@@ -5820,6 +5750,76 @@
    "u": "https://finance.yahoo.com/markets/stocks/articles/olin-huntsman-announce-expected-january-130000243.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 22:55",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "Micron's disappointing guidance drags down Nvidia, Sandisk, and other chip stocks",
+   "u": "https://finance.yahoo.com/markets/article/nvidia-leads-chip-stocks-lower-as-micron-guidance-dissapoints-135518820.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 23:20",
+   "s": "PLTR",
+   "nm": "팔란티어 PLTR",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "에이전트 일터",
+   "t": "Is Palantir's Slowing Contract Growth a Warning Sign or a Misleading Metric?",
+   "u": "https://www.marketbeat.com/articles/is-palantirs-slowing-contract-growth-a-warning-sign-or-a-misleading-metric/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 23:38",
+   "s": "FLNC",
+   "nm": "플루언스 FLNC",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전기 저장",
+   "t": "Management Outlook Reduction Triggers Sharp Sell-Off in Fluence Energy (FLNC)",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/management-outlook-reduction-triggers-sharp-143859257.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 00:00",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설도 도시정비 10조 클럽…'빅3' 수주 40조 넘본다 - 더구루",
+   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBkLUZ1eXN6Vjl3VXBNekZoR2FxSkJvNEIyVkJrQzdKc2FxYmVGRTRTdXhzSkd4NjZMZUpqQ3p0U1B3am1iTnVkNWk5dWh0ZXBmdWFybzFSaEpCWlZhV3hjYkNGVQ?oc=5",
+   "src": "더구루",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-19 00:10",
+   "s": "GEV",
+   "nm": "GE버노바 GEV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "GE Vernova, GE Aerospace, and GE HealthCare: One Spinoff Left the Others Behind",
+   "u": "https://247wallst.com/investing/2026/12/18/ge-vernova-ge-aerospace-and-ge-healthcare-one-spinoff-left-the-others-behind/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
    "warn": false,
    "big": false
   }
