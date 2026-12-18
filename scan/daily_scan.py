@@ -170,13 +170,14 @@ def fund_info(s):
     return dict(eps=yoy, rev=ry, qm=qm, am=am, ag=ag, ind=info.get('industry', ''), sec=info.get('sector', ''))
 
 # 4) 필수 6 (실적 발표일) + 필수 7 (이익·매출 증가) 은 후보만 확인
+# 나스닥은 지난 발표일을 '11/4/2026'처럼 한 자리로도 줌 → 한두 자리 모두 읽음 (12/19: 두 자리만 읽어 매그나이트가 '실적 발표일 확인 필요'로 신호에서 빠졌음)
 def earn_date(s):
     try:
         t = get(f'https://api.nasdaq.com/api/analyst/{s}/earnings-date')['data']['reportText'] or ''
-        m = re.search(r'(\d{2})/(\d{2})/(\d{4})', t)
-        if m: return f'{m[3]}-{m[1]}-{m[2]}', False
+        m = re.search(r'(\d{1,2})/(\d{1,2})/(\d{4})', t)
+        if m: return datetime.date(int(m[3]), int(m[1]), int(m[2])).isoformat(), False
         row = get(f'https://api.nasdaq.com/api/company/{s}/earnings-surprise')['data']['earningsSurpriseTable']['rows'][0]
-        m = re.search(r'(\d{2})/(\d{2})/(\d{4})', row['dateReported'])
+        m = re.search(r'(\d{1,2})/(\d{1,2})/(\d{4})', row['dateReported'])
         if m: return (datetime.date(int(m[3]), int(m[1]), int(m[2])) + datetime.timedelta(days=91)).isoformat(), True
     except Exception: pass
     return None, False

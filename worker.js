@@ -360,14 +360,14 @@ async function earnOf(s, env, ctx) {
     const ask = async u => { try { const r = await fetch(u, {...H, signal: AbortSignal.timeout(3500)}); return {st: r.status, j: r.ok ? await r.json() : null}; } catch (err) { return {st: 0, err: String(err).slice(0, 60)}; } };
     const [a, b] = await Promise.all([ask(`https://api.nasdaq.com/api/analyst/${encodeURIComponent(s)}/earnings-date`), ask(`https://api.nasdaq.com/api/company/${encodeURIComponent(s)}/earnings-surprise`)]);
     let earn = null, earnEst = false, earnWhy = null;
-    const m = ((a.j && a.j.data && a.j.data.reportText) || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
-    if (m) earn = `${m[3]}-${m[1]}-${m[2]}`;
+    const m = ((a.j && a.j.data && a.j.data.reportText) || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (m) earn = `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
     else {
       earnWhy = 'nasdaq ' + (a.st || a.err);
       // 예정일이 아직 없으면: 지난 발표일 + 91일로 어림(어림이라고 표시)
       const row = b.j && b.j.data && b.j.data.earningsSurpriseTable && b.j.data.earningsSurpriseTable.rows && b.j.data.earningsSurpriseTable.rows[0];
-      const m2 = row && String(row.dateReported || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
-      if (m2) { const d0 = new Date(`${m2[3]}-${m2[1]}-${m2[2]}T00:00:00Z`); d0.setUTCDate(d0.getUTCDate() + 91); earn = d0.toISOString().slice(0, 10); earnEst = true; }
+      const m2 = row && String(row.dateReported || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (m2) { const d0 = new Date(`${m2[3]}-${m2[1].padStart(2, '0')}-${m2[2].padStart(2, '0')}T00:00:00Z`);   // 나스닥은 '11/4/2026'처럼 한 자리 날짜도 줌 d0.setUTCDate(d0.getUTCDate() + 91); earn = d0.toISOString().slice(0, 10); earnEst = true; }
       else earnWhy += ' / surprise ' + (b.st || b.err);
     }
     // ok = 나스닥이 답은 했음(날짜가 없을 뿐: ETF 등). 답을 못 들었으면(시간 초과·오류) 곧 다시 물음
