@@ -1,7 +1,7 @@
 {
- "t": "2026-12-19T18:31:01+09:00",
+ "t": "2026-12-19T20:27:31+09:00",
  "n": 400,
- "new": 0,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,20 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-14 10:14",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산 SK실트론 2조3000억 인수…반도체로 3대 축 구축 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zQ2RIS0p2cHNvUjJkODZRZDhzbzdDVXJqUDBsWm90N0xMSFctT3RoTHZuTDA4NjdWcmZURldGbnBQbjhSc2piODIzMW5lQ3F6ZkRCYk94WlQzSk1jUlhiWkF5c1NKbE1f?oc=5",
-   "src": "자본시장뉴스",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-14 10:17",
    "s": "068270.KS",
@@ -1032,7 +1018,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 43
   },
   {
    "d": "2026-12-15 08:26",
@@ -1047,7 +1033,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 342
+   "more": 343
   },
   {
    "d": "2026-12-15 09:01",
@@ -1675,7 +1661,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 35
   },
   {
    "d": "2026-12-15 17:06",
@@ -2198,7 +2184,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1545
+   "more": 1550
   },
   {
    "d": "2026-12-16 08:28",
@@ -2213,7 +2199,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 429
+   "more": 430
   },
   {
    "d": "2026-12-16 08:29",
@@ -2751,7 +2737,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 37
   },
   {
    "d": "2026-12-16 16:18",
@@ -3093,7 +3079,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 204
+   "more": 212
   },
   {
    "d": "2026-12-17 06:00",
@@ -3206,7 +3192,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 60
   },
   {
    "d": "2026-12-17 07:52",
@@ -3362,7 +3348,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 56
+   "more": 57
   },
   {
    "d": "2026-12-17 09:09",
@@ -3377,7 +3363,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 176
+   "more": 184
   },
   {
    "d": "2026-12-17 09:17",
@@ -3434,7 +3420,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-17 10:19",
@@ -3463,7 +3449,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-17 10:30",
@@ -3492,7 +3478,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-17 10:38",
@@ -3507,7 +3493,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 52
+   "more": 54
   },
   {
    "d": "2026-12-17 11:01",
@@ -3564,7 +3550,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-17 13:49",
@@ -3579,7 +3565,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 79
+   "more": 81
   },
   {
    "d": "2026-12-17 13:58",
@@ -3650,7 +3636,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 86
+   "more": 90
   },
   {
    "d": "2026-12-17 14:25",
@@ -3665,7 +3651,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-17 14:31",
@@ -3708,7 +3694,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 180
+   "more": 187
   },
   {
    "d": "2026-12-17 14:43",
@@ -3723,7 +3709,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 179
+   "more": 186
   },
   {
    "d": "2026-12-17 14:44",
@@ -3738,7 +3724,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 99
+   "more": 104
   },
   {
    "d": "2026-12-17 14:48",
@@ -3811,7 +3797,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 559
+   "more": 582
   },
   {
    "d": "2026-12-17 15:04",
@@ -3897,7 +3883,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-17 16:02",
@@ -3912,7 +3898,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-17 16:49",
@@ -3927,7 +3913,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 85
+   "more": 89
   },
   {
    "d": "2026-12-17 17:10",
@@ -3942,7 +3928,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 43
+   "more": 52
   },
   {
    "d": "2026-12-17 17:20",
@@ -3957,7 +3943,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-17 17:25",
@@ -3972,7 +3958,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 91
+   "more": 97
   },
   {
    "d": "2026-12-17 17:25",
@@ -4002,7 +3988,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 51
   },
   {
    "d": "2026-12-17 17:36",
@@ -4017,7 +4003,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 78
+   "more": 81
   },
   {
    "d": "2026-12-17 18:21",
@@ -4060,7 +4046,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-17 22:53",
@@ -4089,7 +4075,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-17 23:00",
@@ -4539,7 +4525,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 24
   },
   {
    "d": "2026-12-18 09:01",
@@ -4554,7 +4540,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-18 09:08",
@@ -4569,7 +4555,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 164
+   "more": 173
   },
   {
    "d": "2026-12-18 09:10",
@@ -4584,7 +4570,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 172
+   "more": 184
   },
   {
    "d": "2026-12-18 09:13",
@@ -4697,7 +4683,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 510
+   "more": 548
   },
   {
    "d": "2026-12-18 10:00",
@@ -4740,7 +4726,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-18 10:13",
@@ -4769,7 +4755,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 160
+   "more": 173
   },
   {
    "d": "2026-12-18 10:23",
@@ -4826,7 +4812,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 43
   },
   {
    "d": "2026-12-18 11:18",
@@ -4869,7 +4855,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-18 11:25",
@@ -4982,7 +4968,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-18 13:30",
@@ -5025,7 +5011,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-18 13:42",
@@ -5040,7 +5026,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-18 13:49",
@@ -5111,7 +5097,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-18 15:11",
@@ -5211,7 +5197,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 54
   },
   {
    "d": "2026-12-18 17:03",
@@ -5269,7 +5255,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 32
   },
   {
    "d": "2026-12-18 18:01",
@@ -5326,7 +5312,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-18 22:00",
@@ -5646,6 +5632,20 @@
    "t": "Weekly earnings results: Jabil surges on guidance while Micron, Nike and Accenture disappoint",
    "u": "https://finance.yahoo.com/markets/stocks/articles/weekly-earnings-results-jabil-surges-211945263.html?.tsrc=rss",
    "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 07:18",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션 흐름 촉각…미국·이란 전쟁 양상과 수주 변수 주목 - CBC뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBQVkhnZmoySTI1SkJyaUVidGRjNW03ZGNHc0hkc3E0RFl4X24zcWNCam9yNFQ1aUJjVjhKdlUxMDhLc1pUZXdXei1scm84NnNHZ2UxRDVDS2NPTVY0SjRQR3lrUQ?oc=5",
+   "src": "CBC뉴스",
    "ma": false,
    "warn": false,
    "big": false
