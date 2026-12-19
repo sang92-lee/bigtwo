@@ -1,163 +1,6 @@
 [
  {
   "d": "2026-12-13",
-  "id": "g-biotechnology-biological",
-  "k": "대형바이오",
-  "new": true,
-  "q": "생물 의약품 바이오가 업종 11위로 센 건 새 물길인가, 이유는 무엇인가",
-  "reason": "지도에 없는 후보 · 업종 그룹 11위(82점)인데 지도 밖 추천 종목 5개",
-  "flowing": "mixed",
-  "flow_note": "업종 그룹 11위(82점), 추천 144종목 중 8개가 이 업종이에요. 헬스케어 ETF 3달 +7.4%로 1등(반도체 −21.1%)이지만 20일 −4.5%, 50일선 아래예요.",
-  "num": {
-   "n": 0,
-   "pw": 0,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "인공지능·반도체에서 빠진 돈이 헬스케어로 옮겨감",
-    "for": [
-     "업종 ETF: 헬스케어 3달 +7.4%로 1등, 반도체 −21.1%·기술 −15.2% (받은 숫자, 2026-12-11)",
-     "헬스케어 지수 6월 이후 약 +20% 최고치, 반도체 약 −30% (Invezz, 로이터 인용, 2026-12-07)",
-     "헬스케어로 약 50억 달러 유입 (스테이트스트리트 인용, nai500, 2026-11)"
-    ],
-    "against": [
-     "헬스케어 ETF 20일 −4.5%, 50일선 아래로 최근엔 힘이 빠짐 (받은 숫자)",
-     "로이터 원문은 확인 못 함, 인용한 곳들이 작은 사이트예요"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "대형 바이오 실적이 신약으로 실제로 늘고 있음",
-    "for": [
-     "암젠 3분기 매출 104억 달러 +8%, 조정 주당이익 +14%, 레파타 +37%, 이베니티 +39% (암젠, 2026-11-03)",
-     "길리어드 3분기 매출 83억 달러 +6.8%, 에이즈약 +18%, 연간 제품 매출 전망 310~313억 달러로 올림 (길리어드, 2026-10-29)"
-    ],
-    "against": [
-     "암젠 프롤리아 −45%(복제약 출시), 길리어드 세포치료 −18%·베클루리 −69% (각 사 3분기 발표)",
-     "매출 증가율이 한 자릿수라 '빨라지는 성장'이라 보긴 약해요"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "특허 만료를 앞둔 큰 제약사들의 바이오 인수 바람",
-    "for": [
-     "사노피, 인스메드를 주당 175달러·약 410억 달러에 인수 합의 (BioWorld, 2026-11-24)",
-     "바이오 ETF(XBI) 2주 +13.1%, 12월 2일 164.29달러로 연중 최고가에 3.3% 모자람 (Biotech Today, 2026-12-02)"
-    ],
-    "against": [
-     "인수 웃돈이 46%인지 17.5%인지 출처마다 달라 확인 못 함",
-     "상승은 일부 종목에 몰렸고 상반기 펀드 자금은 거의 안 들어왔다는 평가가 있어요 (Katogen 연간 정리)"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "돈은 헬스케어 쪽으로 오고 있고, 이유는 인공지능 주식에서 빠진 돈의 이동, 대형 바이오 실적, 인수 바람이 겹친 것으로 보여요. 그런데 이건 지도에 이미 있는 '헬스케어(헬스케어·제약)' 물길의 한 갈래라 새 물길로 올리지 않아요. 최근 20일은 약해요.",
-  "why": "",
-  "wrong": "헬스케어 ETF가 50일선을 계속 못 넘고, 반도체가 다시 강해지는데 바이오 그룹 점수가 70점 아래로 떨어지면 돈이 잠깐 피신했던 것뿐이라는 뜻이에요.",
-  "next": "헬스케어 ETF 50일선 회복 여부, 2027년 2월 암젠·길리어드 4분기 실적(길리어드 예즈투고 연 10억 달러 달성), 사노피-인스메드 인수 마무리",
-  "chain": [],
-  "chk": [
-   "지도에 이미 적혀 있던 근거가 없어서 확인할 것이 없었어요",
-   "목록의 길리어드 최근 매출 +26%는 회사 발표 3분기 +6.8%와 달라요(숫자가 다름)"
-  ],
-  "src": [
-   {
-    "t": "Amgen Reports Third Quarter 2026 Financial Results",
-    "u": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results",
-    "d": "2026-11-03"
-   },
-   {
-    "t": "Gilead Sciences Announces Third Quarter 2026 Financial Results",
-    "u": "https://www.gilead.com/news/news-details/2026/gilead-sciences-announces-third-quarter-2026-financial-results",
-    "d": "2026-10-29"
-   },
-   {
-    "t": "Sanofi snapping up Insmed for $41B",
-    "u": "https://www.bioworld.com/articles/735644-sanofi-snapping-up-insmed-for-41b",
-    "d": "2026-11-24"
-   },
-   {
-    "t": "Biotech's 13.1% Rally Brings XBI Near Its Yearly High",
-    "u": "https://biotech-today.com/biotech-13-1-rally-brings-xbi-near-yearly-high/",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "Why Biotech Could Be the Next Big AI Trade in 2027",
-    "u": "https://www.zacks.com/stock/news/3044141/why-biotech-could-be-the-next-big-ai-trade-in-2027-an-etf-perspective",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "Healthcare stocks gain as investors rotate out of AI",
-    "u": "https://invezz.com/news/2026/12/07/healthcare-stocks-gain-as-investors-rotate-out-of-ai-3-stocks-to-consider/",
-    "d": "2026-12-07"
-   },
-   {
-    "t": "Health Care Emerges as Defensive Haven as AI Trade Stumbles",
-    "u": "https://nai500.com/blog/2026/11/health-care-emerges-as-defensive-haven-as-ai-trade-stumbles-investors-rotate-in/",
-    "d": "2026-11-30"
-   }
-  ],
-  "px": {},
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-11-03",
-    "t": "암젠 골다공증약 프롤리아가 복제약 출시로 매출 급감",
-    "hit": "프롤리아 3분기 6억 3200만 달러, 1년 전보다 −45%",
-    "who": [
-     {
-      "n": "Amgen 3분기 실적 발표",
-      "d": "2026-11-03",
-      "t": "암젠 골다공증약 프롤리아가 복제약 출시로 매출 급감",
-      "u": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results"
-     }
-    ]
-   },
-   {
-    "b": "",
-    "d": "2026-10-29",
-    "t": "길리어드 세포치료·코로나약 매출 감소",
-    "hit": "세포치료 3억 5500만 달러 −18%, 베클루리 8600만 달러 −69%",
-    "who": [
-     {
-      "n": "Gilead 3분기 실적 발표",
-      "d": "2026-10-29",
-      "t": "길리어드 세포치료·코로나약 매출 감소",
-      "u": "https://www.gilead.com/news/news-details/2026/gilead-sciences-announces-third-quarter-2026-financial-results"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-10-29",
-    "t": "길리어드 한 번 맞는 에이즈 예방 주사 예즈투고 3분기 매출 약 3억 500만 달러, 전 분기보다 +31%. 회사는 올해 약 10억 달러를 예상해요",
-    "s": "Gilead 3분기 실적(콜 요약)",
-    "u": "https://www.gilead.com/news/news-details/2026/gilead-sciences-announces-third-quarter-2026-financial-results"
-   },
-   {
-    "b": "",
-    "d": "2026-12-10",
-    "t": "바이오 ETF(XBI)는 올해 +31.6%, 나스닥 바이오 지수는 +34.2%로 나스닥100 상승률의 약 두 배예요",
-    "s": "Zacks",
-    "u": "https://www.zacks.com/stock/news/3044141/why-biotech-could-be-the-next-big-ai-trade-in-2027-an-etf-perspective"
-   },
-   {
-    "b": "",
-    "d": "2026-11-03",
-    "t": "암젠 3분기 잉여현금 37억 달러(1년 전 42억 달러), 레파타 10억 8500만 달러로 처음 분기 10억 달러를 넘었어요",
-    "s": "Amgen 3분기 실적 발표",
-    "u": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-13",
   "id": "war",
   "k": "에너지·해운",
   "new": false,
@@ -12732,5 +12575,165 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-20",
+  "id": "build",
+  "k": "건설",
+  "new": false,
+  "q": "건설(시공) 종목에 돈이 정말 오나, 온다면·안 온다면 왜인가",
+  "reason": "아직 모르는 물길이고 공부한 적이 없음",
+  "flowing": "no",
+  "flow_note": "엔지니어링·건설 업종 130개 중 123위, 송전선 시공 업종 7점 꼴찌. 석 달 -9.3%(지도 -3.5%), 큰 거래량 하락일 17>상승일 11. 한 달 +6.7% 반등은 시장(+5.5%) 수준이에요.",
+  "num": {
+   "n": 3,
+   "r1m": 6.7,
+   "r3m": -9.3,
+   "a50": 2,
+   "a200": 1,
+   "a50h": [
+    0,
+    0,
+    2
+   ],
+   "acc": 11,
+   "dis": 17,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "AI 데이터센터·전력망 공사 수요는 진짜, 잔고는 사상 최대예요",
+    "for": [
+     "콴타 3분기 매출 120.1억 달러(1년 전 76.3억), 잔고 637억 달러 (SEC 8-K, 2026-10-30)",
+     "엠코 남은 계약 185.7억 달러(1년 전 126.1억), 데이터센터 87.4억으로 두 배 넘음 (SEC 8-K, 2026-10-29)",
+     "구글·아마존은 2027년 투자 '크게 늘린다'고 말했어요, 금액은 아직 없음 (모틀리풀 등, 2026-12-02)"
+    ],
+    "against": [
+     "실적이 좋아도 주가는 1년 고점에서 콴타 -16.5%, 엠코 -27.7%, 컴포트 -41.2%예요 (지도 숫자, 2026-12-18)",
+     "컴포트시스템즈는 사상 최대 실적에도 재무책임자 은퇴로 하루 9~13% 빠졌어요 (모틀리풀, 2026-10-23)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "중간선거 뒤 주마다 데이터센터 규제 걱정이 주가를 눌러요",
+    "for": [
+     "계획된 데이터센터의 약 40%가 멈추자는 주에 있다는 분석 (에너지커넥츠·블룸버그, 2026-11)",
+     "BMI: 대형 데이터센터 계획 절반 넘게가 규제 마찰 가능 (데이터센터다이내믹스, 2026-11)"
+    ],
+    "against": [
+     "연방 법안 23개는 대부분 연구·보고 요구 수준이에요 (S&P글로벌, 2026)",
+     "NBC: 데이터센터는 대부분 유권자의 핵심 쟁점이 아니었어요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "오픈AI 매출 정체로 AI 투자 속도 의심이 커졌어요",
+    "for": [
+     "오픈AI 연 환산 매출 약 500억 달러로 목표보다 20% 가까이 모자람 (WSJ 보도, CNBC 2026-12-04)",
+     "다음 날 나스닥 -2.37%, 코어위브 -11%, 오라클 -6% 넘게 (CNBC·24/7월스트리트, 2026-12-04)"
+    ],
+    "against": [
+     "그 뒤 한 달에 세 종목이 +6~9% 반등했어요 (지도 숫자, 2026-12-18)",
+     "애널리스트들은 2027년 큰 테크 투자 +44% 전망 (JP모건, 2026, 2차 출처)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "AI 데이터센터·전력망 공사 수요는 잔고 숫자로 분명해요. 하지만 주가로는 석 달째 돈이 나가는 중이고, 규제·오픈AI 걱정이 수요 이야기와 팽팽히 맞서요. 그래서 '건설이 온다'로 적기엔 아직 이르러요.",
+  "why": "",
+  "wrong": "수요 이야기가 틀렸다면 4분기 실적(2027년 2월)에서 잔고 증가가 멈추거나 데이터센터 주문 취소·연기가 나와요. 텍사스·버지니아 인허가 중단 소식도 늘어요.",
+  "next": "2027년 1월 말~2월 큰 테크 4분기 발표에서 2027년 투자 금액(합계 약 9,350억 달러 전망 대비). 콴타·엠코·컴포트 4분기 잔고가 637억·186억·178억보다 느는지.",
+  "chain": [],
+  "chk": [
+   "콴타 3분기 매출 120.1억(1년 전 76.3억), 잔고 637억 최대, 765킬로볼트 송전선 아직 잔고에 거의 없음: 맞음 (SEC 8-K, 통화 내용)",
+   "컴포트 잔고 178.1억(1년 전 93.8억), 재무책임자 교체·숫자 전망 없음: 맞음. 다만 하락은 시간외 6%가 아니라 다음 날 정규장 9~13%예요",
+   "컴포트 이사 평균 1,144달러 매도·스티펠 1,808→1,482달러: 확인 못 함 (찾은 건 2026년 2월 매도 약 1,443~1,453달러, 스티펠 1,611달러)",
+   "번스타인 규제 위험 249→306기가와트: 확인 못 함. 다른 분석은 계획 용량 약 40%·절반 넘게가 위험이라고 해요",
+   "오픈AI 매출 정체 보도 뒤 나스닥 -2.4%: 맞음 (-2.37%, 2026-12-04), 관련 종목 -6~11%"
+  ],
+  "src": [
+   {
+    "t": "Quanta Services Reports Third Quarter 2026 Results (8-K)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001050915/000119312526436949/d77812dex991.htm",
+    "d": "2026-10-30"
+   },
+   {
+    "t": "EMCOR Group Q3 2026 8-K",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000105634/000010563426000132/eme-ex991_2026930xq3.htm",
+    "d": "2026-10-29"
+   },
+   {
+    "t": "Why Comfort Systems Plunged Today",
+    "u": "https://www.fool.com/investing/2026/10/23/why-comfort-systems-plunged-today/",
+    "d": "2026-10-23"
+   },
+   {
+    "t": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
+    "u": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "Some 40% of US planned data center capacity is in states wanting to hit pause",
+    "u": "https://www.energyconnects.com/news/renewables/2026/november/some-40-of-us-planned-data-center-capacity-is-in-states-wanting-to-hit-pause/",
+    "d": "2026-11-01"
+   },
+   {
+    "t": "More than half of US hyperscale data center projects face regulatory friction after 2026 m",
+    "u": "https://datacenterdynamics.com/en/news/more-than-half-of-us-hyperscale-data-center-projects-face-regulatory-friction-after-2026-midterm-elections-report",
+    "d": "2026-11-01"
+   },
+   {
+    "t": "This Chart Highlights the Biggest Debate About Hyperscalers Right Now",
+    "u": "https://www.fool.com/investing/2026/12/02/this-chart-highlights-the-biggest-debate-about-hyperscalers-right-now/",
+    "d": "2026-12-02"
+   }
+  ],
+  "px": {
+   "PWR": 658.01,
+   "EME": 687.22,
+   "FIX": 1217.38
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "시공 인력",
+    "d": "2026-10-29",
+    "t": "버지니아 새 데이터센터 발표가 줄고 라우던 카운티 일부 중단 보도",
+    "hit": "엠코 데이터센터 남은 계약 87.4억 달러, 전체의 약 47%가 이 시장에 기대요 (1개 출처)",
+    "who": [
+     {
+      "n": "Yahoo Finance (How M",
+      "d": "2026-10-29",
+      "u": "https://finance.yahoo.com/markets/stocks/articles/much-data-center-boom-left-141444410.html"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "시공 인력",
+    "d": "2026-10-29",
+    "t": "엠코 남은 계약 185.7억 달러(1년 전 126.1억). 데이터센터 몫이 87.4억으로 두 배 넘게 늘었고, 석 달 새 13% 늘었어요.",
+    "s": "EMCOR 8-K (SEC)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000105634/000010563426000132/eme-ex991_2026930xq3.htm"
+   },
+   {
+    "b": "시공 인력",
+    "d": "2026-10-30",
+    "t": "콴타는 2026년 매출 전망을 413억~416억 달러로 올렸고, 2027년 주당이익도 두 자릿수로 크게 늘 거라고 했어요.",
+    "s": "Quanta Services 8-K ",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001050915/000119312526436949/d77812dex991.htm"
+   },
+   {
+    "b": "",
+    "d": "2026-12-02",
+    "t": "구글·아마존은 2027년 설비투자를 '크게 늘린다'고만 했고 금액은 아직이에요. 애널리스트 합계 전망은 약 9,350억 달러(2차 출처)예요.",
+    "s": "Motley Fool",
+    "u": "https://www.fool.com/investing/2026/12/02/this-chart-highlights-the-biggest-debate-about-hyperscalers-right-now/"
+   }
+  ],
+  "applied": false
  }
 ]
