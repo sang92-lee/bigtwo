@@ -1492,11 +1492,13 @@ function savePP(p){try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}sy
 const QC={};
 // 같은 종목을 여러 곳에서 동시에 물어도 요청은 한 번만(받는 중이면 그 약속을 같이 기다림). 전에는 오늘 탭·겨루기·환율이 같은 종목을 따로따로 받았음
 function quote(s){const P=quote.p||(quote.p={});return QC[s]?Promise.resolve(QC[s]):P[s]||(P[s]=quote0(s).finally(()=>{delete P[s]}))}
-async function quote0(s,upto){const r=await fetch('/api/chart?s='+encodeURIComponent(s));if(!r.ok)throw new Error('no');const q=mkQ(s,await r.json(),upto);if(!upto)QC[s]=q;return q}
+async function quote0(s,upto,min){const r=await fetch('/api/chart?s='+encodeURIComponent(s));if(!r.ok)throw new Error('no');const q=mkQ(s,await r.json(),upto,min);if(!upto&&q.bars.length>=260)QC[s]=q;return q}
+// 가상 계좌는 상장 1년이 안 된 종목도 사고판다(스캔의 새내기주 신호). 피벗 60일·거래량 50일을 세려면 일봉 61개는 있어야 함
+const ACQ_MIN=61;
 // 받은 일봉으로 이동평균·추세 템플릿·피벗·단계를 셈. upto(YYYY-MM-DD)를 주면 그날까지의 봉만 씀
-function mkQ(s,d,upto){if(upto&&d.bars)d={...d,bars:d.bars.filter(b=>new Date(b[0]*1000).toISOString().slice(0,10)<=upto)};if(!d.bars||d.bars.length<260)throw new Error('short');
+function mkQ(s,d,upto,min){if(upto&&d.bars)d={...d,bars:d.bars.filter(b=>new Date(b[0]*1000).toISOString().slice(0,10)<=upto)};if(!d.bars||d.bars.length<(min||260))throw new Error('short');
   const B=d.bars.map(b=>[b[1],b[2],b[3],b[4],b[5]]),T=d.bars.map(b=>b[0]),ma=[sma(B,50),sma(B,150),sma(B,200)],L=B.length-1;
-  const w0=L-251,hiI=w0+B.slice(w0).reduce((m,b,k,a)=>b[1]>a[m][1]?k:m,0),loI=w0+B.slice(w0).reduce((m,b,k,a)=>b[2]<a[m][2]?k:m,0);
+  const w0=Math.max(0,L-251),hiI=w0+B.slice(w0).reduce((m,b,k,a)=>b[1]>a[m][1]?k:m,0),loI=w0+B.slice(w0).reduce((m,b,k,a)=>b[2]<a[m][2]?k:m,0);
   const q={s,name:d.name,ext:d.ext||null,bars:B,T,ma,look:L,cons:[],pivot:Math.max(...B.slice(L-60,L).map(b=>b[1])),hi52:[hiI,B[hiI][1]],lo52:[loI,B[loI][2]],price:B[L][3]};
   const c=B[L][3],m50=ma[0][L],m150=ma[1][L],m200=ma[2][L];q.tp=[c>m150&&c>m200,m150>m200,m200>ma[2][L-22],m50>m150&&m50>m200,c>m50,c>=1.3*q.lo52[1],c>=0.75*q.hi52[1]];
   let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];q.vr=B[L][4]/(sm/50);q.earn=d.earn||null;q.earnEst=!!d.earnEst;q.dist=c/q.pivot-1;q.date=new Date(T[L]*1000).toISOString().slice(0,10);q.sg=stageOf(q);return q}
@@ -1841,7 +1843,8 @@ function coachHolding(h,q){
   const m50=ma[0][L],m200=ma[2][L];let sm=0;for(let k=L-50;k<L;k++)sm+=B[k][4];const va=sm/50;
   const brk=[0,1,2,3,4].map(k=>L-k).find(i=>ma[0][i]&&B[i][3]<ma[0][i]&&B[i-1][3]>=ma[0][i-1]&&B[i][4]>1.3*va);
   out.push([c>m50?'ok':brk!=null?'bad':'meh','50일선',c>m50?`50일선($${m50.toFixed(2)}) 위에 있어요.`:brk!=null?`최근 큰 거래량으로 50일선을 깼어요.\n책은 이걸 "약할 때 팔기" 신호로 봐요.`:`50일선($${m50.toFixed(2)}) 아래에 있어요.`]);
-  out.push([c>m200?'ok':'bad','200일선',c>m200?`200일선($${m200.toFixed(2)}) 위, 큰 흐름은 아직 살아 있어요.`:`200일선($${m200.toFixed(2)}) 아래예요.\n책 기준으로는 큰 흐름이 꺾인 상태예요.`]);
+  if(m200==null)out.push(['info','200일선','상장한 지 200거래일이 안 돼서 200일선이 아직 없어요.']);
+  else out.push([c>m200?'ok':'bad','200일선',c>m200?`200일선($${m200.toFixed(2)}) 위, 큰 흐름은 아직 살아 있어요.`:`200일선($${m200.toFixed(2)}) 아래예요.\n책 기준으로는 큰 흐름이 꺾인 상태예요.`]);
   // ---- 산 뒤 흐름 (R20·R22·R38~R41): 산 날부터, 모르면 최근 10거래일 ----
   {let k0=-1;if(h.date&&q.T){k0=q.T.findIndex(t=>new Date(t*1000).toISOString().slice(0,10)>=h.date)}const from=k0>0&&k0<=L?k0:Math.max(1,L-9),days=L-from+1,lbl=k0>0?`산 뒤 ${days}거래일`:'최근 10거래일';
    if(days>=2){const m20=sma(B,20);let up=0,dn=0,good=0,badc=0,st=0,best=0,b20=0,heavy=0,under=false;
@@ -1957,7 +1960,7 @@ async function engStep(E,D,who){if(!D||!MKV0||E.asof>=D.asof)return false;const 
 // 사는 크기는 주문 낼 때(종가) 미너비니 규칙으로 정하고, 시작가가 더 높으면 한 번 위험이 같게 줄임. 시작가가 피벗보다 5% 넘게 위면 쫓지 않고(R14), 손절선 아래로 열리면 안 삼.
 const bD=(q,i)=>new Date(q.T[i]*1000).toISOString().slice(0,10),acNm=p=>(isKR(p.s)&&p.nm)||nmBig(p.s);
 async function acctDay(A,D,who,fx){if(!D||!MKV0||(A.asof||'')>=D.asof)return false;
-  const d=D.asof,did=[],k=s=>isKR(s)?1:fx,cu=s=>({s,cur:isKR(s)?'KRW':'USD'}),Q={},q=s=>Q[s]||(Q[s]=quote0(s,d));
+  const d=D.asof,did=[],k=s=>isKR(s)?1:fx,cu=s=>({s,cur:isKR(s)?'KRW':'USD'}),Q={},q=s=>Q[s]||(Q[s]=quote0(s,d,ACQ_MIN));
   const sell=(p,n,px,dd,why)=>{n=Math.min(p.qty,Math.max(1,Math.round(n)));p.qty-=n;A.cash+=n*px*k(p.s);p.trades.push([dd,'매도',n,+px.toFixed(2),why]);acTr(A).push([dd,p.s,'매도',n,+px.toFixed(2)]);did.push(`${acNm(p)} ${n}주 팔았어요 · ${why} · ${mnyOf({s:p.s},+px.toFixed(2))}`)};
   // ① 체결 (장 시작 뒤 작업이 먼저 적었으면 남은 것만)
   const keep=await acctFills(A,did,k,q,d);
@@ -2024,7 +2027,7 @@ async function acctFills(A,did,k,q,upto){const cu=s=>({s,cur:isKR(s)?'KRW':'USD'
   A.pos=A.pos.filter(p=>p.qty>0);return keep}
 // 장 시작 뒤 작업(한국 9:13 · 미국 23:43, 2026-12-04 해기 "개장 후 작업은 없네"): 주문을 오늘 시작가로 체결만 하고 적음. 사고팔 결정·손절선·팔기 규칙은 아침 운용에서만.
 // 한 일에 [오늘, 체결 줄, 오늘, 'fill']로 덧붙임 (아침 운용의 기준 날짜 asof는 안 바꿈)
-async function acctFill(A,fx){const did=[],k=s=>isKR(s)?1:fx,T=today(),Q={},q=s=>Q[s]||(Q[s]=quote0(s));
+async function acctFill(A,fx){const did=[],k=s=>isKR(s)?1:fx,T=today(),Q={},q=s=>Q[s]||(Q[s]=quote0(s,null,ACQ_MIN));
   if(!(A.pend||[]).length)return false;const n0=A.pend.length;A.pend=await acctFills(A,did,k,q,T);if(A.pend.length===n0&&!did.length)return false;
   for(const p of A.pos)if(!p.last||p.date===T)p.last=p.cost;
   A.tl.push([T,did,T,'fill']);A.tl=A.tl.slice(-120);return true}
@@ -2329,7 +2332,7 @@ async function ghRuns(){try{const c=JSON.parse(sessionStorage.getItem('ghr')||'n
 // 아침 판단이 늦었나: 미국 장의 끝난 마지막 종가(SPY 봉, UTC 날짜가 바뀐 뒤 = 한국 9시 뒤)보다 계좌 종가 날짜가 뒤처지면 그 종가 날짜를 돌려줌. 휴장일은 SPY에 봉이 없어 저절로 빠짐
 function acctLate(asof,T,now){const t0=new Date(now||Date.now()).toISOString().slice(0,10);for(let i=T.length-1;i>=0&&i>T.length-8;i--){const d=new Date(T[i]*(T[i]<1e11?1000:1)).toISOString().slice(0,10);if(d<t0)return asof&&d>asof?d:null}return null}
 function claudeNow(S){const row=el('div',{class:'ar'}),hm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`,
-    put=(k,cx,b,sm)=>row.replaceChildren(el('span',{class:'chip',cx,text:k}),el('span',{},[el('b',{text:'Claude · '+b}),sm?el('small',{cx:'dots dotl',text:sm}):null]));
+    put=(k,cx,b,sm)=>row.replaceChildren(el('span',{class:'chip',cx,text:k}),el('span',{},[el('b',{cx:'dots dotl',text:'Claude · '+b}),sm?el('small',{cx:'dots dotl',text:sm}):null]));
   const plan=st=>{const now=new Date(),buy=((S.cl&&S.cl.pend)||[]).filter(o=>o.side==='buy');
     if(buy.length){const w=buy.map(o=>o.nm||nmBig(o.s)).join(', '),pd=buy.filter(o=>o.when).map(o=>({open:'바로 사기',m30:'30분 뒤',wait:'기다림'})[o.when]);
       return put('살 예정','new',`${w} · 다음 장 시작에`,pd.length?`장 전 판단: ${pd.join(', ')}`:'장 직전에 장 전 가격을 보고 언제 살지 한 번 더 골라요')}
