@@ -1,7 +1,7 @@
 {
- "t": "2026-12-20T02:27:33+09:00",
+ "t": "2026-12-20T04:27:35+09:00",
  "n": 400,
- "new": 0,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,21 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-14 10:46",
-   "s": "420770.KQ",
-   "nm": "기가비스",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "기가비스, 반도체 기판 검사장비 540억 원 공급계약…최근 매출액의 103% - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ScjQwbnRkRFdTdFl6NG82bEtZOVg2YmJZREhxZ1FxX25DRUlwYnVqaXMwUkZ4SWRDaUxGay1xZU5fOHk5STVpdWtUUEhmOTJQSGotT2doTXpjLU5DOWNsWEVWd2pwaHQwaUZ6MA?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 40
-  },
   {
    "d": "2026-12-14 10:55",
    "s": "420770.KQ",
@@ -975,7 +960,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 53
   },
   {
    "d": "2026-12-15 08:26",
@@ -990,7 +975,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 347
+   "more": 348
   },
   {
    "d": "2026-12-15 09:01",
@@ -1618,7 +1603,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 43
+   "more": 45
   },
   {
    "d": "2026-12-15 17:06",
@@ -2141,7 +2126,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1570
+   "more": 1575
   },
   {
    "d": "2026-12-16 08:28",
@@ -2694,7 +2679,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 41
+   "more": 42
   },
   {
    "d": "2026-12-16 16:18",
@@ -3036,7 +3021,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 244
+   "more": 252
   },
   {
    "d": "2026-12-17 06:00",
@@ -3149,7 +3134,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 68
+   "more": 70
   },
   {
    "d": "2026-12-17 07:52",
@@ -3305,7 +3290,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 65
   },
   {
    "d": "2026-12-17 09:09",
@@ -3320,7 +3305,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 216
+   "more": 224
   },
   {
    "d": "2026-12-17 09:17",
@@ -3377,7 +3362,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-17 10:19",
@@ -3406,7 +3391,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-17 10:30",
@@ -3435,7 +3420,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-17 10:38",
@@ -3450,7 +3435,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 62
+   "more": 64
   },
   {
    "d": "2026-12-17 11:01",
@@ -3507,7 +3492,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-17 13:49",
@@ -3522,7 +3507,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 93
+   "more": 96
   },
   {
    "d": "2026-12-17 13:58",
@@ -3593,7 +3578,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 106
+   "more": 110
   },
   {
    "d": "2026-12-17 14:25",
@@ -3608,7 +3593,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-17 14:31",
@@ -3651,7 +3636,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 215
+   "more": 222
   },
   {
    "d": "2026-12-17 14:43",
@@ -3666,7 +3651,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 214
+   "more": 221
   },
   {
    "d": "2026-12-17 14:44",
@@ -3681,7 +3666,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 124
+   "more": 129
   },
   {
    "d": "2026-12-17 14:48",
@@ -3754,7 +3739,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 674
+   "more": 697
   },
   {
    "d": "2026-12-17 15:04",
@@ -3840,7 +3825,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-17 16:02",
@@ -3855,7 +3840,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-17 16:49",
@@ -3870,7 +3855,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 105
+   "more": 109
   },
   {
    "d": "2026-12-17 17:10",
@@ -3885,7 +3870,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 88
+   "more": 97
   },
   {
    "d": "2026-12-17 17:20",
@@ -3915,7 +3900,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 121
+   "more": 127
   },
   {
    "d": "2026-12-17 17:25",
@@ -3945,7 +3930,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 63
+   "more": 66
   },
   {
    "d": "2026-12-17 17:36",
@@ -3960,7 +3945,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 93
+   "more": 96
   },
   {
    "d": "2026-12-17 18:21",
@@ -4003,7 +3988,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-17 22:53",
@@ -4482,7 +4467,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-18 09:01",
@@ -4497,7 +4482,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-18 09:08",
@@ -4512,7 +4497,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 210
+   "more": 219
   },
   {
    "d": "2026-12-18 09:10",
@@ -4527,7 +4512,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 232
+   "more": 244
   },
   {
    "d": "2026-12-18 09:13",
@@ -4640,7 +4625,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 699
+   "more": 737
   },
   {
    "d": "2026-12-18 10:00",
@@ -4683,7 +4668,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-18 10:13",
@@ -4712,7 +4697,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 225
+   "more": 238
   },
   {
    "d": "2026-12-18 10:23",
@@ -4769,7 +4754,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 56
   },
   {
    "d": "2026-12-18 11:18",
@@ -4812,7 +4797,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-18 11:25",
@@ -4925,7 +4910,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-18 13:30",
@@ -4968,7 +4953,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-18 13:42",
@@ -4983,7 +4968,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-18 13:49",
@@ -5054,7 +5039,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-18 15:11",
@@ -5154,7 +5139,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 70
+   "more": 74
   },
   {
    "d": "2026-12-18 17:03",
@@ -5183,7 +5168,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-18 17:11",
@@ -5212,7 +5197,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 44
+   "more": 47
   },
   {
    "d": "2026-12-18 18:01",
@@ -5283,7 +5268,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-18 22:00",
@@ -5815,6 +5800,20 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-20 02:24",
+   "s": "373220.KS",
+   "nm": "LG에너지솔루션",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "[ET특징주] LG에너지솔루션, 최대주주 지분 매각에 주가 9% 하락 - 전자신문",
+   "u": "https://news.google.com/rss/articles/CBMihwZBVV95cUxNQnRXdGpJdno3QTFHNlJzR2ZtUnlXQnJTMnhvdndrMDNoUW9jcnhGWms1LXhrdUhlaU05cnBhLVhkUENLRjgwamhLcUZQVkF5STAxY0E2YlYxWExTaUNoNlM0WmszSnFyY3lCV0tkX2tWUzZTMDZqck9HTmFFOW5fVGpUSmdkN0t2dTJCWnVyNjcxcnhUMENLeWNRTnlfUUdIVWdWV19KaWROcnFheXJOdDZScXgyclR6MEU3UkpvODNlTjM5QkVyWFpzaXNTVjJqbUY2QlVpSlVEVy1qb25GdWt2aE5jNlMtb1c4SnNrTHpvbURMUkt6U0c3ZHhjanBOd0R2aXNFVzd3SmsyNGFrZXVFUGVEN2MtbGo3dFpoVVZMOWo1aUVmUUFJdG1QaU9yRXdFYjZYc2RyTmIzS21jdUZNcVBlZ250RFJIUENvdGtYbmdvM1ZVckthc1NxRllGZzRkVnNXOEJmTUxYZGVtblg3bVJhSXF6TWJnY180dkZSOV9NX201WGZFVkRwWm1NMVZrSW9xZ0lfbV93WktrS2ctYU1BUDE4c041dE1nVno3MGlrTjFGcUs1STM5OF96cVZoMm1qNW9lOF9mX0VNTUNEU2RZekVCNXRGUVZDajA4TDk4Q1ZNZDJwRjBZa1ZHUlZYa3F0ZDhoYk40cE9CVkg4X01QZmxFTDhnTGxEUERLbTNXY0FFX2Q2cFdGMDRkdEIyblRla1NUREIyNm4xcGlkcGFxRnFRTTBGRWdQeGc4SlBwZkhGeDN2NlVqS3lpTkl2Q2ZuMGstdDhzbzNoQjRBaUp5YTdkRjFHOHE0Y2VfN3daU29PQlItX09WcmxnOXZPdGZVd2Rac0YwRWtaVENSblF5U0d0VmVTZ2l3eVF1RVQydTQ1TGZGZ1kzR2xjSVpYOVRXMTFiRjlDMnpaU2tJcTc2SWRIUWRzU2VQa2pfaGY4QkMyMXMtVEJaZ0pFRy1VNENTaU13SjlyVGtQejNOTUE1SnA5cmFlT0RXY0tMdXFfM0NN?oc=5",
+   "src": "전자신문",
+   "ma": true,
+   "warn": false,
    "big": false
   }
  ]
