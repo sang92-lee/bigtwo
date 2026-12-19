@@ -2062,10 +2062,11 @@ async function acctRun(){if(/[?&]fill=1/.test(location.search)){let S=null;try{c
   if(!S||!S.mm){const c=(J&&J.cash)||2e8,A=()=>({cash:c,pos:[],pend:[],tl:[],hist:[],buys:[],tr:[],asof:''});S={v:1,note:'미너비니(모델)·Claude 계좌. 매일 아침 스캔 뒤 서버가 운용. 주문은 그날 종가로 내고 다음 장 시작가로 체결. 지우면 그날부터 다시 시작',start:{d:today(),asof:D.asof,cash:c},mm:A(),cl:A()}}
   try{await flowIndex()}catch(e){}
   // 도전자: 판단 파일(claude_ch.json)이 있고 아직 계좌가 없으면, Claude 계좌가 오늘 것을 하기 전 모습을 베껴 갈라짐
-  const KJ=chJ(J,await loadCH());if(KJ&&!S.ch&&S.cl.asof&&D&&D.asof>S.cl.asof)S.ch={...JSON.parse(JSON.stringify(S.cl)),wait:0,fork:{d:S.cl.asof,rv:KJ.rv0,v:(S.cl.hist.at(-1)||[])[1]||null}};
-  const r1=await acctDay(S.mm,D,null,fx),cW=clWait(S.cl,D,J);S.cl.wait=cW;const r2=cW?false:await acctDay(S.cl,D,clPick,fx);if(S.lab)await acctDay(S.lab,D,null,fx,1);
-  if(S.ch&&KJ){const w=clWait(S.ch,D,KJ);S.ch.wait=w;if(!w)await acctDay(S.ch,D,chPick,fx)}
-  if(S.labc&&KJ){const w=clWait(S.labc,D,KJ);S.labc.wait=w;if(!w){const c=labC();await acctDay(S.labc,D,c.who,fx,c.L)}}
+  // 12/20 해기 "바로 시험 규칙으로 가는 게 좋잖아" "좋아 다 바꿔봐": 두 계좌 모두 시험 규칙으로 돎(지난 기록·들고 있는 종목은 그대로).
+  //   미너비니 계좌 = 같은 신호 + 네 가지(labMore). Claude 계좌 = 도전자 판단(claude_ch.json)이 '산다'인 신호만 + 네 가지, 센 물길 신호·일찍 보는 종목·아침 순서로는 안 삼(labC).
+  //   3주(11/30~12/18) 자료에 맞춘 규칙이라 앞으로의 기록으로 다시 봐야 함. 도전자 판단 파일이 없으면 Claude 계좌는 예전 방식(clPick)으로
+  const KJ=chJ(J,await loadCH());
+  const r1=await acctDay(S.mm,D,null,fx,1),cW=clWait(S.cl,D,KJ||J);S.cl.wait=cW;const lc=labC(),r2=cW?false:KJ?await acctDay(S.cl,D,lc.who,fx,lc.L):await acctDay(S.cl,D,clPick,fx);
   S.asof=D.asof;S.fx=Math.round(fx*100)/100;S.t=new Date().toISOString();S.ran=[r1,r2];return S}
 let ACP=null;const loadAcctS=()=>ACP||(ACP=fetch('acct.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null));
 // 지금 값 (12/08 해기 "오늘자 수익률이 없어"): 서버는 아침에 종가로만 적어서 밤 장중에는 그래프가 지난 종가에서 멈춰 있었고, '나'만 지금 값이라 같은 날끼리 견주지 못했음.
@@ -2477,7 +2478,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
         b=el('button',{type:'button',class:'ehr','aria-expanded':'false',onclick:()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));more.hidden=!o}},[
           el('span',{class:'ehn'},[el('b',{text:(isKR(p.s)&&p.nm)||nmBig(p.s)}),tyEl(tyOf(p.s))]),el('span',{text:p.tp!=null?`${p.tp}/7`:'-'}),el('b',{class:g>0?'pos':g<0?'neg':'',text:g==null?'-':(g>=0?'+':'')+pp1(g)})]);
       return[b,more]};
-    return sec('Claude가 일찍 보는 종목 · 피벗 넘으면 절반 크기',el('div',{class:'eht'},[el('div',{class:'ehh'},[el('span',{text:'종목'}),el('span',{text:'추세 조건'}),el('span',{text:'고른 뒤'})]),...L.flatMap(row)]))};
+    return sec('Claude가 일찍 보는 종목 · 공부용 목록',el('div',{class:'eht'},[el('div',{class:'ehh'},[el('span',{text:'종목'}),el('span',{text:'추세 조건'}),el('span',{text:'고른 뒤'})]),...L.flatMap(row)]))};
   const cashP=ev>0?((E.cash-(E.loan||0))/ev*100).toFixed(0)+'%':'';
   const holdS=(A,av,cash)=>sec(`들고 있는 것 · ${A.pos.length}종목 · 현금 ${cash}`,A.pos.length?[el('div',{class:'eht'},[el('div',{class:'ehh'},[el('span',{text:'종목 · 비중'}),el('span',{text:'수익'}),el('span',{text:'수익률'})]),...A.pos.slice().sort((a,b)=>((b.last||b.cost)/b.cost)-((a.last||a.cost)/a.cost)).flatMap(p=>posRow(p,av))]),A.hit&&A.hit.length?el('p',{class:'sub',cx:'m0',text:`${A.hit.join(', ')} · 손절선에 닿아 그 값으로 셌어요. 아침 판단 때 팔아요`}):null]:el('p',{class:'ev',text:'종목 없음 · 전부 현금'}));
   const past=A=>A.tl.length>1?el('details',{class:'addbox more'},[el('summary',{text:'지난 한 일'}),el('div',{class:'dlist',cx:'mt8'},A.tl.slice(-8).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',cx:'dots',text:'· '+t}))])))]):null;
@@ -2507,13 +2508,14 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const myDid=(()=>{const T0=today(),a=[];try{[...loadMine(),...loadClosed()].forEach(x=>(x.trades||[]).forEach(t=>{if(t[0]===T0&&(t[1]==='매수'||t[1]==='매도'))a.push(`${nmBig(x.s)} ${t[2]}주 ${t[1]==='매수'?'샀어요':'팔았어요'}${t[4]?' · '+t[4]:''}`)}))}catch(e){}return a})();
   // 시험 규칙 계좌 (12/19): 네 칸은 그대로 두고 미너비니 칸을 펼친 곳에 한 묶음 + 한 일 전부. 그래프엔 파란 점선. 수익은 두 계좌 모두 같은 종가 날까지
   const LAB4='한 번 위험 1.25~2.5% · 더 높은 새 피벗에서 더 사기 · 산 뒤 날짜별 확인 · 조정장엔 피벗 위 1%까지만';
+  const ruleS=dif=>sec('규칙 · 12/21 종가 판단부터 바뀜',[el('div',{class:'dlist'},[dif,['알아 둘 것','지난 3주 자료에서 가장 잘 나온 조합이에요. 앞으로의 기록으로 다시 봐야 해요.']].map(([k,t])=>el('div',{class:'dsec'},[el('b',{text:k}),el('p',{class:'t15',cx:'m0 dots dotl',text:t})])))]);
   const labS=(A,B,nm,ttl,dif)=>{if(!A||!B||!A.hist||!A.hist.length||!B.hist.length)return null;const c0=S.start.cash,r=x=>(x>=0?'+':'')+pp1(x),a=A.hist.at(-1),m=B.hist.find(h=>h[0]===a[0])||B.hist.at(-1),T=A.tl.filter(t=>t[1].some(x=>!/^할 일 없음/.test(x)));
     return sec(ttl,[el('div',{class:'dlist'},[[`수익 · ${md(S.start.d)}부터 ${md(a[0])} 종가까지`,`시험 규칙 ${r(a[1]/c0-1)} · ${nm} ${r(m[1]/c0-1)}`],dif,['들고 있는 것',A.pos.length?A.pos.map(acNm).join(', '):'전부 현금'],
       A.rp?['알아 둘 것',`${md(A.rp)} 종가까지는 그 기간 결과를 보고 고른 규칙으로 다시 돌린 값이라 좋게 나와요. 그 뒤부터가 앞을 모르고 쌓는 기록이에요.`]:null].filter(Boolean).map(([k,t])=>el('div',{class:'dsec'},[el('b',{text:k}),el('p',{class:'t15',cx:'m0 dots dotl',text:t})]))),
       T.length?el('details',{class:'addbox more'},[el('summary',{text:`시험 규칙이 한 일 ${T.length}일`}),el('div',{class:'dlist',cx:'mt8'},T.slice().reverse().map(([d,x])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...x.map(t=>el('p',{class:'t15',cx:'dots',text:'· '+t}))])))]):null])};
-  const PANE={e:()=>[didS(last,doE,'한 일이 없어요',when),holdS(LV?LV.E:E,ev,cashP),mmPickS(),past(E),feeS(acT(S.mm)),labS(S.lab,S.mm,'미너비니','시험 규칙 · 미너비니 규칙에 네 가지를 더한 계좌',['더한 것',LAB4])],
+  const PANE={e:()=>[didS(last,doE,'한 일이 없어요',when),holdS(LV?LV.E:E,ev,cashP),mmPickS(),past(E),feeS(acT(S.mm)),ruleS(['더한 것',LAB4]),labS(S.lab,S.mm,'미너비니','시험 규칙 · 미너비니 규칙에 네 가지를 더한 계좌',['더한 것',LAB4])],
     m:()=>[didS(null,myDid,'오늘 기록한 매매가 없어요'),holdS(myA,mv,cashM),myNow(),myStart(),feeS(myT()),sigEl],
-    c:()=>[claudeNow(S),didS(lastC,doC,'한 일이 없어요',when),holdS(LV&&LV.C?LV.C:C,cv,cv>0?Math.round(C.cash/cv*100)+'%':''),pickS(J&&J.pick),earlyS(J&&J.pick),past(C),feeS(acT(S.cl)),chS(),labS(S.labc,S.cl,'Claude','시험 규칙 · 도전자 판단에 네 가지를 더한 계좌',['Claude 계좌와 다른 점','도전자 판단이 산다고 한 신호만 사요 · 센 물길 신호와 일찍 보는 종목은 따로 안 사요 · '+LAB4]),cJ]};
+    c:()=>[claudeNow(S),didS(lastC,doC,'한 일이 없어요',when),holdS(LV&&LV.C?LV.C:C,cv,cv>0?Math.round(C.cash/cv*100)+'%':''),pickS(J&&J.pick),earlyS(J&&J.pick),past(C),feeS(acT(S.cl)),ruleS(['바뀐 것','도전자 판단(숫자 먼저)이 산다고 한 신호만 사요 · 센 물길 신호와 일찍 보는 종목은 따로 안 사요 · '+LAB4]),chS(),labS(S.labc,S.cl,'Claude','시험 규칙 · 도전자 판단에 네 가지를 더한 계좌',['Claude 계좌와 다른 점','도전자 판단이 산다고 한 신호만 사요 · 센 물길 신호와 일찍 보는 종목은 따로 안 사요 · '+LAB4]),cJ]};
   function pick(id){engCard.sel=id&&PANE[id]?id:null;kv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.k===engCard.sel)));pane.hidden=!engCard.sel;pane.replaceChildren(...(engCard.sel?PANE[engCard.sel]().filter(x=>x!=null&&x!==false):[]))}
   if(engCard.sel)pick(engCard.sel==='c'&&!C?null:engCard.sel);
   const H0=vsHist(E,C,S.lab,S.labc),gph=el('div',{class:'vsbox',cx:H0.length>1?'on':''});{const H=H0;if(H.length>1)vsGraph(E,H).then(G=>gph.replaceChildren(G.g)).catch(()=>{})}
