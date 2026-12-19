@@ -1,7 +1,7 @@
 {
- "t": "2026-12-19T16:27:48+09:00",
+ "t": "2026-12-19T18:27:26+09:00",
  "n": 400,
- "new": 4,
+ "new": 6,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,65 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-14 09:55",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "[M&A 캘린더] [12월 14~18일] 현대모비스, 14일 램프사업 분할 매수청구권 마감 - 딜사이트",
-   "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5yY25xOWtMeC1tQmQ5bHVTZGljejBiSF9TMEFHSXgtb3d4ZGg1Z3NCR3lBUHRVVnNKRW5HQllWdmVUaHhDWGVvSEh2ME50b28?oc=5",
-   "src": "딜사이트",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 41
-  },
-  {
-   "d": "2026-12-14 09:57",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산건설, 서울 강동 천호8구역 2301억원 수주 - 중앙이코노미뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE12b2hndi1OY1YwV3dpMHA3R3ZTcHcyVWhoUllyRmt3UTJKN0w4LS04c2czajBtdjdWbi1fTFEwZ1B1WHVNTjNQX3B1WGJIYnhKbm50QUFJZW92MXh0Qk8tWDQyRFpoMlprZFlSR3NkQ1ZJdw?oc=5",
-   "src": "중앙이코노미뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 31
-  },
-  {
-   "d": "2026-12-14 09:59",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산퓨얼셀, 428억원 규모 PAFC 연료전지 CSA 공급 계약 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5KMWs4MWhjMm1iWkt2b0RMLVR5WTJQU2VJWEJyVnJPblprVlJEVVVXUUJpTXJJY09EMURtWlFkZ2xSeUtwa0xwYVQ2RzFRRTExVFdRZ0xsaUhGYm51ZFNScjJwdnp5ektSa3lZdlRqbEJmVlk?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 20
-  },
-  {
-   "d": "2026-12-14 10:14",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "두산 SK실트론 2조3000억 인수…반도체로 3대 축 구축 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zQ2RIS0p2cHNvUjJkODZRZDhzbzdDVXJqUDBsWm90N0xMSFctT3RoTHZuTDA4NjdWcmZURldGbnBQbjhSc2piODIzMW5lQ3F6ZkRCYk94WlQzSk1jUlhiWkF5c1NKbE1f?oc=5",
-   "src": "자본시장뉴스",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-14 10:14",
    "s": "000150.KS",
@@ -1091,7 +1032,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 39
   },
   {
    "d": "2026-12-15 08:26",
@@ -1106,7 +1047,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 340
+   "more": 341
   },
   {
    "d": "2026-12-15 09:01",
@@ -1734,7 +1675,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 31
   },
   {
    "d": "2026-12-15 17:06",
@@ -2257,7 +2198,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1535
+   "more": 1540
   },
   {
    "d": "2026-12-16 08:28",
@@ -2272,7 +2213,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 427
+   "more": 428
   },
   {
    "d": "2026-12-16 08:29",
@@ -2810,7 +2751,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-16 16:18",
@@ -3152,7 +3093,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 188
+   "more": 196
   },
   {
    "d": "2026-12-17 06:00",
@@ -3265,7 +3206,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 56
   },
   {
    "d": "2026-12-17 07:52",
@@ -3421,7 +3362,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 55
   },
   {
    "d": "2026-12-17 09:09",
@@ -3436,7 +3377,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 160
+   "more": 168
   },
   {
    "d": "2026-12-17 09:17",
@@ -3493,7 +3434,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-17 10:19",
@@ -3521,7 +3462,8 @@
    "src": "충청시사신문",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-17 10:30",
@@ -3550,7 +3492,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-17 10:38",
@@ -3565,7 +3507,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 50
   },
   {
    "d": "2026-12-17 11:01",
@@ -3622,7 +3564,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-17 13:49",
@@ -3637,7 +3579,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 75
+   "more": 77
   },
   {
    "d": "2026-12-17 13:58",
@@ -3708,7 +3650,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 78
+   "more": 82
   },
   {
    "d": "2026-12-17 14:25",
@@ -3723,7 +3665,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-17 14:31",
@@ -3766,7 +3708,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 166
+   "more": 173
   },
   {
    "d": "2026-12-17 14:43",
@@ -3781,7 +3723,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 165
+   "more": 172
   },
   {
    "d": "2026-12-17 14:44",
@@ -3796,7 +3738,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 89
+   "more": 94
   },
   {
    "d": "2026-12-17 14:48",
@@ -3869,7 +3811,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 511
+   "more": 535
   },
   {
    "d": "2026-12-17 15:04",
@@ -3955,7 +3897,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-17 16:02",
@@ -3970,7 +3912,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-17 16:49",
@@ -3985,7 +3927,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 77
+   "more": 81
   },
   {
    "d": "2026-12-17 17:10",
@@ -4000,7 +3942,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 25
+   "more": 34
   },
   {
    "d": "2026-12-17 17:20",
@@ -4015,7 +3957,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-17 17:25",
@@ -4030,7 +3972,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 79
+   "more": 85
   },
   {
    "d": "2026-12-17 17:25",
@@ -4060,7 +4002,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 42
+   "more": 45
   },
   {
    "d": "2026-12-17 17:36",
@@ -4075,7 +4017,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 72
+   "more": 75
   },
   {
    "d": "2026-12-17 18:21",
@@ -4118,7 +4060,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-17 22:53",
@@ -4147,7 +4089,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-17 23:00",
@@ -4597,7 +4539,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-18 09:01",
@@ -4612,7 +4554,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-18 09:08",
@@ -4627,7 +4569,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 147
+   "more": 156
   },
   {
    "d": "2026-12-18 09:10",
@@ -4642,7 +4584,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 148
+   "more": 160
   },
   {
    "d": "2026-12-18 09:13",
@@ -4755,7 +4697,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 434
+   "more": 472
   },
   {
    "d": "2026-12-18 10:00",
@@ -4798,7 +4740,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-18 10:13",
@@ -4827,7 +4769,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 134
+   "more": 147
   },
   {
    "d": "2026-12-18 10:23",
@@ -4884,7 +4826,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 37
   },
   {
    "d": "2026-12-18 11:18",
@@ -4927,7 +4869,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-18 11:25",
@@ -5028,6 +4970,21 @@
    "big": false
   },
   {
+   "d": "2026-12-18 12:58",
+   "s": "207940.KS",
+   "nm": "삼성바이오로직스",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "추가 수주로 이어진 신뢰... 삼성바이오로직스, 기존 계약 795억원 증액 - 인사이트",
+   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE02SVNHYk1tZVZLc0FRX01TUlVZLXBPY2tqS3ZNV1J3WkNSbUJ3R1c1T3RLRW92akRadi1HZW10ZU0yMG5uRnVfTEZra1Z0dw?oc=5",
+   "src": "인사이트",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
    "d": "2026-12-18 13:30",
    "s": "010140.KS",
    "nm": "삼성중공업",
@@ -5068,7 +5025,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-18 13:42",
@@ -5083,7 +5040,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-18 13:49",
@@ -5154,21 +5111,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 5
-  },
-  {
-   "d": "2026-12-18 14:33",
-   "s": "207940.KS",
-   "nm": "삼성바이오로직스",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "삼성바이오로직스, 연말 수주 낭보…795억 추가 계약 확보 - 한스경제",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9lZXFJZWhYbjE2UlY2WHF3Yl9NZTJRbXRBbWxjcUVDMVBqSjlXaldhQm5RV1dzRHl2ZjNFUDhONVUwUTBaUFQzWEdnR29wel9TWmtma1V0WWpWMG1WODdIb0hZSWlyRVBUTElj0gFvQVVfeXFMT2o1ajVidzJlb1JIckdwQl9WT2cwaHJpMXFtNFR3QmdwN2ZFNU1ld3ZxUU9DUjR0Mm5DNnFob24wd25Cck1tdFk2djdrMnJrQXRveGhOQWdBMEg5X3BQSUVhZU44UjFUZ1k3VnNOaHRn?oc=5",
-   "src": "한스경제",
-   "ma": false,
-   "warn": false,
-   "big": true
+   "more": 6
   },
   {
    "d": "2026-12-18 15:11",
@@ -5268,7 +5211,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 42
+   "more": 46
   },
   {
    "d": "2026-12-18 17:03",
@@ -5326,7 +5269,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 26
   },
   {
    "d": "2026-12-18 18:01",
@@ -5383,7 +5326,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-18 22:00",
@@ -5708,20 +5651,6 @@
    "big": false
   },
   {
-   "d": "2026-12-19 07:18",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션 흐름 촉각…미국·이란 전쟁 양상과 수주 변수 주목 - CBC뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBQVkhnZmoySTI1SkJyaUVidGRjNW03ZGNHc0hkc3E0RFl4X24zcWNCam9yNFQ1aUJjVjhKdlUxMDhLc1pUZXdXei1scm84NnNHZ2UxRDVDS2NPTVY0SjRQR3lrUQ?oc=5",
-   "src": "CBC뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-19 07:34",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -5778,6 +5707,20 @@
    "big": false
   },
   {
+   "d": "2026-12-19 10:40",
+   "s": "240810.KQ",
+   "nm": "원익IPS",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "원익IPS, 내년도 장비 공급 계약 마무리 수순…호실적 기대 - 전자신문",
+   "u": "https://news.google.com/rss/articles/CBMihwZBVV95cUxPYlhHcGV6VUpJMlptTkd6cllpTWxTalFUQk5rdXl3NGZVR3FiV2QtT3F2Z3p0TlphdEM2OHViRlE0N0Z2VXloZjNDX050b2dxanY2RlNJaUhxSjV3S2xDeFIzcGVlenA4Y0d5TWM0UmJHM01RMmgzbS1VcjdQVlBDWDZBeGhpZTM2aXY2c2xucmFIRXBQT0FJbmRZNUZwamg0aHFWQXhuWTJKSU5lZDVSbC1BNXE2c3EyWlBqcGZuTkZpNmV6NUJFUkwxU1BPaWppQVdFTHhDeTdIX3hnTU5PT0RXc1JaUVlIemtnRHM1U1pHZDZyaWJjWkVVdEtJd1ZqZk9zVnVmZ2FoX0hpcWRJSVZfQ3hXLVc0dTdfdl8yVEFWMUtXZnNha1FkckZHcTRPcFVsUXc0S3h1aVZZNkZDRW5MTm0yRjdaNFZGaTJlNVpBRlE4bDBaeWhYckhsT3JEOFFlU3daWjhISGdwUy1mRFBaNTJzWVFpNU11bHlZQWxwVmhqaC1aMXZwZHgxVjZrSENLOFBrRElIaUNwM1ZTUTQ3bVhRN1BKaUJjMmgyMmh5dW1SamVadnVfZzFQbXhUWFBfYUFPaVk5Qk9fMkxZS09FcklBOGtTajFzRW9OTTBQd2pQalRpYUloX0FrYjZIbGVFbVY2bHFvVW5MdHRTN3hhMEtDZHNDaWt4VFlqQ1lBMjJKWVQ0d1hYMlJIWHZTaklOQjZ4RDNmNHI5ZlItU19iMnZaS2VyeGVyMjFfNVluYnBTbUx4RjNEWE1fLXYxby1ZaHZmaXhZWnRzUERTN3NRTGtfekpLZEFHZm53TnpzMEplaWM0dEpmMi0yc3dHd3FfVWVjQ1JqbXBqeEc4Ukp0VFRKN3JWSGxjYndnV1RoQ2d6aDVCU01vSk5oYUNpWkdoX0pNbTRVd2JNWDlaeTVIR2hFZUFnLXEzalJBeHo5bnpyLS1ER1hXcmRrb0RXOUFtODdXbmJaaEQ0akF3ZWZOOWtHZGtpQTZodDhCT0lvcU12aXJj?oc=5",
+   "src": "전자신문",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-19 12:31",
    "s": "035760.KQ",
    "nm": "CJ ENM",
@@ -5815,6 +5758,62 @@
    "t": "Palantir Technologies (PLTR) Alumni Built AI Firm Acquired To Scale Federal Projects",
    "u": "https://finance.yahoo.com/technology/ai/articles/palantir-technologies-pltr-alumni-built-051223070.html?.tsrc=rss",
    "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 16:32",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "[ET특징주]삼성SDI, 수조원대 ESS 배터리 수주에 상승세 - 전자신문",
+   "u": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxOTS1RaktCcDI5NjNvS2N6RDQ4TUlEbXlTRVU3TlIzb2JySHlqcXVPbHZpRTJQOF96SzY3OXk3WVhaamJHYzUta2VhT21iLVp5X1RpX29RSk9IZ3g4YjhpREctTlNJbENQRm5Oa3hKdzVKNHgyM1dlcTdneUVsb25QQWVCWGlnTE1rNjNnSDBBY1ZaN1hvcjJUZXVoTFhPV1ZqZnQzOUJRaTlmWHEwd3c2ZF9SZVBraldJajhQZ1lLSXI5ajZFaE5HTFd4NVlrZ2g2WVZ5Q3pnQ2tUalVaVU10UXc3dzlPUkpReVEtUllxaDl2Q0lqaG1DZUdfM2ktVU4wbnlJVzBRcW9KWmQySHdDNW14U1ljeWZRVGlHRU9xdW5TTVpGVEZlaDZDMjY2RWZDdndPdUtjcEFscTNNVllkekxiQWsxR3piTm56eFpOaEdxa0dKNnRUYzNxdER3ZHA0YXJERU1DMTZSMk8wZWtpM1BaN2V6SEs4ZDhtRHdMY2JiWEU0NW9Yd1pRam9tUzM0cGN6cm0tVGlzNUdfcUxZTXJnVTloZGlVaUQzTzFhdTl6OHFiTy1pcjhEVU4tTTRGbmxFVlRZYkVvLV8yOUI3Ym9aNW0wOUEyQjJkelhGRzliVHV3bHc5WFdYYUpqMWZaVGZvZnZ0Y1llSUZ2ZW8wdzYtejV6UjlFOGxZUVdPa1htdndlU0c5blAxMjRVLTJyeF9nTEgtNmFpVm9FMnNTaUotcWpXaGljT1ZHZ3Z6YkNmdVBNOUpjUXBxZUF5THZzMG1NaUZHdEdiLWFKRW9jYjJydmhjR2gtMzRMNThuTWM5NEtxVnpLcDA1aGZlcFB6N19xcFA5TE1Xc2Y0V0ZMZ2dQX0hyVk1uUmlpVF9YaXdVbzdGTWhYY2t3Rm9iWWk0MmVwVEw4TFJJa3ZwdzJaNHhGcjlzWmEyQW9QVm1ETV9lVGlBUjd1T1p4ejR4QjhxMUNTbg?oc=5",
+   "src": "전자신문",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 16:51",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "MU, SNDK, Other Memory Stocks Under Pressure? Dan Ives Warns Memory Names Face ‘Guilty Until Proven Innocent’ Test",
+   "u": "https://stocktwits.com/news-articles/markets/equity/mu-sndk-memory-stocks-under-pressure-dan-ives/cNdIVf6RadR?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 16:51",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "MU, SNDK, Other Memory Stocks Under Pressure? Dan Ives Warns Memory Names Face ‘Guilty Until Proven Innocent’ Test",
+   "u": "https://stocktwits.com/news-articles/markets/equity/mu-sndk-memory-stocks-under-pressure-dan-ives/cNdIVf6RadR?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 16:58",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK네트웍스는 왜 SK스퀘어의 계열사를 인수했나 - 이코노미스트",
+   "u": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5kc3Q5dmJpWjZBVUNmNE91THYxaDFlUkNGUHlySEJicE1UeTRLdDMwdUVTc0U0NmgxMTl3SHVfQ1ItcGZ6eU5hYmZrY3dSckZDQUhwbnZ5bGVSVkl5WG92TGlB?oc=5",
+   "src": "이코노미스트",
    "ma": true,
    "warn": false,
    "big": false
