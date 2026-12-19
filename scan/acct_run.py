@@ -43,7 +43,9 @@ def main():
         sys.exit(1)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(S, f, ensure_ascii=False, separators=(',', ':'))
-    for k, nm in (('mm', '미너비니'), ('cl', 'Claude')):
+    for k, nm in (('mm', '미너비니'), ('cl', 'Claude'), ('lab', '시험 규칙')):
+        if k not in S:
+            continue
         A = S[k]
         last = (A['tl'] or [[None, []]])[-1]
         print(f"{nm}: {A['asof']} · 현금 {round(A['cash']):,} · 종목 {len(A['pos'])} · 주문 {len(A.get('pend') or [])}"
