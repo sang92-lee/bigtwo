@@ -1,7 +1,7 @@
 {
- "t": "2026-12-19T20:27:31+09:00",
+ "t": "2026-12-19T22:27:36+09:00",
  "n": 400,
- "new": 1,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,49 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-14 10:17",
-   "s": "068270.KS",
-   "nm": "셀트리온",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "코스피 하락에도 5개월 새 27% 뛴 셀트리온…외국인 지분율 합병 후 최고 - 매일경제",
-   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE85N3lUbDdJa3ZKRGZ6MmVjbWZnS25mdFpBQTN0WFZPQmI3eGRaWkROSUdldmxjQ3dETG55cTM2bzdEUE50SDkzVWwyY3RpUU1IMFE?oc=5",
-   "src": "매일경제",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 10:33",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 모덱서스 인수로 북미 데이터센터 냉각 시장 확대 - www.cio.com",
-   "u": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxNbEZlTDVZWnAtc1lINjJHY2dSWmVHbFVfZEU2RmF1STBtcVF0WUpNUWxRVEw0WWNhaVlfSE8xY0VxVC1QZ2QtRm1HMUZoaXlIREpNTmw0M3V6RUZ0UzJybk0xNnl5YTRZMDhpdEJwMHpwSFp0VHdQTzQ2NzlEejBCemtSZFd5SC1EQTVsTDgtS21uT0t1Mzg5bmF4RFpsdHA3bXlLVWljMWZxSFA1NEFUUld6dGFxeEpwSlVIdml1T1E4d1BmSzRiNTBVX1MwYUxwdWpoWTNpYUZHaW5hS1V2amlHaE53TWNKNUNUb0lDMjh1cXNFZU5pMG42aDVkZ0w5YURNeDV6SngwTi00NkpKWE9zSGpSOXBHTzB1enRQSE5FTWpaVm9xXzhic3dlZ18zZmw1TGw2QlM5NFNydG9WT2dxU0thcDZXRzVyTndqZWNNNkFFOFZETWZn?oc=5",
-   "src": "www.cio.com",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 61
-  },
-  {
-   "d": "2026-12-14 10:45",
-   "s": "420770.KQ",
-   "nm": "기가비스",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "기가비스, 단일판매공급계약 공시로 30분간 거래정지 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA4MzdkdFJQVDFyWU9vdXNmdUNyV1A1LWVRaWJpdFVOV1MzUllfWkZXTVkzWFZyUkNzamNadFM5b29RRWRILWZSWjdvQ3g0c09kcUJuTHRlTTItZEZQaGZPMEFIa1NZSEZ6Wm10eUExMFg0WGs?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-14 10:46",
    "s": "420770.KQ",
@@ -1018,7 +975,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 43
+   "more": 45
   },
   {
    "d": "2026-12-15 08:26",
@@ -1033,7 +990,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 343
+   "more": 344
   },
   {
    "d": "2026-12-15 09:01",
@@ -1661,7 +1618,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 37
   },
   {
    "d": "2026-12-15 17:06",
@@ -2184,7 +2141,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1550
+   "more": 1555
   },
   {
    "d": "2026-12-16 08:28",
@@ -2199,7 +2156,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 430
+   "more": 431
   },
   {
    "d": "2026-12-16 08:29",
@@ -2737,7 +2694,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 37
+   "more": 38
   },
   {
    "d": "2026-12-16 16:18",
@@ -3079,7 +3036,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 212
+   "more": 220
   },
   {
    "d": "2026-12-17 06:00",
@@ -3192,7 +3149,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 60
+   "more": 62
   },
   {
    "d": "2026-12-17 07:52",
@@ -3348,7 +3305,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 58
   },
   {
    "d": "2026-12-17 09:09",
@@ -3363,7 +3320,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 184
+   "more": 192
   },
   {
    "d": "2026-12-17 09:17",
@@ -3420,7 +3377,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-17 10:19",
@@ -3449,7 +3406,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-17 10:30",
@@ -3478,7 +3435,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-17 10:38",
@@ -3493,7 +3450,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 54
+   "more": 56
   },
   {
    "d": "2026-12-17 11:01",
@@ -3550,7 +3507,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 21
   },
   {
    "d": "2026-12-17 13:49",
@@ -3565,7 +3522,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 81
+   "more": 84
   },
   {
    "d": "2026-12-17 13:58",
@@ -3636,7 +3593,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 90
+   "more": 94
   },
   {
    "d": "2026-12-17 14:25",
@@ -3651,7 +3608,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-17 14:31",
@@ -3694,7 +3651,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 187
+   "more": 194
   },
   {
    "d": "2026-12-17 14:43",
@@ -3709,7 +3666,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 186
+   "more": 193
   },
   {
    "d": "2026-12-17 14:44",
@@ -3724,7 +3681,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 104
+   "more": 109
   },
   {
    "d": "2026-12-17 14:48",
@@ -3797,7 +3754,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 582
+   "more": 605
   },
   {
    "d": "2026-12-17 15:04",
@@ -3883,7 +3840,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-17 16:02",
@@ -3898,7 +3855,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-17 16:49",
@@ -3913,7 +3870,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 89
+   "more": 93
   },
   {
    "d": "2026-12-17 17:10",
@@ -3928,7 +3885,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 52
+   "more": 61
   },
   {
    "d": "2026-12-17 17:20",
@@ -3943,7 +3900,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-17 17:25",
@@ -3958,7 +3915,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 97
+   "more": 103
   },
   {
    "d": "2026-12-17 17:25",
@@ -3988,7 +3945,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 51
+   "more": 54
   },
   {
    "d": "2026-12-17 17:36",
@@ -4003,7 +3960,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 81
+   "more": 84
   },
   {
    "d": "2026-12-17 18:21",
@@ -4046,7 +4003,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-17 22:53",
@@ -4075,7 +4032,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-17 23:00",
@@ -4525,7 +4482,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 26
   },
   {
    "d": "2026-12-18 09:01",
@@ -4540,7 +4497,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-18 09:08",
@@ -4555,7 +4512,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 173
+   "more": 183
   },
   {
    "d": "2026-12-18 09:10",
@@ -4570,7 +4527,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 184
+   "more": 196
   },
   {
    "d": "2026-12-18 09:13",
@@ -4683,7 +4640,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 548
+   "more": 586
   },
   {
    "d": "2026-12-18 10:00",
@@ -4726,7 +4683,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-18 10:13",
@@ -4755,7 +4712,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 173
+   "more": 186
   },
   {
    "d": "2026-12-18 10:23",
@@ -4812,7 +4769,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 43
+   "more": 46
   },
   {
    "d": "2026-12-18 11:18",
@@ -4855,7 +4812,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-18 11:25",
@@ -4968,7 +4925,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-18 13:30",
@@ -5011,7 +4968,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-18 13:42",
@@ -5026,7 +4983,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-18 13:49",
@@ -5097,7 +5054,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-18 15:11",
@@ -5197,7 +5154,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 58
   },
   {
    "d": "2026-12-18 17:03",
@@ -5226,7 +5183,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-18 17:11",
@@ -5255,7 +5212,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 35
   },
   {
    "d": "2026-12-18 18:01",
@@ -5300,6 +5257,20 @@
    "big": false
   },
   {
+   "d": "2026-12-18 21:00",
+   "s": "010140.KS",
+   "nm": "삼성중공업",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "바다 위 AI 데이터센터 열린다…삼성중공업, 첫 수주 겨냥 - 한국경제TV",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBzU3RxTWttYjFHNWFmbjRwQ0pzV3NsMDRaVlhOV01rLWNFLUsxZFY2WUpNX24zSFUxWjIzZ3BsSE41NzhuVDB6cnlhMXRqZFRHc1doYWRJeC1aVTBxWXp6TTRTQ2RHTWk2ZE5oRnVwb0xYZkpBT1hR?oc=5",
+   "src": "한국경제TV",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-18 21:48",
    "s": "UBER",
    "nm": "우버 UBER",
@@ -5312,7 +5283,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-18 22:00",
@@ -5816,6 +5787,34 @@
    "src": "이코노미스트",
    "ma": true,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 20:09",
+   "s": "AVAV",
+   "nm": "에어로바이런먼트",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "Is AeroVironment (AVAV) Expensive On Drone Contract Momentum?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/aerovironment-avav-expensive-drone-contract-110913788.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 21:30",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Howard Lutnick Grilled Over Nvidia’s China Chip Sales, Jassy Warns Of NYC Exit, Musk Maps Out Grok’s Next Models: Mag 7 Voices This Week",
+   "u": "https://stocktwits.com/news-articles/markets/equity/howard-lutnick-grilled-over-nvidia-china-chip-sales-jassy-warns-of-nyc-exit-musk-maps-out-grok-s-next-models-mag-7-voices-this-week/cNdIMtaRad4?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
