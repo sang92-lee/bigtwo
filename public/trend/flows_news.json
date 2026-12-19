@@ -1,7 +1,7 @@
 {
- "t": "2026-12-19T12:27:33+09:00",
+ "t": "2026-12-19T14:27:28+09:00",
  "n": 400,
- "new": 14,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,20 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-14 08:19",
-   "s": "222800.KQ",
-   "nm": "심텍",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "기판·패키징",
-   "t": "태성, 심텍 ‘SOCAMM’ Via Fill 동도금장비 수주 - 이머니뉴스",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1wQl9JaE0wZ1UwWjg2d0xVU3Frb29JalpnV1RBb2pRWTN2cGJQNUZTR0pyOXVHQ2thTHJuWmtpbkFxT3dCMlpjNUNMck9YNkhNMmdxY1ZlZkxkZVNQa3drcDR6RTBUWVV5ZHJKNzFVQWw?oc=5",
-   "src": "이머니뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-14 08:26",
    "s": "010120.KS",
@@ -1135,7 +1121,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 35
   },
   {
    "d": "2026-12-15 08:26",
@@ -1150,7 +1136,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 338
+   "more": 339
   },
   {
    "d": "2026-12-15 09:01",
@@ -1778,7 +1764,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 27
   },
   {
    "d": "2026-12-15 17:06",
@@ -2301,7 +2287,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1510
+   "more": 1524
   },
   {
    "d": "2026-12-16 08:28",
@@ -2316,7 +2302,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 420
+   "more": 424
   },
   {
    "d": "2026-12-16 08:29",
@@ -2402,7 +2388,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-16 08:39",
@@ -2727,7 +2713,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-16 14:18",
@@ -2854,7 +2840,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 30
   },
   {
    "d": "2026-12-16 16:18",
@@ -3196,7 +3182,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 173
+   "more": 180
   },
   {
    "d": "2026-12-17 06:00",
@@ -3309,7 +3295,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 52
   },
   {
    "d": "2026-12-17 07:52",
@@ -3465,7 +3451,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 52
   },
   {
    "d": "2026-12-17 09:09",
@@ -3480,7 +3466,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 144
+   "more": 152
   },
   {
    "d": "2026-12-17 09:17",
@@ -3537,7 +3523,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-17 10:19",
@@ -3594,7 +3580,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-17 10:38",
@@ -3609,7 +3595,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-17 11:01",
@@ -3666,7 +3652,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-17 13:49",
@@ -3681,7 +3667,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 71
+   "more": 73
   },
   {
    "d": "2026-12-17 13:58",
@@ -3752,7 +3738,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 72
+   "more": 75
   },
   {
    "d": "2026-12-17 14:25",
@@ -3767,7 +3753,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-17 14:31",
@@ -3810,7 +3796,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 152
+   "more": 159
   },
   {
    "d": "2026-12-17 14:43",
@@ -3825,7 +3811,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 151
+   "more": 158
   },
   {
    "d": "2026-12-17 14:44",
@@ -3840,7 +3826,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 79
+   "more": 84
   },
   {
    "d": "2026-12-17 14:48",
@@ -3913,7 +3899,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 463
+   "more": 487
   },
   {
    "d": "2026-12-17 15:04",
@@ -3999,7 +3985,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-17 16:02",
@@ -4014,7 +4000,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-17 16:49",
@@ -4029,7 +4015,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 69
+   "more": 73
   },
   {
    "d": "2026-12-17 17:10",
@@ -4044,7 +4030,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 8
+   "more": 16
   },
   {
    "d": "2026-12-17 17:20",
@@ -4059,7 +4045,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-17 17:25",
@@ -4074,7 +4060,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 67
+   "more": 73
   },
   {
    "d": "2026-12-17 17:25",
@@ -4104,7 +4090,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 39
   },
   {
    "d": "2026-12-17 17:36",
@@ -4119,7 +4105,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 66
+   "more": 69
   },
   {
    "d": "2026-12-17 18:21",
@@ -4191,7 +4177,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-17 23:00",
@@ -4641,7 +4627,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-18 09:01",
@@ -4656,7 +4642,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-18 09:08",
@@ -4671,7 +4657,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 131
+   "more": 139
   },
   {
    "d": "2026-12-18 09:10",
@@ -4686,7 +4672,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 124
+   "more": 136
   },
   {
    "d": "2026-12-18 09:13",
@@ -4799,7 +4785,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 362
+   "more": 397
   },
   {
    "d": "2026-12-18 10:00",
@@ -4842,7 +4828,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-18 10:13",
@@ -4871,7 +4857,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 108
+   "more": 121
   },
   {
    "d": "2026-12-18 10:23",
@@ -4928,7 +4914,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 31
   },
   {
    "d": "2026-12-18 11:18",
@@ -5097,7 +5083,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-18 13:42",
@@ -5112,7 +5098,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-18 13:49",
@@ -5183,7 +5169,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-18 14:33",
@@ -5241,7 +5227,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 68
   },
   {
    "d": "2026-12-18 15:45",
@@ -5312,7 +5298,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 38
   },
   {
    "d": "2026-12-18 17:03",
@@ -5370,7 +5356,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 20
   },
   {
    "d": "2026-12-18 18:01",
@@ -5427,7 +5413,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-18 22:00",
@@ -5817,6 +5803,20 @@
    "t": "SK이노, ‘원유 큰손’ 비톨에 인천석화 지분 절반 매각…재무 개선·정유사업 재편 속도 - 더퍼블릭",
    "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5fNmRhd2ZKOWdSYTFCVi1ya21uMzJoVk4tNWFiNzVtSl9tbGFBZ2tYTWRpZWdOeWxuZ084RWVTc0RuYzMzeTIyRkh2ZzJYOVBhdklNQmVoRWlnOWNRNU1waXJja01kejNEZHpv0gFvQVVfeXFMTmN0SzBjSjFQWjBlR2FRcXZJdTlXMWY2UXo3R09IeTJWcHo1Qjh3eVUtU0lZd3lTUWFFTVlxbEg4NU9DOHBBT2kyckh0NTlZZWdGZzFreUNNdTA2ZkZkclpzLTZKUzR3Q0RlY1F2bnN3?oc=5",
    "src": "더퍼블릭",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-19 12:31",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ 이재현 회장 AI·M&A 투자 확대…향후 3년 비전 선포 - 재경일보",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBkZ3RTcFBrU1FSRFVhS1dlMkJnRng3WXI0aEJsMUI5cnpMbTVGSENYNnl1dGpNTVp5amMtTXJjZDhoQUpHWjFkYWF4OA?oc=5",
+   "src": "재경일보",
    "ma": true,
    "warn": false,
    "big": false
