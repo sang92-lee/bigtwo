@@ -112,15 +112,25 @@ if not m: print('JSON 못 찾음', text[-500:]); status(False, 'JSON 못 찾음'
 R = {str(x.get('s', '')).strip(): x for x in json.loads(m[-1]).get('items', [])}
 
 # 4) 주문에 적기. 앱 acctFills가 o.when·o.pd를 보고 채운다. 한 일에 [오늘, 줄, 오늘, 'pre']
-S = rd('acct.json'); A = S['cl']; lines = []; keep = []; T = NOW.strftime('%Y-%m-%d'); n = 0
+S = rd('acct.json'); A = S['cl']; lines = []; keep = []; T = NOW.strftime('%Y-%m-%d'); n = 0; DEC = {}
 for o in A.get('pend') or []:
     x = R.get(o['s']) if o.get('side') == 'buy' and o['s'] in {c['s'] for c in cand} else None
     if not x or x.get('when') not in ('open', 'm30', 'wait', 'cancel'): keep.append(o); continue
     w = x['when']; why = str(x.get('why') or '')[:90]; nm = o.get('nm') or o['s']; v = info[o['s']]; n += 1
-    if w == 'cancel': lines.append(f'{nm} 주문을 지웠어요 · {why}'); continue
+    if w == 'cancel': lines.append(f'{nm} 주문을 지웠어요 · {why}'); DEC[(o['s'], o.get('d'))] = None; continue
     o.update(when=w, pd=SESS, pw=why, pt=NOW.replace(microsecond=0).isoformat(), pp=v['pre'] or v['prev']); keep.append(o)
+    DEC[(o['s'], o.get('d'))] = dict(when=w, pd=SESS, pw=why, pt=o['pt'], pp=o['pp'])
     lines.append(f"{nm} " + {'open': '장 시작하자마자 사요', 'm30': '시작 30분 뒤에 사요', 'wait': '오늘은 기다려요'}[w] + f" · {why}")
 A['pend'] = keep
+# 도전자 계좌(12/19)가 같은 종목·같은 신호 날의 살 주문을 들고 있으면 같은 답을 적는다 — 두 계좌가 달라지는 건 산다/안 산다뿐이게. 도전자만 산 종목은 평소대로 시작가
+if S.get('ch') and DEC:
+    k2 = []
+    for o in S['ch'].get('pend') or []:
+        d = DEC.get((o['s'], o.get('d')), 0) if o.get('side') == 'buy' else 0
+        if d is None: continue
+        if d: o.update(d)
+        k2.append(o)
+    S['ch']['pend'] = k2
 if lines: A.setdefault('tl', []).append([T, lines, T, 'pre']); A['tl'] = A['tl'][-120:]
 S['pt'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')   # 앱의 t·ft(toISOString)와 같은 꼴이라 글자로 비교됨
 json.dump(S, open(os.path.join(OUT, 'acct.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

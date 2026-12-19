@@ -1,0 +1,8 @@
+{
+  "rv": "v2",
+  "start": null,
+  "note": "도전자 계좌 판단. Claude 계좌와 같은 신호를 새 규칙 글(scan/judge_v2.txt)로 따로 판단한다. 연습용 가상 계좌",
+  "yes": {},
+  "no": {},
+  "log": []
+}

@@ -33,6 +33,9 @@ def check(mode, now=None):
     L = [('가격 스캔', asof('scan.json')), ('업종 순위', asof('ind.json')), ('모델 신호', asof('agrade.json'))]
     if mode == 'all':
         L += [('미너비니 계좌', asof('acct.json', 'mm')), ('Claude 계좌', asof('acct.json', 'cl'))]
+        try:
+            if 'ch' in json.load(open(os.path.join(T, 'acct.json'))): L.append(('도전자 계좌', asof('acct.json', 'ch')))   # 생긴 뒤부터만 잼
+        except Exception: pass
         try: L.append(('물길 가격(미국)', str(json.load(open(os.path.join(T, 'flows_px.json'))).get('us') or '')))   # 센 물길 신호가 이 날짜로 나옴
         except Exception as e: L.append(('물길 가격(미국)', '못 읽음(%s)' % type(e).__name__))
     bad = [(k, a) for k, a in L if not (a[:2] == '20' and a[:10] >= w)]   # 더 새 날짜(장중에 돌린 날)는 멈춘 게 아님

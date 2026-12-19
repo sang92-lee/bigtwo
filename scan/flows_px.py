@@ -140,14 +140,17 @@ try:
         KST = dt.timezone(dt.timedelta(hours=9)); now = dt.datetime.now(KST)
         CJ = json.load(open(os.path.join(OUT, 'claude.json'))); AC = json.load(open(os.path.join(OUT, 'acct.json')))
         tm = lambda x: dt.datetime.fromisoformat(str(x['t']).replace('Z', '+00:00'))
-        def cjudge(sym, d):
+        try: CK = json.load(open(os.path.join(OUT, 'claude_ch.json')))   # 도전자 계좌 판단 (12/19): 같은 신호를 새 규칙으로 따로 판단한 것
+        except Exception: CK = None
+        def cjudge(sym, d, J=None):
+            J = CJ if J is None else J
             y, m, dd = map(int, d.split('-')); nx = dt.date(y, m, dd) + dt.timedelta(days=1); kr = sym[:6].isdigit()
             dl = dt.datetime(nx.year, nx.month, nx.day, 9 if kr else 23, 0 if kr else 30, tzinfo=KST)
             if now < dl + dt.timedelta(hours=2): return None   # 아직 판단이 들어올 수 있음 → 굳히지 않음
             def ok(x):
                 try: return x if (x and dl - dt.timedelta(days=30) <= tm(x) < dl) else None
                 except Exception: return None
-            Y, N = ok((CJ.get('yes') or {}).get(sym)), ok((CJ.get('no') or {}).get(sym))
+            Y, N = ok((J.get('yes') or {}).get(sym)), ok((J.get('no') or {}).get(sym))
             return ('yes', Y) if (Y and (not N or tm(N) <= tm(Y))) else ('no', N) if N else ('', None)
         def acts(k, pat):
             A = AC.get(k) or {}; S = set()
@@ -165,6 +168,12 @@ try:
                 if j:
                     h['cl'] = j[0]
                     if j[1] and j[1].get('conf'): h['clc'] = j[1]['conf']
+                    if j[1] and j[1].get('rv'): h['clv'] = j[1]['rv']   # 그 판단에 쓴 규칙 버전
+            if CK and CK.get('start') and h['d'] >= CK['start'] and 'ch' not in h:   # 도전자가 생긴 뒤 신호만. 한 번 적으면 안 바꿈
+                j = cjudge(k[0], k[1], CK)
+                if j:
+                    h['ch'] = j[0]; h['chv'] = (j[1] or {}).get('rv') or CK.get('rv')
+                    if j[1] and j[1].get('conf'): h['chc'] = j[1]['conf']
             if k in MB: h['mm'] = 1
             if k in MO: h['mmo'] = 1
             if k in CB: h['clb'] = 1

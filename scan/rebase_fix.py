@@ -59,7 +59,7 @@ for p in U:
             for k, v in b.items(): a[k] = list(dict.fromkeys((a.get(k) or []) + v))[-200:]
             json.dump(a, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('rebase_fix: flows_seen.json 합침')
         except Exception as e: print('rebase_fix: flows_seen 합치기 실패 → 이번 것', e); git('checkout', '--theirs', p)
-    elif p.endswith('public/trend/claude.json'):
+    elif p.endswith(('public/trend/claude.json', 'public/trend/claude_ch.json')):   # 도전자 판단 파일도 같은 꼴
         try:
             a = json.loads(git('show', ':2:' + p).stdout); b = json.loads(git('show', ':3:' + p).stdout)
             json.dump(merge_cj(a, b), open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
