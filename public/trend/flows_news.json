@@ -1,7 +1,7 @@
 {
- "t": "2026-12-20T18:38:46+09:00",
+ "t": "2026-12-20T20:27:24+09:00",
  "n": 400,
- "new": 0,
+ "new": 12,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,163 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-14 17:48",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "iM증권 \"현대모비스 램프 사업 물적분할, 일정대로 진행 가능성 높아\" - 브레이크뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE52RkZoWlpRSEZNalZtbDR6dHp4dE90b0x3NnpRYW85NnBQUUdLVG9uMmg1Nl95d2I3R2tCdEFjMFM2UQ?oc=5",
-   "src": "브레이크뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 18:45",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "[세모경] 아시아나 38년 날개 접는다…대한항공과 합병 효과 기대 - JTBC",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB0LW5OZVN5SThzTVpLb0xKODlyd1lveHhqR050SzFvUVdUYjhhZVllc0Q2WXFneFFMOTZrbXRtSkYyVW53Ri1qQ1p6QnZmUFNZb09QdQ?oc=5",
-   "src": "JTBC",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 20:21",
-   "s": "KMI",
-   "nm": "킨더모건 KMI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "US pipeline player Kinder Morgan issues 2027 financial outlook",
-   "u": "http://www.intellinews.com/us-pipeline-player-kinder-morgan-issues-2027-financial-outlook/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 20:32",
-   "s": "MRVL",
-   "nm": "마벨 MRVL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Get Paid Now To Buy Marvell Stock Much Lower",
-   "u": "https://www.trefis.com/stock/mrvl/articles/634480/get-paid-now-to-buy-marvell-stock-much-lower/2026-12-14?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 21:15",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Marvell Drops 8% Before Raising Guidance While Broadcom Rides a $125B AI Run Rate",
-   "u": "https://247wallst.com/investing/2026/12/14/marvell-drops-8-before-raising-guidance-while-broadcom-rides-a-125b-ai-run-rate/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-14 21:15",
-   "s": "MRVL",
-   "nm": "마벨 MRVL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Marvell Drops 8% Before Raising Guidance While Broadcom Rides a $125B AI Run Rate",
-   "u": "https://247wallst.com/investing/2026/12/14/marvell-drops-8-before-raising-guidance-while-broadcom-rides-a-125b-ai-run-rate/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-14 23:18",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Microsoft President Drops Stark Warning on Growing AI Threat",
-   "u": "https://finance.yahoo.com/technology/ai/articles/microsoft-president-drops-stark-warning-141858697.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 23:29",
-   "s": "TMO",
-   "nm": "써모피셔 TMO",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "진단·장비",
-   "t": "High Potency API Contract Manufacturing Market Forecast to Grow from $8.80 Billion (2026) to $15.64 Billion by 2032, Profiling Lonza, Thermo Fisher, Siegfried, ",
-   "u": "https://finance.yahoo.com/healthcare/articles/high-potency-api-contract-manufacturing-142900999.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 32
-  },
-  {
-   "d": "2026-12-14 23:45",
-   "s": "RKLB",
-   "nm": "로켓랩 RKLB",
-   "f": "space",
-   "fk": "우주",
-   "b": "발사",
-   "t": "Rocket Lab stock rises on $591M Viasat satellite bus contract",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-stock-rises-591m-144545108.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 28
-  },
-  {
-   "d": "2026-12-15 00:30",
-   "s": "MRVL",
-   "nm": "마벨 MRVL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Lumentum Soars 6% as BofA Upgrades Acquirer Marvell, Says Its Drop “Overcompensates for Financial/Integration Risks”",
-   "u": "https://www.tikr.com/blog/lumentum-soars-6-as-bofa-upgrades-acquirer-marvell-says-its-drop-overcompensates-for-financial-integration-risks?ref=yahoofinance&tlnk=yf-261214-83pj3xp5&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 8
-  },
-  {
-   "d": "2026-12-15 00:30",
-   "s": "LITE",
-   "nm": "루멘텀 LITE",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Lumentum Soars 6% as BofA Upgrades Acquirer Marvell, Says Its Drop “Overcompensates for Financial/Integration Risks”",
-   "u": "https://www.tikr.com/blog/lumentum-soars-6-as-bofa-upgrades-acquirer-marvell-says-its-drop-overcompensates-for-financial-integration-risks?ref=yahoofinance&tlnk=yf-261214-83pj3xp5&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-15 00:35",
    "s": "TSLA",
@@ -579,7 +422,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 354
+   "more": 355
   },
   {
    "d": "2026-12-15 09:01",
@@ -1207,7 +1050,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 59
   },
   {
    "d": "2026-12-15 17:06",
@@ -1730,7 +1573,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1590
+   "more": 1591
   },
   {
    "d": "2026-12-16 08:28",
@@ -1745,7 +1588,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 434
+   "more": 435
   },
   {
    "d": "2026-12-16 08:29",
@@ -2625,7 +2468,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 273
+   "more": 274
   },
   {
    "d": "2026-12-17 06:00",
@@ -2995,7 +2838,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-17 10:30",
@@ -3096,7 +2939,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 37
   },
   {
    "d": "2026-12-17 13:49",
@@ -3111,7 +2954,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 106
+   "more": 107
   },
   {
    "d": "2026-12-17 13:58",
@@ -3196,7 +3039,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 123
+   "more": 124
   },
   {
    "d": "2026-12-17 14:25",
@@ -3254,7 +3097,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 252
+   "more": 253
   },
   {
    "d": "2026-12-17 14:43",
@@ -3284,7 +3127,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 154
+   "more": 157
   },
   {
    "d": "2026-12-17 14:48",
@@ -3357,7 +3200,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 798
+   "more": 804
   },
   {
    "d": "2026-12-17 15:04",
@@ -3443,7 +3286,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-17 16:02",
@@ -3458,7 +3301,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-17 16:02",
@@ -3473,7 +3316,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-17 16:49",
@@ -3488,7 +3331,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 128
+   "more": 130
   },
   {
    "d": "2026-12-17 17:10",
@@ -3503,7 +3346,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 147
+   "more": 153
   },
   {
    "d": "2026-12-17 17:20",
@@ -3533,7 +3376,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 163
+   "more": 169
   },
   {
    "d": "2026-12-17 17:25",
@@ -3548,7 +3391,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-17 17:25",
@@ -3563,7 +3406,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 84
+   "more": 87
   },
   {
    "d": "2026-12-17 17:36",
@@ -3621,7 +3464,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-17 22:53",
@@ -4099,7 +3942,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-18 08:43",
@@ -4128,7 +3971,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 48
   },
   {
    "d": "2026-12-18 09:01",
@@ -4158,7 +4001,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 279
+   "more": 288
   },
   {
    "d": "2026-12-18 09:10",
@@ -4173,7 +4016,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 314
+   "more": 326
   },
   {
    "d": "2026-12-18 09:13",
@@ -4216,7 +4059,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-18 09:46",
@@ -4287,7 +4130,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 971
+   "more": 1011
   },
   {
    "d": "2026-12-18 10:00",
@@ -4330,7 +4173,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-18 10:13",
@@ -4359,7 +4202,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 316
+   "more": 329
   },
   {
    "d": "2026-12-18 10:23",
@@ -4402,7 +4245,21 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 68
+   "more": 70
+  },
+  {
+   "d": "2026-12-18 11:17",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[SK 석화 리밸런싱]④ 인천석화 몸값 1.8조…조건부 매각의 셈법 - 블로터",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAxUDBxU3JXUnNCeG8wbEJoNGJiQlM2amljekFGQ09rcDRxMk1pVjZOcGVHaUlaLVZ6M01IMDU1QmJZLUczWUZmbzRISExSN25vUjFJMkVTZWJyLUgyRXdNbEwtUzJjLTVv0gFsQVVfeXFMTnUwbEs2WmYtUzNYNGZwQk04ZjV0aG9jQTN4Wmg3NTNEZm5sTkZEV1NNazZZaXNHb2N4dTJSQ0FtcnI2RmJUTU56VUtmb2Y4Ri1aZU1tOGM0eFMycGxPWE5WOGQ5WlR1QnpqTEJ1?oc=5",
+   "src": "블로터",
+   "ma": true,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-18 11:18",
@@ -4431,21 +4288,6 @@
    "ma": false,
    "warn": false,
    "big": true
-  },
-  {
-   "d": "2026-12-18 11:24",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노, 석화사업 지분 절반 비톨에 매각 - 이투뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBaRVJLUm11REp2TVpWVnk0TnlEV0pSZmZIeTJzTHlSX2N0MVF4TFk3RWk1MGYwMXZXTlRBZzhMTWpfcWpDMjNid2tHb2pzaUhNazZYdkpYSVNzWFRrbWhCcUloSnUtTE3SAWtBVV95cUxQdFpxd2Jfall5T1poZEtMcmZUdWlVNnotb0VaWm5YODByUWhnMmRhczByQ2FwSzVHa2xDUGRsQXR5MjVlZmJmV0Z6NGNmVVV5SmhRUjducU9qTmQ0QlJZVmR2WkNSMldhOW1MSQ?oc=5",
-   "src": "이투뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 2
   },
   {
    "d": "2026-12-18 11:25",
@@ -4558,7 +4400,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-18 12:58",
@@ -4615,7 +4457,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-18 13:42",
@@ -4630,7 +4472,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-18 13:49",
@@ -4701,7 +4543,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-18 15:11",
@@ -4801,7 +4643,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 98
+   "more": 102
   },
   {
    "d": "2026-12-18 17:03",
@@ -4859,7 +4701,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 65
+   "more": 68
   },
   {
    "d": "2026-12-18 18:01",
@@ -4944,7 +4786,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-18 22:00",
@@ -5381,6 +5223,20 @@
    "big": false
   },
   {
+   "d": "2026-12-19 12:31",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ 이재현 회장 AI·M&A 투자 확대…향후 3년 비전 선포 - 재경일보",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBkZ3RTcFBrU1FSRFVhS1dlMkJnRng3WXI0aEJsMUI5cnpMbTVGSENYNnl1dGpNTVp5amMtTXJjZDhoQUpHWjFkYWF4OA?oc=5",
+   "src": "재경일보",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-19 13:25",
    "s": "042660.KS",
    "nm": "한화오션",
@@ -5535,6 +5391,20 @@
    "big": false
   },
   {
+   "d": "2026-12-20 05:16",
+   "s": "001440.KS",
+   "nm": "대한전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "대한전선 최근 6개년 연결 실적 및 수주 잔고. 〈자료 대한전선 제공〉 - 전자신문",
+   "u": "https://news.google.com/rss/articles/CBMi1gZBVV95cUxNVEtFcUY3MGF5VnplUFQtaFRNSlEySXNlbFl3dDlmUl9GQ2QyVmhVWjJJVzZTWDFZcGtibW5qN2sycFJnR2lQS0tKcWNOb3VZQS1BYkk5V19kd0Z5TkxGTHlIcTVDZFVjTDFYMjJaQklFWEwwVDl4MmVxaVhPMTcxOHZLMllpOUJiMUhBa1NDN25ESnA0d29LV0kwd1ZaVTBTc0pWUnJaZ0dQeVZnSHVXbk5zbHhzcXdHQ0VFMkExSkNuR29lUWVqWVU2UVVvRnZrLXB2dWJoZExTbEJ0VElvMmtvTnZ5SFBQdHhySDV6T0MtMGpyekVNR0JUbXNvdDFseTJ6RmJqQ29TQndVQmJQOHJwYTR2blZwcFBNTzI4dThRUXpmZmFJdS1meHllYm5PMkRJTkwtVzRUbm54amV2MVBXZUhib1hQVmlGYXB0S25qWC1xOWEyM2xrN3BKYWNadmJOd2d6NHQ1UGRGUkdnUG5pSnZnN2IzT045dk9tVTdKUUtSZlhWd1lzVGFyZHFndEpZQXpnblpPUEdDUFlJZ3BpVTZSTm1WUFFvLUIzV1RHcUJMOGg4SFFwZmVoRmVLemI1WktJM1lSYlA0c2pFSWNodTRlVzVDelVhY2VkRTlOSGg2M3RaYl9DZVJVaEl2VjcwUzZ6MjNlQUdrR2o2YWVHVVdydlJHNlJPeGRJWTNXRUFCWWxkQzlmNjU0blJQX3htZFA2c3dxbzUzWDdZR2p5VXZqR0lMMy1WTHdVZ3ZCanBSM1hYZFJTNF9ES1RESnpaSW5ZTW9OMFgwS3h5a084Z0sxZUtYVU91d0w4YmZqRl82Q1lxeUJYeE9PdVZNY1hYU0ZpdDlFRV9pMnMzQ2xVbUZKNzJUQzF6Wjk0b3N6Q05ZY3JpbU5Wc2taNnh3dDlNcHd2bUNmOG43Q2NlVzV0WUVOWi1Hc3l1YXh3OHhDRVk4WEJvckVpWGNqTjlJSnd3LU05RWZXdDhhd3M0RDN5QUVIaURoakdpMU1DdHY5YlYzVEM1TDB4OWV6LU9mR0dacEs1RnRRLVBRdnpSTjJqcGxwQlprd0s1ODJyX09YUjJPUF9sV0JieGFYTTdqNWhFamJqcU1wS3VnUnN1Z2M4YmtxZw?oc=5",
+   "src": "전자신문",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-20 05:35",
    "s": "267250.KS",
    "nm": "HD현대",
@@ -5561,7 +5431,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-20 06:11",
@@ -5690,6 +5560,20 @@
    "big": false
   },
   {
+   "d": "2026-12-20 13:16",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스, 주식매수청구 1조6000억 넘어도 램프 분할 예정대로… 하나증권은 BUY·목표가 55만원 유지 - 한국면세뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE55WkNWNGwtR2xBNmlNSVBJX240akhma0lUSmtnMzFSR2M3ejQ1Q0E0TEhmT2VrbXR5R2FkdjdZeWVYQUpxaF9tMGlmanFubkZaQVVkaUxRUFV2TlMzVjdiQThZTzN6ZDRjSGc?oc=5",
+   "src": "한국면세뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-20 14:05",
    "s": "034730.KS",
    "nm": "SK",
@@ -5732,12 +5616,40 @@
    "big": false
   },
   {
+   "d": "2026-12-20 15:29",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI, 美서 ESS용 LFP 배터리 수주 소식에 강세 - TradingView",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE10QU9Ha3l3YjI3eHlLa1RUOGZaZ3BzS00waXJhcDhtT2JrbThVNTdSb1dscHpsVVZ6WGZsX29KUU9qWTRIeUE0TEdHWTJPWUEzYXBHc2lsSXRYZEpEdWdZZnZXUEN5WWhp?oc=5",
+   "src": "TradingView",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-20 15:59",
    "s": "192820.KS",
    "nm": "코스맥스",
    "f": "cons",
    "fk": "소비재",
    "b": "K뷰티",
+   "t": "삼성E&A, 삼성전자서 24조원 추가 수주 전망…코스맥스 목표가 올리고 오리온 내려 - 머니투데이",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1hN1N5cEgtNkoyd2E4bGNQQVg3eThkenhvRzZjMFRLdjN1YkpWZWJKZmJENzNWbXBDcjYwclZaaHkzSE9FM1E2YzJZeWZVQXU1N1Mzd3R3eVduN1M3Rm1oOGhzLWdjOW1u0gFuQVVfeXFMT3pnYWZkaEtWM3JnWENWdkcwZGszLVBKM3NqTU1pUWs0d1VjMzVXNUJRNTRHVWhrUkppR2ZMa0NxUHVOVElLaUpRbkl2ODRLeWY0YzdxNFh0VG82MWRUdVBjYTRiNXNxcjFhd1lSRUE?oc=5",
+   "src": "머니투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-20 15:59",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
    "t": "삼성E&A, 삼성전자서 24조원 추가 수주 전망…코스맥스 목표가 올리고 오리온 내려 - 머니투데이",
    "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1hN1N5cEgtNkoyd2E4bGNQQVg3eThkenhvRzZjMFRLdjN1YkpWZWJKZmJENzNWbXBDcjYwclZaaHkzSE9FM1E2YzJZeWZVQXU1N1Mzd3R3eVduN1M3Rm1oOGhzLWdjOW1u0gFuQVVfeXFMT3pnYWZkaEtWM3JnWENWdkcwZGszLVBKM3NqTU1pUWs0d1VjMzVXNUJRNTRHVWhrUkppR2ZMa0NxUHVOVElLaUpRbkl2ODRLeWY0YzdxNFh0VG82MWRUdVBjYTRiNXNxcjFhd1lSRUE?oc=5",
    "src": "머니투데이",
@@ -5788,6 +5700,48 @@
    "big": true
   },
   {
+   "d": "2026-12-20 16:59",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Tesla’s Robotaxi Lead Could Go the Way of EVs: “Now Everyone Offers One,” Warns Gary Black",
+   "u": "https://www.tikr.com/blog/teslas-robotaxi-lead-could-go-the-way-of-evs-now-everyone-offers-one-warns-gary-black?ref=yahoofinance&tlnk=yf-261220-hjh7hpr9&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-20 17:01",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Anthropic Joins the Nasdaq-100 Monday After “So Much Front-Running.” Tesla’s 2020 Index Debut Is the Warning",
+   "u": "https://www.tikr.com/blog/anthropic-joins-the-nasdaq-100-monday-after-so-much-front-running-teslas-2020-index-debut-is-the-warning?ref=yahoofinance&tlnk=yf-261220-x5gx685f&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-20 17:01",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "Anthropic Joins the Nasdaq-100 Monday After “So Much Front-Running.” Tesla’s 2020 Index Debut Is the Warning",
+   "u": "https://www.tikr.com/blog/anthropic-joins-the-nasdaq-100-monday-after-so-much-front-running-teslas-2020-index-debut-is-the-warning?ref=yahoofinance&tlnk=yf-261220-x5gx685f&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
    "d": "2026-12-20 17:04",
    "s": "078930.KS",
    "nm": "GS",
@@ -5800,7 +5754,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-20 17:16",
@@ -5813,6 +5767,48 @@
    "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1wMS1DbXFHWWt5bTNCaF9oVk16Z0tvM3NFX3J0REJsVHpfajIzUTlaU3pnb3R2dXEzZTdRM1hSaXZSSXpWVTBfamxsSQ?oc=5",
    "src": "재경일보",
    "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-20 19:25",
+   "s": "AMZN",
+   "nm": "아마존 AMZN",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "SpaceX Tried to Buy Tesla and Failed. Jeff Bezos Has a Better Idea for Amazon and Blue Origin.",
+   "u": "https://www.fool.com/investing/2026/12/20/spacex-buy-tesla-failed-jeff-bezos-better-idea-amazon-blue-origin/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-20 19:25",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "SpaceX Tried to Buy Tesla and Failed. Jeff Bezos Has a Better Idea for Amazon and Blue Origin.",
+   "u": "https://www.fool.com/investing/2026/12/20/spacex-buy-tesla-failed-jeff-bezos-better-idea-amazon-blue-origin/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-20 20:08",
+   "s": "005380.KS",
+   "nm": "현대차",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "",
+   "t": "2조4천억 투입 현대차 中 창저우공장, 매각가 1500억에도 매수자 못 찾아 - 엠투데이",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE03c3lDeUU4ZDR5MHdxRWdZNndlcEEyTEpITWRSTW1GMVhyUktZUHgzR2NLcnp0Mk9JdzJtUEp3YVM5YkdSWC1JcDc3WExXXzV1d2NfZWFWdnNtcUtzel9ZTWVEUndaeDdZV1JvRDdpWQ?oc=5",
+   "src": "엠투데이",
+   "ma": true,
    "warn": false,
    "big": true
   }
