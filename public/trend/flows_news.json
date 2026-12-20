@@ -1,5 +1,5 @@
 {
- "t": "2026-12-21T00:27:35+09:00",
+ "t": "2026-12-21T01:16:30+09:00",
  "n": 400,
  "new": 6,
  "fails": 0,
@@ -126,92 +126,6 @@
  },
  "items": [
   {
-   "d": "2026-12-15 01:26",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Bank of America Sends a Chilling Warning to Nvidia Stock Investors",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/bank-america-sends-chilling-warning-162621427.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 02:20",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Musk: “Access Your Grok Bots From Your Tesla!” The Merger Is Dead. So What Does Tesla Get Out of It?",
-   "u": "https://www.tikr.com/blog/musk-access-your-grok-bots-from-your-tesla-the-merger-is-dead-so-what-does-tesla-get-out-of-it?ref=yahoofinance&tlnk=yf-261214-wh38jxjg&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 02:46",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "Micron shares face weaker memory pricing outlook beyond first quarter, says Wedbush",
-   "u": "https://www.proactiveinvestors.com/companies/news/1103511/micron-shares-face-weaker-memory-pricing-outlook-beyond-first-quarter-says-wedbush-1103511.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 6
-  },
-  {
-   "d": "2026-12-15 03:13",
-   "s": "420770.KQ",
-   "nm": "기가비스",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "기가비스 '익명 수주' 정체는 전딩…한 달 새 1270억 쓸어갔다 - 한국신용신문",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9JUVYxU1JrazlNZ04zdko4T0JRZXh4Rl82cGFfVWNBd0VPbzZkZDgyU05RMXlnenR3aFVrWk1rUVdsZ05ZeGdKRUYtd3Z3anZVcFVEcHQtU2R6WFRTVjN1eWVFNXhEUkg4WEVB?oc=5",
-   "src": "한국신용신문",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-15 04:28",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "\"두산에너빌리티, 연내 SMR 추가 수주 기대…목표가는 하향\"-하나 - TradingView",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1lS1FBYTY2QXVuV01TVXV2NHJabTFsTXMzOG9USnk3c1o4TDJmNmQ5b3dUMlUwVmktSlNQcXZQYXMyWndSSDdRN2ExUWJXV2RIZ1hRdnFfTTkxTEc4UHduNEttMFpmN1Rz?oc=5",
-   "src": "TradingView",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 06:51",
-   "s": "NET",
-   "nm": "클라우드플레어 NET",
-   "f": "sec",
-   "fk": "보안",
-   "b": "암호 바꾸기",
-   "t": "Cloudflare Signs $8.6 Billion Compute Infrastructure Deal; Updates 2026 Outlook",
-   "u": "https://finance.yahoo.com/technology/articles/cloudflare-signs-8-6-billion-215150772.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 36
-  },
-  {
    "d": "2026-12-15 06:51",
    "s": "192820.KS",
    "nm": "코스맥스",
@@ -324,7 +238,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 357
+   "more": 358
   },
   {
    "d": "2026-12-15 09:01",
@@ -952,7 +866,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 65
   },
   {
    "d": "2026-12-15 17:06",
@@ -1475,7 +1389,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1595
+   "more": 1598
   },
   {
    "d": "2026-12-16 08:28",
@@ -1490,7 +1404,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 437
+   "more": 438
   },
   {
    "d": "2026-12-16 08:29",
@@ -2370,7 +2284,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 276
+   "more": 277
   },
   {
    "d": "2026-12-17 06:00",
@@ -2740,7 +2654,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-17 10:30",
@@ -2841,7 +2755,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-17 13:49",
@@ -2856,7 +2770,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 109
+   "more": 110
   },
   {
    "d": "2026-12-17 13:58",
@@ -3029,7 +2943,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 163
+   "more": 166
   },
   {
    "d": "2026-12-17 14:48",
@@ -3102,7 +3016,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 814
+   "more": 819
   },
   {
    "d": "2026-12-17 15:04",
@@ -3188,7 +3102,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 20
+   "more": 23
   },
   {
    "d": "2026-12-17 16:02",
@@ -3203,7 +3117,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-17 16:02",
@@ -3218,7 +3132,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-17 16:49",
@@ -3233,7 +3147,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 134
+   "more": 135
   },
   {
    "d": "2026-12-17 17:10",
@@ -3248,7 +3162,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 164
+   "more": 169
   },
   {
    "d": "2026-12-17 17:20",
@@ -3278,7 +3192,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 181
+   "more": 187
   },
   {
    "d": "2026-12-17 17:25",
@@ -3293,7 +3207,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-17 17:25",
@@ -3308,7 +3222,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 93
+   "more": 96
   },
   {
    "d": "2026-12-17 17:36",
@@ -3366,7 +3280,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-17 22:53",
@@ -3844,7 +3758,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-18 08:43",
@@ -3873,7 +3787,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 52
+   "more": 54
   },
   {
    "d": "2026-12-18 09:01",
@@ -3888,7 +3802,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-18 09:08",
@@ -3903,7 +3817,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 307
+   "more": 317
   },
   {
    "d": "2026-12-18 09:10",
@@ -3918,7 +3832,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 350
+   "more": 362
   },
   {
    "d": "2026-12-18 09:13",
@@ -3961,7 +3875,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-18 09:46",
@@ -4032,7 +3946,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1091
+   "more": 1130
   },
   {
    "d": "2026-12-18 10:00",
@@ -4075,7 +3989,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-18 10:13",
@@ -4104,7 +4018,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 355
+   "more": 368
   },
   {
    "d": "2026-12-18 10:23",
@@ -4147,7 +4061,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 74
+   "more": 76
   },
   {
    "d": "2026-12-18 11:17",
@@ -4302,7 +4216,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-18 12:58",
@@ -4359,7 +4273,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-18 13:42",
@@ -4374,7 +4288,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-18 13:49",
@@ -4445,7 +4359,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-18 15:11",
@@ -4545,7 +4459,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 110
+   "more": 114
   },
   {
    "d": "2026-12-18 17:03",
@@ -4603,7 +4517,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 74
+   "more": 77
   },
   {
    "d": "2026-12-18 18:01",
@@ -4688,7 +4602,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-18 22:00",
@@ -5333,7 +5247,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-20 06:11",
@@ -5670,7 +5584,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 15
   },
   {
    "d": "2026-12-20 19:25",
@@ -5811,6 +5725,90 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-21 00:06",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "“$16.5 Billion in Customer Guarantees” Back Sandisk’s $88.9 Billion of Floor-Price Contracts. Micron’s NAND Warning Hits Softer Here",
+   "u": "https://www.tikr.com/blog/16-5-billion-in-customer-guarantees-back-sandisks-88-9-billion-of-floor-price-contracts-microns-nand-warning-hits-softer-here?ref=yahoofinance&tlnk=yf-261220-pmxfff9q&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 00:06",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "“$16.5 Billion in Customer Guarantees” Back Sandisk’s $88.9 Billion of Floor-Price Contracts. Micron’s NAND Warning Hits Softer Here",
+   "u": "https://www.tikr.com/blog/16-5-billion-in-customer-guarantees-back-sandisks-88-9-billion-of-floor-price-contracts-microns-nand-warning-hits-softer-here?ref=yahoofinance&tlnk=yf-261220-pmxfff9q&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 00:54",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "1225[뉴스 앤 데이터] 삼성SDI·LG엔솔 임원 24명 줄어…SK온은 합병 이후 13명 증가 - 서울타임즈뉴스",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBJdU5WV3M2RnZ0UWRzcHg0WVhsQk16UjY1ZmJKbi13eTBWelBwMGgxeWYyQ2pXQ2Y3V0xHVlRPVEJBZWZucGFtWDNCa1VncEhZTEFEbVpFNjVYbXJYcGdPTEloT1hiYUR2TFJJ?oc=5",
+   "src": "서울타임즈뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 00:54",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "1225[뉴스 앤 데이터] 삼성SDI·LG엔솔 임원 24명 줄어…SK온은 합병 이후 13명 증가 - 서울타임즈뉴스",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBJdU5WV3M2RnZ0UWRzcHg0WVhsQk16UjY1ZmJKbi13eTBWelBwMGgxeWYyQ2pXQ2Y3V0xHVlRPVEJBZWZucGFtWDNCa1VncEhZTEFEbVpFNjVYbXJYcGdPTEloT1hiYUR2TFJJ?oc=5",
+   "src": "서울타임즈뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 00:54",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "1225[뉴스 앤 데이터] 삼성SDI·LG엔솔 임원 24명 줄어…SK온은 합병 이후 13명 증가 - 서울타임즈뉴스",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBJdU5WV3M2RnZ0UWRzcHg0WVhsQk16UjY1ZmJKbi13eTBWelBwMGgxeWYyQ2pXQ2Y3V0xHVlRPVEJBZWZucGFtWDNCa1VncEhZTEFEbVpFNjVYbXJYcGdPTEloT1hiYUR2TFJJ?oc=5",
+   "src": "서울타임즈뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 01:07",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "5-star analyst resets SanDisk stock price target with blunt warning",
+   "u": "https://www.thestreet.com/investing/stocks/5-star-analyst-resets-sandisk-stock-price-target?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
   }
  ]
 }
