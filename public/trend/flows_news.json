@@ -1,7 +1,7 @@
 {
- "t": "2026-12-21T01:16:30+09:00",
+ "t": "2026-12-21T02:27:34+09:00",
  "n": 400,
- "new": 6,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -126,20 +126,6 @@
  },
  "items": [
   {
-   "d": "2026-12-15 06:51",
-   "s": "192820.KS",
-   "nm": "코스맥스",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "코스맥스, 이탈리아 케미노바 인수…유럽 첫 생산기지 확보 - 약업신문",
-   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZ2hkWWJOanduRnZpTFBiSHUyaFR6WlVjcDlBZHJmeWhPVkdNbW1ib0ttWUI2XzlkY09GZV9DLTlvLU5ObDdmMS1XSkVHcXZGamMtb3QwbTh1bDNob3BoMXZqVldiMUdja184RzVYQUhVZGNKUEdia0l3MGlxQVhEV1pOQXBkeGw4bHFiaFFweG9vVHJ4c0F0SDB2ajlTQmM?oc=5",
-   "src": "약업신문",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-15 07:00",
    "s": "003490.KS",
    "nm": "대한항공",
@@ -238,7 +224,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 358
+   "more": 359
   },
   {
    "d": "2026-12-15 09:01",
@@ -866,7 +852,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 65
+   "more": 67
   },
   {
    "d": "2026-12-15 17:06",
@@ -1389,7 +1375,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1598
+   "more": 1601
   },
   {
    "d": "2026-12-16 08:28",
@@ -1404,7 +1390,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 438
+   "more": 439
   },
   {
    "d": "2026-12-16 08:29",
@@ -2284,7 +2270,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 277
+   "more": 278
   },
   {
    "d": "2026-12-17 06:00",
@@ -2654,7 +2640,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-17 10:30",
@@ -2755,7 +2741,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-17 13:49",
@@ -2770,7 +2756,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 110
+   "more": 111
   },
   {
    "d": "2026-12-17 13:58",
@@ -2943,7 +2929,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 166
+   "more": 169
   },
   {
    "d": "2026-12-17 14:48",
@@ -3016,7 +3002,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 819
+   "more": 823
   },
   {
    "d": "2026-12-17 15:04",
@@ -3102,7 +3088,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 23
+   "more": 26
   },
   {
    "d": "2026-12-17 16:02",
@@ -3117,7 +3103,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-17 16:02",
@@ -3132,7 +3118,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-17 16:49",
@@ -3147,7 +3133,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 135
+   "more": 136
   },
   {
    "d": "2026-12-17 17:10",
@@ -3162,7 +3148,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 169
+   "more": 173
   },
   {
    "d": "2026-12-17 17:20",
@@ -3192,7 +3178,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 187
+   "more": 193
   },
   {
    "d": "2026-12-17 17:25",
@@ -3207,7 +3193,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-17 17:25",
@@ -3222,7 +3208,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 96
+   "more": 99
   },
   {
    "d": "2026-12-17 17:36",
@@ -3280,7 +3266,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-17 22:53",
@@ -3758,7 +3744,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-18 08:43",
@@ -3787,7 +3773,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 54
+   "more": 56
   },
   {
    "d": "2026-12-18 09:01",
@@ -3802,7 +3788,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-18 09:08",
@@ -3817,7 +3803,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 317
+   "more": 327
   },
   {
    "d": "2026-12-18 09:10",
@@ -3832,7 +3818,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 362
+   "more": 374
   },
   {
    "d": "2026-12-18 09:13",
@@ -3875,7 +3861,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-18 09:46",
@@ -3946,7 +3932,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1130
+   "more": 1170
   },
   {
    "d": "2026-12-18 10:00",
@@ -3989,7 +3975,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-18 10:13",
@@ -4018,7 +4004,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 368
+   "more": 381
   },
   {
    "d": "2026-12-18 10:23",
@@ -4061,7 +4047,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 76
+   "more": 78
   },
   {
    "d": "2026-12-18 11:17",
@@ -4216,7 +4202,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-18 12:58",
@@ -4273,7 +4259,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-18 13:42",
@@ -4288,7 +4274,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-18 13:49",
@@ -4359,7 +4345,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-18 15:11",
@@ -4459,7 +4445,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 114
+   "more": 118
   },
   {
    "d": "2026-12-18 17:03",
@@ -4517,7 +4503,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 77
+   "more": 80
   },
   {
    "d": "2026-12-18 18:01",
@@ -4602,7 +4588,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-18 22:00",
@@ -5247,7 +5233,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-20 06:11",
@@ -5584,7 +5570,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 20
   },
   {
    "d": "2026-12-20 19:25",
@@ -5809,6 +5795,20 @@
    "ma": false,
    "warn": true,
    "big": false
+  },
+  {
+   "d": "2026-12-21 01:20",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Opinion: “Smart CEOs Guide Low.” Micron’s Record $68 Billion Outlook Probably Leaves Room to Beat",
+   "u": "https://www.tikr.com/blog/opinion-smart-ceos-guide-low-microns-record-68-billion-outlook-probably-leaves-room-to-beat?ref=yahoofinance&tlnk=yf-261220-3qpmj76h&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }

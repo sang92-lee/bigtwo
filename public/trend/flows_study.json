@@ -1,290 +1,6 @@
 [
  {
   "d": "2026-12-14",
-  "id": "dc",
-  "k": "데이터센터",
-  "new": false,
-  "q": "데이터센터 물길이 빠지는 건 주문이 줄어서인가, 빌리는 돈이 막혀서인가?",
-  "reason": "공부 뒤 큰 소식 4건: Broadcom’s Mystery AI Chip Customer: “Perhaps the Fifth Is x / Broadcom’s Mystery AI Chip Customer: “Perhaps the Fifth Is x",
-  "flowing": "no",
-  "flow_note": "50종목 중 50일선 위 7개(1주 전 10개), 석 달 가운데 값 -24.8%로 지도 전체(-4.2%)보다 훨씬 약해요. 반도체 ETF 석 달 -21.1%, 반도체 업종 119위/130. 브로드컴·한국 변압기만 50일선 위예요.",
-  "num": {
-   "n": 50,
-   "r1m": -9.0,
-   "r3m": -24.8,
-   "a50": 7,
-   "a200": 4,
-   "a50h": [
-    4,
-    10,
-    7
-   ],
-   "acc": 156,
-   "dis": 223,
-   "pw": 1,
-   "tr": "down"
-  },
-  "hyp": [
-   {
-    "t": "주문은 그대로인데 빌려서 짓는 쪽 돈줄이 막혔어요",
-    "for": [
-     "브로드컴 4분기 AI 칩 매출 223억 달러(+245%), '프런티어 모델 고객 5곳'이라고 말함 (TIKR, 2026-12-11)",
-     "엔스케일 공사 멈춤 소식에 12/10 미국 주요 지수 약 -3%, 엔비디아 분기 보고서도 신생 클라우드 자금난 경고 (나스닥·스톡트윗츠, 12/10~11)",
-     "지도 숫자: 코어위브 석 달 -50.9%인데 브로드컴 +1.9%·50일선 위. 현금 많은 큰손 쪽 칩은 버텨요 (12/11 종가)"
-    ],
-    "against": [
-     "코어위브는 제인스트리트 30억 달러와 메타 담보 대출로 2027년까지 본사 자금이 마련됐다고 해요 (TIKR, 2026-12)",
-     "엔비디아 보고서 경고는 신생 클라우드 전반 이야기이고, 코어위브 이름은 직접 없대요 (Goldesel)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "금리 인상이 비싼 기술주 몸값을 통째로 깎았어요",
-    "for": [
-     "연준 12/09 0.25%포인트 인상(12대0), 2027년에 두 번 더 올릴 점도표 (Centralbanking·KATV, 2026-12-09)",
-     "기술 ETF 석 달 -15.2%, 반도체 -21.1%인데 헬스케어 +7.4%, 필수소비재 +6.5% (지도 숫자 12/11)"
-    ],
-    "against": [
-     "금리 탓만이면 같은 칩 회사인 브로드컴이 12/11 장중 +8.5% 오르기 어려워요 (나스닥·모틀리풀, 2026-12-11)",
-     "연준 원문에서 4~4.25% 범위는 직접 확인 못 했어요(작년 범위로 따지면 숫자가 안 맞는다는 지적도 있어요)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "주문 자체(오픈AI 매출 정체)가 꺾이기 시작했어요",
-    "for": [
-     "오픈AI 연 환산 매출 약 500억 달러로 두 달 제자리, 목표보다 약 20% 낮다는 보도 (월스트리트저널 2026-12-04, 지도 기록·이번엔 다시 확인 안 함)",
-     "오라클 수주잔고 6,640억 달러 가운데 최소 3천억 달러가 오픈AI 몫이라는 추정 (BigGo, 회사 공개 아님)"
-    ],
-    "against": [
-     "브로드컴은 안내를 넘었고 다음 분기도 더 크게 봐요. 칩 주문 숫자엔 아직 꺾임이 안 보여요 (TIKR, 2026-12-11)"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "found",
-  "sum": "AI 칩 주문은 아직 늘어요(브로드컴 AI 매출 +245%). 빠지는 건 빚으로 짓는 쪽이에요. 엔스케일 공사 멈춤에 12/10 지수가 약 -3%였고, 엔비디아도 자금난을 경고했고, 연준은 금리를 올렸어요. 같은 칩이라도 큰손이 현금으로 사는 브로드컴은 다음 날 크게 반등했어요.",
-  "why": "AI 칩 주문은 줄지 않았어요(브로드컴 4분기 AI 매출 223억 달러, +245%). 막힌 건 빌려서 짓는 쪽이에요. 오라클 부도보험료가 사상 최고였고, 연준이 12/09 금리를 올렸고, 엔스케일 공사 멈춤에 12/10 지수가 약 -3% 빠졌어요. 현금 많은 큰손이 사는 브로드컴은 버텨요.",
-  "wrong": "주문 자체가 문제라면 오라클이 수주잔고나 투자 계획을 줄이고, 1월 마이크로소프트·메타 투자 안내가 낮아지고, 브로드컴도 50일선 아래로 빠질 거예요.",
-  "next": "12/14 장 마감 뒤 오라클(매출 약 213억 달러 예상, 투자 900~950억 유지?, 새 빚), 부도보험료 400bp 위아래, 1월 말 연준, 엔스케일 1분기 자금",
-  "chain": [
-   {
-    "n": "맞춤형 칩",
-    "sub": "큰손 현금",
-    "note": "현금 많은 큰손(구글·메타 등)이 직접 돈을 내서 돈줄 막힘을 덜 타요. 칩 주문 숫자가 실제로 느는 자리예요.",
-    "cos": [
-     "브로드컴 AVGO",
-     "아리스타 ANET"
-    ],
-    "why": [
-     {
-      "nm": "브로드컴 AVGO",
-      "why": "4분기 AI 매출 223억 달러(+245%), 석 달 +1.9%·50일선 위, 12/11 장중 +8.5%"
-     },
-     {
-      "nm": "아리스타 ANET",
-      "why": "AI 네트워크 장비. 미너비니 목록에 있고 매출 성장 29→35→38→58%로 빨라져요"
-     }
-    ]
-   },
-   {
-    "n": "변압기",
-    "sub": "전력 병목",
-    "note": "칩이 늘면 전기가 먼저 모자라요. 주문이 쌓인 한국 변압기 회사는 빌리는 돈 문제와 거리가 있어 먼저 돌아섰어요.",
-    "cos": [
-     "HD현대일렉트릭",
-     "효성중공업",
-     "LS ELECTRIC"
-    ],
-    "why": [
-     {
-      "nm": "HD현대일렉트릭",
-      "why": "한 달 +21.4%, 50일선 위, 큰 거래량 상승일 7/하락일 5"
-     },
-     {
-      "nm": "효성중공업",
-      "why": "한 달 +13.2%, 50일선 위로 돌아서는 중"
-     },
-     {
-      "nm": "LS ELECTRIC",
-      "why": "한 달 +14.8%지만 아직 50일선 아래"
-     }
-    ]
-   },
-   {
-    "n": "신생클라우드",
-    "sub": "막힌 자리",
-    "note": "빚으로 칩을 사서 빌려주는 곳이에요. 금리와 부도보험료가 오르면 여기가 제일 먼저 막혀요. 돈을 버는 자리가 아니라 지금의 병목이에요.",
-    "cos": [
-     "코어위브 CRWV",
-     "오라클 ORCL"
-    ],
-    "why": [
-     {
-      "nm": "코어위브 CRWV",
-      "why": "석 달 -50.9%, 1년 고점에서 -70.5%. 2027년까지 자금은 마련했다고 말해요"
-     },
-     {
-      "nm": "오라클 ORCL",
-      "why": "수주잔고 6,640억 달러, 빚 약 1,250억 달러, 부도보험료 사상 최고. 12/14 실적"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "브로드컴 4분기 AI 매출 223억 달러 +245%: 맞음 (TIKR 12/11)",
-   "브로드컴 2027년 AI 매출 전망 1,250억 달러: 이번엔 확인 못 함",
-   "오라클 부도보험료 12/04 384.87bp 사상 최고: 맞음. 그 뒤 400bp를 넘었다는 보도(TIKR 12/11)가 있지만 정확한 숫자는 확인 못 함",
-   "연준 12/09 금리 인상 4~4.25%: 인상과 12대0은 맞음. 범위는 언론 기준이고 연준 원문에서는 확인 못 함",
-   "엔비디아 분기 보고서의 신생 클라우드 돈줄 경고: 맞음. 다만 코어위브를 직접 지목하진 않았대요"
-  ],
-  "src": [
-   {
-    "t": "Broadcom Soars 9% in Chip Rebound as Analyst Eyes Mystery Customer",
-    "u": "https://www.tikr.com/blog/broadcom-soars-9-in-chip-rebound-as-analyst-eyes-mystery-customer-perhaps-the-fifth-is-xai",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "Why Broadcom Stock Is Jumping Again",
-    "u": "https://www.nasdaq.com/articles/why-broadcom-stock-jumping-again",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "CRWV, IREN, NBIS dip as Nvidia warns of neocloud funding risks",
-    "u": "https://stocktwits.com/news-articles/markets/equity/crwv-iren-nbis-dip-as-nvidia-warns-of-neocloud-funding-risks-says-adverse-market-conditions-could-further-constrain-financing/cN5ZpWwR9DS",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "COREWEAVE Aktie: Nvidia warnt vor Finanzierungsrisiken bei Neoclouds",
-    "u": "https://goldesel.de/aktien/news/coreweave-aktie-nvidia-warnt-vor-finanzierungsrisiken-bei-neoclouds",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "CoreWeave Sinks 5% as Nvidia Flags Neocloud Financing Delays",
-    "u": "https://www.tikr.com/blog/coreweave-sinks-5-as-nvidia-flags-neocloud-financing-delays-cramer-calls-neoclouds-the-most-endangered",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "Fed delivers 25bp hike at final meeting of 2026",
-    "u": "https://www.centralbanking.com/node/7978186",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Federal Reserve press release December 09, 2026",
-    "u": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Oracle's credit default swaps hit a record 384.87 basis points",
-    "u": "https://primexbt.com/news/oracles-credit-default-swaps-hit-a-record-384-87-basis-points-as-ai-buildout-wor/",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "Oracle's Default Swaps Are Over 400 Basis Points at a Record High",
-    "u": "https://www.tikr.com/blog/oracles-default-swaps-are-over-400-basis-points-at-a-record-high-coreweave-is-flashing-the-same-warning",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "Oracle Stock $97.18: Options Price a 15% Q2 Results Move",
-    "u": "https://financefeeds.com/oracle-orcl-stock-97-sunday-options-price-15-percent-q2-results-move-bull-104-bear-92/",
-    "d": "2026-12-13"
-   }
-  ],
-  "px": {
-   "NVDA": 127.53,
-   "TSM": 330.97,
-   "AVGO": 350.8,
-   "MSFT": 439.91,
-   "AMZN": 252.39,
-   "GOOGL": 268.85,
-   "005930.KS": 175900.0,
-   "000660.KS": 1165000.0,
-   "VRT": 172.29,
-   "ETN": 320.37,
-   "267260.KS": 511000.0,
-   "010120.KS": 142900.0,
-   "CARR": 50.17,
-   "MOD": 253.0,
-   "MRVL": 148.86,
-   "COHR": 255.83,
-   "LITE": 574.78,
-   "FN": 332.9,
-   "MTSI": 228.48,
-   "009150.KS": 895000.0,
-   "AMKR": 30.55,
-   "222800.KQ": 97400.0,
-   "353200.KS": 84600.0,
-   "042700.KS": 158900.0,
-   "AMAT": 309.87,
-   "TER": 225.77,
-   "058470.KQ": 50300.0,
-   "095340.KQ": 106400.0,
-   "CRWV": 40.75,
-   "BE": 175.94,
-   "WMB": 68.64,
-   "KMI": 31.03,
-   "ET": 18.72,
-   "126340.KQ": 101700.0,
-   "089890.KQ": 26800.0,
-   "006400.KS": 453500.0,
-   "373220.KS": 330000.0,
-   "000500.KS": 239000.0,
-   "001440.KS": 20350.0,
-   "298040.KS": 2080000.0,
-   "062040.KS": 129500.0,
-   "GEV": 684.93,
-   "PWR": 596.07,
-   "LRCX": 182.15,
-   "KLAC": 142.1,
-   "ASML": 1313.11,
-   "240810.KQ": 67700.0,
-   "084370.KQ": 72100.0,
-   "281820.KS": 95700.0,
-   "FLNC": 5.0
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-12-11",
-    "t": "오라클 5년 부도보험료가 400bp를 넘어 사상 최고라는 보도(보도일 기준)",
-    "hit": "5년 안 부도 확률 약 30%로 읽힌대요(노스웨스턴뮤추얼). 오픈AI용 데이터센터를 빚으로 짓기가 더 비싸져요",
-    "who": [
-     {
-      "n": "TIKR",
-      "d": "2026-12-11",
-      "u": "https://www.tikr.com/blog/oracles-default-swaps-are-over-400-basis-points-at-a-record-high-coreweave-is-flashing-the-same-warning"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "맞춤형 칩",
-    "d": "2026-12-10",
-    "t": "브로드컴이 '프런티어 모델 고객 5곳'이라고 했어요. 넷은 앤트로픽·구글·메타·오픈AI로 보고, 다섯째는 서스퀘해나와 JP모건이 xAI로 추측해요(회사 확인 아님)",
-    "s": "TIKR",
-    "u": "https://www.tikr.com/blog/broadcom-soars-9-in-chip-rebound-as-analyst-eyes-mystery-customer-perhaps-the-fifth-is-xai"
-   },
-   {
-    "b": "맞춤형 칩",
-    "d": "2026-12-11",
-    "t": "12/10 엔스케일 소식에 지수 약 -3% → 다음 날 브로드컴은 장중 +8.5%. 큰손이 돈 내는 칩은 사고, 빚으로 짓는 쪽은 파는 갈림이 하루 만에 보였어요",
-    "s": "나스닥(모틀리풀)",
-    "u": "https://www.nasdaq.com/articles/why-broadcom-stock-jumping-again"
-   },
-   {
-    "b": "",
-    "d": "2026-12-14",
-    "t": "오라클 2분기 실적은 12/14 장 마감 뒤예요. 시장 예상 매출 약 213억 달러, 주당이익 약 1.89달러이고, 옵션은 위아래 약 14~15% 움직임을 보고 있어요",
-    "s": "FinanceFeeds",
-    "u": "https://financefeeds.com/oracle-orcl-stock-97-sunday-options-price-15-percent-q2-results-move-bull-104-bear-92/"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-14",
   "id": "robot",
   "k": "로봇",
   "new": false,
@@ -12732,6 +12448,276 @@
     "t": "옥타 일회성 빼지 않은 영업이익이 1억300만 달러(매출의 12%)로 1년 전 2300만에서 크게 늘었어요. 4분기 매출 증가 안내는 10~11%예요",
     "s": "Start with Identity",
     "u": "https://startwithidentity.com/blog/2026-12-01-okta-q3-fiscal-2027-revenue-rose-12-percent-to-834-million-as-rpo-passed-5-billion/"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-21",
+  "id": "dc",
+  "k": "데이터센터",
+  "new": false,
+  "q": "데이터센터 돈이 큰손 현금 칩 쪽으로는 계속 오고, 빚으로 짓는 쪽에서는 막히고 있나?",
+  "reason": "공부 뒤 큰 소식 2건: “$16.5 Billion in Customer Guarantees” Back Sandisk’s $88.9  / 1225[뉴스 앤 데이터] 삼성SDI·LG엔솔 임원 24명 줄어…SK온은 합병 이후 13명 증가 - 서울타임",
+  "flowing": "mixed",
+  "flow_note": "54종목 중 50일선 위가 한 달 새 5→28개로 늘었지만 200일선 위는 13개, 큰 거래량 상승일 161<하락일 235예요. 반도체 ETF 석 달 -21%, 반도체 그룹 46점(79위), 네트워크 그룹은 90점이에요.",
+  "num": {
+   "n": 54,
+   "r1m": 5.8,
+   "r3m": -17.8,
+   "a50": 28,
+   "a200": 13,
+   "a50h": [
+    5,
+    8,
+    28
+   ],
+   "acc": 161,
+   "dis": 235,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "큰손이 자기 현금으로 사는 칩·메모리·네트워크 수요는 계속 커요",
+    "for": [
+     "마이크론 분기 매출 636억 달러(+366%), 다음 분기 680억±15억·총이익률 약 87% 안내 (마이크론 발표 2026-12-17)",
+     "마이크론은 2027년 치 고대역폭 메모리(HBM)가 다 팔렸대요 (마이크론 실적 설명 자료 2026-12-17)",
+     "아리스타 최근 분기 매출 +58%, 상대강도(RS) 92로 추천 목록에 있고 네트워크 그룹은 90점이에요 (아래 숫자)"
+    ],
+    "against": [
+     "좋은 실적에도 마이크론은 시간외 약 -5%였어요. 이미 값에 들어갔다는 뜻일 수 있어요 (크립토브리핑 2026-12-17)",
+     "샌디스크 바닥가 계약 중 아직 안 잡힌 매출 889억 달러에 보증은 165억(약 19%)뿐이에요 (TIKR 2026-12-20)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "빚으로 짓는 오라클·신생 클라우드는 돈줄이 막혀요",
+    "for": [
+     "오라클 2분기 잉여현금 -244억 달러(예상 약 -145억), 선결제 114억→5.04억 달러 (크립토브리핑·컨스텔레이션 2026-12-14)",
+     "연준 12/09 0.25%포인트 만장일치 인상, 점도표는 2027년 두 번 더 올림 (센트럴뱅킹·그린리프트러스트 2026-12-09)",
+     "엔비디아가 아마존에 최대 364일 외상, 칩값 받는 날 51→64일 (파이낸셜타임스 보도, 회사 확인 아님)"
+    ],
+    "against": [
+     "오라클은 2030 회계연도까지 돈이 마련됐다며 약 1,100억 달러 지출을 미뤘어요. 실적 뒤 주가 약 +10%",
+     "오라클은 하반기 잉여현금이 약 -50억 달러로 줄고, 2028 회계연도 하반기엔 플러스가 된대요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "한국 전력기기의 한 달 급반등은 수급이 섞인 되돌림이에요",
+    "for": [
+     "HD현대일렉트릭 한 달 +32%인데 석 달은 -22%, 1년 고점에서 -61%예요 (아래 숫자)",
+     "12/11 ETF 정기변경 매수 수요 약 946억 원이 있었어요 (지도에 적힌 내용, 이번엔 다시 확인 안 함)"
+    ],
+    "against": [
+     "11월 한국 전기기기 수출 +53%로 실제 수요도 있어요 (지도에 적힌 산업부 자료, 이번엔 다시 확인 안 함)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "큰손 현금 칩 수요(마이크론 최대 실적·더 큰 안내·2027년 고대역폭 메모리 매진)와 빚줄 막힘(오라클 -244억·선결제 5억, 연준 인상, 엔비디아 1년 외상)을 공식 발표와 여러 보도로 다시 확인했어요. 다만 200일선 위 13개, 큰 거래량 하락일이 더 많아 시장 숫자는 아직 반반이에요.",
+  "why": "큰손이 자기 현금으로 사는 칩·메모리·네트워크는 실적이 계속 커요(마이크론 분기 636억 달러, 다음 분기 680억 안내, 2027년 고대역폭 메모리 매진). 빚으로 짓는 쪽은 막혀요. 오라클 잉여현금 -244억 달러에 선결제가 114억→5억으로 줄었고, 연준은 12/09 올리고 2027년 두 번 더를 그렸어요. 엔비디아는 아마존에 364일 외상을 줬대요.",
+  "wrong": "1월 말 큰손 투자 안내가 줄거나 3월 마이크론 매출이 665억 달러 아래면 '현금 칩'이 틀린 거예요. 오라클 선결제가 다시 늘고 신생 클라우드 대출이 쉽게 모이면 '빚줄 막힘'이 틀린 거예요.",
+  "next": "1/26~27 연준 추가 인상 여부, 1월 말 마이크로소프트·메타·알파벳 2027년 투자 안내, 2월 엔비디아 칩값 받는 날(64일보다 늘었나), 3월 오라클 선결제·마이크론 665억 달러 넘나",
+  "chain": [
+   {
+    "n": "현금 칩",
+    "sub": "큰손 직접 구",
+    "note": "큰손이 자기 현금으로 사는 맞춤형 칩·네트워크는 돈줄 걱정이 적어요. 칩 묶음과 연결 장비가 병목이고, 주문이 바로 매출이 돼요.",
+    "cos": [
+     "아리스타 ANET",
+     "브로드컴 AVGO"
+    ],
+    "why": [
+     {
+      "nm": "아리스타 ANET",
+      "why": "최근 분기 매출 +58%, 이익 +82%, 상대강도 92, 1년 고점에서 -1.5%"
+     },
+     {
+      "nm": "브로드컴 AVGO",
+      "why": "맞춤형 칩 자리. 최근 이익 +84%, 50·200일선 위. 다만 앤트로픽 칩 임대 보증이 걸려 있어요"
+     }
+    ]
+   },
+   {
+    "n": "메모리",
+    "sub": "공급 부족",
+    "note": "고대역폭 메모리는 2027년 치가 다 팔렸어요. 다만 낸드와 중국 쪽은 약해요. 큰손 장기계약이 있는 곳이 버텨요.",
+    "cos": [
+     "마이크론 MU",
+     "SK하이닉스",
+     "삼성전자"
+    ],
+    "why": [
+     {
+      "nm": "마이크론 MU",
+      "why": "분기 매출 636억(+366%), 다음 분기 680억 안내, 업종 안 3등, 50·200일선 위"
+     },
+     {
+      "nm": "SK하이닉스",
+      "why": "고대역폭 메모리 자리. 한 달 +5.6%지만 석 달 -29%, 중국 장기계약 축소 보도가 걸려 있어요"
+     },
+     {
+      "nm": "삼성전자",
+      "why": "메모리 자리지만 석 달 -28.5%, 큰 거래량 상승일 0이에요. 중국 계약 축소 보도 대상"
+     }
+    ]
+   },
+   {
+    "n": "빚 짓기",
+    "sub": "돈줄 위험",
+    "note": "빚과 선결제로 짓는 쪽이에요. 금리가 오르고 선결제가 마르면 공사와 칩 구매가 늦어져요. 돈을 버는 쪽이 아니라 막히는 자리예요.",
+    "cos": [
+     "오라클 ORCL",
+     "코어위브 CRWV"
+    ],
+    "why": [
+     {
+      "nm": "오라클 ORCL",
+      "why": "잉여현금 -244억, 선결제 5.04억 달러. 1년 고점에서 -51.5%"
+     },
+     {
+      "nm": "코어위브 CRWV",
+      "why": "석 달 -35%, 업종 안 111등/115. 메타가 뒤에 있는 대출만 잘 모여요"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "마이크론 매출 636억 달러, 다음 분기 680억±15억 안내: 맞음 (공식 발표 2026-12-17, 실제 636.1억)",
+   "오라클 잉여현금 -244억 달러, 선결제 114억→5억: 맞음 (실제 5.04억 달러, 예상은 약 -145억)",
+   "연준 12/09 인상, 2027년 두 번 더: 맞음. 금리 범위 4.00~4.25%는 한 곳(그린리프트러스트)에서만 확인",
+   "엔비디아가 아마존에 1년 외상: 맞음(364일, 파이낸셜타임스 보도). 메타는 90일, 칩값 받는 날 51→64일. 회사 확인은 없음",
+   "샌디스크 보증 165억 달러: 맞음. 아직 안 잡힌 계약 매출 889억 대비 약 19%라는 건 분석가 계산"
+  ],
+  "src": [
+   {
+    "t": "Micron Reports Record Results for the First Quarter of Fiscal 2027",
+    "u": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "Micron revenue grows 366% to $63.6B and guides to $68B",
+    "u": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "Oracle says $24.4 billion cash burn reflects thin customer prepayments",
+    "u": "https://cryptobriefing.com/oracle-24-billion-cash-burn-prepayments/",
+    "d": "2026-12-14"
+   },
+   {
+    "t": "Oracle's Q2 better than expected, but negative free cash flow stings",
+    "u": "https://www.constellationr.com/insights/news/oracles-q2-better-expected-negative-free-cash-flow-stings",
+    "d": "2026-12-14"
+   },
+   {
+    "t": "Fed delivers 25bp hike at final meeting of 2026",
+    "u": "https://www.centralbanking.com/node/7978186",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "FOMC Update: Unanimous Raise, Two Hikes Signaled for 2027",
+    "u": "https://greenleaftrust.com/news/fomc-update-unanimous-raise-two-hikes-signaled-for-2027/",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Nvidia Gave Amazon a Year to Pay, FT Says; Receivables $81B",
+    "u": "https://fourweekmba.com/ai-nvidia-gave-amazon-a-year-to-pay-ft-says-receivables-81b/",
+    "d": ""
+   },
+   {
+    "t": "$16.5 Billion in Customer Guarantees Back Sandisk's $88.9 Billion of Floor-Price Contracts",
+    "u": "https://www.tikr.com/blog/16-5-billion-in-customer-guarantees-back-sandisks-88-9-billion-of-floor-price-contracts-microns-nand-warning-hits-softer-here",
+    "d": "2026-12-20"
+   },
+   {
+    "t": "Broadcom's Hock Tan knocks GPUs, but custom chips could teach customers to cut it out",
+    "u": "https://cryptobriefing.com/broadcom-hock-tan-gpus-custom-ai-chips/",
+    "d": "2026-12-09"
+   }
+  ],
+  "px": {
+   "NVDA": 141.22,
+   "TSM": 355.06,
+   "AVGO": 391.05,
+   "MSFT": 452.15,
+   "AMZN": 264.38,
+   "GOOGL": 282.49,
+   "005930.KS": 178100.0,
+   "000660.KS": 1225000.0,
+   "VRT": 191.81,
+   "ETN": 335.34,
+   "267260.KS": 549000.0,
+   "010120.KS": 154900.0,
+   "CARR": 49.19,
+   "MOD": 252.0,
+   "MRVL": 175.2,
+   "COHR": 293.34,
+   "LITE": 691.19,
+   "FN": 387.4,
+   "MTSI": 271.81,
+   "009150.KS": 977000.0,
+   "AMKR": 33.15,
+   "222800.KQ": 109500.0,
+   "353200.KS": 84900.0,
+   "042700.KS": 177800.0,
+   "AMAT": 328.26,
+   "TER": 245.48,
+   "058470.KQ": 54700.0,
+   "095340.KQ": 118600.0,
+   "CRWV": 55.51,
+   "BE": 212.87,
+   "WMB": 72.11,
+   "KMI": 32.53,
+   "ET": 19.05,
+   "126340.KQ": 105500.0,
+   "089890.KQ": 29400.0,
+   "006400.KS": 470000.0,
+   "373220.KS": 352500.0,
+   "000500.KS": 237000.0,
+   "001440.KS": 20600.0,
+   "298040.KS": 2189000.0,
+   "062040.KS": 141400.0,
+   "GEV": 817.66,
+   "PWR": 658.01,
+   "LRCX": 197.18,
+   "KLAC": 152.82,
+   "ASML": 1434.43,
+   "240810.KQ": 75600.0,
+   "084370.KQ": 77800.0,
+   "281820.KS": 112100.0,
+   "FLNC": 6.55,
+   "ORCL": 120.46,
+   "ANET": 226.2,
+   "420770.KQ": 89400.0,
+   "MU": 806.37
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "메모리",
+    "d": "2026-12-17",
+    "t": "마이크론은 2027년 치 고대역폭 메모리가 다 팔렸대요. 자사주 매입 한도도 360억 달러 늘렸어요.",
+    "s": "마이크론 실적 설명 자료",
+    "u": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"
+   },
+   {
+    "b": "메모리",
+    "d": "2026-12-20",
+    "t": "샌디스크는 고객 8곳과 맺은 바닥가 계약 10건에서 최소 939억 달러 매출을 잡았어요. 고객이 못 사면 쓸 보증은 165억 달러예요.",
+    "s": "TIKR",
+    "u": "https://www.tikr.com/blog/16-5-billion-in-customer-guarantees-back-sandisks-88-9-billion-of-floor-price-contracts-microns-nand-warning-hits-softer-here"
+   },
+   {
+    "b": "빚 짓기",
+    "d": "2026-12-14",
+    "t": "오라클이 미룬 지출 약 1,100억 달러는 고객 선결제 400억, 고객이 대는 장비 450억, 납품사 금융 250억이에요. 거래 상대가 약속을 지켜야 해요.",
+    "s": "크립토브리핑",
+    "u": "https://cryptobriefing.com/oracle-24-billion-cash-burn-prepayments/"
    }
   ],
   "applied": true
