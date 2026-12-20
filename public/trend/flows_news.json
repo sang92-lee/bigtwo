@@ -1,7 +1,7 @@
 {
- "t": "2026-12-20T22:27:35+09:00",
+ "t": "2026-12-21T00:27:35+09:00",
  "n": 400,
- "new": 2,
+ "new": 6,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,76 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-15 00:53",
-   "s": "MRVL",
-   "nm": "마벨 MRVL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Jim Cramer Tracks Marvell’s Sales Outlook From $18 Billion to “More Than $22 Billion”",
-   "u": "https://www.tikr.com/blog/marvell-22-billion-sales-outlook-jim-cramer-mrvl-stock?ref=yahoofinance&tlnk=yf-261214-w4q4r6h4&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-15 00:53",
-   "s": "MRVL",
-   "nm": "마벨 MRVL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "The Lumentum Merger Creates “$10 Billion in Operating Income”, Says Marvell’s CEO. Now It Has to Close",
-   "u": "https://www.tikr.com/blog/marvell-lumentum-merger-10-billion-synergies-mrvl-stock?ref=yahoofinance&tlnk=yf-261214-pp6m93p7&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-15 00:53",
-   "s": "LITE",
-   "nm": "루멘텀 LITE",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "The Lumentum Merger Creates “$10 Billion in Operating Income”, Says Marvell’s CEO. Now It Has to Close",
-   "u": "https://www.tikr.com/blog/marvell-lumentum-merger-10-billion-synergies-mrvl-stock?ref=yahoofinance&tlnk=yf-261214-pp6m93p7&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-15 00:53",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "‘That Elon Guy Is Really Difficult to Deal With,’ Says Elon Musk. Tesla Just Gained 5% a Week After SpaceX Merger Talks Collapsed",
-   "u": "https://247wallst.com/investing/2026/12/14/that-elon-guy-is-really-difficult-to-deal-with-says-elon-musk-tesla-just-gained-5-a-week-after-spacex-merger-talks-collapsed/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 00:54",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Opinion: OpenAI Could Get “Absorbed by an Acquirer, Likely Microsoft,” per Ed Elson. Would Microsoft Holders Want That?",
-   "u": "https://www.tikr.com/blog/openai-acquisition-microsoft-stock-ed-elson?ref=yahoofinance&tlnk=yf-261214-mcrgr9rj&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-15 01:26",
    "s": "NVDA",
@@ -394,7 +324,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 356
+   "more": 357
   },
   {
    "d": "2026-12-15 09:01",
@@ -1022,7 +952,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 61
+   "more": 63
   },
   {
    "d": "2026-12-15 17:06",
@@ -1545,7 +1475,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1592
+   "more": 1595
   },
   {
    "d": "2026-12-16 08:28",
@@ -1560,7 +1490,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 436
+   "more": 437
   },
   {
    "d": "2026-12-16 08:29",
@@ -2440,7 +2370,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 275
+   "more": 276
   },
   {
    "d": "2026-12-17 06:00",
@@ -2810,7 +2740,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-17 10:30",
@@ -2911,7 +2841,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-17 13:49",
@@ -2926,7 +2856,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 108
+   "more": 109
   },
   {
    "d": "2026-12-17 13:58",
@@ -3099,7 +3029,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 160
+   "more": 163
   },
   {
    "d": "2026-12-17 14:48",
@@ -3172,7 +3102,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 809
+   "more": 814
   },
   {
    "d": "2026-12-17 15:04",
@@ -3258,7 +3188,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 17
+   "more": 20
   },
   {
    "d": "2026-12-17 16:02",
@@ -3273,7 +3203,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-17 16:02",
@@ -3288,7 +3218,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-17 16:49",
@@ -3303,7 +3233,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 133
+   "more": 134
   },
   {
    "d": "2026-12-17 17:10",
@@ -3318,7 +3248,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 159
+   "more": 164
   },
   {
    "d": "2026-12-17 17:20",
@@ -3348,7 +3278,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 175
+   "more": 181
   },
   {
    "d": "2026-12-17 17:25",
@@ -3363,7 +3293,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-17 17:25",
@@ -3378,7 +3308,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 90
+   "more": 93
   },
   {
    "d": "2026-12-17 17:36",
@@ -3436,7 +3366,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-17 22:53",
@@ -3914,7 +3844,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-18 08:43",
@@ -3943,7 +3873,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 50
+   "more": 52
   },
   {
    "d": "2026-12-18 09:01",
@@ -3958,7 +3888,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-18 09:08",
@@ -3973,7 +3903,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 298
+   "more": 307
   },
   {
    "d": "2026-12-18 09:10",
@@ -3988,7 +3918,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 338
+   "more": 350
   },
   {
    "d": "2026-12-18 09:13",
@@ -4031,7 +3961,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-18 09:46",
@@ -4102,7 +4032,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1051
+   "more": 1091
   },
   {
    "d": "2026-12-18 10:00",
@@ -4145,7 +4075,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-18 10:13",
@@ -4174,7 +4104,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 342
+   "more": 355
   },
   {
    "d": "2026-12-18 10:23",
@@ -4217,7 +4147,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 72
+   "more": 74
   },
   {
    "d": "2026-12-18 11:17",
@@ -4372,7 +4302,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-18 12:58",
@@ -4429,7 +4359,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-18 13:42",
@@ -4444,7 +4374,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-18 13:49",
@@ -4515,7 +4445,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-18 15:11",
@@ -4615,7 +4545,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 106
+   "more": 110
   },
   {
    "d": "2026-12-18 17:03",
@@ -4673,7 +4603,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 71
+   "more": 74
   },
   {
    "d": "2026-12-18 18:01",
@@ -4758,7 +4688,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-18 22:00",
@@ -5403,7 +5333,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-20 06:11",
@@ -5658,6 +5588,20 @@
    "big": false
   },
   {
+   "d": "2026-12-20 16:25",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[봉수대]광명 하안주공12단지, 시공자 낙점… GS건설 ‘91.6% 압도적 지지’ 업고 1.38조 수주 - 하우징타임즈",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE10Yk1mbWRQRHpxalNYYWNFOHphdDRlVWZMNk5SY09CR3hySnpmOV9ldnd4eXBMcVUzWjZEUVZ6ZGczTmZHTUlaT1ItV29wZFlIUW0xQzdOR0FZU1F6bHQyTkFBaU1QWTRMMW54emQxV2Q?oc=5",
+   "src": "하우징타임즈",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-20 16:49",
    "s": "078930.KS",
    "nm": "GS",
@@ -5726,21 +5670,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
-  },
-  {
-   "d": "2026-12-20 17:16",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 정비사업 11조1천688억원 수주…11년 만에 기록 경신 - 재경일보",
-   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1wMS1DbXFHWWt5bTNCaF9oVk16Z0tvM3NFX3J0REJsVHpfajIzUTlaU3pnb3R2dXEzZTdRM1hSaXZSSXpWVTBfamxsSQ?oc=5",
-   "src": "재경일보",
-   "ma": false,
-   "warn": false,
-   "big": true
+   "more": 10
   },
   {
    "d": "2026-12-20 19:25",
@@ -5809,6 +5739,76 @@
    "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE03c3lDeUU4ZDR5MHdxRWdZNndlcEEyTEpITWRSTW1GMVhyUktZUHgzR2NLcnp0Mk9JdzJtUEp3YVM5YkdSWC1JcDc3WExXXzV1d2NfZWFWdnNtcUtzel9ZTWVEUndaeDdZV1JvRDdpWQ?oc=5",
    "src": "엠투데이",
    "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-20 23:21",
+   "s": "GOOGL",
+   "nm": "알파벳 GOOGL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Waymo and Uber “Might Even Join Forces and Merge,” Predicts Jason Calacanis. Alphabet Needs a Fix for Its Robotaxi Gap",
+   "u": "https://www.tikr.com/blog/waymo-and-uber-might-even-join-forces-and-merge-predicts-jason-calacanis-alphabet-needs-a-fix-for-its-robotaxi-gap?ref=yahoofinance&tlnk=yf-261220-25mcxvcv&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-20 23:21",
+   "s": "UBER",
+   "nm": "우버 UBER",
+   "f": "robotaxi",
+   "fk": "자율주행",
+   "b": "",
+   "t": "Waymo and Uber “Might Even Join Forces and Merge,” Predicts Jason Calacanis. Alphabet Needs a Fix for Its Robotaxi Gap",
+   "u": "https://www.tikr.com/blog/waymo-and-uber-might-even-join-forces-and-merge-predicts-jason-calacanis-alphabet-needs-a-fix-for-its-robotaxi-gap?ref=yahoofinance&tlnk=yf-261220-25mcxvcv&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 00:00",
+   "s": "267260.KS",
+   "nm": "HD현대일렉트릭",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "북미 수주 신기록에 5919억원 추가 투자…HD현대일렉트릭의 자신감 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA0bjNUWm4xWEY3b2Fjcy1RTUNzS0xrWDJhVmpfMXhvdU5rTUhiSkZIRGlfVTFpb3ZzX1JRU1VuLWtER3dZY3J3eU5YeHBrRHlMeUV4RzgzcGdpVURsTl9CUmROdU1xR1dPdHFmZFZoOUpJZVXSAXdBVV95cUxPRFloMTF0X0R3dTZONVRpai11UVU1b3p1UTc0ZENFemU1R1hQMmotb1QtLXJTZjJ3SXp3aXg3QWxuYVNMYUFqQzNMN3RYaDlqaW5WbFNhNHlJdjBaOHQzUVNqTU9ESWM0TW5kemlyNE4ycDVueTF5UQ?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 00:00",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션, 수주보다 중요한 건 인도 일정…2030년 협상력 키웠다 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE93YW1zNGVOc1JPcHh1WlEwRi0tdDJLTFNESHJia2FnemJQcml6SVFKY2N4TGh2WWRvaEZ6MVBVbTNod3U1Y2w2Q2RWSjY2dUFaVHBRbUFSV2hkTC10eDVfMDlFVm5qTl9FdUthdXo4cmlkV1XSAXdBVV95cUxPSXRvZHByQ1YzS2k1cXdLSUNWU191N2RMTnEzelBISENyU3cwUE00aTc0NkhNQ2JNSUcyNlV5YXBIZ2ZPTlFrZDhLV1ZmQl9IaG5Gdmc2ZUMyYW83eUJYNjhNbC1JQzBlUjRKS3dzYUNSUW0tS2llWQ?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 00:00",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "북미 수주 신기록에 5919억원 추가 투자…HD현대일렉트릭의 자신감 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA0bjNUWm4xWEY3b2Fjcy1RTUNzS0xrWDJhVmpfMXhvdU5rTUhiSkZIRGlfVTFpb3ZzX1JRU1VuLWtER3dZY3J3eU5YeHBrRHlMeUV4RzgzcGdpVURsTl9CUmROdU1xR1dPdHFmZFZoOUpJZVXSAXdBVV95cUxPRFloMTF0X0R3dTZONVRpai11UVU1b3p1UTc0ZENFemU1R1hQMmotb1QtLXJTZjJ3SXp3aXg3QWxuYVNMYUFqQzNMN3RYaDlqaW5WbFNhNHlJdjBaOHQzUVNqTU9ESWM0TW5kemlyNE4ycDVueTF5UQ?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
    "warn": false,
    "big": true
   }
