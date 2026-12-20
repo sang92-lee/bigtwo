@@ -1,7 +1,7 @@
 {
- "t": "2026-12-20T16:27:28+09:00",
+ "t": "2026-12-20T18:27:36+09:00",
  "n": 400,
- "new": 8,
+ "new": 6,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,48 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-14 17:00",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK스토아 인수 나선 퀸잇 \"홈쇼핑 방송 전후 시장 잡겠다\" - 한국경제",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4zVlhJbmNDdjNKWTdJNG04VWJzVXNScGcwX3pHWlhuMlgxQ3pSSEFkdDFrVHZPS1phaHVpWUtlMXhyWDU0S3VLYV9OMUlhTGxUN29uUkZtYkdadw?oc=5",
-   "src": "한국경제",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-14 17:00",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스, 램프 분할안 가결∙∙∙매수청구 2,300억 원 넘으면 철회 가능 - 한국M&A경제신문",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBuNWFFalJCNzlxN2EteFFVMVRxS0dOWjZ4RnlQSG82X1BnOVdkWmlvS0Uwd0pYaFFmR3lfeHdSQ01nRU1yeENrOFF1Q0hya2RxeEpMVFFMaGZ6QjlBeDN3Q3Ztb3ZIQ2QyOFE?oc=5",
-   "src": "한국M&A경제신문",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-14 17:11",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "DL이앤씨, 정비사업 PF 보증 20% 축소…수주역량 확대 - 블로터",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1FYWpHS3lvaHJELVNxTlpQVXRtNlpKVVpLQzNkN3l2VWdEQzdJbFBKeEl6Q2Q3cVNEY1J4NVh4YW5naUloYnRQd1U5Y2h3QzVMTW9HQ1Y2RVJlLVBQRTBRTUd2WF9RdXAx0gFsQVVfeXFMTzljWmhjZVVDRWJEOVBhYWt5ZW9hQnhBM3pYWkZCUUdNWUx4U0l2cXV1Nk4tQktHWU5lZHBWei1IZ1ZvRnhVNzJWQ1FmYTU0ZEc4NWJnSVZnRVFDWGJ0am1Dd2hqRnpyRF9FVXl3?oc=5",
-   "src": "블로터",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-14 17:48",
    "s": "012330.KS",
@@ -621,7 +579,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 352
+   "more": 353
   },
   {
    "d": "2026-12-15 09:01",
@@ -1249,7 +1207,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 55
   },
   {
    "d": "2026-12-15 17:06",
@@ -1772,7 +1730,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1588
+   "more": 1589
   },
   {
    "d": "2026-12-16 08:28",
@@ -1787,7 +1745,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 432
+   "more": 433
   },
   {
    "d": "2026-12-16 08:29",
@@ -2667,7 +2625,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 271
+   "more": 272
   },
   {
    "d": "2026-12-17 06:00",
@@ -2951,7 +2909,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 247
+   "more": 248
   },
   {
    "d": "2026-12-17 09:17",
@@ -3037,7 +2995,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-17 10:30",
@@ -3138,7 +3096,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 33
   },
   {
    "d": "2026-12-17 13:49",
@@ -3153,7 +3111,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 104
+   "more": 105
   },
   {
    "d": "2026-12-17 13:58",
@@ -3238,7 +3196,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 121
+   "more": 122
   },
   {
    "d": "2026-12-17 14:25",
@@ -3296,7 +3254,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 248
+   "more": 250
   },
   {
    "d": "2026-12-17 14:43",
@@ -3311,7 +3269,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 245
+   "more": 247
   },
   {
    "d": "2026-12-17 14:44",
@@ -3326,7 +3284,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 148
+   "more": 151
   },
   {
    "d": "2026-12-17 14:48",
@@ -3399,7 +3357,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 783
+   "more": 791
   },
   {
    "d": "2026-12-17 15:04",
@@ -3485,7 +3443,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-17 16:02",
@@ -3500,7 +3458,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-17 16:02",
@@ -3515,7 +3473,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-17 16:49",
@@ -3530,7 +3488,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 124
+   "more": 126
   },
   {
    "d": "2026-12-17 17:10",
@@ -3545,7 +3503,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 135
+   "more": 141
   },
   {
    "d": "2026-12-17 17:20",
@@ -3575,7 +3533,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 151
+   "more": 157
   },
   {
    "d": "2026-12-17 17:25",
@@ -3590,7 +3548,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-17 17:25",
@@ -3605,7 +3563,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 78
+   "more": 81
   },
   {
    "d": "2026-12-17 17:36",
@@ -3663,7 +3621,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-17 22:53",
@@ -3933,6 +3891,20 @@
    "big": false
   },
   {
+   "d": "2026-12-18 04:08",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ, AI 전환·인수합병 확대… 이재현 “글로벌 라이프스타일 리더 될 것” - 서울신문",
+   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15QlpWQUhENTRxQnpiQVdELWxRb1JSUWhuZGhrNDZTMUdtTGFHbllUTXJVOVd1ZGhSNWpEZkVMc2p3T2VvdlpndGNHTmE0b1N2ZnJVbW92UTR1NEdRZWJSdzFvYzVpUUhZTHZRcTRWRDdta1I1OHI2dmVFVQ?oc=5",
+   "src": "서울신문",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-18 04:14",
    "s": "ARMK",
    "nm": "아라마크 ARMK",
@@ -4127,7 +4099,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-18 08:43",
@@ -4156,7 +4128,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-18 09:01",
@@ -4186,7 +4158,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 259
+   "more": 269
   },
   {
    "d": "2026-12-18 09:10",
@@ -4201,7 +4173,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 290
+   "more": 302
   },
   {
    "d": "2026-12-18 09:13",
@@ -4243,21 +4215,8 @@
    "src": "SBS Biz",
    "ma": true,
    "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 09:45",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "[경제 인사이트] “앞으로 우리의 운명을 결정할 3년”…CJ, AI·M&A로 ‘글로벌 도약’ 승부수 - AI라이프경제",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9xb3NZV0VRYnNQNlZpSFdWR1dPTlFNdXliWXpmXy1fUlluaVB2VEtINWs2TTIwa0w1NFBoS2plUUozVXFndmkzNHRNdDFJZkpwQXBNd0kzVWU3VUs5cDRJYVV1T0UyeXpUWmk00gFvQVVfeXFMTnhNREpUcE43NXhNeXB0T1QtRVlSanRnOW9xSFBoYmlZREt1amU1a3BaRWttcmxCek1LOHhWSm1qU2VsSDd0YUYtSnFFa3E1SS1NWmJJc01sOUNjMC1QblB4d0JENHBPTzBfOVhqa1A4?oc=5",
-   "src": "AI라이프경제",
-   "ma": true,
-   "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-18 09:46",
@@ -4328,7 +4287,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 891
+   "more": 931
   },
   {
    "d": "2026-12-18 10:00",
@@ -4371,7 +4330,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-18 10:13",
@@ -4400,7 +4359,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 290
+   "more": 303
   },
   {
    "d": "2026-12-18 10:23",
@@ -4443,7 +4402,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 66
   },
   {
    "d": "2026-12-18 11:18",
@@ -4474,6 +4433,21 @@
    "big": true
   },
   {
+   "d": "2026-12-18 11:24",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노, 석화사업 지분 절반 비톨에 매각 - 이투뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBaRVJLUm11REp2TVpWVnk0TnlEV0pSZmZIeTJzTHlSX2N0MVF4TFk3RWk1MGYwMXZXTlRBZzhMTWpfcWpDMjNid2tHb2pzaUhNazZYdkpYSVNzWFRrbWhCcUloSnUtTE3SAWtBVV95cUxQdFpxd2Jfall5T1poZEtMcmZUdWlVNnotb0VaWm5YODByUWhnMmRhczByQ2FwSzVHa2xDUGRsQXR5MjVlZmJmV0Z6NGNmVVV5SmhRUjducU9qTmQ0QlJZVmR2WkNSMldhOW1MSQ?oc=5",
+   "src": "이투뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
    "d": "2026-12-18 11:25",
    "s": "000660.KS",
    "nm": "SK하이닉스",
@@ -4500,20 +4474,6 @@
    "ma": false,
    "warn": false,
    "big": false
-  },
-  {
-   "d": "2026-12-18 11:34",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "[SK 석화 리밸런싱]④ 인천석화 몸값 1.8조…조건부 매각의 셈법 - Daum",
-   "u": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFB6RmNDTm1SNk9uYkxjVFoyb1VCMkN3SHBvbTcwalRhd0t3ZnM1S3BHNm54clUwR3JTV0YxYlBVNFFWVUpNdnc?oc=5",
-   "src": "Daum",
-   "ma": true,
-   "warn": false,
-   "big": true
   },
   {
    "d": "2026-12-18 11:39",
@@ -4598,7 +4558,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-18 12:58",
@@ -4655,7 +4615,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-18 13:42",
@@ -4670,7 +4630,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-18 13:49",
@@ -4741,7 +4701,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-18 15:11",
@@ -4841,7 +4801,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 90
+   "more": 94
   },
   {
    "d": "2026-12-18 17:03",
@@ -4899,7 +4859,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 59
+   "more": 62
   },
   {
    "d": "2026-12-18 18:01",
@@ -4984,7 +4944,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-18 22:00",
@@ -5038,6 +4998,20 @@
    "t": "Management Outlook Reduction Triggers Sharp Sell-Off in Fluence Energy (FLNC)",
    "u": "https://finance.yahoo.com/markets/stocks/articles/management-outlook-reduction-triggers-sharp-143859257.html?.tsrc=rss",
    "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-18 23:43",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "애플, 미국산 D램 미리 확보…삼성·SK하이닉스, 美 생산거점이 수주 경쟁 변수로 - 토요경제",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5IblBfenRBcEZFc2hlSDRjdW90SE9GY2RxVHJneTIyUnlrdUxxTzFMc3JZMmp4QzUyeFVNTlBhYVNyMFZPZDNhMTZ5OHJpNmJIUkk4ZlNWSTdRVDdqbU1zYtIBb0FVX3lxTE83OHlSRElVRC1mcmp2STZQMG0weWRBNjZTQnQwNnZpczlRQ09UTEJORUhVYmZZMjlRM0ttUUxza19rNF9zQWxsWEpNTEloVjFPd0d4V3NhQllFUDY1WWlRdnJ4a3FvSk15b2gzcGNoSQ?oc=5",
+   "src": "토요경제",
    "ma": false,
    "warn": false,
    "big": false
@@ -5407,20 +5381,6 @@
    "big": false
   },
   {
-   "d": "2026-12-19 12:31",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "CJ 이재현 회장 AI·M&A 투자 확대…향후 3년 비전 선포 - 재경일보",
-   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBkZ3RTcFBrU1FSRFVhS1dlMkJnRng3WXI0aEJsMUI5cnpMbTVGSENYNnl1dGpNTVp5amMtTXJjZDhoQUpHWjFkYWF4OA?oc=5",
-   "src": "재경일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-19 13:25",
    "s": "042660.KS",
    "nm": "한화오션",
@@ -5601,7 +5561,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-20 06:11",
@@ -5812,6 +5772,49 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-20 16:49",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 독산2구역 재개발 수주… 최초로 ‘11조 클럽’ 고지 - 한국주택경제신문",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1xNHhicm5VelRBbkdrR0FPRkVrRnhMckdHZHhOb2tuN3VuQ01EWm13QlRPVTFRNTNxMks3cFRuNGZOYXRfem5TSDROQlpmUVZPcEh5Qjd5OFdlUjJIeGFkM005eDNpZTlW?oc=5",
+   "src": "한국주택경제신문",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-20 17:04",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 올해 도시정비 수주 11조원 돌파…창사 이래 최대 - 매일경제 마켓",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBjUlFabzVENkwyOHVOd2xnWDY4dTNlNHAxdm1NYlk2LTZURU5ER2wya3Y1Nmp4TmNIaE40Q0t2dnRITjFVUTB0NVJ5QmlCUlZFaXc?oc=5",
+   "src": "매일경제 마켓",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 1
+  },
+  {
+   "d": "2026-12-20 17:16",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 정비사업 11조1천688억원 수주…11년 만에 기록 경신 - 재경일보",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1wMS1DbXFHWWt5bTNCaF9oVk16Z0tvM3NFX3J0REJsVHpfajIzUTlaU3pnb3R2dXEzZTdRM1hSaXZSSXpWVTBfamxsSQ?oc=5",
+   "src": "재경일보",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }
