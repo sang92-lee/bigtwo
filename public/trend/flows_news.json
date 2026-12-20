@@ -1,5 +1,5 @@
 {
- "t": "2026-12-21T04:27:39+09:00",
+ "t": "2026-12-21T05:38:04+09:00",
  "n": 400,
  "new": 1,
  "fails": 0,
@@ -126,20 +126,6 @@
  },
  "items": [
   {
-   "d": "2026-12-15 07:38",
-   "s": "000500.KS",
-   "nm": "가온전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "가온전선, 540억 규모 미 AI DC 케이블 추가 수주 - 뉴스통",
-   "u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUU8tU1FxRE9HSEZVUFRub00xSmhfWW9qYjNOVTQ1Q2R2RmViQmlIRC0xZ0xEaF83TFRnZHBlTHZsU1k3T0VoVWxoYnRJVXR0QmZwU3VMd1F5VzYybnBMLW5vRGlFYlFCZVdLSVh3eVhONUQzeUdRWUNiOWRqQk5hc19IN2hJT1B3TnZaYXNyQVVEamJ2aHF0djU4MTdjZlBMSDVBamh2Uk94Q3EzSzd0Rkc2RUp6cTFMNWNvNm5XaE9TQWtYZE1B?oc=5",
-   "src": "뉴스통",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-15 08:10",
    "s": "192820.KS",
    "nm": "코스맥스",
@@ -210,7 +196,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 360
+   "more": 361
   },
   {
    "d": "2026-12-15 09:01",
@@ -838,7 +824,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 69
+   "more": 71
   },
   {
    "d": "2026-12-15 17:06",
@@ -1361,7 +1347,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1604
+   "more": 1607
   },
   {
    "d": "2026-12-16 08:28",
@@ -1376,7 +1362,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 440
+   "more": 441
   },
   {
    "d": "2026-12-16 08:29",
@@ -2256,7 +2242,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 279
+   "more": 280
   },
   {
    "d": "2026-12-17 06:00",
@@ -2626,7 +2612,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-17 10:30",
@@ -2727,7 +2713,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 46
+   "more": 48
   },
   {
    "d": "2026-12-17 13:49",
@@ -2742,7 +2728,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 112
+   "more": 113
   },
   {
    "d": "2026-12-17 13:58",
@@ -2915,7 +2901,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 172
+   "more": 175
   },
   {
    "d": "2026-12-17 14:48",
@@ -2988,7 +2974,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 826
+   "more": 829
   },
   {
    "d": "2026-12-17 15:04",
@@ -3074,7 +3060,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 29
+   "more": 32
   },
   {
    "d": "2026-12-17 16:02",
@@ -3089,7 +3075,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 36
   },
   {
    "d": "2026-12-17 16:02",
@@ -3104,7 +3090,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-17 16:49",
@@ -3134,7 +3120,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 177
+   "more": 181
   },
   {
    "d": "2026-12-17 17:20",
@@ -3164,7 +3150,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 199
+   "more": 205
   },
   {
    "d": "2026-12-17 17:25",
@@ -3194,7 +3180,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 102
+   "more": 105
   },
   {
    "d": "2026-12-17 17:36",
@@ -3252,7 +3238,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-17 22:53",
@@ -3730,7 +3716,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-18 08:43",
@@ -3759,7 +3745,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 58
+   "more": 60
   },
   {
    "d": "2026-12-18 09:01",
@@ -3774,7 +3760,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-18 09:08",
@@ -3789,7 +3775,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 337
+   "more": 347
   },
   {
    "d": "2026-12-18 09:10",
@@ -3804,7 +3790,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 386
+   "more": 398
   },
   {
    "d": "2026-12-18 09:13",
@@ -3847,7 +3833,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-18 09:46",
@@ -3918,7 +3904,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1210
+   "more": 1249
   },
   {
    "d": "2026-12-18 10:00",
@@ -3961,7 +3947,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-18 10:13",
@@ -3990,7 +3976,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 394
+   "more": 407
   },
   {
    "d": "2026-12-18 10:23",
@@ -4033,7 +4019,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 80
+   "more": 82
   },
   {
    "d": "2026-12-18 11:17",
@@ -4188,7 +4174,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-18 12:58",
@@ -4245,7 +4231,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-18 13:42",
@@ -4260,7 +4246,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-18 13:49",
@@ -4331,7 +4317,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-18 15:11",
@@ -4431,7 +4417,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 122
+   "more": 126
   },
   {
    "d": "2026-12-18 17:03",
@@ -4489,7 +4475,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 83
+   "more": 86
   },
   {
    "d": "2026-12-18 18:01",
@@ -4574,7 +4560,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-18 22:00",
@@ -5219,7 +5205,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-20 06:11",
@@ -5556,7 +5542,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 30
   },
   {
    "d": "2026-12-20 19:25",
@@ -5806,6 +5792,20 @@
    "t": "Opinion: “Smart CEOs Guide Low.” Micron’s Record $68 Billion Outlook Probably Leaves Room to Beat",
    "u": "https://www.tikr.com/blog/opinion-smart-ceos-guide-low-microns-record-68-billion-outlook-probably-leaves-room-to-beat?ref=yahoofinance&tlnk=yf-261220-3qpmj76h&.tsrc=rss",
    "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 03:11",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "[ET특징주]한화오션, 3.2조원 대형 수주 발표에 상승세 - 전자신문",
+   "u": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxQeUdGcnkteXRycHk3RzQ2ZWxVNXA5aXJIMDR1eTJ0TGQ0VV9ucVB3RnRRUHJneldRSGFzbl9VOEg1bXlCQzJ4QlRWbGtDQ01CNUg3eVJwN0xERGJWX2pwZ3RDX3VtdThBS0p2TV8tUTZsWEtBeDFMQTNQSTJNT1ZWamQ1dEx0YWk2blM3al9GQklyMGhrb25rS2ItU1RhdmNvcVhCQzhzS0RmYU5BLUpJUW1yQzBTRGNTNlpiS0pkcnh0M3ZfZmVoZXVRbXpTQVVKXzB2bEdzQlZEQkU3bFJ6Q1FtT0FGRHpXaWVVTjFYOTl6QWt0blBYRlluczJlZHVKalZqVmhaWWhRMVFLRGJjTFdZZ242cnNoNEZNSjRsSTlXWmVHcEg1N3l3Nmw0cmJLcjhvdnpXdjlLQkpvMzRmOWJILUdudjhBZEZnMzZKR2NyTldIZ1pnRTVGMWd2UmROak1peXlBbndUOG5hZm54R2d4X0YxaExYVm9xRXNLTm1uY0U5QnlmNmJMSGV2cUxyV18tU2V0UHFRSzRmRXFfa0V6bTBobzZOdnNVbEF2TkV4cVB2MVlmZy1WVkthbXJ5NjBlM1BfMldMcjNDekI5MUxjSm45Z3RzeXNVZEEzaXM1dXA3X2FOa0pJRXg3Q1hDRWtrUElISDdVMWhZVzhncHM5QkZTQzZqNFNGdURNXzNhM05HejR4cTFCcFk0Sk5jX0VpbGRRYnNCMDhVWVhaUFNZRkFad284NFhrVG0tam5PVmJfbGE4Zm81NHRWckdJTkNmSVl1WHVMU0RsTl9XTW1lMWNzaXhCaFlJNW5GUlVIQ2VwSmNzMk41NUtsbHFuXzJMbzkzcEU0ZnZjTWtScms3azlyaDZZM0FKZjA5VGsyeUZieUM1bnVpNVJ0LVU0YzJpZVNkdFR2bG9ZTTdtYm56NUo2Um40V2owSU43dUFMVTRqQThENlBJMThheXBiN0xMQw?oc=5",
+   "src": "전자신문",
    "ma": false,
    "warn": false,
    "big": true
