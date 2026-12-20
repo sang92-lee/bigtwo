@@ -1,7 +1,7 @@
 {
- "t": "2026-12-20T18:27:36+09:00",
+ "t": "2026-12-20T18:38:46+09:00",
  "n": 400,
- "new": 6,
+ "new": 0,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -579,7 +579,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 353
+   "more": 354
   },
   {
    "d": "2026-12-15 09:01",
@@ -1207,7 +1207,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 55
+   "more": 57
   },
   {
    "d": "2026-12-15 17:06",
@@ -1730,7 +1730,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1589
+   "more": 1590
   },
   {
    "d": "2026-12-16 08:28",
@@ -1745,7 +1745,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 433
+   "more": 434
   },
   {
    "d": "2026-12-16 08:29",
@@ -2625,7 +2625,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 272
+   "more": 273
   },
   {
    "d": "2026-12-17 06:00",
@@ -2909,7 +2909,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 248
+   "more": 249
   },
   {
    "d": "2026-12-17 09:17",
@@ -2995,7 +2995,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-17 10:30",
@@ -3096,7 +3096,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 35
   },
   {
    "d": "2026-12-17 13:49",
@@ -3111,7 +3111,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 105
+   "more": 106
   },
   {
    "d": "2026-12-17 13:58",
@@ -3196,7 +3196,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 122
+   "more": 123
   },
   {
    "d": "2026-12-17 14:25",
@@ -3254,7 +3254,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 250
+   "more": 252
   },
   {
    "d": "2026-12-17 14:43",
@@ -3269,7 +3269,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 247
+   "more": 249
   },
   {
    "d": "2026-12-17 14:44",
@@ -3284,7 +3284,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 151
+   "more": 154
   },
   {
    "d": "2026-12-17 14:48",
@@ -3357,7 +3357,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 791
+   "more": 798
   },
   {
    "d": "2026-12-17 15:04",
@@ -3443,7 +3443,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-17 16:02",
@@ -3458,7 +3458,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-17 16:02",
@@ -3473,7 +3473,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-17 16:49",
@@ -3488,7 +3488,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 126
+   "more": 128
   },
   {
    "d": "2026-12-17 17:10",
@@ -3503,7 +3503,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 141
+   "more": 147
   },
   {
    "d": "2026-12-17 17:20",
@@ -3533,7 +3533,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 157
+   "more": 163
   },
   {
    "d": "2026-12-17 17:25",
@@ -3548,7 +3548,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-17 17:25",
@@ -3563,7 +3563,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 81
+   "more": 84
   },
   {
    "d": "2026-12-17 17:36",
@@ -3621,7 +3621,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-17 22:53",
@@ -4099,7 +4099,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-18 08:43",
@@ -4128,7 +4128,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-18 09:01",
@@ -4158,7 +4158,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 269
+   "more": 279
   },
   {
    "d": "2026-12-18 09:10",
@@ -4173,7 +4173,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 302
+   "more": 314
   },
   {
    "d": "2026-12-18 09:13",
@@ -4216,7 +4216,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-18 09:46",
@@ -4287,7 +4287,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 931
+   "more": 971
   },
   {
    "d": "2026-12-18 10:00",
@@ -4330,7 +4330,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-18 10:13",
@@ -4359,7 +4359,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 303
+   "more": 316
   },
   {
    "d": "2026-12-18 10:23",
@@ -4402,7 +4402,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 66
+   "more": 68
   },
   {
    "d": "2026-12-18 11:18",
@@ -4445,7 +4445,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-18 11:25",
@@ -4558,7 +4558,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-18 12:58",
@@ -4615,7 +4615,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-18 13:42",
@@ -4630,7 +4630,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-18 13:49",
@@ -4701,7 +4701,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-18 15:11",
@@ -4801,7 +4801,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 94
+   "more": 98
   },
   {
    "d": "2026-12-18 17:03",
@@ -4859,7 +4859,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 62
+   "more": 65
   },
   {
    "d": "2026-12-18 18:01",
@@ -4944,7 +4944,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-18 22:00",
@@ -5561,7 +5561,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-20 06:11",
@@ -5800,7 +5800,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-20 17:16",
