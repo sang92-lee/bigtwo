@@ -1,5 +1,5 @@
 {
- "t": "2026-12-21T02:27:34+09:00",
+ "t": "2026-12-21T04:27:39+09:00",
  "n": 400,
  "new": 1,
  "fails": 0,
@@ -126,20 +126,6 @@
  },
  "items": [
   {
-   "d": "2026-12-15 07:00",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "[대한항공 인사] ④정책·법무라인 보강…합병 후 시정조치 대비책인가 - FETV",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5ob2tzSlcyRnRvcFBNRkt3cEFCdUltemV0UDRZMTVwNzg0a3A4NXY4U1IwVk9qUkpNZ09SczdSeHJuZ3g0SFI4d213Y1ZuUWVEMVlUN0Ita3FwVHcxN0NkQ1RRWVo2U2Fu?oc=5",
-   "src": "FETV",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-15 07:38",
    "s": "000500.KS",
    "nm": "가온전선",
@@ -224,7 +210,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 359
+   "more": 360
   },
   {
    "d": "2026-12-15 09:01",
@@ -852,7 +838,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 67
+   "more": 69
   },
   {
    "d": "2026-12-15 17:06",
@@ -1375,7 +1361,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1601
+   "more": 1604
   },
   {
    "d": "2026-12-16 08:28",
@@ -1390,7 +1376,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 439
+   "more": 440
   },
   {
    "d": "2026-12-16 08:29",
@@ -2270,7 +2256,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 278
+   "more": 279
   },
   {
    "d": "2026-12-17 06:00",
@@ -2640,7 +2626,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-17 10:30",
@@ -2741,7 +2727,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-17 13:49",
@@ -2756,7 +2742,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 111
+   "more": 112
   },
   {
    "d": "2026-12-17 13:58",
@@ -2929,7 +2915,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 169
+   "more": 172
   },
   {
    "d": "2026-12-17 14:48",
@@ -3002,7 +2988,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 823
+   "more": 826
   },
   {
    "d": "2026-12-17 15:04",
@@ -3088,7 +3074,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 26
+   "more": 29
   },
   {
    "d": "2026-12-17 16:02",
@@ -3103,7 +3089,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-17 16:02",
@@ -3118,7 +3104,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-17 16:49",
@@ -3133,7 +3119,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 136
+   "more": 137
   },
   {
    "d": "2026-12-17 17:10",
@@ -3148,7 +3134,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 173
+   "more": 177
   },
   {
    "d": "2026-12-17 17:20",
@@ -3178,7 +3164,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 193
+   "more": 199
   },
   {
    "d": "2026-12-17 17:25",
@@ -3208,7 +3194,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 99
+   "more": 102
   },
   {
    "d": "2026-12-17 17:36",
@@ -3266,7 +3252,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-17 22:53",
@@ -3744,7 +3730,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-18 08:43",
@@ -3773,7 +3759,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 56
+   "more": 58
   },
   {
    "d": "2026-12-18 09:01",
@@ -3788,7 +3774,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-18 09:08",
@@ -3803,7 +3789,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 327
+   "more": 337
   },
   {
    "d": "2026-12-18 09:10",
@@ -3818,7 +3804,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 374
+   "more": 386
   },
   {
    "d": "2026-12-18 09:13",
@@ -3861,7 +3847,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-18 09:46",
@@ -3932,7 +3918,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1170
+   "more": 1210
   },
   {
    "d": "2026-12-18 10:00",
@@ -3975,7 +3961,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-18 10:13",
@@ -4004,7 +3990,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 381
+   "more": 394
   },
   {
    "d": "2026-12-18 10:23",
@@ -4047,7 +4033,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 78
+   "more": 80
   },
   {
    "d": "2026-12-18 11:17",
@@ -4202,7 +4188,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-18 12:58",
@@ -4259,7 +4245,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-18 13:42",
@@ -4274,7 +4260,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-18 13:49",
@@ -4345,7 +4331,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-18 15:11",
@@ -4445,7 +4431,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 118
+   "more": 122
   },
   {
    "d": "2026-12-18 17:03",
@@ -4503,7 +4489,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 80
+   "more": 83
   },
   {
    "d": "2026-12-18 18:01",
@@ -4588,7 +4574,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-18 22:00",
@@ -5233,7 +5219,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-20 06:11",
@@ -5570,7 +5556,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 25
   },
   {
    "d": "2026-12-20 19:25",
@@ -5781,6 +5767,20 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-21 00:58",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "삼성家 세모녀, 삼성전자 지분 1.7조 매각…상속세 재원 확보 - 아이뉴스24",
+   "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9DaWJnYlFoT2tmWU50d2piZU9NNDAzNlZHQmVaZDZ4MGpDbEtiZk9QaXd6QnNlR1Q0MmVuc1Q3N1hzUzNmR0FOejNUX3luYW5OVjZn?oc=5",
+   "src": "아이뉴스24",
+   "ma": true,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-21 01:07",
