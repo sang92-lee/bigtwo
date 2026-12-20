@@ -1,7 +1,7 @@
 {
- "t": "2026-12-20T20:27:24+09:00",
+ "t": "2026-12-20T22:27:35+09:00",
  "n": 400,
- "new": 12,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -125,34 +125,6 @@
   "TTMI": "TTM"
  },
  "items": [
-  {
-   "d": "2026-12-15 00:35",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Tesla Trades at About 200 Times Earnings and Just Lost Its Takeover Premium. Here's the Price at Which I'd Finally Buy.",
-   "u": "https://www.fool.com/investing/2026/12/14/tesla-trades-at-about-200-times-earnings-and-just-lost-its-takeover-premium-here-s-the-price-at-which-i-d-finally-buy/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 00:50",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "IREN Sinks 12% on Broadcom’s Neocloud Warning. A $6 Billion Funding Gap Makes It Worse",
-   "u": "https://www.tikr.com/blog/iren-sinks-12-on-broadcoms-neocloud-warning-a-6-billion-funding-gap-makes-it-worse?ref=yahoofinance&tlnk=yf-261214-mc7cx2qr&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": true
-  },
   {
    "d": "2026-12-15 00:53",
    "s": "MRVL",
@@ -422,7 +394,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 355
+   "more": 356
   },
   {
    "d": "2026-12-15 09:01",
@@ -1050,7 +1022,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 59
+   "more": 61
   },
   {
    "d": "2026-12-15 17:06",
@@ -1573,7 +1545,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1591
+   "more": 1592
   },
   {
    "d": "2026-12-16 08:28",
@@ -1588,7 +1560,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 435
+   "more": 436
   },
   {
    "d": "2026-12-16 08:29",
@@ -2468,7 +2440,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 274
+   "more": 275
   },
   {
    "d": "2026-12-17 06:00",
@@ -2838,7 +2810,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-17 10:30",
@@ -2939,7 +2911,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 38
   },
   {
    "d": "2026-12-17 13:49",
@@ -2954,7 +2926,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 107
+   "more": 108
   },
   {
    "d": "2026-12-17 13:58",
@@ -3039,7 +3011,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 124
+   "more": 125
   },
   {
    "d": "2026-12-17 14:25",
@@ -3097,7 +3069,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 253
+   "more": 254
   },
   {
    "d": "2026-12-17 14:43",
@@ -3127,7 +3099,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 157
+   "more": 160
   },
   {
    "d": "2026-12-17 14:48",
@@ -3200,7 +3172,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 804
+   "more": 809
   },
   {
    "d": "2026-12-17 15:04",
@@ -3286,7 +3258,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-17 16:02",
@@ -3301,7 +3273,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-17 16:02",
@@ -3316,7 +3288,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-17 16:49",
@@ -3331,7 +3303,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 130
+   "more": 133
   },
   {
    "d": "2026-12-17 17:10",
@@ -3346,7 +3318,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 153
+   "more": 159
   },
   {
    "d": "2026-12-17 17:20",
@@ -3376,7 +3348,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 169
+   "more": 175
   },
   {
    "d": "2026-12-17 17:25",
@@ -3391,7 +3363,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-17 17:25",
@@ -3406,7 +3378,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 87
+   "more": 90
   },
   {
    "d": "2026-12-17 17:36",
@@ -3464,7 +3436,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-17 22:53",
@@ -3942,7 +3914,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-18 08:43",
@@ -3971,7 +3943,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 50
   },
   {
    "d": "2026-12-18 09:01",
@@ -4001,7 +3973,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 288
+   "more": 298
   },
   {
    "d": "2026-12-18 09:10",
@@ -4016,7 +3988,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 326
+   "more": 338
   },
   {
    "d": "2026-12-18 09:13",
@@ -4059,7 +4031,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-18 09:46",
@@ -4130,7 +4102,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1011
+   "more": 1051
   },
   {
    "d": "2026-12-18 10:00",
@@ -4173,7 +4145,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-18 10:13",
@@ -4202,7 +4174,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 329
+   "more": 342
   },
   {
    "d": "2026-12-18 10:23",
@@ -4245,7 +4217,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 70
+   "more": 72
   },
   {
    "d": "2026-12-18 11:17",
@@ -4400,7 +4372,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-18 12:58",
@@ -4457,7 +4429,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-18 13:42",
@@ -4472,7 +4444,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-18 13:49",
@@ -4543,7 +4515,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-18 15:11",
@@ -4643,7 +4615,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 102
+   "more": 106
   },
   {
    "d": "2026-12-18 17:03",
@@ -4701,7 +4673,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 68
+   "more": 71
   },
   {
    "d": "2026-12-18 18:01",
@@ -4786,7 +4758,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-18 22:00",
@@ -5431,7 +5403,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-20 06:11",
@@ -5754,7 +5726,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 5
   },
   {
    "d": "2026-12-20 17:16",
@@ -5796,6 +5768,34 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-20 19:50",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "SpaceX-Tesla Merger Has a “Strong Likelihood” of Returning in 2027, per Gary Black. SpaceX Holders Would Foot the Bill",
+   "u": "https://www.tikr.com/blog/spacex-tesla-merger-has-a-strong-likelihood-of-returning-in-2027-per-gary-black-spacex-holders-would-foot-the-bill?ref=yahoofinance&tlnk=yf-261220-vjh5fwhr&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-20 19:55",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Warning for Nvidia: “40 Out of 41 Data Center Projects Got Canceled,” Says Trump’s Former AI Czar David Sacks",
+   "u": "https://www.tikr.com/blog/warning-for-nvidia-40-out-of-41-data-center-projects-got-canceled-says-trumps-former-ai-czar-david-sacks?ref=yahoofinance&tlnk=yf-261220-5f4rp8hr&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   },
   {
