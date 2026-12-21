@@ -1,7 +1,7 @@
 {
- "t": "2026-12-22T04:27:39+09:00",
+ "t": "2026-12-22T05:22:57+09:00",
  "n": 400,
- "new": 4,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -126,20 +126,6 @@
   "MDB": "MongoDB"
  },
  "items": [
-  {
-   "d": "2026-12-16 06:47",
-   "s": "011070.KS",
-   "nm": "LG이노텍",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "애플, 맥미니 미국 생산 본격화…LG이노텍·비에이치 수주 다변화 변수 될까 - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9rYmdHdGxZcVl3bjViRmdrMTlYTW0zdHpyVjlVdW1JQ2tqZFdDNmVleDBPY3RKUU9KaERXeEEtM3ppUUI2N2htU1FZSTRSMTlDalNRem94V1Jib3N3aklCS0pJVkxVQk5HTG8ySnRyNHZyNGvSAXdBVV95cUxOS3E5MkV5NUJrUnhGazJGYjEzZkNrZGJNbmtEOWoxUXFIN0paTjY5OFFxeEZ5U1dJOEhzYmxWc01sRWZKQWxlOFNRSldPVWFXS3ctQkEyU0lleEhtd0ttMUtqUmN4TFFzWXhyamU0YllPRHo3Tm5hMA?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-16 07:00",
    "s": "034730.KS",
@@ -1161,7 +1147,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 290
+   "more": 291
   },
   {
    "d": "2026-12-17 06:00",
@@ -1632,7 +1618,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 59
   },
   {
    "d": "2026-12-17 13:49",
@@ -2636,7 +2622,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-18 08:43",
@@ -2710,7 +2696,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 469
+   "more": 474
   },
   {
    "d": "2026-12-18 09:13",
@@ -2725,7 +2711,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-18 09:18",
@@ -2783,7 +2769,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-18 09:55",
@@ -2798,7 +2784,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-18 09:57",
@@ -2827,7 +2813,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1308
+   "more": 1311
   },
   {
    "d": "2026-12-18 10:00",
@@ -3055,7 +3041,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 21
   },
   {
    "d": "2026-12-18 12:58",
@@ -3156,7 +3142,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-18 13:49",
@@ -3227,7 +3213,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-18 14:31",
@@ -3341,7 +3327,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 147
+   "more": 148
   },
   {
    "d": "2026-12-18 17:03",
@@ -3399,7 +3385,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 102
+   "more": 103
   },
   {
    "d": "2026-12-18 18:01",
@@ -3653,7 +3639,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-19 02:15",
@@ -3906,7 +3892,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 62
   },
   {
    "d": "2026-12-19 07:34",
@@ -4215,7 +4201,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-20 06:11",
@@ -4441,7 +4427,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-20 15:54",
@@ -4456,7 +4442,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-20 15:59",
@@ -4597,7 +4583,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 223
+   "more": 246
   },
   {
    "d": "2026-12-20 19:25",
@@ -4794,7 +4780,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-21 00:54",
@@ -4809,7 +4795,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-21 00:54",
@@ -4824,7 +4810,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-21 00:58",
@@ -4937,7 +4923,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 21
   },
   {
    "d": "2026-12-21 07:20",
@@ -5078,7 +5064,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-21 07:56",
@@ -5093,7 +5079,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-21 08:00",
@@ -5178,7 +5164,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 23
   },
   {
    "d": "2026-12-21 08:18",
@@ -5193,7 +5179,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 23
   },
   {
    "d": "2026-12-21 08:29",
@@ -5222,7 +5208,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 55
+   "more": 61
   },
   {
    "d": "2026-12-21 08:53",
@@ -5293,7 +5279,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 48
+   "more": 53
   },
   {
    "d": "2026-12-21 09:55",
@@ -5392,7 +5378,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-21 14:06",
@@ -5407,7 +5393,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 45
   },
   {
    "d": "2026-12-21 14:17",
@@ -5811,6 +5797,20 @@
    "b": "자본",
    "t": "Underweight Position in Microsoft (MSFT) Detracted as Shares Re-Rate on Strong Cloud Outlook",
    "u": "https://finance.yahoo.com/markets/stocks/articles/underweight-position-microsoft-msft-detracted-174644672.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 04:20",
+   "s": "BKNG",
+   "nm": "부킹 BKNG",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "",
+   "t": "Is Booking Holdings Stock's Drop A Chance To Buy?",
+   "u": "https://www.trefis.com/stock/bkng/articles/637091/is-booking-holdings-stock-s-drop-a-chance-to-buy/2026-12-21?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
