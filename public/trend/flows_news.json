@@ -1,7 +1,7 @@
 {
- "t": "2026-12-22T02:27:37+09:00",
+ "t": "2026-12-22T04:27:39+09:00",
  "n": 400,
- "new": 2,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -126,62 +126,6 @@
   "MDB": "MongoDB"
  },
  "items": [
-  {
-   "d": "2026-12-16 06:15",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Is Tesla Stock a Smart Buy After Its Failed SpaceX Merger?",
-   "u": "https://www.fool.com/investing/2026/12/15/is-tesla-stock-a-smart-buy-after-its-failed-spacex-merger/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 06:30",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "AP시스템·제이앤PE, 삼성전자 협력사 우익반도체 1300억에 인수 [시그널] - 서울경제",
-   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1sTHlZVHFzaWF4TFplMjBLM25XblRmQ2Z6UE10WVJ5WWNhRUV0OWJsMWhLUFl1d3BvcGh1NDdMdU5Tam1qR2hyU0k5dXNhSDhmNlHSAVNBVV95cUxOT0VRMXhOdFVFV2Zwb1M5blFMQkQzaUNBQU5SNWlvdk5hNV9fR0ZYUW4yY3pSQk10RUNXcUx0V0dLMFhHU3ZUSzJPbExTR1N3d3B4SQ?oc=5",
-   "src": "서울경제",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-16 06:34",
-   "s": "RKLB",
-   "nm": "로켓랩 RKLB",
-   "f": "space",
-   "fk": "우주",
-   "b": "발사",
-   "t": "RKLB, IRDM Stocks Edge Higher After FCC Clears Rocket Lab's $8B Iridium Takeover",
-   "u": "https://stocktwits.com/news-articles/markets/equity/rklb-stock-edges-higher-after-fcc-clears-8-b-iridium-takeover/cN5yhqMRabU?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-16 06:47",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "애플, 맥미니 미국 생산 본격화…LG이노텍·비에이치 수주 다변화 변수 될까 - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9rYmdHdGxZcVl3bjViRmdrMTlYTW0zdHpyVjlVdW1JQ2tqZFdDNmVleDBPY3RKUU9KaERXeEEtM3ppUUI2N2htU1FZSTRSMTlDalNRem94V1Jib3N3aklCS0pJVkxVQk5HTG8ySnRyNHZyNGvSAXdBVV95cUxOS3E5MkV5NUJrUnhGazJGYjEzZkNrZGJNbmtEOWoxUXFIN0paTjY5OFFxeEZ5U1dJOEhzYmxWc01sRWZKQWxlOFNRSldPVWFXS3ctQkEyU0lleEhtd0ttMUtqUmN4TFFzWXhyamU0YllPRHo3Tm5hMA?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-16 06:47",
    "s": "011070.KS",
@@ -1217,7 +1161,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 289
+   "more": 290
   },
   {
    "d": "2026-12-17 06:00",
@@ -1688,7 +1632,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 58
   },
   {
    "d": "2026-12-17 13:49",
@@ -2692,7 +2636,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-18 08:43",
@@ -2766,7 +2710,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 464
+   "more": 469
   },
   {
    "d": "2026-12-18 09:13",
@@ -2781,7 +2725,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-18 09:18",
@@ -2839,7 +2783,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-18 09:55",
@@ -2854,7 +2798,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-18 09:57",
@@ -2883,7 +2827,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1305
+   "more": 1308
   },
   {
    "d": "2026-12-18 10:00",
@@ -3111,7 +3055,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-18 12:58",
@@ -3212,7 +3156,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-18 13:49",
@@ -3283,7 +3227,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-18 14:31",
@@ -3397,7 +3341,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 146
+   "more": 147
   },
   {
    "d": "2026-12-18 17:03",
@@ -3455,7 +3399,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 101
+   "more": 102
   },
   {
    "d": "2026-12-18 18:01",
@@ -3709,7 +3653,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-19 02:15",
@@ -3962,7 +3906,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 51
   },
   {
    "d": "2026-12-19 07:34",
@@ -4271,7 +4215,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-20 06:11",
@@ -4497,7 +4441,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-20 15:54",
@@ -4512,7 +4456,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-20 15:59",
@@ -4653,7 +4597,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 200
+   "more": 223
   },
   {
    "d": "2026-12-20 19:25",
@@ -4850,7 +4794,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-21 00:54",
@@ -4865,7 +4809,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-21 00:54",
@@ -4880,7 +4824,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-21 00:58",
@@ -4993,7 +4937,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-21 07:20",
@@ -5134,7 +5078,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-21 07:56",
@@ -5149,7 +5093,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-21 08:00",
@@ -5234,7 +5178,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 20
   },
   {
    "d": "2026-12-21 08:18",
@@ -5249,7 +5193,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 20
   },
   {
    "d": "2026-12-21 08:29",
@@ -5278,7 +5222,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 55
   },
   {
    "d": "2026-12-21 08:53",
@@ -5349,7 +5293,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 43
+   "more": 48
   },
   {
    "d": "2026-12-21 09:55",
@@ -5447,7 +5391,8 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-21 14:06",
@@ -5462,7 +5407,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 40
   },
   {
    "d": "2026-12-21 14:17",
@@ -5771,7 +5716,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-21 23:46",
@@ -5802,6 +5747,20 @@
    "big": false
   },
   {
+   "d": "2026-12-22 00:52",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "'퀸잇' 라포랩스, SK스토아 인수 전 '직매입' 카드 - 어패럴뉴스",
+   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9JREM0UC1LejFETnd0c1ZXSkZRVFJhVnlTd09veEJIWFowLW5EclI0WGdMblZCQUU0RGtuVWRnRnFWcUtRQ1pGdEVlQTYxeVV5VVZmR2NJODZWaXlSakt6b2VaSDlvS1ZOWE9IeGJ2Ylc0d2ZoNVA4MA?oc=5",
+   "src": "어패럴뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-22 01:07",
    "s": "MOD",
    "nm": "모덱서스 MOD",
@@ -5814,6 +5773,48 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-22 02:36",
+   "s": "SHOP",
+   "nm": "쇼피파이 SHOP",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "에이전트 쇼핑",
+   "t": "Global-e Online's 2027 Outlook: Profit Rises, Moat Widens, and Shopify Partnership Deepens",
+   "u": "https://www.fool.com/coverage/moneyball/2026/12/21/global-e-online-s-2027-outlook-profit-rises-moat-widens-and-shopify-partnership-deepens/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 02:38",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Microsoft Stock Investors Get Blunt Warning on AI Boom's Cost",
+   "u": "https://finance.yahoo.com/technology/ai/articles/microsoft-stock-investors-blunt-warning-173858931.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 02:46",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Underweight Position in Microsoft (MSFT) Detracted as Shares Re-Rate on Strong Cloud Outlook",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/underweight-position-microsoft-msft-detracted-174644672.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
   }
  ]
 }
