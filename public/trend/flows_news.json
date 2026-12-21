@@ -1,8 +1,8 @@
 {
- "t": "2026-12-21T20:00:01+09:00",
+ "t": "2026-12-21T20:27:30+09:00",
  "n": 400,
- "new": 6,
- "fails": 2,
+ "new": 2,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -126,20 +126,6 @@
   "MDB": "MongoDB"
  },
  "items": [
-  {
-   "d": "2026-12-16 01:00",
-   "s": "CSX",
-   "nm": "CSX",
-   "f": "trans",
-   "fk": "운송",
-   "b": "철도",
-   "t": "All You Need to Know About CSX (CSX) Rating Upgrade to Buy",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/know-csx-csx-rating-upgrade-160007304.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-16 01:00",
    "s": "CRL",
@@ -478,7 +464,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1613
+   "more": 1614
   },
   {
    "d": "2026-12-16 08:28",
@@ -1373,7 +1359,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 285
+   "more": 286
   },
   {
    "d": "2026-12-17 06:00",
@@ -1844,7 +1830,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 54
   },
   {
    "d": "2026-12-17 13:49",
@@ -2847,7 +2833,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-18 08:43",
@@ -2921,7 +2907,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 440
+   "more": 447
   },
   {
    "d": "2026-12-18 09:13",
@@ -2936,7 +2922,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-18 09:18",
@@ -2994,7 +2980,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-18 09:55",
@@ -3009,7 +2995,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-18 09:57",
@@ -3038,7 +3024,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1293
+   "more": 1296
   },
   {
    "d": "2026-12-18 10:00",
@@ -3266,7 +3252,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-18 12:58",
@@ -3367,7 +3353,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-18 13:49",
@@ -3438,7 +3424,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 30
+   "more": 32
   },
   {
    "d": "2026-12-18 14:31",
@@ -3552,7 +3538,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 142
+   "more": 143
   },
   {
    "d": "2026-12-18 17:03",
@@ -3610,7 +3596,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 97
+   "more": 98
   },
   {
    "d": "2026-12-18 18:01",
@@ -4104,6 +4090,21 @@
    "big": true
   },
   {
+   "d": "2026-12-19 07:26",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK네트웍스, 1280억원에 FSK L&S 인수… AI 물류 사업 확대 - 천지일보",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE92Tmx4V3IwOXRYc2JpOWFGN3lrdFF1YjJVTWFqek9oVWVUMXpGbHgyaTRvLTRPaW44bk5vcklTajZ6bDZULV8xanZYbWZDNEZhOXRqWGU1RVd1X0UtTHFFRTZwUDAxa3JEUEE?oc=5",
+   "src": "천지일보",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "more": 10
+  },
+  {
    "d": "2026-12-19 07:34",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -4410,7 +4411,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-20 06:11",
@@ -4539,20 +4540,6 @@
    "big": false
   },
   {
-   "d": "2026-12-20 12:02",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK네트웍스, FSK L&S 지분 100% 1280억원에 인수...11월 회사 관심도↑ - 빅데이터뉴스",
-   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1JVUotd2ZCVWxzMXhPUG8wU1kxZ2l3SUdkVVRLQVNRdjFTOEsxZ1I2NzZKUnViS1BNYnpweFk0WVBzTUFqVk5EUlo4aVFZcW9XNU5MaEtVckxXdnBOZWdEZERqNUJxNGFxVnhpRGVRWXAyNHg4Q2NNcFhJRE0?oc=5",
-   "src": "빅데이터뉴스",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-20 13:16",
    "s": "012330.KS",
    "nm": "현대모비스",
@@ -4650,7 +4637,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-20 15:54",
@@ -4665,7 +4652,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-20 15:59",
@@ -4806,7 +4793,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 112
+   "more": 132
   },
   {
    "d": "2026-12-20 19:25",
@@ -4877,6 +4864,20 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-20 21:46",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[기업家] SK그룹 ㉛ㅣ SK넥실리스 유럽 동박 특허 소송 승소…SK스퀘어·SK이노 지분 매각·SK브로드밴드 분할·자사주 소각 - CBC뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9tZ1ZEcHhnV1JYalJqWUFKREo2bVJoeDlwdVc5QUplTW04d2MzOEFTaW00WF9rVlhyZzNUV3ZNLWE3X0lHaEFFTkVrTGtwdVd1U0JCMVdqZ0xkZkQ1djhTZjNGY3BVYzVL?oc=5",
+   "src": "CBC뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-20 23:21",
@@ -4989,7 +4990,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-21 00:54",
@@ -5004,7 +5005,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-21 00:54",
@@ -5019,7 +5020,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-21 00:58",
@@ -5132,7 +5133,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-21 07:20",
@@ -5273,7 +5274,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-21 07:56",
@@ -5288,7 +5289,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-21 08:00",
@@ -5373,7 +5374,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-21 08:18",
@@ -5388,7 +5389,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-21 08:29",
@@ -5417,7 +5418,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 31
   },
   {
    "d": "2026-12-21 08:53",
@@ -5488,7 +5489,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 28
   },
   {
    "d": "2026-12-21 09:55",
@@ -5602,7 +5603,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 20
   },
   {
    "d": "2026-12-21 14:17",
