@@ -1,8 +1,8 @@
 {
- "t": "2026-12-21T18:27:31+09:00",
+ "t": "2026-12-21T20:00:01+09:00",
  "n": 400,
- "new": 9,
- "fails": 0,
+ "new": 6,
+ "fails": 2,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -126,62 +126,6 @@
   "MDB": "MongoDB"
  },
  "items": [
-  {
-   "d": "2026-12-15 22:15",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "Unveiling Micron (MU) Q1 Outlook: Wall Street Estimates for Key Metrics",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/unveiling-micron-mu-q1-outlook-131530785.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 23:09",
-   "s": "VRT",
-   "nm": "버티브 VRT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "How Sales Outlook Hike Will Impact Vertiv Stock Investors",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/sales-outlook-hike-impact-vertiv-140941491.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 23:37",
-   "s": "CBRS",
-   "nm": "세레브라스 CBRS",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "추론 분업",
-   "t": "AI Supercomputer Market Outlook Report 2026-2030 | Capitalize on 20.8% CAGR Against NVIDIA, AMD, Google, AWS and Cerebras",
-   "u": "https://finance.yahoo.com/technology/ai/articles/ai-supercomputer-market-outlook-report-143700602.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 00:56",
-   "s": "UNP",
-   "nm": "유니언퍼시픽 UNP",
-   "f": "trans",
-   "fk": "운송",
-   "b": "",
-   "t": "UNP Earns Multiple Customer Awards for Service Excellence",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/unp-earns-multiple-customer-awards-155600035.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-16 01:00",
    "s": "CSX",
@@ -534,7 +478,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1612
+   "more": 1613
   },
   {
    "d": "2026-12-16 08:28",
@@ -1429,7 +1373,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 284
+   "more": 285
   },
   {
    "d": "2026-12-17 06:00",
@@ -1900,7 +1844,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 52
+   "more": 53
   },
   {
    "d": "2026-12-17 13:49",
@@ -2903,7 +2847,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-18 08:43",
@@ -2977,7 +2921,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 433
+   "more": 440
   },
   {
    "d": "2026-12-18 09:13",
@@ -2992,7 +2936,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-18 09:18",
@@ -3050,7 +2994,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-18 09:55",
@@ -3065,7 +3009,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-18 09:57",
@@ -3094,7 +3038,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1290
+   "more": 1293
   },
   {
    "d": "2026-12-18 10:00",
@@ -3322,7 +3266,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-18 12:58",
@@ -3423,7 +3367,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-18 13:49",
@@ -3494,7 +3438,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 28
+   "more": 30
   },
   {
    "d": "2026-12-18 14:31",
@@ -3608,7 +3552,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 141
+   "more": 142
   },
   {
    "d": "2026-12-18 17:03",
@@ -4244,6 +4188,20 @@
    "big": false
   },
   {
+   "d": "2026-12-19 12:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK네트웍스, FSK L&S 지분 100% 인수…반도체·이차전지 물류 역량 강화 - IT비즈뉴스",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01NHdEMjcxTDNkOXIwSFdGem5xT0pKX21DTVFTanhwOTQ3V3NQbGszZHEtdHFYWG1DMTc0X2d4XzJQU083ZlRPRGVCbUx6ZlRKeVJpSW5JMmo5aUYzZHg5bW1WUzloUi1rOWJaRA?oc=5",
+   "src": "IT비즈뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-19 12:31",
    "s": "035760.KQ",
    "nm": "CJ ENM",
@@ -4452,7 +4410,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-20 06:11",
@@ -4581,6 +4539,20 @@
    "big": false
   },
   {
+   "d": "2026-12-20 12:02",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK네트웍스, FSK L&S 지분 100% 1280억원에 인수...11월 회사 관심도↑ - 빅데이터뉴스",
+   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1JVUotd2ZCVWxzMXhPUG8wU1kxZ2l3SUdkVVRLQVNRdjFTOEsxZ1I2NzZKUnViS1BNYnpweFk0WVBzTUFqVk5EUlo4aVFZcW9XNU5MaEtVckxXdnBOZWdEZERqNUJxNGFxVnhpRGVRWXAyNHg4Q2NNcFhJRE0?oc=5",
+   "src": "빅데이터뉴스",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-20 13:16",
    "s": "012330.KS",
    "nm": "현대모비스",
@@ -4678,7 +4650,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-20 15:54",
@@ -4693,7 +4665,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-20 15:59",
@@ -4834,7 +4806,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 92
+   "more": 112
   },
   {
    "d": "2026-12-20 19:25",
@@ -4905,20 +4877,6 @@
    "ma": true,
    "warn": false,
    "big": true
-  },
-  {
-   "d": "2026-12-20 21:46",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "[기업家] SK그룹 ㉛ㅣ SK넥실리스 유럽 동박 특허 소송 승소…SK스퀘어·SK이노 지분 매각·SK브로드밴드 분할·자사주 소각 - CBC뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9tZ1ZEcHhnV1JYalJqWUFKREo2bVJoeDlwdVc5QUplTW04d2MzOEFTaW00WF9rVlhyZzNUV3ZNLWE3X0lHaEFFTkVrTGtwdVd1U0JCMVdqZ0xkZkQ1djhTZjNGY3BVYzVL?oc=5",
-   "src": "CBC뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
   },
   {
    "d": "2026-12-20 23:21",
@@ -5031,7 +4989,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-21 00:54",
@@ -5046,7 +5004,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-21 00:54",
@@ -5061,7 +5019,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-21 00:58",
@@ -5174,7 +5132,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-21 07:20",
@@ -5315,7 +5273,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-21 07:56",
@@ -5330,7 +5288,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-21 08:00",
@@ -5415,7 +5373,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-21 08:18",
@@ -5430,7 +5388,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-21 08:29",
@@ -5459,7 +5417,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 26
   },
   {
    "d": "2026-12-21 08:53",
@@ -5530,7 +5488,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 23
   },
   {
    "d": "2026-12-21 09:55",
@@ -5573,6 +5531,20 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-21 11:46",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "“6000억짜리 팔려다 1.6조 낸다…현대모비스, ‘출혈 분할’에 현금창출력 경고등” - 뉴스퀘스트",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBXTkx5Y0QzUHlCZWhkbGtEY0ZOTGtWNDg2OHVvZVBZUnNFUXJGYmVZUzI4Q3Q2LS01bW9nY21CMnNrd2RjekQxT0J6Sk5wV1BGNElNM0gybUhVQ2RFTEFUWEZxc0xPZ3RlV2M2YWZCcw?oc=5",
+   "src": "뉴스퀘스트",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-21 12:08",
@@ -5630,7 +5602,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 15
   },
   {
    "d": "2026-12-21 14:17",
@@ -5670,6 +5642,20 @@
    "t": "삼성물산 | 하이테크 수주 역대 최대 전망, 삼성전자 배당 확대가 더하는 성장 동력 - 네이버 프리미엄콘텐츠",
    "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWk5maHRxa1pfZFVxYnppQkMyblVsY1IyTVZNWk9mbTIyRlhPbTQ5MG5iQjlXOVhDOElFdVZpelJsSlVFSk5FRXZBUHdRb1RUcUczZ2dhNEpVZWpsQzBZdV9mYjNpcFlUby1ocnJZc1EyRXVGb2xpRGExb25uMmZJZ0Nab0tXYUtm?oc=5",
    "src": "네이버 프리미엄콘텐츠",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 15:03",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "하안주공12·독산2도 잡아…GS, 정비사업 수주 첫 11조 - 서울경제",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8zV0xINExLUVFrOVhmcFdGb21PR0I2djdWSE5rOTAyZDh4Ny05eElEYk12OEppV0I2bE9KTjBMZVNBV04yeFVyejAxenBZRVk3S0HSAVNBVV95cUxNOUNZaW9HVnhKaEtiVEZ3SFZKaGE1djg5WGV4eUg3Q2V5NW5OYTBwZ2ZEZnEwV1pZOHJrdkNzYTR6TjQtelRxbFpiaFhSaTBQaHpjaw?oc=5",
+   "src": "서울경제",
    "ma": false,
    "warn": false,
    "big": true
@@ -5726,20 +5712,6 @@
    "t": "신성이엔지, '331억원 규모' 삼성전자 P5 공조 사업 수주 - 디일렉",
    "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBwWkFhRXlCLXQ4U2NsS2FXSm5sWWZJdnZSaWt4Q3cyMzNYaHo4NG00ZHJsam1OWFBrWFp2aXd3dGlZc3hYN3BQWkZJcmg2VVo3MklHTU5jdjF1c0dsTklfeGdSd3pmQQ?oc=5",
    "src": "디일렉",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-21 16:27",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설 11조·대우건설 8조 수주…목동·분당 재건축 경쟁 - sidae.com",
-   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9XMW5LY19pSENSaGtqcVNZdnhZTnZ4Z2xXY0xHLWlKOUgwN3V0dWVlMHhMeWtNb3dQOXJWd2IxM000aERLWmpsRGxfR1hXd3RJUVR0OEtJOHhxU0dmcHc?oc=5",
-   "src": "sidae.com",
    "ma": false,
    "warn": false,
    "big": true
@@ -5813,6 +5785,34 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-21 18:53",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "A Former Top Wall Street Semiconductor Analyst Just Issued a Major Warning on Nvidia and Other AI Infrastructure Stocks. Is Now the Time to Sell?",
+   "u": "https://www.fool.com/investing/2026/12/21/a-former-top-wall-street-semiconductor-analyst-just-issued-a-major-warning-on-nvidia-and-other-ai-infrastructure-stocks-is-now-the-time-to-sell/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 19:43",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "‘Bull Markets Die From Too Much Supply,’ Jim Cramer Warned. Anthropic Joins the Nasdaq-100 Today With About 1 Billion More Shares Free to Sell by Feb. 2",
+   "u": "https://247wallst.com/investing/2026/12/21/bull-markets-die-from-too-much-supply-jim-cramer-warned-anthropic-joins-the-nasdaq-100-today-with-about-1-billion-more-shares-free-to-sell-by-feb-2/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": true
   }
  ]
 }
