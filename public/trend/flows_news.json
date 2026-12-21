@@ -1,5 +1,5 @@
 {
- "t": "2026-12-21T22:27:33+09:00",
+ "t": "2026-12-22T00:27:30+09:00",
  "n": 400,
  "new": 5,
  "fails": 0,
@@ -126,77 +126,6 @@
   "MDB": "MongoDB"
  },
  "items": [
-  {
-   "d": "2026-12-16 01:44",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Top Midday Stories: Nvidia Halts Shipments of Lower-End Chips to China; Oracle Q2 Earnings, Guidance Top Estimates",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-nvidia-halts-164444039.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 01:44",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "삼성전자, 美 냉각기업 모덱서스 19조에 인수…하만 넘어선 사상 최대 M&A - 뉴스통",
-   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRHpCVzlLNmoxdkM2NFVVWV9HbUV3bUdtRGp0VjlDNnpyR29Ya2oyTkxxdUN1MnhlcFh1UWhvRzBuVHgwbXFzbmxjTFdiaEFzN0ppMWhhd1FjelB0QjdDM1lDU1pxeXZ4RUhvSkN1ZnRkclp3blY3ODB0bm90aVFnal9ERlQyb3VLaWxGcFMwbDVCa29OdExsTXJjbGhweHoxZDNxMlptNXlDWUtlc25SdzFR?oc=5",
-   "src": "뉴스통",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-16 02:12",
-   "s": "RKLB",
-   "nm": "로켓랩 RKLB",
-   "f": "space",
-   "fk": "우주",
-   "b": "발사",
-   "t": "Rocket Lab (RKLB) Wins $2.6 Billion Commercial Satellite Contract",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-rklb-wins-2-171252651.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 9
-  },
-  {
-   "d": "2026-12-16 02:25",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Tesla gets green light to sell its assisted driving software across the EU",
-   "u": "https://finance.yahoo.com/technology/ai/articles/tesla-gets-green-light-sell-172556414.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 03:09",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Broadcom (AVGO) Could Be 43% Undervalued After Fresh Earnings And Guidance",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-could-43-undervalued-180923575.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-16 06:00",
    "s": "003550.KS",
@@ -1317,7 +1246,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 287
+   "more": 288
   },
   {
    "d": "2026-12-17 06:00",
@@ -1788,7 +1717,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 55
+   "more": 56
   },
   {
    "d": "2026-12-17 13:49",
@@ -2566,7 +2495,8 @@
    "src": "이데일리",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-18 03:59",
@@ -2791,7 +2721,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-18 08:43",
@@ -2865,7 +2795,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 453
+   "more": 459
   },
   {
    "d": "2026-12-18 09:13",
@@ -2880,7 +2810,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-18 09:18",
@@ -2938,7 +2868,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-18 09:55",
@@ -2953,7 +2883,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-18 09:57",
@@ -2982,7 +2912,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1299
+   "more": 1302
   },
   {
    "d": "2026-12-18 10:00",
@@ -3210,7 +3140,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-18 12:58",
@@ -3311,7 +3241,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-18 13:49",
@@ -3382,7 +3312,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-18 14:31",
@@ -3496,7 +3426,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 144
+   "more": 145
   },
   {
    "d": "2026-12-18 17:03",
@@ -3554,7 +3484,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 99
+   "more": 100
   },
   {
    "d": "2026-12-18 18:01",
@@ -3807,7 +3737,8 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-19 02:15",
@@ -4060,7 +3991,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 30
   },
   {
    "d": "2026-12-19 07:34",
@@ -4369,7 +4300,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-20 06:11",
@@ -4595,7 +4526,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-20 15:54",
@@ -4610,7 +4541,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-20 15:59",
@@ -4751,7 +4682,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 154
+   "more": 177
   },
   {
    "d": "2026-12-20 19:25",
@@ -4948,7 +4879,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-21 00:54",
@@ -4963,7 +4894,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-21 00:54",
@@ -4978,7 +4909,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-21 00:58",
@@ -5091,7 +5022,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-21 07:20",
@@ -5232,7 +5163,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-21 07:56",
@@ -5247,7 +5178,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-21 08:00",
@@ -5332,7 +5263,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 14
   },
   {
    "d": "2026-12-21 08:18",
@@ -5347,7 +5278,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 14
   },
   {
    "d": "2026-12-21 08:29",
@@ -5376,7 +5307,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 43
   },
   {
    "d": "2026-12-21 08:53",
@@ -5447,7 +5378,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 38
   },
   {
    "d": "2026-12-21 09:55",
@@ -5560,7 +5491,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 30
   },
   {
    "d": "2026-12-21 14:17",
@@ -5587,6 +5518,20 @@
    "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE52VVRZRVNHOUZSQXpnMWVidFp6TjB4NVFUZGsxYnFsMEtQb09Ja1Vmcm1nYWtjMnlLVHNxZ001dExDT3dScUZ5QU1XdkRPeHk3THBSLVhrNlBBZmktdkFmN3BwZjJfNGlvYjhNcWVkOC11dzg?oc=5",
    "src": "데이터투자",
    "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 14:37",
+   "s": "005380.KS",
+   "nm": "현대차",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "",
+   "t": "현대모비스, 1조6000억원 매수청구 불구 램프사업 6000억원 매각 강행…현대차그룹 지배구조 개편 신호탄 되나 - 필드뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1vZ19NY0ZCVVViRDRYb2UxMXcwTUxwUU55WlZXX25TZmpOZHFXQy1xeXpOTzA5Nm1FT2U2TlBOcE5kNE9TeGtEcWlSMWF0UXhUVTV6R2hsWS01X2dpeDJZMTJSWU1tN2hrdVHSAWxBVV95cUxPZ0xidE5ybVQ3WEN5Zk1EOGoyXy1OVnpkSVE5REF3WXo2NzJjSy1zSjdMUTFoeVE0RDFyQWkwOEFqNF9SaGxZQW90VkhfQUp2TDlXTXNJMGpBQUFvZS1IaldsRXJqbDdSMTUzZ08?oc=5",
+   "src": "필드뉴스",
+   "ma": true,
    "warn": false,
    "big": true
   },
@@ -5809,6 +5754,62 @@
    "b": "완성 로봇",
    "t": "What Must Be True To Buy Tesla Stock Now?",
    "u": "https://www.trefis.com/stock/tsla/articles/637036/what-must-be-true-to-buy-tesla-stock-now/2026-12-21?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 22:18",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "Microsoft Backs OpenAI and Anthropic as Nadella Warns AI Could Cost Everyone More for Cybersecurity",
+   "u": "https://247wallst.com/investing/2026/12/21/microsoft-backs-openai-and-anthropic-as-nadella-warns-ai-could-cost-everyone-more-for-cybersecurity/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 23:29",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "Anthropic stock valuation and technical outlook after Nasdaq-100 inclusion",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-valuation-technical-outlook-142932438.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 23:30",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Microsoft CEO Warns of a 'Permanent Tax' From AI Cyberattacks",
+   "u": "https://finance.yahoo.com/technology/ai/articles/microsoft-ceo-warns-permanent-tax-143048456.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 23:46",
+   "s": "NTSK",
+   "nm": "넷스코프",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "Netskope (NTSK) Net New ARR Exceeds Expectations, Prompting Full-Year Revenue Guidance Raise",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/netskope-ntsk-net-arr-exceeds-144631648.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
