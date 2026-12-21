@@ -1,5 +1,5 @@
 {
- "t": "2026-12-21T14:27:25+09:00",
+ "t": "2026-12-21T16:27:28+09:00",
  "n": 400,
  "new": 7,
  "fails": 0,
@@ -127,106 +127,6 @@
  },
  "items": [
   {
-   "d": "2026-12-15 16:02",
-   "s": "278470.KS",
-   "nm": "에이피알",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "에이피알, 브랜드501 인수 차입금 150,000백만원 확정… 하나은행·HSBC서 조달 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44UTFWQ29kd040UEUwdXBZR1ZnYlRXakg2MjVobF9QVUcya1FySnlqczlScDJ4dXphS3FZWWJlVVlHX3VtSFRHdUs1TXRVZDFwdFpPNlktSTlyVVZZSHVSalFBNnh0Z2NvdXNOdg?oc=5",
-   "src": "파이낸스투데이",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 33
-  },
-  {
-   "d": "2026-12-15 16:06",
-   "s": "278470.KS",
-   "nm": "에이피알",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "에이피알, 생산 자회사 합병 6개월 연기...내년 6월 통합 마무리 - 팝콘뉴스",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5BWUQ4WXB0RFV5WlFvMmpEWWxXc0hLZ3RnMkVGZ1ZxY04ybUJHSFo0bDZQUnZYcVJDTXRJMWRZTF9DSVNYalhoclp1ZmpHV0lCbkFmOVpKUWZTeEsxUllGMHBxSHRHZ3kyODhfWnZJWdIBckFVX3lxTE54ZkNEc2F0SkdvWWJYT2RYT3I4M0k4NVRGNWNnRXVMMHZwYmN2c05YUG5YbWxvV3RILXRGX2dqOERaaWY5UjkxN3JTMG1UYWFRaWxCSUREZEVQa1V3RWNtalhTWk1hZjg4SzVqVzhuV3cxdw?oc=5",
-   "src": "팝콘뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 33
-  },
-  {
-   "d": "2026-12-15 16:28",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "현대건설 GS건설 등 건설사 9곳 담합·리베이트 의혹 : 삼성물산 '클린수주' 전략 빛 보나 - 허프포스트코리아",
-   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9ubGlqdHF2bmItWjhfZk9QdzktWXk0UEdFSkVia3p3c3RKTHZmRDVNR3ZGNHRLclJXNXNJVmlNMDZfdy16WHlIZVczQVM2R2luY3dHTHIzcw?oc=5",
-   "src": "허프포스트코리아",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 16:28",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG전자, AI 냉각솔루션 사업 가치 ‘Up’…수주잔고 3조 돌파 - ER 이코노믹리뷰",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1CcTVhQ3dvSVhIc29yLTZVZlBYbDRZbkw3RWtJY210ZGwxS1lJYkN2Z1ozWkx6NXFWakk5a0s1LXB0SnpEczUzcGdST3hZYkUtNlF3ejJIWHJlMVp2NFdUckU3eUpPY05TSTd6SA?oc=5",
-   "src": "ER 이코노믹리뷰",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-15 16:50",
-   "s": "068270.KS",
-   "nm": "셀트리온",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "셀트리온, SC 전환 기술로 CDMO 확장…자체 제품 넘어 외부 수주 나선다 - 더트래커",
-   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1nX3FUZWc1UlRoSU5RYjJMSVp6cWJVaEV5UHBLd0hHMVpKdjFfeWVUa1BSNDZlUm5ONzVOWWtqWnNRUDN6aVp3Wmg5Q0FYSDZsQlJid1VOVW0?oc=5",
-   "src": "더트래커",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 16:59",
-   "s": "011070.KS",
-   "nm": "LG이노텍",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "LG이노텍, 1조492억원 규모 FC-BGA 생산시설 증설 결정 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5iLWU4QWdDd2pkdy1RZjM5eGw5UnhNeURIWjd2Q1pBbzFZalppNVhYUjQtOWZiblpLMGc0R0hOZVNZbDMtTW5wUGpHeWRuZTdWVUl1RkdMN2VkZW5RY0NKR0dTZU12Tk9QYzZOTjI4bG4tRnM?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-15 17:00",
-   "s": "005380.KS",
-   "nm": "현대차",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "",
-   "t": "현대차그룹 美 배터리 합작사 부품 공급계약 해지…북미 전동화 생산 전략 변화 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOOU5udWc1TTJndl90T1REUGlUNTJmSzFWUVRYLW5DVTVwT2VrWFN0UENHejZQV0hoM0l0eXkzd1A1RkE3ZTdac2ktay1PWVJDSVZvektkV2h0X1BIU2tKVlY1MVNsbjhlOEsyazdtZ0cta29RZ0JHZmU5d19vZnVIN05wMjk?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-15 17:00",
    "s": "012330.KS",
    "nm": "현대모비스",
@@ -239,7 +139,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 73
+   "more": 74
   },
   {
    "d": "2026-12-15 17:06",
@@ -762,7 +662,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1610
+   "more": 1611
   },
   {
    "d": "2026-12-16 08:28",
@@ -1657,7 +1557,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 282
+   "more": 283
   },
   {
    "d": "2026-12-17 06:00",
@@ -2128,7 +2028,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 51
   },
   {
    "d": "2026-12-17 13:49",
@@ -2389,7 +2289,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 831
+   "more": 832
   },
   {
    "d": "2026-12-17 15:04",
@@ -2535,7 +2435,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 185
+   "more": 188
   },
   {
    "d": "2026-12-17 17:20",
@@ -2565,7 +2465,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 207
+   "more": 208
   },
   {
    "d": "2026-12-17 17:25",
@@ -2595,7 +2495,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 107
+   "more": 108
   },
   {
    "d": "2026-12-17 17:36",
@@ -3131,7 +3031,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-18 08:43",
@@ -3205,7 +3105,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 416
+   "more": 425
   },
   {
    "d": "2026-12-18 09:13",
@@ -3220,7 +3120,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-18 09:18",
@@ -3320,7 +3220,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1280
+   "more": 1287
   },
   {
    "d": "2026-12-18 10:00",
@@ -3392,7 +3292,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 418
+   "more": 420
   },
   {
    "d": "2026-12-18 10:42",
@@ -3548,7 +3448,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-18 12:58",
@@ -3649,7 +3549,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-18 13:49",
@@ -3720,7 +3620,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-18 14:31",
@@ -3834,7 +3734,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 134
+   "more": 139
   },
   {
    "d": "2026-12-18 17:03",
@@ -3892,7 +3792,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 92
+   "more": 95
   },
   {
    "d": "2026-12-18 18:01",
@@ -4678,7 +4578,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-20 06:11",
@@ -5029,7 +4929,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 75
   },
   {
    "d": "2026-12-20 19:25",
@@ -5212,7 +5112,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-21 00:54",
@@ -5227,7 +5127,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-21 00:54",
@@ -5242,7 +5142,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-21 00:58",
@@ -5355,7 +5255,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 5
   },
   {
    "d": "2026-12-21 07:20",
@@ -5496,7 +5396,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-21 07:56",
@@ -5511,7 +5411,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-21 08:00",
@@ -5596,7 +5496,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-21 08:18",
@@ -5611,7 +5511,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-21 08:29",
@@ -5640,7 +5540,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 16
   },
   {
    "d": "2026-12-21 08:53",
@@ -5653,6 +5553,20 @@
    "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0tbkRwRTVRcjVUcjJadFdYRWR1eFdxYm5XcjNHVFBvbHpNLUhORktDWU9iV1pvUjdkbndDaE5TSllXTm50eHB1ckF0c2V2VzlJeVQ2LWRHbzJQZ2l0eHhDVjRORFBIakRDdHlfTXc3T0FjSFk?oc=5",
    "src": "데이터투자",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 09:02",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "‘통합 대한항공’ 공식 출범…6년만 합병 마무리 - 코리아쉬핑가제트",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9VWjlDYVlGaTgzWWFTYTAzOFJkOW9LWmhuWUJ2blY2REhMTHJDVDUtZWJreG14MFl0dnJfcVdQekZhMkx6QnhtWGxpci10b0xLbmw1X29jTjlVcUptQk05bGRMcWd1VlE?oc=5",
+   "src": "코리아쉬핑가제트",
+   "ma": true,
    "warn": false,
    "big": false
   },
@@ -5697,7 +5611,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 13
   },
   {
    "d": "2026-12-21 09:55",
@@ -5781,7 +5695,8 @@
    "src": "아시아투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-21 14:06",
@@ -5796,7 +5711,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 5
   },
   {
    "d": "2026-12-21 14:17",
@@ -5808,6 +5723,90 @@
    "t": "현대건설-GS건설 도심정비사업 독보적 실력 '연간 수주 15조원-11조원 돌파' - 베이비타임즈",
    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9Yd3ptZFM5dFRfbVk2RF8tVm1qRzczeXV3dGNmSTg3RndSdVdzU0xiX1llMi0wSFdGaGdncUdKYlY2azhXS0t0M1pfRjRiZ0NrZENJN3liTGJWc3BKd0xid2RTblZxZHJha01NeA?oc=5",
    "src": "베이비타임즈",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 14:27",
+   "s": "012450.KS",
+   "nm": "한화에어로스페이스",
+   "f": "space",
+   "fk": "우주",
+   "b": "",
+   "t": "한화에어로스페이스, 노르웨이와 727억 규모 시뮬레이터 공급 계약 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE52VVRZRVNHOUZSQXpnMWVidFp6TjB4NVFUZGsxYnFsMEtQb09Ja1Vmcm1nYWtjMnlLVHNxZ001dExDT3dScUZ5QU1XdkRPeHk3THBSLVhrNlBBZmktdkFmN3BwZjJfNGlvYjhNcWVkOC11dzg?oc=5",
+   "src": "데이터투자",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 14:55",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "삼성물산 | 하이테크 수주 역대 최대 전망, 삼성전자 배당 확대가 더하는 성장 동력 - 네이버 프리미엄콘텐츠",
+   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWk5maHRxa1pfZFVxYnppQkMyblVsY1IyTVZNWk9mbTIyRlhPbTQ5MG5iQjlXOVhDOElFdVZpelJsSlVFSk5FRXZBUHdRb1RUcUczZ2dhNEpVZWpsQzBZdV9mYjNpcFlUby1ocnJZc1EyRXVGb2xpRGExb25uMmZJZ0Nab0tXYUtm?oc=5",
+   "src": "네이버 프리미엄콘텐츠",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 15:47",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
+   "u": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 15:47",
+   "s": "AMZN",
+   "nm": "아마존 AMZN",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
+   "u": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 15:47",
+   "s": "GOOGL",
+   "nm": "알파벳 GOOGL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
+   "u": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 16:02",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "신성이엔지, '331억원 규모' 삼성전자 P5 공조 사업 수주 - 디일렉",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBwWkFhRXlCLXQ4U2NsS2FXSm5sWWZJdnZSaWt4Q3cyMzNYaHo4NG00ZHJsam1OWFBrWFp2aXd3dGlZc3hYN3BQWkZJcmg2VVo3MklHTU5jdjF1c0dsTklfeGdSd3pmQQ?oc=5",
+   "src": "디일렉",
    "ma": false,
    "warn": false,
    "big": true
