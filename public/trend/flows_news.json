@@ -1,7 +1,7 @@
 {
- "t": "2026-12-22T00:27:30+09:00",
+ "t": "2026-12-22T02:27:37+09:00",
  "n": 400,
- "new": 5,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -126,35 +126,6 @@
   "MDB": "MongoDB"
  },
  "items": [
-  {
-   "d": "2026-12-16 06:00",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "AZ, LG화학 파트너 ‘美 리듬’ 15조원에 인수…희귀 비만약 ‘이므시브리’ 확보 - 더바이오",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1XV2ZfRFNEMEVRYnJmVlI0MGdEMTdrUWtBTU1pQ1RNZC1hVUJqdTQyVWVvYmx4RTJqc2xhU3BRcktQQXZpYWhtbE43dmtlc0VqLUphMzI3M1pkdmxHdE1zNjdpNEhYRkV1MmduVNIBcEFVX3lxTE5VZVlWVkpGMHBLQXpMRGhWUHRYRWlxUzFMV1lzU1FaWGlfLUVxVDVvVTFnVnA4bDFiaVprTy1XUWpBaW5Eal9RRUFaTi1jUW5IT2FhTXN3Y1Q3YkdKbl9tWDVrcC1GeVdZWW9BOTVjUUI?oc=5",
-   "src": "더바이오",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-16 06:10",
-   "s": "RKLB",
-   "nm": "로켓랩 RKLB",
-   "f": "space",
-   "fk": "우주",
-   "b": "발사",
-   "t": "FCC Approves Rocket Lab’s Acquisition of Iridium Communications",
-   "u": "https://finance.yahoo.com/technology/articles/fcc-approves-rocket-lab-acquisition-211000388.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 13
-  },
   {
    "d": "2026-12-16 06:15",
    "s": "TSLA",
@@ -1246,7 +1217,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 288
+   "more": 289
   },
   {
    "d": "2026-12-17 06:00",
@@ -1717,7 +1688,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 56
+   "more": 57
   },
   {
    "d": "2026-12-17 13:49",
@@ -2496,7 +2467,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-18 03:59",
@@ -2721,7 +2692,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-18 08:43",
@@ -2795,7 +2766,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 459
+   "more": 464
   },
   {
    "d": "2026-12-18 09:13",
@@ -2810,7 +2781,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-18 09:18",
@@ -2868,7 +2839,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-18 09:55",
@@ -2883,7 +2854,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-18 09:57",
@@ -2912,7 +2883,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1302
+   "more": 1305
   },
   {
    "d": "2026-12-18 10:00",
@@ -3140,7 +3111,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-18 12:58",
@@ -3241,7 +3212,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-18 13:49",
@@ -3312,7 +3283,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-18 14:31",
@@ -3426,7 +3397,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 145
+   "more": 146
   },
   {
    "d": "2026-12-18 17:03",
@@ -3484,7 +3455,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 100
+   "more": 101
   },
   {
    "d": "2026-12-18 18:01",
@@ -3738,7 +3709,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-19 02:15",
@@ -3991,7 +3962,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 40
   },
   {
    "d": "2026-12-19 07:34",
@@ -4300,7 +4271,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-20 06:11",
@@ -4526,7 +4497,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-20 15:54",
@@ -4541,7 +4512,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-20 15:59",
@@ -4682,7 +4653,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 177
+   "more": 200
   },
   {
    "d": "2026-12-20 19:25",
@@ -4879,7 +4850,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-21 00:54",
@@ -4894,7 +4865,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-21 00:54",
@@ -4909,7 +4880,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-21 00:58",
@@ -5022,7 +4993,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-21 07:20",
@@ -5163,7 +5134,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-21 07:56",
@@ -5178,7 +5149,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-21 08:00",
@@ -5263,7 +5234,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 17
   },
   {
    "d": "2026-12-21 08:18",
@@ -5278,7 +5249,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 17
   },
   {
    "d": "2026-12-21 08:29",
@@ -5307,7 +5278,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 43
+   "more": 49
   },
   {
    "d": "2026-12-21 08:53",
@@ -5378,7 +5349,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 43
   },
   {
    "d": "2026-12-21 09:55",
@@ -5491,7 +5462,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 35
   },
   {
    "d": "2026-12-21 14:17",
@@ -5799,7 +5770,8 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-21 23:46",
@@ -5814,6 +5786,34 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-21 23:52",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "“Less of a Propensity to Buy the Dip” in AI Stocks. Micron’s Own Buyback Has Stepped In",
+   "u": "https://www.tikr.com/blog/less-of-a-propensity-to-buy-the-dip-in-ai-stocks-microns-own-buyback-has-stepped-in?ref=yahoofinance&tlnk=yf-261221-59qrjq9x&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 01:07",
+   "s": "MOD",
+   "nm": "모덱서스 MOD",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "냉각",
+   "t": "Modexus Is Up 89% in 2026 on Samsung’s $14.5 Billion Buyout. Sell Now, or Wait for $267.35?",
+   "u": "https://www.tikr.com/blog/modexus-is-up-90-in-2026-on-samsungs-14-5-billion-buyout-sell-now-or-wait-for-267-35?ref=yahoofinance&tlnk=yf-261221-pjv6qv2c&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
   }
  ]
 }
