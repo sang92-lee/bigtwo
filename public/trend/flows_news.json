@@ -1,7 +1,7 @@
 {
- "t": "2026-12-21T16:27:28+09:00",
+ "t": "2026-12-21T18:27:31+09:00",
  "n": 400,
- "new": 7,
+ "new": 9,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -126,134 +126,6 @@
   "MDB": "MongoDB"
  },
  "items": [
-  {
-   "d": "2026-12-15 17:00",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스, 1.6조 자기주식 매입에도 램프 분할 강행…“주주환원·미래 모빌리티 두 마리 토끼” - 뉴스로드",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBqaG4za1JmR2ZfQjJxVU1ReG1aWmE3LTk0cjA1UXVjRS1uWnRtdFNaTTAyUFcxaE5SdmtjcXhTWm1TRmhKcEN6MGFrZVptb29WbFJWZDFIYmYzNzktYXZZYVloMmt0TnBDTUxJ0gFvQVVfeXFMTUlTNENEVm05YVZMRlVTQlAwSEtJd1ZPel9LZnNkWHFBZHViX2JTWldQZjNQZEFDQTgtNmpVVzNUeEpqb0lISHV0eTBJVm80REhmNVN6bk5lSDk5cTVLVWhHWmRlc0V0Rl90QUJqUjlV?oc=5",
-   "src": "뉴스로드",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 74
-  },
-  {
-   "d": "2026-12-15 17:06",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산에너빌리티, 최대주주 두산 주식담보계약 확대…SK실트론 인수 관련 1조5000억원 규모 - CBC뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5obHVTUmRfQU03bm9XMWVGUmxLdlB6R0FYRTlrSE12NXdOaFkyZmI5Nk1JMFd2cndiUThhT0E2aFNFTmx6eGVTbkhYZjIzaVFELWJfRmhobV9meFJWdjBqTkpvU082QVVD?oc=5",
-   "src": "CBC뉴스",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-15 17:16",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SK실트론 인수용 1조원 실탄 장전한 ㈜두산…연말 자본 재편 ’디테일’ By FinancialPost - Investing.com 한국어",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5sc19BWkY0ckdfVkhNaGNpN25JRHNTQjl2XzVvNG10bEk3NTRHTzB2MmFhUlkxQkUtN3hPM01DeWl5NWRfdVpMRVBVcXFwVnYwVDdTZG41aGU4SlJ6S1ZRXzNjV3g4OTNOdzFZOFJ4VnM?oc=5",
-   "src": "Investing.com 한국어",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-15 17:31",
-   "s": "011070.KS",
-   "nm": "LG이노텍",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "LG이노텍, 반도체 기판에 3조원 투자…국내 신공장 짓고 베트남 증설 - 팍스경제TV",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9jWkJqRUFkTS03QjRULUFEbi0tUUpmaDdDc2Z2OUJFNnJzaDdCYzBVemI0eTk0bEtMaE51ck5qYS1henN3X2ZjSng3dkhabVB1a3JKb3JmUVJsb2lLZnNDVzlwc0Z2Unl5?oc=5",
-   "src": "팍스경제TV",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 3
-  },
-  {
-   "d": "2026-12-15 18:25",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "삼성SDI 美서 3조원대 ESS 배터리 수주 10GWh 물량 확보 - 한국신용신문",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9DQTNtZjk4cGZQUkVmcFlnbW1FWUFHTXVjUXpLNWVJbHBzUm01STY0dUJaU2dsOF9iS3ozcXVuMzJTeWkzS2h1Tm9ySlB5LUZFWlVEZWpnc3FtVnk2Z2U1TnBRdk5wbDJ6U1ZB?oc=5",
-   "src": "한국신용신문",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-15 18:36",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "K조선 수주액 HD현대·삼성重·한화오션 순… 고부가 선종이 성적 갈랐다 - www.dt.co.kr",
-   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9NejVib1RQLUZkcWhHT3dZZHppczVBbEdvdHZuR0N6ZTc4TlNhY0VrRUtpTGJDYlo3TXpQcXR1TXkzZHdpbTI5UC11MHNOZw?oc=5",
-   "src": "www.dt.co.kr",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 18:55",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Urban Transit Riders Are “Not Likely CyberCab Customers,” Warns Jim Chanos. Tesla’s Valuation Needs Them Anyway",
-   "u": "https://www.tikr.com/blog/urban-transit-riders-are-not-likely-cybercab-customers-warns-jim-chanos-teslas-valuation-needs-them-anyway?ref=yahoofinance&tlnk=yf-261215-vr9vc44g&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 20:58",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "HBM4E Could Bring “53% More Revenue per Stack,” per Shay Boloor. Micron’s Guidance Should Show the Same Lift",
-   "u": "https://www.tikr.com/blog/hbm4e-53-percent-more-revenue-per-stack-micron?ref=yahoofinance&tlnk=yf-261215-j77m5g48&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-15 21:45",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "Micron Stock’s New Resilience Defies Memory Warning",
-   "u": "https://finance.yahoo.com/m/8f862a59-e1ad-360c-8edb-6e552982d534/micron-stock%E2%80%99s-new-resilience.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-15 22:15",
    "s": "MU",
@@ -662,7 +534,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1611
+   "more": 1612
   },
   {
    "d": "2026-12-16 08:28",
@@ -1557,7 +1429,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 283
+   "more": 284
   },
   {
    "d": "2026-12-17 06:00",
@@ -2028,7 +1900,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 52
   },
   {
    "d": "2026-12-17 13:49",
@@ -2435,7 +2307,7 @@
    "ma": true,
    "warn": true,
    "big": true,
-   "more": 188
+   "more": 189
   },
   {
    "d": "2026-12-17 17:20",
@@ -3031,7 +2903,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-18 08:43",
@@ -3105,7 +2977,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 425
+   "more": 433
   },
   {
    "d": "2026-12-18 09:13",
@@ -3120,7 +2992,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-18 09:18",
@@ -3177,7 +3049,8 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-18 09:55",
@@ -3191,7 +3064,8 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-18 09:57",
@@ -3220,7 +3094,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1287
+   "more": 1290
   },
   {
    "d": "2026-12-18 10:00",
@@ -3292,7 +3166,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 420
+   "more": 421
   },
   {
    "d": "2026-12-18 10:42",
@@ -3448,7 +3322,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-18 12:58",
@@ -3549,7 +3423,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-18 13:49",
@@ -3620,7 +3494,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 26
+   "more": 28
   },
   {
    "d": "2026-12-18 14:31",
@@ -3734,7 +3608,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 139
+   "more": 141
   },
   {
    "d": "2026-12-18 17:03",
@@ -3792,7 +3666,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 95
+   "more": 97
   },
   {
    "d": "2026-12-18 18:01",
@@ -4578,7 +4452,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-20 06:11",
@@ -4746,7 +4620,8 @@
    "src": "비즈월드",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-20 14:50",
@@ -4789,6 +4664,36 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-20 15:54",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "\"두산에너빌리티, 대미전략투자에 가스·증기 터빈 수주 …-증권플러스 - 증권플러스",
+   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9NV3EtckQ2eEpEQ1BkUE5KQk5uNW1ubWxrZlJuajJTRXl3eGQ3WGlxZFh2U3F4THRrNkZ4ZmJ3T2lPeWJtR243S3RkSzdLMXRHNHYtSFh6cw?oc=5",
+   "src": "증권플러스",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-20 15:54",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "\"두산에너빌리티, 대미전략투자에 가스·증기 터빈 수주 …-증권플러스 - 증권플러스",
+   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9NV3EtckQ2eEpEQ1BkUE5KQk5uNW1ubWxrZlJuajJTRXl3eGQ3WGlxZFh2U3F4THRrNkZ4ZmJ3T2lPeWJtR243S3RkSzdLMXRHNHYtSFh6cw?oc=5",
+   "src": "증권플러스",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-20 15:59",
@@ -4929,7 +4834,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 75
+   "more": 92
   },
   {
    "d": "2026-12-20 19:25",
@@ -5000,6 +4905,20 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-20 21:46",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[기업家] SK그룹 ㉛ㅣ SK넥실리스 유럽 동박 특허 소송 승소…SK스퀘어·SK이노 지분 매각·SK브로드밴드 분할·자사주 소각 - CBC뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9tZ1ZEcHhnV1JYalJqWUFKREo2bVJoeDlwdVc5QUplTW04d2MzOEFTaW00WF9rVlhyZzNUV3ZNLWE3X0lHaEFFTkVrTGtwdVd1U0JCMVdqZ0xkZkQ1djhTZjNGY3BVYzVL?oc=5",
+   "src": "CBC뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-20 23:21",
@@ -5112,7 +5031,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-21 00:54",
@@ -5127,7 +5046,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-21 00:54",
@@ -5142,7 +5061,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-21 00:58",
@@ -5255,7 +5174,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-21 07:20",
@@ -5396,7 +5315,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-21 07:56",
@@ -5411,7 +5330,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-21 08:00",
@@ -5496,7 +5415,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-21 08:18",
@@ -5511,7 +5430,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-21 08:29",
@@ -5540,7 +5459,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 21
   },
   {
    "d": "2026-12-21 08:53",
@@ -5611,7 +5530,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 18
   },
   {
    "d": "2026-12-21 09:55",
@@ -5696,7 +5615,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-21 14:06",
@@ -5711,7 +5630,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 10
   },
   {
    "d": "2026-12-21 14:17",
@@ -5810,6 +5729,90 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-21 16:27",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설 11조·대우건설 8조 수주…목동·분당 재건축 경쟁 - sidae.com",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9XMW5LY19pSENSaGtqcVNZdnhZTnZ4Z2xXY0xHLWlKOUgwN3V0dWVlMHhMeWtNb3dQOXJWd2IxM000aERLWmpsRGxfR1hXd3RJUVR0OEtJOHhxU0dmcHc?oc=5",
+   "src": "sidae.com",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 16:37",
+   "s": "278470.KS",
+   "nm": "에이피알",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "에이피알·구다이글로벌, K-뷰티는 지금...치열한 인디브랜드 인수전 - 녹색경제신문",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9US1FQeWY5YVNuR0E5Zy0wOUQtYXlQR0pVMUZlRDlVRkNTV0lZdU5udW5ySmM2Wm5ycnZOTktHRDFFYm92QjB6cEpOdGJ3V18wN2RUS2lTT0lGTlZNUVpMakxvV1UyY0t5?oc=5",
+   "src": "녹색경제신문",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 16:48",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI, ESS 수주 120GWh 돌파 관측…두 달 새 10개월치 일감 더 따냈나 - 스마트투데이",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1KcnZubFV6TFNFaGlkaUhyaWtfNjlvWGVURThpZzMxcmV6clpGV2ZtLXRxdGcwWlJMZ0o4TkNNQkhnTzM4dlJTSnVnMVg1WWpPR3B4SUlJcHBFX0d6em00?oc=5",
+   "src": "스마트투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 17:00",
+   "s": "012450.KS",
+   "nm": "한화에어로스페이스",
+   "f": "space",
+   "fk": "우주",
+   "b": "",
+   "t": "[오늘의 주요 공시·21일] 한화에어로스페이스, 방사청서 8611억 수주 - 세이프머니",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9GSzdOY0IteElWSFNYZ3lVUzJJVURQWFQ4dXFRQ1N6dHAtOFRYdldpS2x6Zy1JNXJMWks5NnZtTEk2eGtSd3lGTzB2VUlpY3U0RVNOTllaV2syblI1MV9IbWVwZ3BXMV8tbV9tcDhB?oc=5",
+   "src": "세이프머니",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-21 17:22",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[핫이슈] SK이노, SK인천석화 지분 매각·공동경영…신평사 등급 하향검토 - 뉴스워치",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1WR21UWm5EejFpaE5fSnhZR0N4TFNPZUZ4LXZDRHJ2MW9wd0JBYUs0MUxzd1YxM3VfajJzdnhmUXpaU1VLTVBsRWNyUUU0YW1kZ2pJempoOFhEUG5sTnRMRTEtWmlOTHd2?oc=5",
+   "src": "뉴스워치",
+   "ma": true,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-21 18:20",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK이노베이션, SKIET 합병 앞두고 분리막 생산거점 폴란드에 집중 - 뉴스저널리즘",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9MSFQ3dnZoY3RFM3RKN3cyZ0FwcUtyc0lpWXUtdkUtb1lvUjRxa2RQU2hJM1FuREZiWUw5Y1RlQk04TnJNX29mY2JuM0QwRi1jakJ4dVNtazFyYmJuQlVSY3ZMMnBYamN4dl9j?oc=5",
+   "src": "뉴스저널리즘",
+   "ma": true,
+   "warn": false,
+   "big": false
   }
  ]
 }
