@@ -34,7 +34,8 @@ def check(mode, now=None):
     if mode == 'all':
         L += [('미너비니 계좌', asof('acct.json', 'mm')), ('Claude 계좌', asof('acct.json', 'cl'))]
         try:
-            if 'ch' in json.load(open(os.path.join(T, 'acct.json'))): L.append(('도전자 계좌', asof('acct.json', 'ch')))   # 생긴 뒤부터만 잼
+            for k, n in (('ch', '도전자 계좌'), ('cz', '크레이지 계좌')):
+                if k in json.load(open(os.path.join(T, 'acct.json'))): L.append((n, asof('acct.json', k)))   # 생긴 뒤부터만 잼
         except Exception: pass
         try: L.append(('물길 가격(미국)', str(json.load(open(os.path.join(T, 'flows_px.json'))).get('us') or '')))   # 센 물길 신호가 이 날짜로 나옴
         except Exception as e: L.append(('물길 가격(미국)', '못 읽음(%s)' % type(e).__name__))
