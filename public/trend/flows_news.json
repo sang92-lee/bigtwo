@@ -1,7 +1,7 @@
 {
- "t": "2026-12-23T00:27:25+09:00",
+ "t": "2026-12-23T02:27:32+09:00",
  "n": 400,
- "new": 5,
+ "new": 7,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,105 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-17 03:57",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "알루코, SK온 헝가리 공급계약 443억원으로 정정 - 비건뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA5bk5Sd201Nk5wMmJremlNSFktWERSNVhjbUZDWVZMUEQxVmVmdEdsZnRvdlkyUTFLUWhrcHNiVTBrbDFRNU1hMUNLdnlyb045eFBiM1FkWHFaeE04UE1vS2hxNXRDZw?oc=5",
-   "src": "비건뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-17 04:05",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Broadcom Just Raised 2027 Guidance. Here's Why This Could Kickstart a Monster Rally.",
-   "u": "https://www.fool.com/investing/2026/12/16/broadcom-just-raised-2027-guidance-heres-why-this-could-kickstart-a-monster-rally/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 04:13",
-   "s": "NTRA",
-   "nm": "나테라 NTRA",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "진단 검사",
-   "t": "Natera (NTRA) Stock Looks Rich Against Its Cash Flow Outlook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/natera-ntra-stock-looks-rich-191355577.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 06:00",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "‘통합 대한항공’ 17일 공식 출범...아시아나항공 인수 결의 6년 1개월 만 - 코리아리포트",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1uSE5ncmpvdW4weWxTd1RhbkUxZ3llZVB4ZUFBZEV4cm8wd3B1V0g5WFkwbzJJakZzdm9LVkJUZUY2QjNvTXJ6ZUZZOVljak9Pb2tMMmJ3WHhOYXVSN1FtampFTlRBVGQ1X2p4UVh2aGs?oc=5",
-   "src": "코리아리포트",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 291
-  },
-  {
-   "d": "2026-12-17 06:00",
-   "s": "011070.KS",
-   "nm": "LG이노텍",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "삼성전기·LG이노텍, AI 기판에 10조원 베팅… 뒤늦은 증설 독 될까 - Chosunbiz",
-   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUHozN28yT1BiYlROb0oxNF96ZVJXZDQtUVBXaVB1VnlXc1VHQ0RRX0VyWHRBcGtZNko3cHg1SW16NzA0Ym1GcUoteWc4dTN4a2FrRFhKUWdYYjI0cjdDZGwxTVR5R3RBUkxHT21FejJwQVhpREVVb3dRMGRJaHBuU0dB0gGWAUFVX3lxTE04MC1jRHAwbno2bUdFTjl2TkVXWXh0VFhBaDFmQ19jbnBENTZ6d09ENm12anl4N0NXSlEydHZFTjg2ZGpDM21KT3VCMVFRelZTbFlNbjRZWl9GU24wUzZibjF5dS1VY01LNWR6RUJ6b1RabnpjdndJRTZ0SFNtd2F2Mjd4VDRWaVZiZHdQTUc0c0tnWHU5QQ?oc=5",
-   "src": "Chosunbiz",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-17 06:06",
-   "s": "SNDK",
-   "nm": "샌디스크 SNDK",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "Could Sandisk “Go to Like a Negative PE Ratio?” Josh Brown Asks. Its Contract Penalties Say Not Soon",
-   "u": "https://www.tikr.com/blog/could-sandisk-go-to-like-a-negative-pe-ratio-josh-brown-asks-its-contract-penalties-say-not-soon?ref=yahoofinance&tlnk=yf-261216-pf9766r4&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 06:13",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "최태원의 뚝심·집념으로 일군 SK하이닉스 인수 15년...존폐 위기 딛고 '슈퍼사이클'로 보답했다 - 소비자가 만드는 신문",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1lUDdHSUZOQVcyNy0tNjRVWnVUVUZ4elhSdDNDVlkybTA0eDkzWEJqUU5iNnNwaG92MXZXQTJZU3BIR09Fd0lZQ1ZaRnZGLWEyMDljTk93WFpLc1ZqdkRwcUJGZXVFT3NoTkJqbEs2Q0JZeTg?oc=5",
-   "src": "소비자가 만드는 신문",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-17 06:13",
    "s": "034730.KS",
@@ -1662,7 +1563,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 38
   },
   {
    "d": "2026-12-18 08:43",
@@ -1736,7 +1637,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 514
+   "more": 519
   },
   {
    "d": "2026-12-18 09:13",
@@ -1751,7 +1652,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-18 09:18",
@@ -1824,7 +1725,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-18 09:57",
@@ -2367,7 +2268,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 156
+   "more": 157
   },
   {
    "d": "2026-12-18 17:03",
@@ -2932,7 +2833,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 95
+   "more": 96
   },
   {
    "d": "2026-12-19 07:34",
@@ -3241,7 +3142,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-20 06:11",
@@ -3482,7 +3383,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-20 15:59",
@@ -3623,7 +3524,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 274
+   "more": 275
   },
   {
    "d": "2026-12-20 19:25",
@@ -3820,7 +3721,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-21 00:54",
@@ -3935,7 +3836,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-21 06:35",
@@ -3978,7 +3879,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 45
+   "more": 48
   },
   {
    "d": "2026-12-21 07:20",
@@ -4134,7 +4035,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-21 08:00",
@@ -4219,7 +4120,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-21 08:18",
@@ -4234,7 +4135,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 47
   },
   {
    "d": "2026-12-21 08:29",
@@ -4263,7 +4164,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 105
+   "more": 110
   },
   {
    "d": "2026-12-21 08:53",
@@ -4334,7 +4235,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 93
+   "more": 98
   },
   {
    "d": "2026-12-21 09:39",
@@ -4477,7 +4378,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 99
+   "more": 106
   },
   {
    "d": "2026-12-21 14:27",
@@ -4660,7 +4561,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 18
   },
   {
    "d": "2026-12-21 18:53",
@@ -4830,7 +4731,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 21
   },
   {
    "d": "2026-12-22 00:33",
@@ -4845,7 +4746,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-22 01:07",
@@ -5113,7 +5014,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 500
+   "more": 565
   },
   {
    "d": "2026-12-22 09:00",
@@ -5128,7 +5029,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 39
   },
   {
    "d": "2026-12-22 09:05",
@@ -5171,7 +5072,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-22 09:18",
@@ -5200,7 +5101,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-22 09:27",
@@ -5285,7 +5186,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 64
+   "more": 73
   },
   {
    "d": "2026-12-22 10:45",
@@ -5328,7 +5229,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-22 10:50",
@@ -5428,7 +5329,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-22 11:14",
@@ -5443,7 +5344,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-22 11:19",
@@ -5458,7 +5359,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 49
   },
   {
    "d": "2026-12-22 11:30",
@@ -5515,7 +5416,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-22 13:57",
@@ -5588,6 +5489,20 @@
    "big": true
   },
   {
+   "d": "2026-12-22 15:13",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "합병 LG 통신사 규모는 연매출 7조7천억원대 - 아이뉴스24",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9wS2w0MFF4aTZVdHByLVFfX2hBRGt4Q2cwOVVSbHZwS2o4MkZ4YVNmM0pRUnBsYW1OUlFCY1hSQ3NFYi1rN0JQVWxfaXFtWERxdjBaYQ?oc=5",
+   "src": "아이뉴스24",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-22 15:23",
    "s": "MSFT",
    "nm": "마이크로소프트 MSFT",
@@ -5614,7 +5529,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-22 15:38",
@@ -5657,7 +5572,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 53
   },
   {
    "d": "2026-12-22 16:06",
@@ -5672,6 +5587,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-22 16:25",
+   "s": "004370.KS",
+   "nm": "농심",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K푸드",
+   "t": "농심, 냉동김밥 업체 올곧에 150억원 투자…전환사채 인수 - 주간한국",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yYjctTWltUTZoeHJSQmlyb1JEQXRPSkJCTi00MGpVWHVpcTE0RXdaczBNU01QdE5WeWRFZ1lUYURrLVlzbkpudjdRZGZlbnBTNTR3enBVa18wdTZXZEdTZy1HYnlYVXRfQjhpUDFlWVHSAXRBVV95cUxNRXZwRGxuYWVJWGl1QVJOUEhaUG4yZDFTb0U4Y0g2djR4QjB3UjNKM3piM1ZvWDhYTXRiT3BnQnRaQUVrbkhwQTBYcFdJRnhnYzFfaGtFeXN4Z1JMNFdqUUpmam12RjdvVkJ3dmNQdnMzUWtJQQ?oc=5",
+   "src": "주간한국",
+   "ma": true,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-22 16:33",
@@ -5814,6 +5743,20 @@
    "big": false
   },
   {
+   "d": "2026-12-22 23:34",
+   "s": "ETON",
+   "nm": "이튼 ETON",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "새 약 바이오",
+   "t": "Eton Raises 2026 Outlook as Hemangeol Sales Lift Profit Potential",
+   "u": "https://finance.yahoo.com/healthcare/articles/eton-raises-2026-outlook-hemangeol-143400516.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 00:03",
    "s": "COHR",
    "nm": "코히런트 COHR",
@@ -5824,6 +5767,62 @@
    "u": "https://247wallst.com/investing/2026/12/22/bofas-vivek-arya-upgraded-coherent-to-buy-with-a-325-target-last-week-today-its-tumbling-12-as-chip-stocks-sell-off-on-china-curbs/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 00:21",
+   "s": "PANW",
+   "nm": "팔로알토 PANW",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "Encryption Upgrades Now Run on “AI Timelines,” Not Quantum, Warns a Palo Alto Executive. That Pulls Demand Forward",
+   "u": "https://www.tikr.com/blog/encryption-upgrades-now-run-on-ai-timelines-not-quantum-warns-a-palo-alto-executive-that-pulls-demand-forward?ref=yahoofinance&tlnk=yf-261222-mfvh6x86&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 00:51",
+   "s": "MRVL",
+   "nm": "마벨 MRVL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Credo Is Down 29.6% in 2026 While Marvell Nearly Doubled. Is It Time to Sell, or Load Up?",
+   "u": "https://www.tikr.com/blog/credo-is-down-29-6-in-2026-while-marvell-nearly-doubled-is-it-time-to-sell-or-load-up?ref=yahoofinance&tlnk=yf-261222-2m6xr5x3&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 01:05",
+   "s": "UBER",
+   "nm": "우버 UBER",
+   "f": "robotaxi",
+   "fk": "자율주행",
+   "b": "",
+   "t": "Darden Restaurants Raises Guidance as Uber Deal Adds a New Growth Catalyst",
+   "u": "https://www.marketbeat.com/articles/darden-restaurants-raises-guidance-as-uber-deal-adds-a-new-growth-catalyst/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 01:52",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK이노베이션, SKIET 합병 승인…배터리 소재 사업 재편 본격화 - 글로벌이코노믹",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
+   "src": "글로벌이코노믹",
+   "ma": true,
    "warn": false,
    "big": false
   }
