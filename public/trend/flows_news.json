@@ -1,7 +1,7 @@
 {
- "t": "2026-12-22T18:27:26+09:00",
+ "t": "2026-12-22T19:37:09+09:00",
  "n": 400,
- "new": 9,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,20 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-17 01:00",
-   "s": "BE",
-   "nm": "블룸에너지 BE",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "All You Need to Know About Bloom Energy (BE) Rating Upgrade to Buy",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/know-bloom-energy-rating-upgrade-160007021.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-17 01:18",
    "s": "CARR",
@@ -1552,7 +1538,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-18 03:59",
@@ -1777,7 +1763,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-18 08:43",
@@ -1851,7 +1837,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 494
+   "more": 499
   },
   {
    "d": "2026-12-18 09:13",
@@ -1866,7 +1852,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-18 09:18",
@@ -1939,7 +1925,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-18 09:57",
@@ -2368,7 +2354,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 47
+   "more": 48
   },
   {
    "d": "2026-12-18 14:31",
@@ -2482,7 +2468,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 152
+   "more": 153
   },
   {
    "d": "2026-12-18 17:03",
@@ -2794,7 +2780,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-19 02:15",
@@ -3047,7 +3033,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 84
+   "more": 87
   },
   {
    "d": "2026-12-19 07:34",
@@ -3356,7 +3342,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-20 06:11",
@@ -3597,7 +3583,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-20 15:59",
@@ -4092,7 +4078,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 36
   },
   {
    "d": "2026-12-21 07:20",
@@ -4248,7 +4234,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-21 08:00",
@@ -4333,7 +4319,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 35
+   "more": 38
   },
   {
    "d": "2026-12-21 08:18",
@@ -4348,7 +4334,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 35
   },
   {
    "d": "2026-12-21 08:29",
@@ -4377,7 +4363,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 85
+   "more": 90
   },
   {
    "d": "2026-12-21 08:53",
@@ -4448,7 +4434,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 73
+   "more": 78
   },
   {
    "d": "2026-12-21 09:39",
@@ -4591,7 +4577,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 71
+   "more": 78
   },
   {
    "d": "2026-12-21 14:27",
@@ -4774,7 +4760,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 5
   },
   {
    "d": "2026-12-21 18:53",
@@ -4887,7 +4873,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-21 23:46",
@@ -4958,7 +4944,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-22 02:46",
@@ -5183,7 +5169,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 228
+   "more": 298
   },
   {
    "d": "2026-12-22 09:00",
@@ -5198,7 +5184,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 15
   },
   {
    "d": "2026-12-22 09:05",
@@ -5241,7 +5227,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-22 09:18",
@@ -5270,7 +5256,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-22 09:27",
@@ -5369,7 +5355,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 37
   },
   {
    "d": "2026-12-22 10:45",
@@ -5412,7 +5398,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-22 10:50",
@@ -5455,7 +5441,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-22 11:06",
@@ -5512,7 +5498,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-22 11:14",
@@ -5527,7 +5513,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-22 11:19",
@@ -5542,7 +5528,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 13
   },
   {
    "d": "2026-12-22 11:30",
@@ -5599,7 +5585,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-22 13:57",
@@ -5672,6 +5658,20 @@
    "big": true
   },
   {
+   "d": "2026-12-22 15:23",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "“We’re Living on Borrowed Time,” Warns Microsoft President Brad Smith. AI Hackers Hit Nearly 80 Other Agencies After Microsoft Flaw",
+   "u": "https://www.tikr.com/blog/were-living-on-borrowed-time-warns-microsoft-president-brad-smith-ai-hackers-hit-nearly-80-other-agencies-after-microsoft-flaw?ref=yahoofinance&tlnk=yf-261222-65644wqx&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
    "d": "2026-12-22 15:30",
    "s": "035760.KQ",
    "nm": "CJ ENM",
@@ -5683,7 +5683,8 @@
    "src": "Chosunbiz",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-22 15:38",
@@ -5740,7 +5741,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 17
   },
   {
    "d": "2026-12-22 16:06",
