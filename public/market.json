@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T22:28+09:00",
+ "updated": "2026-12-23T08:46+09:00",
  "alert": {
   "score": 56,
   "level": "경계",
@@ -35,7 +35,7 @@
    "value": "5.01",
    "unit": "%",
    "status": "bad",
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "source": "Yahoo Finance (^TNX)"
   },
   {
@@ -52,10 +52,10 @@
    "id": "brent",
    "group": "유가",
    "item": "브렌트유",
-   "value": "91.57",
+   "value": "91.27",
    "unit": "$",
    "status": "warn",
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "source": "Yahoo Finance (BZ=F)"
   },
   {
@@ -142,30 +142,30 @@
    "id": "mrvl_price",
    "group": "마벨",
    "item": "주가",
-   "value": "163.35",
+   "value": "161.53",
    "unit": "$",
    "status": "warn",
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "source": "Finviz"
   },
   {
    "id": "mrvl_high",
    "group": "마벨",
    "item": "고점 대비",
-   "value": "-50.48",
+   "value": "-51.03",
    "unit": "%",
    "status": "bad",
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "source": "Finviz (52주 최고가 $329.88)"
   },
   {
    "id": "mrvl_pe_lo",
    "group": "마벨",
    "item": "예상 PER (낮은 추정)",
-   "value": "18.91",
+   "value": "18.7",
    "unit": "배",
    "status": "ok",
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "source": "Finviz"
   },
   {
@@ -193,7 +193,7 @@
   {
    "id": "fg",
    "item": "공포·탐욕 지수",
-   "value": "42.7",
+   "value": "44.1",
    "unit": "점",
    "rating": "fear",
    "note": "1주 전 24점 · 1달 전 19점"
@@ -201,7 +201,7 @@
   {
    "id": "vix",
    "item": "VIX 공포지수",
-   "value": "17.84",
+   "value": "17.35",
    "unit": "",
    "rating": "neutral",
    "note": "20 넘으면 불안 · 30 넘으면 공포"
@@ -209,15 +209,15 @@
   {
    "id": "pc",
    "item": "풋/콜 비율",
-   "value": "0.78",
+   "value": "0.77",
    "unit": "",
-   "rating": "neutral",
+   "rating": "greed",
    "note": "높을수록 하락에 거는 쪽이 많음"
   },
   {
    "id": "momentum",
    "item": "S&P500 모멘텀",
-   "value": "15.6",
+   "value": "14.2",
    "unit": "점",
    "rating": "extreme fear",
    "note": "지수가 평균선 아래로 크게 내려감"
@@ -225,7 +225,7 @@
   {
    "id": "strength",
    "item": "주가 강도",
-   "value": "42.8",
+   "value": "43.8",
    "unit": "점",
    "rating": "fear",
    "note": "신고가보다 신저가 종목이 많음"
@@ -233,7 +233,7 @@
   {
    "id": "junk",
    "item": "정크본드 수요",
-   "value": "1",
+   "value": "12.4",
    "unit": "점",
    "rating": "extreme fear",
    "note": "위험한 채권을 피하는 중"
@@ -251,88 +251,88 @@
   {
    "ticker": "MRVL",
    "name": "마벨",
-   "price": "163.35",
-   "from_high": "-50.48",
-   "perf_month": "33.59",
-   "perf_ytd": "92.22",
-   "fpe": "18.91",
+   "price": "161.53",
+   "from_high": "-51.03",
+   "perf_month": "32.1",
+   "perf_ytd": "90.08",
+   "fpe": "18.7",
    "short_float": "4.11",
    "inst_trans": "-2.06",
-   "rsi": "51.04"
+   "rsi": "50.14"
   },
   {
    "ticker": "NVDA",
    "name": "엔비디아",
-   "price": "133.79",
-   "from_high": "-45.03",
-   "perf_month": "6.58",
-   "perf_ytd": "-28.26",
-   "fpe": "8.14",
+   "price": "134.93",
+   "from_high": "-44.56",
+   "perf_month": "7.49",
+   "perf_ytd": "-27.65",
+   "fpe": "8.21",
    "short_float": "1.45",
    "inst_trans": "-0.15",
-   "rsi": "41.94"
+   "rsi": "42.52"
   },
   {
    "ticker": "AVGO",
    "name": "브로드컴",
-   "price": "382.79",
-   "from_high": "-22.67",
-   "perf_month": "25.75",
-   "perf_ytd": "10.6",
-   "fpe": "12.32",
+   "price": "388.94",
+   "from_high": "-21.43",
+   "perf_month": "27.77",
+   "perf_ytd": "12.38",
+   "fpe": "12.52",
    "short_float": "1.29",
    "inst_trans": "-0.56",
-   "rsi": "61.88"
+   "rsi": "64.39"
   },
   {
    "ticker": "AMD",
    "name": "AMD",
-   "price": "474.32",
-   "from_high": "-27.97",
-   "perf_month": "11.77",
-   "perf_ytd": "121.48",
-   "fpe": "26.85",
+   "price": "475.64",
+   "from_high": "-27.77",
+   "perf_month": "12.08",
+   "perf_ytd": "122.1",
+   "fpe": "26.92",
    "short_float": "2.76",
    "inst_trans": "-0.03",
-   "rsi": "51.09"
+   "rsi": "51.29"
   },
   {
    "ticker": "SMH",
    "name": "반도체 ETF",
-   "price": "441.82",
-   "from_high": "-34.24",
-   "perf_month": "10.44",
-   "perf_ytd": "22.68",
+   "price": "443.85",
+   "from_high": "-33.93",
+   "perf_month": "10.95",
+   "perf_ytd": "23.25",
    "fpe": "",
    "short_float": "",
    "inst_trans": "",
-   "rsi": "47.11"
+   "rsi": "47.54"
   }
  ],
  "macro_now": [
   {
    "series": "ust10",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "last": 5.01,
-   "chg1m": -0.04
+   "chg1m": 0.1
   },
   {
    "series": "brent",
    "date": "2026-12-22",
-   "last": 91.57,
-   "chg1m": -1.1
+   "last": 91.27,
+   "chg1m": -1.4
   },
   {
    "series": "gold",
    "date": "2026-12-22",
-   "last": 3591.8,
-   "chg1m": 2.2
+   "last": 3620.7,
+   "chg1m": 3.0
   },
   {
    "series": "vix",
    "date": "2026-12-22",
-   "last": 17.94,
-   "chg1m": -32.6
+   "last": 17.35,
+   "chg1m": -34.8
   }
  ],
  "calendar": [
@@ -1017,6 +1017,10 @@
    [
     "2026-12-21",
     5.01
+   ],
+   [
+    "2026-12-22",
+    5.01
    ]
   ],
   "brent": [
@@ -1534,7 +1538,7 @@
    ],
    [
     "2026-12-22",
-    91.57
+    91.27
    ]
   ],
   "gold": [
@@ -2052,7 +2056,7 @@
    ],
    [
     "2026-12-22",
-    3591.8
+    3620.7
    ]
   ],
   "vix": [
@@ -2578,7 +2582,7 @@
    ],
    [
     "2026-12-22",
-    17.94
+    17.35
    ]
   ]
  }
