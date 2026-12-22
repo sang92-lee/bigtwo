@@ -1,7 +1,7 @@
 {
- "t": "2026-12-22T20:27:35+09:00",
+ "t": "2026-12-22T22:27:31+09:00",
  "n": 400,
- "new": 3,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,20 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-17 01:21",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "'HBM 수주 올인' 삼성전자, 美 텍사스 반도체 투자 3.6배로 확대 - 한국경제",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1CN2JoT3JlOVdkRUcyQUJKbmVvbF9XYVpmd2lkbEdmWGJEQXJlWFNsTnBjMThONElIR3RvNHY3eWxHRXBBU0kycU9ndnNmQXdqZmFlejlkMUVHZw?oc=5",
-   "src": "한국경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-17 01:24",
    "s": "267250.KS",
@@ -1749,7 +1735,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 36
   },
   {
    "d": "2026-12-18 08:43",
@@ -1823,7 +1809,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 504
+   "more": 509
   },
   {
    "d": "2026-12-18 09:13",
@@ -1838,7 +1824,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-18 09:18",
@@ -1911,7 +1897,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-18 09:57",
@@ -2454,7 +2440,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 154
+   "more": 155
   },
   {
    "d": "2026-12-18 17:03",
@@ -2766,7 +2752,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-19 02:15",
@@ -3019,7 +3005,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 90
+   "more": 93
   },
   {
    "d": "2026-12-19 07:34",
@@ -3328,7 +3314,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-20 06:11",
@@ -3569,7 +3555,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-20 15:59",
@@ -3907,7 +3893,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-21 00:54",
@@ -4064,7 +4050,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 42
   },
   {
    "d": "2026-12-21 07:20",
@@ -4220,7 +4206,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-21 08:00",
@@ -4305,7 +4291,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-21 08:18",
@@ -4320,7 +4306,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 41
   },
   {
    "d": "2026-12-21 08:29",
@@ -4349,7 +4335,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 95
+   "more": 100
   },
   {
    "d": "2026-12-21 08:53",
@@ -4420,7 +4406,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 83
+   "more": 88
   },
   {
    "d": "2026-12-21 09:39",
@@ -4563,7 +4549,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 85
+   "more": 92
   },
   {
    "d": "2026-12-21 14:27",
@@ -4746,7 +4732,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 11
   },
   {
    "d": "2026-12-21 18:53",
@@ -4916,7 +4902,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 8
   },
   {
    "d": "2026-12-22 00:33",
@@ -4931,7 +4917,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-22 01:07",
@@ -4974,7 +4960,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-22 02:46",
@@ -5199,7 +5185,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 367
+   "more": 434
   },
   {
    "d": "2026-12-22 09:00",
@@ -5214,7 +5200,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 27
   },
   {
    "d": "2026-12-22 09:05",
@@ -5257,7 +5243,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-22 09:18",
@@ -5286,7 +5272,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-22 09:27",
@@ -5371,7 +5357,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 55
   },
   {
    "d": "2026-12-22 10:45",
@@ -5414,7 +5400,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-22 10:50",
@@ -5514,7 +5500,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-22 11:14",
@@ -5529,7 +5515,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-22 11:19",
@@ -5544,7 +5530,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 28
   },
   {
    "d": "2026-12-22 11:30",
@@ -5601,7 +5587,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-22 13:57",
@@ -5700,7 +5686,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 5
   },
   {
    "d": "2026-12-22 15:38",
@@ -5743,7 +5729,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 35
   },
   {
    "d": "2026-12-22 16:06",
@@ -5827,6 +5813,20 @@
    "src": "https://www.ppss.kr/",
    "ma": true,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 21:52",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "‘I Let You Down,’ Jensen Huang Just Told Nvidia Employees. The Same Day, Investors Got a Warning From Washington. The First 5 Times Chip Export Rules Tightened,",
+   "u": "https://247wallst.com/investing/2026/12/22/i-let-you-down-jensen-huang-just-told-nvidia-employees-the-same-day-investors-got-a-warning-from-washington-the-first-5-times-chip-export-rules-tightened-the-stock-was-higher-a-year-later/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
