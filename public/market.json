@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-22T08:07+09:00",
+ "updated": "2026-12-22T22:28+09:00",
  "alert": {
-  "score": 53,
+  "score": 56,
   "level": "경계",
   "bad": 6,
-  "warn": 7,
-  "ok": 5
+  "warn": 8,
+  "ok": 4
  },
  "checks": [
   {
@@ -52,9 +52,9 @@
    "id": "brent",
    "group": "유가",
    "item": "브렌트유",
-   "value": "88.73",
+   "value": "91.57",
    "unit": "$",
-   "status": "ok",
+   "status": "warn",
    "asof": "2026-12-22",
    "source": "Yahoo Finance (BZ=F)"
   },
@@ -142,7 +142,7 @@
    "id": "mrvl_price",
    "group": "마벨",
    "item": "주가",
-   "value": "174.9",
+   "value": "163.35",
    "unit": "$",
    "status": "warn",
    "asof": "2026-12-22",
@@ -152,7 +152,7 @@
    "id": "mrvl_high",
    "group": "마벨",
    "item": "고점 대비",
-   "value": "-46.98",
+   "value": "-50.48",
    "unit": "%",
    "status": "bad",
    "asof": "2026-12-22",
@@ -162,7 +162,7 @@
    "id": "mrvl_pe_lo",
    "group": "마벨",
    "item": "예상 PER (낮은 추정)",
-   "value": "20.25",
+   "value": "18.91",
    "unit": "배",
    "status": "ok",
    "asof": "2026-12-22",
@@ -193,15 +193,15 @@
   {
    "id": "fg",
    "item": "공포·탐욕 지수",
-   "value": "40.1",
+   "value": "42.7",
    "unit": "점",
    "rating": "fear",
-   "note": "1주 전 26점 · 1달 전 19점"
+   "note": "1주 전 24점 · 1달 전 19점"
   },
   {
    "id": "vix",
    "item": "VIX 공포지수",
-   "value": "17",
+   "value": "17.84",
    "unit": "",
    "rating": "neutral",
    "note": "20 넘으면 불안 · 30 넘으면 공포"
@@ -209,9 +209,9 @@
   {
    "id": "pc",
    "item": "풋/콜 비율",
-   "value": "0.8",
+   "value": "0.78",
    "unit": "",
-   "rating": "fear",
+   "rating": "neutral",
    "note": "높을수록 하락에 거는 쪽이 많음"
   },
   {
@@ -251,62 +251,62 @@
   {
    "ticker": "MRVL",
    "name": "마벨",
-   "price": "174.9",
-   "from_high": "-46.98",
-   "perf_month": "26.31",
-   "perf_ytd": "105.81",
-   "fpe": "20.25",
-   "short_float": "4.12",
+   "price": "163.35",
+   "from_high": "-50.48",
+   "perf_month": "33.59",
+   "perf_ytd": "92.22",
+   "fpe": "18.91",
+   "short_float": "4.11",
    "inst_trans": "-2.06",
-   "rsi": "57.61"
+   "rsi": "51.04"
   },
   {
    "ticker": "NVDA",
    "name": "엔비디아",
-   "price": "141.44",
-   "from_high": "-41.88",
-   "perf_month": "-3.11",
-   "perf_ytd": "-24.16",
-   "fpe": "8.61",
+   "price": "133.79",
+   "from_high": "-45.03",
+   "perf_month": "6.58",
+   "perf_ytd": "-28.26",
+   "fpe": "8.14",
    "short_float": "1.45",
    "inst_trans": "-0.15",
-   "rsi": "46.23"
+   "rsi": "41.94"
   },
   {
    "ticker": "AVGO",
    "name": "브로드컴",
-   "price": "399.79",
-   "from_high": "-19.23",
-   "perf_month": "15.33",
-   "perf_ytd": "15.51",
-   "fpe": "12.87",
+   "price": "382.79",
+   "from_high": "-22.67",
+   "perf_month": "25.75",
+   "perf_ytd": "10.6",
+   "fpe": "12.32",
    "short_float": "1.29",
    "inst_trans": "-0.56",
-   "rsi": "69.35"
+   "rsi": "61.88"
   },
   {
    "ticker": "AMD",
    "name": "AMD",
-   "price": "504.94",
-   "from_high": "-23.32",
-   "perf_month": "3.22",
-   "perf_ytd": "135.78",
-   "fpe": "28.45",
+   "price": "474.32",
+   "from_high": "-27.97",
+   "perf_month": "11.77",
+   "perf_ytd": "121.48",
+   "fpe": "26.85",
    "short_float": "2.76",
    "inst_trans": "-0.03",
-   "rsi": "56.24"
+   "rsi": "51.09"
   },
   {
    "ticker": "SMH",
    "name": "반도체 ETF",
-   "price": "465.93",
-   "from_high": "-30.65",
-   "perf_month": "4.12",
-   "perf_ytd": "29.38",
+   "price": "441.82",
+   "from_high": "-34.24",
+   "perf_month": "10.44",
+   "perf_ytd": "22.68",
    "fpe": "",
    "short_float": "",
    "inst_trans": "",
-   "rsi": "52.68"
+   "rsi": "47.11"
   }
  ],
  "macro_now": [
@@ -318,21 +318,21 @@
   },
   {
    "series": "brent",
-   "date": "2026-12-21",
-   "last": 88.73,
-   "chg1m": -3.5
+   "date": "2026-12-22",
+   "last": 91.57,
+   "chg1m": -1.1
   },
   {
    "series": "gold",
-   "date": "2026-12-21",
-   "last": 3634.6,
-   "chg1m": -1.4
+   "date": "2026-12-22",
+   "last": 3591.8,
+   "chg1m": 2.2
   },
   {
    "series": "vix",
-   "date": "2026-12-21",
-   "last": 17.0,
-   "chg1m": -52.6
+   "date": "2026-12-22",
+   "last": 17.94,
+   "chg1m": -32.6
   }
  ],
  "calendar": [
@@ -1530,7 +1530,11 @@
    ],
    [
     "2026-12-21",
-    88.73
+    90.61
+   ],
+   [
+    "2026-12-22",
+    91.57
    ]
   ],
   "gold": [
@@ -2044,7 +2048,11 @@
    ],
    [
     "2026-12-21",
-    3634.6
+    3635.9
+   ],
+   [
+    "2026-12-22",
+    3591.8
    ]
   ],
   "vix": [
@@ -2567,6 +2575,10 @@
    [
     "2026-12-21",
     17.0
+   ],
+   [
+    "2026-12-22",
+    17.94
    ]
   ]
  }
