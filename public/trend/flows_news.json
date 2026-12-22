@@ -1,7 +1,7 @@
 {
- "t": "2026-12-23T04:27:31+09:00",
+ "t": "2026-12-23T08:55:06+09:00",
  "n": 400,
- "new": 2,
+ "new": 14,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,205 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-17 07:19",
-   "s": "011070.KS",
-   "nm": "LG이노텍",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "장기계약도 없는데 선투자부터?…LG이노텍, 2.3조원 증설 - 센트럴경제",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9GeXZkSGF6X2l2aVVpLWlVTXQwVTJPZ1kwTEwxTGg0dGwxWE1GNjFkVC1laXNQLXVsekZOcjNhMVVsYlRnWjN0YTkyN1dwN20weEZFbmZESU9ZSE9PU0otc0xFZzBjSkXSAWpBVV95cUxPUTNWUEtnNW5VTWtSTWthNXJfRGhTSThiN3Z2VC1kd29vNy1CeEd1aVNvWG04d3JrTlJJcFMyV25YN2RTTFFrRWtnM0F4MTJ1Tmd1dmFlekVuaE1HM1dFUFlOT0RCOVRzZkxB?oc=5",
-   "src": "센트럴경제",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-17 07:40",
-   "s": "011070.KS",
-   "nm": "LG이노텍",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "LG이노텍, AI 서버 기판에 2조2686억 투자…국내·베트남 동시 증설 - 데일리 이코노미",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE90emxIN1lfN3dzaXFyQll5ZEdvNUZsT0V0YUtWSWtWYzJlTmN0dVFyT1V1MFlIanV5aVBWQ2ZaTGg1dTdhcGRveFVqVkw2NHpKMC1TUjVBQXVtTnNHcmVZbGNWTFYzOURscDg0?oc=5",
-   "src": "데일리 이코노미",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-17 07:49",
-   "s": "009540.KS",
-   "nm": "HD한국조선해양",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "HD한국조선해양, 상선·엔진기계 수주 호조..연간 목표 초과 달성 - 한국정경신문",
-   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBhN09ncktaNmFXMHVERG8wWHV6VmxydjhadU5wQ0xZM3hYeEVVclZ0LUpVaW5qdEdpSWh6c3ZZMjJFM3lKUEtYMmRPckFSbkV0MHc?oc=5",
-   "src": "한국정경신문",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 72
-  },
-  {
-   "d": "2026-12-17 07:52",
-   "s": "RKLB",
-   "nm": "로켓랩 RKLB",
-   "f": "space",
-   "fk": "우주",
-   "b": "발사",
-   "t": "Stock Market Today, Dec. 16: Rocket Lab Falls After FCC Clears Iridium Acquisition Amid Financing Questions",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-rocket-lab-falls-after-fcc-clears-iridium-acquisition-amid-financing-questions/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 08:10",
-   "s": "267260.KS",
-   "nm": "HD현대일렉트릭",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "[종목 포커스] HD현대일렉트릭, 5919억 규모 증설로 수주↑전망…주가 우상향? - 데일리인베스트",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ySk4xTkQ0SHByZ2NkVmRXTTREY2xwczhBc253WDBtR0hhTlpnYlliaXRaU01ERTIwRlpENHhTU3J3b3BGRWlOVnhMQ2xJSExXV250cG43VWhOS1N0RDZDajhrYldyTG91Ui1fU9IBb0FVX3lxTE5xVGFfa3F4WUtiSGMwUWFjU1RNajdqeGI3ejNwODhqOGZ3NXhFdVBfQnFiQTIyM1JsS1B3QlFNYV9mWVVucmExOW9famVRX1VtSzJ1VFhMVFR1MkFsNjQ1WGtyOW14TktNSmZNMFpPTQ?oc=5",
-   "src": "데일리인베스트",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-17 08:10",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[종목 포커스] HD현대일렉트릭, 5919억 규모 증설로 수주↑전망…주가 우상향? - 데일리인베스트",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ySk4xTkQ0SHByZ2NkVmRXTTREY2xwczhBc253WDBtR0hhTlpnYlliaXRaU01ERTIwRlpENHhTU3J3b3BGRWlOVnhMQ2xJSExXV250cG43VWhOS1N0RDZDajhrYldyTG91Ui1fU9IBb0FVX3lxTE5xVGFfa3F4WUtiSGMwUWFjU1RNajdqeGI3ejNwODhqOGZ3NXhFdVBfQnFiQTIyM1JsS1B3QlFNYV9mWVVucmExOW9famVRX1VtSzJ1VFhMVFR1MkFsNjQ1WGtyOW14TktNSmZNMFpPTQ?oc=5",
-   "src": "데일리인베스트",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-17 08:21",
-   "s": "ETON",
-   "nm": "이튼 ETON",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "새 약 바이오",
-   "t": "Should Raised Outlook Require Action From Eton Pharmaceuticals (ETON) Investors?",
-   "u": "https://finance.yahoo.com/healthcare/articles/raised-outlook-require-action-eton-232109769.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 08:22",
-   "s": "420770.KQ",
-   "nm": "기가비스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "기판 장비",
-   "t": "기가비스, 글로벌 ABF 업체 증설 규모 확대 '수혜'…고사양 옵션 채택 확대에 수익성↑ - 프라임경제",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1mZ1pOYlY2aDVCeXNLX0FSM3A3NFh1QThSRmF2NGFfYjk3QUVLajUwWDVfMHUxdFBMYlNyRy1udDJYVldUV29Id1VQbm04SV9lU1Jxc0RLV1FzNU5jLXhYNkNMQTU1Mmc3WmlfNHJ5cXJSZw?oc=5",
-   "src": "프라임경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 08:43",
-   "s": "207940.KS",
-   "nm": "삼성바이오로직스",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "삼성바이오로직스, 795억원 위탁생산 계약 증액…올해 수주 1.6조 - 매일경제",
-   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFB0UVZWanhQQlR0cmtSSy1PVEVuZ0llekhGT2NFU0dOWW9EZlR0c3BINEh6c2JfWHRXVUo1WE1mVWlubjdlRmJCT213azVCZw?oc=5",
-   "src": "매일경제",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 22
-  },
-  {
-   "d": "2026-12-17 08:45",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "[코스피 현미경 분석] 한화오션, 美 해군 함정 등 특수선 수주 확대로 주가 탄력? - 데일리인베스트",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBfeG5tZ1NZZ3hHZWRRYzYzTlFsVGtLc2w0U3hyX004RE4xaDBKYTlCemt0VlQ4LW1XdkZZMVh0X2hteXAxSE43YkNOdmVqZ0tMeGpvekVGaVdYcG9rVzVUbWNXNkJUT2Jja2dR0gFvQVVfeXFMTVZWaEZqbTd5czBMSG5SdXRDdV9aOHQ3SEQzQXI4a3JMamhMWjdnakYxZTF3a3FpSC1yY0otNzlEQ1k0NXNjelN0M056Z2ljaVIySWd1X1c3clFtYzExdlpQYUlKNTNnenZHZ2lRYVJj?oc=5",
-   "src": "데일리인베스트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 08:50",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[초점] AZ의 리듬 인수, LG화학 기술수출의 가치를 다시 보다 - 메디파나뉴스",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1TTDVuUnFIRG5Oek9Rb1g4c21MSVJpZ0hlUlFPcDhzZVBmLTFHVUlzcVRkbnNUU3NvZnhYbEJrb0hyZS1hTmxkaWNLRjk3RXgxdlhOdjZkV1Z2Zzg2aDR5QWhVcC1OVmFaa1Z3?oc=5",
-   "src": "메디파나뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 09:00",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "[날개 편 통합 대한항공③] 시험대 오른 통합 대한항공 지배력···해법은 합병 시너지 - 서울파이낸스",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1qQTRmVDNPQkxia2dkY1BFUzJpcjdFTkxJZnNNMndrd3hPQjJhRnhfZXpyUWw0OTJna2FPTzRNTnhPTy1tcHpXbTM0cWU4aWViZm1yY01mUDQ1dE9kLUgxRF82aDVVb2xCTkE?oc=5",
-   "src": "서울파이낸스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 09:01",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션 LNG선 수주…목표주가 9만원 유지 - 재경일보",
-   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE50N2R1N2k4Wk5lc1QwSXIzdmEwMWtQcTZzcnJIMkpxc1VfcWhpZV96RFVqT2hlMWZ2LU9BQmZqeTdHRV9sQmJvU0dvTQ?oc=5",
-   "src": "재경일보",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 09:04",
-   "s": "207940.KS",
-   "nm": "삼성바이오로직스",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "삼성바이오로직스, 亞 제약사와 795억 증액 계약…신뢰 기반 \"수주 확대\" - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1XQ2VjeFY2UXhUUndDdlpYY2FrUS16RmpjeFBrdERhT29OeVdwM1BfaE1PNlBhT2czUDUybVJ6YU9pZVZoS2l0LVZiUXJHM3JRejFyUEZMVFdjWG1BSE9uakVXV2h5bW9fdUHSAW9BVV95cUxQVldYdjdpU0x0dkkzTktYbjlGbl9aREdPVFpLaEFjSWx3YXE3eFlNTHc1eUk4MTBvWEtrMlZRMGJXNTh2OGFKYW5hSHliS3V0RW9aM01wZkc5SktZcjRoVXBlRUYtSW8zd0FOU2sxT28?oc=5",
-   "src": "머니투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 67
-  },
   {
    "d": "2026-12-17 09:09",
    "s": "035760.KQ",
@@ -1609,7 +1410,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 529
+   "more": 534
   },
   {
    "d": "2026-12-18 09:13",
@@ -1624,7 +1425,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-18 09:18",
@@ -1697,7 +1498,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-18 09:57",
@@ -1726,7 +1527,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1312
+   "more": 1313
   },
   {
    "d": "2026-12-18 10:00",
@@ -1954,7 +1755,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-18 12:58",
@@ -2240,7 +2041,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 159
+   "more": 160
   },
   {
    "d": "2026-12-18 17:03",
@@ -2805,7 +2606,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 98
+   "more": 99
   },
   {
    "d": "2026-12-19 07:34",
@@ -3114,7 +2915,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-20 06:11",
@@ -3355,7 +3156,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-20 15:59",
@@ -3496,7 +3297,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 277
+   "more": 282
   },
   {
    "d": "2026-12-20 19:25",
@@ -3693,7 +3494,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-21 00:54",
@@ -3808,7 +3609,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-21 06:35",
@@ -3851,7 +3652,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 57
   },
   {
    "d": "2026-12-21 07:20",
@@ -4007,7 +3808,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-21 08:00",
@@ -4092,7 +3893,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 50
+   "more": 52
   },
   {
    "d": "2026-12-21 08:18",
@@ -4107,7 +3908,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 53
+   "more": 56
   },
   {
    "d": "2026-12-21 08:29",
@@ -4136,7 +3937,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 120
+   "more": 125
   },
   {
    "d": "2026-12-21 08:53",
@@ -4207,7 +4008,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 108
+   "more": 113
   },
   {
    "d": "2026-12-21 09:39",
@@ -4350,7 +4151,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 120
+   "more": 127
   },
   {
    "d": "2026-12-21 14:27",
@@ -4533,7 +4334,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 28
   },
   {
    "d": "2026-12-21 18:53",
@@ -4703,7 +4504,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 42
   },
   {
    "d": "2026-12-22 00:33",
@@ -4718,7 +4519,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 16
   },
   {
    "d": "2026-12-22 01:07",
@@ -4986,7 +4787,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 695
+   "more": 753
   },
   {
    "d": "2026-12-22 09:00",
@@ -5001,7 +4802,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 53
   },
   {
    "d": "2026-12-22 09:05",
@@ -5044,7 +4845,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-22 09:18",
@@ -5073,7 +4874,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-22 09:55",
@@ -5144,7 +4945,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 91
+   "more": 100
   },
   {
    "d": "2026-12-22 10:45",
@@ -5187,7 +4988,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-22 10:50",
@@ -5287,7 +5088,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-22 11:14",
@@ -5302,7 +5103,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-22 11:19",
@@ -5317,7 +5118,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 70
+   "more": 80
   },
   {
    "d": "2026-12-22 11:30",
@@ -5374,7 +5175,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 22
   },
   {
    "d": "2026-12-22 13:57",
@@ -5402,7 +5203,8 @@
    "src": "블로터",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-22 14:39",
@@ -5487,7 +5289,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-22 15:38",
@@ -5530,7 +5332,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 71
+   "more": 80
   },
   {
    "d": "2026-12-22 16:06",
@@ -5824,6 +5626,203 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 04:32",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Morgan Stanley’s 2027 Outlook: What’s Next for SpaceX and Tesla?",
+   "u": "https://finance.yahoo.com/technology/articles/morgan-stanley-2027-outlook-next-193244986.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 05:51",
+   "s": "CRWD",
+   "nm": "크라우드스트라이크 CRWD",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "CrowdStrike’s $43.9B all-stock acquisition of Zscaler: deal math, synergies and risks",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-43-9b-stock-acquisition-205103974.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-23 05:51",
+   "s": "ZS",
+   "nm": "지스케일러 ZS",
+   "f": "sec",
+   "fk": "보안",
+   "b": "",
+   "t": "CrowdStrike’s $43.9B all-stock acquisition of Zscaler: deal math, synergies and risks",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-43-9b-stock-acquisition-205103974.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-23 05:57",
+   "s": "ASML",
+   "nm": "에이에스엠엘 ASML",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "ASML China export curbs outlook: scenarios, odds, and key triggers",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/asml-china-export-curbs-outlook-205727274.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 06:00",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "AI 공조 격돌…삼성 'M&A' vs. LG '자력 승부' - 뉴스톱",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAyYUFjOW1pWnlNNDJVNTJ1MXR0NnF4cjJlbUY1YmtJZFlHUU9nTG54LW1Sd0l5ck5iVXBZQmdmNXpGaFhVVzJJeU4yYV9TTzZLRzN4MXJNTC1EdmRObVE?oc=5",
+   "src": "뉴스톱",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 06:10",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "\"불황땐 공공이 효자\"....DL이앤씨 공공주택 수주잔고 4.3조, 역대 최대 - 소비자가 만드는 신문",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1GVFM5eGNfbmlmRDdNLWxzcUV5dW9tWWZhbEpLVDQyTnhGajZOZmRmZDg0eXlYSGdodVVvdS14Wk5DaHg1VnVBeHNmbUw1V0pUWjNWU3lhYm5CelJYcHM0V0p0SzAxQVBPUGdnTEY0MzA5am8?oc=5",
+   "src": "소비자가 만드는 신문",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-23 07:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[2026 키워드-반도체팹] 삼성물산·삼성E&A·SK에코플랜트, 역대급 수주와 아쉬운 이익률 - www.fetv.co.kr",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5vNEF5WFpiSVN4eTZlSEVrd3ROQTlFQ2psZVRVRUpkOHZKMUVFNXlTYnhNSDlPbTRxdVlGYzdVTjJsMDFkbjRHYkRkVVpEb2JDTlNBSlBYdzc3Y3RnQkxfRm5VTjZtYzdr?oc=5",
+   "src": "www.fetv.co.kr",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 07:15",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "하나證 “대한항공, 2027년 유류비 감소·합병 효과 기대…목표가 상향” - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1SbHM1MHFGT3A3c1F3djlwTlEyWjBORjZBV2tXbWJXWGhhdTJtcElWOWZIQks0dWRPUFIzT2FSakx3eHVhXzk1cVJ2dmFka0toa0dLRg?oc=5",
+   "src": "이투데이",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 07:24",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "“합병 효과 내년부터 본격화”…하나증권, 대한항공 목표가 4만1000→4만5000원 - 매일경제 마켓",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1QcHRVQm1GVWhTRGJQQzNJM3FubzBjTTFwLUhHRzk4VkpIdkZWZ281ai1TWmlZWmxDS2FtX0dQcDFOU0c4MXdQR2VCZFJJaEs4Q0E?oc=5",
+   "src": "매일경제 마켓",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 3
+  },
+  {
+   "d": "2026-12-23 07:38",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "하나증권 \"대한항공, 아시아나 합병 효과 본격화…MRO 공장 완공 기대\" - 팝콘뉴스",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBLLWQtTlZHWWQ5UEhBUXJhQWlsa0tqcHotb2k4YWxWc3NZU1NUVEllczMzY19FSVdsZUV1TndFenRjUXdrME9TdzNBcFRzMnIybF9HQm9qZTl6VU9RRV9saEdfWmVqVGZUVnBIQkZ5bw?oc=5",
+   "src": "팝콘뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 08:12",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[분석] SK이노베이션·SKIET 합병 '체질 개선'…전기차 둔화·분리막 경쟁 정면 돌파 - 파이낸셜포스트",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1JbXotcEZGOUhnSzJxQjgwT1JzR2FlT3ZmcHY3d0ZZMl9rUjZPMGdsTE9xNmdwZG5peXdTWFRUblRKRHVmazlyM0hkblc4RWxUTTVTdHdCYlZQY1FTVnRGWlNES043bHcyS0Q3MVhnSXBvbU1L?oc=5",
+   "src": "파이낸셜포스트",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 08:12",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "[분석] SK이노베이션·SKIET 합병 '체질 개선'…전기차 둔화·분리막 경쟁 정면 돌파 - 파이낸셜포스트",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1JbXotcEZGOUhnSzJxQjgwT1JzR2FlT3ZmcHY3d0ZZMl9rUjZPMGdsTE9xNmdwZG5peXdTWFRUblRKRHVmazlyM0hkblc4RWxUTTVTdHdCYlZQY1FTVnRGWlNES043bHcyS0Q3MVhnSXBvbU1L?oc=5",
+   "src": "파이낸셜포스트",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 08:42",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "테슬라 대규모 수주에도…삼성SDI 목표가 17% 하향 - 파이낸셜뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBrMnRuc0drQlpZRWdGRFFsNk9BcnZZX1ZrUHhxZDlKZWRuS2U0aUxwNzJXVG5TaWUwNExSZUdMZU9jOVM3cml5eldUMTFBRkV3SFlHYkttQU15Zw?oc=5",
+   "src": "파이낸셜뉴스",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 08:47",
+   "s": "010140.KS",
+   "nm": "삼성중공업",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "유진투자證 \"삼성중공업, 고선가 수주 효과 2028년까지…FLNG·FDC로 성장 동력 확보\" - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT2w1enZKZS1iZ1lOM2VtbThZYkVPM2txa0dIUmhEdDI0Nm5TbjkzVkVySnBsODdjcXZONEl2c2pFbmdBbzV6M3p3UG5zSTFMbzdJcGktYmxNbUdXX2tNSGI0V0hkSXhhT3BYVUJ4M1BIMU5IblNfUHhZSExacFdxdG9yLXdLSy15?oc=5",
+   "src": "Chosunbiz",
+   "ma": false,
+   "warn": false,
    "big": false
   }
  ]
