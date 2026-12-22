@@ -1,176 +1,6 @@
 [
  {
   "d": "2026-12-14",
-  "id": "old",
-  "k": "조선·방산",
-  "new": false,
-  "q": "한국 전력기기 반등은 미국 전력망 인허가법 덕분인가, 돈이 정말 다시 들어오나",
-  "reason": "공부한 적 없음",
-  "flowing": "mixed",
-  "flow_note": "7종목 한 달 가운데 값 +10.1%로 지도 전체(-0.1%)보다 세요. 하지만 석 달 -30.1%, 200일선 위 0개예요. 미국 전기제품 업종 그룹은 28점이고, 추천 144종목에 전력기기 회사는 TRNS 하나뿐이에요.",
-  "num": {
-   "n": 7,
-   "r1m": 10.1,
-   "r3m": -30.1,
-   "a50": 3,
-   "a200": 0,
-   "a50h": [
-    0,
-    2,
-    3
-   ],
-   "acc": 28,
-   "dis": 24,
-   "pw": 2,
-   "tr": "up"
-  },
-  "hyp": [
-   {
-    "t": "미국 전력망 인허가법(BAAJA) 통과가 전력기기 반등을 불렀다",
-    "for": [
-     "상원 11/19 62대33, 하원 12/1 249대176으로 통과했어요 (CNBC 2026-11-20, 레이티튜드 미디어 2026-12-01)",
-     "12/3 HD현대일렉트릭 +20.08%, 효성중공업 +13.61% 올랐어요. 한 달 +22.8% 중 대부분이 이날이에요 (톱스타뉴스 2026-12-03)"
-    ],
-    "against": [
-     "다음 날 12/4 세 종목 모두 8~9% 빠졌어요. 그날 두 종목에 공매도 945억원이 몰렸어요 (네이트 2026-12-05, 톱스타뉴스)",
-     "대형 변압기 납기가 2~3년이라 법 효과가 실적에 오는 건 빨라야 2028년 무렵이에요 (인더스트리얼세이지, 우드맥켄지 조사)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "주문·매출은 계속 늘어서 크게 빠진 뒤 되돌림이다",
-    "for": [
-     "HD현대일렉트릭 3분기 매출 1조1799억원으로 분기 최대, 남은 주문 약 88억달러예요 (뉴스토마토 2026-10-27)",
-     "내년 배전변압기 매출이 약 3000억원으로 2배 넘게 늘 거라고 회사가 말했어요 (MTN 2026-10-27)"
-    ],
-    "against": [
-     "3분기 영업이익은 +15.1%로 2분기 +37%보다 느려졌고 이익률도 낮아졌어요 (뉴스토마토 2026-10-27, 디지털데일리 2026-07-28)",
-     "증권사들이 목표가를 줄줄이 내렸어요. HD현대일렉트릭은 110만원으로 내렸어요 (이투데이, 날짜 확인 못 함)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "법이 아니라 AI 투자 분위기를 따라 움직이는 반등이다",
-    "for": [
-     "12/4 오픈AI 연환산 매출이 500억달러에서 멈췄다는 보도에 코스피가 -5% 넘게 빠졌고 전력기기도 같이 빠졌어요 (전자신문 2026-12-05)",
-     "반도체 업종 상장지수펀드(SMH) 3달 -21.1%, 유틸리티 업종 펀드(XLU) 50일선 아래예요 (위 숫자)"
-    ],
-    "against": [
-     "같은 기간 조선·방산은 50일선을 못 되찾았어요. 전력기기만 법 소식 날 튀어서, 법 자체의 효과도 있어 보여요"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "전력기기 반등의 계기는 미국 인허가법 통과가 맞아 보여요. 그런데 다음 날 절반쯤 되돌렸고, 200일선 위는 0개예요. HD현대일렉트릭 이익 증가도 느려져서 돈이 다시 들어온다고 하기엔 반대 근거가 팽팽해요. 조선은 이 이야기와 따로 약해요.",
-  "why": "",
-  "wrong": "12/3에 오른 만큼을 다 내주고 HD현대일렉트릭·효성중공업이 50일선 아래로 다시 내려가거나, 4분기 영업이익 증가율이 10% 아래로 떨어지면 이 가설은 틀린 거예요.",
-  "next": "2027년 1월 말 4분기 실적을 봐요(영업이익 +15% 넘나, 남은 주문 88억달러 넘나). 50일선 위 3개가 유지되고 200일선을 넘는지, 1월 초 12월 배 주문도 확인해요.",
-  "chain": [],
-  "chk": [
-   "BAAJA 12/1 의회 통과: 맞음. 하원 249대176이에요. 12/3 대통령 서명은 일부 매체만 보도해서 공식 확인은 못 했어요",
-   "230킬로볼트 넘는 송전선 승인이 빨라진다: 확인 못 함. 송전 계획·연결 간소화와 연방에너지규제위원회 권한 조항만 확인했어요",
-   "HD현대일렉트릭 남은 주문 26.6% 증가: 확인 못 함. 2분기 +29.6%(84.9억달러), 3분기 약 88억달러로 보도됐어요",
-   "전력기기 3사 50일선 회복: 숫자가 달라요. 지금 숫자로는 LS ELECTRIC이 50일선 아래이고, 50일선 위 3개에는 HD한국조선해양이 들어 있어요",
-   "11월 배 주문 602만CGT(-22%), 한국 점유율 28%에서 14%, 중국 81%: 맞음 (클락슨리서치 인용 보도 2026-12-06)"
-  ],
-  "src": [
-   {
-    "t": "Senate passes BAAJA permitting reform bill",
-    "u": "https://www.cnbc.com/2026/11/20/baaja-bill-senate-passes-permitting-reform.html",
-    "d": "2026-11-20"
-   },
-   {
-    "t": "House passes BAAJA permitting bill",
-    "u": "https://www.latitudemedia.com/news/house-passes-baaja-permitting-bill/",
-    "d": "2026-12-01"
-   },
-   {
-    "t": "BAAJA Explained: What the 2026 Permitting Law Changes",
-    "u": "https://www.environmentenergyleader.com/articles/45628-baaja-explained",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "HD현대일렉트릭·효성중공업 주가 급등…공매도까지 몰렸다",
-    "u": "https://www.topstarnews.net/news/articleView.html?idxno=16292559",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "하루 8~9% 밀린 전력기기주…美 송전망 투자에 수주 앞당겨질까",
-    "u": "https://m.news.nate.com/view/20261205n02473",
-    "d": "2026-12-05"
-   },
-   {
-    "t": "HD현대일렉트릭, 3분기 영업익 2845억…전년비 15.1%↑",
-    "u": "https://newstomato.com/ReadNews.aspx?no=1318173",
-    "d": "2026-10-27"
-   },
-   {
-    "t": "HD현대일렉트릭 \"빅테크 발주 요구 계속…내년 배전변압기 매출 3000억원 전망\"",
-    "u": "https://news.mtn.co.kr/article/2026102715471115008",
-    "d": "2026-10-27"
-   },
-   {
-    "t": "HD현대일렉트릭, 2분기 영업이익 2870억원…전년비 37%↑",
-    "u": "https://www.ddaily.co.kr/page/view/2026072814585357587",
-    "d": "2026-07-28"
-   },
-   {
-    "t": "아침에 3% 오르던 코스피, 오후엔 5% 폭락",
-    "u": "https://www.etnews.com/20261205000042",
-    "d": "2026-12-05"
-   },
-   {
-    "t": "오픈AI 연환산 매출 두 달째 500억달러…4분기 목표보다 20% 가까이 낮아",
-    "u": "https://www.segye.com/view/20261207500858",
-    "d": "2026-12-07"
-   }
-  ],
-  "px": {
-   "009540.KS": 261500.0,
-   "042660.KS": 51500.0,
-   "012450.KS": 698000.0,
-   "267260.KS": 511000.0,
-   "010140.KS": 15620.0,
-   "298040.KS": 2054000.0,
-   "010120.KS": 143900.0
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "전력기기",
-    "d": "2026-10-27",
-    "t": "HD현대일렉트릭 이익 증가가 느려지고 해외 일부 공사의 남는 돈이 줄었어요",
-    "hit": "3분기 영업이익 2845억원 +15.1%(2분기 +37%), 이익률 약 24%로 전 분기보다 낮아졌어요",
-    "who": [
-     {
-      "n": "뉴스토마토",
-      "d": "2026-10-27",
-      "u": "https://newstomato.com/ReadNews.aspx?no=1318173"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "전력기기",
-    "d": "2026-12-03",
-    "t": "법 통과 소식에 HD현대일렉트릭 +20.08%, 효성중공업 +13.61%가 하루에 올랐어요. 같은 날 공매도도 945억원 몰렸어요",
-    "s": "톱스타뉴스",
-    "u": "https://www.topstarnews.net/news/articleView.html?idxno=16292559"
-   },
-   {
-    "b": "전력기기",
-    "d": "2026-10-27",
-    "t": "HD현대일렉트릭은 큰 기술회사들 주문이 계속 들어와서 내년 배전변압기 매출이 약 3000억원, 2배 넘게 늘 거라고 봤어요",
-    "s": "MTN",
-    "u": "https://news.mtn.co.kr/article/2026102715471115008"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-14",
   "id": "g-medical-nursing-services",
   "k": "돌봄서비스",
   "new": true,
@@ -12839,6 +12669,241 @@
     "t": "사노피는 대표 약 듀피젠트 특허가 2031년쯤 끝나요. 2031~2035년에 빌 매출 약 80억 유로를 인스메드로 메우려 해요",
     "s": "Fierce Pharma",
     "u": "https://fiercepharma.com/pharma/sanofi-inks-41b-insmed-buyout-post-dupixent-growth-drivers"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-23",
+  "id": "sec",
+  "k": "보안",
+  "new": false,
+  "q": "보안 물길에 돈이 왜 아직 세게 오나, AI 해킹 피해가 진짜 이유인가",
+  "reason": "공부 뒤 큰 소식 2건: Cloudflare Soars 6% as Microsoft CEO Warns AI Cyber Costs Co / Nadella Warns AI Cyberattacks Could Be a “Permanent Tax on t",
+  "flowing": "yes",
+  "flow_note": "14종목 모두 50·200일선 위(한 달 전 4개). 한 달 가운데 +37.8%로 지도 전체 +9.3%보다 세요. 장비 업종 그룹 2·3위, 추천 150종목에 보안 6개예요.",
+  "num": {
+   "n": 14,
+   "r1m": 37.8,
+   "r3m": 25.1,
+   "a50": 14,
+   "a200": 14,
+   "a50h": [
+    4,
+    10,
+    14
+   ],
+   "acc": 95,
+   "dis": 53,
+   "pw": 4,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "AI 해킹이 실제 피해로 번져 보안 지출이 늘어요",
+    "for": [
+     "메릴랜드 12-11 비상사태, 최소 17개 주 실업급여 시스템 피해, 노동부 수사 중 (Maryland Matters·Fox Baltimore 12-11)",
+     "올스테이트 12-15 공시: 11-18 침입이 AI 공격으로 보인다 (CIO Dive·SecurityWeek)",
+     "LG엔솔 12-07 전 세계 공장 멈춤, 멈춘 부문 매출 7.66조 원(32.4%) (머니투데이방송·코리아타임스)",
+     "나델라 12-20~21: 새 AI 모델마다 보안 비용이 '영구적인 세금'처럼 오른다 (FourWeekMBA·Anadolu)"
+    ],
+    "against": [
+     "올스테이트·메트라이프는 '중요 사고' 항목이 아닌 '기타' 항목으로 공시, 올스테이트는 재무 영향 크지 않다 함 (CIO Dive 12-15)",
+     "보안주 13개 내년 이익 대비 주가 가운데 67배, 관련 ETF 올해 +76%로 비싸요 (TIKR, WSJ 칼럼 인용 12-07)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "나라 예산·규칙이 보안 돈을 밀어줘요",
+    "for": [
+     "2027 민간 정보보호 예산 5,265억 원, +44.9%, AI 사이버 쉴드돔 550억 원 새로 편성 (머니투데이방송 12-04)",
+     "12-18 범정부 대책: 해킹 처벌 2배, 신고 창구 하나로 (지디넷 12-18)"
+    ],
+    "against": [
+     "금융사 보안 예산 1,330억 원 미집행 사례가 있어요. 예산이 매출로 바뀌려면 시간이 걸려요",
+     "업계는 AI 투자를 늘려도 예산이 모자란다고 해요 (머니투데이방송 12-09)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "에이전트 신원 보안 인수 경쟁이 기대를 키워요",
+    "for": [
+     "팔로알토 12-17 클러치 인수 발표, 올해 9번째 인수 (SecurityWeek·SDxCentral)"
+    ],
+    "against": [
+     "인수값은 공개 안 됨, 5억 달러는 보도뿐이고 클러치 반복 매출은 약 1천만 달러로 작아요",
+     "제프리스 12-11: 2027년엔 주가 배수가 더 오르기 어렵다 (Stocktwits)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 아직 세게 와요. 가장 그럴듯한 이유는 AI 해킹이 실제 피해(주 정부·보험사·LG엔솔 공장)로 번진 거예요. 나델라 경고와 한국 예산 +44.9%가 뒤를 받쳐요. 다만 피해 회사 다수가 '중요하지 않다'고 했고 주가 배수가 높아요.",
+  "why": "AI를 쓴 공격이 실제 피해로 번졌어요. 12-11 메릴랜드가 비상사태를 선포했고 최소 17개 주가 당했어요. 12-15 올스테이트가 AI 공격이라고 공시했고, 12-07 LG엔솔 공장이 멈췄어요. 나델라는 AI 보안 비용을 '영구적인 세금'이라고 했고, 한국 정보보호 예산은 +44.9%예요.",
+  "wrong": "피해 회사들이 계속 '영향 없음'이라 하고, 다음 실적에서 새 반복 매출이 빨라지지 않으면 공포만 반영된 거예요. 50일선 위 종목이 줄고 한국 소형주가 먼저 꺾이면 신호예요.",
+  "next": "2027-01-01 새 암호 구매 규칙 시행, 01-26 컴볼트 구독 반복 매출 12.05억 달러 이상, 메릴랜드 실업급여 시스템 복구, 50일선 위 14개가 10개 아래로 줄어드는지",
+  "chain": [
+   {
+    "n": "위협 탐지",
+    "sub": "AI 공격 막",
+    "note": "매일 오는 AI 공격을 기계 속도로 막아야 해서 플랫폼 회사가 먼저 돈을 벌어요",
+    "cos": [
+     "팔로알토 PANW",
+     "크라우드스트라이크 CRWD",
+     "안랩"
+    ],
+    "why": [
+     {
+      "nm": "팔로알토 PANW",
+      "why": "1년 매출 전망 145.2~145.7억 달러로 올림, 클러치 인수 12-17, 석 달 +31.7%"
+     },
+     {
+      "nm": "크라우드스트라이크 CRWD",
+      "why": "반복 매출 62.6억 달러 +27%, 매출 증가율 23→28%로 빨라짐. 지스케일러 인수 희석 걱정"
+     },
+     {
+      "nm": "안랩",
+      "why": "3분기 영업이익 109억 원으로 늘었어요. 석 달 +402%, 이미 크게 오름"
+     }
+    ]
+   },
+   {
+    "n": "공장망 보안",
+    "sub": "공장 지키기",
+    "note": "LG엔솔처럼 공장이 멈추면 손해가 매출의 3분의 1이라, 공장망을 나누고 지키는 데 돈이 가요",
+    "cos": [
+     "지니언스",
+     "포티넷 FTNT"
+    ],
+    "why": [
+     {
+      "nm": "지니언스",
+      "why": "망 접근 제어. 석 달 +246%, 이미 크게 오름"
+     },
+     {
+      "nm": "포티넷 FTNT",
+      "why": "방화벽 장비, 한 달 +48.4%, 1년 고점에서 -1.0%"
+     }
+    ]
+   },
+   {
+    "n": "데이터 복구",
+    "sub": "멈춤 뒤 복구",
+    "note": "공격을 다 막을 수 없어서 빨리 되살리는 백업이 필수예요",
+    "cos": [
+     "루브릭 RBRK",
+     "컴볼트 CVLT"
+    ],
+    "why": [
+     {
+      "nm": "루브릭 RBRK",
+      "why": "10월 분기 매출 4.62억 달러 +32%, 전망 올림"
+     },
+     {
+      "nm": "컴볼트 CVLT",
+      "why": "구독 반복 매출 11.04억 달러 +20%, 다음 실적 2027-01-26"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "메릴랜드 12-11 비상사태, 최소 17개 주: 맞음 (Maryland Matters 12-11, Fox Baltimore AP 인용)",
+   "보험사 4곳 AI 공격 공시: 숫자가 다름. 4곳 피해는 맞지만 AI라고 밝힌 곳은 올스테이트뿐이고 아텐은 AI를 말하지 않았어요",
+   "메트라이프·아텐·프린시펄이 24시간 안에 공시: 확인 못 함",
+   "LG엔솔 공장 멈춤: 맞음. 12-07 국내외 전 공장, 멈춘 부문 매출 7.66조 원(32.4%)",
+   "팔로알토 클러치 약 5억 달러: 인수 발표는 맞음(12-17). 값은 회사가 밝히지 않았고 보도로만 5억 달러예요"
+  ],
+  "src": [
+   {
+    "t": "Moore declares state of emergency following AI attack on unemployment insurance site",
+    "u": "https://marylandmatters.org/2026/12/11/moore-declares-state-of-emergency-following-ai-attack-on-unemployment-insurance-site/",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "Maryland among at least 17 states hit by AI attacks on unemployment systems, AP says",
+    "u": "https://foxbaltimore.com/news/local/maryland-among-at-least-17-states-hit-by-ai-attacks-on-unemployment-systems-ap-says",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "Allstate, MetLife, Athene insurance attacks AI",
+    "u": "https://www.ciodive.com/news/allstate-metlife-athene-insurance-attacks-AI/886090/",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "Cyberattack wave hits US insurers as MetLife, Athene, Allstate come forward",
+    "u": "https://securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "LG Energy Solution suspends global production after cyberattack",
+    "u": "https://www.koreatimes.co.kr/business/companies/20261207/lg-energy-solution-suspends-global-production-after-cyberattack",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "Nadella Warns of a 'Permanent Tax' From Each New AI Model",
+    "u": "https://fourweekmba.com/ai-nadella-warns-of-a-permanent-tax-from-each-new-ai-model/",
+    "d": "2026-12-21"
+   },
+   {
+    "t": "Palo Alto Networks confirms Clutch Security deal following reported $500M talks",
+    "u": "https://securityweek.com/palo-alto-networks-confirms-clutch-security-deal-following-reported-500m-talks",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "과기정통부 보안 예산 45% 늘었다...AI 신규 사업에 보안업계 '기대감'",
+    "u": "https://news.mtn.co.kr/article/2026120415454588888",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "정부 \"패치 정보 한곳서 제공...금융·의료 등 분야별 보안 대책 마련\"",
+    "u": "https://zdnet.co.kr/view?no=20261218105611",
+    "d": "2026-12-18"
+   },
+   {
+    "t": "Cybersecurity Stocks Face Less Multiple Expansion In 2027, Jefferies Says",
+    "u": "https://stocktwits.com/news/equity/markets/cybersecurity-stocks-face-less-multiple-expansion-in-2027-jefferies-says-agentic-ai-offers-estimate-upside/cN589tsR9y0",
+    "d": "2026-12-11"
+   }
+  ],
+  "px": {
+   "CRWD": 256.12,
+   "PANW": 493.26,
+   "ZS": 286.19,
+   "053800.KQ": 342500.0,
+   "CVLT": 180.92,
+   "OKTA": 224.23,
+   "042510.KQ": 25250.0,
+   "263860.KQ": 62600.0,
+   "NET": 398.0,
+   "LAES": 2.95,
+   "RBRK": 139.4,
+   "FTNT": 195.13,
+   "CHKP": 177.69,
+   "FFIV": 453.54
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-12-04",
+    "t": "2027년 한국 민간 정보보호 예산 5,265억 원, 올해보다 44.9% 늘었어요. AI 사이버 쉴드돔 550억 원을 새로 편성했어요",
+    "s": "머니투데이방송",
+    "u": "https://news.mtn.co.kr/article/2026120415454588888"
+   },
+   {
+    "b": "공장망 보안",
+    "d": "2026-12-07",
+    "t": "LG엔솔은 공격을 알아챈 지 두 시간 반 만에 시스템을 끊었고, 멈춘 부문 매출이 7.66조 원으로 전체의 32.4%예요",
+    "s": "머니투데이방송",
+    "u": "https://news.mtn.co.kr/article/2026120710255785812"
+   },
+   {
+    "b": "",
+    "d": "2026-12-18",
+    "t": "정부 종합대책: 해킹 처벌을 2배로 올리고 신고 창구를 하나로 합쳐요. 금융·의료 분야별 보안 대책도 만들어요",
+    "s": "지디넷코리아",
+    "u": "https://zdnet.co.kr/view?no=20261218105611"
    }
   ],
   "applied": true

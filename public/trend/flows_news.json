@@ -1,7 +1,7 @@
 {
- "t": "2026-12-22T22:27:31+09:00",
+ "t": "2026-12-23T00:27:25+09:00",
  "n": 400,
- "new": 1,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,79 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-17 01:24",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "HD현대마린솔루션, 'Goltens' 인수에 3379억 현금출자 - 엔지오프레스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9MQnhscmRBR3RtYTBZLWd2bFRyQWUxUWphZTJSbzhHallKaWtvRGxrdmtjT2VLU1Rwd2JYV2k4YkRQQ0hZUzByanljZ2NPcFNzbkNBREhNSEpqbDA2NjRsUkc2MUtJeWdt0gFsQVVfeXFMTzU5bnROQ0V1Uno4bENxV0hQNTlSZl9MMXRXcmNWQUdTeXhvREpfODBNSGhyTl85VkdnSW1HTXFhUzlCeDF2SXF3OEZNYUFBSkh5LWZweHFLVDV4dEd2TldGRTNmV1I1T3c4a09s?oc=5",
-   "src": "엔지오프레스",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 33
-  },
-  {
-   "d": "2026-12-17 02:00",
-   "s": "PANW",
-   "nm": "팔로알토 PANW",
-   "f": "sec",
-   "fk": "보안",
-   "b": "위협 탐지",
-   "t": "Anthropic, Palo Alto Networks, Adobe, ServiceNow, and Databricks Lead Top Honors in Constellation Research's 2026 Enterprise Awards",
-   "u": "https://finance.yahoo.com/technology/ai/articles/anthropic-palo-alto-networks-adobe-170000714.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 02:00",
-   "s": "ANT",
-   "nm": "앤트로픽 ANT",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "최전선 모델",
-   "t": "Anthropic, Palo Alto Networks, Adobe, ServiceNow, and Databricks Lead Top Honors in Constellation Research's 2026 Enterprise Awards",
-   "u": "https://finance.yahoo.com/technology/ai/articles/anthropic-palo-alto-networks-adobe-170000714.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 02:13",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Anthropic in talks to buy $17 billion in Nvidia chips",
-   "u": "https://finance.yahoo.com/markets/stocks/article/anthropic-in-talks-to-buy-17-billion-in-nvidia-chips-171327710.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 2
-  },
-  {
-   "d": "2026-12-17 02:13",
-   "s": "ANT",
-   "nm": "앤트로픽 ANT",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "최전선 모델",
-   "t": "Anthropic in talks to buy $17 billion in Nvidia chips",
-   "u": "https://finance.yahoo.com/markets/stocks/article/anthropic-in-talks-to-buy-17-billion-in-nvidia-chips-171327710.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 10
-  },
   {
    "d": "2026-12-17 03:57",
    "s": "034730.KS",
@@ -1735,7 +1662,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 37
   },
   {
    "d": "2026-12-18 08:43",
@@ -1809,7 +1736,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 509
+   "more": 514
   },
   {
    "d": "2026-12-18 09:13",
@@ -1824,7 +1751,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-18 09:18",
@@ -1897,7 +1824,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-18 09:57",
@@ -2440,7 +2367,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 155
+   "more": 156
   },
   {
    "d": "2026-12-18 17:03",
@@ -2752,7 +2679,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-19 02:15",
@@ -3005,7 +2932,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 93
+   "more": 95
   },
   {
    "d": "2026-12-19 07:34",
@@ -3314,7 +3241,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-20 06:11",
@@ -3555,7 +3482,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-20 15:59",
@@ -3893,7 +3820,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-21 00:54",
@@ -4006,8 +3933,9 @@
    "u": "https://www.barchart.com/story/news/9372761/a-8-6-billion-reason-to-buy-cloudflare-stock-now?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
-   "warn": false,
-   "big": true
+   "warn": true,
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-21 06:35",
@@ -4050,7 +3978,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 42
+   "more": 45
   },
   {
    "d": "2026-12-21 07:20",
@@ -4206,7 +4134,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-21 08:00",
@@ -4291,7 +4219,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-21 08:18",
@@ -4306,7 +4234,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 41
+   "more": 44
   },
   {
    "d": "2026-12-21 08:29",
@@ -4335,7 +4263,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 100
+   "more": 105
   },
   {
    "d": "2026-12-21 08:53",
@@ -4406,7 +4334,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 88
+   "more": 93
   },
   {
    "d": "2026-12-21 09:39",
@@ -4549,7 +4477,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 92
+   "more": 99
   },
   {
    "d": "2026-12-21 14:27",
@@ -4732,7 +4660,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 15
   },
   {
    "d": "2026-12-21 18:53",
@@ -4902,7 +4830,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 14
   },
   {
    "d": "2026-12-22 00:33",
@@ -4917,7 +4845,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-22 01:07",
@@ -5185,7 +5113,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 434
+   "more": 500
   },
   {
    "d": "2026-12-22 09:00",
@@ -5200,7 +5128,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 33
   },
   {
    "d": "2026-12-22 09:05",
@@ -5272,7 +5200,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-22 09:27",
@@ -5357,7 +5285,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 55
+   "more": 64
   },
   {
    "d": "2026-12-22 10:45",
@@ -5400,7 +5328,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-22 10:50",
@@ -5500,7 +5428,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-22 11:14",
@@ -5515,7 +5443,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-22 11:19",
@@ -5530,7 +5458,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 38
   },
   {
    "d": "2026-12-22 11:30",
@@ -5587,7 +5515,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-22 13:57",
@@ -5686,7 +5614,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-22 15:38",
@@ -5729,7 +5657,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 35
+   "more": 44
   },
   {
    "d": "2026-12-22 16:06",
@@ -5827,6 +5755,76 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 22:24",
+   "s": "PANW",
+   "nm": "팔로알토 PANW",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "Nadella Warns AI Cyberattacks Could Be a “Permanent Tax on the World.” Palo Alto Is First in Line to Collect",
+   "u": "https://www.tikr.com/blog/nadella-warns-ai-cyberattacks-could-be-a-permanent-tax-on-the-world-palo-alto-is-first-in-line-to-collect?ref=yahoofinance&tlnk=yf-261222-6pp22g32&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 22:35",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대중공업, 이지스구축함 다산정약용함 조기 인도... SK이노베이션, SKIET 흡수합병 승인 [시경Today-조선·배터리] - 시장경제신문",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ZcFpRWVdGcGR3YV9ReVcxQ2hRZmZjQ014SnJDVkUxOWFoZUNlakRnSjNLWlBueXNESDBBMHF1dEhISkNpc1JPUmZ5REJkUXozM21mNmRCM1oybDJ6cEpjSy0ySXpvYlk1YUx2amVHTU8?oc=5",
+   "src": "시장경제신문",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 22:40",
+   "s": "CRWV",
+   "nm": "코어위브 CRWV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "‘Big Short’ Investor Steve Eisman Warns CoreWeave May Go Bankrupt. Is IREN the Safer AI Cloud Stock?",
+   "u": "https://247wallst.com/investing/2026/12/22/big-short-investor-steve-eisman-warns-coreweave-may-go-bankrupt-is-iren-the-safer-ai-cloud-stock/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 22:59",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Billionaire David Tepper Is Invoking 1929 to Warn About AI Spending. Should You Sell Nvidia and Micron Stock?",
+   "u": "https://www.fool.com/investing/2026/12/22/billionaire-david-tepper-is-invoking-1929-to-warn-about-ai-spending-should-you-sell-nvidia-and-micron-stock/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 00:03",
+   "s": "COHR",
+   "nm": "코히런트 COHR",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "BofA’s Vivek Arya Upgraded Coherent to Buy With a $325 Target Last Week. Today It’s Tumbling 12% as Chip Stocks Sell Off on China Curbs",
+   "u": "https://247wallst.com/investing/2026/12/22/bofas-vivek-arya-upgraded-coherent-to-buy-with-a-325-target-last-week-today-its-tumbling-12-as-chip-stocks-sell-off-on-china-curbs/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
    "big": false
   }
  ]
