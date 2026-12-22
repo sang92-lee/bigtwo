@@ -1,7 +1,7 @@
 {
- "t": "2026-12-22T16:27:39+09:00",
+ "t": "2026-12-22T18:27:26+09:00",
  "n": 400,
- "new": 11,
+ "new": 9,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,106 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-16 17:07",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "HD현대마린솔루션, 골텐스 인수 매수인 지위 종속회사로 이전… 간접취득 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1NS3hTM00xdGp3THJNU1NGWUZnMlNfRzVPR3R5cWdldDY3cUhyUUJZZHBYUUxFYklrRVg2LVNKTjNHaVJOZlVaZUJQdW1CNERyTTdENnVpTWVpTWE3WjlCb3cwQngza2JCVXprMA?oc=5",
-   "src": "파이낸스투데이",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 13
-  },
-  {
-   "d": "2026-12-16 18:48",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Nvidia Gets Favorable Backing From EU Court Against EC's Decision to Review its Acquisition of Run:ai",
-   "u": "https://finance.yahoo.com/technology/articles/nvidia-gets-favorable-backing-eu-094815759.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
-  {
-   "d": "2026-12-16 19:41",
-   "s": "011070.KS",
-   "nm": "LG이노텍",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "고객사가 투자비 지원하는 FC-BGA…LG이노텍 대규모 증설의 의미는? - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1qVTIzSkt1c3czUGo4T2xicjloSmVweHB6RUJBV0FqX3dmUloySDV0Q1FRVnlSMHhncjRRVDZxa3R2MjZPY2VxVTItS1pKMTBQM3A2VTNRUncwUnB3QVpQT1RkSXIzaXZGa0hoa3JGUEhBVnPSAXdBVV95cUxORTdVRnN5NlJFekFzVGVMRDUyeWNCQ2RNWm15TFZSWHBYTlZSWDVtSC0tRW5CZV93X3FPcVhjZGN4UjY5UlFJZGE0eFBuSTZvWG91emxrNS1SSFowQTNEUW5QaUVBOFdwSTdQZjdNeFR4RVcwQnRtYw?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 20:30",
-   "s": "CRWD",
-   "nm": "크라우드스트라이크 CRWD",
-   "f": "sec",
-   "fk": "보안",
-   "b": "위협 탐지",
-   "t": "Zscaler Sinks 10% in a Week as Michael Burry Warns CrowdStrike’s Model Is “Vulnerable as AI Iterates”",
-   "u": "https://www.tikr.com/blog/zscaler-sinks-10-in-a-week-as-michael-burry-warns-crowdstrikes-model-is-vulnerable-as-ai-iterates?ref=yahoofinance&tlnk=yf-261216-qcfw4fvh&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 20:30",
-   "s": "ZS",
-   "nm": "지스케일러 ZS",
-   "f": "sec",
-   "fk": "보안",
-   "b": "",
-   "t": "Zscaler Sinks 10% in a Week as Michael Burry Warns CrowdStrike’s Model Is “Vulnerable as AI Iterates”",
-   "u": "https://www.tikr.com/blog/zscaler-sinks-10-in-a-week-as-michael-burry-warns-crowdstrikes-model-is-vulnerable-as-ai-iterates?ref=yahoofinance&tlnk=yf-261216-qcfw4fvh&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 23:56",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Natural Language Processing for Customer Services Market Outlook, 2032 | AWS, Google, IBM, Microsoft, Genesys and Zendesk Dominate",
-   "u": "https://finance.yahoo.com/technology/ai/articles/natural-language-processing-customer-services-145600992.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 00:07",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Elon Musk says Charlie Munger listed ‘all the ways Tesla would fail,’ and he agreed with one grim warning",
-   "u": "https://www.thestreet.com/investing/elon-musk-says-charlie-munger-listed-all-the-ways-tesla-would-fail-and-he-agreed-with-one-grim-warning?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-17 01:00",
    "s": "BE",
@@ -1652,7 +1552,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-18 03:59",
@@ -1877,7 +1777,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-18 08:43",
@@ -1951,7 +1851,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 489
+   "more": 494
   },
   {
    "d": "2026-12-18 09:13",
@@ -1966,7 +1866,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-18 09:18",
@@ -2024,7 +1924,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-18 09:55",
@@ -2039,7 +1939,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-18 09:57",
@@ -2468,7 +2368,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 46
+   "more": 47
   },
   {
    "d": "2026-12-18 14:31",
@@ -2582,7 +2482,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 151
+   "more": 152
   },
   {
    "d": "2026-12-18 17:03",
@@ -2894,7 +2794,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-19 02:15",
@@ -3147,7 +3047,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 79
+   "more": 84
   },
   {
    "d": "2026-12-19 07:34",
@@ -3456,7 +3356,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-20 06:11",
@@ -3682,7 +3582,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-20 15:54",
@@ -3697,7 +3597,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-20 15:59",
@@ -3838,7 +3738,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 273
+   "more": 274
   },
   {
    "d": "2026-12-20 19:25",
@@ -4192,7 +4092,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 33
   },
   {
    "d": "2026-12-21 07:20",
@@ -4333,7 +4233,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-21 07:56",
@@ -4348,7 +4248,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-21 08:00",
@@ -4433,7 +4333,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 35
   },
   {
    "d": "2026-12-21 08:18",
@@ -4448,7 +4348,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 32
   },
   {
    "d": "2026-12-21 08:29",
@@ -4477,7 +4377,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 79
+   "more": 85
   },
   {
    "d": "2026-12-21 08:53",
@@ -4548,7 +4448,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 68
+   "more": 73
   },
   {
    "d": "2026-12-21 09:39",
@@ -4691,7 +4591,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 71
   },
   {
    "d": "2026-12-21 14:27",
@@ -4874,7 +4774,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 3
   },
   {
    "d": "2026-12-21 18:53",
@@ -4987,7 +4887,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-21 23:46",
@@ -5058,7 +4958,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-22 02:46",
@@ -5073,6 +4973,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-22 04:13",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 필리핀 라구나 10.05km 도로 3146억 수주 - 국민기자뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE15eS1zdFhtUXNKUGhFYXZMS3dqbWc2SlpjTXlQZ3JFQURkcEdvWU1wNGhxVTBhMzJDNlNXeTJHai0wRXN3aF9HaXBubGpjSThHWUFYUDRGaUctR2tNVTQ3dDZFRkswckXSAWdBVV95cUxNeXktc3RYbVFzSlBoRWF2TEt3am1nNkpaY015UGdyRUFEZHBHb1lNcDRocVUwYTMyQzZTV3kyR2otMEVzd2hfR2lwbmxqY0k4R1lBWFA0RmlHLUdrTVU0N3Q2RUZLMHJF?oc=5",
+   "src": "국민기자뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-22 04:20",
@@ -5269,7 +5183,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 158
+   "more": 228
   },
   {
    "d": "2026-12-22 09:00",
@@ -5284,7 +5198,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 9
   },
   {
    "d": "2026-12-22 09:05",
@@ -5327,7 +5241,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-22 09:18",
@@ -5344,6 +5258,21 @@
    "big": true
   },
   {
+   "d": "2026-12-22 09:19",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 필리핀 라구나호 호반도로 건설공사 공동 수주 - 뉴스투데이",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9EOXk4UnhDVUdNUm50Ty1qOXZnbS1kNFhPdFlIQXU0c1Z6ZlJabVp1UHVrV0c3T29CUVdYUFJsb1dlQW5fVGs0NDBqZ0pTclpKckpibXQ5VUhRN2tHM0E?oc=5",
+   "src": "뉴스투데이",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 2
+  },
+  {
    "d": "2026-12-22 09:27",
    "s": "012330.KS",
    "nm": "현대모비스",
@@ -5358,21 +5287,6 @@
    "big": false
   },
   {
-   "d": "2026-12-22 09:39",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[건설브리핑] GS건설·포스코ENC, 필리핀 라구나호 호반도로 수주 외 - 서울파이낸스",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9KM0ZNVmZQd1ZSLU9jZGpaanVxVWNfeWpzWEt4QkpjUnFOMGpralVHRjdjRU5hSWVTdnBwVnNkWFZQU1dRRmdFY1JvSHlZbzE0eXhhd2lZVTdfamxHX1J3cnVMNTRkQ2ZHY0E?oc=5",
-   "src": "서울파이낸스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 3
-  },
-  {
    "d": "2026-12-22 09:55",
    "s": "034730.KS",
    "nm": "SK",
@@ -5385,20 +5299,6 @@
    "ma": true,
    "warn": false,
    "big": true
-  },
-  {
-   "d": "2026-12-22 09:56",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 광명 하안주공12단지아파트 재건축·금천구 독산2구역 재개발 동시 수주 - 데일리하우징",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5sUEphNi05T0Jqd3oyVHUxUkEwN1ZLRmh4b3ZsdElPenBkeHN4YVdVWEJ1LXJLdV80UXpqaE1iS2t5S1RoN3NOSUNaR3l2VWpOSm42WUVxdS01aXJhTzBjTmNyOG1aZmo1aDBhVg?oc=5",
-   "src": "데일리하우징",
-   "ma": false,
-   "warn": false,
-   "big": false
   },
   {
    "d": "2026-12-22 10:03",
@@ -5469,7 +5369,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 28
   },
   {
    "d": "2026-12-22 10:45",
@@ -5512,7 +5412,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-22 10:50",
@@ -5555,7 +5455,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-22 11:06",
@@ -5612,7 +5512,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-22 11:14",
@@ -5627,7 +5527,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-22 11:19",
@@ -5642,7 +5542,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 6
   },
   {
    "d": "2026-12-22 11:30",
@@ -5699,7 +5599,21 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 5
+  },
+  {
+   "d": "2026-12-22 13:57",
+   "s": "437730.KQ",
+   "nm": "삼현",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "삼현, 방위사업청과 레이저대공무기용 전원공급조립체 공급계약 맺어 - 데일리포스트",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAwdVk0LV9FWGVmQllOcFBuT214YUxVNTJEdlN3VWQtQU92c0lKcmRlenJJVzVjOHBNVGgtZkhUeGxwalc1MWxkMnFIamJTOXdOWl94TnFfSVgtdW1JMVJITDBKSjdSdmNCcVRibV9GRdIBc0FVX3lxTE9PX3FEeXB3WHJjc2RveVBQbF9wVWVlYk1zQ09INzgyYVhHNEt4VjRhOElJNXRBVkxlUGtSV2lWODJQS0IwYWtQZ2djNlotTlFJV3ZqWjJBWV81RkFoRzhJbGNiR1ZKVlZQWEp5emhvMmd4dGM?oc=5",
+   "src": "데일리포스트",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-22 14:36",
@@ -5772,6 +5686,20 @@
    "big": false
   },
   {
+   "d": "2026-12-22 15:38",
+   "s": "ETN",
+   "nm": "이튼 ETN",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "Zacks Industry Outlook Highlights Eaton, Emerson Electric, Powell Industries and Franklin Electric",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-industry-outlook-highlights-eaton-063800112.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-22 15:42",
    "s": "096770.KS",
    "nm": "SK이노베이션",
@@ -5812,7 +5740,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 9
   },
   {
    "d": "2026-12-22 16:06",
@@ -5825,6 +5753,76 @@
    "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yOUQ3QUdZclFsamFJSEExaUpDaEpzRmk2cFRqRTJ4OWZxc3JXeFFwRi1IZE1kNmNsX2w4WHZCZVN3SWdrMGw2aDN3VW9EMGRjTVhTQUdCbXR2ZDFpakNqQlJZcjJKOXQzRUdEZms2cmk?oc=5",
    "src": "위키리크스한국",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 16:33",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "MU, NVDA, AMD In Spotlight As Beth Kindig Warns Next-Gen AI Memory Could Worsen DRAM Shortage",
+   "u": "https://stocktwits.com/news-articles/markets/equity/mu-nvda-amd-beth-kindig-next-gen-ai-memory-worsen-dram-shortage/cNdhIOaRa4B?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 16:33",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "MU, NVDA, AMD In Spotlight As Beth Kindig Warns Next-Gen AI Memory Could Worsen DRAM Shortage",
+   "u": "https://stocktwits.com/news-articles/markets/equity/mu-nvda-amd-beth-kindig-next-gen-ai-memory-worsen-dram-shortage/cNdhIOaRa4B?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 16:47",
+   "s": "437730.KQ",
+   "nm": "삼현",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "삼현, 46억 규모 방산 MRO 사업 수주 - 컨슈머타임스",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAxbjB0R3IzdTYybFVyeWZ5Ql93bTFsdzZLYnpCd1k3aEZTV3VNVkVkVFl3dGFRcTVZTjVlZThwZDB3azE5dzQ4WU1XQnNOVVJoREgyeEE1cnEzMXBoRmkxOG1mTFZjRlJZbXc?oc=5",
+   "src": "컨슈머타임스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 17:15",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "DL, 디엘이앤씨 공급계약 금액 3,985억 원으로 정정…매출액 대비 4.79% - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5aUGJzV1RmUG1ENVlkQUVKVXY1aC1GaERTNWxoQllxdTc2ZDFWcm9GM3NYNElBektQMWJvNXhrbjhtQy1jRVBzNGRvd0lkeldCRUR0TS1pSUdZUFFRdFBjMTVVOVhsMDJrUzNzag?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-22 17:35",
+   "s": "278470.KS",
+   "nm": "에이피알",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "K-뷰티테크 대표기업 에이피알, 불법파견 의혹에 근로감독…자회사 합병도 연기 - https://www.ppss.kr/",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9VY0VnNFA4Z2hOUDUtR2RvNGdNYWxYaWlLMElhb25Kb2dudVFUN0k2V3lBUDYzZEZsSE9vZlVjRS04eFRzVFVOc25ESkR5TThOYmMtLV90NVdRa0plNkZENWoxbzM?oc=5",
+   "src": "https://www.ppss.kr/",
+   "ma": true,
    "warn": false,
    "big": false
   }
