@@ -1,272 +1,6 @@
 [
  {
   "d": "2026-12-15",
-  "id": "dc",
-  "k": "데이터센터",
-  "new": false,
-  "q": "데이터센터 물길에서 칩 주문은 느는데 왜 돈은 빠지고, 그 안에서 누구만 버티나?",
-  "reason": "공부 뒤 큰 소식 7건: Opinion: OpenAI Could Get “Absorbed by an Acquirer, Likely M / Bank of America Sends a Chilling Warning to Nvidia Stock Inv",
-  "flowing": "no",
-  "flow_note": "51종목 한 달 가운데 값 -9.4%, 석 달 -26.5%, 50일선 위 7개(1주 전 10개)예요. 큰 거래량은 상승일 158·하락일 227이고, 반도체 ETF는 석 달 -21.1%로 꼴찌예요. 브로드컴·모덱서스·한국 변압기만 예외예요.",
-  "num": {
-   "n": 51,
-   "r1m": -9.4,
-   "r3m": -26.5,
-   "a50": 7,
-   "a200": 4,
-   "a50h": [
-    4,
-    10,
-    7
-   ],
-   "acc": 158,
-   "dis": 227,
-   "pw": 1,
-   "tr": "down"
-  },
-  "hyp": [
-   {
-    "t": "빚으로 짓는 쪽 돈줄이 막혔어요(금리·빚값·공사 멈춤)",
-    "for": [
-     "연준이 12/09 금리를 4~4.25%로 올렸어요(12대0). 2027년 말 4.6% 전망이고, 1월 추가 인상 확률은 약 3분의 2래요 (StockAnalysis·OPB, 2026-12-09)",
-     "엔스케일이 자금을 못 구해 앤트로픽용 웨스트버지니아 공사를 멈췄어요. 엔비디아 보증 협상도 늦어지고 있어요 (TechCrunch, 2026-12-10)",
-     "오라클 5년 부도보험료가 400bp를 넘어 사상 최고예요. 12/04엔 384.87bp였어요 (TIKR 2026-12-09·11, ROIC 2026-12-04)",
-     "숫자: 코어위브 석 달 -50.9%, 오라클 -32.6%는 업종 안 꼴찌권이고, 브로드컴은 50일선 위예요"
-    ],
-    "against": [
-     "메타가 뒤에 있는 코어위브 43억 달러 대출엔 100억 달러 넘게 몰렸어요. 큰손이 받쳐 주면 돈은 아직 모여요",
-     "하이퍼스케일러 투자 안내(마이크로소프트 12월 분기 500억 달러 넘게)는 아직 줄지 않았어요"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "AI 수요 자체가 꺾이는 걱정(오픈AI 매출 정체)",
-    "for": [
-     "오픈AI 연 환산 매출이 약 500억 달러에서 두 달째 제자리래요. 회사 공식 발표는 아니에요 (월스트리트저널, 2026-12-04)",
-     "브로드컴 임원이 상위 5개 고객이 수요의 약 80%라며 다른 신생 클라우드는 안 만난다고 했대요 (TIKR, 날짜 확인 못 함)"
-    ],
-    "against": [
-     "브로드컴 4분기 AI 매출 223억 달러(+245%), 다음 분기 안내 260억 달러(+209%), 2027년 AI 전망은 1,250억 달러로 올렸어요 (SEC 8-K, 2026-12-09)",
-     "아리스타 3분기 매출이 +58.5%였어요. 칩·네트워크 실적은 아직 빨라지고 있어요"
-    ],
-    "conf": "낮음"
-   },
-   {
-    "t": "엔비디아만의 문제(내부통제·조사)가 업종을 끌어내려요",
-    "for": [
-     "엔비디아가 분기 보고서를 늦게 냈고 내부통제 약점을 스스로 밝혔어요. 석 달 -39.5%로 브로드컴(+1.9%)과 크게 갈렸어요"
-    ],
-    "against": [
-     "어플라이드 -26.8%, 램리서치 -33.2%, 코어위브 -50.9%처럼 엔비디아와 직접 상관없는 곳도 같이 빠졌어요. 업종 전체 문제예요"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "found",
-  "sum": "칩 주문은 브로드컴 공시로 확인될 만큼 아직 빨라져요. 돈이 빠지는 쪽은 빚으로 데이터센터를 짓는 곳이에요. 연준 인상, 엔스케일 공사 멈춤, 오라클 부도보험료 400bp가 서로 따로 같은 쪽을 가리켜요. 다만 오라클 12/14 실적 결과는 아직 확인 못 했어요.",
-  "why": "칩 주문은 아직 늘어요. 브로드컴 4분기 AI 매출은 223억 달러(+245%)였고, 다음 분기 안내는 260억 달러예요. 막힌 건 빌려서 짓는 쪽이에요. 연준이 12/09 금리를 올렸고, 엔스케일은 돈을 못 구해 공사를 멈췄고, 오라클 부도보험료는 400bp를 넘었어요. 그래서 큰손이 현금으로 사는 칩만 버텨요.",
-  "wrong": "칩 수요가 문제라면 오라클이 투자나 수주잔고를 줄이고, 1월 말 마이크로소프트·메타가 2027년 투자를 낮추고, 브로드컴 안내가 깎일 거예요. 반대로 엔스케일 자금이 풀리고 코어위브가 반등하면 돈줄 가설이 약해져요.",
-  "next": "오라클 12/14 결과(투자 약 197억 달러 예상, 수주잔고 6,640억 달러 유지?), 1월 연준(인상 확률 약 2/3), 1월 말 마이크로소프트·메타 투자 안내, 엔스케일 1분기 자금, 3월 브로드컴 AI 260억 달러",
-  "chain": [
-   {
-    "n": "맞춤형 칩",
-    "sub": "큰손 현금",
-    "note": "현금 많은 큰손 5곳이 직접 주문하는 맞춤형 칩은 돈줄 위험을 덜 받아요. 주문서를 쥔 설계사가 돈을 벌어요.",
-    "cos": [
-     "브로드컴 AVGO",
-     "마벨 MRVL"
-    ],
-    "why": [
-     {
-      "nm": "브로드컴 AVGO",
-      "why": "4분기 AI 매출 223억 달러(+245%), 맞춤형 칩 +270%로 AI의 약 75%예요. 50일선 위예요"
-     },
-     {
-      "nm": "마벨 MRVL",
-      "why": "맞춤형 칩 2위예요. 다만 석 달 -32%, 루멘텀 인수 부담이 있고 50일선 아래예요"
-     }
-    ]
-   },
-   {
-    "n": "통신 연결",
-    "sub": "AI 네트워크",
-    "note": "칩이 늘수록 칩끼리 잇는 스위치와 광부품이 같이 필요해요. 이것도 큰손 투자에 묶여 있어요.",
-    "cos": [
-     "아리스타 ANET",
-     "코히런트 COHR"
-    ],
-    "why": [
-     {
-      "nm": "아리스타 ANET",
-      "why": "3분기 매출 +58.5%, 4분기 내내 매출이 빨라졌어요. 미너비니 추천 목록에 들었고 RS 81이에요"
-     },
-     {
-      "nm": "코히런트 COHR",
-      "why": "한 달 +9.1%, 50일선 위로 돌아서는 중이에요"
-     }
-    ]
-   },
-   {
-    "n": "변압기",
-    "sub": "전력 병목",
-    "note": "데이터센터가 어디에 서든 변압기는 필요해요. 한국 전기기기 수출이 늘면서 이 갈래만 돌아섰어요.",
-    "cos": [
-     "HD현대일렉트릭",
-     "효성중공업"
-    ],
-    "why": [
-     {
-      "nm": "HD현대일렉트릭",
-      "why": "한 달 +21.4%, 50일선 위, 큰 거래량 상승일 7·하락일 5예요. 11월 전기기기 수출이 +53%였어요"
-     },
-     {
-      "nm": "효성중공업",
-      "why": "한 달 +13.2%, 50일선 위로 돌아서는 중이에요"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "브로드컴 4분기 AI 매출 223억 달러 +245%: 맞음 (SEC 8-K). 다음 분기 AI 안내는 260억 달러예요",
-   "오라클 부도보험료 400bp 넘어 사상 최고: 맞음. 다만 400bp는 TIKR 한 매체만 확인했고, 12/04 384.87bp는 ROIC가 확인했어요",
-   "연준 12/09 인상: 맞음. 0.25%포인트 올려 4~4.25%, 12대0, 2027년 말 4.6% 전망이에요",
-   "엔스케일 공사 멈춤: 맞음 (TechCrunch 등). 2027년 1분기 자금 마련이 목표예요",
-   "12/10 지수 약 -3%: 확인 못 함"
-  ],
-  "src": [
-   {
-    "t": "Broadcom Inc. Form 8-K (4분기 실적)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Broadcom Q4 2026 Earnings Call Transcript",
-    "u": "https://www.benzinga.com/content/64020567/broadcom-q4-2026-earnings-call-transcript",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Fed raises rates by 0.25% to 4–4.25%, projects two more hikes in 2027",
-    "u": "https://stockanalysis.com/news/fed-raises-rates-december-2026/",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "The Federal Reserve raises key interest rate despite pressure from Trump to cut",
-    "u": "https://www.opb.org/article/2026/12/09/federal-reserve-raises-interest-rate-despite-trump-pressure/",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Nscale's Anthropic data center on hold as Nvidia's austerity bites",
-    "u": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "Nscale pauses work on Anthropic's data centre and drops its Anyscale deal",
-    "u": "https://thenextweb.com/news/nscale-monarch-campus-pause-anthropic-anyscale-deal-ends",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "Oracle's Default Swaps Are Over 400 Basis Points at a Record High",
-    "u": "https://www.tikr.com/blog/oracles-default-swaps-are-over-400-basis-points-at-a-record-high-coreweave-is-flashing-the-same-warning",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "Oracle's credit default swaps hit record high as bondholder lawsuit and AI spending weigh",
-    "u": "https://www.roic.ai/news/oracles-credit-default-swaps-hit-record-high-as-bondholder-lawsuit-and-ai-spending-weigh-12-04-2026",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "IREN Sinks 8% as Broadcom Snubs Neoclouds",
-    "u": "https://www.tikr.com/blog/iren-sinks-8-as-broadcom-snubs-neoclouds-we-are-not-interested",
-    "d": "2026-12-14"
-   },
-   {
-    "t": "Oracle ORCL Faces High-Stakes Earnings Test Today After 60% Stock Slide",
-    "u": "https://www.fxleaders.com/news/2026/12/14/oracle-orcl-faces-high-stakes-earnings-test-today-after-60-stock-slide/",
-    "d": "2026-12-14"
-   }
-  ],
-  "px": {
-   "NVDA": 127.53,
-   "TSM": 330.97,
-   "AVGO": 350.8,
-   "MSFT": 439.91,
-   "AMZN": 252.39,
-   "GOOGL": 268.85,
-   "005930.KS": 175900.0,
-   "000660.KS": 1165000.0,
-   "VRT": 172.29,
-   "ETN": 320.37,
-   "267260.KS": 511000.0,
-   "010120.KS": 142900.0,
-   "CARR": 50.17,
-   "MOD": 253.0,
-   "MRVL": 148.86,
-   "COHR": 255.83,
-   "LITE": 574.78,
-   "FN": 332.9,
-   "MTSI": 228.48,
-   "009150.KS": 895000.0,
-   "AMKR": 30.55,
-   "222800.KQ": 97400.0,
-   "353200.KS": 84600.0,
-   "042700.KS": 158900.0,
-   "AMAT": 309.87,
-   "TER": 225.77,
-   "058470.KQ": 50300.0,
-   "095340.KQ": 106400.0,
-   "CRWV": 40.75,
-   "BE": 175.94,
-   "WMB": 68.64,
-   "KMI": 31.03,
-   "ET": 18.72,
-   "126340.KQ": 101700.0,
-   "089890.KQ": 26800.0,
-   "006400.KS": 453500.0,
-   "373220.KS": 330000.0,
-   "000500.KS": 239000.0,
-   "001440.KS": 20350.0,
-   "298040.KS": 2080000.0,
-   "062040.KS": 129500.0,
-   "GEV": 684.93,
-   "PWR": 596.07,
-   "LRCX": 182.15,
-   "KLAC": 142.1,
-   "ASML": 1313.11,
-   "240810.KQ": 67700.0,
-   "084370.KQ": 72100.0,
-   "281820.KS": 95700.0,
-   "FLNC": 5.0,
-   "ORCL": 97.18
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [],
-  "memo": [
-   {
-    "b": "맞춤형 칩",
-    "d": "2026-12-09",
-    "t": "브로드컴 맞춤형 칩 매출이 +270%로 AI 매출의 약 75%예요. 2027년 AI 전망은 1,150억 달러에서 1,250억 달러로 올렸어요",
-    "s": "Benzinga(실적 발표 녹취)",
-    "u": "https://www.benzinga.com/content/64020567/broadcom-q4-2026-earnings-call-transcript"
-   },
-   {
-    "b": "",
-    "d": "2026-12-09",
-    "t": "연준 인상 뒤 CME 금리 예측 도구는 1월에 한 번 더 올릴 확률을 약 3분의 2로 봐요. 금리는 2028년에야 내린다는 전망이에요",
-    "s": "StockAnalysis",
-    "u": "https://stockanalysis.com/news/fed-raises-rates-december-2026/"
-   },
-   {
-    "b": "",
-    "d": "2026-12-10",
-    "t": "엔스케일은 공사 멈춤과 함께 16.5억 달러짜리 애니스케일 인수도 접었고 상장도 내년으로 미뤘어요. 이사회가 부지 매각을 검토한다는 보도도 있어요(파이낸셜타임스, 결정 아님)",
-    "s": "The Next Web",
-    "u": "https://thenextweb.com/news/nscale-monarch-campus-pause-anthropic-anyscale-deal-ends"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-15",
   "id": "robot",
   "k": "로봇",
   "new": false,
@@ -13078,6 +12812,232 @@
     "t": "마이크론 낸드 매출도 166억 달러로 사상 최대였어요. D램은 465억 달러로 매출의 약 73%예요",
     "s": "StorageNewsletter",
     "u": "https://www.storagenewsletter.com/2026/12/18/micron-technology-fiscal-1q27-financial-results/"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-23",
+  "id": "agent",
+  "k": "AI 에이전트",
+  "new": false,
+  "q": "에이전트 물길로 오는 돈은 정말 '신원·보안' 때문인가, 아니면 12월 암호 경고에 따른 한때 급등인가",
+  "reason": "공부 뒤 큰 소식 1건: ‘The AI Bubble Has Popped’: Michael Burry Nears Short Bet Ag",
+  "flowing": "mixed",
+  "flow_note": "11개 중 50일선 위가 3→4→8개, 한 달 가운데 값 +15.9%로 지도 전체 +9.3%보다 세요. 보안주는 1년 고점 근처예요. 다만 큰 거래량 상승일·하락일이 34:30으로 비슷하고 메모리 4곳은 아직 약해요.",
+  "num": {
+   "n": 11,
+   "r1m": 15.9,
+   "r3m": 12.7,
+   "a50": 8,
+   "a200": 7,
+   "a50h": [
+    3,
+    4,
+    8
+   ],
+   "acc": 34,
+   "dis": 30,
+   "pw": 3,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "에이전트가 늘수록 권한을 검사할 신원·AI 보안 지출이 늘어요",
+    "for": [
+     "세일포인트 AI 반복매출 1억2000만 달러 넘음, 한 분기에 약 5000만 달러 늘어남 (회사 발표·12/8)",
+     "팔로알토 AI 보안 제품 반복매출 약 1억7000만 달러, 분기 +45% (회사 발표·Zacks·11/18)",
+     "크라우드스트라이크 순신규 반복매출 4억1900만 달러로 +58% 사상 최대 (2차 출처·11/23)",
+     "웰스파고 2027 전망이 사이버보안을 많이 크는 분야로 꼽은 날 팔로알토 +6% (TradingKey·12/18)"
+    ],
+    "against": [
+     "팔로알토 올해 차세대 보안 반복매출 안내가 +26~27%로 느려져요 (11/18)",
+     "세일포인트 3분기 매출 3억2860만 달러로 시장 예상 3억3490만 달러보다 조금 낮았어요 (Chartmill·12/8)",
+     "나델라: 방어를 연산 원가 수준 값으로 줘야 한대요. 보안 값이 눌릴 수 있어요 (2차 출처·12/20)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "12월 급등은 정부 암호 경고에 따른 한때의 공포 몫이에요",
+    "for": [
+     "미국 국가안보국 등 세 기관이 양자 내성 암호로 빨리 옮기라고 경고 (The Record·12/2)",
+     "다음 날 팔로알토 장중 최대 +17%, 보안주 일제히 급등 (Bloomberg·12/3)"
+    ],
+    "against": [
+     "기관도 '당장 넓은 위협은 아니다', 앤트로픽도 '실제 영향 없음'이라고 했어요 (12/2)",
+     "경고 2주 뒤 12/18에 에이전트 수요를 이유로 또 올랐어요. 사이버보안 ETF(BUG) 그날 +6.7% (Pomegra)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "금리 걱정 뒤 소프트웨어 전체가 되오른 것일 뿐이에요",
+    "for": [
+     "소프트웨어 ETF 20일 +14.1%인데 3달은 -2.0%, 50일선도 내리는 중이에요 (아래 숫자)"
+    ],
+    "against": [
+     "보안주는 1년 고점 근처예요(클라우드플레어 0%, 세일포인트 -0.6%, 팔로알토 -2%). 업종보다 앞서요. 팔로알토 업종 그룹은 3위/130이에요"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 에이전트의 신원·보안으로 와요. 세 회사의 AI 보안 매출이 회사 발표로 따로 맞고, 12/18에 수요 전망으로 다시 올라 암호 경고만으로는 설명이 안 돼요. 메모리는 따로 약해요. 도큐사인은 17.4%가 맞지만 매출 +10%에 보안·신원 사슬과 무관해 빼요.",
+  "why": "에이전트가 늘수록 권한을 검사하고 막을 일이 늘어요. 세일포인트 AI 반복매출 1억2000만(+5000만/분기), 팔로알토 AI 보안 약 1억7000만(+45%/분기), 크라우드 순신규 반복매출 +58%가 회사 발표로 따로 맞아요. 12/18엔 수요 전망으로 보안주가 또 올랐어요.",
+  "wrong": "2~3월 발표에서 AI 보안 반복매출 분기 증가가 +20% 아래로 꺾이거나, 보안주가 소프트웨어 ETF와 함께 50일선 아래로 내려가면 암호 경고 몫이 컸던 거예요.",
+  "next": "2월 중순 팔로알토 AI 보안 1억7000만 넘나, 2월 클라우드플레어 4분기 매출 8억4500만, 3월 초 크라우드 4분기, 3월 세일포인트 반복매출 13억8500만~13억9500만",
+  "chain": [
+   {
+    "n": "에이전트 신원",
+    "sub": "권한 검사",
+    "note": "에이전트마다 신원과 권한을 줘야 해서 신원 관리가 첫 관문이에요. 사람 아닌 계정이 늘수록 신원 회사가 벌어요.",
+    "cos": [
+     "세일포인트",
+     "옥타 OKTA"
+    ],
+    "why": [
+     {
+      "nm": "세일포인트",
+      "why": "AI 반복매출 1억2000만(+5000만/분기), 구독형 반복매출 +37%, 1년 고점 -0.6%"
+     },
+     {
+      "nm": "옥타 OKTA",
+      "why": "남은 계약 50억1900만 +17%, 이익 +179%. 매출은 +12%로 느려요"
+     }
+    ]
+   },
+   {
+    "n": "AI 보안",
+    "sub": "모델·에이전트",
+    "note": "에이전트와 모델을 공격에서 지키는 새 제품이 가장 빨리 커요. 큰 보안 회사가 한 번에 묶어 팔아 벌어요.",
+    "cos": [
+     "팔로알토 PANW",
+     "크라우드스트라이크 CRWD"
+    ],
+    "why": [
+     {
+      "nm": "팔로알토 PANW",
+      "why": "AI 보안 약 1억7000만(+45%/분기), 매출 34억4000만(+39%), 업종 그룹 3위"
+     },
+     {
+      "nm": "크라우드스트라이크 CRWD",
+      "why": "순신규 반복매출 4억1900만 +58%, 매출 +28%, 에이전트 보안 제품 1억 달러 넘음(2차 출처)"
+     }
+    ]
+   },
+   {
+    "n": "에이전트 길",
+    "sub": "요청 통로",
+    "note": "에이전트 요청이 지나는 길목이라 요청이 늘수록 쓴 만큼 벌어요.",
+    "cos": [
+     "클라우드플레어 NET"
+    ],
+    "why": [
+     {
+      "nm": "클라우드플레어 NET",
+      "why": "매출 +39%, 올해 세 번째 안내 상향, 1년 고점 0%"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "세일포인트 AI 반복매출 1억2000만(+5000만/분기): 맞음 (회사 발표 12/8)",
+   "팔로알토 AI 보안 1억7000만(+45%/분기): 맞음. 회사는 '거의 1억7000만', +45%는 Zacks 숫자",
+   "크라우드 순신규 반복매출 +58% 사상 최대: 맞음(4억1920만). 다만 2차 출처이고 회사 원문은 못 봄",
+   "12/3 정부 암호 경고: 날짜가 다름. 경고는 12/2, 주가 급등은 12/3 (팔로알토 장중 최대 +17%)",
+   "도큐사인 AI 계약관리 17.4%, 4분기 19~20% 목표: 맞음 (회사 발표 12/3)"
+  ],
+  "src": [
+   {
+    "t": "SailPoint Q3 fiscal 2027 ARR rose 25% to 1.30 billion",
+    "u": "https://startwithidentity.com/blog/2026-12-08-sailpoint-q3-fiscal-2027-arr-rose-25-percent-to-1-30-billion-as-saas-arr-grew-37-percent/",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "Palo Alto Networks Reports Fiscal First Quarter 2027 Financial Results",
+    "u": "https://finviz.com/news/424847/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+    "d": "2026-11-18"
+   },
+   {
+    "t": "CrowdStrike (CRWD) Q3 FY2027",
+    "u": "https://guptadeepak.com/earnings/crowdstrike-q3-fy2027/",
+    "d": "2026-11-23"
+   },
+   {
+    "t": "Cybersecurity Stocks Rally as AI Encryption Risks Hit Crypto, Bank Shares",
+    "u": "https://www.bloomberg.com/news/articles/2026-12-03/cyber-stocks-soar-as-encryption-fears-sink-crypto-bank-shares",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "CISA, ONCD, NSA cryptography warnings",
+    "u": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
+    "d": "2026-12-02"
+   },
+   {
+    "t": "Docusign Announces Third Quarter Fiscal 2027 Financial Results",
+    "u": "https://finviz.com/news/429938/docusign-announces-third-quarter-fiscal-2027-financial-results-company-increases-fiscal-year-2027-guidance-for-revenue-arr-and-iams-percentage-of-total-arr",
+    "d": "2026-12-03"
+   },
+   {
+    "t": "Nadella Warns of a 'Permanent Tax' From Each New AI Model",
+    "u": "https://fourweekmba.com/ai-nadella-warns-of-a-permanent-tax-from-each-new-ai-model/",
+    "d": "2026-12-20"
+   },
+   {
+    "t": "Cybersecurity Stocks Rally as AI Agents Drive New Demand, PANW Rises 6%",
+    "u": "https://www.tradingkey.com/analysis/stocks/us-stocks/262354633-cybersecurity-stocks-rally-ai-agents-drive-demand-panw-tradingkey",
+    "d": "2026-12-18"
+   }
+  ],
+  "px": {
+   "000660.KS": 1182000.0,
+   "SNDK": 91.85,
+   "005930.KS": 178900.0,
+   "MU": 800.0,
+   "NET": 398.0,
+   "OKTA": 224.23,
+   "PANW": 493.26,
+   "SAIL": 28.73,
+   "PLTR": 207.04,
+   "EXLS": 44.4,
+   "SHOP": 173.65
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "에이전트 신원",
+    "d": "2026-12-08",
+    "t": "세일포인트 3분기 매출이 시장 예상보다 조금 낮았어요",
+    "hit": "매출 3억2860만 달러 vs 예상 3억3490만 달러(+17%). 반복매출은 좋았어요",
+    "who": [
+     {
+      "n": "Chartmill",
+      "d": "2026-12-08",
+      "u": "https://www.chartmill.com/news/SAIL/Chartmill-59629-SailPoint-NASDAQSAIL-Q3-Results-In-Line-With-Estimates-Shares-Rise-Premarket"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "에이전트 신원",
+    "d": "2026-12-18",
+    "t": "웰스파고 2027 전망이 사이버보안을 많이 크는 분야로 꼽았어요. 팔로알토가 사람 아닌 계정 보안 회사 클러치 시큐리티를 사기로 했다는 보도도 나왔어요",
+    "s": "TradingKey",
+    "u": "https://www.tradingkey.com/analysis/stocks/us-stocks/262354633-cybersecurity-stocks-rally-ai-agents-drive-demand-panw-tradingkey"
+   },
+   {
+    "b": "",
+    "d": "2026-12-18",
+    "t": "사이버보안 ETF(BUG)가 하루 +6.7%, 한 달 약 +19%예요. 보안 전체로 돈이 들어왔어요",
+    "s": "Pomegra",
+    "u": "https://pomegra.io/news/zscaler-crowdstrike-lead-cybersecurity-rally-in-2026"
+   },
+   {
+    "b": "에이전트 길",
+    "d": "2026-12-02",
+    "t": "클라우드플레어가 양자 내성 암호 완전 전환 목표를 2029년에서 2027년으로 앞당겼어요",
+    "s": "StockAnalysis",
+    "u": "https://stockanalysis.com/news/nsa-urges-faster-post-quantum-encryption-upgrades/"
    }
   ],
   "applied": true
