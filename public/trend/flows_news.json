@@ -1,8 +1,8 @@
 {
- "t": "2026-12-22T12:27:33+09:00",
+ "t": "2026-12-22T14:27:32+09:00",
  "n": 400,
- "new": 43,
- "fails": 0,
+ "new": 6,
+ "fails": 1,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -132,76 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-16 14:18",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "두산, SK실트론 인수에 에너빌리티 주식 9806만주 담보…보유분 절반 묶였다 - 더트래커",
-   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ncU1PVGpMSHdXak5Ba2hSTVJIdlpaLU9CXy1jb1hRYVpEMGoyX1M4QnI5TVgyNVBELXc0VnhRZFJMMHJCRUdtNTlVR0RNYnVwU2hTN3V3YS0?oc=5",
-   "src": "더트래커",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 14:18",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산, SK실트론 인수에 에너빌리티 주식 9806만주 담보…보유분 절반 묶였다 - 더트래커",
-   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ncU1PVGpMSHdXak5Ba2hSTVJIdlpaLU9CXy1jb1hRYVpEMGoyX1M4QnI5TVgyNVBELXc0VnhRZFJMMHJCRUdtNTlVR0RNYnVwU2hTN3V3YS0?oc=5",
-   "src": "더트래커",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 14:23",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[기업해부 HD현대⑦] 합병과 분할로 몸집 키운 HD현대…기업가치와 일반주주의 권리는 - https://www.ppss.kr/",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9XVlc3UEZIcDcwcDRwUlJhcFlieHBEOS1XSkNaYlQzdC1xZnVwbnptZlNNSmJaVDA1ZlF4UGZPeHFHLTRpd2gyd2ROWlBNbW51cWtxMFVOVG9pQVQwaFU4aHRFazE?oc=5",
-   "src": "https://www.ppss.kr/",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 14:57",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "[두산건설 재도약]② 신규 수주 6조…공공주택서 찾은 돌파구 - 블로터",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9MWndfTzVUejN3LW9FZWx3QUZxTUdzdGdROHBqdDRyNDQ5SEI5bnlFcVY5RTljcXFqTGtDVnRHbWdpVE1KTGRjUmZWWjlJU0wyeDBmNVFFTEFQMjNXYnRaX0NlMUNVdGJm0gFsQVVfeXFMT0ZDbkdVSk04WmIzOFhLeEtqaUdfTkhWdGp6NnBoOGJhSTMwZThWblRGNlNtdFU4MTFWTVNUaHAwOGt2cWhnQ0tadWJxbHNFMnBDV1ZzWkg0NTV3WjZBb1l1MHZZLTExMHZ1alN3?oc=5",
-   "src": "블로터",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-16 15:00",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "삼성SDI, 헝가리 공장 증설 2028년 가동…LFP 배터리 병행 생산 - 한국신용신문",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84U0sxUXNTbEVlQVNlMFFiSDFRXzZ6bElRcGw5NXd1MUVrYkxtX2NVRVVCamdiNU5xZ1hCTDVIMGVVUGhLQS1nOXlFUHlxcFJZQ3BrVnBXY1pqV1ZlaHgzNHhaX3NVN2FocUJn?oc=5",
-   "src": "한국신용신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-16 15:29",
    "s": "000150.KS",
@@ -1849,7 +1779,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-18 03:59",
@@ -2074,7 +2004,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-18 08:43",
@@ -2148,7 +2078,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 479
+   "more": 484
   },
   {
    "d": "2026-12-18 09:13",
@@ -2163,7 +2093,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-18 09:18",
@@ -2221,7 +2151,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-18 09:55",
@@ -2493,7 +2423,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 26
   },
   {
    "d": "2026-12-18 12:58",
@@ -2665,7 +2595,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 44
+   "more": 45
   },
   {
    "d": "2026-12-18 14:31",
@@ -2779,7 +2709,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 149
+   "more": 150
   },
   {
    "d": "2026-12-18 17:03",
@@ -3091,7 +3021,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-19 02:15",
@@ -3344,7 +3274,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 68
+   "more": 74
   },
   {
    "d": "2026-12-19 07:34",
@@ -3653,7 +3583,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-20 06:11",
@@ -3879,7 +3809,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-20 15:54",
@@ -4035,7 +3965,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 262
+   "more": 271
   },
   {
    "d": "2026-12-20 19:25",
@@ -4375,7 +4305,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 27
   },
   {
    "d": "2026-12-21 07:20",
@@ -4516,7 +4446,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-21 07:56",
@@ -4616,7 +4546,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 29
   },
   {
    "d": "2026-12-21 08:18",
@@ -4660,7 +4590,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 67
+   "more": 73
   },
   {
    "d": "2026-12-21 08:53",
@@ -4731,7 +4661,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 63
   },
   {
    "d": "2026-12-21 09:39",
@@ -4888,7 +4818,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 57
   },
   {
    "d": "2026-12-21 14:27",
@@ -5183,7 +5113,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-21 23:46",
@@ -5254,7 +5184,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-22 02:46",
@@ -5465,7 +5395,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 42
+   "more": 93
   },
   {
    "d": "2026-12-22 09:02",
@@ -5480,7 +5410,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 6
   },
   {
    "d": "2026-12-22 09:05",
@@ -5523,7 +5453,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-22 09:18",
@@ -5566,7 +5496,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-22 09:55",
@@ -5583,15 +5513,15 @@
    "big": true
   },
   {
-   "d": "2026-12-22 09:57",
+   "d": "2026-12-22 09:56",
    "s": "078930.KS",
    "nm": "GS",
    "f": "valueup",
    "fk": "지배구조",
    "b": "저PBR지주",
-   "t": "라구나호 가로지르는 10㎞ 도로…GS·포스코이앤씨 공동 수주 - 재경일보",
-   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBYS3NlVy1iX0N1ejU0WWM5cFBOZTg3VFpxWEIyUFRGclhPWF9rYm1jejZfWkhyZFRPbTNrT25uYTFoRi1EY2hyZFJYbw?oc=5",
-   "src": "재경일보",
+   "t": "GS건설, 광명 하안주공12단지아파트 재건축·금천구 독산2구역 재개발 동시 수주 - 데일리하우징",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5sUEphNi05T0Jqd3oyVHUxUkEwN1ZLRmh4b3ZsdElPenBkeHN4YVdVWEJ1LXJLdV80UXpqaE1iS2t5S1RoN3NOSUNaR3l2VWpOSm42WUVxdS01aXJhTzBjTmNyOG1aZmo1aDBhVg?oc=5",
+   "src": "데일리하우징",
    "ma": false,
    "warn": false,
    "big": false
@@ -5665,7 +5595,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 12
   },
   {
    "d": "2026-12-22 10:45",
@@ -5694,6 +5624,20 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-22 10:48",
+   "s": "298040.KS",
+   "nm": "효성중공업",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "\"북미·유럽 전력시장 수주 더 하려\" 효성중공업, 반부패 인증 - https://www.catchnews.kr/",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0yM19BVHBqRk5qY0thMzVLemNzcXloM1RYaktYbE5VdjJwMTFvOW1TYU5iWVRZVWZhcHJLOEktLUNGdzdrVF9qNGdKM1gwcWZjNlpkaVdaX2hzTnJHZ1RzRHplZkxmMUZDeFlv?oc=5",
+   "src": "https://www.catchnews.kr/",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-22 10:50",
@@ -5734,6 +5678,21 @@
    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBEcDUxd0FfM0c2TGxZd1BDalEtYnlfWUNhc2pxa1k4aFFIOVJHWHhUUVFVdFY0NDRYMThQX1NCM3h4OThsLVNTUTROdG9BQlRvTFNlUUNIVEhPOEpfcWpWSThMdnI5N0o3SG5tVA?oc=5",
    "src": "파이낸스투데이",
    "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-22 11:06",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "BNK투자증권 \"CJ·CJ올리브영 합병 가능성 높아, 자회사 가치 재평가 기대\" - 비즈니스포스트",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4wazkzdmd6TzdZUk1YYU9DS0d3cm9udzFUQnFiSkF1VFZuNmNNQkVtYTRKOUYwVnV4TjFQT0xqQjYzNzc4aE9CTFBjRHp4TUk4NWhOM2RrX0JOY1dKNEFaMHpKNkRDU3R1NzdmTWZqd0FDdzA?oc=5",
+   "src": "비즈니스포스트",
+   "ma": true,
    "warn": false,
    "big": false
   },
@@ -5778,7 +5737,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-22 11:14",
@@ -5793,7 +5752,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-22 11:19",
@@ -5822,6 +5781,49 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-22 12:25",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "‘The AI Bubble Has Popped’: Michael Burry Nears Short Bet Against Anthropic, Warns Trillion-Dollar AI Valuations Are Unjustified",
+   "u": "https://finance.yahoo.com/technology/ai/articles/ai-bubble-popped-michael-burry-032536034.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 13:41",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK오션플랜트, SUS 화학제품운반선 1척 추가 수주…718억→1077억 - 페로타임즈",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5xMmI3M1d5TGhsUVNfM0hlaXItSDc0Snkyd0YyTGN0R0hLejVpZkctcy1xN0ROSjZDZGFXWnFWN3FXQzJjQ2dIRDdYTG5selBneGFhRXkyY3RGdjB1elZlcmRXbW5CalA2XzROSw?oc=5",
+   "src": "페로타임즈",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-22 13:44",
+   "s": "437730.KQ",
+   "nm": "삼현",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "삼현, 방사청과 46억원 규모 레이저대공무기 부품 공급계약…방산 MRO 확대 - 중앙이코노미뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE80WGVUY0xLOW5WMFZtRU5wbnM0bVFaMFBWUFNBYU5yUDFEeWI5TURqMXpwWVluNGlwYUxoTDJqNHdydEpaMEw3Tk44N3JJd01pNlJmTDFuZEhmcjdOY3J3RThvUXFlSDN6cmlQWHVqRnJUZw?oc=5",
+   "src": "중앙이코노미뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 1
   }
  ]
 }
