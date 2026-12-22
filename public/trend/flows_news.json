@@ -1,7 +1,7 @@
 {
- "t": "2026-12-23T03:06:50+09:00",
+ "t": "2026-12-23T04:27:31+09:00",
  "n": 400,
- "new": 1,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,20 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-17 07:00",
-   "s": "004370.KS",
-   "nm": "농심",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K푸드",
-   "t": "신동원 농심 회장, 친족회사 ‘세우’ 인수 하더니… “1년만에 배당만 198억, 벌써 20% 회수” - CEO스코어데일리",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1kMU9XZHdFWmJjMjlydmhWUVFiTWhKbHM0MG9tYjNvcW5yZ3lXM25VX3k4SlR3WGFfVGhzaEtqSE1sVjhEMU5XVllJRS1XM05SU0Y3Y0s0ZmZqME83VGJfaVF1QWFoZkd2?oc=5",
-   "src": "CEO스코어데일리",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-17 07:19",
    "s": "011070.KS",
@@ -1549,7 +1535,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 40
   },
   {
    "d": "2026-12-18 08:43",
@@ -1623,7 +1609,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 524
+   "more": 529
   },
   {
    "d": "2026-12-18 09:13",
@@ -1638,7 +1624,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-18 09:18",
@@ -1711,7 +1697,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-18 09:57",
@@ -1968,7 +1954,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-18 12:58",
@@ -2254,7 +2240,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 158
+   "more": 159
   },
   {
    "d": "2026-12-18 17:03",
@@ -2819,7 +2805,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 97
+   "more": 98
   },
   {
    "d": "2026-12-19 07:34",
@@ -3128,7 +3114,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-20 06:11",
@@ -3369,7 +3355,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-20 15:59",
@@ -3510,7 +3496,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 275
+   "more": 277
   },
   {
    "d": "2026-12-20 19:25",
@@ -3707,7 +3693,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-21 00:54",
@@ -3822,7 +3808,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-21 06:35",
@@ -3865,7 +3851,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 54
   },
   {
    "d": "2026-12-21 07:20",
@@ -4021,7 +4007,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-21 08:00",
@@ -4106,7 +4092,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 50
   },
   {
    "d": "2026-12-21 08:18",
@@ -4121,7 +4107,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 50
+   "more": 53
   },
   {
    "d": "2026-12-21 08:29",
@@ -4150,7 +4136,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 115
+   "more": 120
   },
   {
    "d": "2026-12-21 08:53",
@@ -4221,7 +4207,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 103
+   "more": 108
   },
   {
    "d": "2026-12-21 09:39",
@@ -4364,7 +4350,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 113
+   "more": 120
   },
   {
    "d": "2026-12-21 14:27",
@@ -4547,7 +4533,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 24
   },
   {
    "d": "2026-12-21 18:53",
@@ -4717,7 +4703,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 35
   },
   {
    "d": "2026-12-22 00:33",
@@ -4732,7 +4718,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-22 01:07",
@@ -5000,7 +4986,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 631
+   "more": 695
   },
   {
    "d": "2026-12-22 09:00",
@@ -5015,7 +5001,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 45
+   "more": 50
   },
   {
    "d": "2026-12-22 09:05",
@@ -5058,7 +5044,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-22 09:18",
@@ -5087,21 +5073,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
-  },
-  {
-   "d": "2026-12-22 09:27",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스, 램프 매각 사업재편 속도…주주환원 기대-흥국증권 - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB6RkhWV2J2RDZVLWk1VFRJRE84cmZsemlQSmNpQ0NIMmtSRzY1NTNGNTFQYmoxbkJ2cG1ITDdaWjlMQ1ZrY1dMMEFjVWszZ2k2MDMyVHNoTkptTFFtNk0xUnBBNkZ2RFRy0gFuQVVfeXFMUHJXVXlheGh5OFpOaHNyNXFZVndNTGZWUUoxNW9JVjNoUG45REVLZFpvN0FENVBoOGhFRHVzcEVDNkl2ZXR2TjA5S1lrOGpVWEliYTFxWjRMaDhvV3VRUGpLYmYwVDFpQnlKbkJ1ZlE?oc=5",
-   "src": "머니투데이",
-   "ma": true,
-   "warn": false,
-   "big": false
+   "more": 16
   },
   {
    "d": "2026-12-22 09:55",
@@ -5172,7 +5144,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 82
+   "more": 91
   },
   {
    "d": "2026-12-22 10:45",
@@ -5215,7 +5187,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-22 10:50",
@@ -5315,7 +5287,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-22 11:14",
@@ -5330,7 +5302,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-22 11:19",
@@ -5345,7 +5317,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 60
+   "more": 70
   },
   {
    "d": "2026-12-22 11:30",
@@ -5402,7 +5374,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-22 13:57",
@@ -5515,7 +5487,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-22 15:38",
@@ -5558,7 +5530,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 62
+   "more": 71
   },
   {
    "d": "2026-12-22 16:06",
@@ -5824,6 +5796,34 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 03:27",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Mohamed El-Erian has a warning for Jensen Huang as the Nvidia CEO returns to the spotlight",
+   "u": "https://finance.yahoo.com/markets/stocks/article/mohamed-el-erian-has-a-warning-for-jensen-huang-as-the-nvidia-ceo-returns-to-the-spotlight-182704642.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 03:40",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Nvidia Falls 4% as Congress Passes Chip Export Curbs: Schumer Warns of “The First Step of Many”",
+   "u": "https://www.tikr.com/blog/nvidia-falls-4-as-congress-passes-chip-export-curbs-schumer-warns-of-the-first-step-of-many?ref=yahoofinance&tlnk=yf-261222-vr7c9r4v&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]

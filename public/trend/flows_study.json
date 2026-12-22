@@ -1,185 +1,6 @@
 [
  {
   "d": "2026-12-15",
-  "id": "j-mgni-ec8aa4ed8a",
-  "k": "CTV광고",
-  "new": false,
-  "q": "스트리밍 TV 광고 판매 쪽(매그나이트·퍼브매틱)으로 돈이 몰리는 게 진짜 스트리밍 이동 때문인가, 정치 광고 같은 한 번뿐인 힘 때문인가",
-  "reason": "물 높이 3로 센데 반대 의견이 하나도 없음 · 지난 공부 7일 전",
-  "flowing": "yes",
-  "flow_note": "두 종목 모두 50일선 위, 석 달 +34%(지도 전체 -4.2%). 광고 그룹 89점 3위, 조정장인데 통신·미디어 ETF만 20일 +3.2%. 다만 종목이 2개뿐이에요.",
-  "num": {
-   "n": 2,
-   "r1m": 15.4,
-   "r3m": 34.0,
-   "a50": 2,
-   "a200": 2,
-   "a50h": [
-    2,
-    2,
-    2
-   ],
-   "acc": 7,
-   "dis": 3,
-   "pw": 3,
-   "tr": "up"
-  },
-  "hyp": [
-   {
-    "t": "TV 광고 돈이 스트리밍으로 옮겨 가고, 독립 판매 플랫폼이 그걸 받아요",
-    "for": [
-     "매그나이트 3분기 스트리밍 순수익 +39%, 1억 540만 달러로 전체의 53% (회사 발표·2026-11-04)",
-     "퍼브매틱 아메리카 스트리밍 +40% 넘게, 로쿠 광고 매출 +23%·7.27억 달러 (각 회사 발표·2026-11)",
-     "IAB가 9월 업데이트에서 올해 스트리밍 광고 성장 전망을 15.6%로 올렸어요 (IAB·2026-09)"
-    ],
-    "against": [
-     "업프런트 스트리밍 1천 회 노출당 광고 단가 -4.9%: 광고 자리가 늘어서 값이 내려가요 (Media Dynamics, 날짜 확인 못 함)",
-     "eMarketer는 2027년 미국 광고 성장이 9.4%로 느려진다고 봐요. 올해는 월드컵·중간선거 덕을 봤어요"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "중간선거 정치 광고가 한 번 밀어 준 효과예요",
-    "for": [
-     "매그나이트가 올해 정치 광고 예상을 1,500만→4천만 달러 넘게로 올렸어요 (ppc.land·2026-11-04)",
-     "퍼브매틱 4분기 전망 매출의 7~8%가 정치 광고예요 (회사 발표·2026-11)"
-    ],
-    "against": [
-     "매그나이트 3분기 정치 광고는 약 1,200만 달러로 6%뿐이라, 이것만으로 +39%를 설명하지 못해요"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "구글 판결로 독립 광고 판매 플랫폼 몫이 커질 거예요",
-    "for": [
-     "법원이 구글에 행동 규칙·감시인을 두라고 명령했고 전 세계에 적용돼요 (Al Jazeera·2026-09-02)"
-    ],
-    "against": [
-     "광고 거래소를 떼어 팔라는 명령은 없었고, 구글이 항소하겠다고 했어요. 퍼브매틱 4분기 전망에도 이 효과는 넣지 않았어요"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "found",
-  "sum": "서로 다른 세 회사의 스트리밍 광고 숫자, 업계 전망, 주가 힘이 같이 가리켜서 이유를 찾았어요. 정치 광고는 거들었을 뿐 주된 힘은 아니에요. 다만 광고를 사는 트레이드데스크는 매출이 줄었고 스트리밍 광고 단가는 내려가는 중이라, 2027년에 정치 광고가 빠진 뒤에도 성장이 이어지는지가 진짜 시험이에요.",
-  "why": "TV 광고 돈이 스트리밍으로 옮겨 가요. 3분기 매그나이트 스트리밍 +39%(전체의 53%), 퍼브매틱 아메리카 스트리밍 +40% 넘게, 로쿠 광고 +23%로 같이 빨라졌고 IAB 전망도 +15.6%로 올랐어요. 정치 광고 몫은 6% 안팎이에요. 광고를 사는 트레이드데스크는 매출이 줄어서 파는 쪽에 몰리는 흐름이에요.",
-  "wrong": "2027년 2월 4분기 실적에서 매그나이트 스트리밍 성장이 정치 광고를 빼고 한 자릿수로 꺾이거나, 퍼브매틱 매출이 9,100만 달러 밑이면 일시 효과였다는 뜻이에요. 두 종목이 50일선을 깨도 신호예요.",
-  "next": "2027년 1월 초 요스페이스 인수 마무리. 2월 말 매그나이트 4분기: 정치 광고 4천만 달러 넘었나, 2027년 스트리밍 전망. 퍼브매틱 4분기 매출 9,100만~9,300만 달러. 구글 최종 판결문·항소.",
-  "chain": [
-   {
-    "n": "광고 판매",
-    "sub": "파는 쪽 장터",
-    "note": "방송사·스트리밍 회사는 광고 자리를 여러 구매자에게 팔아야 하는데, 구글 밖의 독립 판매 플랫폼은 몇 곳 안 돼요. 광고 끼워 넣기 기술까지 가진 곳이 몫을 키워요.",
-    "cos": [
-     "매그나이트 MGNI",
-     "퍼브매틱 PUBM"
-    ],
-    "why": [
-     {
-      "nm": "매그나이트 MGNI",
-      "why": "3분기 스트리밍 순수익 +39%로 전체의 53%. 올해 전체 순수익 +17%, 이익 +30% 전망. 요스페이스를 인수해요"
-     },
-     {
-      "nm": "퍼브매틱 PUBM",
-      "why": "3분기 매출 +17%로 세 분기 연속 빨라짐. 스트리밍이 매출의 21%. 4분기 전망 9,100만~9,300만 달러(+15%)"
-     }
-    ]
-   },
-   {
-    "n": "TV 화면",
-    "sub": "스트리밍OS",
-    "note": "TV 첫 화면을 쥔 곳이 광고 자리를 직접 팔아요. 로쿠는 폭스에 인수되는 중이라 주가가 실적보다 인수 조건을 따라가요.",
-    "cos": [],
-    "why": []
-   }
-  ],
-  "chk": [
-   "매그나이트 스트리밍 순수익 +39%: 맞음(1억 540만 달러, 정치 광고 포함)",
-   "퍼브매틱 미국 스트리밍 +40%: 숫자는 맞는데 미국이 아니라 '아메리카 지역'이에요. 전 세계 스트리밍은 +30% 넘게",
-   "로쿠 플랫폼 매출 +23%: 맞음(약 13억 달러, 전체 매출 +24%)",
-   "IAB 스트리밍 전망 +15.6%: 맞음(9월 업데이트). 1월 전망치는 13.8%·14.6%로 출처마다 달라요",
-   "폭스의 로쿠 인수 220억/250억 달러 엇갈림, 2027년 상반기 마무리: 맞음. 두 회사 주주 승인 끝, 규제 승인 대기"
-  ],
-  "src": [
-   {
-    "t": "Magnite Reports Third Quarter 2026 Results",
-    "u": "https://www.morningstar.com/news/globe-newswire/9870532/magnite-reports-third-quarter-2026-results",
-    "d": "2026-11-04"
-   },
-   {
-    "t": "PubMatic Announces Record Third Quarter 2026 Financial Results",
-    "u": "https://finviz.com/news/419491/pubmatic-announces-record-third-quarter-2026-financial-results-delivered-revenue-and-adjusted-ebitda-well-ahead-of-guidance",
-    "d": "2026-11-09"
-   },
-   {
-    "t": "Roku Q3 revenue up 24% ahead of Fox deal",
-    "u": "https://www.advanced-television.com/2026/11/02/roku-q3-revenue-up-24-ahead-of-fox-deal/",
-    "d": "2026-11-02"
-   },
-   {
-    "t": "Magnite to acquire Yospace",
-    "u": "https://www.advanced-television.com/2026/12/08/magnite-to-acquire-yospace/",
-    "d": "2026-12-08"
-   },
-   {
-    "t": "IAB Raises 2026 U.S. Ad Spend Forecast to +12.3% YoY Growth",
-    "u": "https://www.iab.com/news/iab-raises-2026-u-s-ad-spend-forecast/",
-    "d": "2026-09"
-   },
-   {
-    "t": "US judge rejects bid to break up Google's ad business",
-    "u": "https://www.aljazeera.com/economy/2026/9/2/us-judge-rejects-bid-to-break-up-googles-ad-business",
-    "d": "2026-09-02"
-   },
-   {
-    "t": "Trade Desk revenue drops 0.5%, its first decline since its 2016 IPO",
-    "u": "https://ppc.land/trade-desk-revenue-drops-0-5-its-first-decline-since-its-2016-ipo/",
-    "d": "2026-11"
-   },
-   {
-    "t": "The Trade Desk Q3 2026: Revenue Dips 0.5% to $736M",
-    "u": "https://www.relevantaudience.com/digital-marketing-en/the-trade-desk-q3-2026-revenue-decline-q4-guidance/",
-    "d": "2026-11"
-   },
-   {
-    "t": "Average CTV CPM in 2026: $25.90 Upfront",
-    "u": "https://adwave.com/resources/average-ctv-cpm",
-    "d": "2026"
-   }
-  ],
-  "px": {
-   "MGNI": 31.15,
-   "PUBM": 22.76
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [],
-  "memo": [
-   {
-    "b": "광고 판매",
-    "d": "2026-12-08",
-    "t": "매그나이트가 RTL 도이칠란트에서 요스페이스를 사요. 생방송 채널 2,000곳 넘게에 광고를 끼워 넣는 기술이고, 금액은 비공개, 2027년 1월 초 마무리 예정이에요",
-    "s": "Advanced Television",
-    "u": "https://www.advanced-television.com/2026/12/08/magnite-to-acquire-yospace/"
-   },
-   {
-    "b": "광고 판매",
-    "d": "2026-11-04",
-    "t": "매그나이트가 올해 정치 광고 예상을 1,500만→4천만 달러 넘게로 올렸어요. 4분기에 정치 광고 몫이 커지니, 내년 같은 분기와 비교할 때 기준이 높아져요",
-    "s": "ppc.land",
-    "u": "https://ppc.land/magnite-net-income-gains-70-to-34m-as-political-ads-near-3x-forecast/"
-   },
-   {
-    "b": "광고 판매",
-    "d": "2026-11-09",
-    "t": "퍼브매틱 4분기 전망 9,100만~9,300만 달러(+15%)는 3분기 +17%보다 조금 느려요. 정치 광고가 7~8%이고, 구글 판결 효과는 넣지 않았어요",
-    "s": "Finviz (StockStory)",
-    "u": "https://finviz.com/news/419731/pubmatics-third-straight-revenue-acceleration-and-a-doubling-of-ebitda-beat-estimates-but-q4-guidance-implies-a-slight-growth-slowdown"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-15",
   "id": "dc",
   "k": "데이터센터",
   "new": false,
@@ -12978,6 +12799,285 @@
     "t": "대한항공 조종사노조가 서열 문제 노동쟁의 조정 신청을 취하해 파업 고비는 넘겼어요. 서열은 임금 협상 뒤 따로 다루기로 해 아직 숙제예요",
     "s": "MTN",
     "u": "https://news.mtn.co.kr/news-detail/2026100711341358337"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-23",
+  "id": "dc",
+  "k": "데이터센터",
+  "new": false,
+  "q": "데이터센터 돈이 '큰손 현금으로 사는 칩'에만 몰리고 '빚으로 짓는 쪽'은 막히는 갈림이 아직 맞나, 시장 숫자로도 돈이 돌아왔나",
+  "reason": "공부 뒤 큰 소식 2건: Mohamed El-Erian has a warning for Jensen Huang as the Nvidi / Nvidia Falls 4% as Congress Passes Chip Export Curbs: Schume",
+  "flowing": "mixed",
+  "flow_note": "50일선 위 4→9→29개로 빠르게 늘고 반도체 상장지수펀드 20일 +16.8%예요. 그래도 석 달 가운데 값 -22.2%, 200일선 위 14개, 큰 거래량 하락일 245>상승일 168이에요.",
+  "num": {
+   "n": 58,
+   "r1m": 11.4,
+   "r3m": -22.2,
+   "a50": 29,
+   "a200": 14,
+   "a50h": [
+    4,
+    9,
+    29
+   ],
+   "acc": 168,
+   "dis": 245,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "큰손 현금 칩(메모리·맞춤형 칩·네트워크)만 실적이 커져 돈이 골라 들어가요",
+    "for": [
+     "마이크론 분기 매출 636억 달러(+366%), 다음 분기 약 680억±15억 안내, 2027년 고대역폭 메모리 매진 (StockAnalysis·실적 녹취, 12/17)",
+     "골드만삭스는 2027년 큰손 투자 1.2조 달러(+54%), 모건스탠리는 약 1.6조 달러로 봐요 (트렌드앤티커·모닝스타 묶음, 9~12월)",
+     "아리스타 매출 +58%·상대강도 93·1년 고점 -0.5%, 브로드컴 50·200일선 위·석 달 +9.9%, 업종 그룹 2위 (지도 숫자 12/21)"
+    ],
+    "against": [
+     "마이크론은 예상보다 좋은 실적에도 시간외에 내렸어요 (StockAnalysis, 12/17)",
+     "반도체 업종 그룹 130개 중 88위, 큰 거래량 하락일이 상승일보다 많아요 (지도 숫자 12/21)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "금리가 올라 빚으로 데이터센터를 짓는 쪽이 비싸지고 막혀요",
+    "for": [
+     "연준 12/09 0.25%p 올려 4.00~4.25%, 2027년 두 번 더 인상 그림 (Greenleaf Trust·Newsquawk, 12/09)",
+     "테라울프 52.5억 달러 채권 액면 이자 10.25%·97.5 할인 발행, 2025년엔 7.75%. 앤트로픽이 약 8.6% 넘는 이자를 떠안는대요 (The Next Web·블룸버그)"
+    ],
+    "against": [
+     "메타 계약을 담보로 한 코어위브 43억 달러 대출엔 주문이 100억 넘게 몰려 금리를 낮췄어요 (지도 공부 내용)",
+     "오라클은 실적 다음 날 약 +10%로 S&P500 1등, 부도보험료도 내려왔어요 (지도 공부 내용)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "수출 규제가 엔비디아·장비 쪽 돈을 막아 갈림을 더 키워요",
+    "for": [
+     "하원이 칩 수출 규제 묶음을 331대 0으로 통과시켜 대통령 서명만 남았고, 엔비디아 -4%, 장비사 2곳도 내렸어요 (NBC·TIKR, 12/21~22)"
+    ],
+    "against": [
+     "엔비디아 전망은 이미 중국 데이터센터 매출을 0으로 잡고 있어 실제로 깎이는 돈은 작다는 분석이 있어요 (TIKR, 12/22)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "마이크론 공식 숫자와 큰손 투자 전망, 아리스타·브로드컴 주가 힘이 '현금 칩' 쪽을 받치고, 연준 인상과 채권 이자 10%대가 '빚 짓기' 쪽을 누른다는 게 서로 다른 출처로 확인됐어요. 다만 200일선 위가 적고 큰 거래량 하락일이 많아 물길 전체로 돈이 돌아왔다고 하긴 일러요.",
+  "why": "큰손이 자기 현금으로 사는 메모리·맞춤 칩·네트워크는 실적이 커요(마이크론 분기 636억 달러, 다음 680억 안내, 2027년 고대역폭 메모리 매진). 빚으로 짓는 쪽은 비싸져요. 연준이 12/09 4.00~4.25%로 올리고 2027년 두 번 더를 그렸고, 테라울프 채권은 이자 10.25%(2025년 7.75%)였어요.",
+  "wrong": "큰손이 1월 말 2027년 투자를 줄이거나, 마이크론·브로드컴이 50일선 아래로 다시 내려가거나, 빚으로 짓는 회사 채권이 오히려 싸게 잘 팔리면 갈림 설명이 틀린 거예요.",
+  "next": "1/26~27 연준 추가 인상, 1월 말 마이크로소프트·메타·알파벳 2027년 투자 안내, 수출 규제 서명과 60일 안 클라우드 원격 사용 규칙, 3월 마이크론 680억 달러 넘나",
+  "chain": [
+   {
+    "n": "현금 칩",
+    "sub": "맞춤칩·망",
+    "note": "큰손이 자기 현금으로 사는 맞춤형 칩과 네트워크 장비는 빚줄과 상관없이 주문이 나와요. 이익이 빨라지고 주가도 시장보다 세요.",
+    "cos": [
+     "아리스타 ANET",
+     "브로드컴 AVGO"
+    ],
+    "why": [
+     {
+      "nm": "아리스타 ANET",
+      "why": "AI 네트워크. 매출 +58%, 상대강도 93, 1년 고점 -0.5%, 업종 그룹 2위"
+     },
+     {
+      "nm": "브로드컴 AVGO",
+      "why": "맞춤형 칩. 최근 분기 이익 +84%, 석 달 +9.9%, 50·200일선 위"
+     }
+    ]
+   },
+   {
+    "n": "메모리",
+    "sub": "고대역폭",
+    "note": "고대역폭 메모리가 2027년치까지 다 팔린 병목이에요. 큰손 현금이 바로 들어오는 자리예요.",
+    "cos": [
+     "마이크론 MU",
+     "SK하이닉스",
+     "삼성전자"
+    ],
+    "why": [
+     {
+      "nm": "마이크론 MU",
+      "why": "분기 매출 636억 달러(+366%), 다음 680억 안내. 50일선 위, 200일선 아래"
+     },
+     {
+      "nm": "SK하이닉스",
+      "why": "고대역폭 메모리 공급사. 한 달 +11.0%, 아직 50·200일선 아래"
+     },
+     {
+      "nm": "삼성전자",
+      "why": "메모리. 중국 장기계약 축소 보도가 걸림. 50·200일선 아래"
+     }
+    ]
+   },
+   {
+    "n": "빚 짓기",
+    "sub": "빚값 부담",
+    "note": "빚으로 짓는 쪽은 금리 인상과 이자 10%대 채권에 눌려요. 돈 버는 쪽이 아니라 갈림의 반대편이에요.",
+    "cos": [
+     "코어위브 CRWV",
+     "오라클 ORCL"
+    ],
+    "why": [
+     {
+      "nm": "코어위브 CRWV",
+      "why": "석 달 -36.8%, 나스닥100에서 빠짐. 채권 수익률 약 9%→15% 지적(아이스먼)"
+     },
+     {
+      "nm": "오라클 ORCL",
+      "why": "1년 고점 -51.3%, 50일선 위로 돌아서는 중. 잉여현금 -244억 달러"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "마이크론 분기 636억 달러·다음 분기 680억 안내·2027년 고대역폭 메모리 매진: 맞음 (안내는 위아래 15억)",
+   "연준 12/09 인상과 2027년 두 번 더 인상 그림: 맞음 (4.00~4.25%, 만장일치)",
+   "구글이 받친 테라울프 채권 수익률 약 10.9%: 숫자 확인 못 함. 보도는 액면 이자 10.25%·97.5 할인 발행, 처음 협상 약 11%",
+   "테라울프 2025년 채권 7.75%: 맞음 (블룸버그 인용)",
+   "새 소식 '아이스먼이 코어위브 파산 경고': 확인 못 함. 확인된 건 채권 수익률 약 9%→15%와 '경영진 말을 못 믿겠다'는 발언"
+  ],
+  "src": [
+   {
+    "t": "Micron revenue grows 366% to $63.6B and guides to $68B",
+    "u": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "Micron posts record fiscal Q1, but gross margins stall near 87%",
+    "u": "https://cryptobriefing.com/micron-record-q1-gross-margins-stall/",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "FOMC Update: Unanimous Raise, Two Hikes Signaled for 2027",
+    "u": "https://greenleaftrust.com/news/fomc-update-unanimous-raise-two-hikes-signaled-for-2027/",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Anthropic will cover TeraWulf bond interest above 8.6%",
+    "u": "https://thenextweb.com/news/anthropic-terawulf-bond-interest-subsidy-kentucky",
+    "d": "2026-12"
+   },
+   {
+    "t": "House passes AI chip export restrictions, sending bill to Trump's desk",
+    "u": "https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847",
+    "d": "2026-12-21"
+   },
+   {
+    "t": "Nvidia Falls 4% as Congress Passes Chip Export Curbs",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-falls-4-congress-passes-184033257.html",
+    "d": "2026-12-22"
+   },
+   {
+    "t": "Big Short's Steve Eisman Slams CoreWeave",
+    "u": "https://www.tikr.com/blog/big-shorts-steve-eisman-slams-coreweave-i-would-not-trust-one-word-this-management-says",
+    "d": "2026"
+   },
+   {
+    "t": "Goldman Sees Hyperscaler AI Capex Hitting $1.2T in 2027",
+    "u": "https://trendandticker.com/technology/goldman-sachs-hyperscaler-ai-capex-1-2-trillion-2027",
+    "d": "2026-09"
+   },
+   {
+    "t": "AI Investment Nearly Doubled This Year. Investors Are Bracing for a Slowdown in 2027",
+    "u": "https://www.morningstar.com/markets/ai-investment-nearly-doubled-this-year-investors-are-bracing-slowdown-2027",
+    "d": "2026-12"
+   }
+  ],
+  "px": {
+   "NVDA": 141.44,
+   "TSM": 358.04,
+   "AVGO": 399.79,
+   "MSFT": 458.76,
+   "AMZN": 269.62,
+   "GOOGL": 290.16,
+   "005930.KS": 178900.0,
+   "000660.KS": 1182000.0,
+   "VRT": 195.08,
+   "ETN": 337.04,
+   "267260.KS": 554000.0,
+   "010120.KS": 154000.0,
+   "CARR": 49.47,
+   "MOD": 252.4,
+   "MRVL": 174.9,
+   "COHR": 284.54,
+   "LITE": 688.78,
+   "FN": 375.0,
+   "MTSI": 265.71,
+   "009150.KS": 943000.0,
+   "AMKR": 32.41,
+   "222800.KQ": 104900.0,
+   "353200.KS": 79800.0,
+   "042700.KS": 168100.0,
+   "AMAT": 317.75,
+   "TER": 244.31,
+   "058470.KQ": 53000.0,
+   "095340.KQ": 119600.0,
+   "CRWV": 54.86,
+   "BE": 210.72,
+   "WMB": 73.68,
+   "KMI": 33.1,
+   "ET": 19.22,
+   "126340.KQ": 106300.0,
+   "089890.KQ": 28000.0,
+   "006400.KS": 441000.0,
+   "373220.KS": 350500.0,
+   "000500.KS": 227500.0,
+   "001440.KS": 20600.0,
+   "298040.KS": 2207000.0,
+   "062040.KS": 138300.0,
+   "GEV": 822.17,
+   "PWR": 662.64,
+   "LRCX": 191.13,
+   "KLAC": 147.04,
+   "ASML": 1408.56,
+   "240810.KQ": 71900.0,
+   "084370.KQ": 74000.0,
+   "281820.KS": 110800.0,
+   "FLNC": 6.61,
+   "ORCL": 120.98,
+   "ANET": 230.67,
+   "420770.KQ": 86500.0,
+   "MU": 800.0,
+   "CEG": 280.73,
+   "VST": 148.9,
+   "TLN": 422.12,
+   "034020.KS": 51900.0
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-12-21",
+    "t": "의회가 칩 수출 규제 묶음을 통과시켜 대통령 서명만 남았어요",
+    "hit": "엔비디아 -4%, 장비사 2곳도 내림. 블랙웰 중국 판매 금지, 위치 확인 의무, 60일 안 클라우드 원격 사용 규칙",
+    "who": [
+     {
+      "n": "NBC News",
+      "d": "2026-12-21",
+      "u": "https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "메모리",
+    "d": "2026-12-17",
+    "t": "마이크론은 2027년 고대역폭 메모리 시장이 약 3배로 커져 2천억 달러 가까이 된다고 봤어요. 큰 고객과 첫 맞춤형 고대역폭 메모리 계획도 발표했어요",
+    "s": "마이크론 실적 설명 자료",
+    "u": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"
+   },
+   {
+    "b": "메모리",
+    "d": "2026-12-18",
+    "t": "마이크론 낸드 매출도 166억 달러로 사상 최대였어요. D램은 465억 달러로 매출의 약 73%예요",
+    "s": "StorageNewsletter",
+    "u": "https://www.storagenewsletter.com/2026/12/18/micron-technology-fiscal-1q27-financial-results/"
    }
   ],
   "applied": true
