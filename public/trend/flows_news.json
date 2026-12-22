@@ -1,8 +1,8 @@
 {
- "t": "2026-12-22T14:27:32+09:00",
+ "t": "2026-12-22T16:27:39+09:00",
  "n": 400,
- "new": 6,
- "fails": 1,
+ "new": 11,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -132,133 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-16 15:29",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "원전·가스터빈 쌍끌이…두산에너빌리티, 글로벌 수주 보폭 넓힌다 - 미디어펜",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5uVHcwZjhUT0YtYldqN3diX3ZBMGF2ZGFCYW9XSzdqQnRXZGFwOUtGU0pkVkZtVUVSTUs4N1BsQlFHQXFUV1dKLVRGc3hBY2Q3ckRva9IBWEFVX3lxTE1DZTRvTzVEOWlRQXFtVkQ0Znp5TVhSNm9EaVIwWTQtT2lfMFlsTXphZFhHT09aV3ZYOTJ4eTZuNmxqb1BwMzd1eHozQ0xiUVVIdGJPZ05SOVQ?oc=5",
-   "src": "미디어펜",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 15:41",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "CJ대한통운 ‘오네’ 챗봇 개인정보 유출… 인수인 이름·동 단위 주소·일부 연락처 반출 - 내외경제TV",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9pTFcwY0k1bC05N3YwTjRGRHNOSEVQTTZLY1NJcGRoeTgxMUxtSzZHQUlDU1NrZUwxSnZ0YlEtX3U5d21hVnlOWlozTW9hVkRmSHJGSF9FQmppeElXNnF0X0JURnB5T2xObkxB?oc=5",
-   "src": "내외경제TV",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-16 15:42",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "6000억 호텔 통매각 접은 DL… 제주 팔고 서울 중심 호텔사업 재편 - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zRHV2eFhNVzIwcDRTcWFibnBrOU5nODllU3ladmVnMjlsNk94WVlwSkMtY3pUNmo5X1ctSjhaR0Viem5pQnQ4Y29xTTRhV1lHZlVjam1GV3pBNHAyczZOSjJvTmRaMlZ0Q0HSAW9BVV95cUxOaG1ueFJ0TFB4UHZoM2Z4YkVYb3pMaEp2Rng0VDZ2UGFsRHFodG9wT2cweXFwdGFlWk05UGplOXM3SzVpNmtFQmZ0UjRGWGRsZXdSUDBVVGUxQnloUWtOVFZmVHJ4THFrTEEzTUhxajQ?oc=5",
-   "src": "머니투데이",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-16 15:51",
-   "s": "009540.KS",
-   "nm": "HD한국조선해양",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "HD한국조선해양, 11월 누계 수주 1,909백만불…전년 동기 755백만불 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ydERsRy1YZHJXdURzTWxOSGlHbHhrYVNjbktjbzNRRU9VWk42WTd6SkRxTGpMQ3RaWTAwc3FCTDRwSV9NanNDZnpEd3NCOG1NamRlWktKdVhtZlFqTXRaNVRNQWdnT3NzOGtsXw?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 43
-  },
-  {
-   "d": "2026-12-16 16:18",
-   "s": "267260.KS",
-   "nm": "HD현대일렉트릭",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "미래에셋證 \"HD현대일렉트릭, 5919억원 증설 투자…장기 수주 호조 지속\" - 매일일보",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1RZEExcmY0TTNET0xLdWpOQ2xFeXpHTXhfbmpwTGJYcWtLZVljNXJpaG9KWUY5RHdwc3VhczQyNFJSWlp2SXlFSks1TkRZdC16b2VaLW5XMVBaanlIdWhIS1VrYmQ?oc=5",
-   "src": "매일일보",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-16 16:41",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "LS에코에너지, 덴마크 케이블 공급계약 428억 원으로 정정…기간 2027년 4월까지 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wak1RYWhESVhfRHFHZHU3ZVltZENqaGE3aVVlWFVSd0dsTENpNUdhR1FJTTk0cl8zS1JLZDB6ZG52eGNvN1U1c2JXZEo3M3oyWmxGT29peUlFSDVaZXVuSHJuZTR0R0E4UkswVQ?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-16 16:55",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산, SK실트론 인수 자금 1조원 조달 확정…반도체 사업 영토 확장 - 메디컬투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1tNDlYUzdvdUZZUEQ2LWZBX2twZGtFWUQ1dzl6bXpoQ2pqbjBnWGpMcGFnd1BTMC16ZGl1LTdwSTVIVzM1TlBuUDV2ZEFQYVBSdnNEc2drOExUVjVTbHFfbXZjYXhRRUF2Wk5qTQ?oc=5",
-   "src": "메디컬투데이",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-16 16:58",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "인지컨트롤스 매출 7천억 돌파와 현대모비스 1485억 수주 팩트 체크 - 블로그차트",
-   "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUkFCaWZQQWxITFNWdHBsLWM0Sm13c2llLUFZZDUtRTJtVkZVMS1JclNOWVdZbTQyUDNtZEV1WFctTVJQTDk1X3lwQ3IyU2tPbXFuUVhlb3o5V3NrZ19Gbko0X3I5TjMxWmdTVXZfQ0VFUHdNQVJOQkVuaXFGOTgySGJBRElnaXV5NkxMbVg1UXFHNjluaUJWLVNYSlhPQ3ZSVnRLYmRmcUZDMDA?oc=5",
-   "src": "블로그차트",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-16 17:03",
-   "s": "009540.KS",
-   "nm": "HD한국조선해양",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "HD한국조선해양, 지난달 누적 수주 19억달러…연간 목표 140% 달성 - 조세일보",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1jUnM1QUJqUGdLUHllTGhQQlN3aTRUbEk0VVh1cnJfTXNsSWJES2pPcW5VQi1TSzZTck95anBjcktwYUpHbGVyVm9PSlpvOWRpMDJ0RUpDTXh6MHBkVUItWmtCd1RJdVBkaGtURXMzSjdmX3Ix?oc=5",
-   "src": "조세일보",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-16 17:07",
    "s": "267250.KS",
@@ -1779,7 +1652,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-18 03:59",
@@ -2004,7 +1877,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-18 08:43",
@@ -2078,7 +1951,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 484
+   "more": 489
   },
   {
    "d": "2026-12-18 09:13",
@@ -2093,7 +1966,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-18 09:18",
@@ -2151,7 +2024,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-18 09:55",
@@ -2166,7 +2039,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-18 09:57",
@@ -2423,7 +2296,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-18 12:58",
@@ -2595,7 +2468,7 @@
    "ma": true,
    "warn": true,
    "big": false,
-   "more": 45
+   "more": 46
   },
   {
    "d": "2026-12-18 14:31",
@@ -2709,7 +2582,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 150
+   "more": 151
   },
   {
    "d": "2026-12-18 17:03",
@@ -3021,7 +2894,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-19 02:15",
@@ -3274,7 +3147,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 74
+   "more": 79
   },
   {
    "d": "2026-12-19 07:34",
@@ -3583,7 +3456,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-20 06:11",
@@ -3809,7 +3682,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-20 15:54",
@@ -3824,7 +3697,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-20 15:59",
@@ -3965,7 +3838,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 271
+   "more": 273
   },
   {
    "d": "2026-12-20 19:25",
@@ -4293,6 +4166,20 @@
    "big": true
   },
   {
+   "d": "2026-12-21 07:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[유통人터뷰] 최희민 \"SK스토아 6년 내 50% 성장\"…인수자금 우려 일축 - 뉴스1",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1zTVF4cHdvY0UwRHZLSDd1cVVkbExFb0lNZkRsWFg3QU04R2VZZkZlMDZIRWxvcmwzbFRCT1VvYmFuNExIU3U3UHhEYzdXbzBtRTlUTDZldGtmSmE1TGdZ?oc=5",
+   "src": "뉴스1",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-21 07:20",
    "s": "012330.KS",
    "nm": "현대모비스",
@@ -4305,7 +4192,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 30
   },
   {
    "d": "2026-12-21 07:20",
@@ -4446,7 +4333,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-21 07:56",
@@ -4461,7 +4348,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-21 08:00",
@@ -4546,7 +4433,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 32
   },
   {
    "d": "2026-12-21 08:18",
@@ -4561,7 +4448,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 29
   },
   {
    "d": "2026-12-21 08:29",
@@ -4590,7 +4477,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 73
+   "more": 79
   },
   {
    "d": "2026-12-21 08:53",
@@ -4661,7 +4548,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 68
   },
   {
    "d": "2026-12-21 09:39",
@@ -4677,20 +4564,6 @@
    "warn": false,
    "big": true,
    "more": 1
-  },
-  {
-   "d": "2026-12-21 09:55",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "한기평 “SK이노 인천석화 지분 절반 매각, 신용도 영향 제한적” - 부산일보",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5hN1BvNXdxQ1VCUjU3U3laWFlvN0pVSm44R2Eya3A1YkcxVEZVLXJqWHpVZDROdjE1dU1tbUhkNXRCTmFuWVB6UG43Vi13ckJKR1hrLUpmNkZGdW9jaV8wSUVIVE4wdVVkNUJGbmc1aFZVcGlB?oc=5",
-   "src": "부산일보",
-   "ma": true,
-   "warn": false,
-   "big": false
   },
   {
    "d": "2026-12-21 09:57",
@@ -4818,7 +4691,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 64
   },
   {
    "d": "2026-12-21 14:27",
@@ -5000,7 +4873,8 @@
    "src": "뉴스저널리즘",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-21 18:53",
@@ -5113,7 +4987,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-21 23:46",
@@ -5184,7 +5058,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-22 02:46",
@@ -5395,22 +5269,22 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 93
+   "more": 158
   },
   {
-   "d": "2026-12-22 09:02",
+   "d": "2026-12-22 09:00",
    "s": "000150.KS",
    "nm": "두산",
    "f": "",
    "fk": "",
    "b": "",
-   "t": "두산퓨얼셀, 연료전지 시스템 국내 공급 계약 체결 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE83cWZqNmNzRk1HUFVFakFpQWdwRlFVN0gyTGN6Vl9mbzdHR0ZSYTNMMDdEVVV3Z0YtTGxvTmdpNGdRSlQ2ZXFrM1Y0ZHEyMEZGcF9yQXlIVkVZS3B0eWRUbDAtSmF3MUlxelBoaXlxV3JZQQ?oc=5",
-   "src": "톱스타뉴스",
+   "t": "두산퓨얼셀, 다스코와 310억원 규모 연료전지 시스템 공급 계약 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5OSXpGSFNqWHJMX1VXZlNPOVV6RFNidjdqUi1NQ2VNejVrNXU5TS1QNEs5NTdNVlZpU19KR1RDSVdlSFFrM1dGMTFMU1dmTURwM2Z5VjdXbzJjRU5MZF9kUUhWb1h5bTV4a3dNUEtfQ1R4Zw?oc=5",
+   "src": "데이터투자",
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 4
   },
   {
    "d": "2026-12-22 09:05",
@@ -5453,7 +5327,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-22 09:18",
@@ -5496,7 +5370,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-22 09:55",
@@ -5595,7 +5469,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 19
   },
   {
    "d": "2026-12-22 10:45",
@@ -5637,7 +5511,8 @@
    "src": "https://www.catchnews.kr/",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-22 10:50",
@@ -5680,7 +5555,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-22 11:06",
@@ -5737,7 +5612,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-22 11:14",
@@ -5752,7 +5627,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-22 11:19",
@@ -5766,7 +5641,8 @@
    "src": "뉴시스",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 2
   },
   {
    "d": "2026-12-22 11:30",
@@ -5823,7 +5699,134 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 3
+  },
+  {
+   "d": "2026-12-22 14:36",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK이노베이션-SKIET 합병 확정 수순…주총서 찬성 94.6% - 블로터",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5kQ0ZraUdNd0piN1FjeTBaaDU4akVxSnc5a1hQMmZaYUhibS15TEl2SWRIWlc4aTNOVHNPR1F6YmdWZ3llTEFLUUxNOHItd2pkVUd2ekMwblpTYUlQZndDSDhkdnFjekN20gFsQVVfeXFMUEFqeElqUTFNNlotZlJITkNiVWZTMmV6c1Fud2ZFb0gzUWJtNGw4TzQ2RnJmb0V5YmJsdTRWUmJ5clg0OTZWX25FZFU0cDI5UzhDSjAwUEJsbkcyclZyUmp5eDd2a2JxVHRrTE14?oc=5",
+   "src": "블로터",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 14:39",
+   "s": "001440.KS",
+   "nm": "대한전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "대한전선, 완도금일 해상풍력 5980억원 수주 눈앞 - 디일렉",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5fampIVDlfclBoazh0aWE5T0dGTlNHZzN4X0dtZkNBcjRGc3lUeEdhNUxNV2JKemNBbXJ5c1lsY2N3WFAxX3IxSUl6ZjcxalFNT2xMZlo3Z1Vndko5N0NEUjN1QXZxdw?oc=5",
+   "src": "디일렉",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-22 15:00",
+   "s": "012450.KS",
+   "nm": "한화에어로스페이스",
+   "f": "space",
+   "fk": "우주",
+   "b": "",
+   "t": "한화에어로스페이스, 공급계약 공시 정정…현금 효과는 대금 일정 확인 먼저 - 데일리연합",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE51SE1Va1ZMYzRiQngySkdpcm5PRDNDYy1udEgxZW1MWGlYSG5tMUdMUzhaR0NZdUFZZDB0bld4Z0xGeURZdGJScm9OTE5VMVNxQzZqRXo4TV9Pdw?oc=5",
+   "src": "데일리연합",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 15:07",
+   "s": "004370.KS",
+   "nm": "농심",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K푸드",
+   "t": "농심, 올곧 전환사채 150억 인수…냉동식품 성장성 주목 - 데일리안",
+   "u": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQR0F3ZXZsM3QwR050SUlzU0k3VF9seDJEWTFIWTdDQ25fQWo2YzRWMGlhbzBFc2gzMWxwTVBRVWp1RlhTdEUtT1JJWkMtOEx1SXFaUF92aVV1TU55N1FyR3FyWnFZNkpMNXZlSEItZW96WnBYWTVrb3p1QW1vX3N1YkxJcWFpWnBVOXBkcmhYOWlobXRrekRfWmVuZHpGZDVoZVBucG1hel9BWWE2RExlNlRWejJ3Uk04SFpzS2x5aklCaU4wZGxtbWtMSlVCSVhSV1FfakNvMHVyX3p1aXp5REVPMG5NY2FGQjBFdUgwMnlabnRrSGp4OWxQaDNBallJOHhV?oc=5",
+   "src": "데일리안",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-22 15:30",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "[단독] 다우키움·CJ 중앙일보 인수, 공정위 문턱 넘었다… 연내 워크아웃 졸업 확실시 - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQTjRybmJlTExxTVV2X3hXakNQcElRX0hYTkZXWFJDTHJmRGVvYW1hbHNFemphTEdwM2g5aFZ6WktVRzM1dFJmc1RJMDNQSUplenI1RjFlWUpDTFpjYXB5aVhDdXdVdmJfY2g1Zk0zZFJoekd2bmREWE1FUVBpZTMxWUY1Z0tNVG8?oc=5",
+   "src": "Chosunbiz",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 15:42",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK이노베이션, 1조7392억 영업이익 낸 자회사 지분 절반 9185억에 매각…가격 적정성은 - 뉴스필드",
+   "u": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQRGx6OTdTYnl1WGs3UDNHSEI3LWhJc0xKX1NraEJvSUdlbk91T0pWeTVJNFRCTXVYUTRTWXBYRmxkVXZhT1lJc1pRS3laSjdMM05BdWxrNU1IaktnVjFSX3Ixdk90ZHNyMDNUTldPYlBXRmV0RjVaUTJ1WERvcnNrbHVXZmktTXFpdmdqVGVMclFPMWw5di1lOXQ5M1B4OEs1amR6TFNrT2hWbkpCYkIxWkdNZXF1VXJfSGRiR0tpbE1IR2tVNVp2bDNHa1NBQzZ3SUlHdWpBeUJXd0N5dVliRy1tU3MtN3p2Y094NWcta202eFFyVFNjdnY0Ynp5OG5KT2JoMFhRaXpmT1k4QWJJQ1BzdU5mODluc1NxLVdBbUh6b3Bsbmlma2x5dmdobTNjY1BLckdnN3NGcTBtQUZTejR5VQ?oc=5",
+   "src": "뉴스필드",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-22 16:04",
+   "s": "267260.KS",
+   "nm": "HD현대일렉트릭",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "HD현대일렉트릭 | 초고압 변압기 추가 증설, 2030년까지 성장동력 확보 - 네이버 프리미엄콘텐츠",
+   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOMF8xTmZVTnpMcXhUU2RzQk5WbllMVlQxamlCc2V1WjVZTFhOdTR0WVg4WW1wUll6LXBNYzVBeXVBWFo2RGNLdlhmLTJNVnBnczJGanpPOHBXTVUybXhXOVJqTldLVVVhT1QwaTdPX3FqNWlSTTZrRVhmNXpKOTVkQkFsM2RMRy11?oc=5",
+   "src": "네이버 프리미엄콘텐츠",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 16:06",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "공정위, 다우키움·CJ의 중앙일보 인수 승인…\"경쟁제한성 없어\" - 뉴시스",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBuVkNXYnc3THBDYkY2Tzl1V2ZaOHpHZldQRV90SGVoSVFnc25hLTY3VUZFUTQ5NHhUaTQ0YWxNcGVvbEFxUEhNWUFibE0yRldEUHNBUjRlSHM3VmRsLWlYM9IBeEFVX3lxTE1lZkYyTEV5RGNzaFNHZWtyQzN5STRRWk5xM0NHTHJXSzJqSW1NSHBXWlktYTBZVFNoU2hyTTZmYlBGQ2NQNGRpNFFSZGd6dFBZWFNKMFRIU3FjanFzc09BMGJxb25HXy1mMWhFYk1QT0M1R1l1N3dCMQ?oc=5",
+   "src": "뉴시스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 3
+  },
+  {
+   "d": "2026-12-22 16:06",
+   "s": "010140.KS",
+   "nm": "삼성중공업",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "삼성중공업, 고난도 셔틀탱커·LNG선 건조 역량·선별 수주 전략…연말 목표 달성 가시권 - 위키리크스한국",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yOUQ3QUdZclFsamFJSEExaUpDaEpzRmk2cFRqRTJ4OWZxc3JXeFFwRi1IZE1kNmNsX2w4WHZCZVN3SWdrMGw2aDN3VW9EMGRjTVhTQUdCbXR2ZDFpakNqQlJZcjJKOXQzRUdEZms2cmk?oc=5",
+   "src": "위키리크스한국",
+   "ma": false,
+   "warn": false,
+   "big": false
   }
  ]
 }
