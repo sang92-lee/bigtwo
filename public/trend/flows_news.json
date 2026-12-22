@@ -1,7 +1,7 @@
 {
- "t": "2026-12-23T02:27:32+09:00",
+ "t": "2026-12-23T03:06:50+09:00",
  "n": 400,
- "new": 7,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,20 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-17 06:13",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "최태원의 뚝심·집념으로 일군 SK하이닉스 인수 15년...존폐 위기 딛고 '슈퍼사이클'로 보답했다 - 소비자가 만드는 신문",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1lUDdHSUZOQVcyNy0tNjRVWnVUVUZ4elhSdDNDVlkybTA0eDkzWEJqUU5iNnNwaG92MXZXQTJZU3BIR09Fd0lZQ1ZaRnZGLWEyMDljTk93WFpLc1ZqdkRwcUJGZXVFT3NoTkJqbEs2Q0JZeTg?oc=5",
-   "src": "소비자가 만드는 신문",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-17 07:00",
    "s": "004370.KS",
@@ -1563,7 +1549,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 39
   },
   {
    "d": "2026-12-18 08:43",
@@ -1637,7 +1623,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 519
+   "more": 524
   },
   {
    "d": "2026-12-18 09:13",
@@ -1652,7 +1638,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-18 09:18",
@@ -1725,7 +1711,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-18 09:57",
@@ -1982,7 +1968,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-18 12:58",
@@ -2268,7 +2254,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 157
+   "more": 158
   },
   {
    "d": "2026-12-18 17:03",
@@ -2833,7 +2819,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 96
+   "more": 97
   },
   {
    "d": "2026-12-19 07:34",
@@ -3142,7 +3128,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-20 06:11",
@@ -3383,7 +3369,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-20 15:59",
@@ -3721,7 +3707,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-21 00:54",
@@ -3836,7 +3822,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-21 06:35",
@@ -3879,7 +3865,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 48
+   "more": 51
   },
   {
    "d": "2026-12-21 07:20",
@@ -4035,7 +4021,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-21 08:00",
@@ -4120,7 +4106,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 48
   },
   {
    "d": "2026-12-21 08:18",
@@ -4135,7 +4121,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 47
+   "more": 50
   },
   {
    "d": "2026-12-21 08:29",
@@ -4164,7 +4150,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 110
+   "more": 115
   },
   {
    "d": "2026-12-21 08:53",
@@ -4235,7 +4221,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 98
+   "more": 103
   },
   {
    "d": "2026-12-21 09:39",
@@ -4378,7 +4364,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 106
+   "more": 113
   },
   {
    "d": "2026-12-21 14:27",
@@ -4561,7 +4547,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 21
   },
   {
    "d": "2026-12-21 18:53",
@@ -4731,7 +4717,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 28
   },
   {
    "d": "2026-12-22 00:33",
@@ -4746,7 +4732,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 11
   },
   {
    "d": "2026-12-22 01:07",
@@ -5014,7 +5000,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 565
+   "more": 631
   },
   {
    "d": "2026-12-22 09:00",
@@ -5029,7 +5015,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 45
   },
   {
    "d": "2026-12-22 09:05",
@@ -5072,7 +5058,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-22 09:18",
@@ -5101,7 +5087,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-22 09:27",
@@ -5186,7 +5172,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 73
+   "more": 82
   },
   {
    "d": "2026-12-22 10:45",
@@ -5229,7 +5215,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-22 10:50",
@@ -5329,7 +5315,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-22 11:14",
@@ -5344,7 +5330,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-22 11:19",
@@ -5359,7 +5345,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 49
+   "more": 60
   },
   {
    "d": "2026-12-22 11:30",
@@ -5416,7 +5402,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-22 13:57",
@@ -5529,7 +5515,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-22 15:38",
@@ -5572,7 +5558,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 53
+   "more": 62
   },
   {
    "d": "2026-12-22 16:06",
@@ -5823,6 +5809,20 @@
    "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
    "src": "글로벌이코노믹",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 02:45",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "S&P cuts Nvidia credit rating, slaps negative outlook amid governance concerns",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
    "warn": false,
    "big": false
   }
