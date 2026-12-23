@@ -1,7 +1,7 @@
 {
- "t": "2026-12-23T22:27:30+09:00",
- "n": 399,
- "new": 2,
+ "t": "2026-12-24T00:27:35+09:00",
+ "n": 400,
+ "new": 10,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,90 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-18 00:10",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Strategist buying Nvidia stock warns of a 5-year bear market",
-   "u": "https://www.thestreet.com/investing/strategist-buying-nvidia-stock-warns-of-a-5-year-bear-market?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 00:12",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "AI Model Risk Management Market Outlook Report, 2032 | IBM, Microsoft, Accenture, C3.ai, and DataRobot Dominate",
-   "u": "https://finance.yahoo.com/technology/ai/articles/ai-model-risk-management-market-151200815.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 00:30",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "CJ “향후 3년이 분수령… AI 투자-M&A 확대” - 동아일보",
-   "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBqa0tEamg2Y2Q2UlVoSVNBSWhJUUhBWFlpaFhCZE9PQ3dCZ0xuUW5JUWFKcmwzc3I2MXdMVGRJX1lBcC1UOGl3YzFmUlRod19DT1lvak1jQnluSURHNmFlc0NiZ2x4YVV2UWFqNndYV0ZBTU80QnfSAWZBVV95cUxOTllLWDVaQUp4RjRydHAyeEczeFFQdzZpTzkweUNna0hCcTRZTTRxSzEwUVNrMGFIc3A5Z0cxb21XSjV0TElDRjY1VHEzVEhfeFo1dlp0bDBDRFNELXpXLTM2b0pWcXc?oc=5",
-   "src": "동아일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 00:35",
-   "s": "ARMK",
-   "nm": "아라마크 ARMK",
-   "f": "g-restaurants",
-   "fk": "캐주얼외식",
-   "b": "단체급식",
-   "t": "Aramark’s Avendra International Acquires Spanish-Based Coperama",
-   "u": "https://finance.yahoo.com/small-business/articles/aramark-avendra-international-acquires-spanish-153500352.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 00:41",
-   "s": "JBL",
-   "nm": "자빌",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "Jabil Raises AI Revenue Outlook to $27.6 Billion: Can Capacity Keep Up?",
-   "u": "https://finance.yahoo.com/technology/ai/articles/jabil-raises-ai-revenue-outlook-154100780.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-18 01:28",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Microsoft Signed Up to $43.8 Billion With Nscale as Wells Fargo Warns of “Project Delays”",
-   "u": "https://www.tikr.com/blog/microsoft-signed-up-to-43-8-billion-with-nscale-as-wells-fargo-warns-of-project-delays?ref=yahoofinance&tlnk=yf-261217-mprq2j4q&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": true
-  },
   {
    "d": "2026-12-18 02:55",
    "s": "JBL",
@@ -556,7 +472,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 569
+   "more": 574
   },
   {
    "d": "2026-12-18 09:13",
@@ -571,7 +487,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-18 09:18",
@@ -644,7 +560,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-18 09:57",
@@ -901,7 +817,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 38
   },
   {
    "d": "2026-12-18 12:58",
@@ -1187,7 +1103,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 167
+   "more": 168
   },
   {
    "d": "2026-12-18 17:03",
@@ -1752,7 +1668,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 99
+   "more": 100
   },
   {
    "d": "2026-12-19 07:34",
@@ -2302,7 +2218,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-20 15:59",
@@ -2443,7 +2359,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 341
+   "more": 348
   },
   {
    "d": "2026-12-20 19:25",
@@ -2755,7 +2671,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-21 06:35",
@@ -2798,7 +2714,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 78
+   "more": 81
   },
   {
    "d": "2026-12-21 07:20",
@@ -2954,7 +2870,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-21 08:00",
@@ -3054,7 +2970,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 70
+   "more": 72
   },
   {
    "d": "2026-12-21 08:29",
@@ -3083,7 +2999,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 160
+   "more": 166
   },
   {
    "d": "2026-12-21 08:53",
@@ -3154,7 +3070,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 141
+   "more": 145
   },
   {
    "d": "2026-12-21 09:39",
@@ -3297,7 +3213,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 169
+   "more": 174
   },
   {
    "d": "2026-12-21 14:27",
@@ -3494,7 +3410,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 69
+   "more": 74
   },
   {
    "d": "2026-12-21 18:53",
@@ -3621,7 +3537,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-21 23:46",
@@ -3664,7 +3580,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 80
+   "more": 85
   },
   {
    "d": "2026-12-22 00:33",
@@ -3679,7 +3595,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 39
+   "more": 43
   },
   {
    "d": "2026-12-22 01:07",
@@ -3933,7 +3849,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1127
+   "more": 1182
   },
   {
    "d": "2026-12-22 09:00",
@@ -3948,7 +3864,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 55
+   "more": 56
   },
   {
    "d": "2026-12-22 09:05",
@@ -3991,7 +3907,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-22 09:18",
@@ -4020,7 +3936,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-22 09:55",
@@ -4105,7 +4021,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 163
+   "more": 172
   },
   {
    "d": "2026-12-22 10:45",
@@ -4148,7 +4064,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-22 10:50",
@@ -4248,7 +4164,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 34
   },
   {
    "d": "2026-12-22 11:14",
@@ -4263,7 +4179,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-22 11:19",
@@ -4278,7 +4194,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 166
+   "more": 179
   },
   {
    "d": "2026-12-22 11:30",
@@ -4335,7 +4251,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 43
+   "more": 46
   },
   {
    "d": "2026-12-22 13:57",
@@ -4364,7 +4280,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-22 14:39",
@@ -4449,7 +4365,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 44
   },
   {
    "d": "2026-12-22 15:38",
@@ -4492,7 +4408,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 156
+   "more": 166
   },
   {
    "d": "2026-12-22 16:06",
@@ -4927,7 +4843,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 24
   },
   {
    "d": "2026-12-23 07:38",
@@ -4941,7 +4857,8 @@
    "src": "팝콘뉴스",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-23 07:40",
@@ -4956,7 +4873,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-23 08:12",
@@ -5002,6 +4919,21 @@
    "big": false
   },
   {
+   "d": "2026-12-23 08:43",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "DB증권 “삼성SDI, ESS 수주 120GWh 달성에도 전기차 부진”…목표가↓ - 팝콘뉴스",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE02cXZCTHVid1lmQVhYT1Q5cGlWN0N3UXNUc0FRVHVxRk12ZjdQdkFvSGN3eF95cnlLdHlVM1poaDlpTElPNmpEZzFNYjZxV3pCV3NqYkxsSkVjVGtsQWhvdVJfalotakYxNkNrWWln0gFyQVVfeXFMTVkxelhJc19PV1AzczBwRmdEUExKZ1JHd1Z4dHFtc3ZQQTN5TWNXM2ZESUpCRkJKTl83VF9mY19wd3UtdFBuNUEzaXd2aUlqLUdPN05xY2xRUlZuXy1RRHdXaDBOOGIyQTZaUEFFQlY5Q2V3?oc=5",
+   "src": "팝콘뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
    "d": "2026-12-23 08:47",
    "s": "010140.KS",
    "nm": "삼성중공업",
@@ -5014,21 +4946,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
-  },
-  {
-   "d": "2026-12-23 09:07",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "DB證 “삼성SDI, ESS 수주 늘었지만 전기차 배터리 부진⋯목표가↓” - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBoZldVX1JQUUU3TmV1ZkxZVkY3LW9BWGVaRjBxa3NYUG0tSVhSaU5GM2NTVkpvV0lZWWI5Z3NmdHJXaUpTOWVYd2t6dmNSS3RCeGZwRw?oc=5",
-   "src": "이투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
+   "more": 8
   },
   {
    "d": "2026-12-23 09:10",
@@ -5071,7 +4989,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-23 09:58",
@@ -5142,7 +5060,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-23 10:51",
@@ -5208,6 +5126,20 @@
    "fk": "조선·방산",
    "b": "조선",
    "t": "수주 훈풍 타던 한화오션, 기술유출 의혹 압색…FLNG 사업 영향받나 - 더팩트",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9UeFIwVjRvVmlFRHhjWXNRcGNZSC1DWmFjcnBFejhoZ3NJUHVINHQ2M0NJYmJpU2RFNXN3ek1TNTh3RXV2eVdsaENLMlhNVHhfTnhRb3A0Z1ZkZ9IBVEFVX3lxTFA3Vm80TWw4cW5mbzE4dHpsWGt6ZEJGQlJKMms5MTVjc3FOc2Z4b01GZzh6RlpQVlJTWlBpckRjWjdZd0ZJeHNNdmxtQkUzdVlIeXhpMA?oc=5",
+   "src": "더팩트",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 11:01",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "수주 훈풍 한화오션, 삼성重 출신 직원 기술유출 의혹 관련 압색에 난색 - 더팩트",
    "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9UeFIwVjRvVmlFRHhjWXNRcGNZSC1DWmFjcnBFejhoZ3NJUHVINHQ2M0NJYmJpU2RFNXN3ek1TNTh3RXV2eVdsaENLMlhNVHhfTnhRb3A0Z1ZkZ9IBVEFVX3lxTFA3Vm80TWw4cW5mbzE4dHpsWGt6ZEJGQlJKMms5MTVjc3FOc2Z4b01GZzh6RlpQVlJTWlBpckRjWjdZd0ZJeHNNdmxtQkUzdVlIeXhpMA?oc=5",
    "src": "더팩트",
    "ma": false,
@@ -5467,20 +5399,6 @@
    "big": false
   },
   {
-   "d": "2026-12-23 14:28",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화엔진, 한화오션과 1758억 규모 선박용 엔진 공급계약 체결 - 비즈니스포스트",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBleE5XVkNreHRWQl9CMmtLRlY5dnZxNmNxbkM0NWY4UjhYUm9SN1ZFcTd2UTBuYm5IYWdvR1dfWnAwVjVpOHpwQVZ1cVYyVkpqazZMcThxVy16NFI0LThnQUJNdk1sUXdsNE1wYTdGTHBaVEE?oc=5",
-   "src": "비즈니스포스트",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-23 14:48",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -5521,7 +5439,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-23 15:16",
@@ -5550,7 +5468,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 29
   },
   {
    "d": "2026-12-23 15:54",
@@ -5607,7 +5525,22 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 17
+  },
+  {
+   "d": "2026-12-23 16:24",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
+   "t": "두산에너빌리티, 한동평대해상풍력과 6195억원 규모 공급계약 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9TM0VWdUdWSkkxbkx6RlctWEM0UGF0OUJydHQzRG56NllCdXdTdk8xUG5ieFVyWDBXT0Y2bWJJM3dZYmV6ZGhsRU0wdllNU09iZ2lNMnoxZlJtM2p0WXZSVFowS2RJRWlxTWQyQ2syMUo3cmc?oc=5",
+   "src": "데이터투자",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 7
   },
   {
    "d": "2026-12-23 16:32",
@@ -5624,12 +5557,40 @@
    "big": false
   },
   {
+   "d": "2026-12-23 16:32",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
+   "t": "두산에너빌리티, 매출 3.6% 규모 한동평대해상풍력 발전소 공사 수주 - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFBfX0Y5ckNkazdZM2Z5dkgtUDg0UWt4Vy11bm5qYzFkRVJMNWNBdDgzeW9ZUnEtYk9hYjNEUWM5VXd5VUFaZm80Y2Zjbnd0dWtFUkd4MFhEdGhCOW1rTUxsZEpqMUhGREFROU1maFk5WEFCQQ?oc=5",
+   "src": "톱스타뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 16:42",
    "s": "000150.KS",
    "nm": "두산",
    "f": "",
    "fk": "",
    "b": "",
+   "t": "두산에너빌리티, 6195억 제주 해상풍력 수주…공공주도 1호 사업 [공시pick] - 조세일보",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlTTRJXzNJeFo5bWNEUnJvTERBM0FjTUJKUlN5czZQSkNUUm9nNWMwblZQTUQ5OTdMR2I1VWZadTlYN1Z4ZWg3NElMTDVMSk9EVFpGcnR4Q2dORGowbGZN?oc=5",
+   "src": "조세일보",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-23 16:42",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
    "t": "두산에너빌리티, 6195억 제주 해상풍력 수주…공공주도 1호 사업 [공시pick] - 조세일보",
    "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlTTRJXzNJeFo5bWNEUnJvTERBM0FjTUJKUlN5czZQSkNUUm9nNWMwblZQTUQ5OTdMR2I1VWZadTlYN1Z4ZWg3NElMTDVMSk9EVFpGcnR4Q2dORGowbGZN?oc=5",
    "src": "조세일보",
@@ -5705,7 +5666,8 @@
    "src": "Traders Union",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-23 17:17",
@@ -5733,20 +5695,6 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-23 18:00",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "원전 전기",
-   "t": "두산에너빌리티, 가스발전 수주 확대…이익·현금흐름은 따로 봐야 - 얼리어답터뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBHUlJmZG1MSFhwX0Zfa1BHZ3pod25LTlV6ckg4Tk9rN1UzSm5RaFZ1QkdJaHJwQVYwTDRYUnlIY21xRWJ6eEJNc19B?oc=5",
-   "src": "얼리어답터뉴스",
-   "ma": false,
-   "warn": false,
    "big": false
   },
   {
@@ -5788,6 +5736,76 @@
    "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTG1nd2FBYWZyVmY5ZnlhR0xnbkdJZHEzdnlNYWNVT0kxZkN2dTlSR0pzdUliSjNfRlpIU0djMjJmUUZ0Mlh3Wlg1Yl9hUWFVZHlycjZLZDJXck5rVkc1N1hhbnRCUU9hRmY0TERDeE1qM1RpazdTR0FiczcwVFdJYWpTQQ?oc=5",
    "src": "조선일보",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 22:30",
+   "s": "ORCL",
+   "nm": "오라클 ORCL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "신생클라우드",
+   "t": "TrendForce Cuts AI Server Growth Forecast, Warns of Risks to Oracle",
+   "u": "https://www.benzinga.com/markets/prediction-markets/26/12/64400529/trendforce-oracle-ai-server-forecast?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 22:37",
+   "s": "MRK",
+   "nm": "머크 MRK",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "MRK vs. PFE: Which Drugmaker Holds an Edge Amid Soft 2027 Outlook?",
+   "u": "https://finance.yahoo.com/healthcare/articles/mrk-vs-pfe-drugmaker-holds-133700944.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 22:52",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "Dan Ives Raises His SpaceX Stock Price Target to $250 and Still Expects a Tesla Merger in 2027",
+   "u": "https://247wallst.com/investing/2026/12/23/dan-ives-raises-his-spacex-stock-price-target-to-250-and-still-expects-a-tesla-merger-in-2027/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 23:00",
+   "s": "PANW",
+   "nm": "팔로알토 PANW",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "Palo Alto Networks to Acquire Terra Security, Bringing Agentic Offensive Security to Defenders",
+   "u": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-acquire-terra-140000671.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 00:07",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Markets outlook, Bitcoin security threats, S&P's credit rating cut of Nvidia",
+   "u": "https://finance.yahoo.com/video/markets-outlook-bitcoin-security-threats-sps-credit-rating-cut-of-nvidia-150733105.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
    "warn": false,
    "big": false
   }
