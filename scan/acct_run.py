@@ -7,6 +7,7 @@
 
     pip install playwright && python -m playwright install chromium
     python scan/acct_run.py          # 아침: 체결 → 손절 → 팔기 규칙 → 살 주문
+    python scan/acct_run.py --ask    # 크레이지2의 매도 판단에 넘길 모습만 cz2_ask.json에 (계좌는 안 바꿈)
     python scan/acct_run.py --fill   # 장 시작 뒤: 주문을 오늘 시작가로 체결만
     python scan/acct_run.py --q=rp=2026-11-27,2026-11-30 --q=st=2026-11-30   # 처음부터 다시 돌리기 (public/trend/_rp/에 날짜별 mkt·ag 자료)
 """
@@ -33,7 +34,7 @@ def main():
         pg = b.new_page()
         logs = []
         pg.on('console', lambda m: logs.append(m.text) if m.type == 'error' else None)
-        pg.goto(f'http://127.0.0.1:{PORT}/trend/?demo=acctrun' + ('&fill=1' if '--fill' in sys.argv else '') + ''.join('&' + x[4:] for x in sys.argv if x.startswith('--q=')), wait_until='domcontentloaded')
+        pg.goto(f'http://127.0.0.1:{PORT}/trend/?demo=acctrun' + ('&fill=1' if '--fill' in sys.argv else '&ask=1' if '--ask' in sys.argv else '') + ''.join('&' + x[4:] for x in sys.argv if x.startswith('--q=')), wait_until='domcontentloaded')
         pg.wait_for_function('window.__ACCT', timeout=300000)
         S = pg.evaluate('window.__ACCT')
         b.close()
@@ -41,6 +42,11 @@ def main():
     if not S or S.get('error'):
         print('계좌 운용 실패:', (S or {}).get('error'), '\n'.join(logs[-5:]))
         sys.exit(1)
+    if '--ask' in sys.argv:
+        q = S.get('ask')
+        json.dump(q or {}, open(os.path.join(HERE, '..', 'public', 'trend', 'cz2_ask.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        print('매도 판단에 넘길 모습:', (q['asof'], [h['s'] for h in q['hold']]) if q else '없음 (오늘 것은 이미 돌았음)')
+        return
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(S, f, ensure_ascii=False, separators=(',', ':'))
     for k, nm in (('mm', '미너비니'), ('cl', 'Claude'), ('lab', '시험 규칙'), ('ch', '도전자'), ('labc', 'Claude 쪽 시험 규칙'), ('cz', '크레이지'), ('cz2', '크레이지2')):
