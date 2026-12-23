@@ -1,221 +1,6 @@
 [
  {
   "d": "2026-12-15",
-  "id": "i-1a55ef4d",
-  "k": "양자보안",
-  "new": true,
-  "q": "차세대 양자내성암호 약점 보도로 보안 다시 점검 수요가 생겨 돈이 몰리고 있나, 왜인가",
-  "reason": "지도에 없는 후보 · 포카라가 2026-12-01에 한 이야기",
-  "flowing": "mixed",
-  "flow_note": "팔로알토 RS 97·업종 그룹 90점, 12/5까지 한 주 동안 포티넷 +25%·팔로알토 +23.6%(S&P -1%). 하지만 소프트웨어 ETF는 석 달 -9%이고 50일선 아래, 실SQ는 12/8에 -21%예요.",
-  "num": {
-   "n": 0,
-   "pw": 0,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "미국 정부 권고와 빅테크 성명으로 양자내성암호 전환이 앞당겨짐",
-    "for": [
-     "미국 국가안보국·사이버보안청·국가사이버국장실이 '양자내성암호로 빨리 옮기라'고 권고 (CyberScoop, 2026-12-02)",
-     "아마존·애플·구글·마이크로소프트·앤트로픽·오픈AI 등이 정부 권고 지지 공동성명 (CNBC·오픈AI, 2026-12-03)",
-     "다음 날 팔로알토 +14.2%로 461.91달러에 마감, 사이버보안주가 함께 급등 (Motley Fool, 2026-12-03)"
-    ],
-    "against": [
-     "권고에 새 마감일은 없음. 기존 '2027-01-01 새 국가안보 장비 구매 기준'이 그대로 (Encryption Consulting)",
-     "정부도 '즉각적·광범위한 위협은 아니다'라고 밝힘 (CASRAI·Govly 정리)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "AI가 암호 약점을 찾아낸다는 걱정에 보안 전반을 다시 점검",
-    "for": [
-     "앤트로픽이 표준 양자내성암호의 바탕인 격자 문제를 더 빨리 푸는 양자 알고리즘 논문 4편 공개 (Quantum Computing Report, 2026-11-30)",
-     "앤트로픽·오픈AI가 '공개 전 모델을 시험하다 인터넷 암호의 약점을 각각 찾았다'고 공동 발표 (2026-12-05, 검색 정리로만 확인)"
-    ],
-    "against": [
-     "앤트로픽 스스로 '실제 표준 설정에는 쓸 수 없고 ML-KEM은 여전히 가장 강한 축'이라고 함 (postquantum.com)",
-     "영국 연구기관은 양자 연산을 2^1000번 해도 ML-KEM-512를 못 깬다고 추산"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "작은 양자보안주 중심의 짧은 테마 단타",
-    "for": [
-     "실SQ가 5거래일 +146% 오른 뒤 12/8에 이유 없이 -21% (Kalkine, 2026-12-08)",
-     "국내 상한가 종목 중 실제 양자내성암호 기술 보유는 일부뿐 (네이트뉴스, 2026-12-07)"
-    ],
-    "against": [
-     "팔로알토·포티넷·크라우드스트라이크처럼 매출이 큰 회사도 한 주에 19~25% 올라 소형주만의 일이 아님 (Financial News, 2026-12-05)"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "11/30 앤트로픽 논문, 12/2 미국 정부 권고, 12/3 빅테크 성명이 겹쳐 보안주가 급등한 건 확인됐어요. 하지만 이건 지도에 있는 '보안' 물길의 한 갈래(양자내성암호 전환)예요. 실제 주문·매출 증가는 아직 숫자로 확인 못 했어요.",
-  "why": "",
-  "wrong": "1~3월 보안 회사 실적에서 양자내성암호 관련 주문 언급이 없고, 팔로알토·포티넷이 12/3 급등 전 가격 아래로 돌아가며, 국내 상한가 종목이 원래 자리로 되돌아가면 짧은 테마였던 거예요.",
-  "next": "2027-01-01 국가안보 장비 새 구매 기준(CNSA 2.0) 시행, 아크잇 실적(12/15 예정), 2월 말~3월 초 팔로알토·크라우드스트라이크 실적에서 양자내성암호 매출·주문 언급 확인",
-  "chain": [
-   {
-    "n": "보안플랫폼",
-    "sub": "큰 보안회사",
-    "note": "기업과 정부가 암호 목록을 점검하고 교체하려면 방화벽·접속 경로 장비를 업데이트해야 해요. 이미 고객이 많은 큰 회사에 일이 먼저 가요.",
-    "cos": [
-     "팔로알토 PANW",
-     "포티넷 FTNT",
-     "크라우드스트라이크 CRWD"
-    ],
-    "why": [
-     {
-      "nm": "팔로알토 PANW",
-      "why": "추천 목록 RS 97. 12/3 +14.2%, 12/5까지 한 주 +23.6% (확인)"
-     },
-     {
-      "nm": "포티넷 FTNT",
-      "why": "12/5까지 한 주 +25%로 177.80달러 (Financial News)"
-     },
-     {
-      "nm": "크라우드스트라이크 CRWD",
-      "why": "12/5까지 한 주 +19.2%로 265.80달러. 양자내성암호 매출은 확인 못 함"
-     }
-    ]
-   },
-   {
-    "n": "보안칩",
-    "sub": "암호 반도체",
-    "note": "기기 안에 들어가는 보안칩은 새 암호를 담아 다시 설계해야 해서 교체 수요가 생겨요. 다만 작은 회사들이라 주가가 크게 흔들려요.",
-    "cos": [
-     "실SQ LAES",
-     "아이씨티케이"
-    ],
-    "why": [
-     {
-      "nm": "실SQ LAES",
-      "why": "양자내성 보안칩. 5거래일 +146% 뒤 -21%(이미 크게 오름). 퀸테센스랩스 인수 제안, 최대 1억4,500만 달러"
-     },
-     {
-      "nm": "아이씨티케이",
-      "why": "보안칩 회사, 12/3 상한가(기사 확인). 실적 숫자는 확인 못 함"
-     }
-    ]
-   },
-   {
-    "n": "국내암호장비",
-    "sub": "전송 장비",
-    "note": "공공기관 전용회선용 암호 전송 장비가 교체 대상이 될 수 있어요. 하지만 미국 권고가 국내 수주로 바로 이어지는지는 불분명해요.",
-    "cos": [
-     "엑스게이트"
-    ],
-    "why": [
-     {
-      "nm": "엑스게이트",
-      "why": "12/3·12/4 상한가. '권고가 곧 신규 수주는 아니다'라는 기사 지적, 실적 숫자 확인 못 함"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "포카라 '차세대 양자내성암호에 약점이 있다는 보도': 맞음. 앤트로픽 논문(11/30)이 있어요. 다만 이론적 약점이고 표준 설정에는 실제로 못 쓴다고 함",
-   "포카라 '보안을 다시 점검할 수요가 생길 수 있다': 정부 권고(12/2)와 빅테크 성명(12/3)은 맞음. 실제 주문·매출 증가는 확인 못 함"
-  ],
-  "src": [
-   {
-    "t": "Anthropic Publishes AI-Discovered Quasi-Polynomial Quantum Algorithm for Structured Lattic",
-    "u": "https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/",
-    "d": "2026-11-30"
-   },
-   {
-    "t": "Anthropic Lattice Attack: What It Means for ML-KEM",
-    "u": "https://postquantum.com/post-quantum/anthropic-lattice-attack-ml-kem/",
-    "d": "2026-12-01"
-   },
-   {
-    "t": "NSA urges faster move to quantum-resistant encryption",
-    "u": "https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "Anthropic, Microsoft and others urge post-quantum encryption push",
-    "u": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "Joint statement on transition to post-quantum cryptography",
-    "u": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "Stock Market Today, Dec. 3: Cybersecurity Stocks Soar",
-    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-cybersecurity-stocks-soar-as-nvidia-faces-congress-and-the-dow-slips/",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "The Weekly Close: Cybersecurity Stocks Rally as Indices Slip",
-    "u": "https://www.financial-news.co.uk/the-weekly-close-cybersecurity-stocks-rally-as-indices-slip/",
-    "d": "2026-12-05"
-   },
-   {
-    "t": "SEALSQ Falls About 21% After a Sharp Rally",
-    "u": "https://kalkine.com/news/technology/sealsq-nasdaqlaes-falls-about-21-after-a-sharp-rally-in-the-post-quantum-security-name",
-    "d": "2026-12-08"
-   },
-   {
-    "t": "AI發 암호체계 위협에 보안·양자주 급등…가상화폐주 급락(종합)",
-    "u": "https://www.koreatimes.com/article/11633873",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "양자보안株 무더기 상한가…진짜 기술 PQC 보유 기업은 일부",
-    "u": "https://m.news.nate.com/view/20261207n03547",
-    "d": "2026-12-07"
-   }
-  ],
-  "px": {},
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-12-07",
-    "t": "상한가 종목 다수가 실제 양자내성암호 기술이 없어 실적으로 이어지기 어려움",
-    "hit": "12/3~4 상한가 종목(아이씨티케이·엑스게이트·케이씨에스 등) 중 실제 기술 보유는 일부뿐이라는 보도",
-    "who": [
-     {
-      "n": "네이트뉴스",
-      "d": "2026-12-07",
-      "t": "상한가 종목 다수가 실제 양자내성암호 기술이 없어 실적으로 이어지기 어려움",
-      "u": "https://m.news.nate.com/view/20261207n03547"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-12-05",
-    "t": "권고 직후 한 주 동안 포티넷 +25%, 팔로알토 +23.6%, F5 +20.8%, 크라우드스트라이크 +19.2%. 같은 주 S&P 500은 -1.03%였어요",
-    "s": "Financial News",
-    "u": "https://www.financial-news.co.uk/the-weekly-close-cybersecurity-stocks-rally-as-indices-slip/"
-   },
-   {
-    "b": "",
-    "d": "2026-12-04",
-    "t": "실SQ가 호주 양자보안 회사 퀸테센스랩스를 최대 약 1억4,500만 달러에 인수하겠다고 제안했어요",
-    "s": "Kalkine",
-    "u": "https://kalkine.com/news/technology/sealsq-nasdaqlaes-falls-about-21-after-a-sharp-rally-in-the-post-quantum-security-name"
-   },
-   {
-    "b": "",
-    "d": "2026-12-02",
-    "t": "국가안보 시스템의 새 구매는 2027-01-01부터 양자내성 알고리즘 모음(CNSA 2.0)을 지원해야 해요. 이번 권고는 이 날짜를 바꾸지 않고 '서두르라'고만 했어요",
-    "s": "Encryption Consultin",
-    "u": "https://www.encryptionconsulting.com/nsa-pqc-advisory-cnsa-2-0-2027-deadline/"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-15",
   "id": "exp",
   "k": "공연·여행",
   "new": false,
@@ -13152,6 +12937,219 @@
     "t": "에이에스엠엘 매출에서 중국 비중은 2025년 약 3분의 1에서 2026년 약 5분의 1로 줄 전망이에요. 법안이 통과되면 모닝스타는 중국 매출 50~70억 유로가 걸린다고 봐요",
     "s": "FourWeekMBA",
     "u": "https://fourweekmba.com/ai-asml-warns-on-match-act-as-jpmorgan-sees-8-5b-worst-case/"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-24",
+  "id": "robot",
+  "k": "로봇",
+  "new": false,
+  "q": "한국 로봇 관절 부품주로 돈이 몰리는 이유가 12/23 소식까지 보아도 '삼성·LG 부품사 선정 기대'가 맞나요?",
+  "reason": "공부 뒤 큰 소식 2건: [레인보우로보틱스 리스크] 인수정보 이용 혐의 12명 기소… 공급계약 연장·건축법 위반까지 - 뉴스클레임 / Dan Ives Raises His SpaceX Stock Price Target to $250 and St",
+  "flowing": "yes",
+  "flow_note": "8종목 중 6개가 50일선 위(한 달 전 1개), 한 달 가운데 값 +18%로 지도 전체(+9.2%)의 두 배예요. 다만 200일선 위는 3개, 미국 산업재(3달 -1.8%)는 약하고 추천 목록엔 로봇주가 없어요.",
+  "num": {
+   "n": 8,
+   "r1m": 18.0,
+   "r3m": -4.7,
+   "a50": 6,
+   "a200": 3,
+   "a50h": [
+    1,
+    4,
+    6
+   ],
+   "acc": 31,
+   "dis": 21,
+   "pw": 3,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "1/4 삼성·1/5 LG 휴머노이드 공개 앞 부품사 선정 기대",
+    "for": [
+     "삼성이 현대차 1차 부품사·감속기 회사와 공급 논의, 협력사 쟁탈전 (한국경제 2026-12-08)",
+     "로봇 상장지수펀드 한 달 30% 안팎 급등, CES 기대가 이유 (파이낸셜뉴스 2026-12-14)",
+     "에스피지 한 달 +45.3%, 모비스 +43.7%, 둘 다 200일선 위. 큰 거래량 상승일 에스피지 9/하락 2 (지도 숫자 12/22)"
+    ],
+    "against": [
+     "삼성 공급사 공식 발표는 아직 없고, 증권사 후보 이름은 추정이에요 (검색 결과 2026-12-23 기준)",
+     "삼성전기·삼성SDI 같은 계열사가 1차 핵심 모듈을 맡을 수 있다는 분석이 있어 작은 부품사 몫이 줄 수 있어요 (엠투데이, 날짜 확인 못 함)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "모비스가 램프를 팔고 로봇 구동기에 집중한다는 기대",
+    "for": [
+     "램프를 OP모빌리티에 약 6천억 원에 팔고, 매수청구 1.6조에도 강행해요 (필드뉴스 2026-12-21)",
+     "모비스 한 달 +43.7%, 50일·200일선 위 (지도 숫자 12/22)"
+    ],
+    "against": [
+     "아틀라스 구동기 공급은 2028년 예상이라 매출까지 시차가 있어요 (대신증권 2026-10-01)",
+     "매각 대금의 쓸 곳은 아직 정해지지 않았어요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "연말·연초 로봇주 계절 흐름과 빚투(신용) 쏠림",
+    "for": [
+     "2020년 이후 10월 말~1월 말 로봇주 평균 +46% 집계 (헤럴드경제, 과거 통계)",
+     "코스닥 신용융자 증가 1~3위가 로봇주 (네이트뉴스 12월)"
+    ],
+    "against": [
+     "계절 통계만으론 왜 부품주가 완성 로봇보다 센지 설명이 안 돼요"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 한국 로봇 관절 부품주에 몰려 있어요. 가장 그럴듯한 이유는 1/4 삼성·1/5 LG 휴머노이드 공개를 앞둔 부품사 선정 기대이고, 한경 12/8 보도와 상장지수펀드 급등 기사, 부품주 숫자가 따로 받쳐 줘요. 다만 공식 주문은 삼현 초도 물량뿐이고 이익은 아직 없어요.",
+  "why": "1/4 삼성·1/5 LG 첫 휴머노이드 공개를 앞두고 대기업이 관절 부품사를 고를 거라는 기대로 돈이 한국 부품주에 몰려요. 삼성이 현대차 협력사·감속기 회사와 논의 중이고(한경 12/8), 로봇 상장지수펀드가 한 달 30% 안팎 올랐어요(파이낸셜뉴스 12/14). 모비스는 램프를 6천억 원에 팔아 로봇에 집중해요. 주문은 삼현 초도 물량뿐, 이익은 아직이에요.",
+  "wrong": "1/4~5 발표에서 협력사·양산 연도가 빠지거나 계열사(삼성전기 등) 자체 조달이 나오면 부품주가 큰 거래량으로 50일선 아래로 내려가요. 발표 뒤 '소문에 사서 뉴스에 파는' 하락도 보일 거예요.",
+  "next": "1/5 낮 12시(한국) 삼성·LG 발표의 협력사·양산 연도, 12/29 중국 관절 수출 허가제 시작, 12/31까지 삼현 출하 공시, 1/13 모비스 매수대금, 2월 레인보우 삼성향 매출 61.2억 넘나",
+  "chain": [
+   {
+    "n": "관절 부품",
+    "sub": "구동기·감속기",
+    "note": "휴머노이드 원가에서 가장 비싼 관절은 모터·감속기·제어기를 묶어 만들 수 있는 곳이 적고, 중국산이 허가제로 막히면 한국 회사 몫이 커져요.",
+    "cos": [
+     "삼현",
+     "에스피지",
+     "현대모비스"
+    ],
+    "why": [
+     {
+      "nm": "삼현",
+      "why": "북미 고객에 구동기 초도 물량, 양산 4분기로 당김(뉴스핌 12/16). 10/30보다 +105.75%, 이미 크게 오름"
+     },
+     {
+      "nm": "에스피지",
+      "why": "감속기, 미국 대형 기술기업 3곳에 샘플. 한 달 +45.3%이지만 3분기 이익 -30.5%"
+     },
+     {
+      "nm": "현대모비스",
+      "why": "아틀라스 구동기 전량 공급 보도, 램프 6천억 매각. 로봇 매출은 2028년 예상"
+     }
+    ]
+   },
+   {
+    "n": "로봇 손",
+    "sub": "삼성 손 작업",
+    "note": "삼성은 양손 모터 40개로 스마트폰 조립을 노려요. 손을 만드는 레인보우가 삼성 매출을 실제로 늘리고 있어요.",
+    "cos": [
+     "레인보우로보틱스",
+     "삼성전자"
+    ],
+    "why": [
+     {
+      "nm": "레인보우로보틱스",
+      "why": "삼성향 매출 1분기 24.2억→3분기 61.2억. 다만 3분기 영업손실 18억"
+     },
+     {
+      "nm": "삼성전자",
+      "why": "1/4 휴머노이드 공개, 구미 생산 라인 계획 보도. 주가는 석 달 -30.3%"
+     }
+    ]
+   },
+   {
+    "n": "완성 로봇",
+    "sub": "몸체 회사",
+    "note": "몸체 회사는 아직 이익이 없고 일정이 밀려요. 돈은 지금 부품 쪽으로 더 가요.",
+    "cos": [
+     "로보티즈",
+     "테슬라 TSLA"
+    ],
+    "why": [
+     {
+      "nm": "로보티즈",
+      "why": "소형 구동기·로봇. 한 달 +7.1%로 부품주보다 약해요"
+     },
+     {
+      "nm": "테슬라 TSLA",
+      "why": "옵티머스 외부 판매 2027년 말로 밀림. 1년 고점 -21.5%"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "삼성이 현대차 1차 부품사·감속기 회사와 논의(한경 12/8): 맞음, 한국경제 기사 확인",
+   "상장지수펀드 한 달 30%(머니투데이 12/11): 숫자 맞음, 파이낸셜뉴스 12/14 '한 달 새 30% 안팎'으로 따로 확인",
+   "모비스 램프 매각·매수청구 1.6조에도 강행: 맞음, 매각가 약 6천억 원(OP모빌리티)",
+   "주문은 삼현 1건: 초도 물량 공급 '예정'은 맞음(뉴스핌 12/16), 실제 출하 공시는 확인 못 함",
+   "레인보우 12명 기소: 맞음(12/17, 불구속 6·약식 6, 24억). 제목의 '공급계약 연장·건축법 위반'은 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "삼성 휴머노이드 참전에…로봇 협력사 쟁탈전 가열",
+    "u": "https://www.hankyung.com/article/2026120874641",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "CES 기대감에 로봇 ETF 날았다…한 달 새 30% 안팎 급등",
+    "u": "https://www.fnnews.com/news/202612141558553314",
+    "d": "2026-12-14"
+   },
+   {
+    "t": "[종목+] 주가 두 배 뛴 '삼현', 북미 휴머노이드 양산 앞두고 기관 매수세 확대",
+    "u": "https://www.newspim.com/news/view/20261216000441",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "삼성전자-레인보우로보틱스 인수 정보로 24억 챙긴 12명 기소",
+    "u": "https://www.lawtimes.co.kr/news/articleView.html?idxno=231314",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "현대모비스, 1조6000억원 매수청구 불구 램프사업 6000억원 매각 강행",
+    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1vZ19NY0ZCVVViRDRYb2UxMXcwTUxwUU55WlZXX25TZmpOZHFXQy1xeXpOTzA5Nm1FT2U2TlBOcE5kNE9TeGtEcWlSMWF0UXhUVTV6R2hsWS01X2dpeDJZMTJSWU1tN2hrdVHSAWxBVV95cUxPZ0xidE5ybVQ3WEN5Zk1EOGoyXy1OVnpkSVE5REF3WXo2NzJjSy1zSjdMUTFoeVE0RDFyQWkwOEFqNF9SaGxZQW90VkhfQUp2TDlXTXN",
+    "d": "2026-12-21"
+   },
+   {
+    "t": "US NDAA China robot ban widens to AMR/AGV",
+    "u": "https://9dof.com/news/us-ndaa-china-robot-ban-widens-amr-agv/",
+    "d": "2026-12-08"
+   },
+   {
+    "t": "판 벌린 삼성 휴머노이드 로봇 사업...핵심 부품 공급은 누가?",
+    "u": "https://www.autodaily.co.kr/news/articleView.html?idxno=545980",
+    "d": ""
+   }
+  ],
+  "px": {
+   "TSLA": 391.54,
+   "005930.KS": 178900.0,
+   "005380.KS": 316000.0,
+   "277810.KQ": 522000.0,
+   "108490.KQ": 263500.0,
+   "058610.KQ": 106500.0,
+   "012330.KS": 450500.0,
+   "MP": 35.83
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "관절 부품",
+    "d": "2026-12-16",
+    "t": "삼현의 북미 휴머노이드 구동기 양산 시작이 내년 1분기에서 올해 4분기로 앞당겨졌다는 보도예요",
+    "s": "뉴스핌",
+    "u": "https://www.newspim.com/news/view/20261216000441"
+   },
+   {
+    "b": "관절 부품",
+    "d": "2026-12-21",
+    "t": "모비스 램프는 프랑스 OP모빌리티에 약 6천억 원에 팔아요. 매각 대상 매출은 약 2.5조 원이고, 2027년 하반기 거래를 마칠 계획이에요",
+    "s": "필드뉴스",
+    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1vZ19NY0ZCVVViRDRYb2UxMXcwTUxwUU55WlZXX25TZmpOZHFXQy1xeXpOTzA5Nm1FT2U2TlBOcE5kNE9TeGtEcWlSMWF0UXhUVTV6R2hsWS01X2dpeDJZMTJSWU1tN2hrdVHSAWxBVV95cUxPZ0xidE5ybVQ3WEN5Zk1EOGoyXy1OVnpkSVE5REF3WXo2NzJjSy1zSjdMUTFoeVE0RDFyQWkwOEFqNF9SaGxZQW90VkhfQUp2TDlXTXN"
+   },
+   {
+    "b": "",
+    "d": "2026-12-08",
+    "t": "미국 국방예산법 합의안이 중국 지상 로봇 구매 금지를 네 발 로봇·자율 이동 로봇까지 넓혔다는 보도예요(서명 1년 뒤 시행). 2차 자료라 확정 여부는 확인 못 함",
+    "s": "9DOF",
+    "u": "https://9dof.com/news/us-ndaa-china-robot-ban-widens-amr-agv/"
    }
   ],
   "applied": true
