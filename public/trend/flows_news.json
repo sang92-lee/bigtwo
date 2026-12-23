@@ -1,7 +1,7 @@
 {
- "t": "2026-12-24T00:27:35+09:00",
+ "t": "2026-12-24T02:27:39+09:00",
  "n": 400,
- "new": 10,
+ "new": 7,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,105 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-18 02:55",
-   "s": "JBL",
-   "nm": "자빌",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "Jabil Stocks Climb 6.8% as Raised $50.4 Billion Outlook Keeps Buyers Coming",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/jabil-stocks-climb-6-8-175556283.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-18 03:11",
-   "s": "KLAC",
-   "nm": "케이엘에이 KLAC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "KLA (KLAC) Stock In Focus As $133 Billion Texas Fab Plan Lifts Demand Outlook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/kla-klac-stock-focus-133-181101379.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-18 03:21",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "라포랩스, SK스토아 인수 다시 심사받는다…내년 1월 결론 - 이데일리",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWlNoVFdyTFZVaVh1OGRta1NHYUFHNUF0eDBDU0xEUUFaUkpDaDA1Ui1PNV9Yc0xGcWRpMWU0QXZ1bnUxbk1CN0tCSnlTOHc3bk9mUHRHXzRNVXJQX2MyVkFuY0tSSEtYa3VtdEkyQUhDRWRjb2lZTjB3VlBSOFVRZQ?oc=5",
-   "src": "이데일리",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 7
-  },
-  {
-   "d": "2026-12-18 03:59",
-   "s": "LRCX",
-   "nm": "램리서치 LRCX",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "Lam Research Stocks Climb 5.48% as Texas Mega-Fabs Lift Equipment Outlook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/lam-research-stocks-climb-5-185903905.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 04:08",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "CJ, AI 전환·인수합병 확대… 이재현 “글로벌 라이프스타일 리더 될 것” - 서울신문",
-   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15QlpWQUhENTRxQnpiQVdELWxRb1JSUWhuZGhrNDZTMUdtTGFHbllUTXJVOVd1ZGhSNWpEZkVMc2p3T2VvdlpndGNHTmE0b1N2ZnJVbW92UTR1NEdRZWJSdzFvYzVpUUhZTHZRcTRWRDdta1I1OHI2dmVFVQ?oc=5",
-   "src": "서울신문",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 04:14",
-   "s": "ARMK",
-   "nm": "아라마크 ARMK",
-   "f": "g-restaurants",
-   "fk": "캐주얼외식",
-   "b": "단체급식",
-   "t": "Aramark Loses Yavapai County Arizona Correctional Food Service Contract Worth Over $2 million Per Year, Following Worker Advocacy From UNITE HERE Local 11",
-   "u": "https://finance.yahoo.com/small-business/articles/aramark-loses-yavapai-county-arizona-191400513.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 04:18",
-   "s": "VRT",
-   "nm": "버티브 VRT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "Vertiv (VRT) Stock Gets Fair Value Trim As Analysts Rework AI Data Center Outlook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/vertiv-vrt-stock-gets-fair-191804868.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-18 05:00",
    "s": "207940.KS",
@@ -472,7 +373,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 574
+   "more": 579
   },
   {
    "d": "2026-12-18 09:13",
@@ -487,7 +388,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-18 09:18",
@@ -560,7 +461,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-18 09:57",
@@ -817,7 +718,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 39
   },
   {
    "d": "2026-12-18 12:58",
@@ -1103,7 +1004,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 168
+   "more": 169
   },
   {
    "d": "2026-12-18 17:03",
@@ -1668,7 +1569,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 100
+   "more": 101
   },
   {
    "d": "2026-12-19 07:34",
@@ -2218,7 +2119,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-20 15:59",
@@ -2359,7 +2260,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 348
+   "more": 357
   },
   {
    "d": "2026-12-20 19:25",
@@ -2671,7 +2572,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-21 06:35",
@@ -2714,7 +2615,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 81
+   "more": 84
   },
   {
    "d": "2026-12-21 07:20",
@@ -2870,7 +2771,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-21 08:00",
@@ -2970,7 +2871,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 72
+   "more": 74
   },
   {
    "d": "2026-12-21 08:29",
@@ -2999,7 +2900,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 166
+   "more": 172
   },
   {
    "d": "2026-12-21 08:53",
@@ -3070,7 +2971,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 145
+   "more": 149
   },
   {
    "d": "2026-12-21 09:39",
@@ -3213,7 +3114,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 174
+   "more": 179
   },
   {
    "d": "2026-12-21 14:27",
@@ -3410,7 +3311,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 74
+   "more": 80
   },
   {
    "d": "2026-12-21 18:53",
@@ -3580,7 +3481,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 85
+   "more": 89
   },
   {
    "d": "2026-12-22 00:33",
@@ -3595,7 +3496,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 43
+   "more": 47
   },
   {
    "d": "2026-12-22 01:07",
@@ -3849,7 +3750,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1182
+   "more": 1237
   },
   {
    "d": "2026-12-22 09:00",
@@ -3864,7 +3765,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 56
+   "more": 57
   },
   {
    "d": "2026-12-22 09:05",
@@ -3907,7 +3808,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-22 09:18",
@@ -3936,7 +3837,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-22 09:55",
@@ -4021,7 +3922,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 172
+   "more": 180
   },
   {
    "d": "2026-12-22 10:45",
@@ -4064,7 +3965,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-22 10:50",
@@ -4164,7 +4065,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 37
   },
   {
    "d": "2026-12-22 11:14",
@@ -4179,7 +4080,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-22 11:19",
@@ -4194,7 +4095,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 179
+   "more": 191
   },
   {
    "d": "2026-12-22 11:30",
@@ -4251,7 +4152,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 49
   },
   {
    "d": "2026-12-22 13:57",
@@ -4280,7 +4181,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-22 14:39",
@@ -4365,7 +4266,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 44
+   "more": 48
   },
   {
    "d": "2026-12-22 15:38",
@@ -4408,7 +4309,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 166
+   "more": 177
   },
   {
    "d": "2026-12-22 16:06",
@@ -4843,7 +4744,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 27
   },
   {
    "d": "2026-12-23 07:38",
@@ -4858,7 +4759,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 07:40",
@@ -4873,7 +4774,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-23 08:12",
@@ -4888,7 +4789,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 08:12",
@@ -4931,7 +4832,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 08:47",
@@ -4946,7 +4847,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-23 09:10",
@@ -4989,7 +4890,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-23 09:58",
@@ -5060,7 +4961,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-23 10:51",
@@ -5371,6 +5272,20 @@
    "big": true
   },
   {
+   "d": "2026-12-23 14:19",
+   "s": "277810.KQ",
+   "nm": "레인보우로보틱스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "[레인보우로보틱스 리스크] 인수정보 이용 혐의 12명 기소… 공급계약 연장·건축법 위반까지 - 뉴스클레임",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5wY01sZkI0dG52N3FrZmNKMkt5MDhVNmNaOVpvd1ZEaHh1aGRnd0d0SHpyal9NcVpUdllPRzNKdE4xTzVIb3NxWGhJODNqWkdTSDVtZ3QwaGNabURhcmYzS0hqTjc2TnIwTHFfV3FvM1DSAXRBVV95cUxNUEJ2UGZNaGswWE1LVTc0dC1YSGVGTmRESG9nb0xVa3EyazBoenpMLWVWaURGYkxuSnNSdWg4QVhoTVlXTGhLY2owc2xRcFdFVTFKaDh5THlxR1hlZ2ZnYU5hOFZWeEVjTjFEd2xxd2lGbVpfeA?oc=5",
+   "src": "뉴스클레임",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 14:20",
    "s": "MU",
    "nm": "마이크론 MU",
@@ -5439,7 +5354,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-23 15:16",
@@ -5468,7 +5383,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 35
   },
   {
    "d": "2026-12-23 15:54",
@@ -5525,7 +5440,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 22
   },
   {
    "d": "2026-12-23 16:24",
@@ -5540,7 +5455,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 14
   },
   {
    "d": "2026-12-23 16:32",
@@ -5667,7 +5582,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 17:17",
@@ -5740,6 +5655,20 @@
    "big": false
   },
   {
+   "d": "2026-12-23 20:57",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "보조금 2080만원 차이에…삼성SDI, 中 BYD 밀고 타타대우 전기트럭 배터리 수주 - 메가경제",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBTQ0JYSDlLY3N3R1JSWGlvZGQ4dVE4S05qaTRacXNfbzBndzczZFZtbzZDbVp2cE1TN2NlTE9FMUJGdmFIQ0U3NE9tUTdkQXlsWjRjazBDYmFweHlEaTdBdmpLWWo5bHU0a0FrYjIzWG1WSlJs0gFyQVVfeXFMTm1lR2daQl9aSzdqQi0zQTV3T0V4N3NuM0NMX2FjcDdFT2NJQXFxSTdrZlZndGJWZ0xmRkRPdm9yc2FLc3ZBcHdEeV8xSDBGdmlUZl9wY3U4R2N6elZ4cXBjbWlhaFRsZ19lOV8yVmpqRlRn?oc=5",
+   "src": "메가경제",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 22:30",
    "s": "ORCL",
    "nm": "오라클 ORCL",
@@ -5793,7 +5722,8 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 2
   },
   {
    "d": "2026-12-24 00:07",
@@ -5806,6 +5736,76 @@
    "u": "https://finance.yahoo.com/video/markets-outlook-bitcoin-security-threats-sps-credit-rating-cut-of-nvidia-150733105.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 00:37",
+   "s": "ASML",
+   "nm": "에이에스엠엘 ASML",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "ASML sends blunt warning as Congress targets its China business",
+   "u": "https://www.thestreet.com/technology/asml-blunt-warning-congress-china-business?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 01:00",
+   "s": "MP",
+   "nm": "엠피 머티리얼즈 MP",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "희토류 자석",
+   "t": "One Reason To Buy MP Materials Stock Now",
+   "u": "https://www.trefis.com/stock/mp/articles/637913/one-reason-to-buy-mp-materials-stock-now/2026-12-23?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 01:26",
+   "s": "GEV",
+   "nm": "GE버노바 GEV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "GE Vernova (GEV) October 2026 Results Analysis: Nine-Month Free Cash Flow Hits $15.3 Billion | Grid Investment, Record Orders, and Trench Deal Fuel Growth Outlo",
+   "u": "https://finance.yahoo.com/energy/articles/ge-vernova-gev-october-2026-162600068.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-24 01:48",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "CMA’s Microsoft Business Software Ecosystem Strategic Market Status Decision: Cloud Licensing Requires Separate Consultation | 2027 AI, Security, and Enterprise",
+   "u": "https://finance.yahoo.com/technology/articles/cma-microsoft-business-software-ecosystem-164800859.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 01:55",
+   "s": "LITE",
+   "nm": "루멘텀 LITE",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Lumentum Is Up 71% This Year, but a China Review Clouds Its Pending Takeover. What Will It Take to Get LITE Stock to $700?",
+   "u": "https://247wallst.com/investing/2026/12/23/lumentum-is-up-71-this-year-but-a-china-review-clouds-its-pending-takeover-what-will-it-take-to-get-lite-stock-to-700/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
    "warn": false,
    "big": false
   }
