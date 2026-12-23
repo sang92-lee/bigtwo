@@ -43,7 +43,7 @@ def main():
         sys.exit(1)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(S, f, ensure_ascii=False, separators=(',', ':'))
-    for k, nm in (('mm', '미너비니'), ('cl', 'Claude'), ('lab', '시험 규칙'), ('ch', '도전자'), ('labc', 'Claude 쪽 시험 규칙'), ('cz', '크레이지')):
+    for k, nm in (('mm', '미너비니'), ('cl', 'Claude'), ('lab', '시험 규칙'), ('ch', '도전자'), ('labc', 'Claude 쪽 시험 규칙'), ('cz', '크레이지'), ('cz2', '크레이지2')):
         if k not in S:
             continue
         A = S[k]

@@ -1,6 +1,7 @@
 # 크레이지 계좌의 그날 후보 (2026-12-22 해기 "몰기 한도를 크레이지로하자" "크레이지 미너비니 추가") → public/trend/crazy.json
 #   xs : 미너비니 사는 신호(agrade.json brk) 다음에 볼 후보. 순서대로 물길 바닥 → 물길 탄 주식 → 추천 후보 돌파 [{s, px, stop, wt}]
 #   hot: 센 업종(한 달 평균 상승률 상위 20%)에 드는 종목. 앱(czWho)이 먼저 사고 조정장에도 보통 크기로 삼
+#   x2 : xs를 크레이지2 기준(물 높이·이유·실적, scan/crazy2.py)으로 거른 것
 #   top: 센 업종 이름과 한 달 평균 상승률(보여 주기용)  ·  u: 업종 세기를 재는 종목들(새로 나온 이름은 더해짐)
 # 규칙은 3주 시험(11/30~12/21)에서 굳힌 그대로. 숫자를 바꾸면 앞으로의 기록과 시험이 끊기니 해기가 정할 때만 바꾼다.
 # 사고팔기는 앱(index.html acctRun)이 한다. 실패하면 앞선 파일이 남고, 날짜가 달라 앱은 그날 미너비니 신호만 본다.
@@ -148,6 +149,12 @@ def main():
         sys.exit(3)
     J = build(d, M, rd, ag.get('focus') or [], univ, ind, bars)
     J['u'] = univ
+    try:   # 크레이지2: 같은 후보를 물 높이·이유·실적으로 거른 것. 실패하면 x2 없이 올리고 크레이지는 평소대로
+        import crazy2
+        J['x2'] = crazy2.pick(J['xs'], F, rj(os.path.join(OUT, 'flows_study.json')), d)
+        print('크레이지2 후보', len(J['xs']), '→', len(J['x2']))
+    except Exception as e:
+        print('크레이지2 거르기 실패 (그날은 미너비니 신호만 봄):', type(e).__name__, e)
     json.dump(J, open(os.path.join(OUT, 'crazy.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('크레이지 후보', d, len(J['xs']), '개 · 센 업종', J['top'][:4])
 
