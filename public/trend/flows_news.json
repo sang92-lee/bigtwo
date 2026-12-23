@@ -1,8 +1,8 @@
 {
- "t": "2026-12-23T12:27:32+09:00",
+ "t": "2026-12-23T14:27:30+09:00",
  "n": 400,
- "new": 24,
- "fails": 3,
+ "new": 11,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -132,166 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-17 14:31",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "페루발 5조 수주 정조준…HD현대·로템, 중남미 K-방산 물꼬 기대감 - 매일일보",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9KQ2hwN2JxMml4Yk1UQlBCUWpUaVk3UWN5a2pJWTZQQS1lZVE2Q1RmcTY5aHRULWs4NUlocFhDTWt3NlhNV01udEFUUkFjVnhKbUpjTWdJOFhBT1hoMmpKUDV0ME8?oc=5",
-   "src": "매일일보",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-17 14:40",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK에코플랜트, SK TES 매각 시동…반도체 중심 재편 마지막 퍼즐 - 인베스트조선",
-   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOWURtbVFQQVAyY3dpR1YtbS1UZFVXZlNWNWM4WF8yMkZxTUs0Q0VpZnpHazN4dS0yRnFEdElpYmhOTlo5RXAzQ0xzRDRhVTNCTWRjS25FOVRvRmc1NE9TVFVmZkZKNGFRTEdWVnZZRXFvci03blU5WDAzblU3SWJlcmhtMA?oc=5",
-   "src": "인베스트조선",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 14:43",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "삼성전자·레인보우로보틱스 인수 미공개 정보로…24억 챙긴 12명 기소 - 이데일리",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcXNHSi0tUk9zV0UxaVU1M3NFU3A3VXJRMXQ0cmNPSkM4ODVrTTlXV3Qwei15NmpCdmJ4Rk9fb29iSl9NdjZIaUs5MWVyY0sxaFUtWFZlVXRhM2J0UXRCcWZMYmxTLWx0T1lOTkpkaWhfRGtzNl8yNU1UTU9tTWpnUQ?oc=5",
-   "src": "이데일리",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 254
-  },
-  {
-   "d": "2026-12-17 14:43",
-   "s": "277810.KQ",
-   "nm": "레인보우로보틱스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "삼성전자·레인보우로보틱스 인수 미공개 정보로…24억 챙긴 12명 기소 - 이데일리",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcXNHSi0tUk9zV0UxaVU1M3NFU3A3VXJRMXQ0cmNPSkM4ODVrTTlXV3Qwei15NmpCdmJ4Rk9fb29iSl9NdjZIaUs5MWVyY0sxaFUtWFZlVXRhM2J0UXRCcWZMYmxTLWx0T1lOTkpkaWhfRGtzNl8yNU1UTU9tTWpnUQ?oc=5",
-   "src": "이데일리",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 249
-  },
-  {
-   "d": "2026-12-17 14:44",
-   "s": "007660.KS",
-   "nm": "이수페타시스",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "제이오, 이수페타시스 인수 무산 소송 1심 승소…계약금 반환 청구 기각 - 이데일리",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVExmVTN3SElzS1lfNExicDl5UVI0RmltaUVVTFkwQUxSd2VSbmExSjJzc2RtZ29yZnRCd0ZFYlhBdDFPWFk1UmhUYzhSd2NhR2lVOGJYdURVSlptQ1haZzlfU2ItR1UxanFpdnRfOXFxdThERHAzM0x4TVQ5RlREYQ?oc=5",
-   "src": "이데일리",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 179
-  },
-  {
-   "d": "2026-12-17 14:48",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "[두산건설 재도약]③ PF 보증 64% 줄였다…결국은 '선별 수주' - 블로터",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBCTDlCbExFX0N3MnNjclJVMmJ6NEU5aHc2bmJOMlVINjVmaG5UaUp5MXM3Tkk0dnZ3MFNnMnUxTTdCRS16R2EyZTBxYnpRc2labGdTdWxwbVd4eTZVWHVMQUlGeklZXzdU0gFsQVVfeXFMTi1tU0tXelo5NTBjbkFFUzJoT1VqTDMyaDBYNXRjelBYcnpnSXZpVlpzTlVmeEJsSVlydWg0bVlJUjFESEtERFNSd0NWVG83ZTNodlJVNEZYbW1oWGJyVEhqbm1RUE04T1VPYXJP?oc=5",
-   "src": "블로터",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 14:50",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "[PF 인사이드] DL이앤씨, 홈플러스 울산점 매각 순항…재무적 파급은 - 블로터",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE15MERqeXdDYnMyYWxhWEpWMFJiZWplcEpmZm1LTmM3SHZUQkxaLTdsWDVrNGwxRUtwMElkRkV1RG1SU1M4YXdla2kzSVRfQmdyM3VYWlJKRDk0YnZtRHJpTmtyWGJVdERi0gFsQVVfeXFMTkNDZ2xwd3NCbm00SEFBSlkwYWJDVXROT09iMVh5amZCZjM1NF9QRE85T0llb3lHTVhBRzMtYnQ4dlY3bWZPaGJ3Wno2VUg0WFY3UlhyWmlPSjV4NlNPTDNtVzY2OHpFNDhyTXhP?oc=5",
-   "src": "블로터",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-17 14:59",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "두산 SK실트론 인수에 자회사 지분 걸고 1조 차입, 담보 부담 안고 출발하는 반도체 성장축 - 비즈니스포스트",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtYTBmQ3ctN19YZ25xb1BVOHNjc3owbXp4RUcySTNiNE5CM1V1UUFvVHVUdUZFTldwVWEwNlU3aHRFWUg0SnZiZ0J1NU1wWEFoSUdRQjkwVG1YdlZnYXhod1owN3dBWmZPYVhFb3FwVVRQTXc?oc=5",
-   "src": "비즈니스포스트",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 5
-  },
-  {
-   "d": "2026-12-17 14:59",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산 SK실트론 인수에 자회사 지분 걸고 1조 차입, 담보 부담 안고 출발하는 반도체 성장축 - 비즈니스포스트",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtYTBmQ3ctN19YZ25xb1BVOHNjc3owbXp4RUcySTNiNE5CM1V1UUFvVHVUdUZFTldwVWEwNlU3aHRFWUg0SnZiZ0J1NU1wWEFoSUdRQjkwVG1YdlZnYXhod1owN3dBWmZPYVhFb3FwVVRQTXc?oc=5",
-   "src": "비즈니스포스트",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 5
-  },
-  {
-   "d": "2026-12-17 14:59",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SK이노베이션, SK인천석유화학 지분 50% 스위스 비톨에 매각… \"최대 1.5조원\" - 메디컬투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9IMVpyS2FGOTUxN2Q5ZFBsTzZPSFFMNjZQakRjQ1BTLVpDMVBMU3NEMHJVdjd3anRIemEta3N0M1RuaEozc053WVcyMGJGeUNQRHQtRjYzT2tRS0x2ZUhzMndtdENYUmMzVURSQw?oc=5",
-   "src": "메디컬투데이",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 832
-  },
-  {
-   "d": "2026-12-17 15:04",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "삼성전자 사장실서 인수정보 빼돌린 비서…공소청 수사로 덜미 - 매일경제",
-   "u": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE8tQVRfZ0J3MlpwMWZQbFBaSzJwR3JyQnF2dW1XcFAyMXl6cWVxTGZFRWQ3ckhyajdiR29SUUtTR19fSHVXd1E?oc=5",
-   "src": "매일경제",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-17 15:05",
    "s": "005930.KS",
@@ -1093,7 +933,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 539
+   "more": 544
   },
   {
    "d": "2026-12-18 09:13",
@@ -1108,7 +948,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-18 09:18",
@@ -1181,7 +1021,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-18 09:57",
@@ -1210,7 +1050,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1314
+   "more": 1315
   },
   {
    "d": "2026-12-18 10:00",
@@ -1438,7 +1278,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-18 12:58",
@@ -1724,7 +1564,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 161
+   "more": 162
   },
   {
    "d": "2026-12-18 17:03",
@@ -2598,7 +2438,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-20 06:11",
@@ -2839,7 +2679,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-20 15:59",
@@ -2980,7 +2820,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 288
+   "more": 296
   },
   {
    "d": "2026-12-20 19:25",
@@ -3177,7 +3017,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-21 00:54",
@@ -3292,7 +3132,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-21 06:35",
@@ -3335,7 +3175,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 60
+   "more": 63
   },
   {
    "d": "2026-12-21 07:20",
@@ -3491,7 +3331,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-21 08:00",
@@ -3591,7 +3431,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 58
+   "more": 60
   },
   {
    "d": "2026-12-21 08:29",
@@ -3620,7 +3460,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 130
+   "more": 135
   },
   {
    "d": "2026-12-21 08:53",
@@ -3691,7 +3531,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 117
+   "more": 121
   },
   {
    "d": "2026-12-21 09:39",
@@ -3834,7 +3674,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 134
+   "more": 141
   },
   {
    "d": "2026-12-21 14:27",
@@ -4031,7 +3871,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 35
+   "more": 41
   },
   {
    "d": "2026-12-21 18:53",
@@ -4201,7 +4041,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 48
+   "more": 54
   },
   {
    "d": "2026-12-22 00:33",
@@ -4216,7 +4056,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 21
   },
   {
    "d": "2026-12-22 01:07",
@@ -4470,7 +4310,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 807
+   "more": 858
   },
   {
    "d": "2026-12-22 09:00",
@@ -4485,7 +4325,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 55
   },
   {
    "d": "2026-12-22 09:05",
@@ -4528,7 +4368,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-22 09:18",
@@ -4557,7 +4397,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-22 09:55",
@@ -4642,7 +4482,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 109
+   "more": 118
   },
   {
    "d": "2026-12-22 10:45",
@@ -4685,7 +4525,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-22 10:50",
@@ -4785,7 +4625,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 16
   },
   {
    "d": "2026-12-22 11:14",
@@ -4800,7 +4640,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-22 11:19",
@@ -4815,7 +4655,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 93
+   "more": 105
   },
   {
    "d": "2026-12-22 11:30",
@@ -4872,7 +4712,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 28
   },
   {
    "d": "2026-12-22 13:57",
@@ -4901,7 +4741,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 5
   },
   {
    "d": "2026-12-22 14:39",
@@ -4986,7 +4826,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 21
   },
   {
    "d": "2026-12-22 15:38",
@@ -5029,7 +4869,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 90
+   "more": 100
   },
   {
    "d": "2026-12-22 16:06",
@@ -5464,7 +5304,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 9
   },
   {
    "d": "2026-12-23 07:38",
@@ -5536,7 +5376,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 09:07",
@@ -5621,6 +5461,20 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-23 10:38",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "[공시]계룡건설, 삼성전자 기흥캠퍼스 사무동 신축공사 3958억원에 수주 - 현대경제신문",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE80QkVmSUIteHg4NW1jMm5EM0Vja3RzYU5PQzNoR0lHUTlBZ0RKc1hvY0hNSHhXTHR5MVVCZXppRkxvRVlHZGFYSzZ6ckNNMXJZYjlsaWNLS1dfYkRIeVlqMW01OEd0WS1q0gFrQVVfeXFMT2hfMFZRNDhqQWVRUXg3cGlkakFGUEUtSG02T0FyWW5UTHh3UmpXbllkRVliWC1PU2xxTUFtRlJ0WW5hOTFNU3pRMTB3bllZOFFNY3FiNl9rLWVlRWo1MHcwT1JlUk5HeFpTbGs?oc=5",
+   "src": "현대경제신문",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-23 10:51",
@@ -5777,6 +5631,20 @@
    "big": true
   },
   {
+   "d": "2026-12-23 12:00",
+   "s": "105560.KS",
+   "nm": "KB금융",
+   "f": "fin",
+   "fk": "금융",
+   "b": "",
+   "t": "KB금융은 5조원 벌고 하나금융은 수천억 적자... 보험사 인수의 명암 - 금융경제신문",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBkSTA2ZGNaYUhkbUZPMmlDMDFCY0R2cG5KNDRZUWZfSXBpRXNfMzNpUDliaENQRlJObGw2dGdWVVAzajY4RjZDc0JsXzdzZ0gzT0xFUGxxNF93SG9mV3J3cmlYTkNXTE9VeU52atIBb0FVX3lxTE5iQmN6bFlUcGJ4Z1ZXcFUySTVrMkJoNl9BeWRBaGw2T0Yxd3Y1aVE1QjBIYkpnZVo1bHM2S2J3SV9QTERnOUlTYkRaalh1Wml4RUFjN1lsT2MxT1Vwb1F4Y3d4WWZnOGh1ZGV2MDIzdw?oc=5",
+   "src": "금융경제신문",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-23 12:20",
    "s": "034730.KS",
    "nm": "SK",
@@ -5816,6 +5684,132 @@
    "src": "PRESS9",
    "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 13:34",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "[특징주] 계룡건설, 삼성전자 3958억 수주·공공기관 2차 지방이전 발표에 11%대 급등 - 와이드경제",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA2R3FGeTBPdnFNVnQ0bGo5eW4xMEVsNkp0X3p2MV9qc05YYkxBTDdQT0hNd0VuMGFORE8xMmNsVDdvT0gwRG15bGlXTlFKM2lxTF9kd3drOHY1emJPN2JUNnh3S010TzJkUGtmOA?oc=5",
+   "src": "와이드경제",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-23 13:56",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "상장·합병 복잡해진 CJ올리브영…CJ 3세 승계 새변수 - 뉴스핌",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1rNWhhYUFGQ2NudmdTYkxZc0FzNWZUZG5WRjd5MXpDTDZfUlgzdE1VWk5kalVBTUNhaW9Bc1lBSW1GZlJ4Z1FOdW1OZlFUUjRtZUNsOVE5NU1MaWIt?oc=5",
+   "src": "뉴스핌",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 13:59",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스, 아틀라스 경쟁사도 잠재 고객…CES서 로봇 수주전 - PRESS9",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE80R282S2FsV1hIOEN4NVhuWVZYcEVONTl0NmRfS19TbHdtZjJOdkU0M2k2RVZSTXFUc3p5YmpBZm9tZ3JFOUU4UGVwaXFTRkNVZUFhYXB5UzJxTXpxSGRrb2RWaWh4dw?oc=5",
+   "src": "PRESS9",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 14:00",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "멜콘, 삼성전자에 초정밀 정제제어시스템 공급 계약 - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5qNzdPUHdraXYzNDFIOEY1a1p2SngwSVE0THJxVmJpTm9fRTFvUnpRWmt6LVlrOEJTLUZBV3RLbFZsSy1KSGptamFHajF3dXhzVjYzT0V5OHhnR210d0h4SXVNNHBqLWd5MkhFSlBPVkpLdw?oc=5",
+   "src": "톱스타뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 14:00",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스, 현지 R&D 앞세워 글로벌 수주전…북미 '빅3' 공략 - PRESS9",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5fRmE5V1BtMFc0ZDY5WVVOVTI2R1U5aFR2dDZOS3VLOTV2MXdtRzczejNXZEtUdDZkcDhmQkpBZ2FTc1A3ZkVlYWw4TG5NTVVqaFFVeG54Yl9DTDJZOE9iSm1MRTVXUQ?oc=5",
+   "src": "PRESS9",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 14:03",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션 5만3100원으로 상승…미주 LNG 운반선 수주 잔고 확대 - 잡포스트",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1zOWx3WkY5NVZrRVRrdlZVaVRzMjkwYmNkUVhEY1NtNU9WVVVNdzFRdTdYa2J2QUVNQmVLV0dDYlh0Z0NDSnFoLWtvWndRYnJ2MmhkR05UbkEwTEtYbHdHVlBzSVh5VmwzQWdEUVZB0gFyQVVfeXFMT2JZeUxKU24xaTYxWEJHdHg3aG93ZWlZYzFfMGZFdlpxY0lrNUZRWmM4enYxQjRVRms3V25hNFk3S3BDU0M4b25lQXVFTXhBY2hyc3lqMjluVHd3QWhkaU13UV85TzBvajZocV9UZXJwU3ZR?oc=5",
+   "src": "잡포스트",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 14:17",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[2027결산] 완제품에서 '냉각'으로 간 삼성·LG…19조 인수, 3조 수주 베팅 - 글로벌이코노믹",
+   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNR1k1em5xV2tqY0VPaE9zYVQ3REZIME91X0tCLS15ZV9UWDQ5T0NZNUFkNm84ZE8xb1BHQlpXaEJncnotZ3BMODAyczlMYUVjeU5DYjhpN1JxQmlJQ2M4THlWUnYzSnVYME1wdFYweTNTRkFnUWRCUTA2TnhQVVJnMkxaRQ?oc=5",
+   "src": "글로벌이코노믹",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-23 14:20",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "ASML Just Issued a Major Warning on the MATCH Act -- and It Could Be Great News for Micron Investors",
+   "u": "https://www.fool.com/investing/2026/12/23/asml-just-issued-a-major-warning-and-it-could-be-great-news-for-micron-investors/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 14:20",
+   "s": "ASML",
+   "nm": "에이에스엠엘 ASML",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "ASML Just Issued a Major Warning on the MATCH Act -- and It Could Be Great News for Micron Investors",
+   "u": "https://www.fool.com/investing/2026/12/23/asml-just-issued-a-major-warning-and-it-could-be-great-news-for-micron-investors/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
