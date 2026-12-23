@@ -1,7 +1,7 @@
 {
- "t": "2026-12-24T03:03:18+09:00",
+ "t": "2026-12-24T04:27:36+09:00",
  "n": 400,
- "new": 0,
+ "new": 6,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,48 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-18 05:00",
-   "s": "207940.KS",
-   "nm": "삼성바이오로직스",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "삼성바이오로직스, 불확실성 속 1.5조 수주…분할 이후 성장세 지속 - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE54cGZlZXY2VmZzS0ZRcEVzQVdGaWd6cE1VcFlJUE1RLXZhTHpxcHdrTnBsUFhnUU5ubVBZN1Jwbk1BXzNheW4tVTdFQzZKY0E3a3pVUw?oc=5",
-   "src": "이투데이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-18 05:49",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "Micron earnings preview: key levels, guidance bar, and memory market signals",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/micron-earnings-preview-key-levels-204921236.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 06:00",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "CJ, 인공지능·M&A 앞세워 세계 시장 선도 - 세계일보",
-   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9VOVlad09NbVlZV3hCYUJzYy1KMm9rT1d3VlowNUd3Y1FzUVlPaF9tM0U5SEFDTXczLUMtR1B5UUhnUHpZd2VQaGdKTXliOFdqWm44WlZhMkQ?oc=5",
-   "src": "세계일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-18 07:00",
    "s": "005930.KS",
@@ -373,7 +331,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 584
+   "more": 589
   },
   {
    "d": "2026-12-18 09:13",
@@ -388,7 +346,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-18 09:18",
@@ -461,7 +419,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-18 09:57",
@@ -718,7 +676,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 41
   },
   {
    "d": "2026-12-18 12:58",
@@ -1004,7 +962,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 170
+   "more": 171
   },
   {
    "d": "2026-12-18 17:03",
@@ -1569,7 +1527,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 102
+   "more": 103
   },
   {
    "d": "2026-12-19 07:34",
@@ -2119,7 +2077,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-20 15:59",
@@ -2260,7 +2218,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 366
+   "more": 374
   },
   {
    "d": "2026-12-20 19:25",
@@ -2572,7 +2530,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-21 06:35",
@@ -2615,7 +2573,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 87
+   "more": 90
   },
   {
    "d": "2026-12-21 07:20",
@@ -2771,7 +2729,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-21 08:00",
@@ -2871,7 +2829,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 76
+   "more": 78
   },
   {
    "d": "2026-12-21 08:29",
@@ -2900,7 +2858,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 178
+   "more": 184
   },
   {
    "d": "2026-12-21 08:53",
@@ -2971,7 +2929,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 153
+   "more": 157
   },
   {
    "d": "2026-12-21 09:39",
@@ -3114,7 +3072,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 184
+   "more": 188
   },
   {
    "d": "2026-12-21 14:27",
@@ -3311,7 +3269,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 86
+   "more": 93
   },
   {
    "d": "2026-12-21 18:53",
@@ -3481,7 +3439,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 93
+   "more": 98
   },
   {
    "d": "2026-12-22 00:33",
@@ -3496,7 +3454,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 51
+   "more": 55
   },
   {
    "d": "2026-12-22 01:07",
@@ -3750,7 +3708,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1292
+   "more": 1347
   },
   {
    "d": "2026-12-22 09:00",
@@ -3765,7 +3723,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 59
   },
   {
    "d": "2026-12-22 09:05",
@@ -3808,7 +3766,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-22 09:18",
@@ -3837,7 +3795,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-22 09:55",
@@ -3922,7 +3880,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 188
+   "more": 196
   },
   {
    "d": "2026-12-22 10:45",
@@ -3965,7 +3923,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-22 10:50",
@@ -4065,7 +4023,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 43
   },
   {
    "d": "2026-12-22 11:14",
@@ -4080,7 +4038,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-22 11:19",
@@ -4095,7 +4053,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 203
+   "more": 215
   },
   {
    "d": "2026-12-22 11:30",
@@ -4152,7 +4110,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 52
+   "more": 55
   },
   {
    "d": "2026-12-22 13:57",
@@ -4181,7 +4139,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 23
   },
   {
    "d": "2026-12-22 14:39",
@@ -4266,7 +4224,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 52
+   "more": 56
   },
   {
    "d": "2026-12-22 15:38",
@@ -4309,7 +4267,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 188
+   "more": 199
   },
   {
    "d": "2026-12-22 16:06",
@@ -4464,7 +4422,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-22 22:59",
@@ -4745,7 +4703,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 33
   },
   {
    "d": "2026-12-23 07:38",
@@ -4760,22 +4718,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
-  },
-  {
-   "d": "2026-12-23 07:40",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노베이션, SK아이이테크놀로지 흡수·합병비율 1대 0.1174540 - 에너지플랫폼뉴스",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0xb2NLNktFZmRoSG9XbXBtSndUcEtpVlFHSHFoMmdBZFdBdmNkUEhEUENwNHdTZlc3X3pGd3ROOWN2OVFJWE95a1hVUWZwVkU5SmM2cHZFcTEydWdaSjFFdmdsMmVENFcyR2VBd9IBcEFVX3lxTFBFVldha2h6TThHWVBoZGNGdEQtMTVUeDlXRTBPajdxTDV4Zl96Y3ZuZHFiTEZLSDh5WDctaDl5NkFxdVJILVdDYlA3dVVuU3hIRVI4UE1Sck1keWdYcGExQXFpN1cxZmF3VkVtY2Utams?oc=5",
-   "src": "에너지플랫폼뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 6
+   "more": 4
   },
   {
    "d": "2026-12-23 08:12",
@@ -4790,7 +4733,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-23 08:12",
@@ -4833,7 +4776,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-23 08:47",
@@ -4848,7 +4791,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-23 09:10",
@@ -4865,20 +4808,6 @@
    "big": true
   },
   {
-   "d": "2026-12-23 09:25",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SKT·SK이노베이션, 싱텔과 6G 공동 백서 발간·SK아이이테크놀로지 합병 승인 - 여성소비자신문",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1zbWY3Ymp6Uml1cXk5cllxeUtXblFZOThLcGJydXpWZUprc05qN1VqOUJwUHhlTTRQeDJVb0xiOW9UdzFGSUJsa0thT1YydUozMkF2eVMyb2Y1SmZCWXF4c1ZDSThCZk0?oc=5",
-   "src": "여성소비자신문",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-23 09:47",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -4891,7 +4820,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-23 09:58",
@@ -4962,7 +4891,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-23 10:51",
@@ -5133,6 +5062,20 @@
    "big": true
   },
   {
+   "d": "2026-12-23 12:20",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노, SKIET 합병안 승인…주주 선택만 남았다 - 비즈워치",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wWU54X0FQVHBWcTVyazhHenVmTmxfaFZMRHk0cTZGVUItM2k5R1NzZDJuRGpHblNOVTJHMGFZRHl3TmZBX3RtWEIyWDVfTWFvRFdDLWJ0Y1NYcU83MThHaFpnLWVodjFuellkdA?oc=5",
+   "src": "비즈워치",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 12:24",
    "s": "005380.KS",
    "nm": "현대차",
@@ -5170,6 +5113,20 @@
    "t": "상장·합병 복잡해진 CJ올리브영…CJ 3세 승계 새변수 - 뉴스핌",
    "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1rNWhhYUFGQ2NudmdTYkxZc0FzNWZUZG5WRjd5MXpDTDZfUlgzdE1VWk5kalVBTUNhaW9Bc1lBSW1GZlJ4Z1FOdW1OZlFUUjRtZUNsOVE5NU1MaWIt?oc=5",
    "src": "뉴스핌",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 13:57",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "분리막 업황 악화에 SK이노베이션·SKIET 합병…비용 부담 줄인다 - 쿠키뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE81RDdCNlpoTXVFQkNSNXhSeVBpSW50ZGd2Tl9JNnJtYURmQ2xzX3FRTEMwYVFja3d0a0FwakNDSmt5M3BIVDVzbmFSbmt1WnZFY28tWXBKcXI4Tmh0blF2NS1Qdw?oc=5",
+   "src": "쿠키뉴스",
    "ma": true,
    "warn": false,
    "big": false
@@ -5355,7 +5312,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-23 15:16",
@@ -5384,7 +5341,21 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 47
+  },
+  {
+   "d": "2026-12-23 15:41",
+   "s": "222800.KQ",
+   "nm": "심텍",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "태성, 심텍과 133억4600만원 규모 SOCAMM용 HDI기판 WET장비 공급계약 - 디지털투데이",
+   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE92U3hRWGFyOFBZRFNLTFFDWVE3T0tXZHlxUzJoYm9DZ1B6bXF6LWxuR0lqODIxRkZ5bDZoUFdsSUpOQ0EtNlQzSldDdk5uR004bXh6aVViZGh3WThDVmx0bXdQM2RPa2F4bEZ2VXE1UkVveHVTUERLbk0yWQ?oc=5",
+   "src": "디지털투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-23 15:54",
@@ -5441,7 +5412,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 31
   },
   {
    "d": "2026-12-23 16:24",
@@ -5456,7 +5427,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 26
   },
   {
    "d": "2026-12-23 16:32",
@@ -5510,20 +5481,6 @@
    "t": "두산에너빌리티, 6195억 제주 해상풍력 수주…공공주도 1호 사업 [공시pick] - 조세일보",
    "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlTTRJXzNJeFo5bWNEUnJvTERBM0FjTUJKUlN5czZQSkNUUm9nNWMwblZQTUQ5OTdMR2I1VWZadTlYN1Z4ZWg3NElMTDVMSk9EVFpGcnR4Q2dORGowbGZN?oc=5",
    "src": "조세일보",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-23 16:52",
-   "s": "222800.KQ",
-   "nm": "심텍",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "기판·패키징",
-   "t": "태성, 심텍에 133억원 규모 습식 장비 수주 - MTN 머니투데이방송",
-   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBXU1VHcDdYbzczSmduYkU1dk96RnJyUkdJOVFjdlFqbDJmdHZaS3VxWkJ3TXlGOTdURDJmdUpjeDVFU01EOEtlbndEQXBJX1Z6NU5JMUtkTW4tX1E0X0xJ?oc=5",
-   "src": "MTN 머니투데이방송",
    "ma": false,
    "warn": false,
    "big": true
@@ -5583,7 +5540,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-23 17:17",
@@ -5724,7 +5681,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 7
   },
   {
    "d": "2026-12-24 00:07",
@@ -5805,6 +5762,48 @@
    "b": "통신 연결",
    "t": "Lumentum Is Up 71% This Year, but a China Review Clouds Its Pending Takeover. What Will It Take to Get LITE Stock to $700?",
    "u": "https://247wallst.com/investing/2026/12/23/lumentum-is-up-71-this-year-but-a-china-review-clouds-its-pending-takeover-what-will-it-take-to-get-lite-stock-to-700/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 02:50",
+   "s": "ANET",
+   "nm": "아리스타 ANET",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현금 칩",
+   "t": "Arista Networks Soars 19% in a Week on Jabil’s AI Outlook and Nvidia’s Rebound. Take Profits, or Buy More?",
+   "u": "https://www.tikr.com/blog/arista-networks-soars-19-in-a-week-on-jabils-ai-outlook-and-nvidias-rebound-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261223-6hr7m933&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 02:50",
+   "s": "JBL",
+   "nm": "자빌",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "Arista Networks Soars 19% in a Week on Jabil’s AI Outlook and Nvidia’s Rebound. Take Profits, or Buy More?",
+   "u": "https://www.tikr.com/blog/arista-networks-soars-19-in-a-week-on-jabils-ai-outlook-and-nvidias-rebound-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261223-6hr7m933&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 03:02",
+   "s": "UNP",
+   "nm": "유니언퍼시픽 UNP",
+   "f": "trans",
+   "fk": "운송",
+   "b": "",
+   "t": "Union Pacific fumbles latest STB directives for Norfolk Southern merger",
+   "u": "https://www.supplychaindive.com/news/union-pacific-fumbles-latest-stb-directives-for-norfolk-southern-merger/886639/?.tsrc=rss",
    "src": "Yahoo",
    "ma": true,
    "warn": false,
