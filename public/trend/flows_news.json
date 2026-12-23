@@ -1,8 +1,8 @@
 {
- "t": "2026-12-23T19:38:58+09:00",
+ "t": "2026-12-23T20:27:31+09:00",
  "n": 400,
- "new": 4,
- "fails": 1,
+ "new": 3,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -132,48 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-17 23:32",
-   "s": "SNOW",
-   "nm": "스노우플레이크",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "Jim Cramer Warns AI Will Be “Dead Weight” for Everyone but Cloudflare, Snowflake and Block. Their Margins Should Show It",
-   "u": "https://www.tikr.com/blog/jim-cramer-warns-ai-will-be-dead-weight-for-everyone-but-cloudflare-snowflake-and-block-their-margins-should-show-it?ref=yahoofinance&tlnk=yf-261217-ff9pqvrq&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 00:03",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 매출 9.71% 규모 방배13구역 주택재건축 공사 수주 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE54YU1Rb0hrREVUdzdlNWE0eVRqQzkwUzhuNVE0Uy1xdzVkSnR3a1JaUVNVbE5xdzRybnl6UVNHOXMzMm45OVdCaVE5SktZam9Ib2NuUTlNNEhKZkxJbXVXQWV2RHdYelFWX3VwLUlldUFzZw?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 00:03",
-   "s": "041510.KQ",
-   "nm": "에스엠",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "음악·공연",
-   "t": "\"에스엠, 디어유 지분 인수로 실적 개선 전망\"-IBK - TradingView",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Ta1hOVElrYlRGNV91XzhPOVZYc3lMc09Sa0xXZWh1bFBid2kxYXU3SlZBNERIUGRqU05YV1NPWElmMERRenhRUkxNVXFmd1dsd3hLSzFPTWhtcHFLUF9TZV9sLV9vS3l5?oc=5",
-   "src": "TradingView",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-18 00:10",
    "s": "NVDA",
@@ -598,7 +556,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 559
+   "more": 564
   },
   {
    "d": "2026-12-18 09:13",
@@ -613,7 +571,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-18 09:18",
@@ -686,7 +644,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-18 09:57",
@@ -943,7 +901,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 36
   },
   {
    "d": "2026-12-18 12:58",
@@ -1229,7 +1187,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 165
+   "more": 166
   },
   {
    "d": "2026-12-18 17:03",
@@ -2344,7 +2302,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-20 15:59",
@@ -2485,7 +2443,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 323
+   "more": 332
   },
   {
    "d": "2026-12-20 19:25",
@@ -2797,7 +2755,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-21 06:35",
@@ -2840,7 +2798,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 72
+   "more": 75
   },
   {
    "d": "2026-12-21 07:20",
@@ -2996,7 +2954,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-21 08:00",
@@ -3096,7 +3054,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 66
+   "more": 68
   },
   {
    "d": "2026-12-21 08:29",
@@ -3125,7 +3083,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 150
+   "more": 155
   },
   {
    "d": "2026-12-21 08:53",
@@ -3196,7 +3154,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 133
+   "more": 137
   },
   {
    "d": "2026-12-21 09:39",
@@ -3339,7 +3297,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 159
+   "more": 164
   },
   {
    "d": "2026-12-21 14:27",
@@ -3536,7 +3494,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 57
+   "more": 63
   },
   {
    "d": "2026-12-21 18:53",
@@ -3706,7 +3664,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 70
+   "more": 75
   },
   {
    "d": "2026-12-22 00:33",
@@ -3721,7 +3679,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 35
   },
   {
    "d": "2026-12-22 01:07",
@@ -3975,7 +3933,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1019
+   "more": 1073
   },
   {
    "d": "2026-12-22 09:00",
@@ -4033,7 +3991,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-22 09:18",
@@ -4062,7 +4020,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-22 09:55",
@@ -4147,7 +4105,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 145
+   "more": 154
   },
   {
    "d": "2026-12-22 10:45",
@@ -4190,7 +4148,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-22 10:50",
@@ -4290,7 +4248,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 28
   },
   {
    "d": "2026-12-22 11:14",
@@ -4305,7 +4263,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-22 11:19",
@@ -4320,7 +4278,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 141
+   "more": 153
   },
   {
    "d": "2026-12-22 11:30",
@@ -4377,7 +4335,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 37
+   "more": 40
   },
   {
    "d": "2026-12-22 13:57",
@@ -4406,7 +4364,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-22 14:39",
@@ -4491,7 +4449,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 36
   },
   {
    "d": "2026-12-22 15:38",
@@ -4534,7 +4492,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 135
+   "more": 146
   },
   {
    "d": "2026-12-22 16:06",
@@ -4969,7 +4927,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 18
   },
   {
    "d": "2026-12-23 07:38",
@@ -4998,7 +4956,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 08:12",
@@ -5056,7 +5014,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-23 09:07",
@@ -5113,7 +5071,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-23 09:58",
@@ -5184,7 +5142,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-23 10:51",
@@ -5453,6 +5411,20 @@
    "big": false
   },
   {
+   "d": "2026-12-23 14:12",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "상선 수주 목표 140%, 함정은 13%…HD현대重 복잡해진 도크 셈법 - 뉴스핌",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9UdllWNWNDYlFmS0lFQzRWc3RPRkw0VFFnTTdvdFpZSXJBdHZLOVZHUm5FNVRlRWtGZk55eF96TjZKTElYNnAxTnZOaFVZdUtPLWRZOE5nNkVaQ0VD?oc=5",
+   "src": "뉴스핌",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 14:17",
    "s": "003550.KS",
    "nm": "LG",
@@ -5548,7 +5520,8 @@
    "src": "비즈니스포스트",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-23 15:16",
@@ -5577,7 +5550,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 17
   },
   {
    "d": "2026-12-23 15:54",
@@ -5634,7 +5607,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 7
   },
   {
    "d": "2026-12-23 16:24",
@@ -5649,7 +5622,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 14
   },
   {
    "d": "2026-12-23 16:32",
@@ -5803,6 +5776,34 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 18:53",
+   "s": "036460.KS",
+   "nm": "한국가스공사",
+   "f": "war",
+   "fk": "에너지·해운",
+   "b": "",
+   "t": "카타르에너지·한국가스공사, 3년간 액화천연가스 공급 계약 합의 - 뉴스 및 통계 - IndexBox",
+   "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNN2VlaFEwUDdWRkREeUxnaTVraHZrQmVtRUkyVWxoVnpRN0tlOFE4UF80N2l1ajZlT0FVOUVHcVJxMnRGeXpiY0ozMmpETFRybHdHN0YzcXhJcVN0TFBkM25hV2FYYWZKTzgzYkRvZGNfUDZUNWdROWt0SVJHZ2tuX0dVbWNTaVlnTTY1ZkZvcmNmYnVaR25BZG0zcDVzWDVwZmIxT1pCYw?oc=5",
+   "src": "IndexBox",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 20:14",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "SK하이닉스, 서울 강남 옛 르메르디앙호텔 부지 인수…사옥 건립 추진 - 조선일보",
+   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTG1nd2FBYWZyVmY5ZnlhR0xnbkdJZHEzdnlNYWNVT0kxZkN2dTlSR0pzdUliSjNfRlpIU0djMjJmUUZ0Mlh3Wlg1Yl9hUWFVZHlycjZLZDJXck5rVkc1N1hhbnRCUU9hRmY0TERDeE1qM1RpazdTR0FiczcwVFdJYWpTQQ?oc=5",
+   "src": "조선일보",
+   "ma": true,
+   "warn": false,
    "big": false
   }
  ]
