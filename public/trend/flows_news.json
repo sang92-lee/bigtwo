@@ -1,8 +1,8 @@
 {
- "t": "2026-12-23T18:27:26+09:00",
+ "t": "2026-12-23T19:38:58+09:00",
  "n": 400,
- "new": 14,
- "fails": 0,
+ "new": 4,
+ "fails": 1,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -132,20 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-17 23:32",
-   "s": "NET",
-   "nm": "클라우드플레어 NET",
-   "f": "sec",
-   "fk": "보안",
-   "b": "암호 바꾸기",
-   "t": "Jim Cramer Warns AI Will Be “Dead Weight” for Everyone but Cloudflare, Snowflake and Block. Their Margins Should Show It",
-   "u": "https://www.tikr.com/blog/jim-cramer-warns-ai-will-be-dead-weight-for-everyone-but-cloudflare-snowflake-and-block-their-margins-should-show-it?ref=yahoofinance&tlnk=yf-261217-ff9pqvrq&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-17 23:32",
    "s": "SNOW",
@@ -612,7 +598,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 554
+   "more": 559
   },
   {
    "d": "2026-12-18 09:13",
@@ -627,7 +613,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-18 09:18",
@@ -700,7 +686,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-18 09:57",
@@ -957,7 +943,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-18 12:58",
@@ -1243,7 +1229,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 164
+   "more": 165
   },
   {
    "d": "2026-12-18 17:03",
@@ -2358,7 +2344,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-20 15:59",
@@ -2499,7 +2485,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 314
+   "more": 323
   },
   {
    "d": "2026-12-20 19:25",
@@ -2811,7 +2797,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-21 06:35",
@@ -2854,7 +2840,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 69
+   "more": 72
   },
   {
    "d": "2026-12-21 07:20",
@@ -3010,7 +2996,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-21 08:00",
@@ -3110,7 +3096,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 64
+   "more": 66
   },
   {
    "d": "2026-12-21 08:29",
@@ -3139,7 +3125,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 145
+   "more": 150
   },
   {
    "d": "2026-12-21 08:53",
@@ -3210,7 +3196,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 129
+   "more": 133
   },
   {
    "d": "2026-12-21 09:39",
@@ -3353,7 +3339,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 154
+   "more": 159
   },
   {
    "d": "2026-12-21 14:27",
@@ -3550,7 +3536,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 51
+   "more": 57
   },
   {
    "d": "2026-12-21 18:53",
@@ -3720,7 +3706,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 65
+   "more": 70
   },
   {
    "d": "2026-12-22 00:33",
@@ -3735,7 +3721,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 31
   },
   {
    "d": "2026-12-22 01:07",
@@ -3989,7 +3975,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 964
+   "more": 1019
   },
   {
    "d": "2026-12-22 09:00",
@@ -4047,7 +4033,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-22 09:18",
@@ -4076,7 +4062,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-22 09:55",
@@ -4161,7 +4147,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 136
+   "more": 145
   },
   {
    "d": "2026-12-22 10:45",
@@ -4204,7 +4190,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-22 10:50",
@@ -4304,7 +4290,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 25
   },
   {
    "d": "2026-12-22 11:14",
@@ -4319,7 +4305,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-22 11:19",
@@ -4334,7 +4320,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 129
+   "more": 141
   },
   {
    "d": "2026-12-22 11:30",
@@ -4391,7 +4377,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 37
   },
   {
    "d": "2026-12-22 13:57",
@@ -4420,7 +4406,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-22 14:39",
@@ -4505,7 +4491,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 32
   },
   {
    "d": "2026-12-22 15:38",
@@ -4548,7 +4534,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 124
+   "more": 135
   },
   {
    "d": "2026-12-22 16:06",
@@ -5000,6 +4986,21 @@
    "big": false
   },
   {
+   "d": "2026-12-23 07:40",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노베이션, SK아이이테크놀로지 흡수·합병비율 1대 0.1174540 - 에너지플랫폼뉴스",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0xb2NLNktFZmRoSG9XbXBtSndUcEtpVlFHSHFoMmdBZFdBdmNkUEhEUENwNHdTZlc3X3pGd3ROOWN2OVFJWE95a1hVUWZwVkU5SmM2cHZFcTEydWdaSjFFdmdsMmVENFcyR2VBd9IBcEFVX3lxTFBFVldha2h6TThHWVBoZGNGdEQtMTVUeDlXRTBPajdxTDV4Zl96Y3ZuZHFiTEZLSDh5WDctaDl5NkFxdVJILVdDYlA3dVVuU3hIRVI4UE1Sck1keWdYcGExQXFpN1cxZmF3VkVtY2Utams?oc=5",
+   "src": "에너지플랫폼뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
+  },
+  {
    "d": "2026-12-23 08:12",
    "s": "034730.KS",
    "nm": "SK",
@@ -5055,7 +5056,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-23 09:07",
@@ -5086,6 +5087,20 @@
    "big": true
   },
   {
+   "d": "2026-12-23 09:25",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SKT·SK이노베이션, 싱텔과 6G 공동 백서 발간·SK아이이테크놀로지 합병 승인 - 여성소비자신문",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1zbWY3Ymp6Uml1cXk5cllxeUtXblFZOThLcGJydXpWZUprc05qN1VqOUJwUHhlTTRQeDJVb0xiOW9UdzFGSUJsa0thT1YydUozMkF2eVMyb2Y1SmZCWXF4c1ZDSThCZk0?oc=5",
+   "src": "여성소비자신문",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 09:47",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -5098,7 +5113,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 5
   },
   {
    "d": "2026-12-23 09:58",
@@ -5169,7 +5184,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 10:51",
@@ -5270,20 +5285,6 @@
    "big": true
   },
   {
-   "d": "2026-12-23 11:30",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노베이션·SKIET 합병안 통과…3500억원 매수청구권 마지막 시험대 - https://www.ppss.kr/",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE43NExVa3NhYmJla19IZnMwRTFxSU91amdSckxLNjZsN3V6UjR5X2dtTVJnWk52aExLUjFnUkljUkJ3OWZBaGZqSS1ONE9LS0xXcXUwUU9MdXI4LXpvYzNfUDNzSy0?oc=5",
-   "src": "https://www.ppss.kr/",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-23 11:39",
    "s": "034730.KS",
    "nm": "SK",
@@ -5338,20 +5339,6 @@
    "ma": true,
    "warn": false,
    "big": true
-  },
-  {
-   "d": "2026-12-23 12:20",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노, SKIET 합병안 승인…주주 선택만 남았다 - 비즈워치",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wWU54X0FQVHBWcTVyazhHenVmTmxfaFZMRHk0cTZGVUItM2k5R1NzZDJuRGpHblNOVTJHMGFZRHl3TmZBX3RtWEIyWDVfTWFvRFdDLWJ0Y1NYcU83MThHaFpnLWVodjFuellkdA?oc=5",
-   "src": "비즈워치",
-   "ma": true,
-   "warn": false,
-   "big": false
   },
   {
    "d": "2026-12-23 12:24",
@@ -5590,7 +5577,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 12
   },
   {
    "d": "2026-12-23 15:54",
@@ -5647,7 +5634,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 4
   },
   {
    "d": "2026-12-23 16:24",
@@ -5662,7 +5649,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 9
   },
   {
    "d": "2026-12-23 16:32",
@@ -5716,6 +5703,20 @@
    "t": "두산에너빌리티, 6195억 제주 해상풍력 수주…공공주도 1호 사업 [공시pick] - 조세일보",
    "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlTTRJXzNJeFo5bWNEUnJvTERBM0FjTUJKUlN5czZQSkNUUm9nNWMwblZQTUQ5OTdMR2I1VWZadTlYN1Z4ZWg3NElMTDVMSk9EVFpGcnR4Q2dORGowbGZN?oc=5",
    "src": "조세일보",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-23 16:52",
+   "s": "222800.KQ",
+   "nm": "심텍",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "태성, 심텍에 133억원 규모 습식 장비 수주 - MTN 머니투데이방송",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBXU1VHcDdYbzczSmduYkU1dk96RnJyUkdJOVFjdlFqbDJmdHZaS3VxWkJ3TXlGOTdURDJmdUpjeDVFU01EOEtlbndEQXBJX1Z6NU5JMUtkTW4tX1E0X0xJ?oc=5",
+   "src": "MTN 머니투데이방송",
    "ma": false,
    "warn": false,
    "big": true
@@ -5750,20 +5751,6 @@
   },
   {
    "d": "2026-12-23 17:12",
-   "s": "222800.KQ",
-   "nm": "심텍",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "기판·패키징",
-   "t": "[더벨]태성, 심텍 소캠용 WET 장비 133억 추가 수주 - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5NWllDakdGMjJ2TFRVak9zaDhmQWJBTXZ6YWdacXFyTFRBU1YyM1dQRXVWSnFUNUN5c1pxZGNLRzU0bkMxdk5uSUxudE9wR0Zjd2hRdFZJaGNWZGZ5X3owRnZsZUhsLVM00gFuQVVfeXFMTk5oVnhfalhqWjZMT1BxUklmM3NGZ2thM3pXd3VXZ0JtMHVia0ZYRzktU0NlSVBtMGtFaGFfR3ZSb2tucHRXeFRRN0g3eHV4dy1LY2Z0eUtIM0RYal9XYndOOXdJYm9MQUF5YW5sVHc?oc=5",
-   "src": "머니투데이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-23 17:12",
    "s": "003550.KS",
    "nm": "LG",
    "f": "valueup",
@@ -5775,6 +5762,20 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-23 17:14",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "삼성전자·SK하이닉스, 메모리 장기 공급계약 최장 7년으로 연장 - Traders Union",
+   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxOOW44SGJDUXRJQTRvLUxUR3hSVkhFRWJZUndzdkVUOWYtZFRNdVd2Y0NSWG5LX2NCZWNEUG1BbWg3ZTJEYlFOSDNlTDBrTXoySVc1RjVLeHN2OHY1VFYwSHladTlIOTFfOXhtT2NGYXRveTlqR3JaOWVGbm9wdWtpR2dFVS0ycWVfSndXb0xKMU1OZmItS0dNSXhKUDY4dw?oc=5",
+   "src": "Traders Union",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-23 17:17",
