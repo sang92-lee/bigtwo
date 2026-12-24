@@ -1,7 +1,7 @@
 {
- "t": "2026-12-25T02:52:20+09:00",
+ "t": "2026-12-25T04:27:25+09:00",
  "n": 400,
- "new": 0,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,34 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-18 22:55",
-   "s": "SNDK",
-   "nm": "샌디스크 SNDK",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "Micron's disappointing guidance drags down Nvidia, Sandisk, and other chip stocks",
-   "u": "https://finance.yahoo.com/markets/article/nvidia-leads-chip-stocks-lower-as-micron-guidance-dissapoints-135518820.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 23:20",
-   "s": "PLTR",
-   "nm": "팔란티어 PLTR",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "에이전트 일터",
-   "t": "Is Palantir's Slowing Contract Growth a Warning Sign or a Misleading Metric?",
-   "u": "https://www.marketbeat.com/articles/is-palantirs-slowing-contract-growth-a-warning-sign-or-a-misleading-metric/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-18 23:38",
    "s": "FLNC",
@@ -1215,7 +1187,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 403
+   "more": 404
   },
   {
    "d": "2026-12-20 19:25",
@@ -1527,7 +1499,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-21 06:35",
@@ -1570,7 +1542,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 101
+   "more": 102
   },
   {
    "d": "2026-12-21 07:20",
@@ -2294,7 +2266,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 161
+   "more": 167
   },
   {
    "d": "2026-12-21 18:53",
@@ -2464,7 +2436,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 128
+   "more": 130
   },
   {
    "d": "2026-12-22 00:33",
@@ -2479,7 +2451,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 99
+   "more": 103
   },
   {
    "d": "2026-12-22 01:07",
@@ -2747,7 +2719,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1941
+   "more": 1996
   },
   {
    "d": "2026-12-22 09:00",
@@ -2762,7 +2734,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 66
+   "more": 67
   },
   {
    "d": "2026-12-22 09:05",
@@ -2834,7 +2806,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-22 09:55",
@@ -2905,7 +2877,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 293
+   "more": 302
   },
   {
    "d": "2026-12-22 10:45",
@@ -2948,7 +2920,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-22 10:50",
@@ -2991,7 +2963,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-22 11:06",
@@ -3048,7 +3020,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 68
+   "more": 69
   },
   {
    "d": "2026-12-22 11:14",
@@ -3063,7 +3035,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-22 11:19",
@@ -3078,7 +3050,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 347
+   "more": 359
   },
   {
    "d": "2026-12-22 11:30",
@@ -3135,7 +3107,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 88
+   "more": 91
   },
   {
    "d": "2026-12-22 13:57",
@@ -3164,7 +3136,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 45
+   "more": 47
   },
   {
    "d": "2026-12-22 14:39",
@@ -3249,7 +3221,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 100
+   "more": 104
   },
   {
    "d": "2026-12-22 15:38",
@@ -3292,7 +3264,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 314
+   "more": 324
   },
   {
    "d": "2026-12-22 16:06",
@@ -3576,20 +3548,6 @@
    "big": false
   },
   {
-   "d": "2026-12-23 01:52",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노베이션, SKIET 합병 승인…배터리 소재 사업 재편 본격화 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-23 02:45",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -3770,7 +3728,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 66
+   "more": 69
   },
   {
    "d": "2026-12-23 07:38",
@@ -3785,7 +3743,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-23 08:12",
@@ -3843,7 +3801,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-23 08:47",
@@ -3858,7 +3816,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-23 09:10",
@@ -3887,7 +3845,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 47
+   "more": 50
   },
   {
    "d": "2026-12-23 09:58",
@@ -4143,6 +4101,20 @@
    "big": true
   },
   {
+   "d": "2026-12-23 12:20",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노, SKIET 합병안 승인…주주 선택만 남았다 - 비즈워치",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wWU54X0FQVHBWcTVyazhHenVmTmxfaFZMRHk0cTZGVUItM2k5R1NzZDJuRGpHblNOVTJHMGFZRHl3TmZBX3RtWEIyWDVfTWFvRFdDLWJ0Y1NYcU83MThHaFpnLWVodjFuellkdA?oc=5",
+   "src": "비즈워치",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 12:24",
    "s": "005380.KS",
    "nm": "현대차",
@@ -4239,7 +4211,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 21
   },
   {
    "d": "2026-12-23 14:10",
@@ -4366,7 +4338,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-23 15:16",
@@ -4395,7 +4367,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 113
+   "more": 119
   },
   {
    "d": "2026-12-23 15:41",
@@ -4466,7 +4438,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 71
+   "more": 74
   },
   {
    "d": "2026-12-23 16:24",
@@ -4481,7 +4453,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 106
+   "more": 113
   },
   {
    "d": "2026-12-23 16:24",
@@ -4552,7 +4524,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-23 17:08",
@@ -4595,7 +4567,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-23 17:14",
@@ -4610,7 +4582,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-23 17:17",
@@ -4681,7 +4653,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-23 20:57",
@@ -4752,7 +4724,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 43
   },
   {
    "d": "2026-12-24 00:07",
@@ -4935,7 +4907,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-24 05:13",
@@ -5048,7 +5020,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-24 07:12",
@@ -5063,7 +5035,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-24 08:12",
@@ -5104,6 +5076,20 @@
    "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5BOW5Xb1Q3bU5hbzVHWENoTmFldU54SEVDakhQd0E0WnEtYnpRcDRPakVDbkZYRzdjUlZkX3NHbG1DMm5PUl9vOEwzMA?oc=5",
    "src": "재경일보",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 09:28",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산에너빌리티, 발전설비 수주 확대…생산 혁신 가속 - 팩트인뉴스",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1NeEFsV3gxRjNhMDJXNURSRW1MRkw1UHg4bFNpNXdRUFNtRzFOOGs2cVZLaUN1U2ZIbi1iTzc2VkZNZXJib29Vcm9Kb2NPOFVNSW1LN3dWbjJIc0h1ZlVFRjJQdjBYa0xiM3hzeXZGZDjSAXRBVV95cUxNNGNoM1hONTdDOUxyTlRCOVVRd0kyLW83Ni1lUFZSdjdESzYwY1g1YUh5a01weUVoakg5QmtNbXhqMnRiYlJOVzA2Nlh6alMzaTNkV3VKOG1VR1ZCVmxpQm93a3hIR2FVM19YcjhWX2QzaENwRA?oc=5",
+   "src": "팩트인뉴스",
+   "ma": false,
    "warn": false,
    "big": false
   },
@@ -5190,7 +5176,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-24 11:17",
@@ -5205,7 +5191,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 27
   },
   {
    "d": "2026-12-24 11:35",
@@ -5220,7 +5206,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 11:35",
@@ -5235,7 +5221,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 11:36",
@@ -5292,20 +5278,6 @@
    "ma": false,
    "warn": false,
    "big": false
-  },
-  {
-   "d": "2026-12-24 12:36",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "제주 바다로 가는 국산 10㎿ 터빈···두산에너빌리티 6195억 수주 - 뉴스웨이",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9scXM5RWlNUEpjZ01TSVZQX1BkRjBvYWxZS3k3OFp0S2hWWUwxTGNnWnFuLWlsRnFBNmdmdkNHeTRRNVFrbHRsZ3dWTzZJQ3ctOTVPRG96cHJvUHl1ZGh5TTJSbVdYbERUbEE?oc=5",
-   "src": "뉴스웨이",
-   "ma": false,
-   "warn": false,
-   "big": true
   },
   {
    "d": "2026-12-24 13:00",
@@ -5390,7 +5362,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 28
   },
   {
    "d": "2026-12-24 14:17",
@@ -5405,7 +5377,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 14:20",
@@ -5476,7 +5448,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-24 16:20",
@@ -5505,7 +5477,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-24 16:47",
@@ -5534,7 +5506,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-24 16:51",
@@ -5549,7 +5521,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-24 16:53",
@@ -5634,7 +5606,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 19:09",
@@ -5803,6 +5775,34 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-25 02:55",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "‘We Could See Deal Talks Resume After the New Year,’ Says The Future Fund’s Gary Black of a SpaceX Merger. Tesla Is Up 9% in a Week",
+   "u": "https://247wallst.com/investing/2026/12/24/we-could-see-deal-talks-resume-after-the-new-year-says-the-future-funds-gary-black-of-a-spacex-merger-tesla-is-up-9-in-a-week/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-25 03:03",
+   "s": "LLY",
+   "nm": "일라이릴리 LLY",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "비만약",
+   "t": "Beyond Obesity: How Eli Lilly’s $30B-Plus Acquisition Spree Is Reshaping Its Drug Pipeline",
+   "u": "https://stocktwits.com/news-articles/markets/equity/beyond-obesity-how-eli-lilly-30-b-plus-acquisition-spree-is-reshaping-its-drug-pipeline/cNdlRLzRaJ8?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
   }
  ]
 }
