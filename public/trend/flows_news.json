@@ -1,7 +1,7 @@
 {
- "t": "2026-12-24T20:27:34+09:00",
+ "t": "2026-12-24T22:27:26+09:00",
  "n": 400,
- "new": 4,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,20 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-18 17:11",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "‘As Serious as Four Heart Attacks’: John Kennedy Warns US Has Lost Control of Nvidia Chips Reaching China as Crypto Bettors Wager on NVDA’s Next Move",
-   "u": "https://www.benzinga.com/markets/prediction-markets/26/12/64282481/john-kennedy-warns-on-chinas-access-to-advanced-nvidia-chips-as-crypto-bettors-wager-on-nvdas-next-move?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-18 17:27",
    "s": "003230.KS",
@@ -1357,7 +1343,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 399
+   "more": 400
   },
   {
    "d": "2026-12-20 19:25",
@@ -1669,7 +1655,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-21 06:35",
@@ -1712,7 +1698,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 97
+   "more": 98
   },
   {
    "d": "2026-12-21 07:20",
@@ -2436,7 +2422,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 137
+   "more": 143
   },
   {
    "d": "2026-12-21 18:53",
@@ -2606,7 +2592,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 120
+   "more": 122
   },
   {
    "d": "2026-12-22 00:33",
@@ -2621,7 +2607,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 83
+   "more": 87
   },
   {
    "d": "2026-12-22 01:07",
@@ -2889,7 +2875,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1726
+   "more": 1776
   },
   {
    "d": "2026-12-22 09:00",
@@ -2904,7 +2890,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 62
+   "more": 63
   },
   {
    "d": "2026-12-22 09:05",
@@ -2947,7 +2933,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-22 09:18",
@@ -2976,7 +2962,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-22 09:55",
@@ -3047,7 +3033,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 257
+   "more": 266
   },
   {
    "d": "2026-12-22 10:45",
@@ -3090,7 +3076,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-22 10:50",
@@ -3133,7 +3119,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-22 11:06",
@@ -3190,7 +3176,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 65
   },
   {
    "d": "2026-12-22 11:14",
@@ -3205,7 +3191,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-22 11:19",
@@ -3220,7 +3206,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 299
+   "more": 311
   },
   {
    "d": "2026-12-22 11:30",
@@ -3277,7 +3263,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 76
+   "more": 79
   },
   {
    "d": "2026-12-22 13:57",
@@ -3306,7 +3292,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 37
+   "more": 39
   },
   {
    "d": "2026-12-22 14:39",
@@ -3391,7 +3377,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 84
+   "more": 88
   },
   {
    "d": "2026-12-22 15:38",
@@ -3434,7 +3420,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 274
+   "more": 284
   },
   {
    "d": "2026-12-22 16:06",
@@ -3603,7 +3589,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-22 22:59",
@@ -3898,7 +3884,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 54
+   "more": 57
   },
   {
    "d": "2026-12-23 07:38",
@@ -3913,7 +3899,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-23 08:12",
@@ -3971,7 +3957,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-23 08:47",
@@ -4015,7 +4001,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 38
   },
   {
    "d": "2026-12-23 09:58",
@@ -4367,7 +4353,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 13
   },
   {
    "d": "2026-12-23 14:10",
@@ -4494,7 +4480,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-23 15:16",
@@ -4523,7 +4509,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 89
+   "more": 95
   },
   {
    "d": "2026-12-23 15:41",
@@ -4594,7 +4580,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 59
+   "more": 62
   },
   {
    "d": "2026-12-23 16:24",
@@ -4609,7 +4595,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 78
+   "more": 85
   },
   {
    "d": "2026-12-23 16:24",
@@ -4680,7 +4666,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-23 17:08",
@@ -4723,7 +4709,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-23 17:14",
@@ -4738,7 +4724,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-23 17:17",
@@ -4809,7 +4795,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-23 20:57",
@@ -4880,7 +4866,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 31
   },
   {
    "d": "2026-12-24 00:07",
@@ -5175,7 +5161,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-24 07:12",
@@ -5190,7 +5176,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-24 08:12",
@@ -5331,7 +5317,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 15
   },
   {
    "d": "2026-12-24 11:35",
@@ -5346,7 +5332,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 11:35",
@@ -5361,7 +5347,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 11:36",
@@ -5516,7 +5502,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 12
   },
   {
    "d": "2026-12-24 14:17",
@@ -5531,7 +5517,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 14:20",
@@ -5602,7 +5588,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-24 16:20",
@@ -5631,7 +5617,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-24 16:47",
@@ -5660,7 +5646,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-24 16:51",
@@ -5719,6 +5705,20 @@
    "big": false
   },
   {
+   "d": "2026-12-24 17:27",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[베어로보틱스 리스크] LG전자 로봇사업 인수 2년차… 美 상표 잠정 거절·국내 판매망 축소 - 뉴스클레임",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB2eGVlSGFKaEJvQnJmNDFQczc3Ni1Qd0huTzh4TUNLU2RrbjViSm1lTFdoUF9LUkhZcjduU1hieGdSN0V4NnpjVEhRS3pNUlRUSmU0R3p0S2VIUXdzckZwR1BncDJsdEd0TmQ0SXBUcUXSAXRBVV95cUxOOVduS2pXTkdzLVd0dTZzQWdoMi1uV1pfVEp4Mm9KVjI4eFZpVFY4bTdNTUVWeVBXM25sVWNQX1VJYWpadE55SXRENmJzTTJPYU1zc1U5TmhXcDdDY09fRVBVUDgxWUpra3h6Vl9jWDVSbGlsWQ?oc=5",
+   "src": "뉴스클레임",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-24 17:48",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -5744,7 +5744,8 @@
    "src": "머니투데이",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-24 19:09",
