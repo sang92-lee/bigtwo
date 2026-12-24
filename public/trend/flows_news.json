@@ -1,7 +1,7 @@
 {
- "t": "2026-12-24T19:47:34+09:00",
+ "t": "2026-12-24T20:27:34+09:00",
  "n": 400,
- "new": 3,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,35 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-18 17:03",
-   "s": "000500.KS",
-   "nm": "가온전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "美 데이터센터 수주 4배 뛴 가온전선, 신용등급 전망 '긍정적' - 한국신용신문",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Mb202SWtmbkgwOV8zdm0zaVBSOVVMeFJEaF93WUdsTXZ4MjRfb2VFUE1DRHBxbjBKREV1cnE1cnlNQUJVUDJtSS1ZS1NUU1Y4X0Q3UG5udk5DZ0tvM2xOdlJBcmJTdU50dzdz?oc=5",
-   "src": "한국신용신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 17:05",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Tesla and SpaceX Aren't Merging. What Does That Mean for Investors?",
-   "u": "https://www.fool.com/investing/2026/12/18/tesla-and-spacex-aren-t-merging-what-does-that-mean-for-investors/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 8
-  },
   {
    "d": "2026-12-18 17:11",
    "s": "NVDA",
@@ -1386,7 +1357,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 397
+   "more": 399
   },
   {
    "d": "2026-12-20 19:25",
@@ -1698,7 +1669,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-21 06:35",
@@ -1741,7 +1712,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 96
+   "more": 97
   },
   {
    "d": "2026-12-21 07:20",
@@ -2026,7 +1997,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 196
+   "more": 197
   },
   {
    "d": "2026-12-21 08:53",
@@ -2465,7 +2436,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 131
+   "more": 137
   },
   {
    "d": "2026-12-21 18:53",
@@ -2635,7 +2606,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 118
+   "more": 120
   },
   {
    "d": "2026-12-22 00:33",
@@ -2650,7 +2621,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 79
+   "more": 83
   },
   {
    "d": "2026-12-22 01:07",
@@ -2708,6 +2679,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-22 04:13",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 필리핀 라구나 10.05km 도로 3146억 수주 - 국민기자뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE15eS1zdFhtUXNKUGhFYXZMS3dqbWc2SlpjTXlQZ3JFQURkcEdvWU1wNGhxVTBhMzJDNlNXeTJHai0wRXN3aF9HaXBubGpjSThHWUFYUDRGaUctR2tNVTQ3dDZFRkswckXSAWdBVV95cUxNeXktc3RYbVFzSlBoRWF2TEt3am1nNkpaY015UGdyRUFEZHBHb1lNcDRocVUwYTMyQzZTV3kyR2otMEVzd2hfR2lwbmxqY0k4R1lBWFA0RmlHLUdrTVU0N3Q2RUZLMHJF?oc=5",
+   "src": "국민기자뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-22 04:20",
@@ -2904,7 +2889,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1674
+   "more": 1726
   },
   {
    "d": "2026-12-22 09:00",
@@ -2962,7 +2947,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-22 09:18",
@@ -2979,19 +2964,19 @@
    "big": true
   },
   {
-   "d": "2026-12-22 09:39",
+   "d": "2026-12-22 09:19",
    "s": "078930.KS",
    "nm": "GS",
    "f": "valueup",
    "fk": "지배구조",
    "b": "저PBR지주",
-   "t": "[건설브리핑] GS건설·포스코ENC, 필리핀 라구나호 호반도로 수주 외 - 서울파이낸스",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9KM0ZNVmZQd1ZSLU9jZGpaanVxVWNfeWpzWEt4QkpjUnFOMGpralVHRjdjRU5hSWVTdnBwVnNkWFZQU1dRRmdFY1JvSHlZbzE0eXhhd2lZVTdfamxHX1J3cnVMNTRkQ2ZHY0E?oc=5",
-   "src": "서울파이낸스",
+   "t": "GS건설, 필리핀 라구나호 호반도로 건설공사 공동 수주 - 뉴스투데이",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9EOXk4UnhDVUdNUm50Ty1qOXZnbS1kNFhPdFlIQXU0c1Z6ZlJabVp1UHVrV0c3T29CUVdYUFJsb1dlQW5fVGs0NDBqZ0pTclpKckpibXQ5VUhRN2tHM0E?oc=5",
+   "src": "뉴스투데이",
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 2
   },
   {
    "d": "2026-12-22 09:55",
@@ -3036,20 +3021,6 @@
    "big": false
   },
   {
-   "d": "2026-12-22 10:12",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "교량 시공 기술력 통했다…GS건설·포스코이앤씨, 필리핀 대형 인프라 수주 - 매일경제",
-   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1SX0ZMM2tiVjdhRnFUM2diUklGQUdtMkFkTlpjWFNKRDNTRkxQZnpHVjFPMGxMS0VqU3pKaHR4Q2VVam5oTWladHlzMGlPWm9Qa1ZCdXFTWDU?oc=5",
-   "src": "매일경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-22 10:38",
    "s": "207940.KS",
    "nm": "삼성바이오로직스",
@@ -3076,7 +3047,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 248
+   "more": 257
   },
   {
    "d": "2026-12-22 10:45",
@@ -3119,7 +3090,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-22 10:50",
@@ -3162,7 +3133,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-22 11:06",
@@ -3219,7 +3190,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 61
+   "more": 64
   },
   {
    "d": "2026-12-22 11:14",
@@ -3234,7 +3205,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-22 11:19",
@@ -3249,7 +3220,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 287
+   "more": 299
   },
   {
    "d": "2026-12-22 11:30",
@@ -3306,7 +3277,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 73
+   "more": 76
   },
   {
    "d": "2026-12-22 13:57",
@@ -3335,7 +3306,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 35
+   "more": 37
   },
   {
    "d": "2026-12-22 14:39",
@@ -3420,7 +3391,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 80
+   "more": 84
   },
   {
    "d": "2026-12-22 15:38",
@@ -3463,7 +3434,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 263
+   "more": 274
   },
   {
    "d": "2026-12-22 16:06",
@@ -3632,7 +3603,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-22 22:59",
@@ -3927,7 +3898,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 51
+   "more": 54
   },
   {
    "d": "2026-12-23 07:38",
@@ -3942,7 +3913,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-23 08:12",
@@ -4000,7 +3971,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-23 08:47",
@@ -4044,7 +4015,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 35
   },
   {
    "d": "2026-12-23 09:58",
@@ -4115,7 +4086,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-23 10:51",
@@ -4396,7 +4367,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-23 14:10",
@@ -4523,7 +4494,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-23 15:16",
@@ -4552,7 +4523,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 83
+   "more": 89
   },
   {
    "d": "2026-12-23 15:41",
@@ -4623,7 +4594,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 56
+   "more": 59
   },
   {
    "d": "2026-12-23 16:24",
@@ -4638,7 +4609,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 71
+   "more": 78
   },
   {
    "d": "2026-12-23 16:24",
@@ -4709,7 +4680,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-23 17:08",
@@ -4752,7 +4723,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-23 17:14",
@@ -4767,7 +4738,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-23 17:17",
@@ -4838,7 +4809,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-23 20:57",
@@ -4909,7 +4880,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 28
   },
   {
    "d": "2026-12-24 00:07",
@@ -5204,7 +5175,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-24 07:12",
@@ -5219,7 +5190,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-24 08:12",
@@ -5360,7 +5331,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 12
   },
   {
    "d": "2026-12-24 11:35",
@@ -5375,7 +5346,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-24 11:35",
@@ -5390,7 +5361,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-24 11:36",
@@ -5545,7 +5516,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 9
   },
   {
    "d": "2026-12-24 14:17",
@@ -5560,7 +5531,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-24 14:20",
@@ -5631,7 +5602,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-24 16:20",
@@ -5660,7 +5631,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-24 16:47",
@@ -5689,7 +5660,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-24 16:51",
@@ -5801,6 +5772,34 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 20:09",
+   "s": "CSX",
+   "nm": "CSX",
+   "f": "trans",
+   "fk": "운송",
+   "b": "철도",
+   "t": "CSX (CSX) Stock Looks Fully Priced On Its Cash Flow Outlook",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/csx-csx-stock-looks-fully-110921502.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 20:09",
+   "s": "JBL",
+   "nm": "자빌",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "How Investors May Respond To Jabil (JBL) AI Driven Guidance Raise",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/investors-may-respond-jabil-jbl-110950688.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
    "big": false
   }
  ]
