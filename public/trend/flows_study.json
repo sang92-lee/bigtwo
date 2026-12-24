@@ -1,179 +1,6 @@
 [
  {
   "d": "2026-12-15",
-  "id": "g-computer-software-prepac",
-  "k": "소프트웨어",
-  "new": true,
-  "q": "패키지 소프트웨어 업종에 새로 돈이 몰리고 있나, 그렇다면 왜인가",
-  "reason": "지도에 없는 후보 · 업종 그룹 29위(72점)인데 지도 밖 추천 종목 5개",
-  "flowing": "mixed",
-  "flow_note": "IGV는 석 달 -9%, 50일선 아래이고 그 선도 내려가요. 업종 그룹은 130개 중 29위(72점)지만 추천 133개 중 이 업종은 8개(약 6%)뿐이에요. 업종 전체가 아니라 몇몇 종목만 세요.",
-  "num": {
-   "n": 0,
-   "pw": 0,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "업종 전체가 아니라 실적이 빨라진 개별 회사만 골라 사는 중",
-    "for": [
-     "도큐사인 3분기 매출 +9.6%, 연간 전망 올림, 다음 날 주가 +17% (Benzinga·RTTNews, 2026-12-03~04)",
-     "유니티 매출 +32%, 상장 뒤 첫 흑자 (회사 발표, 2026-11-05) / 에이브포인트 연간 반복매출 +27% (2026-11-05)"
-    ],
-    "against": [
-     "오르는 이유가 광고·자동차·보험·계약관리로 제각각이라 '○○가 온다' 한 줄로 묶이지 않아요",
-     "IGV는 석 달 -9%, 50일선 아래로 업종 돈은 오히려 빠져요"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "좌석 과금 소프트웨어에서 쓴 만큼 받는 쪽으로 돈이 옮겨감",
-    "for": [
-     "어도비가 2027년 연간 반복매출 성장 전망을 약 3%로 냄(2026년 9.5%), 주가 6~10% 하락 (StockAnalysis·FourWeekMBA, 2026-12-09)",
-     "쓴 만큼 받는 6종목 +32.8%, 좌석형 9종목 -13.9% (12/8 종가 기준) (FourWeekMBA, 2026-12-08)"
-    ],
-    "against": [
-     "주가 비교는 블로그 한 곳의 자체 계산이고 다른 곳에서 확인 못 함",
-     "좌석형 성격인 도큐사인도 실적 뒤 +17%, 추천 목록 회사 다수가 이 구분과 무관"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "AI 에이전트 시대에 계약·데이터 관리(신뢰) 수요가 늘어남",
-    "for": [
-     "도큐사인의 지능형 계약관리 상품이 연간 반복매출의 17.4%로, 한 분기 전 15.1%에서 커짐 (2026-12-03)",
-     "에이브포인트 순증 연간 반복매출 3천만 달러로 최대, 세 분기 연속 빨라짐 (Finviz, 2026-11-05)"
-    ],
-    "against": [
-     "에이브포인트는 AI 신뢰 투자로 조정 영업이익률이 22.0%→16.8%로 떨어짐",
-     "이미 지도에 있는 'AI 에이전트' 물길의 한 갈래일 뿐이에요"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "업종 지수는 약하고 오르는 회사는 저마다 이유가 달라 새 물길로 보기 어려워요. 유니티는 'CTV광고', 블랙베리는 '자율주행', 도큐사인·에이브포인트는 'AI 에이전트', 포치는 '금융(보험)' 물길에 붙어요. 좌석형→사용량 과금 가설은 근거가 블로그 한 곳이라 보류해요.",
-  "why": "",
-  "wrong": "사용량 과금 회사도 좌석형처럼 같이 떨어지거나, 좌석형 회사가 실적만으로 계속 오르면 '과금 방식'이 아니라 회사별 실적 차이일 뿐이에요.",
-  "next": "IGV가 50일선을 되찾는지, 블랙베리 3분기 매출 1.43~1.54억 달러 가이드 달성 여부(12월 하순 예정·날짜 확인 못 함), 유니티 4분기 전략 매출 6.83~6.91억 달러(2027년 2월)",
-  "chain": [],
-  "chk": [
-   "지도에 이미 적힌 근거는 없어서 확인할 것이 없어요",
-   "DOCU 최근 매출 +10% → 발표 +9.6%로 맞음",
-   "U 최근 매출 +32% → 발표 +32%로 맞음 / AVPT +19% → 총매출 +19%로 맞음",
-   "BB 매출 +26% → 2분기(2027 회계연도) +26%로 맞음 / PRCH +22% → 회사 전체 +13%라 숫자가 다름(보험서비스는 +39%)"
-  ],
-  "src": [
-   {
-    "t": "DocuSign Announces Third Quarter Fiscal 2027 Financial Results",
-    "u": "https://finviz.com/news/429938/docusign-announces-third-quarter-fiscal-2027-financial-results-company-increases-fiscal-year-2027-guidance-for-revenue-arr-and-iams-percentage-of-total-arr",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "DocuSign Q3 profit rises 32%, raises FY27 outlook",
-    "u": "https://www.rttnews.com/3720389/docusign-q3-profit-rises-32-raises-fy27-outlook.aspx",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "Unity Reports Third Quarter 2026 Financial Results",
-    "u": "https://www.financialcontent.com/article/bizwire-2026-11-5-unity-reports-third-quarter-2026-financial-results",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "AvePoint Announces Third Quarter 2026 Financial Results",
-    "u": "https://www.morningstar.com/news/globe-newswire/9871547/avepoint-announces-third-quarter-2026-financial-results",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "AvePoint misses the whisper ... third straight ARR acceleration",
-    "u": "https://finviz.com/news/418013/avepoint-misses-the-whisper-as-ai-trust-spending-squeezes-margins-but-a-third-straight-arr-acceleration-keeps-the-growth-story-intact",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "Porch Group revenue rises 13% in Q3'26",
-    "u": "https://www.reinsurancene.ws/porch-group-revenue-rises-13-in-q326-to-143-9m-led-by-insurance-services/",
-    "d": "2026-10-28"
-   },
-   {
-    "t": "BlackBerry Reports Second Quarter Fiscal Year 2027 Results",
-    "u": "https://www.morningstar.com/news/accesswire/1226125msn/blackberry-reports-second-quarter-fiscal-year-2027-results",
-    "d": ""
-   },
-   {
-    "t": "Adobe falls after hours as its fiscal 2027 forecast misses",
-    "u": "https://stockanalysis.com/news/adbe-q4-fy2026-earnings-weak-outlook/",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Adobe Guides FY27 ARR Growth to 3%, Down From 9.5% in FY26",
-    "u": "https://fourweekmba.com/ai-adobe-guides-fy27-arr-growth-to-3-down-from-9-5-in-fy26/",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Usage-Priced Software Up 32.8% in 2026; Seat Apps Down 13.9%",
-    "u": "https://fourweekmba.com/ai-usage-priced-software-up-32-8-in-2026-seat-apps-down-13-9/",
-    "d": "2026-12-08"
-   }
-  ],
-  "px": {},
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-12-09",
-    "t": "어도비 2027년 전망 부진이 좌석형 소프트웨어 전반에 'AI가 일자리 대신한다' 우려를 키움",
-    "hit": "어도비 연간 반복매출 성장 전망 9.5%→약 3%, 매출 전망 279~281억 달러로 예상 290.5억 달러 밑돎",
-    "who": [
-     {
-      "n": "StockAnalysis",
-      "d": "2026-12-09",
-      "t": "어도비 2027년 전망 부진이 좌석형 소프트웨어 전반에 'AI가 일자리 대신한다' 우려를 키움",
-      "u": "https://stockanalysis.com/news/adbe-q4-fy2026-earnings-weak-outlook/"
-     }
-    ]
-   },
-   {
-    "b": "",
-    "d": "2026-12-12",
-    "t": "AI 투자 자금 조달 걱정과 금리 인하에 소극적인 연준이 기술주 전반을 누름",
-    "hit": "그 주 다우 -3.5%, S&P500 -3.2%, 나스닥 -2.5%",
-    "who": [
-     {
-      "n": "CNBC",
-      "d": "2026-12-12",
-      "t": "AI 투자 자금 조달 걱정과 금리 인하에 소극적인 연준이 기술주 전반을 누름",
-      "u": "https://cnbc.com/investingclub/2026/12/12/ai-financing-fears-and-a-hawkish-fed-hammer-stocks-heres-what-were-buying-and-selling.html"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-11-05",
-    "t": "유니티 광고 플랫폼 벡터 매출이 1년 새 +126%, 4분기 전략 매출 전망 +65~67%예요. 'CTV광고(광고 기술)' 물길과 겹쳐요",
-    "s": "Unity 실적 발표",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001810806/000181080626000053/a2026q3ex-991.htm"
-   },
-   {
-    "b": "",
-    "d": "2026-11-05",
-    "t": "에이브포인트 연간 반복매출 4.95억 달러(+27%), 연 10만 달러 넘게 쓰는 고객 976곳(+28%), 순유지율 111%예요",
-    "s": "AvePoint 실적 발표",
-    "u": "https://www.avepoint.com/news/avepoint-announces-third-quarter-2026-financial-results-261105"
-   },
-   {
-    "b": "",
-    "d": "2026-10-28",
-    "t": "포치 보험서비스 매출 +39%(1.03억 달러), 이익률 49%예요. 소프트웨어로 분류되지만 실제로는 주택보험 사업이라 '금융' 물길에 가까워요",
-    "s": "Insurance Business",
-    "u": "https://www.insurancebusinessmag.com/us/news/breaking-news/porchs-homeowners-reciprocal-grows-policies-42-as-premium-per-policy-falls-595385.aspx"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-15",
   "id": "agent",
   "k": "AI 에이전트",
   "new": false,
@@ -13218,6 +13045,253 @@
     "t": "트럼프가 수출 규제 묶음 서명에 '두고 보자'고 하며 무역전쟁을 걱정했어요. 블랙웰급만 막고 나머지는 팔자는 생각이라 거부할 수도 있어요",
     "s": "ABC News",
     "u": "https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-25",
+  "id": "sec",
+  "k": "보안",
+  "new": false,
+  "q": "보안주에 돈이 계속 오는 진짜 이유가 'AI 해킹 피해가 실제로 번져서'가 맞나요?",
+  "reason": "공부 뒤 큰 소식 1건: Fortinet (FTNT) Adds Enterprise DLP Capabilities With A UK S",
+  "flowing": "yes",
+  "flow_note": "14개 모두 50일선 위(한 달 전 6개)이고 한 달 가운데 값 +37.6%로 지도 전체 +7.5%보다 훨씬 세요. 큰 거래량 상승일 92·하락일 52, 추천 목록 156개 중 6개가 보안주예요.",
+  "num": {
+   "n": 14,
+   "r1m": 37.6,
+   "r3m": 22.8,
+   "a50": 14,
+   "a200": 13,
+   "a50h": [
+    6,
+    12,
+    14
+   ],
+   "acc": 92,
+   "dis": 52,
+   "pw": 4,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "AI를 쓴 공격이 실제 피해로 번져 보안이 꼭 써야 하는 돈이 됐다",
+    "for": [
+     "메릴랜드가 최소 17개 주 실업급여 공격에 비상사태를 선포함 (Maryland Matters·Fox Baltimore/AP, 2026-12-11)",
+     "올스테이트가 8-K에서 11-18 침입을 AI 공격으로 본다고 공시함 (BleepingComputer, 2026-12-15)",
+     "LG엔솔이 랜섬웨어 의심 공격에 전 세계 공장 15곳을 멈춤 (코리아타임스·비즈워치, 2026-12-06~07)",
+     "나델라: AI가 나아갈수록 모두의 방어비가 늘어 '영구적인 세금'이 된다 (Fortune, 2026-12-21)"
+    ],
+    "against": [
+     "올스테이트는 '중대 사고' 항목(1.05)이 아닌 기타(8.01)로 공시했고, 메트라이프도 중대한 영향은 없다고 함 (Insurance Business, 12월)",
+     "LG엔솔은 약 3.5일 만에 15곳을 다 다시 돌렸고 기술 유출은 확인 안 됨 (비즈워치, 2026-12-10)",
+     "피해가 보안 회사 매출로 이어졌는지는 아직 실적에서 확인 안 됨(다음 실적 01-26 컴볼트부터)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "반도체·AI 설비주에서 빠진 돈이 보안주로 옮겨 갔다",
+    "for": [
+     "반도체(SMH) 석 달 -24.7%·기술(XLK) -14.5%인데 보안 14개는 석 달 가운데 값 +22.8% (아래 숫자)",
+     "업종 순위: 통신장비 92점 1위, 컴퓨터 주변기기(팔로알토·포티넷) 91점 3위 (아래 숫자)"
+    ],
+    "against": [
+     "소프트웨어(IGV)도 석 달 -4.2%로 약함. 단순한 자금 이동이면 소프트웨어 전체가 올라야 함",
+     "한국 보안주(안랩·지니언스) 급등은 미국 자금 이동으로 설명이 안 됨"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "정부 예산·규칙이 보안 지출 시점을 앞당긴다",
+    "for": [
+     "한국 민간 정보보호 예산 5,265억 원(+44.9%), AI 사이버 쉴드돔 550억 원 새로 편성 (머니투데이방송, 2026-12-04)",
+     "미국 국가안보 시스템은 2027-01-01부터 새로 살 때 새 암호(CNSA 2.0)를 지원해야 함 (지도 공부 내용)"
+    ],
+    "against": [
+     "44.9%는 국회 통과 전 자료라 확정 예산과 다를 수 있음 (머니투데이방송, 2026-12-04)",
+     "상위 20개 금융사 보안 예산 1,330억 원이 아직 쓰이지 않음 (2026-10-12)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 아직 세게 와요. 가장 그럴듯한 이유는 AI 공격이 실제 피해로 번진 거예요. 메릴랜드·올스테이트·LG엔솔·나델라 경고가 모두 확인됐어요. 다만 피해 회사들은 '중대하지 않다'고 했고, LG엔솔은 사흘 반 만에 복구했어요. 실제 매출로 이어지는지는 1월 실적부터 봐야 해요.",
+  "why": "AI를 쓴 공격이 실제 피해로 번졌어요. 12-11 메릴랜드가 최소 17개 주가 당한 실업급여 공격에 비상사태를 선포했고, 12-15 올스테이트가 AI 공격이라고 공시했어요. LG엔솔은 12-06 전 세계 공장 15곳을 멈췄어요. 나델라는 12-21 AI 보안 비용을 '영구적인 세금'이라 했고, 한국 민간 정보보호 예산은 +44.9%예요.",
+  "wrong": "공격 소식이 이어지는데도 14개 중 절반 넘게 50일선 아래로 내려가고 큰 거래량 하락일이 상승일보다 많아져요. 실적에서 새 반복 매출이 늘지 않고, 피해 회사들이 보안 예산을 늘리지 않아요.",
+  "next": "01-01 새 암호(CNSA 2.0) 구매 규칙 시행, 01-26 컴볼트 구독 반복 매출 12.05억 달러 넘는지, 메릴랜드 실업급여 시스템 복구일, 50일선 위 14개가 10개 아래로 주는지",
+  "chain": [
+   {
+    "n": "위협 탐지",
+    "sub": "공격 막기",
+    "note": "AI가 공격을 빠르고 싸게 만들어, 기계 속도로 찾아 막는 탐지·대응이 가장 먼저 돈을 받아요. 큰 플랫폼 회사가 인수로 영역을 넓혀요.",
+    "cos": [
+     "크라우드스트라이크 CRWD",
+     "팔로알토 PANW",
+     "안랩",
+     "지니언스"
+    ],
+    "why": [
+     {
+      "nm": "크라우드스트라이크 CRWD",
+      "why": "반복 매출 62.6억 달러 +27%, 5분기 연속 빨라짐. 매출 증가율 23→28%. 지스케일러 인수 걱정은 남아요"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "1년 매출 전망 145.2~145.7억 달러로 올림. 1년 고점에서 -1.4%, 주가 힘(RS) 98"
+     },
+     {
+      "nm": "안랩",
+      "why": "3분기 매출 795억·영업이익 109억 원으로 늘어남. 석 달 +405.6%로 이미 크게 오름"
+     },
+     {
+      "nm": "지니언스",
+      "why": "LG엔솔 사고 뒤 12-07 상한가. 석 달 +322.1%로 이미 크게 오름"
+     }
+    ]
+   },
+   {
+    "n": "데이터 복구",
+    "sub": "랜섬 대비",
+    "note": "LG엔솔처럼 랜섬웨어가 들어오면 망을 끊고 백업으로 되살려야 해요. 백업·복구 회사는 구독 매출로 돈을 벌어요.",
+    "cos": [
+     "루브릭 RBRK",
+     "컴볼트 CVLT"
+    ],
+    "why": [
+     {
+      "nm": "루브릭 RBRK",
+      "why": "10월 분기 매출 4.62억 달러 +32%, 구독 1년 치 17.8억 달러 +32%. 올해 전망 올림"
+     },
+     {
+      "nm": "컴볼트 CVLT",
+      "why": "구독 연간 반복 매출 11.04억 달러 +20%, 클라우드 구독 +33%. 다음 실적 2027-01-26"
+     }
+    ]
+   },
+   {
+    "n": "장비 교체",
+    "sub": "방화벽 등",
+    "note": "새 암호와 AI 공격에 맞추려면 방화벽·통신 장비를 바꿔야 해요. 업종 순위 1위·3위가 이 자리예요.",
+    "cos": [
+     "포티넷 FTNT",
+     "체크포인트 CHKP",
+     "F5 FFIV"
+    ],
+    "why": [
+     {
+      "nm": "포티넷 FTNT",
+      "why": "1년 고점에서 -0.7%, 한 달 +52.1%. 다만 큰 거래량 하락일 7이 상승일 4보다 많아요"
+     },
+     {
+      "nm": "체크포인트 CHKP",
+      "why": "석 달 +35.8%, 큰 거래량 상승일 7·하락일 2로 고르게 사들여요"
+     },
+     {
+      "nm": "F5 FFIV",
+      "why": "AI 에이전트 감시 회사 제니티 인수 협상(약 10억 달러). 업종 순위 1위 그룹"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "12-11 메릴랜드 비상사태, 최소 17개 주 피해: 맞음 (공격은 12-04부터, AP 인용)",
+   "12-15 올스테이트 AI 공격 공시: 맞음. 다만 중대 사고 항목이 아닌 기타 항목(8.01)으로 공시함",
+   "LG엔솔 공장 멈춤 12-07: 맞음. 다만 전면 중단은 12-06 오전이고, 12-10쯤 15곳 모두 다시 돌아감",
+   "나델라 '영구적인 세금' 발언: 맞음 (12-20~21 보도, Fortune 12-21)",
+   "한국 정보보호 예산 +44.9%: 맞음 (3,634억→5,265억 원). 국회 확정 예산과 다를 수 있음"
+  ],
+  "src": [
+   {
+    "t": "Microsoft CEO Satya Nadella AI cybersecurity risks",
+    "u": "https://fortune.com/2026/12/21/microsoft-ceo-satya-nadella-ai-cybersecurity-risks-hackers-anthropic-openai-tech/",
+    "d": "2026-12-21"
+   },
+   {
+    "t": "Moore declares state of emergency following AI attack on unemployment insurance site",
+    "u": "https://marylandmatters.org/2026/12/11/moore-declares-state-of-emergency-following-ai-attack-on-unemployment-insurance-site/",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "Maryland among at least 17 states hit by AI attacks on unemployment systems, AP says",
+    "u": "https://foxbaltimore.com/news/local/maryland-among-at-least-17-states-hit-by-ai-attacks-on-unemployment-systems-ap-says",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "Allstate blames service disruptions on AI-driven cyberattacks",
+    "u": "https://bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "Allstate blames AI for its outage as MetLife and Athene report breaches",
+    "u": "https://www.insurancebusinessmag.com/us/news/cyber/allstate-blames-ai-for-its-outage-as-metlife-and-athene-report-breaches-601369.aspx",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "LG Energy Solution suspends global production after cyberattack",
+    "u": "https://www.koreatimes.co.kr/business/companies/20261207/lg-energy-solution-suspends-global-production-after-cyberattack",
+    "d": "2026-12-07"
+   },
+   {
+    "t": "LG Energy's battery plants all back online after cyberattack",
+    "u": "https://koreatimes.co.kr/southkorea/20261210/lg-energys-battery-plants-all-back-online-after-cyberattack",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "과기정통부 보안 예산 45% 늘었다...AI 신규 사업에 보안업계 '기대감'",
+    "u": "https://news.mtn.co.kr/article/2026120415454588888",
+    "d": "2026-12-04"
+   },
+   {
+    "t": "IITP \"AI 사이버 쉴드돔 구축에 3000억 투입\"",
+    "u": "https://zdnet.co.kr/view?no=20261217170446",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "Palo Alto Networks in talks to acquire Terra Security (Calcalist)",
+    "u": "https://www.calcalistech.com/ctechnews/article/4nq9tjogn",
+    "d": "2026-11-22"
+   }
+  ],
+  "px": {
+   "CRWD": 257.07,
+   "PANW": 496.6,
+   "ZS": 287.24,
+   "053800.KQ": 358000.0,
+   "CVLT": 182.06,
+   "OKTA": 231.07,
+   "042510.KQ": 28350.0,
+   "263860.KQ": 75000.0,
+   "NET": 395.37,
+   "LAES": 2.43,
+   "RBRK": 141.25,
+   "FTNT": 199.41,
+   "CHKP": 185.06,
+   "FFIV": 448.04
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-12-11",
+    "t": "메릴랜드 실업급여 창구(BEACON)는 운영 업체 사지텍이 이상 징후를 찾아 내렸어요. 주지사는 공격이 6개월 새 2배가 됐다고 했고, 형사 수사 중이에요",
+    "s": "Maryland Matters",
+    "u": "https://marylandmatters.org/2026/12/11/moore-declares-state-of-emergency-following-ai-attack-on-unemployment-insurance-site/"
+   },
+   {
+    "b": "데이터 복구",
+    "d": "2026-12-10",
+    "t": "LG엔솔은 12-06 오전 7시 생산을 다 멈췄다가 약 3.5일 만에 6개국 15곳을 모두 다시 돌렸어요. 증권가는 매출 차질을 3천억 원대로 봤어요",
+    "s": "비즈워치",
+    "u": "https://news.bizwatch.co.kr/article/industry/2026/12/10/0010"
+   },
+   {
+    "b": "",
+    "d": "2026-12-17",
+    "t": "AI 사이버 쉴드돔은 2027년 4월~2031년 12월(57개월) 사업이에요. 총사업비는 약 3천억 원이고, 2028·2029년에 해마다 약 721억 원이 들어가요",
+    "s": "지디넷코리아",
+    "u": "https://zdnet.co.kr/view?no=20261217170446"
    }
   ],
   "applied": true
