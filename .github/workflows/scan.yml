@@ -30,14 +30,24 @@ jobs:
       # pandas 3(11/30 나옴)은 .values를 읽기 전용으로 줘서 모델이 'assignment destination is read-only'로 멈춤(12/1·12/3 자동 스캔).
       # 백테스트를 돌린 맥과 같은 판으로 고정 → 같은 코드, 같은 결과
       - run: pip install --quiet yfinance "pandas==2.3.3" "numpy==2.3.5" lxml beautifulsoup4 requests
-      - run: python scan/daily_scan.py
+      # 예비로 한 번 더 도는 스캔이 야후 빈칸으로 스스로 멈췄는데(3으로 끝남) 앞선 스캔 파일이 이미 그날 종가로 잘 나와 있으면 실패로 치지 않음(2026-12-24 낮 헛메일).
+      #   이때는 야후 값이 필요한 단계를 모두 건너뛰고(앞선 파일을 빈칸으로 덮어쓰지 않게) 계좌와 맨 끝 날짜 점검만 함. 앞선 것이 그날 종가가 아니면 전처럼 실패
+      - name: 매일 스캔
+        id: scan
+        run: |
+          rc=0; python scan/daily_scan.py || rc=$?
+          if [ "$rc" -eq 3 ] && python scan/fresh_check.py scan; then echo "야후 빈칸으로 멈췄지만 앞선 스캔이 이미 잘 끝나 있음 → 그 파일을 그대로 씀"; echo "keep=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          exit $rc
       # 날짜 점검(12/18): 가격·업종·모델 신호가 그날 종가가 아니면(바깥 자료가 삐끗해 어제 파일이 그대로 남음) 3분 쉬고 한 번 더 돈다
       - name: 날짜 점검 · 멈췄으면 한 번 더
+        if: steps.scan.outputs.keep != '1'
         run: python scan/fresh_check.py scan || (sleep 180; python scan/daily_scan.py; python scan/fresh_check.py scan || echo "다시 돌려도 멈춰 있음 (맨 끝에서 작업을 빨갛게 끝냄)")
       # 한국 종목 훑기(12/14): 코스피·코스닥에 같은 차트 기준. 실패해도 앞선 파일을 그대로 두고 계속
       - run: python scan/kr_scan.py || echo "한국 스캔 실패 (앞선 파일 유지)"
+        if: steps.scan.outputs.keep != '1'
       # 종목 이름표(검색용): 새로 상장한 종목·바뀐 이름을 반영. 못 받으면 앞선 파일을 그대로 둠
       - run: python scan/names_index.py || echo "이름표 갱신 실패 (앞선 파일 유지)"
+        if: steps.scan.outputs.keep != '1'
       # 스캔하는 사이 물길 만들기(flow-make)·맥 작업이 올린 새 지도를 받아서 판단 (그쪽이 먼저 끝난 날엔 가장 새 지도로). 스캔 결과 파일과 안 겹침
       - name: 새 지도 받기
         run: |
@@ -45,9 +55,11 @@ jobs:
           git config user.email "trend-scan-bot@users.noreply.github.com"
           git pull -q --rebase --autostash || echo "새 지도 받기 실패 (받아 둔 지도로 계속)"
       - name: 물길 종목 가격·수급
+        if: steps.scan.outputs.keep != '1'
         run: python scan/flows_px.py || echo "flows_px 실패 (앞선 파일 유지)"
       # 물길 물 높이·방향을 그날 숫자로 다시 정한 뒤(flows.json), 그 지도를 보고 새 신호를 판단(claude.json)
       - name: 물길 물 높이·Claude 판단 (Max 토큰 또는 API 키가 있을 때만)
+        if: steps.scan.outputs.keep != '1'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -62,12 +74,15 @@ jobs:
           JUDGE_RULE=v2 python scan/claude_judge.py || echo "도전자 판단 실패 (앞선 판단 유지)"
       # 크레이지 계좌의 그날 후보와 센 업종 (2026-12-22): 새 지도·물길 가격이 다 나온 뒤
       - name: 크레이지 후보
+        if: steps.scan.outputs.keep != '1'
         run: python scan/crazy_cand.py || echo "크레이지 후보 실패 (그날은 미너비니 신호만 봄)"
       # 미너비니·Claude 계좌 하루 운용 (2026-12-04): 그날 종가로 주문을 내고, 전에 낸 주문은 다음 장 시작가로 체결 → acct.json
       - name: 두 계좌 사고팔기
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
+          # 빈 가격 날 검사 (2026-12-24): 들고 있는 종목의 일봉에 빠진 날이 있으면 기다렸다 다시 받고, 끝내 비면 매도 판단도 운용도 안 함(앞선 계좌 그대로 → 맨 끝 날짜 점검이 실패로 알림, 예비 스캔 때 다시 시도)
+          python scan/acct_run.py --check || exit 0
           pip install --quiet playwright && python -m playwright install --with-deps chromium >/dev/null
           # 크레이지2의 매도 판단 (2026-12-23): 물어볼 모습 → Opus 5.6 판단 → 아래 운용이 그대로 주문. 실패하면 그날은 원래 파는 규칙으로
           if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then python scan/acct_run.py --ask && python scan/claude_sell.py || echo "매도 판단 실패 (원래 파는 규칙으로)"; fi
