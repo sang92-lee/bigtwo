@@ -1,7 +1,7 @@
 {
- "t": "2026-12-24T22:27:26+09:00",
+ "t": "2026-12-25T00:27:33+09:00",
  "n": 400,
- "new": 1,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,63 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-18 17:27",
-   "s": "003230.KS",
-   "nm": "삼양식품",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K푸드",
-   "t": "전인장 前 삼양식품 회장, 428억 주식 매각 완료…벌금 납부 재원 마련 - 뉴시스",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5TOTBGVWlMTjNwVXVwVkdGSGFTTnJuYjBxcC10ODVaLXhxNS0tUHVsVFBRMUpVYl95YV9ZRHVUTnQxOFNxTTAyUlFIN2EwV205V1I2a0RsdWhrT0lENmQwa9IBeEFVX3lxTE9YRUZpb2ZCZlRIS3BBY3pyaE1uQmhWcGM2Qk5uSDE5QURmR2JFMXktcFE5Vnd2VUZkeDZSNWNLemd3LTBRSGV5a2llTkFyS3hqZk5tdmNsM1ZNNWFrU0M2UDlMYTA3c1FKaThoXzhxaUQxczRtSWJkdg?oc=5",
-   "src": "뉴시스",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 103
-  },
-  {
-   "d": "2026-12-18 18:01",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "HD현대마린솔루션, 골텐스 3306억원에 인수···글로벌 정비망 확대 - 폴리뉴스 Polinews",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyN3VMTDFYMkFTZGVoY0w1OVdMSDBBNHhReFJFWW9WczhkdHhyOHl4RVpaNXRuVmJOU04yTXVsQTRJRkJwOTdDNUNqdml0bGpITW94VC1Da1owaVR3Z3NTSkl4WGpuTmpaeWVVR3J3?oc=5",
-   "src": "폴리뉴스 Polinews",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-18 18:34",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "Micron guidance underwhelms; Bank of Japan lifts rates - what’s moving markets",
-   "u": "https://finance.yahoo.com/markets/articles/micron-guidance-underwhelms-bank-japan-093423379.html?.tsrc=rss",
-   "src": "what’s moving markets",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 20:35",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "LS전선, CDP 기후변화 평가 최고등급 ‘A’ 획득…수주 경쟁력 강화 - 한국전력신문",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1WbXRRWWJ2N0NIdXdEY1poTU54bC14RHRORm10S0pGN051aDBtNVJYdXl0OTlicWVLajk5dW5VT0gtS2N3RF80cUptYVFRenpyam9NREpncVkwb0NSRTAwSlFDajJDWF9HLXc?oc=5",
-   "src": "한국전력신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-18 21:00",
    "s": "AMZN",
@@ -1343,7 +1286,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 400
+   "more": 401
   },
   {
    "d": "2026-12-20 19:25",
@@ -1655,7 +1598,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-21 06:35",
@@ -1698,7 +1641,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 98
+   "more": 99
   },
   {
    "d": "2026-12-21 07:20",
@@ -2422,7 +2365,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 143
+   "more": 149
   },
   {
    "d": "2026-12-21 18:53",
@@ -2592,7 +2535,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 122
+   "more": 124
   },
   {
    "d": "2026-12-22 00:33",
@@ -2607,7 +2550,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 87
+   "more": 91
   },
   {
    "d": "2026-12-22 01:07",
@@ -2875,7 +2818,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1776
+   "more": 1831
   },
   {
    "d": "2026-12-22 09:00",
@@ -2890,7 +2833,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 64
   },
   {
    "d": "2026-12-22 09:05",
@@ -2962,7 +2905,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-22 09:55",
@@ -3033,7 +2976,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 266
+   "more": 275
   },
   {
    "d": "2026-12-22 10:45",
@@ -3076,7 +3019,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-22 10:50",
@@ -3119,7 +3062,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-22 11:06",
@@ -3176,7 +3119,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 65
+   "more": 66
   },
   {
    "d": "2026-12-22 11:14",
@@ -3191,7 +3134,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-22 11:19",
@@ -3206,7 +3149,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 311
+   "more": 323
   },
   {
    "d": "2026-12-22 11:30",
@@ -3263,7 +3206,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 79
+   "more": 82
   },
   {
    "d": "2026-12-22 13:57",
@@ -3292,7 +3235,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 39
+   "more": 41
   },
   {
    "d": "2026-12-22 14:39",
@@ -3377,7 +3320,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 88
+   "more": 92
   },
   {
    "d": "2026-12-22 15:38",
@@ -3420,7 +3363,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 284
+   "more": 294
   },
   {
    "d": "2026-12-22 16:06",
@@ -3507,6 +3450,20 @@
    "big": true
   },
   {
+   "d": "2026-12-22 17:00",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
+   "t": "[코스피 현미경 분석] 두산에너빌리티, 美 AP1000 기자재 수주로 주가 재상승? - 데일리인베스트",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE45VWowUHNxRU9xdjlOdVhJQlQyVUk2T2djRWVuLWRhZnVrNlJRRDk5WEJicGU5YzM2a193SjBVLTJyTGRxTWpLeUplQzh5MU1Nc2VndXduMzBrWC02R20wTXB1TXZ1Ym5oTlFZ0gFvQVVfeXFMTjlOVVNLR29yVmI4dTE3V1dSSFdhNU5WcnhJS29sRnNyclo5bmRWeFNyc2tPM0NBNVRReHlLUWN5aGJUenptUi1xMVktR0diT05FejBTMkkzc2h2cjhkamJ0c2hKeEQ0YlVzd0ZrWUtZ?oc=5",
+   "src": "데일리인베스트",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-22 17:15",
    "s": "000210.KS",
    "nm": "DL",
@@ -3589,7 +3546,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-22 22:59",
@@ -3884,7 +3841,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 57
+   "more": 60
   },
   {
    "d": "2026-12-23 07:38",
@@ -3899,7 +3856,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-23 08:12",
@@ -3957,7 +3914,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-23 08:47",
@@ -3972,7 +3929,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-23 09:10",
@@ -4001,7 +3958,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 41
   },
   {
    "d": "2026-12-23 09:58",
@@ -4353,7 +4310,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-23 14:10",
@@ -4480,7 +4437,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-23 15:16",
@@ -4509,7 +4466,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 95
+   "more": 101
   },
   {
    "d": "2026-12-23 15:41",
@@ -4580,7 +4537,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 62
+   "more": 65
   },
   {
    "d": "2026-12-23 16:24",
@@ -4595,7 +4552,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 85
+   "more": 92
   },
   {
    "d": "2026-12-23 16:24",
@@ -4666,7 +4623,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-23 17:08",
@@ -4709,7 +4666,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-23 17:14",
@@ -4724,7 +4681,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-23 17:17",
@@ -4795,7 +4752,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-23 20:57",
@@ -4866,7 +4823,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 34
   },
   {
    "d": "2026-12-24 00:07",
@@ -5161,7 +5118,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 07:12",
@@ -5176,7 +5133,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 08:12",
@@ -5317,7 +5274,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 18
   },
   {
    "d": "2026-12-24 11:35",
@@ -5332,7 +5289,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-24 11:35",
@@ -5347,7 +5304,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-24 11:36",
@@ -5502,7 +5459,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 16
   },
   {
    "d": "2026-12-24 14:17",
@@ -5517,7 +5474,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-24 14:20",
@@ -5588,7 +5545,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 16:20",
@@ -5617,7 +5574,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 16:47",
@@ -5646,7 +5603,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 16:51",
@@ -5660,7 +5617,8 @@
    "src": "비즈워치",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-24 16:53",
@@ -5745,7 +5703,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-24 19:09",
@@ -5799,6 +5757,48 @@
    "t": "How Investors May Respond To Jabil (JBL) AI Driven Guidance Raise",
    "u": "https://finance.yahoo.com/markets/stocks/articles/investors-may-respond-jabil-jbl-110950688.html?.tsrc=rss",
    "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 21:27",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Can Rising HBM Demand Strengthen Micron's Growth Outlook?",
+   "u": "https://finance.yahoo.com/technology/articles/rising-hbm-demand-strengthen-microns-122700924.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 21:50",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "Investor: Sandisk Will Report “FCF of $30 Billion a Year” Within Six Months. Its Contract Floors Have to Hold",
+   "u": "https://www.tikr.com/blog/sandisk-stock-free-cash-flow-contract-floors?ref=yahoofinance&tlnk=yf-261224-c4jm36fg&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-25 00:00",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "스탠다드 리튬, LG엔솔·트라피구라와 연 2만톤 리튬 공급 계약...건설 자금 조달은 과제 - 더구루",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAxdy1yWFc0cXZSY2szaEFBbnhpYUd4Vzd0TVNsX2d0bmlFX1NlOUctUmJxMHpkd2syUmY3Q0hiVTZvdGROVTBJSXFjSmhBNVBJeGRnNXNUclVpTC1ndS1ZOW9STFdQUQ?oc=5",
+   "src": "더구루",
    "ma": false,
    "warn": false,
    "big": false
