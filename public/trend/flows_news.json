@@ -1,7 +1,7 @@
 {
- "t": "2026-12-25T00:27:33+09:00",
+ "t": "2026-12-25T02:27:32+09:00",
  "n": 400,
- "new": 4,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,77 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-18 21:00",
-   "s": "AMZN",
-   "nm": "아마존 AMZN",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Amazon warns NYC shoppers of up to $5 more an order, but the City Council says a company-funded study points to 15 cents",
-   "u": "https://finance.yahoo.com/economy/policy/articles/amazon-warns-nyc-shoppers-5-120000614.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 21:00",
-   "s": "010140.KS",
-   "nm": "삼성중공업",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "바다 위 AI 데이터센터 열린다…삼성중공업, 첫 수주 겨냥 - 한국경제TV",
-   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBzU3RxTWttYjFHNWFmbjRwQ0pzV3NsMDRaVlhOV01rLWNFLUsxZFY2WUpNX24zSFUxWjIzZ3BsSE41NzhuVDB6cnlhMXRqZFRHc1doYWRJeC1aVTBxWXp6TTRTQ2RHTWk2ZE5oRnVwb0xYZkpBT1hR?oc=5",
-   "src": "한국경제TV",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 21:35",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SK이노베이션 E&S, 전남해상풍력 2∙3단지 금융협력 MOU·현대지에프홀딩스, 현대홈쇼핑지주 흡수합병 _ 밸류업 단신 - 자투리경제",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9NZWVyZzlkYlFTWXVYQlhIOElMNVF6azJiLUx6SEg2R0k1NzhZVURmMndwU0o0dlp6NERHVmZDZlVwOURCSTlqYjRDMGhrQVpYZVpPLUNmOTNsZGc2b3NQUjk4cmtIUQ?oc=5",
-   "src": "자투리경제",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 21:48",
-   "s": "UBER",
-   "nm": "우버 UBER",
-   "f": "robotaxi",
-   "fk": "자율주행",
-   "b": "",
-   "t": "Darden stock jumps on sales outlook beat, Uber partnership",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/darden-stock-climbs-annual-sales-124830124.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 29
-  },
-  {
-   "d": "2026-12-18 22:00",
-   "s": "OLN",
-   "nm": "Olin OLN",
-   "f": "g-ordnance-and-accessories",
-   "fk": "총기 수요",
-   "b": "탄약",
-   "t": "Olin and Huntsman Announce Expected January 4 Closing Date for Merger",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/olin-huntsman-announce-expected-january-130000243.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-18 22:55",
    "s": "SNDK",
@@ -1286,7 +1215,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 401
+   "more": 402
   },
   {
    "d": "2026-12-20 19:25",
@@ -1598,7 +1527,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-21 06:35",
@@ -1641,7 +1570,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 99
+   "more": 100
   },
   {
    "d": "2026-12-21 07:20",
@@ -2365,7 +2294,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 149
+   "more": 155
   },
   {
    "d": "2026-12-21 18:53",
@@ -2535,7 +2464,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 124
+   "more": 126
   },
   {
    "d": "2026-12-22 00:33",
@@ -2550,7 +2479,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 91
+   "more": 95
   },
   {
    "d": "2026-12-22 01:07",
@@ -2818,7 +2747,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1831
+   "more": 1886
   },
   {
    "d": "2026-12-22 09:00",
@@ -2833,7 +2762,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 65
   },
   {
    "d": "2026-12-22 09:05",
@@ -2905,7 +2834,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-22 09:55",
@@ -2976,7 +2905,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 275
+   "more": 284
   },
   {
    "d": "2026-12-22 10:45",
@@ -3019,7 +2948,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-22 10:50",
@@ -3062,7 +2991,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-22 11:06",
@@ -3119,7 +3048,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 66
+   "more": 67
   },
   {
    "d": "2026-12-22 11:14",
@@ -3134,7 +3063,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-22 11:19",
@@ -3149,7 +3078,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 323
+   "more": 335
   },
   {
    "d": "2026-12-22 11:30",
@@ -3206,7 +3135,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 82
+   "more": 85
   },
   {
    "d": "2026-12-22 13:57",
@@ -3235,7 +3164,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 41
+   "more": 43
   },
   {
    "d": "2026-12-22 14:39",
@@ -3320,7 +3249,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 92
+   "more": 96
   },
   {
    "d": "2026-12-22 15:38",
@@ -3363,7 +3292,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 294
+   "more": 304
   },
   {
    "d": "2026-12-22 16:06",
@@ -3841,7 +3770,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 60
+   "more": 63
   },
   {
    "d": "2026-12-23 07:38",
@@ -3856,7 +3785,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-23 08:12",
@@ -3914,7 +3843,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-23 08:47",
@@ -3929,7 +3858,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-23 09:10",
@@ -3958,7 +3887,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 44
   },
   {
    "d": "2026-12-23 09:58",
@@ -4310,7 +4239,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-23 14:10",
@@ -4437,7 +4366,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-23 15:16",
@@ -4466,7 +4395,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 101
+   "more": 107
   },
   {
    "d": "2026-12-23 15:41",
@@ -4537,7 +4466,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 65
+   "more": 68
   },
   {
    "d": "2026-12-23 16:24",
@@ -4552,7 +4481,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 92
+   "more": 99
   },
   {
    "d": "2026-12-23 16:24",
@@ -4623,7 +4552,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-23 17:08",
@@ -4666,7 +4595,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-23 17:14",
@@ -4681,7 +4610,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-23 17:17",
@@ -4752,7 +4681,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-23 20:57",
@@ -4823,7 +4752,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 37
   },
   {
    "d": "2026-12-24 00:07",
@@ -5003,9 +4932,10 @@
    "t": "Musk: Tesla’s First Customer Cybercab “Delivered Itself, Naturally.” Now Tesla Has to Sell Thousands More",
    "u": "https://www.tikr.com/blog/musk-teslas-first-customer-cybercab-delivered-itself-naturally-now-tesla-has-to-sell-thousands-more?ref=yahoofinance&tlnk=yf-261223-v3cwwfx7&.tsrc=rss",
    "src": "Yahoo",
-   "ma": false,
+   "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-24 05:13",
@@ -5118,7 +5048,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 07:12",
@@ -5133,7 +5063,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 08:12",
@@ -5259,7 +5189,8 @@
    "src": "매일경제 마켓",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-24 11:17",
@@ -5274,7 +5205,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 21
   },
   {
    "d": "2026-12-24 11:35",
@@ -5289,7 +5220,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-24 11:35",
@@ -5304,7 +5235,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-24 11:36",
@@ -5459,7 +5390,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 20
   },
   {
    "d": "2026-12-24 14:17",
@@ -5474,7 +5405,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-24 14:20",
@@ -5545,7 +5476,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-24 16:20",
@@ -5574,7 +5505,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-24 16:47",
@@ -5603,7 +5534,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-24 16:51",
@@ -5618,7 +5549,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-24 16:53",
@@ -5703,7 +5634,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-24 19:09",
@@ -5800,6 +5731,76 @@
    "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAxdy1yWFc0cXZSY2szaEFBbnhpYUd4Vzd0TVNsX2d0bmlFX1NlOUctUmJxMHpkd2syUmY3Q0hiVTZvdGROVTBJSXFjSmhBNVBJeGRnNXNUclVpTC1ndS1ZOW9STFdQUQ?oc=5",
    "src": "더구루",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-25 00:24",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "I Own Nvidia and Alphabet. Here's What It Would Take for Me to Buy Microsoft Stock in 2027.",
+   "u": "https://www.fool.com/investing/2026/12/24/i-own-nvidia-and-alphabet-here-s-what-it-would-take-for-me-to-buy-microsoft-stock-in-2027/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-25 00:24",
+   "s": "GOOGL",
+   "nm": "알파벳 GOOGL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "I Own Nvidia and Alphabet. Here's What It Would Take for Me to Buy Microsoft Stock in 2027.",
+   "u": "https://www.fool.com/investing/2026/12/24/i-own-nvidia-and-alphabet-here-s-what-it-would-take-for-me-to-buy-microsoft-stock-in-2027/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-25 01:30",
+   "s": "SNDK",
+   "nm": "샌디스크 SNDK",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "메모리",
+   "t": "Is It Too Early To Buy Sandisk Stock?",
+   "u": "https://www.trefis.com/stock/sndk/articles/638437/is-it-too-early-to-buy-sandisk-stock/2026-12-24?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-25 01:50",
+   "s": "VST",
+   "nm": "비스트라 VST",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
+   "t": "PJM’s CEO Warns of a “Legitimate Reliability Threat” and Possible Outages in 2027. That’s Pricing Power for Constellation and Vistra",
+   "u": "https://www.tikr.com/blog/pjms-ceo-warns-of-a-legitimate-reliability-threat-and-possible-outages-in-2027-thats-pricing-power-for-constellation-and-vistra?ref=yahoofinance&tlnk=yf-261224-4hjw436f&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-25 02:09",
+   "s": "FTNT",
+   "nm": "포티넷 FTNT",
+   "f": "sec",
+   "fk": "보안",
+   "b": "장비 교체",
+   "t": "Fortinet (FTNT) Adds Enterprise DLP Capabilities With A UK Security Acquisition",
+   "u": "https://finance.yahoo.com/technology/articles/fortinet-ftnt-adds-enterprise-dlp-170941667.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
    "warn": false,
    "big": false
   }
