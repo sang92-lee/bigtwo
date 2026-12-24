@@ -1,7 +1,7 @@
 {
- "t": "2026-12-25T04:27:25+09:00",
+ "t": "2026-12-25T08:40:15+09:00",
  "n": 400,
- "new": 4,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,62 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-18 23:38",
-   "s": "FLNC",
-   "nm": "플루언스 FLNC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전기 저장",
-   "t": "Management Outlook Reduction Triggers Sharp Sell-Off in Fluence Energy (FLNC)",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/management-outlook-reduction-triggers-sharp-143859257.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 23:43",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "애플, 미국산 D램 미리 확보…삼성·SK하이닉스, 美 생산거점이 수주 경쟁 변수로 - 토요경제",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5IblBfenRBcEZFc2hlSDRjdW90SE9GY2RxVHJneTIyUnlrdUxxTzFMc3JZMmp4QzUyeFVNTlBhYVNyMFZPZDNhMTZ5OHJpNmJIUkk4ZlNWSTdRVDdqbU1zYtIBb0FVX3lxTE83OHlSRElVRC1mcmp2STZQMG0weWRBNjZTQnQwNnZpczlRQ09UTEJORUhVYmZZMjlRM0ttUUxza19rNF9zQWxsWEpNTEloVjFPd0d4V3NhQllFUDY1WWlRdnJ4a3FvSk15b2gzcGNoSQ?oc=5",
-   "src": "토요경제",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 00:00",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설도 도시정비 10조 클럽…'빅3' 수주 40조 넘본다 - 더구루",
-   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBkLUZ1eXN6Vjl3VXBNekZoR2FxSkJvNEIyVkJrQzdKc2FxYmVGRTRTdXhzSkd4NjZMZUpqQ3p0U1B3am1iTnVkNWk5dWh0ZXBmdWFybzFSaEpCWlZhV3hjYkNGVQ?oc=5",
-   "src": "더구루",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-19 00:10",
-   "s": "GEV",
-   "nm": "GE버노바 GEV",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "GE Vernova, GE Aerospace, and GE HealthCare: One Spinoff Left the Others Behind",
-   "u": "https://247wallst.com/investing/2026/12/18/ge-vernova-ge-aerospace-and-ge-healthcare-one-spinoff-left-the-others-behind/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-19 00:20",
    "s": "NVDA",
@@ -1499,7 +1443,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-21 06:35",
@@ -2266,7 +2210,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 167
+   "more": 173
   },
   {
    "d": "2026-12-21 18:53",
@@ -2436,7 +2380,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 130
+   "more": 132
   },
   {
    "d": "2026-12-22 00:33",
@@ -2451,7 +2395,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 103
+   "more": 107
   },
   {
    "d": "2026-12-22 01:07",
@@ -2719,7 +2663,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1996
+   "more": 2055
   },
   {
    "d": "2026-12-22 09:00",
@@ -2734,7 +2678,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 67
+   "more": 68
   },
   {
    "d": "2026-12-22 09:05",
@@ -2806,7 +2750,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-22 09:55",
@@ -2877,7 +2821,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 302
+   "more": 311
   },
   {
    "d": "2026-12-22 10:45",
@@ -2920,7 +2864,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-22 10:50",
@@ -2963,7 +2907,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-22 11:06",
@@ -3020,7 +2964,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 69
+   "more": 70
   },
   {
    "d": "2026-12-22 11:14",
@@ -3035,7 +2979,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 36
   },
   {
    "d": "2026-12-22 11:19",
@@ -3050,7 +2994,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 359
+   "more": 371
   },
   {
    "d": "2026-12-22 11:30",
@@ -3107,7 +3051,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 91
+   "more": 94
   },
   {
    "d": "2026-12-22 13:57",
@@ -3136,7 +3080,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 47
+   "more": 49
   },
   {
    "d": "2026-12-22 14:39",
@@ -3221,7 +3165,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 104
+   "more": 108
   },
   {
    "d": "2026-12-22 15:38",
@@ -3264,7 +3208,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 324
+   "more": 334
   },
   {
    "d": "2026-12-22 16:06",
@@ -3548,6 +3492,20 @@
    "big": false
   },
   {
+   "d": "2026-12-23 01:52",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노베이션, SKIET 합병 승인…배터리 소재 사업 재편 본격화 - 글로벌이코노믹",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
+   "src": "글로벌이코노믹",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 02:45",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -3728,7 +3686,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 69
+   "more": 72
   },
   {
    "d": "2026-12-23 07:38",
@@ -3743,7 +3701,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-23 08:12",
@@ -3801,7 +3759,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-23 08:47",
@@ -3816,7 +3774,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-23 09:10",
@@ -3845,7 +3803,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 53
   },
   {
    "d": "2026-12-23 09:58",
@@ -4101,20 +4059,6 @@
    "big": true
   },
   {
-   "d": "2026-12-23 12:20",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노, SKIET 합병안 승인…주주 선택만 남았다 - 비즈워치",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wWU54X0FQVHBWcTVyazhHenVmTmxfaFZMRHk0cTZGVUItM2k5R1NzZDJuRGpHblNOVTJHMGFZRHl3TmZBX3RtWEIyWDVfTWFvRFdDLWJ0Y1NYcU83MThHaFpnLWVodjFuellkdA?oc=5",
-   "src": "비즈워치",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-23 12:24",
    "s": "005380.KS",
    "nm": "현대차",
@@ -4211,7 +4155,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 23
   },
   {
    "d": "2026-12-23 14:10",
@@ -4338,7 +4282,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-23 15:16",
@@ -4367,7 +4311,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 119
+   "more": 125
   },
   {
    "d": "2026-12-23 15:41",
@@ -4438,7 +4382,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 74
+   "more": 77
   },
   {
    "d": "2026-12-23 16:24",
@@ -4453,7 +4397,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 113
+   "more": 120
   },
   {
    "d": "2026-12-23 16:24",
@@ -4524,7 +4468,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-23 17:08",
@@ -4567,7 +4511,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-23 17:14",
@@ -4582,7 +4526,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-23 17:17",
@@ -4653,7 +4597,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-23 20:57",
@@ -4724,7 +4668,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 43
+   "more": 46
   },
   {
    "d": "2026-12-24 00:07",
@@ -4907,7 +4851,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-24 05:13",
@@ -5020,7 +4964,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-24 07:12",
@@ -5035,7 +4979,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-24 08:12",
@@ -5176,7 +5120,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-24 11:17",
@@ -5191,7 +5135,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 30
   },
   {
    "d": "2026-12-24 11:35",
@@ -5206,7 +5150,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 11:35",
@@ -5221,7 +5165,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 11:36",
@@ -5362,7 +5306,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 32
   },
   {
    "d": "2026-12-24 14:17",
@@ -5377,7 +5321,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 14:20",
@@ -5448,7 +5392,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 16:20",
@@ -5477,7 +5421,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 16:47",
@@ -5506,7 +5450,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 16:51",
@@ -5521,7 +5465,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 16:53",
@@ -5606,7 +5550,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-24 19:09",
@@ -5663,6 +5607,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-24 21:07",
+   "s": "222800.KQ",
+   "nm": "심텍",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "[더벨]태성, 심텍 소캠용 WET 장비 133억 추가 수주 - 머니투데이",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5NWllDakdGMjJ2TFRVak9zaDhmQWJBTXZ6YWdacXFyTFRBU1YyM1dQRXVWSnFUNUN5c1pxZGNLRzU0bkMxdk5uSUxudE9wR0Zjd2hRdFZJaGNWZGZ5X3owRnZsZUhsLVM00gFuQVVfeXFMTk5oVnhfalhqWjZMT1BxUklmM3NGZ2thM3pXd3VXZ0JtMHVia0ZYRzktU0NlSVBtMGtFaGFfR3ZSb2tucHRXeFRRN0g3eHV4dy1LY2Z0eUtIM0RYal9XYndOOXdJYm9MQUF5YW5sVHc?oc=5",
+   "src": "머니투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-24 21:27",
@@ -5803,6 +5761,48 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-25 06:00",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "'하늘길 독점' 대한항공, 아시아나 합병에 4.5만원까지?[종목e슈] - 이데일리",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPRjVaY1FOdTlKMkxPYWF4RjR3aVI0ZnlSMW82ZU5oUk9kQW1iMVdYNi1NeU5saWVHUG50N1RoS0dSS1hYUmo5akM0ZHNJQTNBVlE2Vk9lcXloVXdGM2ZRZzloV0FrNjgzcFprTFVpQXRqUTNKeHBiOVFKbk9nZzlZdQ?oc=5",
+   "src": "이데일리",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-25 07:17",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Jim Cramer splits Nvidia and AMD stocks with blunt CEO warning",
+   "u": "https://www.thestreet.com/investing/stocks/jim-cramer-splits-nvidia-amd-stocks-ceo-warning?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-25 07:59",
+   "s": "207940.KS",
+   "nm": "삼성바이오로직스",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "[초점] 삼성바이오로직스, CDMO 특별법 앞두고 수주·M&A 동시 진행 - 뉴스워치",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9iM2l3c3pzMm5xV0d5SWdPY1VMZGpxOER4LUVJczY3WDgySURUbE0zTF9qMDV3VnotM2E5N2QtVTZtaDdHT2JOUmNqdXpzYmdIR1pLRWZ1QjZXTmhQREFYYUZpckc0UFRp?oc=5",
+   "src": "뉴스워치",
+   "ma": true,
+   "warn": false,
+   "big": false
   }
  ]
 }
