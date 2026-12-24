@@ -1,7 +1,7 @@
 {
- "t": "2026-12-24T18:27:29+09:00",
+ "t": "2026-12-24T19:47:34+09:00",
  "n": 400,
- "new": 14,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,49 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-18 15:52",
-   "s": "278470.KS",
-   "nm": "에이피알",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "에이피알 첫 인수에 1500억 대출…김병훈 대표 보증 - 스페셜경제",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zNjh6b2pjRTFIVWJPSXByRGhOS3pUZXJrQmNpMS04OXNRSnJ3cDJvelBTZXlvcGpxY3dRY19XRzdmVFg5T2tVWTAwa2xCZ0tKRnNPbEZPV2dYT1dzNEJadEFtMGVIZnYwY0I4UA?oc=5",
-   "src": "스페셜경제",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-18 16:12",
-   "s": "PLTR",
-   "nm": "팔란티어 PLTR",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "에이전트 일터",
-   "t": "Should You Sell Palantir Stock After Michael Burry's Latest Bubble Warning?",
-   "u": "https://www.fool.com/investing/2026/12/18/should-you-sell-palantir-stock-after-michael-burry-s-latest-bubble-warning/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-18 16:49",
-   "s": "298040.KS",
-   "nm": "효성중공업",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "효성중공업, 청담동 오피스 신축공사 2,553억 원 수주…계열사와 계약 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5iVC0tdWZkUjVJSHo1MnMyci1rclAyQzJwTVZyUWpTSWQxYmVJMFBjRHZ6cHhqVVMxUEN4Z1RLRlNpT2l6U2pZSFNVVzE0QXpsZEdHcVJNNzNoTm1iUDczemNXM1BkM2U0dnFUUA?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 174
-  },
   {
    "d": "2026-12-18 17:03",
    "s": "000500.KS",
@@ -1429,7 +1386,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 395
+   "more": 397
   },
   {
    "d": "2026-12-20 19:25",
@@ -1741,7 +1698,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-21 06:35",
@@ -1784,7 +1741,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 95
+   "more": 96
   },
   {
    "d": "2026-12-21 07:20",
@@ -2069,7 +2026,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 195
+   "more": 196
   },
   {
    "d": "2026-12-21 08:53",
@@ -2508,7 +2465,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 125
+   "more": 131
   },
   {
    "d": "2026-12-21 18:53",
@@ -2678,7 +2635,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 116
+   "more": 118
   },
   {
    "d": "2026-12-22 00:33",
@@ -2693,7 +2650,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 75
+   "more": 79
   },
   {
    "d": "2026-12-22 01:07",
@@ -2947,7 +2904,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1623
+   "more": 1674
   },
   {
    "d": "2026-12-22 09:00",
@@ -3005,7 +2962,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-22 09:18",
@@ -3034,7 +2991,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-22 09:55",
@@ -3119,7 +3076,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 239
+   "more": 248
   },
   {
    "d": "2026-12-22 10:45",
@@ -3162,7 +3119,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-22 10:50",
@@ -3205,7 +3162,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-22 11:06",
@@ -3262,7 +3219,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 58
+   "more": 61
   },
   {
    "d": "2026-12-22 11:14",
@@ -3277,7 +3234,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-22 11:19",
@@ -3292,7 +3249,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 275
+   "more": 287
   },
   {
    "d": "2026-12-22 11:30",
@@ -3349,7 +3306,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 70
+   "more": 73
   },
   {
    "d": "2026-12-22 13:57",
@@ -3378,7 +3335,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 35
   },
   {
    "d": "2026-12-22 14:39",
@@ -3463,7 +3420,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 76
+   "more": 80
   },
   {
    "d": "2026-12-22 15:38",
@@ -3506,7 +3463,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 253
+   "more": 263
   },
   {
    "d": "2026-12-22 16:06",
@@ -3675,7 +3632,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-22 22:59",
@@ -3970,7 +3927,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 48
+   "more": 51
   },
   {
    "d": "2026-12-23 07:38",
@@ -3985,7 +3942,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-23 08:12",
@@ -4043,7 +4000,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-23 08:47",
@@ -4058,7 +4015,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-23 09:10",
@@ -4087,7 +4044,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 32
   },
   {
    "d": "2026-12-23 09:58",
@@ -4158,7 +4115,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-23 10:51",
@@ -4439,7 +4396,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-23 14:10",
@@ -4566,7 +4523,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-23 15:16",
@@ -4595,7 +4552,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 77
+   "more": 83
   },
   {
    "d": "2026-12-23 15:41",
@@ -4666,7 +4623,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 56
   },
   {
    "d": "2026-12-23 16:24",
@@ -4681,7 +4638,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 71
   },
   {
    "d": "2026-12-23 16:24",
@@ -4752,7 +4709,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-23 17:08",
@@ -4795,7 +4752,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-23 17:14",
@@ -4810,7 +4767,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-23 17:17",
@@ -4881,7 +4838,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-23 20:57",
@@ -4952,7 +4909,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 25
   },
   {
    "d": "2026-12-24 00:07",
@@ -5247,7 +5204,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-24 07:12",
@@ -5262,7 +5219,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-24 08:12",
@@ -5403,7 +5360,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 9
   },
   {
    "d": "2026-12-24 11:35",
@@ -5418,7 +5375,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-24 11:35",
@@ -5433,7 +5390,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-24 11:36",
@@ -5588,7 +5545,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 6
   },
   {
    "d": "2026-12-24 14:17",
@@ -5603,7 +5560,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-24 14:20",
@@ -5674,7 +5631,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-24 16:20",
@@ -5703,7 +5660,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-24 16:47",
@@ -5732,7 +5689,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-24 16:51",
@@ -5802,6 +5759,48 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 18:30",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ-다우, 중앙일보 인수 마무리…새 대표이사에 이석준·허흥범 - 머니투데이",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5TQ285Y1RYM2YycjZqZ0ZzcmJwTk5aeE1FN0k4NDhBY0N5UWtHZHE1UDQ0NkxlNUFDTVpSNVdBdUxmb04xYXJacS0zTE5EWXV0R1NtN1RHaGhTMVZ1emJycDY1X2hNQUnSAWxBVV95cUxOemJfMTdQYVd0a3ctVnBEa3ZFcXZiVEJrbkhEUFVTQUhHel9kcEt3eHhvQ1Rza19lTkozaTg0RE9BZzdOcnBKSXhkWjhhajRwaUpEV0pDYlVfVFJkZnBXMWp3UU0zR0NVbnREbWM?oc=5",
+   "src": "머니투데이",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 19:09",
+   "s": "JBL",
+   "nm": "자빌",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "Jabil (JBL) Lifts Outlook After Q1 Beat But Does The Valuation Still Look Cheap",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/jabil-jbl-lifts-outlook-q1-100900019.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 19:10",
+   "s": "UBER",
+   "nm": "우버 UBER",
+   "f": "robotaxi",
+   "fk": "자율주행",
+   "b": "",
+   "t": "Cybercabs Are “Quickly Becoming My Daily Driver,” Says Uber Co-Founder Travis Kalanick. That’s a Warning for Uber",
+   "u": "https://www.tikr.com/blog/cybercabs-are-quickly-becoming-my-daily-driver-says-uber-co-founder-travis-kalanick-thats-a-warning-for-uber?ref=yahoofinance&tlnk=yf-261224-2vxw6v69&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
