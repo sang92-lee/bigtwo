@@ -620,7 +620,11 @@ try:
         print('단계: 회사 A·B', len(rows), '중 1단계에서 올라오는 종목', sum(1 for x in up1 if x['cg'] in 'AB'), '개 가운데', [(x['s'], x['cg'], x.get('nl', 0), x['sg'][1], x['tp']) for x in st1_], '· 추천 줄 단계', {q: sum(1 for x in focus_ if (x.get('sg') or [0])[0] == q) for q in (1, 2, 3, 4)})
     except Exception as e:
         import traceback; traceback.print_exc(); print('stage failed:', e)
-    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since')), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, brk3=brk3_, buy4=buy4_, near=near_[:60], focus=focus_, st1=st1_, ppb=[], ppn=[],
+    # bf: 이번 조정장에 들어선 날. 앞선 결과가 조정장이 아니었으면 오늘, 조정장이었으면 그때 적은 날을 이어 씀 (앱 '내 주식'이 손절선을 그날 한 번만 올리는 데 씀)
+    try: _pm = json.loads(_AGP).get('mk') or {}
+    except Exception: _pm = {}
+    _bf = None if not MO['bad'] else _pm.get('bf') if _pm.get('bad') else MO['asof']
+    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since'), bf=_bf), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, brk3=brk3_, buy4=buy4_, near=near_[:60], focus=focus_, st1=st1_, ppb=[], ppn=[],
                    watch=sorted(cols_[j] for j in np.where(setup_)[0]), brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('model', MO['asof'], 'ok', MO['ok'], 'bad', MO['bad'], 'picks', len(brk_), 'near', len(near_), 'watch', int(setup_.sum()))
 except Exception as e:
