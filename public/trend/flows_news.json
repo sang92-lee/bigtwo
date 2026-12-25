@@ -1,8 +1,8 @@
 {
- "t": "2026-12-26T04:27:28+09:00",
+ "t": "2026-12-26T08:30:05+09:00",
  "n": 400,
- "new": 0,
- "fails": 0,
+ "new": 3,
+ "fails": 3,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -129,51 +129,10 @@
   "TLN": "Talen",
   "XE": "X-Energy",
   "MP": "MP Materials",
-  "GRAL": "GRAIL"
+  "GRAL": "GRAIL",
+  "SEI": "Solaris"
  },
  "items": [
-  {
-   "d": "2026-12-19 08:15",
-   "s": "CSCO",
-   "nm": "시스코",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "Cisco Systems (CSCO) Warns Of Active Exploitation Of A CVSS 10 Firewall Flaw",
-   "u": "https://finance.yahoo.com/technology/articles/cisco-systems-csco-warns-active-231530692.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 09:07",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노, ‘원유 큰손’ 비톨에 인천석화 지분 절반 매각…재무 개선·정유사업 재편 속도 - 더퍼블릭",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5fNmRhd2ZKOWdSYTFCVi1ya21uMzJoVk4tNWFiNzVtSl9tbGFBZ2tYTWRpZWdOeWxuZ084RWVTc0RuYzMzeTIyRkh2ZzJYOVBhdklNQmVoRWlnOWNRNU1waXJja01kejNEZHpv0gFvQVVfeXFMTmN0SzBjSjFQWjBlR2FRcXZJdTlXMWY2UXo3R09IeTJWcHo1Qjh3eVUtU0lZd3lTUWFFTVlxbEg4NU9DOHBBT2kyckh0NTlZZWdGZzFreUNNdTA2ZkZkclpzLTZKUzR3Q0RlY1F2bnN3?oc=5",
-   "src": "더퍼블릭",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 10:40",
-   "s": "240810.KQ",
-   "nm": "원익IPS",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "원익IPS, 내년도 장비 공급 계약 마무리 수순…호실적 기대 - 전자신문",
-   "u": "https://news.google.com/rss/articles/CBMihwZBVV95cUxPYlhHcGV6VUpJMlptTkd6cllpTWxTalFUQk5rdXl3NGZVR3FiV2QtT3F2Z3p0TlphdEM2OHViRlE0N0Z2VXloZjNDX050b2dxanY2RlNJaUhxSjV3S2xDeFIzcGVlenA4Y0d5TWM0UmJHM01RMmgzbS1VcjdQVlBDWDZBeGhpZTM2aXY2c2xucmFIRXBQT0FJbmRZNUZwamg0aHFWQXhuWTJKSU5lZDVSbC1BNXE2c3EyWlBqcGZuTkZpNmV6NUJFUkwxU1BPaWppQVdFTHhDeTdIX3hnTU5PT0RXc1JaUVlIemtnRHM1U1pHZDZyaWJjWkVVdEtJd1ZqZk9zVnVmZ2FoX0hpcWRJSVZfQ3hXLVc0dTdfdl8yVEFWMUtXZnNha1FkckZHcTRPcFVsUXc0S3h1aVZZNkZDRW5MTm0yRjdaNFZGaTJlNVpBRlE4bDBaeWhYckhsT3JEOFFlU3daWjhISGdwUy1mRFBaNTJzWVFpNU11bHlZQWxwVmhqaC1aMXZwZHgxVjZrSENLOFBrRElIaUNwM1ZTUTQ3bVhRN1BKaUJjMmgyMmh5dW1SamVadnVfZzFQbXhUWFBfYUFPaVk5Qk9fMkxZS09FcklBOGtTajFzRW9OTTBQd2pQalRpYUloX0FrYjZIbGVFbVY2bHFvVW5MdHRTN3hhMEtDZHNDaWt4VFlqQ1lBMjJKWVQ0d1hYMlJIWHZTaklOQjZ4RDNmNHI5ZlItU19iMnZaS2VyeGVyMjFfNVluYnBTbUx4RjNEWE1fLXYxby1ZaHZmaXhZWnRzUERTN3NRTGtfekpLZEFHZm53TnpzMEplaWM0dEpmMi0yc3dHd3FfVWVjQ1JqbXBqeEc4Ukp0VFRKN3JWSGxjYndnV1RoQ2d6aDVCU01vSk5oYUNpWkdoX0pNbTRVd2JNWDlaeTVIR2hFZUFnLXEzalJBeHo5bnpyLS1ER1hXcmRrb0RXOUFtODdXbmJaaEQ0akF3ZWZOOWtHZGtpQTZodDhCT0lvcU12aXJj?oc=5",
-   "src": "전자신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-19 12:00",
    "s": "034730.KS",
@@ -1844,7 +1803,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 218
+   "more": 220
   },
   {
    "d": "2026-12-21 18:53",
@@ -2029,7 +1988,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 125
+   "more": 126
   },
   {
    "d": "2026-12-22 01:07",
@@ -2297,7 +2256,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2140
+   "more": 2141
   },
   {
    "d": "2026-12-22 09:00",
@@ -2541,7 +2500,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-22 11:06",
@@ -2628,7 +2587,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 439
+   "more": 441
   },
   {
    "d": "2026-12-22 11:30",
@@ -2714,7 +2673,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 71
+   "more": 72
   },
   {
    "d": "2026-12-22 14:39",
@@ -2799,7 +2758,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 139
+   "more": 142
   },
   {
    "d": "2026-12-22 15:38",
@@ -2842,7 +2801,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 386
+   "more": 389
   },
   {
    "d": "2026-12-22 16:06",
@@ -3152,7 +3111,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-23 01:52",
@@ -3167,7 +3126,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-23 01:52",
@@ -3364,7 +3323,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 105
+   "more": 106
   },
   {
    "d": "2026-12-23 07:38",
@@ -3379,7 +3338,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-23 07:40",
@@ -3394,7 +3353,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-23 07:40",
@@ -3409,7 +3368,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-23 07:48",
@@ -3424,7 +3383,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 13
   },
   {
    "d": "2026-12-23 08:12",
@@ -3481,7 +3440,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-23 08:47",
@@ -3496,7 +3455,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-23 09:10",
@@ -3625,7 +3584,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-23 10:49",
@@ -3640,7 +3599,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-23 10:51",
@@ -3893,7 +3852,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 45
+   "more": 47
   },
   {
    "d": "2026-12-23 14:10",
@@ -4120,7 +4079,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 107
+   "more": 111
   },
   {
    "d": "2026-12-23 16:24",
@@ -4135,7 +4094,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 194
+   "more": 200
   },
   {
    "d": "2026-12-23 16:24",
@@ -4220,7 +4179,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-23 17:14",
@@ -4659,7 +4618,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-24 07:12",
@@ -4674,7 +4633,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-24 08:12",
@@ -4829,7 +4788,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-24 11:17",
@@ -4874,7 +4833,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-24 11:36",
@@ -5001,7 +4960,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-24 13:40",
@@ -5058,7 +5017,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 84
+   "more": 88
   },
   {
    "d": "2026-12-24 14:17",
@@ -5158,7 +5117,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 50
+   "more": 54
   },
   {
    "d": "2026-12-24 16:09",
@@ -5173,7 +5132,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 32
   },
   {
    "d": "2026-12-24 16:20",
@@ -5202,7 +5161,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-24 16:47",
@@ -5231,7 +5190,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-24 16:51",
@@ -5246,7 +5205,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-24 17:10",
@@ -5331,7 +5290,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-24 18:59",
@@ -5808,6 +5767,48 @@
    "ma": false,
    "warn": true,
    "big": false
+  },
+  {
+   "d": "2026-12-26 04:26",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed?",
+   "u": "https://www.fool.com/investing/2026/12/25/micron-is-up-225-in-the-past-year-has-the-window-to-buy-the-stock-closed/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-26 07:00",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대重, 크로아티아 '이스크라'와 회동…2.4조 초계함 수주 공략 - 더구루",
+   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1RaXhvbURrLVhOMWpBSDREb3J0OTZTcGMxOXBEZDV6VFotMzc0bENYeHp1ay1ZMk9DT3FVX2dhbDFCUWgxcGd3YUtjX1NhZGxseTV5amE0c2VPYnQ2c1JtTVJwSQ?oc=5",
+   "src": "더구루",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-26 07:52",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "고점 대비 60% 급락한 LG전자, 냉각 수주 3조와 이족보행 '클로이드'로 반격 시작될까? - 네이버 프리미엄콘텐츠",
+   "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNekkxeUttQk95b0pUTTVRZnJVU1ZXRU1VWWdCSFlmSkVUOTNuNXBFanIzbWRFbmRPR0dPQXFleUVld09PNEM0b0paaE5UbkFQYzlCeG9lZGlPd0dNQ2pYYzJuQlBHZWQyRURaNXpTeDZwRl92cExTQjlCX05FMU5memJuM003QQ?oc=5",
+   "src": "네이버 프리미엄콘텐츠",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }
