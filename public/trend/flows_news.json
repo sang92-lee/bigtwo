@@ -1,7 +1,7 @@
 {
- "t": "2026-12-25T19:56:04+09:00",
+ "t": "2026-12-25T20:27:33+09:00",
  "n": 400,
- "new": 8,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -1288,7 +1288,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-21 06:35",
@@ -2055,7 +2055,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 200
+   "more": 203
   },
   {
    "d": "2026-12-21 18:53",
@@ -2225,7 +2225,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 143
+   "more": 144
   },
   {
    "d": "2026-12-22 00:33",
@@ -2240,7 +2240,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 119
+   "more": 120
   },
   {
    "d": "2026-12-22 01:07",
@@ -2508,7 +2508,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2129
+   "more": 2132
   },
   {
    "d": "2026-12-22 09:00",
@@ -2752,7 +2752,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-22 11:06",
@@ -2839,7 +2839,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 422
+   "more": 428
   },
   {
    "d": "2026-12-22 11:30",
@@ -2925,7 +2925,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 59
+   "more": 61
   },
   {
    "d": "2026-12-22 14:39",
@@ -3010,7 +3010,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 126
+   "more": 128
   },
   {
    "d": "2026-12-22 15:38",
@@ -3053,7 +3053,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 368
+   "more": 371
   },
   {
    "d": "2026-12-22 16:06",
@@ -3365,20 +3365,6 @@
    "big": false
   },
   {
-   "d": "2026-12-23 01:52",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노베이션, SKIET 합병 승인…배터리 소재 사업 재편 본격화 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-23 02:45",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -3559,7 +3545,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 87
+   "more": 90
   },
   {
    "d": "2026-12-23 07:38",
@@ -3574,7 +3560,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-23 07:40",
@@ -3589,7 +3575,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 07:40",
@@ -3604,7 +3590,21 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
+  },
+  {
+   "d": "2026-12-23 08:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노, SKIET 흡수합병 확정…내년 2월 단일 법인 출범 - 뉴스로드",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9pQWtzWjY0enJuMHkwWkZfMjdzaDBNRHBtdTVCc2ZRNENTYjYydnB2LXp4YzV2Q3ZsUElRSi1Manc3RnJkdlZGRW1WbE5qUU5XN2hLWTB3S2RlUmpsMUZ4ZFZQNWZ0RGlCMjR30gFvQVVfeXFMT0xaVnNyWTFrVi1TaGpqbzNFRWh1M1N1MkJHSE1VMnZIdEY0WTg3WTdwa2VYOTIxR0lobzc3d0pOYW9VNUxsSHBPQ2xLQ0tPX2ZhUkYtUTZ6VXljdzZrMnZ0M25iSURESDNHYlNIczBR?oc=5",
+   "src": "뉴스로드",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-23 08:12",
@@ -3662,7 +3662,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-23 08:47",
@@ -3677,7 +3677,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-23 09:10",
@@ -3706,7 +3706,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 65
   },
   {
    "d": "2026-12-23 09:58",
@@ -3806,7 +3806,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-23 10:49",
@@ -3821,7 +3821,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 10:51",
@@ -4074,7 +4074,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 35
   },
   {
    "d": "2026-12-23 14:10",
@@ -4201,7 +4201,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-23 15:16",
@@ -4230,7 +4230,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 150
+   "more": 155
   },
   {
    "d": "2026-12-23 15:41",
@@ -4301,7 +4301,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 89
+   "more": 92
   },
   {
    "d": "2026-12-23 16:24",
@@ -4316,7 +4316,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 155
+   "more": 162
   },
   {
    "d": "2026-12-23 16:24",
@@ -4401,7 +4401,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-23 17:14",
@@ -4416,7 +4416,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-23 17:17",
@@ -4487,7 +4487,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-23 20:57",
@@ -4572,7 +4572,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 60
+   "more": 62
   },
   {
    "d": "2026-12-24 00:07",
@@ -4727,7 +4727,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 05:13",
@@ -4840,7 +4840,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-24 07:12",
@@ -4855,7 +4855,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-24 08:12",
@@ -5010,7 +5010,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 11:17",
@@ -5025,7 +5025,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 45
+   "more": 48
   },
   {
    "d": "2026-12-24 11:35",
@@ -5040,7 +5040,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-24 11:35",
@@ -5055,7 +5055,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-24 11:36",
@@ -5168,7 +5168,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 13:40",
@@ -5225,7 +5225,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 54
+   "more": 59
   },
   {
    "d": "2026-12-24 14:17",
@@ -5240,7 +5240,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-24 14:20",
@@ -5325,7 +5325,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 30
   },
   {
    "d": "2026-12-24 16:20",
@@ -5354,7 +5354,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-24 16:47",
@@ -5383,7 +5383,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-24 16:51",
@@ -5398,7 +5398,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-24 16:53",
@@ -5483,7 +5483,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-24 19:09",
