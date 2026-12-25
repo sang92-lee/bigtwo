@@ -1835,7 +1835,12 @@ function closedSection(){const C=loadClosed();if(!C.length)return null;
   return grp('지난 매매',C.length,null,[el('div',{class:'card',cx:'st12'},[sum,...rows])])}
 
 // 그 종목 시장의 정규장이 지금 열려 있나 (한국 9:00~15:30, 미국 뉴욕 9:30~16:00, 평일)
-const sesOpen=s=>{const kr=isKR(s),d=new Date(new Date().toLocaleString('en-US',{timeZone:kr?'Asia/Seoul':'America/New_York'})),w=d.getDay(),m=d.getHours()*60+d.getMinutes();return w>=1&&w<=5&&(kr?m>=540&&m<930:m>=570&&m<960)};
+// 휴장일 (2026-12-25): 목록의 원본은 holidays.json, 서버(worker.js)와 셋이 같아야 올라감(scan/closed_day.py same). shut = 그 시장이 그날 쉬나, mktMin = 장이 열리는 날의 거래소 시각(분), 쉬는 날은 -1
+const HOLD={"us":["2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-03-26","2027-05-31","2027-06-18","2027-07-05","2027-09-06","2027-11-25","2027-12-24"],"kr":["2026-12-25","2026-12-31","2027-01-01","2027-02-08","2027-02-09","2027-03-01","2027-05-03","2027-05-05","2027-05-13","2027-07-19","2027-08-16","2027-09-14","2027-09-15","2027-09-16","2027-10-04","2027-10-11","2027-12-27","2027-12-31"],"early":["2027-11-26"]};
+const shut=(kr,d)=>[0,6].includes(new Date(d+'T00:00').getDay())||HOLD[kr?'kr':'us'].includes(d);
+const mktMin=(kr,t)=>{const d=new Date(new Date(t||Date.now()).toLocaleString('en-US',{timeZone:kr?'Asia/Seoul':'America/New_York'}));return shut(kr,ymd(d))?-1:d.getHours()*60+d.getMinutes()};
+const usEnd=t=>HOLD.early.includes(ymd(new Date(new Date(t||Date.now()).toLocaleString('en-US',{timeZone:'America/New_York'}))))?780:960;
+const sesOpen=(s,t)=>{const kr=isKR(s),m=mktMin(kr,t);return kr?m>=540&&m<930:m>=570&&m<usEnd(t)};
 // 내 주식의 조정장 손절선 (12/25 고침): 시험한 규칙(model_bt X_DEF=1) 그대로 — 조정장에 들어선 날(mk.bf)보다 먼저 산 종목만, 그날 종가의 -5%로 한 번만.
 // 전에는 조정장 내내 장중 값의 -5%로 계속 올렸는데, 시험한 적 없는 방식이었음. 겨루기 계좌는 쌓인 기록이 섞이지 않게 옛 방식 그대로(my 없이 부름)
 const defOnce=(h,q)=>{const d=MKV0&&MKV0.bf,L=h.log||[];if(!d||L.some(x=>x[0]>=d&&/조정장에 들어/.test(x[3]||'')))return null;
@@ -2066,7 +2071,7 @@ async function acctDay(A,D,who,fx,L){if(!D||!MKV0||(A.asof||'')>=D.asof)return f
   A.pend=keep;const val=A.cash+A.pos.reduce((x,p)=>x+p.qty*(p.last||p.cost)*k(p.s),0);
   A.tl.push([d,did.length?did:['할 일 없음 · 들고 가요'],today()]);A.tl=A.tl.slice(-120);
   if(A.hist.length&&A.hist.at(-1)[0]===d)A.hist[A.hist.length-1]=[d,Math.round(val),today()];else A.hist.push([d,Math.round(val),today()]);A.asof=d;return true}
-// 주문 체결: 낸 날(o.d) 다음 장의 시작가로. upto까지의 막대만 봄(아침 운용은 그날 종가까지, 장 시작 뒤 작업은 오늘 막대의 시작가까지). 아직 그 장이 안 열렸으면 남겨 둠
+// 주문 체결: 낸 날(o.d) 다음 장의 시작가로. upto까지의 막대만 봄(아침 운용은 그날 종가까지, 장 시작 뒤 작업은 오늘 막대의 시작가까지). 아직 그 장이 안 열렸으면 남겨 둠. 휴장일에 거래량 없이 온 막대(야후가 가끔 앞날 값을 복사해 줌)로는 체결 안 함
 // 계좌의 사고판 기록 전부 [날짜,종목,매수|매도,수량,값] (12/05 해기 "거래 수·수수료도 각자 알 수 있게"): 다 판 종목은 pos에서 빠져 거래가 사라졌음. 처음엔 지금 들고 있는 것의 거래로 채움
 const acTr=A=>A.tr||(A.tr=(A.pos||[]).flatMap(p=>(p.trades||[]).map(t=>[t[0],p.s,t[1],t[2],t[3]])));
 // 장 시작 30분 뒤 값 (12/05 해기 "시작 30분 뒤 살 수도 있고"): 그 장(dd, 거래소 날짜)의 첫 30분 봉 종가. 봉이 아직 안 끝났으면 null → 주문을 남겨 두고 다음 작업에서 채움
@@ -2077,7 +2082,7 @@ const P30={};async function px30(s,dd){const D=await(P30[s]||(P30[s]=fetch('/api
 async function acctFills(A,did,k,q,upto){const cu=s=>({s,cur:isKR(s)?'KRW':'USD'}),keep=[];
   const sell=(p,n,px,dd,why)=>{n=Math.min(p.qty,Math.max(1,Math.round(n)));p.qty-=n;A.cash+=n*px*k(p.s);p.trades.push([dd,'매도',n,+px.toFixed(2),why]);acTr(A).push([dd,p.s,'매도',n,+px.toFixed(2)]);did.push(`${acNm(p)} ${n}주 팔았어요 · ${why} · ${mnyOf({s:p.s},+px.toFixed(2))}`)};
   for(const o of A.pend||[]){let qq;try{qq=await q(o.s)}catch(e){keep.push(o);continue}
-    const i=qq.T.findIndex((t,j)=>bD(qq,j)>o.d&&!(o.side==='buy'&&o.when==='wait'&&o.pd&&bD(qq,j)<=o.pd));if(i<0){if((+new Date(upto)-new Date(o.d))/864e5<=7)keep.push(o);else did.push(`${o.nm||nmBig(o.s)} 주문을 지웠어요 · 일주일 넘게 체결이 안 됐어요`);continue}
+    const i=qq.T.findIndex((t,j)=>bD(qq,j)>o.d&&!(shut(isKR(o.s),bD(qq,j))&&!(qq.bars[j][4]>0))&&!(o.side==='buy'&&o.when==='wait'&&o.pd&&bD(qq,j)<=o.pd));if(i<0){if((+new Date(upto)-new Date(o.d))/864e5<=7)keep.push(o);else did.push(`${o.nm||nmBig(o.s)} 주문을 지웠어요 · 일주일 넘게 체결이 안 됐어요`);continue}
     let op=qq.bars[i][0],how='시작가';const dd=bD(qq,i);
     if(o.side==='buy'&&o.when==='m30'&&o.pd===dd){const p=await px30(o.s,dd);if(p==null){keep.push(o);continue}op=p;how='시작 30분 뒤 값'}
     if(o.side==='sell'){const p=A.pos.find(x=>x.s===o.s);if(p&&p.qty>0)sell(p,o.n,op,dd,o.why+' · 장 시작가');continue}
@@ -2434,7 +2439,7 @@ function claudeNow(S){const row=el('div',{class:'ar'}),hm=d=>`${String(d.getHour
       return put('살 예정','new',`${w} · 다음 장 시작에`,pd.length?`장 전 판단: ${pd.join(', ')}`:'장 직전에 장 전 가격을 보고 언제 살지 한 번 더 골라요')}
     // 예약 (한국 시각): 공부 0·2·4·12·14·16·18·20·22시 27분(맥이 깨움) · 물길 만들기 7:17 · 아침 판단 화~토 6:37
     const ev=[];for(let i=0;i<2;i++){const d0=new Date(now);d0.setDate(d0.getDate()+i);const at=(h,m)=>{const x=new Date(d0);x.setHours(h,m,0,0);return x};
-      [0,2,4,12,14,16,18,20,22].forEach(h=>ev.push([at(h,27),'공부']));ev.push([at(7,17),'물길 만들기']);if(d0.getDay()>=2&&d0.getDay()<=6)ev.push([at(6,37),'판단'])}
+      [0,2,4,12,14,16,18,20,22].forEach(h=>ev.push([at(h,27),'공부']));ev.push([at(7,17),'물길 만들기']);const y0=addDays(ymd(d0),-1);if(!shut(false,y0)||!shut(true,y0))ev.push([at(6,37),'판단'])}
     const nx=ev.filter(e=>e[0]>now).sort((a,b)=>a[0]-b[0])[0],gap=(nx[0]-now)/36e5,lbl=`${nx[0].getDate()!==now.getDate()?'내일 ':''}${hm(nx[0])} ${nx[1]}`;
     if(st&&/사용량 아껴 쉼/.test(st.msg||'')&&now-new Date(st.t)<3*36e5)return put('쉬는 중','',`사용량을 아끼는 중이에요`,`${String(st.msg).replace(/^사용량 아껴 쉼:\s*/,'')} · 다음 ${lbl}`);
     if(gap>2.5)return put('쉬는 중','',`다음은 ${lbl}`,st&&st.t?`지난 공부 ${hm(new Date(st.t))} · ${String(st.msg||'').split(':')[0]}`:null);
@@ -2466,7 +2471,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   let SQ=null,LV=null;try{SQ=await quote('SPY')}catch(e){}
   {const a=SQ?bD(SQ,SQ.T.length-1):'';if(a>(S.mm.asof||'')){try{const fx=fxNow(),[e,c,z,y]=await Promise.all([S.mm,S.cl,S.cz,S.cz2].map(A=>A?acctLive(A,a,fx):null));LV={a,d:addDays(a,1),E:e,C:c,Z:z,Y:y}}catch(e){}}
    // 새 장이 열리기 전(장전·주간거래)에도 넷을 같은 때의 값으로: 다음 장 날짜로 '지금 값' 점을 하나 둠
-   else if(S.mm.asof&&S.mm.hist.length&&((SQ&&SQ.ext)||R.some(x=>x.q&&x.q.ext))){try{let n=addDays(S.mm.asof,1);while([0,6].includes(new Date(n+'T00:00').getDay()))n=addDays(n,1);const fx=fxNow(),[e,c,z,y]=await Promise.all([S.mm,S.cl,S.cz,S.cz2].map(A=>A&&A.hist.length?acctExt(A,fx):null));LV={a:n,d:addDays(n,1),E:e,C:c,Z:z,Y:y}}catch(e){}}}
+   else if(S.mm.asof&&S.mm.hist.length&&((SQ&&SQ.ext)||R.some(x=>x.q&&x.q.ext))){try{let n=addDays(S.mm.asof,1);while(shut(false,n))n=addDays(n,1);const fx=fxNow(),[e,c,z,y]=await Promise.all([S.mm,S.cl,S.cz,S.cz2].map(A=>A&&A.hist.length?acctExt(A,fx):null));LV={a:n,d:addDays(n,1),E:e,C:c,Z:z,Y:y}}catch(e){}}}
   E=mirE(E,S,mv,LV?{a:LV.a,d:LV.d,e:LV.E.v,c:LV.C?LV.C.v:null,z:LV.Z?LV.Z.v:null,y:LV.Y?LV.Y.v:null}:null);
   if(mOk){const sig='v3|'+S.start.asof+'|'+JSON.stringify(R.map(x=>trades0(x.h)))+'|'+loadClosed().length+'|'+(loadBal().cash||0)+(LV?'|'+LV.a:'');if(E.start.mySig!==sig){try{
     // 출발 값과 지난 날의 '나' 점을 매매일지로 함께 다시 셈 (12/05 해기 "한번 입력 잘못돼서 그래프도 개판": 그날 적어 둔 값은 기록을 고쳐도 안 바뀌었음). 맨 끝 점은 지금 값
@@ -4018,8 +4023,8 @@ const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',warn:'돌파 �
 // 12/03 해기 "전체 화면이 깜빡하는데, 그대로 있으면서 정보만 자연스럽게 바뀌게": 전에는 화면을 비우고 처음부터 다시 그려서 비었다 차는 게 보였음.
 // → softRefresh: 지금 화면은 그대로 두고, 같은 자리·같은 너비의 안 보이는 상자에 새 화면을 다 그린 뒤(불러오는 중 표시가 없어질 때까지) 한 번에 바꿔 끼움.
 //   새 상자를 앞에 끼워 두면 $('view')가 새 상자를 집어서 탭 그리는 함수는 그대로 씀. 도중에 다른 탭을 누르면 바로 바꿔 끼움
-// 장중 실시간: 미국 장(뉴욕 평일 9:30~16:05)이나 한국 장(평일 9:00~15:35)이 열려 있고, 오늘 탭 첫 화면이 켜져 있을 때만 1분마다. 휴장일은 안 가림(값이 안 바뀔 뿐)
-const mktLive=()=>{const z=tz=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:tz})),w=d.getDay();return w>=1&&w<=5?d.getHours()*60+d.getMinutes():-1},n=z('America/New_York'),k=z('Asia/Seoul');return(n>=570&&n<=965)||(k>=540&&k<=935)};
+// 장중 실시간: 미국 장(뉴욕 평일 9:30~16:05)이나 한국 장(평일 9:00~15:35)이 열려 있고, 오늘 탭 첫 화면이 켜져 있을 때만 1분마다. 휴장일엔 쉼
+const mktLive=t=>{const n=mktMin(false,t),k=mktMin(true,t);return(n>=570&&n<=usEnd(t)+5)||(k>=540&&k<=935)};
 const liveTick=()=>{if(document.hidden||tab!=='today'||NAVD||!todayTab.live||!mktLive()||Date.now()-(liveTick.t||0)<55000)return;liveTick.t=Date.now();todayTab.live()};
 setInterval(liveTick,60000);addEventListener('visibilitychange',liveTick);
 const softRefresh=async()=>{const RUN={today:()=>todayTab(),watch:()=>watch($('view')),mine:()=>mine($('view')),mkt:()=>market($('view')),flow:()=>flowTab()},t0=tab,run=RUN[t0];if(!run)return;

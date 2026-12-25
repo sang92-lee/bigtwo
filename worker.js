@@ -211,7 +211,7 @@ async function stopsCheck(d, env, ctx, now = Date.now()) {
     st[k] = nf + '|' + ol;
     items.push({s: x.s, piv: x.piv, b: 1, px: q.px, day: q.day, lv: ol, pace: pace == null ? undefined : +pace.toFixed(2)});
   }));
-  // 다음 확인: 보는 종목의 장(마감 뒤 10분까지)이 열려 있으면 10분 뒤, 아니면 다음 장 시작 1분 뒤. 휴장일은 값이 안 바뀌어 저절로 조용함
+  // 다음 확인: 보는 종목의 장(마감 뒤 10분까지)이 열려 있으면 10분 뒤, 아니면 다음 장 시작 1분 뒤 (휴장일은 건너뜀)
   const ks = [...new Set([...list, ...buys].map(x => isKr(x.s)))];
   const next = !ks.length ? 0 : ks.some(kr => inSess(kr, now)) ? now + 600e3 : Math.min(...ks.map(kr => nextOpen(kr, now))) + 60e3;
   return {v: 1, at: now, next, notes, st, items};
@@ -237,12 +237,16 @@ let ETF = null;
 function etOff(ms) { try { ETF = ETF || new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', timeZoneName: 'shortOffset'}); const p = ETF.formatToParts(new Date(ms)).find(x => x.type === 'timeZoneName'), m = /GMT([+-]\d+)/.exec((p && p.value) || ''); return m ? +m[1] : -5; } catch (e) { return -5; } }
 function mkt(kr, ms) { const off = kr ? 9 : etOff(ms), t = new Date(ms + off * 3600e3); return {dow: t.getUTCDay(), min: t.getUTCHours() * 60 + t.getUTCMinutes(), date: t.toISOString().slice(0, 10)}; }
 // 정규장 + 마감 뒤 10분(마지막 값까지): 한국 09:00~15:40, 미국 09:30~16:10 (현지, 월~금)
-function inSess(kr, ms) { const m = mkt(kr, ms); return m.dow >= 1 && m.dow <= 5 && (kr ? m.min >= 540 && m.min < 940 : m.min >= 570 && m.min < 970); }
+// 휴장일: 목록의 원본은 public/trend/holidays.json, 앱(index.html)과 셋이 같아야 올라감(scan/closed_day.py same)
+const HOLD={"us":["2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-03-26","2027-05-31","2027-06-18","2027-07-05","2027-09-06","2027-11-25","2027-12-24"],"kr":["2026-12-25","2026-12-31","2027-01-01","2027-02-08","2027-02-09","2027-03-01","2027-05-03","2027-05-05","2027-05-13","2027-07-19","2027-08-16","2027-09-14","2027-09-15","2027-09-16","2027-10-04","2027-10-11","2027-12-27","2027-12-31"],"early":["2027-11-26"]};
+const shut = (kr, date) => { const w = new Date(date + 'T00:00:00Z').getUTCDay(); return w < 1 || w > 5 || HOLD[kr ? 'kr' : 'us'].includes(date); };
+const usEnd = date => HOLD.early.includes(date) ? 780 : 960;
+function inSess(kr, ms) { const m = mkt(kr, ms); return !shut(kr, m.date) && (kr ? m.min >= 540 && m.min < 940 : m.min >= 570 && m.min < usEnd(m.date) + 10); }
 // 손절선 알림을 보내는 때: 정규장 시작부터 마감 1시간 뒤까지 (한국 09:00~16:30, 미국 09:30~17:00 현지, 월~금). 마감 직후 확인이 한 번 빠져도 다시 물을 틈
-function talkNow(kr, ms) { const m = mkt(kr, ms); return m.dow >= 1 && m.dow <= 5 && (kr ? m.min >= 540 && m.min < 990 : m.min >= 570 && m.min < 1020); }
+function talkNow(kr, ms) { const m = mkt(kr, ms); return !shut(kr, m.date) && (kr ? m.min >= 540 && m.min < 990 : m.min >= 570 && m.min < usEnd(m.date) + 60); }
 function nextOpen(kr, ms) {
   const o = kr ? 540 : 570, d0 = Date.parse(mkt(kr, ms).date + 'T00:00:00Z');
-  for (let k = 0; k < 9; k++) { const day = d0 + k * 864e5, w = new Date(day).getUTCDay(); if (w < 1 || w > 5) continue;
+  for (let k = 0; k < 15; k++) { const day = d0 + k * 864e5; if (shut(kr, new Date(day).toISOString().slice(0, 10))) continue;
     const loc = day + o * 60e3, t = loc - (kr ? 9 : etOff(loc + 5 * 3600e3)) * 3600e3; if (t > ms) return t; }
   return ms + 864e5;
 }

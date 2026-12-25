@@ -8,9 +8,8 @@ import json, os, sys, datetime
 from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = os.path.join(HERE, '..', 'public', 'trend')
-# 뉴욕 증시 쉬는 날 (2026년 남은 날 ~ 2027년). 해가 바뀌면 덧붙인다. 빠지면 쉬는 날 다음 아침에 한 번 헛경고가 날 뿐
-HOL = {'2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05',
-       '2027-09-06', '2027-11-25', '2027-12-24'}
+# 뉴욕 증시 쉬는 날: 목록은 holidays.json 한 곳 (2026-12-25). 해가 바뀌기 전에 덧붙인다
+HOL = set(json.load(open(os.path.join(T, 'holidays.json'), encoding='utf-8'))['us'])
 
 def want(now=None):
     """지금 나와 있어야 할 종가 날짜: 뉴욕 시각으로 장이 끝나고 30분 지난 가장 최근 거래일"""

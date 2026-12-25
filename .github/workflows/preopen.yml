@@ -17,7 +17,24 @@ concurrency:
   group: acct
   cancel-in-progress: false
 jobs:
+  # 휴장일이면 쉼 (2026-12-25, scan/closed_day.py). 손으로 돌리면 늘 돎. 판단이 실패해도 평소대로 돎
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.day.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: day
+        run: python3 scan/closed_day.py preopen || echo "go=1" >> "$GITHUB_OUTPUT"
+      - name: 쉬는 날 깨우기 표 지우기
+        if: steps.day.outputs.go == '0' && github.event_name == 'push'
+        run: git push -q origin ":refs/tags/${{ github.ref_name }}" || true
   preopen:
+    needs: gate
+    if: ${{ !cancelled() && (needs.gate.outputs.go != '0' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
