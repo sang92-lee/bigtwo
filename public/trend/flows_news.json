@@ -1,7 +1,7 @@
 {
- "t": "2026-12-25T08:40:15+09:00",
+ "t": "2026-12-25T12:27:33+09:00",
  "n": 400,
- "new": 5,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,34 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-19 00:20",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "TSMC’s November Revenue Surged Once Again. Is This a Signal to Buy Nvidia Stock?",
-   "u": "https://www.fool.com/investing/2026/12/18/tsmc-s-november-revenue-surged-once-again-is-this-a-signal-to-buy-nvidia-stock/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 01:52",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "삼성전자, 데이터센터 냉각업체 모덱서스 19조원 인수…\"성장 위해 필요\" - JTBC",
-   "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMnJxSU1uYTNPQmNqZVdqODNLVHQzX2VmbUEycF94M3E4WjRtdEVMR1czTVNsc1l6ZFJ2VUhkbEZPd1E3ZXpOejU5c0FJeVV4ekxUVGw0Qll0X1c5NUo1VEpvZE5DOG4xX0lZVVdyVVRtSEItenY5Szg3T1pockNYSnFEbmJ2RXc?oc=5",
-   "src": "JTBC",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-19 01:58",
    "s": "MU",
@@ -1443,7 +1415,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-21 06:35",
@@ -2210,7 +2182,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 173
+   "more": 179
   },
   {
    "d": "2026-12-21 18:53",
@@ -2380,7 +2352,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 132
+   "more": 135
   },
   {
    "d": "2026-12-22 00:33",
@@ -2395,7 +2367,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 107
+   "more": 111
   },
   {
    "d": "2026-12-22 01:07",
@@ -2663,7 +2635,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2055
+   "more": 2085
   },
   {
    "d": "2026-12-22 09:00",
@@ -2821,7 +2793,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 311
+   "more": 313
   },
   {
    "d": "2026-12-22 10:45",
@@ -2864,7 +2836,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-22 10:50",
@@ -2907,7 +2879,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-22 11:06",
@@ -2964,7 +2936,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 70
+   "more": 71
   },
   {
    "d": "2026-12-22 11:14",
@@ -2994,7 +2966,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 371
+   "more": 383
   },
   {
    "d": "2026-12-22 11:30",
@@ -3051,7 +3023,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 94
+   "more": 97
   },
   {
    "d": "2026-12-22 13:57",
@@ -3080,7 +3052,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 49
+   "more": 51
   },
   {
    "d": "2026-12-22 14:39",
@@ -3165,7 +3137,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 108
+   "more": 113
   },
   {
    "d": "2026-12-22 15:38",
@@ -3208,7 +3180,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 334
+   "more": 344
   },
   {
    "d": "2026-12-22 16:06",
@@ -3220,6 +3192,20 @@
    "t": "삼성중공업, 고난도 셔틀탱커·LNG선 건조 역량·선별 수주 전략…연말 목표 달성 가시권 - 위키리크스한국",
    "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yOUQ3QUdZclFsamFJSEExaUpDaEpzRmk2cFRqRTJ4OWZxc3JXeFFwRi1IZE1kNmNsX2w4WHZCZVN3SWdrMGw2aDN3VW9EMGRjTVhTQUdCbXR2ZDFpakNqQlJZcjJKOXQzRUdEZms2cmk?oc=5",
    "src": "위키리크스한국",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-22 16:11",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "미국 해군 군함 수주 노려 현지 조선소 확보 경쟁에 독일 라인메탈 가세, 한화오션 HD현대 경쟁력은 '상선 겸용' - 비즈니스포스트",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9NdzdxakZNcVVtU1RzY0FXYktKR2piaXBQZUJEQ2hycVNvcWU4b0JneFcxTUFIbnFzVFVORTFMVmtzRDI3cFVYNDRMNmVxMmoxX1NoVzloUGVPRDlqQnhUNEd2cTdrSGk3ZTFYdDd1dS1XYjg?oc=5",
+   "src": "비즈니스포스트",
    "ma": false,
    "warn": false,
    "big": false
@@ -3686,7 +3672,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 72
+   "more": 75
   },
   {
    "d": "2026-12-23 07:38",
@@ -3701,7 +3687,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-23 08:12",
@@ -3759,7 +3745,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-23 08:47",
@@ -3774,7 +3760,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-23 09:10",
@@ -3803,7 +3789,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 55
   },
   {
    "d": "2026-12-23 09:58",
@@ -4155,7 +4141,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 25
   },
   {
    "d": "2026-12-23 14:10",
@@ -4282,7 +4268,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-23 15:16",
@@ -4311,7 +4297,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 125
+   "more": 130
   },
   {
    "d": "2026-12-23 15:41",
@@ -4382,7 +4368,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 77
+   "more": 79
   },
   {
    "d": "2026-12-23 16:24",
@@ -4397,7 +4383,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 120
+   "more": 127
   },
   {
    "d": "2026-12-23 16:24",
@@ -4468,7 +4454,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-23 17:08",
@@ -4511,7 +4497,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-23 17:14",
@@ -4526,7 +4512,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-23 17:17",
@@ -4597,7 +4583,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-23 20:57",
@@ -4668,7 +4654,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 49
   },
   {
    "d": "2026-12-24 00:07",
@@ -4851,7 +4837,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 05:13",
@@ -4964,7 +4950,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-24 07:12",
@@ -4979,7 +4965,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-24 08:12",
@@ -5120,7 +5106,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-24 11:17",
@@ -5135,7 +5121,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 33
   },
   {
    "d": "2026-12-24 11:35",
@@ -5150,7 +5136,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-24 11:35",
@@ -5165,7 +5151,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-24 11:36",
@@ -5306,7 +5292,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 36
   },
   {
    "d": "2026-12-24 14:17",
@@ -5321,7 +5307,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-24 14:20",
@@ -5392,7 +5378,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 11
   },
   {
    "d": "2026-12-24 16:20",
@@ -5421,7 +5407,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 16:47",
@@ -5450,7 +5436,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 16:51",
@@ -5465,7 +5451,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-24 16:53",
@@ -5550,7 +5536,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-24 19:09",
@@ -5803,6 +5789,20 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-25 10:48",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK스퀘어, TMAP 지분 6000억원에 골드만삭스에 매각 - 데일리바이트",
+   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTzdlZUgzb0Eyc3hyd0JOdGdFT0wtSVVpaXA1TV9tUXdLd0l1dkpZb0lmczU5OWRPZVhOUUFCT0x3VkRTUTQ0MjZoTlZFNFJxc2RieVNQN1djbkxZWXlScWxVekxpVlBjNzZoR2dFUnJySkYxUk5IY1luU1M5cUhFbjZ2ZWVXZ3RnWWNIOWVjOEpYZlNvd1E?oc=5",
+   "src": "데일리바이트",
+   "ma": true,
+   "warn": false,
+   "big": true
   }
  ]
 }
