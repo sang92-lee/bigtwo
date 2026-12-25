@@ -1,7 +1,7 @@
 {
- "t": "2026-12-25T22:27:40+09:00",
+ "t": "2026-12-26T00:27:31+09:00",
  "n": 400,
- "new": 7,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,20 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-19 06:00",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "경쟁사가 만든 엔진 AS도 따낸다… HD현대, 美 골튼스 인수로 영토 확장 - Chosunbiz",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcDhxd1ZSY0FzQkNsSU5wMjd2MndoZXgydmtDNGJOR3V4UnFEMXlscnR0bVVMc0Y4OGQyN3FRNnU5RXNNSnNGV3Q2NGlVUHVGcjIzNHhjWXprT3ZLbGV3Qnl2MjJvMmVfWHVSa2FlZjRtNC1yVEpoTWZickpncEsyMTBvbXHSAZgBQVVfeXFMUFJLZGVMZVJscVNlM1JnQ3hkUDFpSTVNZlNENmRmbF9laDNGcUZwZU40aGI2TDVFbE5VUnBudW51Q2RvSEgyZzdZaU5EcDViWXI1WUNvS1lsekI4WG82WktjYTNoLVVQcHJ3eWIwMTdGYUM3NTdHYzB6LW5NcUVwaFRHS2Q5NkU3VjhPVG4tUThmU0pQNlJ0LUE?oc=5",
-   "src": "Chosunbiz",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-19 06:11",
    "s": "005930.KS",
@@ -1999,7 +1985,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 206
+   "more": 209
   },
   {
    "d": "2026-12-21 18:53",
@@ -2169,7 +2155,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 145
+   "more": 146
   },
   {
    "d": "2026-12-22 00:33",
@@ -2184,7 +2170,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 121
+   "more": 122
   },
   {
    "d": "2026-12-22 01:07",
@@ -2452,7 +2438,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2135
+   "more": 2137
   },
   {
    "d": "2026-12-22 09:00",
@@ -2696,7 +2682,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-22 11:06",
@@ -2783,7 +2769,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 431
+   "more": 433
   },
   {
    "d": "2026-12-22 11:30",
@@ -2869,7 +2855,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 63
+   "more": 65
   },
   {
    "d": "2026-12-22 14:39",
@@ -2954,7 +2940,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 130
+   "more": 132
   },
   {
    "d": "2026-12-22 15:38",
@@ -2997,7 +2983,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 374
+   "more": 377
   },
   {
    "d": "2026-12-22 16:06",
@@ -3295,6 +3281,21 @@
    "big": false
   },
   {
+   "d": "2026-12-23 01:05",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "공정위, 다우·CJ컨소시엄 중앙일보 경영권 인수 최종 승인 - 시애틀N",
+   "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9FNzRiVWpiQnRJNS1SNFVNZTBqWUtXd2ZpWFhLY1pNOW9nSmc1dlNMbkNDYXMtVXI1azdsVEwwY3NBOWkzd3FwVmI0SVk?oc=5",
+   "src": "시애틀N",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 3
+  },
+  {
    "d": "2026-12-23 01:52",
    "s": "034730.KS",
    "nm": "SK",
@@ -3307,7 +3308,21 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
+  },
+  {
+   "d": "2026-12-23 01:52",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK이노베이션, SKIET 합병 승인…배터리 소재 사업 재편 본격화 - 글로벌이코노믹",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
+   "src": "글로벌이코노믹",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-23 02:45",
@@ -3490,7 +3505,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 93
+   "more": 96
   },
   {
    "d": "2026-12-23 07:38",
@@ -3505,7 +3520,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-23 07:40",
@@ -3520,7 +3535,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-23 07:40",
@@ -3535,22 +3550,22 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
-   "d": "2026-12-23 08:00",
+   "d": "2026-12-23 07:48",
    "s": "034730.KS",
    "nm": "SK",
    "f": "valueup",
    "fk": "지배구조",
    "b": "자사주소각",
-   "t": "SK이노, SKIET 흡수합병 확정…내년 2월 단일 법인 출범 - 뉴스로드",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9pQWtzWjY0enJuMHkwWkZfMjdzaDBNRHBtdTVCc2ZRNENTYjYydnB2LXp4YzV2Q3ZsUElRSi1Manc3RnJkdlZGRW1WbE5qUU5XN2hLWTB3S2RlUmpsMUZ4ZFZQNWZ0RGlCMjR30gFvQVVfeXFMT0xaVnNyWTFrVi1TaGpqbzNFRWh1M1N1MkJHSE1VMnZIdEY0WTg3WTdwa2VYOTIxR0lobzc3d0pOYW9VNUxsSHBPQ2xLQ0tPX2ZhUkYtUTZ6VXljdzZrMnZ0M25iSURESDNHYlNIczBR?oc=5",
-   "src": "뉴스로드",
+   "t": "SK이노·SKIET 합병안 이사회 통과…내년 2월1일 합병 예정 - 연합인포맥스",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1SQWI0UGZaWFNybmZIYk9ZUzFJSVFGX2RZU3pXMUZxbnZHNmRHNEJCbFVzQVNFQlFPR2JaZ3RXeG1UdnJOVTdwWHp3alRoMVM3Q296WVlHVFRBRF9FX1VGbUJVTll1VXZQNHdneENDZjA?oc=5",
+   "src": "연합인포맥스",
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 08:12",
@@ -3563,6 +3578,20 @@
    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1JbXotcEZGOUhnSzJxQjgwT1JzR2FlT3ZmcHY3d0ZZMl9rUjZPMGdsTE9xNmdwZG5peXdTWFRUblRKRHVmazlyM0hkblc4RWxUTTVTdHdCYlZQY1FTVnRGWlNES043bHcyS0Q3MVhnSXBvbU1L?oc=5",
    "src": "파이낸셜포스트",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 08:41",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "대한항공 항공우주사업 매출과 군용기 MROU 수주잔고 - The Economy Korea",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4zejZ5MWlIUThSQUFMVU16WWV1Q3pWVERZdTFTR0x0cmh4WUpKZ3NnbmhoV0YwUnhKakVIaFpYOVNuTzdSdGR0eS1ldk5yNFRaVFJ1Q0l3dU40Y2p5dzlR?oc=5",
+   "src": "The Economy Korea",
+   "ma": false,
    "warn": false,
    "big": false
   },
@@ -3593,7 +3622,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-23 08:47",
@@ -3608,7 +3637,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-23 09:10",
@@ -3625,20 +3654,6 @@
    "big": true
   },
   {
-   "d": "2026-12-23 09:25",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SKT·SK이노베이션, 싱텔과 6G 공동 백서 발간·SK아이이테크놀로지 합병 승인 - 여성소비자신문",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1zbWY3Ymp6Uml1cXk5cllxeUtXblFZOThLcGJydXpWZUprc05qN1VqOUJwUHhlTTRQeDJVb0xiOW9UdzFGSUJsa0thT1YydUozMkF2eVMyb2Y1SmZCWXF4c1ZDSThCZk0?oc=5",
-   "src": "여성소비자신문",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-23 09:47",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -3651,7 +3666,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 67
+   "more": 69
   },
   {
    "d": "2026-12-23 09:58",
@@ -3751,7 +3766,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-23 10:49",
@@ -3766,7 +3781,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-23 10:51",
@@ -4019,7 +4034,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 39
   },
   {
    "d": "2026-12-23 14:10",
@@ -4146,7 +4161,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-23 15:16",
@@ -4175,7 +4190,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 160
+   "more": 165
   },
   {
    "d": "2026-12-23 15:41",
@@ -4246,7 +4261,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 95
+   "more": 98
   },
   {
    "d": "2026-12-23 16:24",
@@ -4261,7 +4276,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 169
+   "more": 176
   },
   {
    "d": "2026-12-23 16:24",
@@ -4346,7 +4361,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-23 17:14",
@@ -4361,7 +4376,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-23 17:17",
@@ -4432,7 +4447,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-23 20:57",
@@ -4517,7 +4532,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 63
+   "more": 64
   },
   {
    "d": "2026-12-24 00:07",
@@ -4672,7 +4687,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-24 05:13",
@@ -4785,7 +4800,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-24 07:12",
@@ -4800,7 +4815,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-24 08:12",
@@ -4955,7 +4970,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-24 11:17",
@@ -4970,7 +4985,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 50
+   "more": 52
   },
   {
    "d": "2026-12-24 11:35",
@@ -4985,7 +5000,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-24 11:35",
@@ -5000,7 +5015,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-24 11:36",
@@ -5127,7 +5142,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-24 13:40",
@@ -5184,7 +5199,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 69
   },
   {
    "d": "2026-12-24 14:17",
@@ -5199,7 +5214,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-24 14:20",
@@ -5284,7 +5299,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 38
   },
   {
    "d": "2026-12-24 16:20",
@@ -5313,7 +5328,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-24 16:47",
@@ -5342,7 +5357,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-24 16:51",
@@ -5357,7 +5372,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-24 17:10",
@@ -5428,7 +5443,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-24 19:09",
@@ -5703,20 +5718,6 @@
    "f": "valueup",
    "fk": "지배구조",
    "b": "자사주소각",
-   "t": "[주간 브리핑 12.25] SK이노베이션, SKIET 흡수합병 승인…분리막 투자 재편 - Korea IT Times",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLTUpzV09jcVJ6TkNQaXBJRjA0dU4yeVFleUpjTlQ1U2FibDNKUkVLTmJpLTdLS3A5VExtTENSWnh2aU5Ja0VXQy1CVFloOFVkc3BQYWxabS04QnVGaWUzam1FWlluZW1sYU1IcFRHWnM?oc=5",
-   "src": "Korea IT Times",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-25 12:34",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
    "t": "[주간 브리핑 12.25] SK이노베이션, SKIET 흡수합병 승인…분리막 투자 재편 - Korea IT Times",
    "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLTUpzV09jcVJ6TkNQaXBJRjA0dU4yeVFleUpjTlQ1U2FibDNKUkVLTmJpLTdLS3A5VExtTENSWnh2aU5Ja0VXQy1CVFloOFVkc3BQYWxabS04QnVGaWUzam1FWlluZW1sYU1IcFRHWnM?oc=5",
    "src": "Korea IT Times",
