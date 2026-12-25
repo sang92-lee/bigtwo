@@ -1,7 +1,7 @@
 {
- "t": "2026-12-26T00:27:31+09:00",
+ "t": "2026-12-26T02:27:34+09:00",
  "n": 400,
- "new": 4,
+ "new": 10,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,147 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-19 06:11",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "모덱서스 솔루션스, 삼성전자 합병 앞두고 CEO 등 2명 보너스 조기 지급 추인 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBrMGdZRzB6bjV5WldIbWp2T1ZTamZYS0tVdk9MV1pHSnlESEVLYXNTX2VSMTdkRFdiOEZHTEc2dThhYVc3eGhBY05CaDktY1JFQzBKUG5ZN2E4Z3lRVGQtbi1reTIxaFBfajkyOXcwMEZOQlU?oc=5",
-   "src": "데이터투자",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 06:11",
-   "s": "SNDK",
-   "nm": "샌디스크 SNDK",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "메모리",
-   "t": "NAND Prices Are “Cracking Extremely Quickly.” Sandisk’s Contract Floors Are About to Earn Their Keep",
-   "u": "https://www.tikr.com/blog/nand-prices-are-cracking-extremely-quickly-sandisks-contract-floors-are-about-to-earn-their-keep?ref=yahoofinance&tlnk=yf-261218-97vm3xh5&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 06:19",
-   "s": "JBL",
-   "nm": "자빌",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "Weekly earnings results: Jabil surges on guidance while Micron, Nike and Accenture disappoint",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/weekly-earnings-results-jabil-surges-211945263.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 07:18",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션 흐름 촉각…미국·이란 전쟁 양상과 수주 변수 주목 - CBC뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBQVkhnZmoySTI1SkJyaUVidGRjNW03ZGNHc0hkc3E0RFl4X24zcWNCam9yNFQ1aUJjVjhKdlUxMDhLc1pUZXdXei1scm84NnNHZ2UxRDVDS2NPTVY0SjRQR3lrUQ?oc=5",
-   "src": "CBC뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 07:26",
-   "s": "267260.KS",
-   "nm": "HD현대일렉트릭",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "8000억 증설 베팅한 HD현대일렉트릭···주가 상승 동력될까 - 뉴스웨이",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE45ZmdhZ1V5QnRnTXVGRS16ckxDZXFrMFU3MHhhZ0JLSlJ6MExZMUJlV2NPVC15c2pxcnZoeWhtckdIM3AtSnBQYWRNdERwXzNyN2xmRDJuaEdNZ2hBc2ctbXZUYW4wbHVoTkE?oc=5",
-   "src": "뉴스웨이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-19 07:26",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK네트웍스, 1280억원에 FSK L&S 인수… AI 물류 사업 확대 - 천지일보",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE92Tmx4V3IwOXRYc2JpOWFGN3lrdFF1YjJVTWFqek9oVWVUMXpGbHgyaTRvLTRPaW44bk5vcklTajZ6bDZULV8xanZYbWZDNEZhOXRqWGU1RVd1X0UtTHFFRTZwUDAxa3JEUEE?oc=5",
-   "src": "천지일보",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 104
-  },
-  {
-   "d": "2026-12-19 07:34",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "TSLA Recovers Bulk Of Losses From SpaceX Merger Talk Collapse This Week: Seaport Still Sees Near 23% Upside",
-   "u": "https://stocktwits.com/news-articles/markets/equity/tsla-recovers-bulk-of-losses-from-space-x-merger-talk-collapse-this-week-seaport-still-sees-near-23-upside/cNd3RroRa5s?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 08:10",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산에너빌리티 주가 8만6000원 전망…수주 호조 - 재경일보",
-   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9iT3ZaRV96Y1RwUmFqajBFZDJaYXhyOGcxbURFYWxhOTFISFZuZDVsOVdZUDE1QTIwYlZraXY2dVNOOUJmOWNndUozdw?oc=5",
-   "src": "재경일보",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 08:10",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산에너빌리티 주가 8만6000원 전망…수주 호조 - 재경일보",
-   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9iT3ZaRV96Y1RwUmFqajBFZDJaYXhyOGcxbURFYWxhOTFISFZuZDVsOVdZUDE1QTIwYlZraXY2dVNOOUJmOWNndUozdw?oc=5",
-   "src": "재경일보",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 08:14",
-   "s": "LITE",
-   "nm": "루멘텀 LITE",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Lumentum Holdings (LITE) Draws Legal Investigations Over Fairness Of Proposed Merger",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/lumentum-holdings-lite-draws-legal-231456828.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-19 08:15",
    "s": "CSCO",
@@ -1985,7 +1844,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 209
+   "more": 212
   },
   {
    "d": "2026-12-21 18:53",
@@ -2155,7 +2014,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 146
+   "more": 147
   },
   {
    "d": "2026-12-22 00:33",
@@ -2170,7 +2029,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 122
+   "more": 123
   },
   {
    "d": "2026-12-22 01:07",
@@ -2438,7 +2297,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2137
+   "more": 2138
   },
   {
    "d": "2026-12-22 09:00",
@@ -2682,7 +2541,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-22 11:06",
@@ -2769,7 +2628,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 433
+   "more": 435
   },
   {
    "d": "2026-12-22 11:30",
@@ -2855,7 +2714,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 65
+   "more": 67
   },
   {
    "d": "2026-12-22 14:39",
@@ -2940,7 +2799,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 132
+   "more": 135
   },
   {
    "d": "2026-12-22 15:38",
@@ -2983,7 +2842,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 377
+   "more": 380
   },
   {
    "d": "2026-12-22 16:06",
@@ -3293,7 +3152,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 6
   },
   {
    "d": "2026-12-23 01:52",
@@ -3308,7 +3167,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-23 01:52",
@@ -3505,7 +3364,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 96
+   "more": 99
   },
   {
    "d": "2026-12-23 07:38",
@@ -3520,7 +3379,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-23 07:40",
@@ -3535,7 +3394,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-23 07:40",
@@ -3550,7 +3409,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-23 07:48",
@@ -3565,7 +3424,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 5
   },
   {
    "d": "2026-12-23 08:12",
@@ -3622,7 +3481,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-23 08:47",
@@ -3637,7 +3496,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-23 09:10",
@@ -3666,7 +3525,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 69
+   "more": 71
   },
   {
    "d": "2026-12-23 09:58",
@@ -3766,7 +3625,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-23 10:49",
@@ -3781,7 +3640,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-23 10:51",
@@ -4034,7 +3893,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 41
   },
   {
    "d": "2026-12-23 14:10",
@@ -4161,7 +4020,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-23 15:16",
@@ -4190,7 +4049,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 165
+   "more": 170
   },
   {
    "d": "2026-12-23 15:41",
@@ -4261,7 +4120,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 98
+   "more": 101
   },
   {
    "d": "2026-12-23 16:24",
@@ -4276,7 +4135,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 176
+   "more": 182
   },
   {
    "d": "2026-12-23 16:24",
@@ -4361,7 +4220,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-23 17:14",
@@ -4376,7 +4235,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-23 17:17",
@@ -4447,7 +4306,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-23 20:57",
@@ -4687,7 +4546,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-24 05:13",
@@ -4800,7 +4659,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-24 07:12",
@@ -4815,7 +4674,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-24 08:12",
@@ -4970,7 +4829,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-24 11:17",
@@ -4985,7 +4844,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 52
+   "more": 54
   },
   {
    "d": "2026-12-24 11:35",
@@ -5000,7 +4859,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-24 11:35",
@@ -5015,7 +4874,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-24 11:36",
@@ -5142,7 +5001,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-24 13:40",
@@ -5199,7 +5058,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 69
+   "more": 74
   },
   {
    "d": "2026-12-24 14:17",
@@ -5214,7 +5073,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-24 14:20",
@@ -5299,7 +5158,22 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 42
+  },
+  {
+   "d": "2026-12-24 16:09",
+   "s": "402340.KS",
+   "nm": "SK스퀘어",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "티맵모빌리티 품은 골드만삭스…SK스퀘어, 6000억에 경영권 매각 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9xajJvOW1EdF9Bc2RYektrZDBTNHdyemVfVThXRGR5dE9XRUVVbzdmUnRCd1lkM0dyZDZRZFJka3RQbkFzS3VscGVnWjkzV0NVRVVrUw?oc=5",
+   "src": "이투데이",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "more": 8
   },
   {
    "d": "2026-12-24 16:20",
@@ -5328,7 +5202,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-24 16:47",
@@ -5357,7 +5231,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-24 16:51",
@@ -5372,7 +5246,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-24 17:10",
@@ -5417,6 +5291,20 @@
    "big": false
   },
   {
+   "d": "2026-12-24 17:35",
+   "s": "402340.KS",
+   "nm": "SK스퀘어",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK스퀘어, 티맵 경영권 골드만삭스에 매각…AI·반도체 '선택과 집중' 가속 - 이코노미트리뷴",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBkY1FicURIdVBiMGw2WHVTd1JUWWZjQ2F5bUE1WUkxNGtsdzRMalRvRFJ3Z3g4STJPTm5fWXR0S0NKWUdSU3VQSjNZQWJ0Z1BaWUx6YVg4dzVLOEhuVkx5aTgwZkVuNExEbmNFcnRtQV9RTUxaWHFF?oc=5",
+   "src": "이코노미트리뷴",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-24 17:48",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -5443,7 +5331,21 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
+  },
+  {
+   "d": "2026-12-24 18:59",
+   "s": "402340.KS",
+   "nm": "SK스퀘어",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "[M&A] 티맵모빌리티, 골드만삭스 품으로…SK스퀘어 지분 매각 By FinancialPost - Investing.com 한국어",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE10bFhMaFk0SzZVQU8yVFJTcFhfYkRSRVlSVnRBSWNwTXJua0gwajlqRnpwNlpJSEx6Z0RiS2FNa3pXbWc1eGpNVlpHSlRCZlJhV2FxYi14Sk5sZE5xb3M4bVpaZ2ptM25nclpWNVUwLXo?oc=5",
+   "src": "Investing.com 한국어",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-24 19:09",
@@ -5698,6 +5600,20 @@
    "big": true
   },
   {
+   "d": "2026-12-25 10:48",
+   "s": "402340.KS",
+   "nm": "SK스퀘어",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK스퀘어, TMAP 지분 6000억원에 골드만삭스에 매각 - 데일리바이트",
+   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTzdlZUgzb0Eyc3hyd0JOdGdFT0wtSVVpaXA1TV9tUXdLd0l1dkpZb0lmczU5OWRPZVhOUUFCT0x3VkRTUTQ0MjZoTlZFNFJxc2RieVNQN1djbkxZWXlScWxVekxpVlBjNzZoR2dFUnJySkYxUk5IY1luU1M5cUhFbjZ2ZWVXZ3RnWWNIOWVjOEpYZlNvd1E?oc=5",
+   "src": "데일리바이트",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-25 11:50",
    "s": "078930.KS",
    "nm": "GS",
@@ -5724,6 +5640,20 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-25 14:01",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 도시정비 수주 11조원 돌파⋯ - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBkTnhXSlU2c0VzWjZOdWUwdHk5MjZxdjBHT05ZUHlTZVZJckhNZGVyalZ3eFE2WkdpT2tqd1hWallOWUJBTzRtSkpiaW5PeXdZdEJpUDJqRkxGRl8zU0lOQ21mSzh6QnBO?oc=5",
+   "src": "이투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-25 16:22",
@@ -5782,6 +5712,20 @@
    "big": false
   },
   {
+   "d": "2026-12-25 19:46",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "GS건설, 서초진흥아파트 재건축 수주 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9WcjlNYnFZOTc4bWJZTEhfU2czZklwcU5nb3Q0VnRiX1lGWkdoWmVhX193MkZHM1hRMmoyNjVLMnV2MjkyMDBCcC13SGUtTmgxeWRHeFA4bFExT21oLUZUZngyb0lNUHhN?oc=5",
+   "src": "이투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-25 21:36",
    "s": "MSFT",
    "nm": "마이크로소프트 MSFT",
@@ -5807,6 +5751,62 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-26 01:07",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Opinion: Cyber Names “Like Okta Are Going to Be on the Table.” Microsoft and Alphabet Have the Cash to Buy",
+   "u": "https://www.tikr.com/blog/okta-stock-takeover-microsoft-alphabet?ref=yahoofinance&tlnk=yf-261225-pq744m9h&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-26 01:07",
+   "s": "GOOGL",
+   "nm": "알파벳 GOOGL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "Opinion: Cyber Names “Like Okta Are Going to Be on the Table.” Microsoft and Alphabet Have the Cash to Buy",
+   "u": "https://www.tikr.com/blog/okta-stock-takeover-microsoft-alphabet?ref=yahoofinance&tlnk=yf-261225-pq744m9h&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-26 01:07",
+   "s": "OKTA",
+   "nm": "옥타 OKTA",
+   "f": "sec",
+   "fk": "보안",
+   "b": "신원·권한",
+   "t": "Opinion: Cyber Names “Like Okta Are Going to Be on the Table.” Microsoft and Alphabet Have the Cash to Buy",
+   "u": "https://www.tikr.com/blog/okta-stock-takeover-microsoft-alphabet?ref=yahoofinance&tlnk=yf-261225-pq744m9h&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-26 02:09",
+   "s": "ORCL",
+   "nm": "오라클 ORCL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "신생클라우드",
+   "t": "Oracle Is Down 38% This Year While Michael Burry Issues a ‘Could Fail’ Warning. What Would It Take to Get ORCL Stock Back to $150?",
+   "u": "https://247wallst.com/investing/2026/12/25/oracle-is-down-38-this-year-while-michael-burry-issues-a-could-fail-warning-what-would-it-take-to-get-orcl-stock-back-to-150/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
