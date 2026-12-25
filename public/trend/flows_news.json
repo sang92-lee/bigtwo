@@ -1,7 +1,7 @@
 {
- "t": "2026-12-25T16:27:46+09:00",
+ "t": "2026-12-25T18:27:27+09:00",
  "n": 400,
- "new": 3,
+ "new": 7,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,77 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-19 02:08",
-   "s": "PANW",
-   "nm": "팔로알토 PANW",
-   "f": "sec",
-   "fk": "보안",
-   "b": "위협 탐지",
-   "t": "Palo Alto Up Its AI Agent Security Credentials By Acquiring Clutch. What This Means for PANW Stock.",
-   "u": "https://www.barchart.com/story/news/9352675/palo-alto-up-its-ai-agent-security-credentials-by-acquiring-clutch-what-this-means-for-panw-stock?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 12
-  },
-  {
-   "d": "2026-12-19 02:15",
-   "s": "RKLB",
-   "nm": "로켓랩 RKLB",
-   "f": "space",
-   "fk": "우주",
-   "b": "발사",
-   "t": "Rocket Lab Launches First Mission Under Record $266M Contract with U.S. Space Force",
-   "u": "https://finance.yahoo.com/technology/articles/rocket-lab-launches-first-mission-171500374.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 02:15",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "Micron stock slumps as Wall Street says some guidance was 'underwhelming'",
-   "u": "https://finance.yahoo.com/markets/stocks/article/micron-stock-slumps-as-wall-street-says-some-guidance-was-underwhelming-171536827.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 02:56",
-   "s": "CRWD",
-   "nm": "크라우드스트라이크 CRWD",
-   "f": "sec",
-   "fk": "보안",
-   "b": "위협 탐지",
-   "t": "Zscaler Stocks Jump 8.63%, Tracking CrowdStrike Under Their Merger Deal",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/zscaler-stocks-jump-8-63-175647295.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 02:56",
-   "s": "ZS",
-   "nm": "지스케일러 ZS",
-   "f": "sec",
-   "fk": "보안",
-   "b": "",
-   "t": "Zscaler Stocks Jump 8.63%, Tracking CrowdStrike Under Their Merger Deal",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/zscaler-stocks-jump-8-63-175647295.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-19 02:58",
    "s": "MU",
@@ -1401,7 +1330,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-21 06:35",
@@ -2168,7 +2097,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 192
+   "more": 197
   },
   {
    "d": "2026-12-21 18:53",
@@ -2338,7 +2267,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 140
+   "more": 142
   },
   {
    "d": "2026-12-22 00:33",
@@ -2353,7 +2282,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 117
+   "more": 118
   },
   {
    "d": "2026-12-22 01:07",
@@ -2621,7 +2550,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2119
+   "more": 2124
   },
   {
    "d": "2026-12-22 09:00",
@@ -2865,7 +2794,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-22 11:06",
@@ -2952,7 +2881,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 405
+   "more": 415
   },
   {
    "d": "2026-12-22 11:30",
@@ -3038,7 +2967,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 55
+   "more": 57
   },
   {
    "d": "2026-12-22 14:39",
@@ -3123,7 +3052,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 121
+   "more": 124
   },
   {
    "d": "2026-12-22 15:38",
@@ -3166,7 +3095,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 362
+   "more": 365
   },
   {
    "d": "2026-12-22 16:06",
@@ -3658,7 +3587,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 81
+   "more": 84
   },
   {
    "d": "2026-12-23 07:38",
@@ -3673,7 +3602,21 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
+  },
+  {
+   "d": "2026-12-23 08:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노, SKIET 흡수합병 확정…내년 2월 단일 법인 출범 - 뉴스로드",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9pQWtzWjY0enJuMHkwWkZfMjdzaDBNRHBtdTVCc2ZRNENTYjYydnB2LXp4YzV2Q3ZsUElRSi1Manc3RnJkdlZGRW1WbE5qUU5XN2hLWTB3S2RlUmpsMUZ4ZFZQNWZ0RGlCMjR30gFvQVVfeXFMT0xaVnNyWTFrVi1TaGpqbzNFRWh1M1N1MkJHSE1VMnZIdEY0WTg3WTdwa2VYOTIxR0lobzc3d0pOYW9VNUxsSHBPQ2xLQ0tPX2ZhUkYtUTZ6VXljdzZrMnZ0M25iSURESDNHYlNIczBR?oc=5",
+   "src": "뉴스로드",
+   "ma": true,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-23 08:12",
@@ -3731,7 +3674,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-23 08:47",
@@ -3746,7 +3689,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-23 09:10",
@@ -3775,7 +3718,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 59
+   "more": 61
   },
   {
    "d": "2026-12-23 09:58",
@@ -3834,6 +3777,20 @@
    "big": false
   },
   {
+   "d": "2026-12-23 10:28",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "부도 6개월 만에 새 주인 맞는 중앙일보…공정위, 다우·CJ 인수 승인 - 조세일보",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE11TWl0TlI2ajBZQzV5eVl3VnBfVFRFcEUyb2RwaXpGS045WGJhYUZaNXBRQ2xGamktYUNCOE9hdkNlclVsd2ZjS3ZRcUNFRC1uZjNYVVB1Z0Y4R1FvRWY4?oc=5",
+   "src": "조세일보",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 10:47",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -3861,7 +3818,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-23 10:51",
@@ -3968,20 +3925,6 @@
    "f": "",
    "fk": "",
    "b": "",
-   "t": "SK이노베이션·SKIET 합병안 통과…3500억원 매수청구권 마지막 시험대 - https://www.ppss.kr/",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE43NExVa3NhYmJla19IZnMwRTFxSU91amdSckxLNjZsN3V6UjR5X2dtTVJnWk52aExLUjFnUkljUkJ3OWZBaGZqSS1ONE9LS0xXcXUwUU9MdXI4LXpvYzNfUDNzSy0?oc=5",
-   "src": "https://www.ppss.kr/",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-23 11:30",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
    "t": "SK이노베이션·SKIET 합병안 통과…3500억원 매수청구권 마지막 시험대 - https://www.ppss.kr/",
    "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE43NExVa3NhYmJla19IZnMwRTFxSU91amdSckxLNjZsN3V6UjR5X2dtTVJnWk52aExLUjFnUkljUkJ3OWZBaGZqSS1ONE9LS0xXcXUwUU9MdXI4LXpvYzNfUDNzSy0?oc=5",
    "src": "https://www.ppss.kr/",
@@ -4156,7 +4099,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 31
   },
   {
    "d": "2026-12-23 14:10",
@@ -4283,7 +4226,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-23 15:16",
@@ -4312,7 +4255,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 140
+   "more": 145
   },
   {
    "d": "2026-12-23 15:41",
@@ -4383,7 +4326,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 84
+   "more": 86
   },
   {
    "d": "2026-12-23 16:24",
@@ -4398,7 +4341,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 141
+   "more": 148
   },
   {
    "d": "2026-12-23 16:24",
@@ -4497,7 +4440,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-23 17:14",
@@ -4512,7 +4455,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-23 17:17",
@@ -4583,7 +4526,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-23 20:57",
@@ -4595,6 +4538,20 @@
    "t": "보조금 2080만원 차이에…삼성SDI, 中 BYD 밀고 타타대우 전기트럭 배터리 수주 - 메가경제",
    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBTQ0JYSDlLY3N3R1JSWGlvZGQ4dVE4S05qaTRacXNfbzBndzczZFZtbzZDbVp2cE1TN2NlTE9FMUJGdmFIQ0U3NE9tUTdkQXlsWjRjazBDYmFweHlEaTdBdmpLWWo5bHU0a0FrYjIzWG1WSlJs0gFyQVVfeXFMTm1lR2daQl9aSzdqQi0zQTV3T0V4N3NuM0NMX2FjcDdFT2NJQXFxSTdrZlZndGJWZ0xmRkRPdm9yc2FLc3ZBcHdEeV8xSDBGdmlUZl9wY3U4R2N6elZ4cXBjbWlhaFRsZ19lOV8yVmpqRlRn?oc=5",
    "src": "메가경제",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-23 21:52",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "선도전기, SK하이닉스에 23억 규모 청주 P&T7 인버터 패널 설치공사 수주 - FA저널",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1VSlYzRlZTanlwdS1ndGZldXdlNjNSOEJNOEIyMV94SXFoM1FsVmFKckN5VlBabFFuUG12TmdpTnlTdndQcXRBTUVXaGtTX1lVNEdVdVJLdnotZzVlRjFxY3B1WXlqbEVEM0dF?oc=5",
+   "src": "FA저널",
    "ma": false,
    "warn": false,
    "big": false
@@ -4654,7 +4611,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 55
+   "more": 58
   },
   {
    "d": "2026-12-24 00:07",
@@ -4823,7 +4780,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-24 05:13",
@@ -4936,7 +4893,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-24 07:12",
@@ -4951,7 +4908,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-24 08:12",
@@ -4980,20 +4937,6 @@
    "ma": false,
    "warn": false,
    "big": true
-  },
-  {
-   "d": "2026-12-24 08:25",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "다우키움·CJ 컨소시엄, 중앙일보 경영권 인수 마무리…중앙일보 새 주인 맞는다 - 재경일보",
-   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5BOW5Xb1Q3bU5hbzVHWENoTmFldU54SEVDakhQd0E0WnEtYnpRcDRPakVDbkZYRzdjUlZkX3NHbG1DMm5PUl9vOEwzMA?oc=5",
-   "src": "재경일보",
-   "ma": true,
-   "warn": false,
-   "big": false
   },
   {
    "d": "2026-12-24 09:28",
@@ -5120,7 +5063,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-24 11:17",
@@ -5135,7 +5078,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 39
+   "more": 42
   },
   {
    "d": "2026-12-24 11:35",
@@ -5150,7 +5093,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-24 11:35",
@@ -5165,7 +5108,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-24 11:36",
@@ -5264,7 +5207,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-24 13:40",
@@ -5321,7 +5264,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 44
+   "more": 49
   },
   {
    "d": "2026-12-24 14:17",
@@ -5336,7 +5279,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-24 14:20",
@@ -5407,7 +5350,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 22
   },
   {
    "d": "2026-12-24 16:20",
@@ -5436,7 +5379,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-24 16:47",
@@ -5465,7 +5408,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-24 16:51",
@@ -5480,7 +5423,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 16:53",
@@ -5565,7 +5508,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 19:09",
@@ -5594,6 +5537,20 @@
    "ma": false,
    "warn": true,
    "big": false
+  },
+  {
+   "d": "2026-12-24 19:52",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "다우·CJ 컨소시엄 중앙일보 인수대금 5200억 납입, 이석준·허흥범 각자대표 체제 출범 - 비즈니스포스트",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1PdTB5X0Y2UXp4eGxnZkJESndnSGZacmp6dnFyLXRKXzNxbjJTRjNONkRCQTBhU2M1SkdFeFkyTmE2bjkzOS14Z281eC1sSXFIbHh6VExiLVBtV2pMNkFtaEpsb0JVYXUtS0NHZ2FtVFlGNE0?oc=5",
+   "src": "비즈니스포스트",
+   "ma": true,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-24 20:09",
@@ -5802,6 +5759,48 @@
    "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTzdlZUgzb0Eyc3hyd0JOdGdFT0wtSVVpaXA1TV9tUXdLd0l1dkpZb0lmczU5OWRPZVhOUUFCT0x3VkRTUTQ0MjZoTlZFNFJxc2RieVNQN1djbkxZWXlScWxVekxpVlBjNzZoR2dFUnJySkYxUk5IY1luU1M5cUhFbjZ2ZWVXZ3RnWWNIOWVjOEpYZlNvd1E?oc=5",
    "src": "데일리바이트",
    "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-25 11:50",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "역삼 GS타워 후면 오피스 개발, 2270억 본PF 확보…교보證 총액 인수 - 딜북뉴스",
+   "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZHZ4MzdYYXEyd2NlbTh6YlJ0enpZQzM4S1FQNTNBaF84VE0wUmZZc3o3dFNDT2lObVNsYnluMGlKR3ZkSjk5UEx3YU1FZGo4cnR6b290NW1tVzgzYklldm0wVEFFclpKZFZLNTBTSUI0VjVNVnVkdFpZbzk3dllwRWlzUTRjTmFVWUcyUTFSWGlGU2J0RVhPWENYQ0trSjdpREpaQ0g1UjFvYUlIZ2JR?oc=5",
+   "src": "딜북뉴스",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-25 16:22",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Falling P/Es Mean Stocks “Tend to Miss or Disappoint,” per Michael Batnick. Micron’s Shrinking Multiple Is a Warning",
+   "u": "https://www.tikr.com/blog/falling-p-es-mean-stocks-tend-to-miss-or-disappoint-per-michael-batnick-microns-shrinking-multiple-is-a-warning?ref=yahoofinance&tlnk=yf-261225-cxc6x2j7&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-25 17:18",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산퓨얼셀, 686억원 공급계약 공개···국내 연료전지 사업 현황은 - 폴리뉴스 Polinews",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE55OGxsTXk4Y2pQTGpBUEQ4UThCdncyUjVkUldOdUM5SWZWbERiTkJCcnZlU1lQZm5iLVlueU1TMGM5S1k5LWZhbzVWWmh3Vzc3d3ZZd091Q3FGaVZKY2lxZ0ZCbmxCcmNCdmI1eXNR?oc=5",
+   "src": "폴리뉴스 Polinews",
+   "ma": false,
    "warn": false,
    "big": true
   }
