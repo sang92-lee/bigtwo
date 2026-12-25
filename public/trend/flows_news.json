@@ -1,7 +1,7 @@
 {
- "t": "2026-12-25T14:27:43+09:00",
+ "t": "2026-12-25T16:27:46+09:00",
  "n": 400,
- "new": 4,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,20 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-19 01:58",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "Credo Falls 5%, Applied Optoelectronics Down 6% as Micron’s $68 Billion Outlook Cools AI Chip Rally",
-   "u": "https://www.tikr.com/blog/credo-falls-5-applied-optoelectronics-down-6-as-microns-68-billion-outlook-cools-ai-chip-rally?ref=yahoofinance&tlnk=yf-261218-cf85pvjv&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-19 02:08",
    "s": "PANW",
@@ -1415,7 +1401,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-21 06:35",
@@ -2182,7 +2168,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 186
+   "more": 192
   },
   {
    "d": "2026-12-21 18:53",
@@ -2352,7 +2338,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 137
+   "more": 140
   },
   {
    "d": "2026-12-22 00:33",
@@ -2367,7 +2353,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 115
+   "more": 117
   },
   {
    "d": "2026-12-22 01:07",
@@ -2635,7 +2621,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2110
+   "more": 2119
   },
   {
    "d": "2026-12-22 09:00",
@@ -2793,7 +2779,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 314
+   "more": 315
   },
   {
    "d": "2026-12-22 10:45",
@@ -2879,7 +2865,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-22 11:06",
@@ -2966,7 +2952,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 395
+   "more": 405
   },
   {
    "d": "2026-12-22 11:30",
@@ -3023,7 +3009,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 99
+   "more": 100
   },
   {
    "d": "2026-12-22 13:57",
@@ -3052,7 +3038,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 53
+   "more": 55
   },
   {
    "d": "2026-12-22 14:39",
@@ -3137,7 +3123,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 117
+   "more": 121
   },
   {
    "d": "2026-12-22 15:38",
@@ -3180,7 +3166,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 354
+   "more": 362
   },
   {
    "d": "2026-12-22 16:06",
@@ -3422,6 +3408,20 @@
    "big": false
   },
   {
+   "d": "2026-12-23 00:07",
+   "s": "298040.KS",
+   "nm": "효성중공업",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "[심층 분석] 효성중공업, ISO 37001 인증으로 글로벌 전력시장 준법경영 강화…해외 수주 경쟁력의 새로운 변수 - 뉴스밸류",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE12YXBPWC00SmNZaERGd21hQ0pNOGhWTnhWZ3hDWlYyVmNsY1Q0ZXN3b0hpQjlwLXllems5YnByVnZlNWVGRFJBT0NDUUNjVE5pMTJYZlhvMTlVZnhOVDNnTmIxMUtzT2Rmbmc?oc=5",
+   "src": "뉴스밸류",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 00:21",
    "s": "PANW",
    "nm": "팔로알토 PANW",
@@ -3470,20 +3470,6 @@
    "f": "",
    "fk": "",
    "b": "",
-   "t": "SK이노베이션, SKIET 합병 승인…배터리 소재 사업 재편 본격화 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-23 01:52",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
    "t": "SK이노베이션, SKIET 합병 승인…배터리 소재 사업 재편 본격화 - 글로벌이코노믹",
    "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
    "src": "글로벌이코노믹",
@@ -3672,7 +3658,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 78
+   "more": 81
   },
   {
    "d": "2026-12-23 07:38",
@@ -3687,7 +3673,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-23 08:12",
@@ -3745,7 +3731,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-23 08:47",
@@ -3760,7 +3746,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-23 09:10",
@@ -3789,7 +3775,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 59
   },
   {
    "d": "2026-12-23 09:58",
@@ -3875,7 +3861,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-23 10:51",
@@ -4060,6 +4046,20 @@
    "big": true
   },
   {
+   "d": "2026-12-23 12:20",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노, SKIET 합병안 승인…주주 선택만 남았다 - 비즈워치",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wWU54X0FQVHBWcTVyazhHenVmTmxfaFZMRHk0cTZGVUItM2k5R1NzZDJuRGpHblNOVTJHMGFZRHl3TmZBX3RtWEIyWDVfTWFvRFdDLWJ0Y1NYcU83MThHaFpnLWVodjFuellkdA?oc=5",
+   "src": "비즈워치",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 12:24",
    "s": "005380.KS",
    "nm": "현대차",
@@ -4156,7 +4156,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 27
+   "more": 29
   },
   {
    "d": "2026-12-23 14:10",
@@ -4283,7 +4283,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-23 15:16",
@@ -4312,7 +4312,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 135
+   "more": 140
   },
   {
    "d": "2026-12-23 15:41",
@@ -4383,7 +4383,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 81
+   "more": 84
   },
   {
    "d": "2026-12-23 16:24",
@@ -4398,7 +4398,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 134
+   "more": 141
   },
   {
    "d": "2026-12-23 16:24",
@@ -4497,7 +4497,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-23 17:14",
@@ -4512,7 +4512,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-23 17:17",
@@ -4583,7 +4583,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-23 20:57",
@@ -4654,7 +4654,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 52
+   "more": 55
   },
   {
    "d": "2026-12-24 00:07",
@@ -4823,7 +4823,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-24 05:13",
@@ -4936,7 +4936,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-24 07:12",
@@ -4951,7 +4951,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-24 08:12",
@@ -5002,6 +5002,20 @@
    "f": "",
    "fk": "",
    "b": "",
+   "t": "두산에너빌리티, 발전설비 수주 확대…생산 혁신 가속 - 팩트인뉴스",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1NeEFsV3gxRjNhMDJXNURSRW1MRkw1UHg4bFNpNXdRUFNtRzFOOGs2cVZLaUN1U2ZIbi1iTzc2VkZNZXJib29Vcm9Kb2NPOFVNSW1LN3dWbjJIc0h1ZlVFRjJQdjBYa0xiM3hzeXZGZDjSAXRBVV95cUxNNGNoM1hONTdDOUxyTlRCOVVRd0kyLW83Ni1lUFZSdjdESzYwY1g1YUh5a01weUVoakg5QmtNbXhqMnRiYlJOVzA2Nlh6alMzaTNkV3VKOG1VR1ZCVmxpQm93a3hIR2FVM19YcjhWX2QzaENwRA?oc=5",
+   "src": "팩트인뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-24 09:28",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
    "t": "두산에너빌리티, 발전설비 수주 확대…생산 혁신 가속 - 팩트인뉴스",
    "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1NeEFsV3gxRjNhMDJXNURSRW1MRkw1UHg4bFNpNXdRUFNtRzFOOGs2cVZLaUN1U2ZIbi1iTzc2VkZNZXJib29Vcm9Kb2NPOFVNSW1LN3dWbjJIc0h1ZlVFRjJQdjBYa0xiM3hzeXZGZDjSAXRBVV95cUxNNGNoM1hONTdDOUxyTlRCOVVRd0kyLW83Ni1lUFZSdjdESzYwY1g1YUh5a01weUVoakg5QmtNbXhqMnRiYlJOVzA2Nlh6alMzaTNkV3VKOG1VR1ZCVmxpQm93a3hIR2FVM19YcjhWX2QzaENwRA?oc=5",
    "src": "팩트인뉴스",
@@ -5106,7 +5120,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-24 11:17",
@@ -5121,7 +5135,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 39
   },
   {
    "d": "2026-12-24 11:35",
@@ -5136,7 +5150,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-24 11:35",
@@ -5151,7 +5165,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-24 11:36",
@@ -5210,20 +5224,6 @@
    "big": false
   },
   {
-   "d": "2026-12-24 12:36",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "원전 전기",
-   "t": "제주 바다로 가는 국산 10㎿ 터빈···두산에너빌리티 6195억 수주 - 뉴스웨이",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9scXM5RWlNUEpjZ01TSVZQX1BkRjBvYWxZS3k3OFp0S2hWWUwxTGNnWnFuLWlsRnFBNmdmdkNHeTRRNVFrbHRsZ3dWTzZJQ3ctOTVPRG96cHJvUHl1ZGh5TTJSbVdYbERUbEE?oc=5",
-   "src": "뉴스웨이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-24 13:00",
    "s": "000660.KS",
    "nm": "SK하이닉스",
@@ -5264,7 +5264,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-24 13:40",
@@ -5321,7 +5321,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 44
   },
   {
    "d": "2026-12-24 14:17",
@@ -5336,7 +5336,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-24 14:20",
@@ -5407,7 +5407,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 18
   },
   {
    "d": "2026-12-24 16:20",
@@ -5436,7 +5436,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-24 16:47",
@@ -5465,7 +5465,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-24 16:51",
@@ -5480,7 +5480,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-24 16:53",
@@ -5565,7 +5565,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 19:09",
