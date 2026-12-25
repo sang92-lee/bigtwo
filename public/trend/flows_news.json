@@ -1,7 +1,7 @@
 {
- "t": "2026-12-25T18:27:27+09:00",
+ "t": "2026-12-25T19:56:04+09:00",
  "n": 400,
- "new": 7,
+ "new": 8,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -132,48 +132,6 @@
   "GRAL": "GRAIL"
  },
  "items": [
-  {
-   "d": "2026-12-19 02:58",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It’s Sliding 5% on Micron’s Demand Warning",
-   "u": "https://247wallst.com/investing/2026/12/18/stanley-druckenmiller-opened-a-new-western-digital-stake-in-the-third-quarter-today-its-sliding-5-on-microns-demand-warning/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 03:03",
-   "s": "ANT",
-   "nm": "앤트로픽 ANT",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "최전선 모델",
-   "t": "Anthropic Climbs 4% to a Record High as Index Funds Get Ready to Buy Ahead of Its Nasdaq-100 Debut. It’s Up 48% in a Month",
-   "u": "https://247wallst.com/investing/2026/12/18/anthropic-climbs-4-to-a-record-high-as-index-funds-get-ready-to-buy-ahead-of-its-nasdaq-100-debut-its-up-48-in-a-month/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-19 03:09",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Broadcom (AVGO) Stock May Be 28% Below Fair Value After Raised AI Outlook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-stock-may-28-180933185.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-19 03:21",
    "s": "UNP",
@@ -1330,7 +1288,7 @@
    "ma": false,
    "warn": true,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-21 06:35",
@@ -2097,7 +2055,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 197
+   "more": 200
   },
   {
    "d": "2026-12-21 18:53",
@@ -2267,7 +2225,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 142
+   "more": 143
   },
   {
    "d": "2026-12-22 00:33",
@@ -2282,7 +2240,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 118
+   "more": 119
   },
   {
    "d": "2026-12-22 01:07",
@@ -2550,7 +2508,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2124
+   "more": 2129
   },
   {
    "d": "2026-12-22 09:00",
@@ -2794,7 +2752,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-22 11:06",
@@ -2881,7 +2839,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 415
+   "more": 422
   },
   {
    "d": "2026-12-22 11:30",
@@ -2967,7 +2925,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 57
+   "more": 59
   },
   {
    "d": "2026-12-22 14:39",
@@ -3052,7 +3010,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 124
+   "more": 126
   },
   {
    "d": "2026-12-22 15:38",
@@ -3095,7 +3053,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 365
+   "more": 368
   },
   {
    "d": "2026-12-22 16:06",
@@ -3407,6 +3365,20 @@
    "big": false
   },
   {
+   "d": "2026-12-23 01:52",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK이노베이션, SKIET 합병 승인…배터리 소재 사업 재편 본격화 - 글로벌이코노믹",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
+   "src": "글로벌이코노믹",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-23 02:45",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -3587,7 +3559,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 84
+   "more": 87
   },
   {
    "d": "2026-12-23 07:38",
@@ -3602,21 +3574,37 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
-   "d": "2026-12-23 08:00",
+   "d": "2026-12-23 07:40",
    "s": "034730.KS",
    "nm": "SK",
    "f": "valueup",
    "fk": "지배구조",
    "b": "자사주소각",
-   "t": "SK이노, SKIET 흡수합병 확정…내년 2월 단일 법인 출범 - 뉴스로드",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9pQWtzWjY0enJuMHkwWkZfMjdzaDBNRHBtdTVCc2ZRNENTYjYydnB2LXp4YzV2Q3ZsUElRSi1Manc3RnJkdlZGRW1WbE5qUU5XN2hLWTB3S2RlUmpsMUZ4ZFZQNWZ0RGlCMjR30gFvQVVfeXFMT0xaVnNyWTFrVi1TaGpqbzNFRWh1M1N1MkJHSE1VMnZIdEY0WTg3WTdwa2VYOTIxR0lobzc3d0pOYW9VNUxsSHBPQ2xLQ0tPX2ZhUkYtUTZ6VXljdzZrMnZ0M25iSURESDNHYlNIczBR?oc=5",
-   "src": "뉴스로드",
+   "t": "SK이노베이션, SK아이이테크놀로지 흡수·합병비율 1대 0.1174540 - 에너지플랫폼뉴스",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9LSVBlY2dIdUhpcnRJbHVxdE05TlhEcGNGLVU5VXJxZVpLUHQ1QTdWdFlPdXVkYTRlWGlDYnZ6Q21nTkViaWJJaGxGQ2piMW01YzRfMXdwekhYMDV3YU44ZnpIV0FETDBvYVRsQUlR0gFwQVVfeXFMUEVWV2FraHpNOEdZUGhkY0Z0RC0xNVR4OVdFME9qN3FMNXhmX3pjdm5kcWJMRktIOHlYNy1oOXk2QXF1UkgtV0NiUDd1VW5TeEhFUjhQTVJyTWR5Z1hwYTFBcWk3VzFmYXdWRW1jZS1qaw?oc=5",
+   "src": "에너지플랫폼뉴스",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
+  },
+  {
+   "d": "2026-12-23 07:40",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK이노베이션, SK아이이테크놀로지 흡수·합병비율 1대 0.1174540 - 에너지플랫폼뉴스",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9LSVBlY2dIdUhpcnRJbHVxdE05TlhEcGNGLVU5VXJxZVpLUHQ1QTdWdFlPdXVkYTRlWGlDYnZ6Q21nTkViaWJJaGxGQ2piMW01YzRfMXdwekhYMDV3YU44ZnpIV0FETDBvYVRsQUlR0gFwQVVfeXFMUEVWV2FraHpNOEdZUGhkY0Z0RC0xNVR4OVdFME9qN3FMNXhmX3pjdm5kcWJMRktIOHlYNy1oOXk2QXF1UkgtV0NiUDd1VW5TeEhFUjhQTVJyTWR5Z1hwYTFBcWk3VzFmYXdWRW1jZS1qaw?oc=5",
+   "src": "에너지플랫폼뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-23 08:12",
@@ -3674,7 +3662,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-23 08:47",
@@ -3689,7 +3677,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-23 09:10",
@@ -3718,7 +3706,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 61
+   "more": 63
   },
   {
    "d": "2026-12-23 09:58",
@@ -3818,7 +3806,22 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
+  },
+  {
+   "d": "2026-12-23 10:49",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산에너빌리티, 美 가스터빈 수주 확대에 창원공장 AI 전환 - 토요경제",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA3ZDdZSzZVd2pQdDdOc2szSXdTS0k1eDNtZm4wTldOcTAyTDFyeEk1bm55cHRtUklxMXU4R3E2YktocEhaam9qM3NROWZqbDVWcWI4UTlnNnVhRE1QM0NjVNIBb0FVX3lxTE9yTi1pMlJVeUc4elpGY2RBZWJ6R1dTbG1ndXpwOUdZa3lqRXhORGxQdEU5Z0t2MDREaFZ1NFZtcTZOQms4MzFEWXA5bFg1QmZHQk9iUGlJUWtJekk0MDV4UlJUYndFWlBpTHJYUmxEOA?oc=5",
+   "src": "토요경제",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-23 10:51",
@@ -3919,20 +3922,6 @@
    "big": false
   },
   {
-   "d": "2026-12-23 11:30",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SK이노베이션·SKIET 합병안 통과…3500억원 매수청구권 마지막 시험대 - https://www.ppss.kr/",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE43NExVa3NhYmJla19IZnMwRTFxSU91amdSckxLNjZsN3V6UjR5X2dtTVJnWk52aExLUjFnUkljUkJ3OWZBaGZqSS1ONE9LS0xXcXUwUU9MdXI4LXpvYzNfUDNzSy0?oc=5",
-   "src": "https://www.ppss.kr/",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-23 11:39",
    "s": "034730.KS",
    "nm": "SK",
@@ -3987,20 +3976,6 @@
    "ma": true,
    "warn": false,
    "big": true
-  },
-  {
-   "d": "2026-12-23 12:20",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노, SKIET 합병안 승인…주주 선택만 남았다 - 비즈워치",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wWU54X0FQVHBWcTVyazhHenVmTmxfaFZMRHk0cTZGVUItM2k5R1NzZDJuRGpHblNOVTJHMGFZRHl3TmZBX3RtWEIyWDVfTWFvRFdDLWJ0Y1NYcU83MThHaFpnLWVodjFuellkdA?oc=5",
-   "src": "비즈워치",
-   "ma": true,
-   "warn": false,
-   "big": false
   },
   {
    "d": "2026-12-23 12:24",
@@ -4099,7 +4074,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 33
   },
   {
    "d": "2026-12-23 14:10",
@@ -4226,7 +4201,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-23 15:16",
@@ -4255,7 +4230,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 145
+   "more": 150
   },
   {
    "d": "2026-12-23 15:41",
@@ -4326,7 +4301,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 86
+   "more": 89
   },
   {
    "d": "2026-12-23 16:24",
@@ -4341,7 +4316,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 148
+   "more": 155
   },
   {
    "d": "2026-12-23 16:24",
@@ -4386,20 +4361,6 @@
    "big": false
   },
   {
-   "d": "2026-12-23 16:42",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산에너빌리티, 6195억 제주 해상풍력 수주…공공주도 1호 사업 [공시pick] - 조세일보",
-   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlTTRJXzNJeFo5bWNEUnJvTERBM0FjTUJKUlN5czZQSkNUUm9nNWMwblZQTUQ5OTdMR2I1VWZadTlYN1Z4ZWg3NElMTDVMSk9EVFpGcnR4Q2dORGowbGZN?oc=5",
-   "src": "조세일보",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
    "d": "2026-12-23 17:08",
    "s": "012450.KS",
    "nm": "한화에어로스페이스",
@@ -4440,7 +4401,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-23 17:14",
@@ -4455,7 +4416,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-23 17:17",
@@ -4526,7 +4487,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-23 20:57",
@@ -4611,7 +4572,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 58
+   "more": 60
   },
   {
    "d": "2026-12-24 00:07",
@@ -4754,20 +4715,6 @@
    "big": true
   },
   {
-   "d": "2026-12-24 05:00",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산에너빌리티, 가스터빈 수주·원전 사업 순항…AI팩토리 전환으로 성장 탄력 - 뉴시스",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE84WGRvcjVLY2RraWt1aEp3eGY1dHlfaXcyU3lITGlCU0U0UmlLSE9iU1I0NnVOYW9iajRNYlpZU1dLNFVnUTdYSGdsSGN6MldMeGlTUHd4dU1HLVJLV0VYV9IBeEFVX3lxTE50c1poTjdPeWR6TlU5VmphalA2U3V1RkxDcTdtTUdBWHlPdEFiMXNSR3FPOVF2dVlsQ0tjb2o4bWVYb1EyMjJSUlNMTjhzMy1yMEFJU0ExMC1KbzlYci1ielZlNlNoTFRtUk9LRENmcnMxNkVHeEhzMw?oc=5",
-   "src": "뉴시스",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-24 05:02",
    "s": "TSLA",
    "nm": "테슬라 TSLA",
@@ -4780,7 +4727,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 05:13",
@@ -4893,7 +4840,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-24 07:12",
@@ -4908,7 +4855,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-24 08:12",
@@ -5063,7 +5010,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-24 11:17",
@@ -5078,7 +5025,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 42
+   "more": 45
   },
   {
    "d": "2026-12-24 11:35",
@@ -5093,7 +5040,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-24 11:35",
@@ -5108,7 +5055,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-24 11:36",
@@ -5167,6 +5114,20 @@
    "big": false
   },
   {
+   "d": "2026-12-24 12:36",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "제주 바다로 가는 국산 10㎿ 터빈···두산에너빌리티 6195억 수주 - 뉴스웨이",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9scXM5RWlNUEpjZ01TSVZQX1BkRjBvYWxZS3k3OFp0S2hWWUwxTGNnWnFuLWlsRnFBNmdmdkNHeTRRNVFrbHRsZ3dWTzZJQ3ctOTVPRG96cHJvUHl1ZGh5TTJSbVdYbERUbEE?oc=5",
+   "src": "뉴스웨이",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-24 13:00",
    "s": "000660.KS",
    "nm": "SK하이닉스",
@@ -5207,7 +5168,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-24 13:40",
@@ -5264,7 +5225,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 54
   },
   {
    "d": "2026-12-24 14:17",
@@ -5279,7 +5240,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-24 14:20",
@@ -5324,6 +5285,20 @@
    "big": false
   },
   {
+   "d": "2026-12-24 15:10",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK이노베이션 9만2200원…SK아이이테크놀로지 합병 채권자 보호 절차 - 잡포스트",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4zWlJXZjhTSkU5aHJrV3FOQnd0NnNNc2ZkeU1kX0ppT2IwaU5FVmg5dUFSWGxJOVBQZlo5Sk9YMmFseFlmUE4xTFNnTEhhT3gtRTBBcTF1Nm9OQlFTR2plMUhYS0N0dGY1MGlDT2NR0gFyQVVfeXFMUEZndTY3SFRKUk16a210NE84SHJoZmhKUWdpay1KSnlVcUJGLUlFNmRaM0ZwV0lSQzRyTkNiX3JmU2lHazF1amc1SkVjekI1Ri1WQjYwaF9CY3AwaHRWQXBRekhtM3VBQlp5cWxyb0JJS1FR?oc=5",
+   "src": "잡포스트",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-24 15:13",
    "s": "009540.KS",
    "nm": "HD한국조선해양",
@@ -5350,7 +5325,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 22
+   "more": 26
   },
   {
    "d": "2026-12-24 16:20",
@@ -5379,7 +5354,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-24 16:47",
@@ -5408,7 +5383,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-24 16:51",
@@ -5423,7 +5398,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-24 16:53",
@@ -5508,7 +5483,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-24 19:09",
@@ -5803,6 +5778,34 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-25 17:57",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[시장추적] 12월 GS건설의 폭풍 재건축·재개발 수주...반등 승부수인가, 독인가? - https://www.moneystorm.kr/",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1oS0ROa1FKQ1E0R3FMV28zdUI4X0tUUnpyWWNBMndubi0tZGM5UXdSQW5iREVyak9uUDBMbFk5MWlFNnFTVWRMVEpLcmtWUmQ3VzYzai01RTJ6MXBwUkpndFgteVF0NlRTS1Qw?oc=5",
+   "src": "https://www.moneystorm.kr/",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-25 18:50",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "Warning for Anthropic at $2.1 Trillion: It’s “Producing Risk Faster Than We Can Assess It,” per David Sacks",
+   "u": "https://www.tikr.com/blog/warning-for-anthropic-at-2-1-trillion-its-producing-risk-faster-than-we-can-assess-it-per-david-sacks?ref=yahoofinance&tlnk=yf-261225-fhp2hxvj&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
   }
  ]
 }
