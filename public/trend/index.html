@@ -1840,6 +1840,9 @@ const HOLD={"us":["2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-03-2
 const shut=(kr,d)=>[0,6].includes(new Date(d+'T00:00').getDay())||HOLD[kr?'kr':'us'].includes(d);
 const mktMin=(kr,t)=>{const d=new Date(new Date(t||Date.now()).toLocaleString('en-US',{timeZone:kr?'Asia/Seoul':'America/New_York'}));return shut(kr,ymd(d))?-1:d.getHours()*60+d.getMinutes()};
 const usEnd=t=>HOLD.early.includes(ymd(new Date(new Date(t||Date.now()).toLocaleString('en-US',{timeZone:'America/New_York'}))))?780:960;
+// 그 거래소 날짜(d) 다음 장이 열리는 때: 휴장일·주말을 건너뛰고, 미국은 서머타임이면 한국 밤 10:30·아니면 11:30 (2026-12-25 해기 "미국장이지만 나는 한국시간이니")
+const opAfter=(kr,d)=>{let n=addDays(d,1);while(shut(kr,n))n=addDays(n,1);if(kr)return new Date(n+'T09:00:00+09:00');const a=new Date(n+'T22:30:00+09:00'),h=+a.toLocaleString('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'});return h===9?a:new Date(+a+36e5)};
+const opTxt=(kr,d)=>{const t=new Date(+opAfter(kr,d)+9*36e5),h=t.getUTCHours();return`${t.getUTCMonth()+1}/${t.getUTCDate()}(${'일월화수목금토'[t.getUTCDay()]}) ${h<12?'아침 '+h:'밤 '+(h-12)}:${pad(t.getUTCMinutes())}`};
 const sesOpen=(s,t)=>{const kr=isKR(s),m=mktMin(kr,t);return kr?m>=540&&m<930:m>=570&&m<usEnd(t)};
 // 내 주식의 조정장 손절선 (12/25 고침): 시험한 규칙(model_bt X_DEF=1) 그대로 — 조정장에 들어선 날(mk.bf)보다 먼저 산 종목만, 그날 종가의 -5%로 한 번만.
 // 전에는 조정장 내내 장중 값의 -5%로 계속 올렸는데, 시험한 적 없는 방식이었음. 겨루기 계좌는 쌓인 기록이 섞이지 않게 옛 방식 그대로(my 없이 부름)
@@ -2134,7 +2137,9 @@ async function acctRun(){if(/[?&]fill=1/.test(location.search)){let S=null;try{c
     if(await acctDay(S.cz2,D,czWho(X),fx,L))await czSwap(S.cz2,D,X,fx,L)}
   S.asof=D.asof;S.fx=Math.round(fx*100)/100;S.t=new Date().toISOString();S.ran=[r1,r2];return S}
 let SLP=null;const loadSell=()=>SLP||(SLP=fetch('cz2_sell.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null));
-let ACP=null;const loadAcctS=()=>ACP||(ACP=fetch('acct.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null));
+// 보여 줄 때만 한국 날짜로 (2026-12-25): 12/18~12/25에는 서버가 런던 날짜로 적어, 한국 아침에 한 일이 하루 이르게 적혀 있음(적은 날 = 미국 종가 날) → 다음 날로. '다음 장'은 한국 날짜·시각으로. 서버 기록은 안 고침
+const kstS=S=>{if(S)for(const k in S){const A=S[k];if(!A||!Array.isArray(A.hist))continue;A.hist.forEach(h=>{if(h[2]===h[0])h[2]=addDays(h[0],1)});(A.tl||[]).forEach(r=>{if(r[3])return;if(r[2]===r[0])r[2]=addDays(r[0],1);r[1]=(r[1]||[]).map(t=>/^[A-Z][A-Z0-9.\-]* \d+주 /.test(t)?String(t).replace('다음 장 시작가로',opTxt(false,r[0])+' 시작가로'):t)})}return S};
+let ACP=null;const loadAcctS=()=>ACP||(ACP=fetch('acct.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).then(kstS).catch(()=>null));
 // 지금 값 (12/08 해기 "오늘자 수익률이 없어"): 서버는 아침에 종가로만 적어서 밤 장중에는 그래프가 지난 종가에서 멈춰 있었고, '나'만 지금 값이라 같은 날끼리 견주지 못했음.
 // 서버 기록(asof) 뒤에 새 장(a)이 있으면 그 장의 지금 가격으로 계좌 값을 폰에서 셈. 서버 계좌는 안 건드리고(보여 주기만), 아침 판단이 오면 그 값으로 바뀜.
 // 아침 운용과 같게: 그 장에서 손절선에 닿은 종목은 손절 값(시작가가 더 낮으면 시작가)으로 셈
@@ -2148,13 +2153,13 @@ async function acctExt(A,fx){let v=(A.hist.at(-1)||[])[1]||0;const pos=await Pro
 function mirE(E,S,mv,lv){const st=S.start,A=S.mm;if(!E||E.srv!==st.d){let my=mv;const o=E&&E.hist&&E.hist.find(x=>x[0]===st.asof);if(o&&o[2]>0)my=o[2];E={srv:st.d,start:{d:st.d,my,e0:st.cash},hist:[]}}
   const old=new Map((E.hist||[]).map(x=>[x[0],x])),L=A.hist.length-1;
   Object.assign(E,{cash:A.cash,loan:0,pos:A.pos,pend:A.pend||[],tl:A.tl,asof:A.asof,buys:A.buys||[]});
-  E.hist=A.hist.map(([a,v,ld],i)=>{const o=old.get(a);return[a,v,o&&o[2]>0&&(i<L||lv)?o[2]:i===0?E.start.my:mv,(o&&o[3])||ld||today()]});E.live=lv?{...lv,m:Math.round(mv)}:null;saveEng(E);return E}
+  E.hist=A.hist.map(([a,v,ld],i)=>{const o=old.get(a);return[a,v,o&&o[2]>0&&(i<L||lv)?o[2]:i===0?E.start.my:mv,ld||(o&&o[3])||today()]});E.live=lv?{...lv,m:Math.round(mv)}:null;saveEng(E);return E}
 function mirC(S){const A=S.cl,C={start:{d:S.start.d,asof:S.start.asof,base:S.start.cash,c0:S.start.cash},cash:A.cash,loan:0,pos:A.pos,pend:A.pend||[],tl:A.tl,asof:A.asof,buys:A.buys||[],hist:A.hist,wait:A.wait||0};saveCl(C);return C}
 // ===== Claude 계좌: 같은 돈·같은 미너비니 규칙(한 번 위험·손절·팔기·하루 2종목). 다른 건 '무엇을 사나'뿐 — Claude가 claude.json에 날짜와 함께 미리 적은 판단 =====
 const CLK='tt-cl',loadCl=()=>{try{return JSON.parse(localStorage.getItem(CLK)||'null')}catch(e){return null}},saveCl=e=>{try{const s=JSON.stringify(e);if(localStorage.getItem(CLK)===s)return;localStorage.setItem(CLK,s)}catch(_){}syncPush()};
 let CJP=null;const loadCJ=()=>CJP||(CJP=fetch('claude.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null));
-// 판단은 그 신호 다음 장이 열리기 전(미국 밤 11:30, 한국 아침 9시)에 적힌 것만 쓴다 — 결과를 보고 고르지 않게
-function clDL(s,sd){const[a,b,c]=sd.split('-').map(Number),nx=new Date(Date.UTC(a,b-1,c+1)).toISOString().slice(0,10);return new Date(nx+(isKR(s)?'T09:00:00+09:00':'T23:30:00+09:00'))}
+// 판단은 그 신호 다음 장이 열리기 전(미국 밤 11:30·서머타임 10:30, 한국 아침 9시, 휴장일은 건너뜀)에 적힌 것만 쓴다 — 결과를 보고 고르지 않게
+const clDL=(s,sd)=>opAfter(isKR(s),sd);
 // 판단 찾기: 그 신호 다음 장 시작 전에, 30일 안에 적힌 것 중 나중 것 (산다/안 산다). 30일 넘은 판단은 새로 판단해야 쓴다
 function clJ(J,s,sd){if(!J||!sd)return null;const dl=+clDL(s,sd),ok=x=>x&&+new Date(x.t)<dl&&+new Date(x.t)>=dl-30*864e5,y=J.yes&&J.yes[s],n=J.no&&J.no[s],Y=ok(y)?y:null,N=ok(n)?n:null;
   return Y&&(!N||N.t<=Y.t)?{v:'yes',x:Y}:N?{v:'no',x:N}:null}
@@ -2436,7 +2441,7 @@ function claudeNow(S){const row=el('div',{class:'ar'}),hm=d=>`${String(d.getHour
     put=(k,cx,b,sm)=>row.replaceChildren(el('span',{class:'chip',cx,text:k}),el('span',{},[el('b',{cx:'dots dotl',text:'Claude · '+b}),sm?el('small',{cx:'dots dotl',text:sm}):null]));
   const plan=st=>{const now=new Date(),buy=((S.cl&&S.cl.pend)||[]).filter(o=>o.side==='buy');
     if(buy.length){const w=buy.map(o=>o.nm||nmBig(o.s)).join(', '),pd=buy.filter(o=>o.when).map(o=>({open:'바로 사기',m30:'30분 뒤',wait:'기다림'})[o.when]);
-      return put('살 예정','new',`${w} · 다음 장 시작에`,pd.length?`장 전 판단: ${pd.join(', ')}`:'장 직전에 장 전 가격을 보고 언제 살지 한 번 더 골라요')}
+      return put('살 예정','new',`${w} · ${opTxt(isKR(buy[0].s),buy[0].d)}`,pd.length?`장 전 판단: ${pd.join(', ')}`:'장 직전에 장 전 가격을 보고 언제 살지 한 번 더 골라요')}
     // 예약 (한국 시각): 공부 0·2·4·12·14·16·18·20·22시 27분(맥이 깨움) · 물길 만들기 7:17 · 아침 판단 화~토 6:37
     const ev=[];for(let i=0;i<2;i++){const d0=new Date(now);d0.setDate(d0.getDate()+i);const at=(h,m)=>{const x=new Date(d0);x.setHours(h,m,0,0);return x};
       [0,2,4,12,14,16,18,20,22].forEach(h=>ev.push([at(h,27),'공부']));ev.push([at(7,17),'물길 만들기']);const y0=addDays(ymd(d0),-1);if(!shut(false,y0)||!shut(true,y0))ev.push([at(6,37),'판단'])}

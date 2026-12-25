@@ -81,7 +81,7 @@ def main():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_page()
+        pg = b.new_page(timezone_id='Asia/Seoul')   # 서버는 런던 시각이라 '한 날'이 하루 이르게 적혔음 (2026-12-25) → 폰과 같은 한국 시각으로
         logs = []
         pg.on('console', lambda m: logs.append(m.text) if m.type == 'error' else None)
         pg.goto(f'http://127.0.0.1:{PORT}/trend/?demo=acctrun' + ('&fill=1' if '--fill' in sys.argv else '&ask=1' if '--ask' in sys.argv else '') + ''.join('&' + x[4:] for x in sys.argv if x.startswith('--q=')), wait_until='domcontentloaded')

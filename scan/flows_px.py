@@ -136,7 +136,7 @@ try:
     # 그날의 선택을 굳혀 적기: claude.json은 종목마다 판단을 하나만 들고 있어서 같은 종목을 다시 판단하면 옛 신호의 판단이 사라지고,
     # 계좌의 '한 일'(tl)도 60줄만 남는다 → 판단 마감(신호 다음 장 시작 전, 앱 clDL과 같음)이 지나면 신호 줄에 한 번 적고 다시 안 바꾼다
     try:
-        import re, datetime as dt
+        import re, datetime as dt, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import closed_day
         KST = dt.timezone(dt.timedelta(hours=9)); now = dt.datetime.now(KST)
         CJ = json.load(open(os.path.join(OUT, 'claude.json'))); AC = json.load(open(os.path.join(OUT, 'acct.json')))
         tm = lambda x: dt.datetime.fromisoformat(str(x['t']).replace('Z', '+00:00'))
@@ -144,8 +144,7 @@ try:
         except Exception: CK = None
         def cjudge(sym, d, J=None):
             J = CJ if J is None else J
-            y, m, dd = map(int, d.split('-')); nx = dt.date(y, m, dd) + dt.timedelta(days=1); kr = sym[:6].isdigit()
-            dl = dt.datetime(nx.year, nx.month, nx.day, 9 if kr else 23, 0 if kr else 30, tzinfo=KST)
+            dl = closed_day.next_open('kr' if sym[:6].isdigit() else 'us', d)   # 휴장일·서머타임까지 맞춘 다음 장 시작 (2026-12-25)
             if now < dl + dt.timedelta(hours=2): return None   # 아직 판단이 들어올 수 있음 → 굳히지 않음
             def ok(x):
                 try: return x if (x and dl - dt.timedelta(days=30) <= tm(x) < dl) else None

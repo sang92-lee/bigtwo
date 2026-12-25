@@ -20,6 +20,15 @@ def shut(mk, d):
     return d.weekday() >= 5 or d.isoformat() in (KR if mk == 'kr' else US)
 
 
+def next_open(mk, d):
+    """거래소 날짜 d(글자) 다음 장이 열리는 때. 휴장일·주말은 건너뛰고 서머타임도 맞음"""
+    n = datetime.date.fromisoformat(d) + datetime.timedelta(days=1)
+    while shut(mk, n):
+        n += datetime.timedelta(days=1)
+    kr = mk == 'kr'
+    return datetime.datetime(n.year, n.month, n.day, 9, 0 if kr else 30, tzinfo=ZoneInfo('Asia/Seoul' if kr else 'America/New_York'))
+
+
 def last_us_weekday(ny):
     """뉴욕 시각으로 장이 끝나고 30분 지난 가장 최근 평일 (휴장일이어도 그대로)"""
     d = ny.date()
