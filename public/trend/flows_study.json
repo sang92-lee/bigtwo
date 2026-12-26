@@ -1,166 +1,6 @@
 [
  {
   "d": "2026-12-16",
-  "id": "fin",
-  "k": "금융",
-  "new": false,
-  "q": "연준·한은이 금리를 올리는데 왜 금융으로 돈이 안 오고 오히려 빠지나?",
-  "reason": "공부 뒤 큰 소식 1건: [초점] 3.1조 붓고도 적자인데 인니선 “인수 논의”…이재근 KB금융 회장의 ‘부코핀 부메랑’ - 알파경제",
-  "flowing": "no",
-  "flow_note": "금융 ETF(XLF) 20일 -8.6%, 석 달 -5.3%로 50·200일선 아래예요. 큰 은행 업종 36점, 손보 60점이에요. 4종목 중 50일선 위는 버크셔 하나, 큰 거래량 오른 날 3·내린 날 6이에요.",
-  "num": {
-   "n": 4,
-   "r1m": -9.2,
-   "r3m": -13.0,
-   "a50": 1,
-   "a200": 2,
-   "a50h": [
-    2,
-    1,
-    1
-   ],
-   "acc": 3,
-   "dis": 6,
-   "pw": 1,
-   "tr": "down"
-  },
-  "hyp": [
-   {
-    "t": "금리가 더 오래 높을 거라는 걱정(경기·신용)이 은행을 누름",
-    "for": [
-     "연준 12/9 인상(4.00~4.25%), 2027년 말 4.6% 전망. 다음 날 은행지수 -3%, 8월보다 21%↓ (뉴스랜턴·여러 보도 2026-12-10)",
-     "한은 인상에도 12/10~14 3거래일 하나 -9.63%, KB -6.36%. 경기둔화 걱정·외국인 매도 (스페셜타임스 2026-12)",
-     "XLF 20일 -8.6%, 큰 은행 업종 36점 (아래 숫자)"
-    ],
-    "against": [
-     "은행지수 하락의 약 73%는 연준 결정 전에 나옴 (The Private Banker 2026-12-12)",
-     "뱅크오브아메리카는 12월 콘퍼런스에서 대출 손실이 '큰일 아님'이라고 함. 실제 부실 숫자는 아직 없음"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "AI 데이터센터 돈줄 걱정·거래 수수료 감소가 투자은행을 누름",
-    "for": [
-     "블루아울, 250억 달러 아시아 데이터센터 매각 보류(블룸버그 보도). 같은 날 골드만·모건스탠리가 은행 하락 앞장 (Benzinga 2026-12-10)",
-     "7월 고점 대비 골드만 -31%, 모건스탠리 -29% (Private Banker 2026-12-12)"
-    ],
-    "against": [
-     "그날 11개 업종 모두 하락해서 매각 보류만 탓하기 어려움",
-     "가장 많이 빠진 곳은 소비자 대출 은행 캐피털원(-35%)으로 AI와 거리가 멂"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "금융 안에서도 보험·거래소·결제는 버팀",
-    "for": [
-     "버크셔 석 달 +8.6%, 50일선 위. 손보 업종 60점 대 큰 은행 36점 (아래 숫자)",
-     "추천 목록에 손보 PLMR·SLDE, 거래소 NDAQ, 보험중개 AJG, MORN, V, MA는 있고 은행은 없음"
-    ],
-    "against": [
-     "버크셔도 한 달 -4.8%이고, 왜 버티는지(금리와의 관계)는 검색으로 확인 못 함"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "금리는 정말 올랐지만, 금융으로 돈이 오지 않고 빠지는 중이에요. '더 오래 높은 금리 → 경기·신용 걱정'과 'AI 돈줄·거래 수수료 걱정'이 맞서고, 둘 다 반대 근거가 있어요. 실제 부실 숫자가 아직 없어서 하나로 정하지 못했어요.",
-  "why": "",
-  "wrong": "금리가 이유가 아니라면, 연준이 2027년 인상을 줄인다는 신호를 줘도 은행이 오르지 않을 거예요. 1월 실적에서 대손충당금이 크게 늘면 금리보다 신용 문제가 본체예요.",
-  "next": "1월 중순 미국 대형 은행 4분기 실적(대손충당금·순이자이익), 은행지수 146~153 회복 여부, 1월 연준·한은 회의(날짜 확인 필요)를 봐요.",
-  "chain": [],
-  "chk": [
-   "헤지펀드 금융 비중 10년 최고: 확인 못 함. 모건스탠리 3분기 분석에선 기술·헬스케어·에너지가 앞이고 금융은 작은 순매수예요",
-   "연준 12/9 0.25%p 인상 4.00~4.25%(12대 0), 2027년 말 4.6%: 맞음 (2차 보도 여러 곳)",
-   "연준 위원 18명 중 17명이 두세 번 더: 확인 못 함. 가운데 값이 2027년 두 번 더 인상인 것만 확인했어요",
-   "한은 3.00%→3.25% 인상: 맞음 (11월 26일 금통위로 보도)",
-   "은행지수 하루 -3%, 152.90, 8월보다 -21.1%: 대체로 맞음. 12/15엔 146.16, 25% 가까이 아래라는 보도도 있어요"
-  ],
-  "src": [
-   {
-    "t": "Eight Major U.S. Bank Stocks Enter Bear Market After Fed's Hawkish December Rate Hike",
-    "u": "https://newslantern.com/news/27738/2026-12-10/eight-major-u-s-bank-stocks-enter-bear-market-after-fed-s-hawkish",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "KBW Bank Index Falls More Than 20% Below Its August Peak as Fed Hikes and New Capital Rule",
-    "u": "https://leprivatebanker.com/2026/12/12/kbw-bank-index-falls-more-than-20-below-its-august-peak-as-fed-hikes-and-new-capital-rules-fail-to-stem-the-slide/",
-    "d": "2026-12-12"
-   },
-   {
-    "t": "Goldman down 31%, Bank of America 30%: eight big bank stocks are in a bear market",
-    "u": "https://thecompanychronicle.com/story/bank-stocks-bear-market-kbw-index-december-11-2026",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "Blue Owl's $25 Billion Data Center Deal Stalls As Buyers Balk At Valuation",
-    "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64041438/blue-owls-25-billion-data-center-deal-stalls-as-buyers-balk-at-valuation",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "기준금리 인상에도 은행주 약세…경기둔화 우려에 외국인 매도",
-    "u": "https://www.specialtimes.co.kr/news/articleView.html?idxno=498169",
-    "d": "2026-12-14"
-   },
-   {
-    "t": "한국투자증권 \"12월 은행주 비중 확대 적기.. KB금융 최선호주\"",
-    "u": "https://www.g-enews.com/article/Economy/2026/12/20261207092505336544093b5d4e_1",
-    "d": "2026-12-07"
-   },
-   {
-    "t": "[초점] 3.1조 붓고도 적자인데 인니선 \"인수 논의\"…이재근 KB금융 회장의 '부코핀 부메랑'",
-    "u": "https://www.alphabiz.co.kr/news/articleView.html?idxno=203847",
-    "d": "2026-12-16"
-   }
-  ],
-  "px": {
-   "JPM": 294.09,
-   "BRK-B": 561.38,
-   "105560.KS": 135700.0,
-   "138040.KS": 119100.0
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-12-10",
-    "t": "블루아울이 250억 달러 아시아 데이터센터 매각 보류, AI 돈줄 걱정이 투자은행으로 번짐",
-    "hit": "블루아울 주가 -4.4%. 매각 희망가는 5월 300억 달러 넘게에서 200~250억 달러로 내려옴",
-    "who": [
-     {
-      "n": "Benzinga",
-      "d": "2026-12-10",
-      "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64041438/blue-owls-25-billion-data-center-deal-stalls-as-buyers-balk-at-valuation"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-12-14",
-    "t": "한은이 금리를 올렸는데도 12/10~14 3거래일 하나 -9.63%, 우리 -8.97%, 신한 -6.69%, KB -6.36%. 고위험 주택담보대출 위험가중치를 3배로 올리는 규제도 겹쳤어요",
-    "s": "스페셜타임스",
-    "u": "https://www.specialtimes.co.kr/news/articleView.html?idxno=498169"
-   },
-   {
-    "b": "",
-    "d": "2026-12-15",
-    "t": "인도네시아 협동조합 장관이 2027년까지 KB뱅크(옛 부코핀) 과반 인수를 목표로 논의했다고 말했고, 국민은행은 부인했어요. 투입 3.1조 원, 누적 적자 1.8조 원(언론 추산)",
-    "s": "알파경제",
-    "u": "https://www.alphabiz.co.kr/news/articleView.html?idxno=203847"
-   },
-   {
-    "b": "",
-    "d": "2026-12-12",
-    "t": "미국이 은행 자본 규제를 약 350억 달러 줄이는 개정을 확정했는데도 은행주 하락을 못 막았어요",
-    "s": "The Private Banker",
-    "u": "https://leprivatebanker.com/2026/12/12/kbw-bank-index-falls-more-than-20-below-its-august-peak-as-fed-hikes-and-new-capital-rules-fail-to-stem-the-slide/"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-16",
   "id": "sec",
   "k": "보안",
   "new": false,
@@ -13521,5 +13361,213 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2026-12-27",
+  "id": "j-well-eab3a0eba0",
+  "k": "시니어주거",
+  "new": true,
+  "q": "베이비붐 세대 80세 진입에 시니어 주거로 돈이 오나, 이유는 공급 바닥인가 인수 덩치 키우기인가?",
+  "reason": "지도에 없는 후보 · Claude 판단가 2026-12-04에 한 이야기",
+  "flowing": "yes",
+  "flow_note": "웰타워가 12월 22일 사상 최고가 258.32달러예요(1년 +38%). 추천 목록에서 상대강도 85예요. 부동산 ETF는 석 달 +9.7%로 업종 2위예요. 다만 리츠 그룹 점수는 56점으로 중간이에요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "새 공급이 바닥인데 80세 인구가 늘어 입주율·방값이 같이 올라요",
+    "for": [
+     "NIC 3분기: 31개 주요 시장 입주율 90.4%, 21분기 연속 상승, 재고 증가 0.4%(2차 출처) (NIC·Senior Housing News 2026-10-01)",
+     "웰타워 3분기: 기존 시설 이익 +21.0%(16분기 연속 20%대), 입주율 +3.2%p, 방값 +5.3% (실적 발표 2026-10-26)",
+     "벤타스 3분기: 미국 기존 시설 이익 +17%, 미국 입주율 +3.2%p로 90% 위 (실적 발표 2026-10-27)"
+    ],
+    "against": [
+     "80~84세가 해마다 50만 명 는다는 건 전망치예요. 하버드 주택연구소는 베이비붐 가구가 2015~2025년에 350만 줄었다고 해요",
+     "운영사 브룩데일 입주율은 10월 83.5%로 아직 90% 아래예요. 좋아지는 정도가 회사마다 달라요 (3분기 실적 발표)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "대형 리츠가 주식을 찍어 시설을 사들이며 덩치를 키워요",
+    "for": [
+     "웰타워는 1~9월 운영형 시설 80.6억 달러, 임대형 25.3억 달러를 인수했어요 (분기 보고서 2026-09-30분)",
+     "웰타워 총매출은 +38~41%인데 기존 시설 매출은 +9.1%예요. 매출 증가 대부분이 인수에서 나와요(추천 목록·실적 발표)"
+    ],
+    "against": [
+     "75억 달러 주식 수시 발행 계획과 자산 매각이 주당 이익을 묽게 할 수 있어요 (3분기 실적 발표·2026-10-26)",
+     "3분기 주당 순이익이 0.54달러로 예상치 0.65달러에 못 미쳤어요 (Investing.com 2026-10-26)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "금리가 내려 리츠 전반의 값이 다시 매겨져요",
+    "for": [
+     "부동산 ETF가 석 달 +9.7%, 50일선 위·오름이에요(받은 숫자)",
+     "벤타스는 연간 가이던스를 올리면서 금리·환율이 일부 깎아 먹었다고 했어요 (2026-10-27)"
+    ],
+    "against": [
+     "리츠 업종 그룹 점수는 56점으로 중간이에요. 시니어 주거만 따로 센 거예요",
+     "12월 금리는 확인 못 했어요. 확인한 마지막 숫자는 8월 10년물 4.65%로 1년 범위의 위쪽이에요"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "공급 바닥과 입주율 상승은 업계 통계와 두 대형 리츠 실적이 함께 받쳐 줘서 근거가 튼튼해요. 다만 지도에 이미 있는 '시니어주거(시니어 주거 리츠)' 물길과 같은 이야기라 새 물길이 아니에요. 그 물길의 '운영형 리츠' 갈래로 붙이면 돼요.",
+  "why": "",
+  "wrong": "NIC 입주율이 다시 떨어지거나 착공이 크게 늘고, 웰타워·벤타스의 기존 시설 이익 증가가 10%대 초반으로 꺾이면 틀린 거예요. 인건비가 튀어 이익률이 줄어도 그래요.",
+  "next": "2027년 1월 초 NIC 4분기 입주율(90.4% 넘나), 1월 브룩데일 11·12월 입주율(83.5% 넘나), 2월 웰타워 2027년 기존 시설 이익 가이던스(+15% 넘나)",
+  "chain": [
+   {
+    "n": "운영형 리츠",
+    "sub": "입주율 직접",
+    "note": "새 건물이 거의 안 지어져서, 이미 건물을 가진 곳이 입주율·방값 상승을 이익으로 바로 가져가요. 운영 이익을 리츠가 직접 받는 구조라 인건비 위험도 같이 떠안아요.",
+    "cos": [
+     "웰타워 WELL",
+     "아메리칸헬스케어리츠 AHR",
+     "벤타스 VTR"
+    ],
+    "why": [
+     {
+      "nm": "웰타워 WELL",
+      "why": "기존 시설 이익 +21.0%, 입주율 +3.2%p, 주당 운영이익 +24.6%. 12월 사상 최고가"
+     },
+     {
+      "nm": "아메리칸헬스케어리츠 AHR",
+      "why": "3분기 기존 시설 이익 +28.2%, 연간 가이던스 23~26%로 올림"
+     },
+     {
+      "nm": "벤타스 VTR",
+      "why": "미국 기존 시설 이익 +17%, 입주율 +3.2%p, 연간 가이던스 15~17% 유지"
+     }
+    ]
+   },
+   {
+    "n": "운영사",
+    "sub": "만회 단계",
+    "note": "입주율이 아직 낮은 운영사는 더 오를 여지가 크지만, 인건비와 빚 부담을 직접 떠안아요.",
+    "cos": [
+     "브룩데일 BKD"
+    ],
+    "why": [
+     {
+      "nm": "브룩데일 BKD",
+      "why": "입주율이 1월 82.3%에서 10월 83.5%로 올랐어요(월말 84.4%)"
+     }
+    ]
+   },
+   {
+    "n": "임대형 리츠",
+    "sub": "임대료 받음",
+    "note": "시설을 빌려주고 임대료를 받아서, 운영사가 좋아지면 임대료를 떼일 위험이 줄어요.",
+    "cos": [
+     "LTC 프로퍼티스 LTC"
+    ],
+    "why": [
+     {
+      "nm": "LTC 프로퍼티스 LTC",
+      "why": "추천 목록에서 매출 +60~95%, 상대강도 79. 성장 이유는 확인 못 함"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "'기존 시설 이익 +21%(입주율 +3.2%p)': 맞음. 웰타워 3분기 운영형 시설 이익 +21.0%, 입주율 +320bp예요",
+   "'새 공급은 바닥': 맞음. NIC 재고 증가 0.4%(2차 출처), 공사 중 물량 16,159실로 분기에 -1.0%예요",
+   "'매출 대부분이 인수': 대체로 맞음. 총매출 +38~41%인데 기존 시설 매출은 +9.1%, 1~9월 인수 약 106억 달러예요",
+   "'금리 역풍': 확인 못 함. 12월 금리 자료는 못 찾았고, 벤타스는 금리가 가이던스를 일부 깎았다고만 했어요",
+   "'붐빔': 맞음. 웰타워 1년 +38%, 시가총액 약 1,890억 달러, 12월 S&P500에서 혼자 신고가인 날도 있었어요"
+  ],
+  "src": [
+   {
+    "t": "Welltower Reports Third Quarter 2026 Results",
+    "u": "https://welltower.investorroom.com/2026-10-26-Welltower-Reports-Third-Quarter-2026-Results",
+    "d": "2026-10-26"
+   },
+   {
+    "t": "Welltower 10-Q (2026-09-30분기)",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000766704/000076670426000046/well-20260930.htm",
+    "d": "2026-10-27"
+   },
+   {
+    "t": "Ventas Reports 2026 Third Quarter Results",
+    "u": "https://www.sec.gov/Archives/edgar/data/0000740260/000074026026000026/q32026earningsrelease.htm",
+    "d": "2026-10-27"
+   },
+   {
+    "t": "Senior Housing Occupancy Nears Record High as Majority of Markets Surpass 90%",
+    "u": "https://www.nic.org/news-press/senior-housing-occupancy-nears-record-high-as-majority-of-markets-surpass-90/",
+    "d": "2026-10-01"
+   },
+   {
+    "t": "Brookdale Senior Living 3Q26 earnings release",
+    "u": "https://www.sec.gov/Archives/edgar/data/0001332349/000133234926000070/a3q26earningsrelease.htm",
+    "d": "2026-11-05"
+   },
+   {
+    "t": "American Healthcare REIT Sets Bar Higher for SHOP",
+    "u": "https://seniorhousingnews.com/2026/11/06/american-healthcare-reit-sets-bar-higher-for-shop-to-fuel-next-growth-stage/",
+    "d": "2026-11-06"
+   },
+   {
+    "t": "Welltower stock hits all-time high at 258.32 USD",
+    "u": "https://za.investing.com/news/stock-market-news/welltower-stock-hits-alltime-high-at-25832-usd-93CH-4640830",
+    "d": "2026-12-22"
+   },
+   {
+    "t": "Seniors Housing Outlook 2026: Demand Rises as Supply and Affordability Tighten",
+    "u": "https://www.marcusmillichap.com/research/special-report/2026/10/seniors-housing-outlook-2026-demand-rises-as-supply-and-affordability-tighten",
+    "d": "2026-10-01"
+   },
+   {
+    "t": "As Baby Boomers Age, Housing Demand Faces a Rising Headwind",
+    "u": "https://www.jchs.harvard.edu/blog/baby-boomers-age-housing-demand-faces-rising-headwind",
+    "d": "2026-01-01"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-10-26",
+    "t": "웰타워 3분기 주당 순이익이 예상에 못 미쳐 실적 발표 뒤 주가가 내렸어요",
+    "hit": "주당 순이익 0.54달러, 예상치 0.65달러. 주당 운영이익 1.67달러(+24.6%)는 좋았어요",
+    "who": [
+     {
+      "n": "Investing.com 실적 발표 ",
+      "d": "2026-10-26",
+      "u": "https://www.investing.com/news/transcripts/earnings-call-transcript-welltower-posts-mixed-q3-2026-results-as-shares-fall-93CH-4976089"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-11-06",
+    "t": "아메리칸헬스케어리츠는 기존 시설 매출이 +9%인데 비용은 +0.8%만 늘어서 이익이 +28.2% 뛰었어요. 입주율이 차면 비용보다 매출이 훨씬 빨리 늘어요",
+    "s": "Senior Housing News",
+    "u": "https://seniorhousingnews.com/2026/11/06/american-healthcare-reit-sets-bar-higher-for-shop-to-fuel-next-growth-stage/"
+   },
+   {
+    "b": "",
+    "d": "2026-10-26",
+    "t": "웰타워는 불법 체류 노동자 관련 정책이 바뀌어 건설 인력이 줄고 건축비가 올랐다고 했어요. 새 공급이 2030년 넘어서까지 막힐 거라고 봐요",
+    "s": "웰타워 3분기 사업 설명 자료",
+    "u": "https://welltower.com/wp-content/uploads/2026/10/Business-Update-3Q26_vF5.pdf"
+   },
+   {
+    "b": "",
+    "d": "2026-10-01",
+    "t": "주요 시장 절반 넘게 평균 입주율이 90% 이상이에요. NIC는 2030년까지 약 57.6만 실이 더 필요한데 한 해 약 1만 실밖에 안 지어진다고 봐요(2차 출처)",
+    "s": "Senior Housing News",
+    "u": "https://seniorhousingnews.com/2026/10/01/more-than-half-of-primary-markets-have-90-average-senior-living-occupancy-or-higher/"
+   }
+  ],
+  "applied": false
  }
 ]
