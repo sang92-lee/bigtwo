@@ -1,8 +1,8 @@
 {
- "t": "2026-12-26T08:30:05+09:00",
+ "t": "2026-12-26T12:27:44+09:00",
  "n": 400,
- "new": 3,
- "fails": 3,
+ "new": 1,
+ "fails": 13,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -133,20 +133,6 @@
   "SEI": "Solaris"
  },
  "items": [
-  {
-   "d": "2026-12-19 12:00",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK네트웍스, FSK L&S 지분 100% 인수…반도체·이차전지 물류 역량 강화 - IT비즈뉴스",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01NHdEMjcxTDNkOXIwSFdGem5xT0pKX21DTVFTanhwOTQ3V3NQbGszZHEtdHFYWG1DMTc0X2d4XzJQU083ZlRPRGVCbUx6ZlRKeVJpSW5JMmo5aUYzZHg5bW1WUzloUi1rOWJaRA?oc=5",
-   "src": "IT비즈뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-19 12:31",
    "s": "035760.KQ",
@@ -5780,6 +5766,20 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-26 04:50",
+   "s": "PANW",
+   "nm": "팔로알토 PANW",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "Warning for Palo Alto: Cyber’s 74% Margins Mean a Fight “Into the Stone Age,” per Josh Brown",
+   "u": "https://www.tikr.com/blog/warning-for-palo-alto-cybers-74-margins-mean-a-fight-into-the-stone-age-per-josh-brown?ref=yahoofinance&tlnk=yf-261225-mfc32g2m&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   },
   {
