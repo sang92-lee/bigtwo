@@ -1,7 +1,7 @@
 {
- "t": "2026-12-26T19:27:55+09:00",
+ "t": "2026-12-26T20:27:29+09:00",
  "n": 400,
- "new": 0,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -133,21 +133,6 @@
   "SEI": "Solaris"
  },
  "items": [
-  {
-   "d": "2026-12-20 06:01",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "대한항공 직원들, 합병 뒤 불이익 10가지 불만 제기 - 스페셜타임스",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB2UUFSZE90SERYOVlrbkhOaVNfRWl4RTJfdVdsQnFzYXdqNExfaVZJclRoblEwaWZ6ZkdoQldMVWJxaDRjYk1WYXpfaGlWc19BelpteUZvbTZRQnRpaGwydWs2SGpZYVd1eVY4cEJ1RDZnRzA?oc=5",
-   "src": "스페셜타임스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 35
-  },
   {
    "d": "2026-12-20 06:11",
    "s": "005380.KS",
@@ -2060,7 +2045,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2146
+   "more": 2147
   },
   {
    "d": "2026-12-22 09:00",
@@ -2276,7 +2261,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-22 10:50",
@@ -2291,7 +2276,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-22 10:56",
@@ -2306,7 +2291,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-22 11:06",
@@ -2917,7 +2902,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-23 01:52",
@@ -2932,7 +2917,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-23 01:52",
@@ -3390,7 +3375,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-23 10:49",
@@ -3405,7 +3390,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-23 10:51",
@@ -3814,7 +3799,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 190
+   "more": 191
   },
   {
    "d": "2026-12-23 15:41",
@@ -3885,7 +3870,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 127
+   "more": 129
   },
   {
    "d": "2026-12-23 16:24",
@@ -3900,7 +3885,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 217
+   "more": 219
   },
   {
    "d": "2026-12-23 16:24",
@@ -4000,7 +3985,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-23 17:17",
@@ -4071,7 +4056,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-23 20:57",
@@ -4424,7 +4409,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-24 07:12",
@@ -4439,7 +4424,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-24 07:30",
@@ -4609,7 +4594,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 25
   },
   {
    "d": "2026-12-24 11:17",
@@ -4624,7 +4609,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 66
+   "more": 68
   },
   {
    "d": "2026-12-24 11:35",
@@ -4639,7 +4624,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-24 11:35",
@@ -4654,7 +4639,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-24 11:36",
@@ -4781,7 +4766,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-24 13:40",
@@ -4838,7 +4823,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 104
+   "more": 108
   },
   {
    "d": "2026-12-24 14:17",
@@ -4853,7 +4838,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-24 14:20",
@@ -4938,7 +4923,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 72
+   "more": 77
   },
   {
    "d": "2026-12-24 16:09",
@@ -4953,7 +4938,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 64
+   "more": 72
   },
   {
    "d": "2026-12-24 16:20",
@@ -4982,7 +4967,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-24 16:47",
@@ -5011,7 +4996,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-24 16:51",
@@ -5026,7 +5011,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-24 17:10",
@@ -5111,7 +5096,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-24 18:59",
@@ -5812,6 +5797,20 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-26 19:32",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell?",
+   "u": "https://www.fool.com/investing/2026/12/26/nvidia-stock-wall-street-analysts-cut-price-targets-sell/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
   }
  ]
 }
