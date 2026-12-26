@@ -1,283 +1,6 @@
 [
  {
   "d": "2026-12-16",
-  "id": "sec",
-  "k": "보안",
-  "new": false,
-  "q": "버리 공매도·지스케일러 급락 보도 뒤에도 보안으로 돈이 오나, 왜 장비·한국주로만 쏠리나",
-  "reason": "공부 뒤 큰 소식 2건: Zscaler Sinks 10% in a Week as Michael Burry Warns CrowdStri / Zscaler Sinks 10% in a Week as Michael Burry Warns CrowdStri",
-  "flowing": "yes",
-  "flow_note": "14종목 한 달 가운데 값 +27.1%(지도 전체 0.0%), 큰 거래량 상승 89/하락 54. 장비 업종 1·5위로 세고, 소프트웨어 ETF는 3달 -8%. 50일선 위는 13→10개로 줄었어요.",
-  "num": {
-   "n": 14,
-   "r1m": 27.1,
-   "r3m": 14.5,
-   "a50": 10,
-   "a200": 14,
-   "a50h": [
-    4,
-    13,
-    10
-   ],
-   "acc": 89,
-   "dis": 54,
-   "pw": 4,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "AI가 공격을 싸고 빠르게 만들어 보안 지출이 실제로 는다",
-    "for": [
-     "팔로알토 1년 매출 전망 141~142억→145.2~145.7억 달러로 올림 (실적 발표·2026-11-18)",
-     "금융보안원 해킹 뒤 내년 예산 1,153.6억 원으로 +15.2%, 133명 평가본부 신설 검토 (뉴스토마토·11월 초)",
-     "보안 14종목 한 달 가운데 값 +27.1%, 시장 0.0%, 50일선 위 10개 (앱 숫자·2026-12-14)"
-    ],
-    "against": [
-     "상위 20개 금융사 보안 예산 1,330억 원을 다 쓰지 않았다는 보도 (뉴데일리·2026-10-12)",
-     "소프트웨어 보안주(크라우드·클라우드플레어·루브릭·옥타)는 50일선 아래 (앱 숫자)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "12-02 국가안보국 암호 경고로 장비·암호 교체 기대가 붙었다",
-    "for": [
-     "국가안보국이 새 암호로 빨리 바꾸라고 권고, 다음 날 보안주 6~14% 상승 (CNBC·2026-12-03)",
-     "장비 업종 그룹 1위(91점)·통신장비 5위, 포티넷·F5 한 달 +30%·+24% (앱 숫자)"
-    ],
-    "against": [
-     "국가안보국 등 세 기관이 '당장 넓게 퍼진 위협은 아니다'라고 함 (Stock Titan·2026-12)",
-     "영국은 2031년까지 바꾸라 함: 매출은 몇 년에 나눠 들어옴"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "플랫폼 소프트웨어는 인수 희석·버리 공매도로 처진다",
-    "for": [
-     "크라우드, 지스케일러 인수 발표날 -9%, 번스타인 목표가 174달러로 내림 (CNBC·2026-11-23)",
-     "버리가 12-08 '하나의 클라우드 모델은 AI가 발전할수록 약하다'며 크라우드·팔로알토 공매도 밝힘 (24/7 Wall St.·2026-12-09)"
-    ],
-    "against": [
-     "'지스케일러 일주일 -10%'는 확인 못 함. 같은 5거래일 +11%라는 보도도 있음 (TIKR·2026-12)",
-     "버리는 팔로알토도 공매도했지만 팔로알토는 한 달 +33%"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "found",
-  "sum": "돈은 여전히 와요. 바탕은 AI 공격으로 보안 지출이 실제로 늘어난 것이에요(팔로알토 전망 상향, 한국 금융보안 예산 +15%). 암호 경고는 장비 쪽에 기대를 더했어요. 다만 돈은 장비·한국 소형주로 쏠리고, 크라우드 같은 소프트웨어는 인수 희석과 공매도 이야기에 눌려 있어요.",
-  "why": "AI가 공격을 빠르고 싸게 만들어 지킬 곳이 늘었어요. 팔로알토는 11-18 1년 매출 전망을 145.2~145.7억 달러로 올렸고, 한국은 금융보안원 해킹 뒤 예산을 15% 늘리려 해요. 12-02 국가안보국 암호 경고는 장비 교체 기대를 더했어요. 다만 돈은 장비·한국주로 쏠리고 크라우드·클라우드플레어는 50일선 아래예요.",
-  "wrong": "팔로알토·포티넷이 50일선을 깨고, 한국 보안주의 큰 거래량 하락일이 상승일보다 많아지고, 다음 실적에서 전망 상향이 멈추면 '공포 반짝'이었던 거예요.",
-  "next": "2027-01-26 컴볼트 구독 반복 매출 12.05~12.15억, 2월 팔로알토 1년 전망 145.2억 이상 유지, 3월 초 크라우드 반복 매출 67.12억, 50일선 위 10개→7개 아래인지",
-  "chain": [
-   {
-    "n": "장비 교체",
-    "sub": "방화벽·망",
-    "note": "공격이 빨라지고 암호도 바꿔야 해서 망 입구 장비를 새로 사야 해요. 전망을 올린 팔로알토와 장비 업종이 지금 돈을 받아요.",
-    "cos": [
-     "팔로알토 PANW",
-     "포티넷 FTNT",
-     "체크포인트 CHKP",
-     "F5 FFIV"
-    ],
-    "why": [
-     {
-      "nm": "팔로알토 PANW",
-      "why": "1년 매출 전망 145.2~145.7억 달러로 올림. 한 달 +33%, 큰 거래량 상승일 5/하락일 2"
-     },
-     {
-      "nm": "포티넷 FTNT",
-      "why": "암호 경고 다음 날 개장 전 +7.9%. 한 달 +30%, 다만 큰 거래량 하락일 7번"
-     },
-     {
-      "nm": "체크포인트 CHKP",
-      "why": "석 달 +22.7%, 큰 거래량 상승일 6/하락일 2로 꾸준해요"
-     },
-     {
-      "nm": "F5 FFIV",
-      "why": "에이전트 감시 회사 제니티 인수 협상. 한 달 +24%, 석 달은 -8.5%"
-     }
-    ]
-   },
-   {
-    "n": "위협 탐지",
-    "sub": "국내 해킹",
-    "note": "한국은 금융권 연쇄 해킹으로 탐지·접근 통제 수요가 바로 생겼어요. 실적이 느는 안랩부터 봐요. 미국 크라우드는 매출은 좋지만 주가가 처져요.",
-    "cos": [
-     "안랩",
-     "지니언스",
-     "크라우드스트라이크 CRWD",
-     "지스케일러 ZS"
-    ],
-    "why": [
-     {
-      "nm": "안랩",
-      "why": "3분기 매출 795억·영업이익 109억 원으로 늘었어요. 석 달 +301% 이미 크게 오름"
-     },
-     {
-      "nm": "지니언스",
-      "why": "11월 한 달 +86%(이투데이). 석 달 +212% 이미 크게 오름"
-     },
-     {
-      "nm": "크라우드스트라이크 CRWD",
-      "why": "반복 매출 증가는 빨라지지만 50일선 아래. 지스케일러 인수로 주식 1.135배 교환"
-     },
-     {
-      "nm": "지스케일러 ZS",
-      "why": "인수 가격에 묶여 크라우드와 같이 움직여요. 석 달 +30.9%"
-     }
-    ]
-   },
-   {
-    "n": "암호 바꾸기",
-    "sub": "새 암호",
-    "note": "국가안보국·영국이 새 암호 전환을 재촉해요. 칩·전송 쪽이 먼저 주목받지만 매출은 2027년 이후예요.",
-    "cos": [
-     "클라우드플레어 NET",
-     "실SQ LAES"
-    ],
-    "why": [
-     {
-      "nm": "클라우드플레어 NET",
-      "why": "매출 +34~39%로 빨라지는 중, 사람 트래픽 73% 새 암호. 주가는 50일선 아래"
-     },
-     {
-      "nm": "실SQ LAES",
-      "why": "한 달 +200.8%로 급등, 석 달 +72.6%. 매출로 이어졌는지는 확인 못 함"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "국가안보국 12-02 새 암호 경고: 맞음 (CNBC 12-03, 세 기관 '당장 넓은 위협은 아님' 단서 있음)",
-   "팔로알토 CEO '이런 위협은 처음'(12-10): 그 말 그대로는 못 찾음. 포춘 12-07에 '전례 없는 위협 환경' 표현",
-   "크라우드 새 반복 매출 4.19억 +58%: 이번엔 다시 검색하지 않아 확인 못 함",
-   "크라우드의 지스케일러 인수 439억 달러, 2028 회계연도 하반기 마무리: 맞음 (11-23, 1주당 1.135주)",
-   "팔로알토 어플라이드 컴퓨트 45억 달러·전망 145.2~145.7억: 맞음 (11-18, 전망엔 인수 효과 빠짐)"
-  ],
-  "src": [
-   {
-    "t": "CrowdStrike to buy Zscaler in $44 billion deal as AI supercharges cyberattacks",
-    "u": "https://www.cnbc.com/2026/11/23/crowdstrike-zscaler-aquisition-ai-cyberattacks.html",
-    "d": "2026-11-23"
-   },
-   {
-    "t": "Palo Alto Lifts Revenue Guide $395M, Buys Applied Compute",
-    "u": "https://fourweekmba.com/ai-palo-alto-lifts-revenue-guide-395m-buys-applied-compute/",
-    "d": "2026-11-18"
-   },
-   {
-    "t": "'Do not ignore this': Tech giants urge post-quantum encryption after NSA cybersecurity war",
-    "u": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "The NSA wants a post-quantum switch now but sees no immediate, widespread threat to encryp",
-    "u": "https://www.stocktitan.net/articles/nsa-post-quantum-cryptography-warning-ai-bitcoin-2026",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "Michael Burry Revealed a CrowdStrike Short on Tuesday",
-    "u": "https://247wallst.com/investing/2026/12/09/michael-burry-revealed-a-crowdstrike-short-on-tuesday-a-60-year-old-who-bought-1000-shares-at-129-just-watched-it-fall-3-heres-whats-left-of-his-122000-gain/",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Nikesh Arora: AI cybersecurity defenders winning (Brainstorm AI)",
-    "u": "https://fortune.com/2026/12/07/nikesh-arora-palo-alto-networks-ai-cybersecurity-defenders-winning-brainstorm-ai/",
-    "d": "2026-12-07"
-   },
-   {
-    "t": "A Palo Alto Networks Director Just Sold 30% of His Direct Stake",
-    "u": "https://www.webull.com/news/16030176545498112",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "AI發 암호체계 위협·해킹 부각…한달새 보안주 '급등'",
-    "u": "https://www.etoday.co.kr/news/view/2657126",
-    "d": "2026-12-07"
-   },
-   {
-    "t": "(단독)해킹 후폭풍에 금융보안원 대수술…133명 규모 평가본부 신설",
-    "u": "https://www.newstomato.com/ReadNews.aspx?no=1322512",
-    "d": "2026-11-05"
-   },
-   {
-    "t": "은행은 보안예산 남기고 정부는 입법 미루고 … 금융해킹 키운 '이중 부실'",
-    "u": "https://biz.newdaily.co.kr/site/data/html/2026/10/12/2026101200136.html",
-    "d": "2026-10-12"
-   }
-  ],
-  "px": {
-   "CRWD": 227.34,
-   "PANW": 430.13,
-   "ZS": 253.71,
-   "053800.KQ": 245000.0,
-   "CVLT": 163.81,
-   "OKTA": 196.33,
-   "042510.KQ": 24150.0,
-   "263860.KQ": 60500.0,
-   "NET": 311.54,
-   "LAES": 3.97,
-   "RBRK": 99.55,
-   "FTNT": 168.37,
-   "CHKP": 169.08,
-   "FFIV": 394.22
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "위협 탐지",
-    "d": "2026-11-23",
-    "t": "지스케일러를 주식으로 사서 크라우드 주식이 늘어날 걱정",
-    "hit": "크라우드 발표날 -9%, 번스타인 목표가 174달러로 내림. 지금도 50일선 아래, 석 달 -6.2%",
-    "who": [
-     {
-      "n": "CNBC",
-      "d": "2026-11-23",
-      "u": "https://www.cnbc.com/2026/11/23/crowdstrike-zscaler-aquisition-ai-cyberattacks.html"
-     }
-    ]
-   },
-   {
-    "b": "",
-    "d": "2026-10-12",
-    "t": "은행들이 보안 예산을 다 쓰지 않고 관련 법도 국회에 묶임",
-    "hit": "상위 20개 금융사 보안 예산 1,330억 원 미집행. 전자금융거래법 개정안은 정무위 계류",
-    "who": [
-     {
-      "n": "뉴데일리",
-      "d": "2026-10-12",
-      "u": "https://biz.newdaily.co.kr/site/data/html/2026/10/12/2026101200136.html"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "위협 탐지",
-    "d": "2026-11-23",
-    "t": "지스케일러 1주는 크라우드 1.135주로 바뀌어요. 그래서 두 주가가 같이 움직이고, 크라우드에 대한 말이 지스케일러 주가에도 그대로 번져요",
-    "s": "CrowdStrike 발표",
-    "u": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-zscaler-bringing-network-security-and-zero-trust-to-the-falcon-platform/"
-   },
-   {
-    "b": "장비 교체",
-    "d": "2026-11-18",
-    "t": "팔로알토는 어플라이드 컴퓨트 인수로 영업이익률이 2027 회계연도에 최대 1%포인트, 2028년에 최대 2%포인트 깎일 수 있다고 했어요. 매출은 늘어도 이익률은 잠시 눌려요",
-    "s": "FourWeekMBA",
-    "u": "https://fourweekmba.com/ai-palo-alto-lifts-revenue-guide-395m-buys-applied-compute/"
-   },
-   {
-    "b": "",
-    "d": "2026-12-07",
-    "t": "11월 한 달 동안 지니언스 +86%, 안랩 +46%, 라온시큐어 +22%였어요. 국내외 연쇄 해킹과 AI발 암호 위협이 겹친 결과래요",
-    "s": "이투데이",
-    "u": "https://www.etoday.co.kr/news/view/2657126"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-16",
   "id": "i-5b5cad9b",
   "k": "칩빛연결",
   "new": true,
@@ -13566,6 +13289,173 @@
     "t": "주요 시장 절반 넘게 평균 입주율이 90% 이상이에요. NIC는 2030년까지 약 57.6만 실이 더 필요한데 한 해 약 1만 실밖에 안 지어진다고 봐요(2차 출처)",
     "s": "Senior Housing News",
     "u": "https://seniorhousingnews.com/2026/10/01/more-than-half-of-primary-markets-have-90-average-senior-living-occupancy-or-higher/"
+   }
+  ],
+  "applied": false
+ },
+ {
+  "d": "2026-12-27",
+  "id": "fin",
+  "k": "금융",
+  "new": false,
+  "q": "금리가 오르는데 금융으로 돈이 정말 오나, 온다면 어느 갈래로 오나",
+  "reason": "아직 모르는 물길이고 공부한 적이 없음",
+  "flowing": "mixed",
+  "flow_note": "4종목 한 달 가운데 값 0.0%로 지도 전체 9.0%보다 약해요. 은행은 50일선 아래·Major Banks 32점이고, 버크셔·메리츠만 50일선 위예요. 금융 ETF 석 달 +2.7%예요.",
+  "num": {
+   "n": 4,
+   "r1m": 0.0,
+   "r3m": -2.5,
+   "a50": 2,
+   "a200": 2,
+   "a50h": [
+    1,
+    1,
+    2
+   ],
+   "acc": 3,
+   "dis": 6,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "금리 인상이 은행엔 짐: 조달비용·부실 걱정·자본규제",
+    "for": [
+     "은행지수(KBW) 12/10 -3%로 152.90, 8월 고점보다 -21% 넘어 약세장 (Benzinga·NewsLantern 2026-12-12)",
+     "4대 금융 3거래일 최대 -9.63%, 조달비용 올라 4분기 이자마진 반등 불투명 (뉴데일리 12-14, 뉴스핌 12-16)",
+     "JP모건·KB 50일선·200일선 아래, 큰 거래량 하락일이 상승일보다 많음 (지도 숫자 12-24)"
+    ],
+    "against": [
+     "JP모건이 2027년 이자이익 1,070억 달러를 전망 (3분기 실적 발표 2026-10-13, Zacks)",
+     "1993년 뒤 은행지수 약세장 25번 중 18번은 1년 뒤 더 높았고 가운데 값 +18% (Opening Bell Daily, 날짜 확인 못 함)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "금리 오를 때 돈은 은행 대신 보험·거래소 쪽으로",
+    "for": [
+     "버크셔 석 달 +16.3%, 메리츠 한 달 +7.8%로 둘 다 50일선 위. Specialty Insurers 61점, Major Banks 32점 (지도 숫자 12-24)",
+     "추천 목록 금융은 NDAQ(이익 +14~45%)·PLMR(매출 +55~63%)·AJG 같은 거래소·보험뿐 (추천 목록 12-24)"
+    ],
+    "against": [
+     "생명보험 그룹 30점으로 약해요. 버크셔의 운용수익도 2025년 125억 달러로 전년보다 줄었대요 (Yahoo 보도)",
+     "아지트 자인이 사모펀드의 보험사 굴리기를 경고 (2026-12-11, 지도의 반대 의견)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "헤지펀드 큰손이 금융 비중을 늘리는 중",
+    "for": [
+     "지도에 3분기 헤지펀드 집계로 금융 비중 10년 최고라고 적혀 있음 (원문 확인 못 함)"
+    ],
+    "against": [
+     "8월에 헤지펀드가 미국 금융주를 10년 중 99백분위 속도로 팔았다는 2차 글 (Tickmill 2026-08-12, 골드만 원문 확인 못 함)"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "금리는 정말 오르고 있지만, 은행은 조달비용·부실 걱정·자본규제에 막혀 오히려 약세장이에요. 보험·거래소 쪽만 버티는데, 근거가 주가 숫자와 확인이 약한 기사 하나뿐이라 아직 이유로 적기엔 모자라요.",
+  "why": "",
+  "wrong": "보험 쪽 가설이 틀렸다면 버크셔·메리츠가 50일선을 깨고, 은행지수가 먼저 152.90을 되찾고, Major Banks 그룹 점수가 보험 그룹을 앞지를 거예요.",
+  "next": "1월 중순 JP모건 4분기 실적(이자이익 약 280억 달러 넘나, 날짜 확인 못 함), 은행지수 152.90 회복 여부, 2월 초 한국 4대 금융 4분기 이자마진.",
+  "chain": [],
+  "chk": [
+   "연준 12/9 0.25%포인트 올려 4.00~4.25%(12대 0), 2027년 말 4.6% — 맞음 (Chase·Kiplinger·Gotrade)",
+   "연준 위원 18명 중 17명이 두세 번 더 — 확인 못 함 (가운데 값으로 두 번쯤 더 올린다는 것만 확인)",
+   "헤지펀드 금융 비중 10년 최고 — 확인 못 함. 반대로 8월 금융 매도 속도가 10년 최고라는 2차 글이 있음",
+   "한은 3.00%→3.25% 인상, 하나 3거래일 -9.63% — 맞음 (네이트·뉴데일리 2026-12-14)",
+   "은행지수(KBW) 12/10 -3%로 152.90, 8월보다 -21% — 맞음 (Benzinga·NewsLantern·Unbiased Headlines)"
+  ],
+  "src": [
+   {
+    "t": "Fed Raises Rates 25 Basis Points at December Meeting, Projects Two or More Hikes in 2027",
+    "u": "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "FOMC December 2026: Fed Hikes Rates, 2 More in 2027",
+    "u": "https://journalarta.com/en/2026/12/10/fomc-december-2026-fed-rate-hike-dot-plot/",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "US Bank Stocks Tumble Into Bear Market as Eight Major Lenders Fall 20% from Summer Highs",
+    "u": "https://newslantern.com/news/28508/2026-12-12/us-bank-stocks-tumble-into-bear-market-as-eight-major-lenders-fall-20",
+    "d": "2026-12-12"
+   },
+   {
+    "t": "US Bank Stocks Slide Into a Bear Market as Investors Dump the KBWB ETF",
+    "u": "https://www.benzinga.com/etfs/sector-etfs/26/12/64105052/us-bank-stocks-slide-into-a-bear-market-as-investors-dump-the-kbwb-etf",
+    "d": "2026-12-11"
+   },
+   {
+    "t": "한미 금리 올렸는데 은행주 9% 급락 … 예대마진의 공식이 깨졌다",
+    "u": "https://biz.newdaily.co.kr/site/data/html/2026/12/14/2026121450333.html",
+    "d": "2026-12-14"
+   },
+   {
+    "t": "기준금리 인상에도 은행주 약세…\"경제성장에 대한 우려 과도\"(종합)",
+    "u": "https://news.nate.com/view/20261214n23718",
+    "d": "2026-12-14"
+   },
+   {
+    "t": "한미 금리 인상에도 국내 은행주 급락…이자마진 반등·자사주 소각 변수",
+    "u": "https://www.newspim.com/news/view/20261216000536",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "Financial Groups' 10-Year Scorecard on Insurance Acquisitions",
+    "u": "https://view.asiae.co.kr/en/article/2026122215431051591",
+    "d": "2026-12-22"
+   },
+   {
+    "t": "JPMorgan Q3 earnings call highlights capital deployment and AI risks",
+    "u": "https://www.zacks.com/stock/news/3007181/jpmorgan-q3-earnings-call-highlights-capital-deployment-and-ai-risks",
+    "d": "2026-10-13"
+   },
+   {
+    "t": "Is Berkshire Hathaway Stock a Buy if the Fed Keeps Raising Rates?",
+    "u": "https://www.fool.com/investing/2026/11/25/is-berkshire-hathaway-stock-a-buy-if-the-fed-keeps-raising-rates/",
+    "d": "2026-11-25"
+   }
+  ],
+  "px": {
+   "JPM": 311.5,
+   "BRK-B": 587.84,
+   "105560.KS": 143500.0,
+   "138040.KS": 133500.0
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-12-16",
+    "t": "한미 금리 인상에도 조달비용이 올라 은행 4분기 이자마진 반등이 불투명해짐",
+    "hit": "국내 4대 금융지주 주가 하락이 이어짐. 이자마진 숫자는 확인 못 함",
+    "who": [
+     {
+      "n": "뉴스핌",
+      "d": "2026-12-16",
+      "u": "https://www.newspim.com/news/view/20261216000536"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-10-13",
+    "t": "JP모건은 4분기 이자이익을 약 280억 달러로, 2027년 이자이익(시장부문 빼고)을 1,070억 달러로 봤어요. 1월 실적에서 맞춰 볼 기준이에요",
+    "s": "Zacks (JP모건 3분기 실적 발",
+    "u": "https://www.zacks.com/stock/news/3007181/jpmorgan-q3-earnings-call-highlights-capital-deployment-and-ai-risks"
+   },
+   {
+    "b": "",
+    "d": "2026-12-22",
+    "t": "금융지주의 보험사 인수 10년 성적표: KB손해보험은 이익을 냈지만 하나·신한 쪽 손보는 누적 적자였대요 (제목·요지만 확인, 금액은 확인 못 함)",
+    "s": "아시아경제",
+    "u": "https://view.asiae.co.kr/en/article/2026122215431051591"
    }
   ],
   "applied": false

@@ -1,8 +1,8 @@
 {
- "t": "2026-12-27T04:27:37+09:00",
+ "t": "2026-12-27T06:00:48+09:00",
  "n": 400,
  "new": 0,
- "fails": 0,
+ "fails": 1,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -2219,7 +2219,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-22 10:50",
@@ -2234,7 +2234,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-22 10:56",
@@ -2860,7 +2860,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-23 01:52",
@@ -3117,7 +3117,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-23 07:48",
@@ -3843,7 +3843,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 224
+   "more": 225
   },
   {
    "d": "2026-12-23 16:24",
@@ -4014,7 +4014,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-23 20:57",
@@ -4382,7 +4382,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 36
   },
   {
    "d": "2026-12-24 07:30",
@@ -4552,7 +4552,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 37
   },
   {
    "d": "2026-12-24 11:17",
@@ -4567,7 +4567,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 78
+   "more": 80
   },
   {
    "d": "2026-12-24 11:35",
@@ -4582,7 +4582,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-24 11:35",
@@ -4724,7 +4724,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-24 13:40",
@@ -4781,7 +4781,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 131
+   "more": 136
   },
   {
    "d": "2026-12-24 14:17",
@@ -4796,7 +4796,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-24 14:20",
@@ -4881,7 +4881,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 102
+   "more": 107
   },
   {
    "d": "2026-12-24 16:09",
@@ -4896,7 +4896,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 108
+   "more": 115
   },
   {
    "d": "2026-12-24 16:20",
@@ -4925,7 +4925,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-24 16:47",
@@ -5054,7 +5054,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-24 18:59",
