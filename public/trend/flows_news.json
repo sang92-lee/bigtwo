@@ -1,7 +1,7 @@
 {
- "t": "2026-12-27T01:56:18+09:00",
+ "t": "2026-12-27T02:27:33+09:00",
  "n": 400,
- "new": 0,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -133,20 +133,6 @@
   "SEI": "Solaris"
  },
  "items": [
-  {
-   "d": "2026-12-20 08:07",
-   "s": "ORCL",
-   "nm": "오라클 ORCL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "신생클라우드",
-   "t": "Cramer’s OpenAI warning sends a signal to Oracle stock investors",
-   "u": "https://www.thestreet.com/investing/stocks/cramers-openai-warning-sends-a-signal-to-oracle-stock-investors?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-20 08:35",
    "s": "TSLA",
@@ -2233,7 +2219,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-22 10:50",
@@ -2248,7 +2234,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-22 10:56",
@@ -2263,7 +2249,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 37
   },
   {
    "d": "2026-12-22 11:06",
@@ -2874,7 +2860,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-23 01:52",
@@ -2889,7 +2875,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-23 01:52",
@@ -3116,7 +3102,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-23 07:40",
@@ -3131,7 +3117,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-23 07:48",
@@ -3347,7 +3333,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-23 10:49",
@@ -3362,7 +3348,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-23 10:51",
@@ -3842,7 +3828,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 132
+   "more": 133
   },
   {
    "d": "2026-12-23 16:24",
@@ -3857,7 +3843,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 222
+   "more": 223
   },
   {
    "d": "2026-12-23 16:24",
@@ -4028,7 +4014,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-23 20:57",
@@ -4381,7 +4367,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-24 07:12",
@@ -4396,7 +4382,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-24 07:30",
@@ -4566,7 +4552,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 33
   },
   {
    "d": "2026-12-24 11:17",
@@ -4581,7 +4567,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 74
+   "more": 76
   },
   {
    "d": "2026-12-24 11:35",
@@ -4596,7 +4582,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-24 11:35",
@@ -4611,7 +4597,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-24 11:36",
@@ -4738,7 +4724,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-24 13:40",
@@ -4795,7 +4781,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 121
+   "more": 126
   },
   {
    "d": "2026-12-24 14:17",
@@ -4810,7 +4796,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-24 14:20",
@@ -4895,7 +4881,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 92
+   "more": 97
   },
   {
    "d": "2026-12-24 16:09",
@@ -4910,7 +4896,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 94
+   "more": 101
   },
   {
    "d": "2026-12-24 16:20",
@@ -4939,7 +4925,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-24 16:47",
@@ -4968,7 +4954,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-24 16:51",
@@ -4983,7 +4969,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-24 17:10",
@@ -5068,7 +5054,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-24 18:59",
@@ -5811,6 +5797,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-27 02:10",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션, 수출입은행 1조2천억 전환사채 분할 요청 - 재경일보",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBfSzdBWmcxc25LSFhaUlUtakE4aFVQTGMzVDFLWmN0TFFfNXNxRXYxUmN3SFozQUZBWEZyc2QtM0ViZVItZXY5VGVEdw?oc=5",
+   "src": "재경일보",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }
