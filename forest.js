@@ -67,6 +67,27 @@ export class Forest {
     if (me) { this.key.delete(a); me.a = na; this.key.set(na, me.id); await this.save(me); }  // 쓰던 집을 계정에 잇는다
     return out({id: me?.id || ''});
   }
+  // 기록 상자: 계정 주인만 넣고 꺼낸다. 다른 폰이 먼저 고쳤으면(v가 다르면) 거절해서 덮어쓰지 않게 한다
+  async box(req, p, u, a, G) {
+    const k = a && await this.st.get('k:' + a); if (!k) return out({error: 'login'}, 401);
+    if (this.slow((G ? 'bg' : 'bp') + a, G ? 300 : 90, 6e4)) return out({error: 'slow'}, 429);
+    const i = u.searchParams.get('i') || '', at = 'bf:' + k + ':' + i;
+    if (p === 'blob') {
+      if (!/^[A-Za-z0-9]{4,40}$/.test(i)) return out({error: 'bad'}, 400);
+      if (G) { const b = await this.st.get(at); return b ? new Response(b, {headers: {'content-type': 'image/jpeg', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'"}}) : out({error: 'none'}, 404); }
+      const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 500000) return out({error: 'big'}, 413); if (b.length < 100 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) return out({error: 'jpeg'}, 400);
+      const l = await this.st.get('bi:' + k) || []; if (!l.includes(i)) { if (l.length >= 150) return out({error: 'full'}, 413); l.push(i); await this.st.put('bi:' + k, l); }
+      await this.st.put(at, b); return out({ok: 1});
+    }
+    const was = await this.st.get('b:' + k), v = Math.floor(+u.searchParams.get('v')) || 0;
+    if (G) return !was ? out({v: 0}) : was.v === v ? out({v, same: 1}) : out({v: was.v, s: new TextDecoder().decode(was.b)});
+    if ((was?.v || 0) !== v) return out({error: 'old'}, 409);
+    const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 1200000) return out({error: 'big'}, 413);
+    const s = new TextDecoder().decode(b); try { if (!Array.isArray(JSON.parse(s).s.projects)) throw 0; } catch (e) { return out({error: 'json'}, 400); }
+    const nv = Math.max(Date.now(), v + 1); await this.st.put('b:' + k, {v: nv, b});
+    const l = await this.st.get('bi:' + k) || [], keep = l.filter(x => s.includes('"' + x + '"')); if (keep.length !== l.length) { for (const x of l) if (!keep.includes(x)) await this.st.delete('bf:' + k + ':' + x); await this.st.put('bi:' + k, keep); }
+    return out({v: nv});
+  }
   // 지금 접속한 사람: 자리는 저장하지 않고 이어진 동안만 들고 있다. 가까이 있는 사람에게만 보낸다
   socks() { const t = Date.now(); return (this.state.getWebSockets?.() || []).filter(w => { const a = w.deserializeAttachment(); return a && t - Math.max(a.t, +(this.state.getWebSocketAutoResponseTimestamp?.(w) || 0)) < 150000; }); }
   async live(req, u) {
@@ -107,6 +128,7 @@ export class Forest {
     }
     if (G && p === 'live') return this.live(req, u);
     const {a, h: me} = await this.who(req);
+    if (p === 'box' || p === 'blob') { if (!G && req.method !== 'POST') return out({error: 'method'}, 405); return this.box(req, p, u, a, G); }
     if (G && p === 'map') {
       const m = new Map(); let on = 0; for (const h of this.H.values()) { const q = m.get(h.f) || [0, 0]; q[0]++; if (h.on > t) { q[1]++; on++; } m.set(h.f, q); }
       return out({all: this.H.size, on, f: [...m].sort((x, y) => x[0] - y[0]).slice(0, 400).map(([f, q]) => [f, ...q])});
@@ -177,7 +199,7 @@ export class Forest {
     }
     if (p === 'leave') {
       for (const w of me.w) if (w.ph) await this.st.delete(`p:${me.id}:${w.i}`);
-      this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); { const u = await this.st.get('k:' + a); if (u) { await this.st.delete('k:' + a); await this.st.delete('u:' + u); } } this.seen(me);
+      this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); { const u = await this.st.get('k:' + a); if (u) { await this.st.delete('k:' + a); await this.st.delete('u:' + u); for (const x of await this.st.get('bi:' + u) || []) await this.st.delete('bf:' + u + ':' + x); await this.st.delete('bi:' + u); await this.st.delete('b:' + u); } } this.seen(me);
       // 남의 집에 남긴 선물 기록에서도 이 사람을 지운다
       for (const h of this.H.values()) if (h.g.some(g => g.id === me.id) || h.rp.includes(me.id)) { h.g = h.g.filter(g => g.id !== me.id); h.rp = h.rp.filter(i => i !== me.id); await this.save(h); }
       return out({ok: 1});
