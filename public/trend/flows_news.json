@@ -1,7 +1,7 @@
 {
- "t": "2026-12-27T16:27:44+09:00",
+ "t": "2026-12-27T18:27:49+09:00",
  "n": 400,
- "new": 2,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -133,62 +133,6 @@
   "SEI": "Solaris"
  },
  "items": [
-  {
-   "d": "2026-12-20 11:03",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 금융",
-   "t": "Broadcom CEO sends a strong warning to Nvidia investors",
-   "u": "https://www.thestreet.com/investing/stocks/broadcom-ceo-sends-a-strong-warning-to-nvidia-investors?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-20 11:03",
-   "s": "AVGO",
-   "nm": "브로드컴 AVGO",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Broadcom CEO sends a strong warning to Nvidia investors",
-   "u": "https://www.thestreet.com/investing/stocks/broadcom-ceo-sends-a-strong-warning-to-nvidia-investors?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-20 13:16",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스, 주식매수청구 1조6000억 넘어도 램프 분할 예정대로… 하나증권은 BUY·목표가 55만원 유지 - 한국면세뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE55WkNWNGwtR2xBNmlNSVBJX240akhma0lUSmtnMzFSR2M3ejQ1Q0E0TEhmT2VrbXR5R2FkdjdZeWVYQUpxaF9tMGlmanFubkZaQVVkaUxRUFV2TlMzVjdiQThZTzN6ZDRjSGc?oc=5",
-   "src": "한국면세뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-20 13:41",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "[화제] 대한항공·아시아나 합병계약 체결…오는 12월 ‘통합 대한항공’ 출범 - 일간제주",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NdW1JV1BLZEtEb3FzRnk3RWhIVHZPNlJnTEhWa0JVT0lpSzdIQjNrYWI1dlkySHViXzJldGZsNVhwM0JXV2l4QU4ySXV2RTJwVUQxcy13Ujh3UGxkaTI0cEU2UHI0QjgwNmRFbw?oc=5",
-   "src": "일간제주",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-20 14:05",
    "s": "034730.KS",
@@ -3046,7 +2990,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-23 07:40",
@@ -3061,7 +3005,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 20
   },
   {
    "d": "2026-12-23 07:48",
@@ -4496,7 +4440,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 40
   },
   {
    "d": "2026-12-24 11:17",
@@ -4511,7 +4455,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 87
+   "more": 89
   },
   {
    "d": "2026-12-24 11:35",
@@ -4668,7 +4612,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-24 13:40",
@@ -4825,7 +4769,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 116
+   "more": 120
   },
   {
    "d": "2026-12-24 16:09",
@@ -4840,7 +4784,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 133
+   "more": 137
   },
   {
    "d": "2026-12-24 16:20",
@@ -4998,7 +4942,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-24 18:59",
@@ -5253,12 +5197,41 @@
    "big": false
   },
   {
+   "d": "2026-12-25 08:04",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "골드만삭스, 티맵모빌리티 6000억원에 인수…\"SK스퀘어 2대주주로\" - Daum",
+   "u": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE4tWnJyMDFEQTJTTDdNM3FHRUhvWmM5cGlRMjZxcWFiUGNtVHdSZDJOaUU0RmM1YUc0NXZmM2dyQ3VtbFgzdGc?oc=5",
+   "src": "Daum",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "more": 2
+  },
+  {
    "d": "2026-12-25 10:48",
    "s": "402340.KS",
    "nm": "SK스퀘어",
    "f": "",
    "fk": "",
    "b": "",
+   "t": "SK스퀘어, TMAP 지분 6000억원에 골드만삭스에 매각 - 데일리바이트",
+   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTzdlZUgzb0Eyc3hyd0JOdGdFT0wtSVVpaXA1TV9tUXdLd0l1dkpZb0lmczU5OWRPZVhOUUFCT0x3VkRTUTQ0MjZoTlZFNFJxc2RieVNQN1djbkxZWXlScWxVekxpVlBjNzZoR2dFUnJySkYxUk5IY1luU1M5cUhFbjZ2ZWVXZ3RnWWNIOWVjOEpYZlNvd1E?oc=5",
+   "src": "데일리바이트",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-25 10:48",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
    "t": "SK스퀘어, TMAP 지분 6000억원에 골드만삭스에 매각 - 데일리바이트",
    "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTzdlZUgzb0Eyc3hyd0JOdGdFT0wtSVVpaXA1TV9tUXdLd0l1dkpZb0lmczU5OWRPZVhOUUFCT0x3VkRTUTQ0MjZoTlZFNFJxc2RieVNQN1djbkxZWXlScWxVekxpVlBjNzZoR2dFUnJySkYxUk5IY1luU1M5cUhFbjZ2ZWVXZ3RnWWNIOWVjOEpYZlNvd1E?oc=5",
    "src": "데일리바이트",
@@ -5347,20 +5320,6 @@
    "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE55OGxsTXk4Y2pQTGpBUEQ4UThCdncyUjVkUldOdUM5SWZWbERiTkJCcnZlU1lQZm5iLVlueU1TMGM5S1k5LWZhbzVWWmh3Vzc3d3ZZd091Q3FGaVZKY2lxZ0ZCbmxCcmNCdmI1eXNR?oc=5",
    "src": "폴리뉴스 Polinews",
    "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-25 17:19",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK스퀘어, 사업 재편 가속…‘6000억’에 티맵 경영권 매각 - 헤럴드경제",
-   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Sejd5MWs4LTBsSnhjYjNaZy1BaDd1OFpDMnc4OS1icmd4LU9zYlQ1bFJRaUZTQVB6WXZEUkw0VHpPWkRCSlAyaUZZeFJOTVhMdmp1TXZ3?oc=5",
-   "src": "헤럴드경제",
-   "ma": true,
    "warn": false,
    "big": true
   },
@@ -5743,6 +5702,20 @@
    "big": false
   },
   {
+   "d": "2026-12-26 19:55",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "최태원 재산분할금 9440억원 확정…SK \"경영 부담 덜고 AI 집중\" - 뉴스케이프",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9wZWdaU204TTFaajZJY1lGVGU0d1dieDl4X1o1dVA5V283V01XZnI0TEFod05tREl0bG9SbUNSOGRWMXN1SVQ2VlA3WkZrNXEwUjBsUDVISFV4QzFoZkQxWk1Cb0dYeVlyaDZRNA?oc=5",
+   "src": "뉴스케이프",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-27 02:10",
    "s": "042660.KS",
    "nm": "한화오션",
@@ -5809,6 +5782,34 @@
    "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01QUpvazB3WkhzUV9oYzNQanlkZnhEZm9tU1NkOWVLNlo2S0QyQTIwVkVBeUJxNjdtT3VUdDhKVEJCR1NVMVpMU0E4dlo5Tkx5N3lZWFNUNXFSdw?oc=5",
    "src": "파이낸셜뉴스",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-27 18:03",
+   "s": "267260.KS",
+   "nm": "HD현대일렉트릭",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "대미투자 1호 사업 일감 가시화…HD현대일렉트릭, 美 변압기 수주 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5FdmtZVElZekJoU1gzUFZNU09mQUlwOEpZeG1RaE9oTFh6cHpSaUZZNl84TDBza2hNbC0zRnlLSHRwTVhHOGFtT1BkRUdIYUFLVTBJcg?oc=5",
+   "src": "이투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-27 18:03",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "대미투자 1호 사업 일감 가시화…HD현대일렉트릭, 美 변압기 수주 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5FdmtZVElZekJoU1gzUFZNU09mQUlwOEpZeG1RaE9oTFh6cHpSaUZZNl84TDBza2hNbC0zRnlLSHRwTVhHOGFtT1BkRUdIYUFLVTBJcg?oc=5",
+   "src": "이투데이",
+   "ma": false,
    "warn": false,
    "big": false
   }
