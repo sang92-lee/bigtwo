@@ -1,8 +1,11 @@
 // 해기 상황판 데이터: public/ 안의 파일을 그대로 주고, .json은 앱에서 읽을 수 있게 열어 둔다
 // /api/chart?s=NVDA : 추세 감별사 가상 매매용 일봉 1년치 (야후 파이낸스, 개인 연습용)
+import {Forest, forest} from './forest.js';  // 뜨숩 (/tteu/ 뜨개 앱 마을)
+export {Forest};
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith('/api/forest/')) return forest(req, env);
     if (url.pathname === '/api/find') {
       const q = (url.searchParams.get('q') || '').trim().slice(0, 40);
       if (!q) return json({items: []});
