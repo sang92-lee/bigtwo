@@ -1,7 +1,7 @@
 {
- "t": "2026-12-27T12:27:41+09:00",
+ "t": "2026-12-27T16:27:44+09:00",
  "n": 400,
- "new": 3,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -133,20 +133,6 @@
   "SEI": "Solaris"
  },
  "items": [
-  {
-   "d": "2026-12-20 10:14",
-   "s": "126340.KQ",
-   "nm": "비나텍",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "[ET특징주]비나텍, 1200억원 규모 수주 계약에 상승세 - 전자신문",
-   "u": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxNYWh1OWhzZFBEeUN1QUpSNXZ1eTZINk9hdm1kLWZXNTNrSDdYSVZDYnJwVUV3RE5xRjluVVVRX2ZqdUJMcDJXYklvUS1PLWFfVExtLXNLNFdZRWxvX05jTVQxTlZrVTg3bzktUUNIMDBnTGxwMnJnOC1zTVMxZGZMM1pMRlhWelpKOFRZUXd3TUJnNWNDRVFfeVdUY0tfUW9EWTNtT1ZoLWdfQ21YbTlOdV9lSWxNQXJ6aGdXODNRZndSZFplT3RYSFd2U3U4RkVqZk5vZWpZMW5qbC12cUN3cnM5eG1mNkd1X2VGQ0REdmhmWFdnSjVySzJWZFpSeFZXNDhBV1hVMHpnSmtmb2JUTEtzTk41bE1ZOXduQVMtU2g2YkFodmdmQVgxTWN6eDNmcHpZQ0F4ejVLZVY2aGxVbl81WjVYOVA5SUsyRGoyMjNta3RHZTFRb2RyQ3lrSGtna19na1g2VEJwR3U3cUdGQmw5dHN1VEFtc3hmQ1NmZkVQRWdwenlXWnRZZHVLVEt2Z201Q2dYTGVkU3R6N01CMUYxcV9rRDc0U0QzQ21UNms1SVZmTS1OOWxJUE5VZG5lT3JkMWE4SXF6NERHSDlMbWRmU1M1a1RFTThWaGVQeXd4RWxqd0JSdnN2TVhZOGd6aVBDaHRxSlpNNkxwaHVGenMyTFVwSHFkQzl6ellSTWxqWmlkbmJiUlNEeHNFa01DckVCMm9VVDQ1SGpaNDFVNGtzUHZyZnM5MXgzUU9mblJvekhLNjEySVJfa3hDcmFXeTg3T05GNlAwUF9Pamp6ek4xbEVNUXZrN1lqU3E2RGdRSWxNbVBnc2VWbDhKRlhoMmJPTzVnZG9LQm4wVUNnSHV1VzhBOE4tZjI2bEhXdmhCcGVzRkZzdlMyS1FEVmtMQWhXVWdPbTI3NEs0MlZGblowZW0tb2lJVUg1MlZ1eWt0VDhWY1FZZHB5MzBsc210cFhCQg?oc=5",
-   "src": "전자신문",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-20 11:03",
    "s": "NVDA",
@@ -3060,7 +3046,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-23 07:40",
@@ -3075,7 +3061,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-23 07:48",
@@ -4510,7 +4496,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 38
+   "more": 39
   },
   {
    "d": "2026-12-24 11:17",
@@ -4525,7 +4511,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 84
+   "more": 87
   },
   {
    "d": "2026-12-24 11:35",
@@ -4682,7 +4668,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-24 13:40",
@@ -4739,7 +4725,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 141
+   "more": 143
   },
   {
    "d": "2026-12-24 14:17",
@@ -4839,7 +4825,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 112
+   "more": 116
   },
   {
    "d": "2026-12-24 16:09",
@@ -4854,7 +4840,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 124
+   "more": 133
   },
   {
    "d": "2026-12-24 16:20",
@@ -4883,7 +4869,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-24 16:47",
@@ -4912,7 +4898,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-24 16:51",
@@ -4927,7 +4913,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-24 17:10",
@@ -5012,7 +4998,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-24 18:59",
@@ -5268,20 +5254,6 @@
   },
   {
    "d": "2026-12-25 10:48",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK스퀘어, TMAP 지분 6000억원에 골드만삭스에 매각 - 데일리바이트",
-   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTzdlZUgzb0Eyc3hyd0JOdGdFT0wtSVVpaXA1TV9tUXdLd0l1dkpZb0lmczU5OWRPZVhOUUFCT0x3VkRTUTQ0MjZoTlZFNFJxc2RieVNQN1djbkxZWXlScWxVekxpVlBjNzZoR2dFUnJySkYxUk5IY1luU1M5cUhFbjZ2ZWVXZ3RnWWNIOWVjOEpYZlNvd1E?oc=5",
-   "src": "데일리바이트",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-25 10:48",
    "s": "402340.KS",
    "nm": "SK스퀘어",
    "f": "",
@@ -5375,6 +5347,20 @@
    "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE55OGxsTXk4Y2pQTGpBUEQ4UThCdncyUjVkUldOdUM5SWZWbERiTkJCcnZlU1lQZm5iLVlueU1TMGM5S1k5LWZhbzVWWmh3Vzc3d3ZZd091Q3FGaVZKY2lxZ0ZCbmxCcmNCdmI1eXNR?oc=5",
    "src": "폴리뉴스 Polinews",
    "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-25 17:19",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK스퀘어, 사업 재편 가속…‘6000억’에 티맵 경영권 매각 - 헤럴드경제",
+   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Sejd5MWs4LTBsSnhjYjNaZy1BaDd1OFpDMnc4OS1icmd4LU9zYlQ1bFJRaUZTQVB6WXZEUkw0VHpPWkRCSlAyaUZZeFJOTVhMdmp1TXZ3?oc=5",
+   "src": "헤럴드경제",
+   "ma": true,
    "warn": false,
    "big": true
   },
@@ -5808,6 +5794,20 @@
    "t": "[오늘의 딜 PICK] [영상] 삼성전자, 하만 인수금액 2배인 모덱서스 품는 이유 - 딜사이트",
    "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE96WldReHBzMjlISVlGRHUtSWNmaG85b3BNUXEyLTB6R1h1bTd6UTROTF9NZnFzRU1wUjFOT3ZGR3IyeVpfajZYREhINnVPYms?oc=5",
    "src": "딜사이트",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-27 14:47",
+   "s": "004370.KS",
+   "nm": "농심",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K푸드",
+   "t": "2027년 M&A로 몸집 키운다…농심·동원 등 식품업계, 외형 확대 승부수 - 파이낸셜뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01QUpvazB3WkhzUV9oYzNQanlkZnhEZm9tU1NkOWVLNlo2S0QyQTIwVkVBeUJxNjdtT3VUdDhKVEJCR1NVMVpMU0E4dlo5Tkx5N3lZWFNUNXFSdw?oc=5",
+   "src": "파이낸셜뉴스",
    "ma": true,
    "warn": false,
    "big": false
