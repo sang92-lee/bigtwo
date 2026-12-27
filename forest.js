@@ -7,6 +7,7 @@ const WK = 'scarf hat mitten sock sweater vest bag blanket shawl toy coaster etc
 const BAD = /시발|씨발|병신|좆|보지|자지|섹스|새끼|지랄|느금|창녀|fuck|shit|sex|porn/i;
 const HEX = /^#[0-9a-f]{6}$/i, ID = /^[a-z0-9]{10}$/;
 const ACC = v => /^[a-z]{1,12}$/.test(v) ? v : '';
+const DC = v => /^[0-9]{5}$/.test(v) ? v : '00000';
 const text = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const nice = (s, n, d) => { const t = text(s, n); return !t || BAD.test(t.replace(/\s/g, '')) ? d : t; };
 const num = (v, m) => { v = Math.floor(+v); return v > 0 ? Math.min(v, m) : 0; };
@@ -22,7 +23,7 @@ const newId = () => [...crypto.getRandomValues(new Uint8Array(10))].map(b => (b 
 
 export class Forest {
   constructor(state) {
-    this.st = state.storage; this.H = new Map(); this.key = new Map(); this.rate = new Map(); this.C = new Map();
+    this.state = state; this.st = state.storage; this.H = new Map(); this.key = new Map(); this.rate = new Map(); this.C = new Map();
     state.blockConcurrencyWhile(async () => {
       for (const v of (await this.st.list({prefix: 'h:'})).values()) { this.H.set(v.id, v); this.key.set(v.a, v.id); }
     });
@@ -50,8 +51,37 @@ export class Forest {
     return o;
   }
   open(h, me) { return h && (!h.hid || h.id === me); }
-  card(h, t) { return {id: h.id, s: h.s, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, o: h.o, on: h.on > t ? 1 : 0, rest: t - h.t > 45 * DAY ? 1 : 0, day: t - h.t < DAY ? 1 : 0, w: h.w.slice(0, 3).map(w => [w.k, w.c, /코바늘/.test(w.nd) ? 1 : 0]), nw: h.w.length}; }
+  card(h, t) { return {id: h.id, s: h.s, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, o: h.o, dc: h.dc, on: h.on > t ? 1 : 0, rest: t - h.t > 45 * DAY ? 1 : 0, day: t - h.t < DAY ? 1 : 0, w: h.w.slice(0, 3).map(w => [w.k, w.c, /코바늘/.test(w.nd) ? 1 : 0]), nw: h.w.length}; }
   async who(req) { const k = req.headers.get('x-yarn') || ''; if (!/^[0-9a-f]{48}$/.test(k)) return {}; const a = await hash(k); return {a, h: this.H.get(this.key.get(a))}; }
+  // 지금 접속한 사람: 자리는 저장하지 않고 이어진 동안만 들고 있다. 가까이 있는 사람에게만 보낸다
+  socks() { const t = Date.now(); return (this.state.getWebSockets?.() || []).filter(w => { const a = w.deserializeAttachment(); return a && t - Math.max(a.t, +(this.state.getWebSocketAutoResponseTimestamp?.(w) || 0)) < 150000; }); }
+  async live(req, u) {
+    if ((req.headers.get('upgrade') || '').toLowerCase() !== 'websocket') return out({error: 'upgrade'}, 426);
+    if (req.headers.get('origin') && new URL(req.headers.get('origin')).host !== u.host) return out({error: 'origin'}, 403);
+    if ((this.state.getWebSockets?.() || []).length >= 1500 || this.slow('ws' + await hash(req.headers.get('cf-connecting-ip') || ''), 90, 6e5)) return out({error: 'slow'}, 429);
+    const [c, w] = Object.values(new WebSocketPair());
+    this.state.acceptWebSocket(w); this.state.setWebSocketAutoResponse?.(new WebSocketRequestResponsePair('ping', 'pong'));
+    w.serializeAttachment({q: newId(), t: Date.now(), id: '', p: null}); this.count(); return new Response(null, {status: 101, webSocket: c});
+  }
+  tell(o, ok, not) { const s = JSON.stringify(o); for (const w of this.socks()) if (w !== not && (!ok || ok(w.deserializeAttachment()))) try { w.send(s); } catch (e) {} }
+  count(not) { const n = new Set(); for (const w of this.socks()) if (w !== not) { const a = w.deserializeAttachment(); n.add(a.id || a.q); } this.tell({n: n.size}, null, not); }
+  async webSocketMessage(ws, m) {
+    let a = ws.deserializeAttachment(); const xy = p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isInteger(v) && Math.abs(v) < 1e6) ? p : null, near = (p, q) => p && q && Math.abs(p[0] - q[0]) < 1300 && Math.abs(p[1] - q[1]) < 1700;
+    if (!a || typeof m !== 'string' || m.length > 200 || this.slow('m' + a.q, 60, 1e4)) return;
+    let d; try { d = JSON.parse(m); } catch (e) { return; } if (!d || typeof d !== 'object') return;
+    const key = typeof d.k === 'string' && /^[0-9a-f]{48}$/.test(d.k) ? await hash(d.k) : ''; if (key) a = ws.deserializeAttachment();  // 기다리는 사이 바뀌었을 수 있어 다시 읽는다
+    a.t = Date.now(); const was = a.p, wid = a.id;
+    if (typeof d.k === 'string') { a.id = this.H.get(this.key.get(key))?.id || ''; a.p = null; if (was && wid) this.tell({b: wid}, null, ws); }
+    const h = a.id && this.H.get(a.id);
+    if ('p' in d) a.p = h && !h.hid ? xy(d.p) : null;
+    ws.serializeAttachment(a);
+    if (typeof d.k === 'string') { this.count(); ws.send(JSON.stringify({me: a.id})); }
+    if ('p' in d && a.id) { if (a.p) this.tell({p: [a.id, ...a.p]}, b => near(b.p || b.s, a.p), ws); if (was && (!a.p || !near(was, a.p))) this.tell({b: a.id}, null, ws); }
+    const s = xy(d.s); if (s) { a.s = s; ws.serializeAttachment(a); const l = []; for (const w of this.socks()) { const b = w.deserializeAttachment(); if (w !== ws && b.id && b.id !== a.id && near(s, b.p) && l.length < 60) l.push([b.id, ...b.p]); } ws.send(JSON.stringify({l})); }
+  }
+  webSocketClose(ws) { this.bye(ws); }
+  webSocketError(ws) { this.bye(ws); }
+  bye(ws) { const a = ws.deserializeAttachment(); try { ws.close(1000); } catch (e) {} if (a?.id && a.p) this.tell({b: a.id}, null, ws); this.count(ws); }
   async fetch(req) {
     const u = new URL(req.url), p = u.pathname.replace(/^\/api\/forest\/?/, ''), t = Date.now(), G = req.method === 'GET';
     if (G && p === 'photo') {
@@ -59,6 +89,7 @@ export class Forest {
       const b = w && !h.hid && await this.st.get(`p:${h.id}:${i}`);
       return b ? new Response(b, {headers: {'content-type': 'image/jpeg', 'cache-control': 'private, max-age=600', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'"}}) : out({error: 'none'}, 404);
     }
+    if (G && p === 'live') return this.live(req, u);
     const {a, h: me} = await this.who(req);
     if (G && p === 'map') {
       const m = new Map(); let on = 0; for (const h of this.H.values()) { const q = m.get(h.f) || [0, 0]; q[0]++; if (h.on > t) { q[1]++; on++; } m.set(h.f, q); }
@@ -70,7 +101,7 @@ export class Forest {
       return out({f, l: l.sort((x, y) => x.s - y.s), last: Math.max(1, ...[...this.H.values()].map(h => h.f)), gift: me ? me.g.length : 0});
     }
     if (G && p === 'me') return me ? out({...this.card(me, t), f: me.f}) : out({error: 'none'}, 404);
-    if (G && p === 'camps') { const n = Array(CAMPS).fill(0); for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i); else n[q.r]++; return out({n}); }
+    if (G && p === 'camps') { const n = Array(CAMPS).fill(0), l = n.map(() => []); for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i); else { n[q.r]++; const h = this.H.get(i); if (h && !h.hid && l[q.r].length < 6) l[q.r].push({n: h.n, tm: q.on ? Math.round((t - q.s) / 1000) : 0, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: q.y, on: q.on, hk: q.h}); } return out({n, l}); }
     if (G && p === 'find') {
       const q = text(u.searchParams.get('q'), 8).toLowerCase(); if (!q) return out({l: []});
       const l = []; for (const h of this.H.values()) if (!h.hid && h.n.toLowerCase().includes(q)) { l.push({id: h.id, n: h.n, f: h.f, s: h.s, k: h.k, c: h.c, on: h.on > t ? 1 : 0}); if (l.length === 20) break; }
@@ -100,7 +131,7 @@ export class Forest {
       // 같은 인터넷 주소에서 한 시간에 30집까지 (주소는 저장하지 않는다)
       if (this.slow('ip' + await hash(req.headers.get('cf-connecting-ip') || ''), 30, 36e5)) return out({error: 'slow'}, 429);
       if (!okKind(d.k)) return out({error: 'kind'}, 400);
-      const h = {id: newId(), a, ...this.place(ID.test(d.near) ? d.near : ''), n: nice(d.n, 8, '뜨친'), k: d.k, c: HEX.test(d.c) ? d.c : '#E8B25C', cl: HEX.test(d.cl) ? d.cl : '#D98891', ac: ACC(d.ac), o: HEX.test(d.o) ? d.o : '#F09A9F', w: this.works(d.w), on: 0, t, b: t, g: [], rp: [], hid: 0};
+      const h = {id: newId(), a, ...this.place(ID.test(d.near) ? d.near : ''), n: nice(d.n, 8, '뜨친'), k: d.k, c: HEX.test(d.c) ? d.c : '#E8B25C', cl: HEX.test(d.cl) ? d.cl : '#D98891', ac: ACC(d.ac), dc: DC(d.dc), o: HEX.test(d.o) ? d.o : '#F09A9F', w: this.works(d.w), on: 0, t, b: t, g: [], rp: [], hid: 0};
       this.H.set(h.id, h); this.key.set(a, h.id); await this.save(h); return out({id: h.id, f: h.f, s: h.s});
     }
     if (!me) return out({error: 'join'}, 403);
@@ -110,13 +141,19 @@ export class Forest {
       for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i);
       let q = this.C.get(me.id);
       if (!q || q.r !== r) { const n = new Map(); for (const v of this.C.values()) if (v.r === r) n.set(v.g, (n.get(v.g) || 0) + 1); let g = [...n].filter(v => v[1] < 7).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0]; if (g === undefined) { g = 1; while (n.has(g)) g++; } q = {r, g, b: t, e: null, et: 0}; this.C.set(me.id, q); }
-      q.t = t; q.on = d.on ? 1 : 0; q.h = d.h ? 1 : 0; q.y = HEX.test(d.y) ? d.y : '#AE3A5B'; if (Number.isInteger(d.e) && d.e >= 0 && d.e < 5) { q.e = d.e; q.et = t; }
-      const l = []; for (const [i, v] of this.C) { const h = this.H.get(i); if (i !== me.id && h && !h.hid && v.r === r && v.g === q.g) l.push({id: i, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: v.y, on: v.on, hk: v.h, e: t - v.et < 40000 ? v.e : null, b: v.b}); }
+      q.t = t; q.on = d.on ? 1 : 0; q.s = t - Math.max(0, Math.min(864e5, (+d.tm || 0) * 1000)); q.h = d.h ? 1 : 0; q.y = HEX.test(d.y) ? d.y : '#AE3A5B'; if (Number.isInteger(d.e) && d.e >= 0 && d.e < 5) { q.e = d.e; q.et = t; }
+      const l = []; for (const [i, v] of this.C) { const h = this.H.get(i); if (i !== me.id && h && !h.hid && v.r === r && v.g === q.g) l.push({id: i, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: v.y, on: v.on, tm: v.on ? Math.round((t - v.s) / 1000) : 0, hk: v.h, e: t - v.et < 40000 ? v.e : null, b: v.b}); }
       return out({g: q.g, l: l.sort((a, b) => a.b - b.b)});
+    }
+    if (p === 'move') {  // 빈 터로 집 옮기기
+      const f = Math.floor(+d.f), s = Math.floor(+d.s), last = Math.max(6, ...[...this.H.values()].map(h => h.f));
+      if (!(f >= 1 && f <= last && s >= 0 && s < LOTS)) return out({error: 'bad'}, 400);
+      if (!this.lots(f).includes(s)) return out({error: 'taken'}, 409);
+      me.f = f; me.s = s; await this.save(me); return out({ok: 1, f, s});
     }
     if (p === 'put') {
       if (d.k !== undefined) { if (!okKind(d.k)) return out({error: 'kind'}, 400); me.k = d.k; }
-      if (d.n !== undefined) me.n = nice(d.n, 8, me.n); for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac);
+      if (d.n !== undefined) me.n = nice(d.n, 8, me.n); for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc);
       if (d.w !== undefined) { const w = this.works(d.w, me.w); for (const x of me.w) if (x.ph && !w.some(y => y.i === x.i)) await this.st.delete(`p:${me.id}:${x.i}`); me.w = w; }
       me.on = d.on ? t + 6 * 6e4 : 0; me.t = t; await this.save(me); return out({ok: 1, f: me.f, s: me.s});
     }
