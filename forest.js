@@ -64,6 +64,7 @@ export class Forest {
     w.serializeAttachment({q: newId(), t: Date.now(), id: '', p: null}); this.count(); return new Response(null, {status: 101, webSocket: c});
   }
   tell(o, ok, not) { const s = JSON.stringify(o); for (const w of this.socks()) if (w !== not && (!ok || ok(w.deserializeAttachment()))) try { w.send(s); } catch (e) {} }
+  sat() { this.tell({c: 1}, b => b.p || b.s); }  // 누가 앉거나 일어나면 숲을 보는 사람에게 바로 알린다
   count(not) { const n = new Set(); for (const w of this.socks()) if (w !== not) { const a = w.deserializeAttachment(); n.add(a.id || a.q); } this.tell({n: n.size}, null, not); }
   async webSocketMessage(ws, m) {
     let a = ws.deserializeAttachment(); const xy = p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isInteger(v) && Math.abs(v) < 1e6) ? p : null, near = (p, q) => p && q && Math.abs(p[0] - q[0]) < 1300 && Math.abs(p[1] - q[1]) < 1700;
@@ -101,7 +102,7 @@ export class Forest {
       return out({f, l: l.sort((x, y) => x.s - y.s), last: Math.max(1, ...[...this.H.values()].map(h => h.f)), gift: me ? me.g.length : 0});
     }
     if (G && p === 'me') return me ? out({...this.card(me, t), f: me.f}) : out({error: 'none'}, 404);
-    if (G && p === 'camps') { const n = Array(CAMPS).fill(0), l = n.map(() => []); for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i); else { n[q.r]++; const h = this.H.get(i); if (h && !h.hid && l[q.r].length < 6) l[q.r].push({n: h.n, tm: q.on ? Math.round((t - q.s) / 1000) : 0, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: q.y, on: q.on, hk: q.h}); } return out({n, l}); }
+    if (G && p === 'camps') { const n = Array(CAMPS).fill(0), l = n.map(() => []); for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i); else { n[q.r]++; const h = this.H.get(i); if (h && !h.hid && l[q.r].length < 6) l[q.r].push({i, n: h.n, tm: q.on ? Math.round((t - q.s) / 1000) : 0, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: q.y, on: q.on, hk: q.h}); } return out({n, l}); }
     if (G && p === 'find') {
       const q = text(u.searchParams.get('q'), 8).toLowerCase(); if (!q) return out({l: []});
       const l = []; for (const h of this.H.values()) if (!h.hid && h.n.toLowerCase().includes(q)) { l.push({id: h.id, n: h.n, f: h.f, s: h.s, k: h.k, c: h.c, on: h.on > t ? 1 : 0}); if (l.length === 20) break; }
@@ -137,10 +138,10 @@ export class Forest {
     if (!me) return out({error: 'join'}, 403);
     // 공터: 저장하지 않고 기억만 한다. 70초 소식이 없으면 일어난 것으로 본다. 한 자리에 일곱 명, 넘치면 옆자리가 새로 생긴다
     if (p === 'camp') {
-      const r = Math.floor(+d.r); if (!(r >= 0 && r < CAMPS)) { this.C.delete(me.id); return out({ok: 1}); }
+      const r = Math.floor(+d.r); if (!(r >= 0 && r < CAMPS)) { if (this.C.delete(me.id)) this.sat(); return out({ok: 1}); }
       for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i);
       let q = this.C.get(me.id);
-      if (!q || q.r !== r) { const n = new Map(); for (const v of this.C.values()) if (v.r === r) n.set(v.g, (n.get(v.g) || 0) + 1); let g = [...n].filter(v => v[1] < 7).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0]; if (g === undefined) { g = 1; while (n.has(g)) g++; } q = {r, g, b: t, e: null, et: 0}; this.C.set(me.id, q); }
+      if (!q || q.r !== r) { const n = new Map(); for (const v of this.C.values()) if (v.r === r) n.set(v.g, (n.get(v.g) || 0) + 1); let g = [...n].filter(v => v[1] < 7).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0]; if (g === undefined) { g = 1; while (n.has(g)) g++; } q = {r, g, b: t, e: null, et: 0}; this.C.set(me.id, q); this.sat(); }
       q.t = t; q.on = d.on ? 1 : 0; q.s = t - Math.max(0, Math.min(864e5, (+d.tm || 0) * 1000)); q.h = d.h ? 1 : 0; q.y = HEX.test(d.y) ? d.y : '#AE3A5B'; if (Number.isInteger(d.e) && d.e >= 0 && d.e < 5) { q.e = d.e; q.et = t; }
       const l = []; for (const [i, v] of this.C) { const h = this.H.get(i); if (i !== me.id && h && !h.hid && v.r === r && v.g === q.g) l.push({id: i, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: v.y, on: v.on, tm: v.on ? Math.round((t - v.s) / 1000) : 0, hk: v.h, e: t - v.et < 40000 ? v.e : null, b: v.b}); }
       return out({g: q.g, l: l.sort((a, b) => a.b - b.b)});
