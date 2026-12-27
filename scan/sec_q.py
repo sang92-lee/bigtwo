@@ -18,11 +18,10 @@ def get(url):
 D = lambda s: date.fromisoformat(s)
 def series(facts, keys, unitpref):
     """회사가 공시 항목 이름을 바꾸기도 해서, 가장 최근 분기가 있는 항목을 쓴다. 같으면 keys에서 앞선 것.
-    분기 없이 연간만 있는 항목이 고른 분기보다 1년 넘게 새것이면 빈칸 (BH: 2020년 이익이 최신으로 읽힘)"""
+    고른 분기보다 1년 넘게 새 연간 자료가 있으면 빈칸 (분기는 옛것뿐인 회사. VRSN: 2013년 이익이 최신으로 읽힘)"""
     out = []; yr = ''
     for k in keys:
-        q, y = quarters(facts.get('us-gaap', {}).get(k), unitpref)
-        if not q: yr = max(yr, y)
+        q, y = quarters(facts.get('us-gaap', {}).get(k), unitpref); yr = max(yr, y)
         if q and (not out or q[-1][0] > out[-1][0]): out = q
     return [] if out and yr and (D(yr) - D(out[-1][0])).days > 366 else out
 def quarters(f, unitpref):
