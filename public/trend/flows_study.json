@@ -1,143 +1,5 @@
 [
  {
-  "d": "2026-12-16",
-  "id": "i-5b5cad9b",
-  "k": "칩빛연결",
-  "new": true,
-  "q": "미디어텍-에이야랩스 광엔진 이야기가 돈이 몰리는 새 물길인가, 이유는 확인되나",
-  "reason": "지도에 없는 후보 · 하나 김경환가 2026-12-04에 한 이야기",
-  "flowing": "no",
-  "flow_note": "반도체(SMH) 석 달 -24.9%, 20일 -11.3%, 50일·200일선 아래. 반도체 그룹 26점으로 하위권이고, 추천 114종목에 반도체·광부품이 없어요.",
-  "num": {
-   "n": 0,
-   "pw": 0,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "미디어텍이 광엔진을 무기로 맞춤형 AI 칩 수주를 넓혀요",
-    "for": [
-     "12/2 TSMC COUPE 위에서 광엔진 3종 설계를 마쳤고, 맞춤형 칩·스위치 칩이 목표예요 (TrendForce 2026-12-04)",
-     "에이야랩스에 9천만 달러를 넣었고, 맞춤형 칩 매출 2027년 160억 달러 전망 보도가 있어요 (TrendForce 12-04·VoltGrid 10월 말)"
-    ],
-    "against": [
-     "첫 시제품 칩은 아직이고 수주 발표도 없어요. 구글이 고객이라는 말은 보도뿐이에요 (TrendForce)",
-     "주가가 최고 5,480에서 약 39% 내려온 3,370 보도(다른 보도 3,980), 외국인 16일 연속 순매도 (今周刊 2026-11-02)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "맞춤형 AI 칩 수요 폭발이 광연결 수요를 끌고 와요",
-    "for": [
-     "브로드컴 4분기 AI 칩 매출 223억 달러(+245%), 다음 분기 AI 260억 달러 전망 (Broadcom IR·CNBC 2026-12-09)"
-    ],
-    "against": [
-     "브로드컴 발표에 공동 패키지 광학 이야기는 없었어요. 반도체 ETF는 석 달 -24.9%로 주가가 약해요 (위 숫자)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "칩 옆에 붙이는 공동 패키지 광학이 지금 꽃피어요",
-    "for": [
-     "엔비디아 광 협력사들은 칩끼리 잇는 쪽 대량 출하가 2027년 하반기라며 일정대로라고 말해요 (Digital Citizen, 날짜 확인 못 함)"
-    ],
-    "against": [
-     "엔비디아는 2027~28년까지 칩끼리 잇는 데 구리선을 고수한다는 분석이 있어요 (SemiAnalysis 2026-01)",
-     "2027년까지 보급률은 한 자릿수 초반이라는 추정이 있어요 (TrendForce, IO Fund 인용)"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "미디어텍과 에이야랩스가 광엔진 3종 설계를 마친 건 사실이에요. 하지만 수주나 매출은 아직 없고, 반도체 주가는 석 달 -25%라 돈이 몰리는 모습이 아니에요. 새 물길이 아니라 지도의 '데이터센터' 물길에서 광연결 갈래의 후보로 보는 게 맞아요.",
-  "why": "",
-  "wrong": "시제품 칩 일정이 늦어지거나, 2027년 맞춤형 칩 매출 목표가 깎이거나, 엔비디아·구글이 칩끼리 잇는 연결을 2028년 이후까지 구리선으로 가면 이 이야기는 힘을 잃어요.",
-  "next": "미디어텍 4분기 실적과 2027 맞춤형 칩 목표(1월 말 예상, 날짜 확인 못 함), 에이야랩스 시제품 고객 평가 소식, 엔비디아 광 스위치 4분기 1만5천 대 전망이 맞았는지",
-  "chain": [],
-  "chk": [
-   "하나 김경환(12-04)의 광엔진 공동 개발: 맞음. 12/2 TSMC COUPE 위 광엔진 3종 설계를 마쳤어요. 맞춤형 칩 '수주'는 아직 확인 못 함"
-  ],
-  "src": [
-   {
-    "t": "MediaTek, Ayar Labs Advance CPO, NPO Push with Optical Engine Tape-Outs on TSMC COUPE",
-    "u": "https://www.trendforce.com/news/2026/12/04/news-mediatek-ayar-labs-advance-cpo-npo-push-with-optical-engine-tape-outs-on-tsmcs-coupe-boost-ai-asic-edge/",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "Ayar Labs and MediaTek Tape Out Optical Engines on TSMC COUPE for AI Scale-Up",
-    "u": "https://convergedigest.com/ayar-labs-mediatek-optical-engines-tsmc-coupe-oci/",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "聯發科集團矽光生態系 成形",
-    "u": "https://www.ctee.com.tw/news/20261204700066-430501",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "聯發科斥9千萬美元入股Ayar Labs 搶光學互連商機",
-    "u": "https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%91%E6%96%A59%E5%8D%83%E8%90%AC%E7%BE%8E%E5%85%83%E5%85%A5%E8%82%A1ayar-labs-%E6%90%B6%E5%85%89%E5%AD%B8%E4%BA%92%E9%80%A3%E5%95%86%E6%A9%9F-022002914.html",
-    "d": "2026-03-02"
-   },
-   {
-    "t": "Broadcom beats on earnings as AI chip sales soar 245%",
-    "u": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "Broadcom Announces Fourth Quarter and Fiscal Year 2026 Results",
-    "u": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
-    "d": "2026-12-09"
-   },
-   {
-    "t": "MediaTek's US$16B AI ASIC Target Rests on One Unnamed Cloud Customer",
-    "u": "https://voltgridnews.com/story/mediatek-s-us-16b-ai-asic-target-rests-on-one-unnamed-cloud-customer",
-    "d": "2026-10-30"
-   },
-   {
-    "t": "最弱的聯發科(2454)重新當「發哥」？外資卻連16賣超4萬張",
-    "u": "https://www.businesstoday.com.tw/article/category/183008/post/202611020009/",
-    "d": "2026-11-02"
-   },
-   {
-    "t": "NVIDIA Optics Partners Say Co Packaged Optics Rollout Remains on Track",
-    "u": "https://www.digitalcitizen.life/nvidia-optics-partners-say-co-packaged-optics-rollout-remains-on-track/",
-    "d": ""
-   },
-   {
-    "t": "Co-Packaged Optics (CPO) book",
-    "u": "https://newsletter.semianalysis.com/p/co-packaged-optics-cpo-book-scaling",
-    "d": "2026-01-01"
-   }
-  ],
-  "px": {},
-  "how": "Claude Code·Max 구독",
-  "dam": [],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-12-09",
-    "t": "브로드컴 4분기 AI 칩 매출 223억 달러(+245%)예요. 다음 분기 AI 260억 달러를 내다봤고, 2027회계연도 AI 전망을 1,250억 달러로 올렸다는 보도가 있어요.",
-    "s": "CNBC·Broadcom IR",
-    "u": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
-   },
-   {
-    "b": "",
-    "d": "2026-12-03",
-    "t": "에이야랩스에는 미디어텍 말고도 AMD·엔비디아·위윈(대만 서버 회사)이 전략 투자했어요. 미디어텍 지분은 약 2.4%예요.",
-    "s": "Yahoo 奇摩股市",
-    "u": "https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%91%E6%94%9Cayar-labs-%E5%AE%8C%E6%88%90%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B9%B3%E5%8F%B0%E5%85%89%E5%AD%B8%E5%BC%95%E6%93%8E%E8%A8%AD%E8%A8%88-014452862.html"
-   },
-   {
-    "b": "",
-    "d": "2026-12-04",
-    "t": "광엔진 3종은 OCI-MSA 1세대, 2세대, 파장당 200기가비트 CWDM이에요. 미디어텍은 신호 회로와 칩 설계를, 에이야랩스는 광엔진과 대량 생산을 맡아요.",
-    "s": "TrendForce",
-    "u": "https://www.trendforce.com/news/2026/12/04/news-mediatek-ayar-labs-advance-cpo-npo-push-with-optical-engine-tape-outs-on-tsmcs-coupe-boost-ai-asic-edge/"
-   }
-  ],
-  "applied": false
- },
- {
   "d": "2026-12-17",
   "id": "robot",
   "k": "로봇",
@@ -13459,5 +13321,294 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-28",
+  "id": "dc",
+  "k": "데이터센터",
+  "new": false,
+  "q": "큰손 현금 칩은 실적이 크고 빚 짓기는 비싸진다는 이유가 이번 주에도 숫자와 사실로 맞나",
+  "reason": "공부 뒤 큰 소식 1건: [오늘의 딜 PICK] [영상] 삼성전자, 하만 인수금액 2배인 모덱서스 품는 이유 - 딜사이트",
+  "flowing": "mixed",
+  "flow_note": "58개 중 50일선 위 29개(한 달 전 2개)로 늘었지만 200일선 위 15개, 큰 거래량 상승 166·하락 226이에요. 반도체 ETF 석 달 -25.8%, 통신장비 업종만 1위예요.",
+  "num": {
+   "n": 58,
+   "r1m": 13.8,
+   "r3m": -24.0,
+   "a50": 29,
+   "a200": 15,
+   "a50h": [
+    2,
+    25,
+    29
+   ],
+   "acc": 166,
+   "dis": 226,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "큰손 현금으로 사는 칩(메모리·맞춤형 칩·네트워크)은 실적이 계속 커져요",
+    "for": [
+     "마이크론 분기 매출 636억 달러, 다음 안내 680억±15억, 2027년 고대역폭 메모리 매진 (Newsquawk·Inside, 2026-12-17)",
+     "브로드컴 AI 칩 매출 223억 달러 +245%, 다음 분기 260억·2027년 1,250억 안내 (StockAnalysis·Crypto Briefing, 2026-12-09)",
+     "아리스타 RS 94·1년 고점 -0.7%, 통신장비 업종 130개 중 1위(93점) (아래 숫자, 2026-12-24)"
+    ],
+    "against": [
+     "D램 현물값이 12월 초부터 22일까지 16% 빠졌어요 (2026-12-22, 지도 반대 의견)",
+     "마이크론은 실적이 좋았는데도 50일선 아래, 반도체 업종 그룹은 118위/130이에요 (아래 숫자)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "빚으로 짓는 데이터센터는 금리·보증 약화로 돈값이 비싸져요",
+    "for": [
+     "연준 12/09 0.25%p 올려 4.00~4.25%, 점도표상 2027년 4.6% (연준 발표·Schwab, 2026-12-09)",
+     "테라울프 52.5억 달러 채권 이자 10.25%, 발행가 97.5%, 12/28 결제 예정 (TIKR·Finviz, 2026-12-17)",
+     "S&P가 엔비디아를 AA→AA-로 내렸고 전망은 부정적이에요 (StockAnalysis·Newsquawk, 2026-12-22)"
+    ],
+    "against": [
+     "메타 계약을 담보로 한 코어위브 43억 달러 대출엔 주문이 100억 넘게 몰렸어요 (지도 공부 내용)",
+     "코어위브 한 달 +33.9%, 오라클 +9.6%로 50일선을 되찾았어요 (아래 숫자)"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "전기가 모자라 돈이 발전·전력기기 쪽으로 옮겨 가요",
+    "for": [
+     "PJM이 12/16 2027년 여름 메릴랜드·워싱턴DC·북버지니아 순환 정전 가능성을 경고, 용량 약 6,500메가와트 부족 (T&D World, 2026-12-16)",
+     "유틸리티 ETF 석 달 +11.5%, 컨스텔레이션·비스트라·탈렌 모두 50일선·200일선 위 (아래 숫자)"
+    ],
+    "against": [
+     "PJM 관할 13개 주 전부가 운영 방식을 문제 삼았어요. 전기값을 누르면 발전사 몫이 줄 수 있어요 (2026-12-21)",
+     "HD현대일렉트릭·효성중공업은 한 달 +36~44%지만 석 달로는 아직 -22~24%예요 (아래 숫자)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "마이크론·브로드컴 공식 숫자와 통신장비 업종 1위가 '현금 칩'을, 연준 인상·테라울프 10.25%·엔비디아 등급 하락이 '빚 짓기 압박'을 따로 받쳐요. 지도 근거 8개가 다 맞았어요. 다만 반도체 전체는 약하고 수출 규제법 서명 기한(1/1)이 남아 돈은 일부 자리에만 와요.",
+  "why": "큰손이 현금으로 사는 칩은 실적이 커요(마이크론 분기 636억·다음 680억±15억 달러, 2027년 고대역폭 메모리 매진, 브로드컴 AI 223억 +245%). 빚으로 짓는 쪽은 비싸져요(연준 12/09 4.00~4.25%, 테라울프 채권 10.25%, 엔비디아 AA-). PJM은 2027년 여름 정전을 경고했어요.",
+  "wrong": "3월 마이크론 매출이 665억 달러 밑이거나 고대역폭 메모리 값을 다시 협상한다는 소식, 아리스타·브로드컴이 50일선 아래로 내려가는 것, 금리가 내려 코어위브·오라클이 현금 칩보다 더 세지는 게 보이면 틀린 거예요.",
+  "next": "1/1 트럼프 서명(그 뒤 60일 안 원격 사용 규칙), 12/28 테라울프 52.5억 결제, 1/27 연준, 1월 말 마이크로소프트·메타 투자 안내, 3월 마이크론 665~695억 달러",
+  "chain": [
+   {
+    "n": "현금 칩",
+    "sub": "맞춤칩·망",
+    "note": "큰손이 직접 돈을 내는 맞춤형 칩과 데이터센터 네트워크는 고객 돈줄이 탄탄해서, 빚 걱정 없이 주문이 실적으로 바로 바뀌어요.",
+    "cos": [
+     "아리스타 ANET",
+     "브로드컴 AVGO"
+    ],
+    "why": [
+     {
+      "nm": "아리스타 ANET",
+      "why": "3분기 매출 +58.5%, RS 94, 1년 고점 -0.7%, 업종 1위"
+     },
+     {
+      "nm": "브로드컴 AVGO",
+      "why": "AI 칩 223억 달러 +245%, 다음 분기 260억 안내, 50일선 위"
+     }
+    ]
+   },
+   {
+    "n": "메모리",
+    "sub": "고대역폭",
+    "note": "고대역폭 메모리는 2027년 치가 다 팔렸고 계약으로 묶여 있어서, 칩을 만드는 쪽이 가격을 쥐어요. 다만 주가는 아직 약해요.",
+    "cos": [
+     "마이크론 MU",
+     "SK하이닉스"
+    ],
+    "why": [
+     {
+      "nm": "마이크론 MU",
+      "why": "분기 636억 달러(+366%), 총이익률 87%, 남은 계약 매출 약 1,720억"
+     },
+     {
+      "nm": "SK하이닉스",
+      "why": "고대역폭 메모리 공급사예요. 한 달 +16.6%지만 50일선 아래(실적 숫자는 확인 안 함)"
+     }
+    ]
+   },
+   {
+    "n": "원전 전기",
+    "sub": "전기 부족",
+    "note": "PJM이 약 6,500메가와트 부족과 정전을 경고해서, 이미 돌고 있는 발전소를 가진 쪽이 값을 정할 힘을 가져요.",
+    "cos": [
+     "컨스텔레이션 CEG",
+     "탈렌 에너지 TLN",
+     "비스트라 VST"
+    ],
+    "why": [
+     {
+      "nm": "컨스텔레이션 CEG",
+      "why": "PJM 원전 보유, 50일선·200일선 위, 석 달 +6.8%"
+     },
+     {
+      "nm": "탈렌 에너지 TLN",
+      "why": "석 달 +44.3%, 1년 고점 -2.3%, 업종 안 1등/49"
+     },
+     {
+      "nm": "비스트라 VST",
+      "why": "한 달 +23.4%, 50일선·200일선 위"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "마이크론 분기 636억·다음 약 680억 달러: 맞음(안내 680억±15억, 2026-12-17)",
+   "2027년 고대역폭 메모리 매진: 맞음(값과 물량이 이미 정해졌대요)",
+   "브로드컴 AI 223억 +245%: 맞음(2026-12-09 발표, 4분기는 11/1 끝)",
+   "연준 12/09 4.00~4.25% 인상: 맞음(연준 발표, 12대 0 찬성)",
+   "테라울프 채권 10.25%: 맞음. 수익률 약 11%는 발행가 97.5%로 따지면 비슷하지만 보도로는 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "Micron Technology Q1 2027: Revenue 63.6bln (exp. 62.3bln)",
+    "u": "https://www.newsquawk.com/headlines/micron-technology-inc-mu-q1-2027-usd-adj-eps-3993-exp-3850-revenue-636bln-exp-623bln",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "美光單季營收 636.1 億美元創新高,明年 HBM 已全數售罄",
+    "u": "https://www.inside.com.tw/article/43207-micron-q1-fy2027-earnings-hbm-sold-out-2027",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "Broadcom forecasts $38.7B quarter as AI chip revenue more than triples",
+    "u": "https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Federal Reserve press release December 9, 2026",
+    "u": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "TeraWulf announces pricing of $5.25 billion of senior secured notes",
+    "u": "https://finviz.com/news/434473/terawulf-inc-announces-pricing-of-525-billion-of-senior-secured-notes-to-finance-justified-data-campus",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "S&P cuts Nvidia from AA to AA- over weak controls and export probes",
+    "u": "https://stockanalysis.com/news/nvidia-credit-rating-cut-sp-aa-minus/",
+    "d": "2026-12-22"
+   },
+   {
+    "t": "PJM warns load shedding risks from data centers could emerge in 2027",
+    "u": "https://www.tdworld.com/policy/news/55426460/reliability-crossroads-pjm-warns-load-shedding-risks-from-data-centers-could-emerge-in-2027-13-state-ferc-complaint-seeks-grid-control",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "Trump says he'll sign chip export control bill that Congress passed unanimously",
+    "u": "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009",
+    "d": "2026-12-24"
+   },
+   {
+    "t": "Samsung/Modexus deal is a major expansion of AI-scale data center cooling efforts",
+    "u": "https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html",
+    "d": "2026-12-08"
+   }
+  ],
+  "px": {
+   "NVDA": 141.83,
+   "TSM": 348.11,
+   "AVGO": 398.38,
+   "MSFT": 466.63,
+   "AMZN": 274.21,
+   "GOOGL": 292.91,
+   "005930.KS": 183700.0,
+   "000660.KS": 1178000.0,
+   "VRT": 185.55,
+   "ETN": 335.28,
+   "267260.KS": 552000.0,
+   "010120.KS": 156100.0,
+   "CARR": 50.98,
+   "MOD": 252.48,
+   "MRVL": 160.61,
+   "COHR": 257.4,
+   "LITE": 632.33,
+   "FN": 348.47,
+   "MTSI": 245.41,
+   "009150.KS": 940000.0,
+   "AMKR": 30.58,
+   "222800.KQ": 101100.0,
+   "353200.KS": 79600.0,
+   "042700.KS": 165100.0,
+   "AMAT": 297.52,
+   "TER": 220.35,
+   "058470.KQ": 52500.0,
+   "095340.KQ": 109800.0,
+   "CRWV": 57.05,
+   "BE": 212.42,
+   "WMB": 74.81,
+   "KMI": 34.06,
+   "ET": 19.63,
+   "126340.KQ": 104500.0,
+   "089890.KQ": 28000.0,
+   "006400.KS": 427500.0,
+   "373220.KS": 338500.0,
+   "000500.KS": 226000.0,
+   "001440.KS": 20750.0,
+   "298040.KS": 2196000.0,
+   "062040.KS": 136800.0,
+   "GEV": 813.74,
+   "PWR": 667.85,
+   "LRCX": 179.05,
+   "KLAC": 138.6,
+   "ASML": 1344.54,
+   "240810.KQ": 70100.0,
+   "084370.KQ": 69600.0,
+   "281820.KS": 115000.0,
+   "FLNC": 6.45,
+   "ORCL": 120.04,
+   "ANET": 234.54,
+   "420770.KQ": 86700.0,
+   "MU": 760.19,
+   "CEG": 280.65,
+   "VST": 148.74,
+   "TLN": 439.32,
+   "034020.KS": 54900.0
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-12-24",
+    "t": "수출 규제법이 블랙웰 아래 칩도 중국 물량을 미국 고객 물량의 절반으로 묶어요",
+    "hit": "엔비디아 H200 같은 아래 칩도 허가는 나지만 조건이 붙어요. 중국·마카오 출하가 미국 물량의 절반을 못 넘어요",
+    "who": [
+     {
+      "n": "The Next Web",
+      "d": "2026-12-24",
+      "u": "https://thenextweb.com/news/trump-sign-chip-export-bill-up-to-president-china"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "빚 짓기",
+    "d": "2026-12-17",
+    "t": "테라울프 채권은 52.5억 달러, 2031년 만기예요. 앤트로픽에 401메가와트를 20년 빌려주는 약 190억 달러 계약이 담보예요. 구글이 뒤에 선 사이퍼 채권 이자는 7.125%였어요",
+    "s": "FourWeekMBA",
+    "u": "https://fourweekmba.com/ai-anthropic-to-pay-89m-a-year-as-terawulf-prices-at-10-25/"
+   },
+   {
+    "b": "빚 짓기",
+    "d": "2026-12-09",
+    "t": "연준 점도표는 2027년 금리를 4.6%로 봐요. 시장도 2027년에 0.25%p씩 두 번 더 올린다고 보고 있어요. 빚값이 쉽게 안 내려간다는 뜻이에요",
+    "s": "Advisor Perspectives",
+    "u": "https://www.advisorperspectives.com/dshort/updates/2026/12/09/feds-interest-rate-decision-december-9-2026?topic=inflation"
+   },
+   {
+    "b": "현금 칩",
+    "d": "2026-12-09",
+    "t": "브로드컴 1년 AI 매출은 580억 달러(+188%)예요. 분기 총매출 354억 달러(+97%) 가운데 AI가 약 63%예요",
+    "s": "Constellation Resear",
+    "u": "https://www.constellationr.com/insights/news/broadcom-q4-shines-chip-revenue-surges-254"
+   }
+  ],
+  "applied": true
  }
 ]
