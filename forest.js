@@ -2,6 +2,7 @@
 // 폰이 가진 비밀 글자(tok)가 열쇠이고, 서버에는 해시로만 남긴다. 계정(acct)은 아이디와 비밀번호로 폰에서 그 열쇠를 다시 만드는 방법이다.
 // 자유롭게 쓰는 글은 이름(8자)과 작품 이름(16자)뿐. 선물은 정해진 것만 보낼 수 있다.
 export const LOTS = 12, WORKS = 8, GIFTS = 5, DAY = 864e5, CAMPS = 6, SEAT_MS = 7e4;
+const KAL_MAX = 12, KAL_MINE = 5, KAL_ALL = 3000, KAL_KEEP = 30 * DAY;  // 함뜨: 한 방에 열둘, 한 사람이 다섯 방, 끝나고 30일 뒤 지운다
 const GONE = ['h0wv1f6hzz'], PALS = 100, ASKS = 50;
 const KINDS = 'hamster cat rabbit bear dog giraffe fox panda chick sheep penguin pig frog koala hog'.split(' ');
 const WK = 'scarf hat mitten sock sweater vest bag blanket shawl toy coaster etc'.split(' ');
@@ -176,9 +177,50 @@ export class Forest {
     const l = await this.st.get('bi:' + k) || [], keep = l.filter(x => s.includes('"' + x + '"')); if (keep.length !== l.length) { for (const x of l) if (!keep.includes(x)) await this.st.delete('bf:' + k + ':' + x); await this.st.put('bi:' + k, keep); }
     return out({v: nv});
   }
+  // 함뜨: 같은 도안을 각자 뜨면서 얼마나 떴는지와 사진 한 장만 나눈다. 방 번호를 아는 사람만 들어온다. 채팅은 없다
+  async room(id, t) { if (!ID.test(id || '')) return null; const r = await this.st.get('q:' + id); if (!r) return null; if (t > r.e + KAL_KEEP) { await this.unroom(r); return null; } return r; }
+  async unroom(r) { for (const i of Object.keys(r.m)) { await this.st.delete(`qp:${r.id}:${i}`); const h = this.H.get(i); if (h?.q?.includes(r.id)) { h.q = h.q.filter(x => x !== r.id); await this.save(h); } } await this.st.delete('q:' + r.id); const n = await this.st.get('qn') || 0; await this.st.put('qn', Math.max(0, n - 1)); }
+  async outRoom(r, i) { delete r.m[i]; await this.st.delete(`qp:${r.id}:${i}`); for (const v of Object.values(r.m)) v.c = v.c.filter(c => c.id !== i); if (!Object.keys(r.m).length) return this.unroom({...r, m: {}}); if (r.o === i) r.o = Object.entries(r.m).sort((a, b) => a[1].b - b[1].b)[0][0]; await this.st.put('q:' + r.id, r); }
+  roomView(r, me, t) {
+    const inn = !!r.m[me.id], o = {id: r.id, n: r.n, p: r.p, u: inn ? r.u : '', k: r.k, s: r.s, e: r.e, cnt: Object.keys(r.m).length, max: KAL_MAX, own: r.o === me.id ? 1 : 0, inn: inn ? 1 : 0, by: this.H.get(r.o)?.n || '뜨친'};
+    if (inn) o.l = Object.entries(r.m).map(([i, v]) => { const h = this.H.get(i); return h && {id: i, n: h.n, kd: h.k, c: h.c, cl: h.cl, ac: h.ac, y: v.y, r: v.r, g: v.g, un: v.un, d: v.d, t: v.t, ph: v.ph, hid: h.hid ? 1 : 0, me: i === me.id ? 1 : 0, c3: [0, 1, 2].map(k => v.c.filter(c => c.k === k).length), did: v.c.some(c => c.id === me.id && t - c.t < DAY / 2) ? 1 : 0, ...(i === me.id ? {new: v.c.slice(-8).reverse().map(c => ({k: c.k, t: c.t, n: this.H.get(c.id)?.n || '뜨친'}))} : {})}; }).filter(Boolean).map(v => v.hid && !v.me ? {...v, kd: 'cat', n: '뜨친', ph: 0} : v);
+    return o;
+  }
+  async kal(req, u, d, me, t, G) {
+    const q = u.searchParams;
+    if (G) {
+      if (!me) return out({error: 'join'}, 403);
+      if (q.get('ph')) { const r = await this.room(q.get('id'), t), i = q.get('ph'), b = r?.m[me.id] && r.m[i]?.ph && !(this.H.get(i)?.hid && i !== me.id) && await this.st.get(`qp:${r.id}:${i}`); return b ? new Response(b, {headers: {'content-type': 'image/jpeg', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'"}}) : out({error: 'none'}, 404); }
+      if (q.get('id')) { if (this.slow('ql' + me.id, 60, 6e5)) return out({error: 'slow'}, 429); const r = await this.room(q.get('id'), t); return r ? out(this.roomView(r, me, t)) : out({error: 'none'}, 404); }
+      const l = []; for (const i of [...(me.q || [])]) { const r = await this.room(i, t); if (r) { const v = this.roomView(r, me, t); l.push({...v, l: v.l?.slice(0, 6).map(({new: _, ...m}) => m)}); } } return out({l});
+    }
+    const day = (v, a, b) => Number.isFinite(+v) && +v >= a && +v <= b ? Math.floor(+v) : 0, put = r => this.st.put('q:' + r.id, r), hx = v => HEX.test(v) ? v : '#AE3A5B';
+    const link = v => { try { const x = new URL(String(v || '')); return x.protocol === 'https:' && !x.username && x.hostname.includes('.') && x.href.length <= 300 ? x.href : ''; } catch (e) { return ''; } };
+    const mine = () => ({b: t, t, r: num(d.r, 99999), g: num(d.g, 99999), un: d.un === 'cm' ? 'cm' : '단', d: d.d ? 1 : 0, y: hx(d.y), ph: 0, c: []});
+    if (d.op === 'new') {
+      if ((me.q || []).length >= KAL_MINE) return out({error: 'mine'}, 409); if (this.slow('qn' + me.id, 6, 36e5)) return out({error: 'slow'}, 429);
+      const n = nice(d.n, 16, ''), e = day(d.e, t, t + 200 * DAY); if (!n || !e) return out({error: 'bad'}, 400); const c = await this.st.get('qn') || 0; if (c >= KAL_ALL) return out({error: 'full'}, 503);
+      const r = {id: newId(), n, p: nice(d.p, 24, ''), u: link(d.u), k: WK.includes(d.k) ? d.k : 'etc', s: t, e, o: me.id, m: {[me.id]: mine()}}; await this.st.put('qn', c + 1); await put(r); me.q = [...(me.q || []), r.id]; await this.save(me); return out(this.roomView(r, me, t));
+    }
+    if (this.slow('qw' + me.id, 60, 6e5)) return out({error: 'slow'}, 429);
+    const r = await this.room(d.id, t); if (!r) return out({error: 'none'}, 404); const m = r.m[me.id];
+    if (d.op === 'join') {
+      if (m) return out(this.roomView(r, me, t)); if (t > r.e) return out({error: 'end'}, 409); if (Object.keys(r.m).length >= KAL_MAX) return out({error: 'full'}, 409); if ((me.q || []).length >= KAL_MINE) return out({error: 'mine'}, 409); if (r.no?.includes(me.id)) return out({error: 'none'}, 404);
+      r.m[me.id] = mine(); await put(r); me.q = [...(me.q || []), r.id]; await this.save(me); for (const i of Object.keys(r.m)) if (i !== me.id) this.ping(i, {q: 'ham', w: me.n, r: r.n}); return out(this.roomView(r, me, t));
+    }
+    if (!m) return out({error: 'none'}, 404);
+    if (d.op === 'put') { const was = m.r; Object.assign(m, {r: num(d.r, 99999), g: num(d.g, 99999), un: d.un === 'cm' ? 'cm' : '단', d: d.d ? 1 : 0, y: hx(d.y)}); if (m.r > was) m.t = t; await put(r); return out({ok: 1}); }
+    if (d.op === 'cheer') { const v = r.m[d.to], k = +d.k; if (!v || d.to === me.id || ![0, 1, 2].includes(k)) return out({error: 'bad'}, 400); if (v.c.some(c => c.id === me.id && t - c.t < DAY / 2)) return out({error: 'sent'}, 409); v.c = [...v.c, {id: me.id, k, t}].slice(-60); await put(r); this.ping(d.to, {q: 'cheer', w: me.n, k}); return out({ok: 1}); }
+    if (d.op === 'leave') { await this.outRoom(r, me.id); me.q = (me.q || []).filter(x => x !== r.id); await this.save(me); return out({ok: 1}); }
+    if (r.o !== me.id) return out({error: 'own'}, 403);
+    if (d.op === 'kick') { const h = this.H.get(d.to); if (!r.m[d.to] || d.to === me.id) return out({error: 'bad'}, 400); r.no = [...(r.no || []), d.to].slice(-40); await this.outRoom(r, d.to); if (h) { h.q = (h.q || []).filter(x => x !== r.id); await this.save(h); } return out(this.roomView(r, me, t)); }
+    if (d.op === 'edit') { r.n = nice(d.n, 16, r.n); r.p = nice(d.p, 24, ''); r.u = link(d.u); r.e = day(d.e, t, t + 200 * DAY) || r.e; await put(r); return out(this.roomView(r, me, t)); }
+    return out({error: 'bad'}, 400);
+  }
   // 떠나기: 집, 계정, 상자, 사진, 남의 집에 남은 흔적까지 모두 지운다. 집이 없는 계정도 지울 수 있다
   async leave(me, a) {
     const u = await this.st.get('k:' + a); if (!me && !u) return out({error: 'join'}, 403);
+    if (me) for (const i of me.q || []) { const r = await this.st.get('q:' + i); if (r?.m[me.id]) await this.outRoom(r, me.id); }
     if (me) { for (const w of me.w) if (w.ph) await this.st.delete(`p:${me.id}:${w.i}`); this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); }
     if (u) { await this.st.delete('k:' + a); await this.st.delete('u:' + u); for (const x of await this.st.get('bi:' + u) || []) await this.st.delete('bf:' + u + ':' + x); await this.st.delete('bi:' + u); await this.st.delete('b:' + u); }
     if (me) { this.seen(me); const L = ['g', 'rq', 'no'], at = q => (q.id || q) === me.id;
@@ -228,6 +270,7 @@ export class Forest {
     if (G && this.slow('g' + await hash(req.headers.get('cf-connecting-ip') || ''), 1500, 6e4)) return out({error: 'slow'}, 429);
     const {a, h: me} = await this.who(req);
     if (p === 'box' || p === 'blob') { if (!G && req.method !== 'POST') return out({error: 'method'}, 405); return this.box(req, p, u, a, G); }
+    if (G && p === 'kal') return this.kal(req, u, null, me, t, true);
     if (G && p === 'yarn') return out({on: this.env.ANTHROPIC_API_KEY ? 1 : 0});
     if (G && p === 'map') {
       const m = new Map(); let on = 0; for (const h of this.H.values()) { const q = m.get(h.f) || [0, 0]; q[0]++; if (h.on > t) { q[1]++; on++; } m.set(h.f, q); }
@@ -263,6 +306,11 @@ export class Forest {
       await this.save(me); return out({ok: 1, ph: w.ph});
     }
     if (p === 'yarn') return this.yarn(req, me, t);
+    if (p === 'kalph') {  // 함뜨 오늘 사진: 방 사람만 본다
+      const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 160000) return out({error: 'big'}, 413); if (b.length && (b.length < 200 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff)) return out({error: 'jpeg'}, 400);
+      const r = me && await this.room(u.searchParams.get('id'), t), m = r?.m[me.id]; if (!m) return out({error: 'none'}, 404); if (this.slow('qf' + me.id, 30, 36e5)) return out({error: 'slow'}, 429);
+      const at = `qp:${r.id}:${me.id}`; if (b.length) { await this.st.put(at, b); m.ph = t; m.t = t; } else { await this.st.delete(at); m.ph = 0; } await this.st.put('q:' + r.id, r); return out({ok: 1, ph: m.ph});
+    }
     const raw = await req.text(); if (raw.length > 24000) return out({error: 'big'}, 413);
     let d; try { d = JSON.parse(raw || '{}'); } catch (e) { return out({error: 'json'}, 400); } if (!d || typeof d !== 'object') return out({error: 'json'}, 400);
     if (p === 'acct') return this.acct(req, d, a, me);
@@ -278,6 +326,7 @@ export class Forest {
     if (p === 'leave') return this.leave(me, a);
     if (!me) return out({error: 'join'}, 403);
     if (p === 'pal') return this.pal(d, me, t);
+    if (p === 'kal') return this.kal(req, u, d, me, t, false);
     // 공터: 저장하지 않고 기억만 한다. 70초 소식이 없으면 일어난 것으로 본다. 한 자리에 일곱 명, 넘치면 옆자리가 새로 생긴다
     if (p === 'camp') {
       const r = Math.floor(+d.r); if (!(r >= 0 && r < CAMPS)) { if (this.C.delete(me.id)) this.sat(); return out({ok: 1}); }
