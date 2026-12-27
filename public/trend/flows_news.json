@@ -1,8 +1,8 @@
 {
- "t": "2026-12-27T19:37:13+09:00",
+ "t": "2026-12-27T20:27:35+09:00",
  "n": 400,
- "new": 1,
- "fails": 1,
+ "new": 0,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -2975,7 +2975,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-23 07:40",
@@ -2990,7 +2990,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-23 07:48",
@@ -4440,7 +4440,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 91
+   "more": 93
   },
   {
    "d": "2026-12-24 11:35",
@@ -4597,7 +4597,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-24 13:40",
@@ -4754,7 +4754,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 120
+   "more": 124
   },
   {
    "d": "2026-12-24 16:09",
@@ -4769,7 +4769,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 141
+   "more": 145
   },
   {
    "d": "2026-12-24 16:20",
@@ -4927,7 +4927,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-24 18:59",
@@ -5194,7 +5194,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-25 09:00",
