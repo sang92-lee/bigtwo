@@ -1,5 +1,5 @@
 // 뜨숲 서버: 뜨개신(/tteu/)에서 직접 이사 온 사람만 산다. 한 숲에 12집, 차면 다음 숲이 생긴다.
-// 로그인은 없다. 폰이 만든 비밀 글자(tok)가 열쇠이고, 서버에는 해시로만 남긴다.
+// 폰이 가진 비밀 글자(tok)가 열쇠이고, 서버에는 해시로만 남긴다. 계정(acct)은 아이디와 비밀번호로 폰에서 그 열쇠를 다시 만드는 방법이다.
 // 자유롭게 쓰는 글은 이름(8자)과 작품 이름(16자)뿐. 선물은 정해진 것만 보낼 수 있다.
 export const LOTS = 12, WORKS = 8, GIFTS = 5, DAY = 864e5, CAMPS = 6, SEAT_MS = 7e4;
 const KINDS = 'hamster cat rabbit bear dog giraffe fox panda chick sheep penguin pig frog koala hog'.split(' ');
@@ -53,6 +53,20 @@ export class Forest {
   open(h, me) { return h && (!h.hid || h.id === me); }
   card(h, t) { return {id: h.id, s: h.s, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, o: h.o, dc: h.dc, on: h.on > t ? 1 : 0, rest: t - h.t > 45 * DAY ? 1 : 0, day: t - h.t < DAY ? 1 : 0, w: h.w.slice(0, 3).map(w => [w.k, w.c, /코바늘/.test(w.nd) ? 1 : 0]), nw: h.w.length}; }
   async who(req) { const k = req.headers.get('x-yarn') || ''; if (!/^[0-9a-f]{48}$/.test(k)) return {}; const a = await hash(k); return {a, h: this.H.get(this.key.get(a))}; }
+  // 계정: 아이디마다 열쇠의 해시만 적어 둔다. 비밀번호는 폰에서 열쇠로 바뀌어 오므로 서버는 모른다
+  async acct(req, d, a, me) {
+    const id = String(d.id || '').normalize('NFC').toLowerCase(), k = String(d.k || ''), nw = d.m === 'new', ip = await hash(req.headers.get('cf-connecting-ip') || '');
+    if (!/^[0-9a-z가-힣_]{2,12}$/.test(id) || !/^[0-9a-f]{48}$/.test(k)) return out({error: 'bad'}, 400);
+    const u = await hash('id:' + id), na = await hash(k);
+    if (this.slow((nw ? 'an' : 'ai') + ip, nw ? 20 : 30, 6e5) || (!nw && this.slow('au' + u, 12, 6e5))) return out({error: 'slow'}, 429);
+    const was = await this.st.get('u:' + u);
+    if (!nw) { if (!was || was.a !== na) return out({error: 'login'}, 401); return out({id: this.H.get(this.key.get(na))?.id || ''}); }
+    if (was) return out({error: 'taken'}, 409); if (BAD.test(id)) return out({error: 'bad'}, 400);
+    if (me && await this.st.get('k:' + a)) return out({error: 'has'}, 409);
+    await this.st.put('u:' + u, {a: na, t: Date.now()}); await this.st.put('k:' + na, u);
+    if (me) { this.key.delete(a); me.a = na; this.key.set(na, me.id); await this.save(me); }  // 쓰던 집을 계정에 잇는다
+    return out({id: me?.id || ''});
+  }
   // 지금 접속한 사람: 자리는 저장하지 않고 이어진 동안만 들고 있다. 가까이 있는 사람에게만 보낸다
   socks() { const t = Date.now(); return (this.state.getWebSockets?.() || []).filter(w => { const a = w.deserializeAttachment(); return a && t - Math.max(a.t, +(this.state.getWebSocketAutoResponseTimestamp?.(w) || 0)) < 150000; }); }
   async live(req, u) {
@@ -127,6 +141,7 @@ export class Forest {
     }
     const raw = await req.text(); if (raw.length > 24000) return out({error: 'big'}, 413);
     let d; try { d = JSON.parse(raw || '{}'); } catch (e) { return out({error: 'json'}, 400); } if (!d || typeof d !== 'object') return out({error: 'json'}, 400);
+    if (p === 'acct') return this.acct(req, d, a, me);
     if (p === 'join') {
       if (me) return out({id: me.id, f: me.f, s: me.s});
       if (this.H.size >= 6000) return out({error: 'full'}, 503);
@@ -162,7 +177,7 @@ export class Forest {
     }
     if (p === 'leave') {
       for (const w of me.w) if (w.ph) await this.st.delete(`p:${me.id}:${w.i}`);
-      this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); this.seen(me);
+      this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); { const u = await this.st.get('k:' + a); if (u) { await this.st.delete('k:' + a); await this.st.delete('u:' + u); } } this.seen(me);
       // 남의 집에 남긴 선물 기록에서도 이 사람을 지운다
       for (const h of this.H.values()) if (h.g.some(g => g.id === me.id) || h.rp.includes(me.id)) { h.g = h.g.filter(g => g.id !== me.id); h.rp = h.rp.filter(i => i !== me.id); await this.save(h); }
       return out({ok: 1});
