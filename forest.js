@@ -22,9 +22,44 @@ const out = (o, status = 200, h = {}) => new Response(JSON.stringify(o), {status
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tteu:' + s)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 40);
 const newId = () => [...crypto.getRandomValues(new Uint8Array(10))].map(b => (b % 36).toString(36)).join('');
 
+// 실 사진 읽기: 클로드에게 사진 한 장을 보여주고 실뭉치 둘레를 받는다. 사진은 저장하지 않는다.
+const YARN_DAY = 12, YARN_ALL = 120, YARN_MAX = 700000;
+const YARN_ASK = (w, h) => `This photo (${w} x ${h} pixels) was taken by a knitter who wants every ball of yarn in it added to their yarn basket.
+
+Find each separate ball, cake, skein or cone of yarn. Rules:
+- One physical ball is one entry, even if several strands, a needle or a half-finished piece lies on top of it, and even if it fills most of the photo.
+- Two touching balls are two entries, even when they have the same colour. Look carefully for small balls beside or behind big ones, and for balls inside a clear plastic bag.
+- Leave out everything that is not a ball of yarn: knitted or crocheted fabric, loose strands, clothes, blankets, boxes, needles, bags, hands, and buttons, numbers or pictures drawn by a phone screen.
+- If only part of a ball is visible, outline the visible part. If you cannot tell whether something is a ball, leave it out.
+
+For each ball give:
+- outline: 10 to 16 points going once around its visible edge, as a flat list x1, y1, x2, y2, ... in absolute pixels of this photo, origin at the top left. Follow the real silhouette (many cakes are barrel shaped, not round). Stay on the solid body and ignore stray hairs and loose ends.
+- yarn: a number for which yarn it is. Balls get the same number only when you are sure they are the very same yarn (same colours, same fleck, same strand texture). Similar tone alone is not enough; when in doubt use different numbers.
+- name: a short Korean name, at most 14 characters, that lets the owner tell this yarn from every other yarn in the photo at a glance. Name what is visibly special about it (flecks, a second strand, loops, shine), not only the colour: for example 연보라에 크림 꼬임, 초록에 분홍 방울, 갈색에 하늘 점. Two different yarns never share a name. Do not guess brand or fibre.
+- fuzzy: true if the yarn is hairy or fluffy (mohair, eyelash, brushed, boucle), false if the strands are smooth.
+- on_top: outlines, in the same flat format, of things that lie across the visible face of this ball and hide part of it (a knitting needle, a cable, a paper label, scissors, a finger). Trace each closely, only where it crosses the ball. Empty list if nothing does. Not for the ball's own strands or for a clear bag.
+If there is no ball of yarn, return an empty list.`;
+const YARN_OUT = {type: 'object', additionalProperties: false, required: ['balls'], properties: {balls: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['outline', 'yarn', 'name', 'fuzzy', 'on_top'], properties: {outline: {type: 'array', items: {type: 'integer'}}, yarn: {type: 'integer'}, name: {type: 'string'}, fuzzy: {type: 'boolean'}, on_top: {type: 'array', items: {type: 'array', items: {type: 'integer'}}}}}}}};
+// JPEG 머리말에서 가로세로를 읽는다 (폰이 보낸 숫자를 믿지 않는다)
+export function jpegSize(b) {
+  if (b.length < 200 || b[0] !== 0xff || b[1] !== 0xd8) return null;
+  for (let i = 2; i + 9 < b.length;) { if (b[i] !== 0xff) return null; const m = b[i + 1]; if (m === 0xff) { i++; continue; } if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return {h: b[i + 5] * 256 + b[i + 6], w: b[i + 7] * 256 + b[i + 8]}; i += 2 + b[i + 2] * 256 + b[i + 3]; }
+  return null;
+}
+// 클로드가 준 둘레를 그대로 믿지 않고 다시 검사해서 0~1 비율로 바꾼다
+export function okBalls(o, w, h) {
+  const line = z => { const v = Array.isArray(z) ? z.slice(0, 80) : [], p = []; for (let i = 0; i + 1 < v.length; i += 2) if (Number.isFinite(v[i]) && Number.isFinite(v[i + 1])) p.push([Math.max(0, Math.min(w, v[i])) / w, Math.max(0, Math.min(h, v[i + 1])) / h].map(n => Math.round(n * 1e4) / 1e4)); return p; };
+  const l = []; for (const q of Array.isArray(o?.balls) ? o.balls.slice(0, 40) : []) {
+    const p = line(q?.outline);
+    if (p.length < 6) continue; let a = 0; p.forEach(([x, y], i) => { const [X, Y] = p[(i + 1) % p.length]; a += x * Y - X * y; }); if (Math.abs(a) / 2 < .0006) continue;
+    l.push({p, g: Number.isInteger(q.yarn) ? q.yarn : null, n: nice(q.name, 20, ''), f: q.fuzzy === true ? 1 : 0, o: (Array.isArray(q.on_top) ? q.on_top.slice(0, 6) : []).map(line).filter(p => p.length > 2)});
+  }
+  return l;
+}
+
 export class Forest {
-  constructor(state) {
-    this.state = state; this.st = state.storage; this.H = new Map(); this.key = new Map(); this.rate = new Map(); this.C = new Map();
+  constructor(state, env) {
+    this.state = state; this.env = env || {}; this.st = state.storage; this.H = new Map(); this.key = new Map(); this.rate = new Map(); this.C = new Map();
     state.blockConcurrencyWhile(async () => {
       for (const v of (await this.st.list({prefix: 'h:'})).values()) { this.H.set(v.id, v); this.key.set(v.a, v.id); }
       // 주인이 잘못 만들었다고 내린 집: 지도에서 빼되, 되돌릴 수 있게 따로 둔다
@@ -33,6 +68,25 @@ export class Forest {
   }
   // 같은 사람이 너무 자주 부르면 잠깐 막는다 (기억만 하고 저장하지 않는다)
   slow(k, max, ms) { const t = Date.now(); if (this.rate.size > 20000) for (const q of [...this.rate.keys()].slice(0, 5000)) this.rate.delete(q); const r = (this.rate.get(k) || []).filter(x => t - x < ms); if (r.length >= max) return true; r.push(t); this.rate.set(k, r); return false; }
+  async yarn(req, me, t) {
+    const key = this.env.ANTHROPIC_API_KEY; if (!key) return out({error: 'off'}, 503); if (!me) return out({error: 'home'}, 401);
+    if (+(req.headers.get('content-length') || 0) > YARN_MAX) return out({error: 'big'}, 413);
+    const b = new Uint8Array(await req.arrayBuffer()); if (b.length > YARN_MAX) return out({error: 'big'}, 413);
+    const z = jpegSize(b); if (!z || z.w < 60 || z.h < 60 || z.w > 1300 || z.h > 1300) return out({error: 'jpeg'}, 400);
+    // 돈이 드는 일이라 하루 몇 번까지만. 서버가 쉬었다 켜져도 세던 수를 잊지 않게 저장한다
+    const d = Math.floor((t + 324e5) / DAY), c = await this.st.get('yarnDay'), n = c?.d === d ? c : {d, all: 0, u: {}};
+    if (n.all >= YARN_ALL || (n.u[me.id] || 0) >= YARN_DAY) return out({error: 'many'}, 429);
+    n.all++; n.u[me.id] = (n.u[me.id] || 0) + 1; await this.st.put('yarnDay', n);
+    let s = ''; for (let i = 0; i < b.length; i += 8190) s += btoa(String.fromCharCode(...b.subarray(i, i + 8190)));
+    let r; try {
+      r = await fetch('https://api.anthropic.com/v1/messages', {method: 'POST', signal: AbortSignal.timeout(75000), headers: {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01'},
+        body: JSON.stringify({model: 'claude-opus-5-6', max_tokens: 16000, fallbacks: 'default', output_config: {effort: 'medium', format: {type: 'json_schema', schema: YARN_OUT}}, messages: [{role: 'user', content: [{type: 'image', source: {type: 'base64', media_type: 'image/jpeg', data: s}}, {type: 'text', text: YARN_ASK(z.w, z.h)}]}]})});
+    } catch (e) { console.error('yarn net', String(e).slice(0, 200)); return out({error: 'ai'}, 502); }
+    const j = await r.json().catch(() => null);
+    if (!r.ok || j?.stop_reason !== 'end_turn') { console.error('yarn', r.status, j?.error?.type, String(j?.error?.message || j?.stop_reason).slice(0, 200)); return out({error: 'ai'}, 502); }
+    let o; try { o = JSON.parse(j.content.filter(q => q.type === 'text').map(q => q.text).join('')); } catch (e) { return out({error: 'ai'}, 502); }
+    return out({l: okBalls(o, z.w, z.h), left: YARN_DAY - n.u[me.id]});
+  }
   save(h) { return this.st.put('h:' + h.id, h); }
   lots(f) { const u = new Set(); for (const h of this.H.values()) if (h.f === f) u.add(h.s); return [...Array(LOTS).keys()].filter(i => !u.has(i)); }
   // 옆집으로 부른 사람이 있으면 그 숲부터, 없으면 앞 숲부터 빈 터를 채운다
@@ -174,6 +228,7 @@ export class Forest {
     if (G && this.slow('g' + await hash(req.headers.get('cf-connecting-ip') || ''), 1500, 6e4)) return out({error: 'slow'}, 429);
     const {a, h: me} = await this.who(req);
     if (p === 'box' || p === 'blob') { if (!G && req.method !== 'POST') return out({error: 'method'}, 405); return this.box(req, p, u, a, G); }
+    if (G && p === 'yarn') return out({on: this.env.ANTHROPIC_API_KEY ? 1 : 0});
     if (G && p === 'map') {
       const m = new Map(); let on = 0; for (const h of this.H.values()) { const q = m.get(h.f) || [0, 0]; q[0]++; if (h.on > t) { q[1]++; on++; } m.set(h.f, q); }
       return out({all: this.H.size, on, f: [...m].sort((x, y) => x[0] - y[0]).slice(0, 400).map(([f, q]) => [f, ...q])});
@@ -207,6 +262,7 @@ export class Forest {
       else { if (b.length < 200 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) return out({error: 'jpeg'}, 400); await this.st.put(`p:${me.id}:${i}`, b); w.ph = t; }
       await this.save(me); return out({ok: 1, ph: w.ph});
     }
+    if (p === 'yarn') return this.yarn(req, me, t);
     const raw = await req.text(); if (raw.length > 24000) return out({error: 'big'}, 413);
     let d; try { d = JSON.parse(raw || '{}'); } catch (e) { return out({error: 'json'}, 400); } if (!d || typeof d !== 'object') return out({error: 'json'}, 400);
     if (p === 'acct') return this.acct(req, d, a, me);
