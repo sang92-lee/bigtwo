@@ -64,6 +64,7 @@ export class Forest {
     w.serializeAttachment({q: newId(), t: Date.now(), id: '', p: null}); this.count(); return new Response(null, {status: 101, webSocket: c});
   }
   tell(o, ok, not) { const s = JSON.stringify(o); for (const w of this.socks()) if (w !== not && (!ok || ok(w.deserializeAttachment()))) try { w.send(s); } catch (e) {} }
+  seen(h) { this.tell({u: h.id, f: h.f}, b => b.p || b.s); }  // 모습이나 집이 바뀌면 숲을 보는 사람에게 바로 알린다
   sat() { this.tell({c: 1}, b => b.p || b.s); }  // 누가 앉거나 일어나면 숲을 보는 사람에게 바로 알린다
   count(not) { const n = new Set(); for (const w of this.socks()) if (w !== not) { const a = w.deserializeAttachment(); n.add(a.id || a.q); } this.tell({n: n.size}, null, not); }
   async webSocketMessage(ws, m) {
@@ -133,7 +134,7 @@ export class Forest {
       if (this.slow('ip' + await hash(req.headers.get('cf-connecting-ip') || ''), 30, 36e5)) return out({error: 'slow'}, 429);
       if (!okKind(d.k)) return out({error: 'kind'}, 400);
       const h = {id: newId(), a, ...this.place(ID.test(d.near) ? d.near : ''), n: nice(d.n, 8, '뜨친'), k: d.k, c: HEX.test(d.c) ? d.c : '#E8B25C', cl: HEX.test(d.cl) ? d.cl : '#D98891', ac: ACC(d.ac), dc: DC(d.dc), o: HEX.test(d.o) ? d.o : '#F09A9F', w: this.works(d.w), on: 0, t, b: t, g: [], rp: [], hid: 0};
-      this.H.set(h.id, h); this.key.set(a, h.id); await this.save(h); return out({id: h.id, f: h.f, s: h.s});
+      this.H.set(h.id, h); this.key.set(a, h.id); await this.save(h); this.seen(h); return out({id: h.id, f: h.f, s: h.s});
     }
     if (!me) return out({error: 'join'}, 403);
     // 공터: 저장하지 않고 기억만 한다. 70초 소식이 없으면 일어난 것으로 본다. 한 자리에 일곱 명, 넘치면 옆자리가 새로 생긴다
@@ -150,17 +151,18 @@ export class Forest {
       const f = Math.floor(+d.f), s = Math.floor(+d.s), last = Math.max(6, ...[...this.H.values()].map(h => h.f));
       if (!(f >= 1 && f <= last && s >= 0 && s < LOTS)) return out({error: 'bad'}, 400);
       if (!this.lots(f).includes(s)) return out({error: 'taken'}, 409);
-      me.f = f; me.s = s; await this.save(me); return out({ok: 1, f, s});
+      this.seen(me); me.f = f; me.s = s; await this.save(me); this.seen(me); return out({ok: 1, f, s});
     }
     if (p === 'put') {
+      const look = () => [me.k, me.n, me.c, me.cl, me.o, me.ac, me.dc, !!d.on, me.w.slice(0, 3).map(w => w.k + w.c)].join(), was = look() + (me.on > t);
       if (d.k !== undefined) { if (!okKind(d.k)) return out({error: 'kind'}, 400); me.k = d.k; }
       if (d.n !== undefined) me.n = nice(d.n, 8, me.n); for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc);
       if (d.w !== undefined) { const w = this.works(d.w, me.w); for (const x of me.w) if (x.ph && !w.some(y => y.i === x.i)) await this.st.delete(`p:${me.id}:${x.i}`); me.w = w; }
-      me.on = d.on ? t + 6 * 6e4 : 0; me.t = t; await this.save(me); return out({ok: 1, f: me.f, s: me.s});
+      me.on = d.on ? t + 6 * 6e4 : 0; me.t = t; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, f: me.f, s: me.s});
     }
     if (p === 'leave') {
       for (const w of me.w) if (w.ph) await this.st.delete(`p:${me.id}:${w.i}`);
-      this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id);
+      this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); this.seen(me);
       // 남의 집에 남긴 선물 기록에서도 이 사람을 지운다
       for (const h of this.H.values()) if (h.g.some(g => g.id === me.id) || h.rp.includes(me.id)) { h.g = h.g.filter(g => g.id !== me.id); h.rp = h.rp.filter(i => i !== me.id); await this.save(h); }
       return out({ok: 1});
