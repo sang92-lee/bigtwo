@@ -1,0 +1,25 @@
+/* 뜨숲 소개: 풀밭, 뜨개길, 길어지는 목도리 */
+:root{color-scheme:only light;--ink:#4B2E42;--sub:#6F5165;--grass:#C9DFA6;--deep:#4F6A34;--snow:#FFFAF5;--berry:#B8405F;--w:148px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font:400 18px/1.75 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-x:hidden}
+h1,h2,.big,.tip b,dt{font-family:Jua,"Pretendard Variable",sans-serif;font-weight:400}
+img{display:block;max-width:100%;height:auto}p{margin:0 0 16px}
+.hero{background:var(--grass);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:24px;padding:40px max(24px,calc(50vw - 560px)) 0;min-height:min(92vh,820px)}
+.hw{padding-bottom:40px}h1{display:flex;align-items:center;gap:14px;margin:0 0 28px;font-size:34px;line-height:1;color:var(--deep)}h1 img{border-radius:18px}
+.big{font-size:clamp(38px,5.2vw,64px);line-height:1.22;margin:0 0 22px}.hero p:not(.big){max-width:27em}
+.hi{align-self:end;width:100%}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 18px}.go a{display:grid;place-items:center;min-height:56px;padding:0 28px;border-radius:28px;font-weight:700;text-decoration:none}
+.b1{background:var(--berry);color:#fff;box-shadow:0 5px 0 #8A2A45}.b1:active{transform:translateY(4px);box-shadow:0 1px 0 #8A2A45}.b2{background:var(--snow);color:var(--ink)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.sm{font-size:15px;line-height:1.65}
+#knit{position:relative;padding:0 max(24px,calc(50vw - 560px))}
+#knit section{display:grid;grid-template-columns:minmax(0,1fr) var(--w) minmax(0,1fr);gap:56px;align-items:center;padding:88px 0}
+.tx{grid-column:1}h2{font-size:clamp(28px,3vw,38px);text-wrap:balance;line-height:1.32;margin:0 0 18px}.tx p:last-child{margin:0}
+figure{grid-column:3;margin:0;justify-self:center;width:min(100%,320px)}figure img{border-radius:38px;border:7px solid var(--ink)}
+.scarf{position:absolute;top:0;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);height:var(--h,60vh);z-index:1}
+.cloth{height:100%;border:solid #4B2E42;border-width:0 4px;background-size:auto}
+.tip{position:absolute;left:-36px;right:-36px;bottom:-30px}.tip svg{display:block;width:100%}.tip b{position:absolute;left:50%;top:48px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:20px;padding:5px 16px;font-size:20px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.after{padding:140px max(24px,calc(50vw - 560px)) 96px}dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin:32px 0 0}dt{font-size:22px;color:var(--berry)}dd{margin:2px 0 0;color:var(--sub)}
+.faq{margin-top:104px;max-width:760px}details{border-bottom:2px dashed #E3C9C3}summary{cursor:pointer;min-height:64px;display:flex;align-items:center;font-weight:650;font-size:19px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"";width:10px;height:10px;border:solid var(--berry);border-width:0 3px 3px 0;transform:rotate(45deg);margin:-6px 6px 0 auto;flex:none}details[open] summary:after{transform:rotate(-135deg);margin-top:4px}details p{color:var(--sub)}
+footer{background:var(--grass);text-align:center;padding:88px 24px 72px}footer .go{justify-content:center}footer .sm{color:var(--deep);margin:0}
+@media(max-width:820px){:root{--w:44px}body{font-size:17px}.hero{grid-template-columns:1fr;padding:28px 24px 0;gap:0;min-height:0}.hw{padding-bottom:4px}h1{font-size:28px;margin-bottom:22px}h1 img{width:56px;height:56px;border-radius:14px}.hi{margin:0 -24px;width:calc(100% + 48px);max-width:none}.go a{flex:1 1 200px}
+#knit{padding:0 24px 0 92px}#knit section{display:block;padding:56px 0}figure{margin:28px 0 0;width:min(100%,270px)}figure img{border-radius:30px;border-width:6px}.scarf{left:24px;margin:0}.cloth{border-width:0 3px}.tip{left:-18px;right:-18px;bottom:-12px}.tip b{top:22px;font-size:16px;padding:3px 11px}.after{padding:96px 24px 64px}dl{grid-template-columns:1fr;gap:20px}.faq{margin-top:72px}}
