@@ -1,7 +1,7 @@
 {
- "t": "2026-12-28T04:27:29+09:00",
+ "t": "2026-12-28T08:05:31+09:00",
  "n": 400,
- "new": 0,
+ "new": 12,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -130,179 +130,10 @@
   "XE": "X-Energy",
   "MP": "MP Materials",
   "GRAL": "GRAIL",
-  "SEI": "Solaris"
+  "SEI": "Solaris",
+  "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-20 15:54",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "\"두산에너빌리티, 대미전략투자에 가스·증기 터빈 수주 …-증권플러스 - 증권플러스",
-   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9NV3EtckQ2eEpEQ1BkUE5KQk5uNW1ubWxrZlJuajJTRXl3eGQ3WGlxZFh2U3F4THRrNkZ4ZmJ3T2lPeWJtR243S3RkSzdLMXRHNHYtSFh6cw?oc=5",
-   "src": "증권플러스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 31
-  },
-  {
-   "d": "2026-12-20 15:59",
-   "s": "192820.KS",
-   "nm": "코스맥스",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "삼성E&A, 삼성전자서 24조원 추가 수주 전망…코스맥스 목표가 올리고 오리온 내려 - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1hN1N5cEgtNkoyd2E4bGNQQVg3eThkenhvRzZjMFRLdjN1YkpWZWJKZmJENzNWbXBDcjYwclZaaHkzSE9FM1E2YzJZeWZVQXU1N1Mzd3R3eVduN1M3Rm1oOGhzLWdjOW1u0gFuQVVfeXFMT3pnYWZkaEtWM3JnWENWdkcwZGszLVBKM3NqTU1pUWs0d1VjMzVXNUJRNTRHVWhrUkppR2ZMa0NxUHVOVElLaUpRbkl2ODRLeWY0YzdxNFh0VG82MWRUdVBjYTRiNXNxcjFhd1lSRUE?oc=5",
-   "src": "머니투데이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-20 15:59",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "삼성E&A, 삼성전자서 24조원 추가 수주 전망…코스맥스 목표가 올리고 오리온 내려 - 머니투데이",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1hN1N5cEgtNkoyd2E4bGNQQVg3eThkenhvRzZjMFRLdjN1YkpWZWJKZmJENzNWbXBDcjYwclZaaHkzSE9FM1E2YzJZeWZVQXU1N1Mzd3R3eVduN1M3Rm1oOGhzLWdjOW1u0gFuQVVfeXFMT3pnYWZkaEtWM3JnWENWdkcwZGszLVBKM3NqTU1pUWs0d1VjMzVXNUJRNTRHVWhrUkppR2ZMa0NxUHVOVElLaUpRbkl2ODRLeWY0YzdxNFh0VG82MWRUdVBjYTRiNXNxcjFhd1lSRUE?oc=5",
-   "src": "머니투데이",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-20 16:00",
-   "s": "278470.KS",
-   "nm": "에이피알",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "에이피알 3900억 닥터멜락신 인수…매출 대부분 해외 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBoLTNWWFh2UEs5N2FmTUg1QUJEdWl5VFNoTEFyODNsT1ZHREp4QmJaeVl1X1c1dXcwYTRzakEyNWpxMldtVVpUckxjMHFiWF9wN3JYYzBBckVEU0ZOMUlnSlR6SnFJb2pw?oc=5",
-   "src": "자본시장뉴스",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-20 16:11",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "日 레노바, 한화오션서 영천 고경풍력 발전사업 인수 - 딜북뉴스",
-   "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQ2JkZl9MN3cteGlKbE40RXVKYjg0ZGJ1NENqRWZlU0h3aml6OExTU0FGTVQ1LVowbjUyaG5WdFhjeUNJWmhqZVh5eHdJZE14NDFGU1A5VUFTT1h4WHVMaDZfcFdnckhRcTJWM3FuY0tHQ1F2dHR2ZUw0TVdxdk81T3BwbUxTN21Sb2JMT0lTU1JNaGtsUGVTQi1ZNlJGdjBa?oc=5",
-   "src": "딜북뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-20 16:25",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[봉수대]광명 하안주공12단지, 시공자 낙점… GS건설 ‘91.6% 압도적 지지’ 업고 1.38조 수주 - 하우징타임즈",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE10Yk1mbWRQRHpxalNYYWNFOHphdDRlVWZMNk5SY09CR3hySnpmOV9ldnd4eXBMcVUzWjZEUVZ6ZGczTmZHTUlaT1ItV29wZFlIUW0xQzdOR0FZU1F6bHQyTkFBaU1QWTRMMW54emQxV2Q?oc=5",
-   "src": "하우징타임즈",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-20 16:49",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 독산2구역 재개발 수주… 최초로 ‘11조 클럽’ 고지 - 한국주택경제신문",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1xNHhicm5VelRBbkdrR0FPRkVrRnhMckdHZHhOb2tuN3VuQ01EWm13QlRPVTFRNTNxMks3cFRuNGZOYXRfem5TSDROQlpmUVZPcEh5Qjd5OFdlUjJIeGFkM005eDNpZTlW?oc=5",
-   "src": "한국주택경제신문",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-20 16:59",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Tesla’s Robotaxi Lead Could Go the Way of EVs: “Now Everyone Offers One,” Warns Gary Black",
-   "u": "https://www.tikr.com/blog/teslas-robotaxi-lead-could-go-the-way-of-evs-now-everyone-offers-one-warns-gary-black?ref=yahoofinance&tlnk=yf-261220-hjh7hpr9&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-20 17:01",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Anthropic Joins the Nasdaq-100 Monday After “So Much Front-Running.” Tesla’s 2020 Index Debut Is the Warning",
-   "u": "https://www.tikr.com/blog/anthropic-joins-the-nasdaq-100-monday-after-so-much-front-running-teslas-2020-index-debut-is-the-warning?ref=yahoofinance&tlnk=yf-261220-x5gx685f&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-20 17:01",
-   "s": "ANT",
-   "nm": "앤트로픽 ANT",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "최전선 모델",
-   "t": "Anthropic Joins the Nasdaq-100 Monday After “So Much Front-Running.” Tesla’s 2020 Index Debut Is the Warning",
-   "u": "https://www.tikr.com/blog/anthropic-joins-the-nasdaq-100-monday-after-so-much-front-running-teslas-2020-index-debut-is-the-warning?ref=yahoofinance&tlnk=yf-261220-x5gx685f&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-20 17:04",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 올해 도시정비 수주 11조원 돌파…창사 이래 최대 - 매일경제 마켓",
-   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBjUlFabzVENkwyOHVOd2xnWDY4dTNlNHAxdm1NYlk2LTZURU5ER2wya3Y1Nmp4TmNIaE40Q0t2dnRITjFVUTB0NVJ5QmlCUlZFaXc?oc=5",
-   "src": "매일경제 마켓",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 404
-  },
-  {
-   "d": "2026-12-20 19:25",
-   "s": "AMZN",
-   "nm": "아마존 AMZN",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "SpaceX Tried to Buy Tesla and Failed. Jeff Bezos Has a Better Idea for Amazon and Blue Origin.",
-   "u": "https://www.fool.com/investing/2026/12/20/spacex-buy-tesla-failed-jeff-bezos-better-idea-amazon-blue-origin/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-20 19:25",
    "s": "TSLA",
@@ -2918,7 +2749,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-23 07:40",
@@ -2933,7 +2764,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 26
+   "more": 27
   },
   {
    "d": "2026-12-23 07:48",
@@ -4383,7 +4214,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 103
+   "more": 105
   },
   {
    "d": "2026-12-24 11:35",
@@ -4697,7 +4528,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 144
+   "more": 148
   },
   {
    "d": "2026-12-24 16:09",
@@ -4712,7 +4543,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 165
+   "more": 168
   },
   {
    "d": "2026-12-24 16:20",
@@ -4870,7 +4701,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 39
+   "more": 40
   },
   {
    "d": "2026-12-24 18:59",
@@ -5137,7 +4968,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 23
   },
   {
    "d": "2026-12-25 09:00",
@@ -5756,6 +5587,20 @@
    "big": false
   },
   {
+   "d": "2026-12-27 21:18",
+   "s": "009150.KS",
+   "nm": "삼성전기",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "삼성전기 MLCC 8,000억 부산 증설…AI 서버용, 2028년 양산 목표 - 이뉴스코리아",
+   "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1TejZkMm5LanZ6LXB6andUQkFaNTNZek5Pb2d5YW02UmhDa1Q5MjBhVGZsUXdJaXZKellRX2dtcEVqanpRem5Ub0lSN0thU0E?oc=5",
+   "src": "이뉴스코리아",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-27 22:22",
    "s": "GOOGL",
    "nm": "알파벳 GOOGL",
@@ -5766,6 +5611,20 @@
    "u": "https://www.fool.com/investing/2026/12/27/good-idea-buy-alphabet-stock-before-2027-yes-and-no/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-27 22:29",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "LG 엔솔, GM 합작 美 미시간 랜싱 배터리 공장 지분 10억 달러 인수 - 다나와 자동차",
+   "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5hYk1hT3A1dkk2M3JhYzQ0QmthVU5JcWRueEVDbnA2Wjd1dTFiNXZ5YzVqMGNrU0J5aUROWkJROGxIZ2dWbXJkZE5TVDE?oc=5",
+   "src": "다나와 자동차",
+   "ma": true,
    "warn": false,
    "big": false
   },
@@ -5807,6 +5666,146 @@
    "t": "Beyond Nvidia and Amazon: 3 AI Stocks I'd Love to Buy in 2027.",
    "u": "https://www.fool.com/investing/2026/12/27/beyond-nvidia-and-amazon-3-ai-stocks-i-d-love-to-buy-in-2027/?.tsrc=rss",
    "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 04:53",
+   "s": "GOOGL",
+   "nm": "알파벳 GOOGL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "",
+   "t": "I Own Alphabet Stock. Do I Really Need to Buy SpaceX and Anthropic in 2027?",
+   "u": "https://www.fool.com/investing/2026/12/27/i-own-alphabet-stock-do-i-really-need-to-buy-spacex-and-anthropic-in-2027/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 04:53",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "I Own Alphabet Stock. Do I Really Need to Buy SpaceX and Anthropic in 2027?",
+   "u": "https://www.fool.com/investing/2026/12/27/i-own-alphabet-stock-do-i-really-need-to-buy-spacex-and-anthropic-in-2027/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 06:00",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "삼성전자 하만, 디지털 콕핏 생산량 저조… 獨 ZF ADAS 사업 인수 시너지는 - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNaGNpd3doUEpqWE1mMmpkcXNyWE9BTnI3OFRYdmktVlRwM2lKdXZaSHlES2JFR1I4U2haTnA2NGRraFdSbmV1T0JQVVZxWUw1V01PMWw1SzdnRGl6TFFYOFNNYUJlVktESU9mQ0k3ekZLcDJYOVlEbi04ZEtXd0dPMk1B0gGWAUFVX3lxTE8yYnBqQk43TzZaVTlCWjFoVjJ3aC1GVndWd2hIamMzazI4YXMtdjRqVFlGTnhDbENkaDVEYm9LRnNzY2YxMV9vb21fbnBNMldwVE9HX1NtNkdjM0d5T1pLMlowZnlLOWVnVU5IYkRGVkdta21QWDNwd3dIVmxBOWNZUWpYS2tZLXRRSnBobHlQU1g2ZVItUQ?oc=5",
+   "src": "Chosunbiz",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 06:15",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "\"HBM4 증설 본게임\"…디아이·유니테스트, 12월 SK하닉 848억 동시 수주 - 뉴스1",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE55NmpzcjdoenI3S0FXNGNHNUdmQkJJRkMzeUk2eWU1TlBzYjAwYTZ2TXF4Y2l5M2puUDYwS2FZUFJyekJidGFvTk9aZFpuR0NPV2Y2TVJTdG01c1BY?oc=5",
+   "src": "뉴스1",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-28 07:00",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "[단독] ① 모덱서스 인수, 주주패싱·공시내용 차이 논란…의도적? 실수? [기업분석] 삼성전자 - 조세일보",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4ydnAyakZlaTZfajk4c04zRy1vejRfSE9OWlhXNmM2NG84LXJVVENrQzlLMlVlNUkwM3JyRFZHMFY0M3dpLUFKMTVZeVFZZFVncC1UUkxKYllZc3k2dDNj?oc=5",
+   "src": "조세일보",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 07:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[CES 2027] SK, 살 기업 찾고 팔 고객 잡는다…AI 투자·수주 양동작전 - 팝콘뉴스",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBCVEpYUnVnRllrQy1YNmdQdzhzeWhQSnhqV3o2OGhJWDNlb3NVN1NzaG1oT2RZSTR5a1AtaTROQV9qM3N1Z3lTcWpYZVZoVEF5aXZsa0pwMFVCRVpKYWdLTnNHRThVdFhTV1dMUnFab9IBckFVX3lxTFBsVFJXQzI5SkVtc1ZNUVJvM2ZNN20yYWVIVXNETnM1ZWZlN2pNZFhrRFhiMmlQcVFpODE4ZDU3cDM1aWl6RnBJczAtTG1KUkpRdXMzcXRDMXhhOUlxTHBiT09PM1V5dzZaU3dSUnNkbEVUdw?oc=5",
+   "src": "팝콘뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 07:01",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ ENM, KT나스미디어 인수 추진...메조미디어와 ‘광고 공룡’ 노린다 - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOXE5MVhBb1FtNDVZTGVNdnpreHRXb2tOaWdIYmd4SkhDc05mM1ZJUEJOTFYtbGdCdVlBcmdTOHJLbHFRcjZ5VUMyTjdESjdZRzNUQlZ6bERTNDdYSGZRNUEwa0xvLXRJcjBfQWs1ZWlERzRReGtoel9ib1hsempJMFd5RkRQN25FRVJVSGxBdk7SAaQBQVVfeXFMTVJNT2M0dFBlQmtodlpOMTBPUnRFME1SbkdrLWlhVVplbnAyckRfN1JaRTl1MUFadUFZcGRnckR5Zkg4d3NOSDQ5b2JQRWFjSnF2ak9Vc0JYREdQZVVWX1BxSHkzMkVBMnFaWi1DQVdycTBGSXFuWlE1VWRheFQ1YzNwSnhZczJZTEFGeG14ZjZXRWV2RG8zLXlZWllZS2tFVDFnMGU?oc=5",
+   "src": "Chosunbiz",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 07:23",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Steve Ballmer Paid a Record $2 Billion for the Clippers in 2014 and Said It ‘Doesn’t Look Like the Craziest Thing I’ve Ever Acquired.’ The NBA Just Sold a Las V",
+   "u": "https://247wallst.com/investing/2026/12/27/steve-ballmer-paid-a-record-2-billion-for-the-clippers-in-2014-and-said-it-doesnt-look-like-the-craziest-thing-ive-ever-acquired-the-nba-just-sold-a-las-vegas-team-for-10-5-billion-the-sam/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-28 07:48",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "조선업, LNG운반선 중심 수주로 재평가 기대-SK - 이데일리",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNLTVXMFlReE05WGJ3LXFSSC1HTzYzSU9jZks3OHA1Vll0Qjdnc3lNMEw1c2JTZUY5RmVZeWlUSk5xbzVlMDlRLWt5MXJjdWRwVFlfSzlyWHBST3ZkcHR1bnA2enpoRExpdFhKcEtwU1E5dWxnNzlZWnlwMmxNTzRBbA?oc=5",
+   "src": "이데일리",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 07:59",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
+   "t": "대신證 “12차 전기본 원전 증설 규모 기대치 웃돌 가능성…두산에너빌리티·한전기술 주목” - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1qNUFHUzBMYVBDeWlhV3NCVHhRVnNIN0lUWDhSbDRxRTJiQl9lYlNoWTF1d2d0YWZ1OHJfUW5ic0RsYVNMTl81RW44Z0Nsakg5UFh1cw?oc=5",
+   "src": "이투데이",
    "ma": false,
    "warn": false,
    "big": false
