@@ -1,7 +1,7 @@
 {
- "t": "2026-12-28T02:27:37+09:00",
+ "t": "2026-12-28T02:32:02+09:00",
  "n": 400,
- "new": 3,
+ "new": 0,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -2918,7 +2918,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-23 07:40",
@@ -2933,7 +2933,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 25
   },
   {
    "d": "2026-12-23 07:48",
@@ -4383,7 +4383,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 99
+   "more": 101
   },
   {
    "d": "2026-12-24 11:35",
@@ -4540,7 +4540,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-24 13:40",
@@ -4697,7 +4697,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 136
+   "more": 140
   },
   {
    "d": "2026-12-24 16:09",
@@ -4712,7 +4712,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 157
+   "more": 161
   },
   {
    "d": "2026-12-24 16:20",
@@ -4870,7 +4870,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 37
+   "more": 38
   },
   {
    "d": "2026-12-24 18:59",
@@ -5137,7 +5137,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 17
   },
   {
    "d": "2026-12-25 09:00",
