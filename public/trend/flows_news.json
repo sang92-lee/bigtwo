@@ -1,8 +1,8 @@
 {
- "t": "2026-12-27T06:00:48+09:00",
+ "t": "2026-12-27T12:27:41+09:00",
  "n": 400,
- "new": 0,
- "fails": 1,
+ "new": 3,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -133,48 +133,6 @@
   "SEI": "Solaris"
  },
  "items": [
-  {
-   "d": "2026-12-20 08:35",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Bought Tesla Stock for the SpaceX Merger? Here Are Your 3 Options Now.",
-   "u": "https://www.fool.com/investing/2026/12/19/bought-tesla-stock-for-the-spacex-merger-here-are-your-3-options-now/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-20 09:00",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "실트론 인수·체코 원전 재편···두산, ‘수주·공급망’ 새 판 열린다 - 뉴스프리존",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB3TU1TVkRvcGRCd2taQ05yU3RYLVNWaE9uTk5mek40TkRMUExzcFFScjhwVGxjUDgzV2JkTWcyNmNqVVF3T1MzcnNBV3JUbzJYQy10b3VTaThsMUUwc2VEaEpFU3k1dkNPZWNyZV9rdU9PSlHSAXdBVV95cUxPSF9FZ0VpRE9FSUtpbk1JY2s2Y3hEdC1YY05hRmJCei14TUZ2X2NuRDJvUW9VVlB6X296bHl2Q0dFeDBwd05LNENnLUtEbncxVXN1cVpNMWpzeDN0RzZQOV8xSnh4X08wZk56OWltM2dLNTlYTjJITQ?oc=5",
-   "src": "뉴스프리존",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-20 09:37",
-   "s": "AMZN",
-   "nm": "아마존 AMZN",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Amazon loses NYC delivery fight, warns of potential $5 fee",
-   "u": "https://www.thestreet.com/employment/amazon-loses-nyc-delivery-fight-warns-of-potential-5-fee?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-20 10:14",
    "s": "126340.KQ",
@@ -2219,7 +2177,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-22 10:50",
@@ -2234,7 +2192,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-22 10:56",
@@ -2249,7 +2207,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 39
   },
   {
    "d": "2026-12-22 11:06",
@@ -2875,7 +2833,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-23 01:52",
@@ -3102,7 +3060,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-23 07:40",
@@ -3117,7 +3075,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 17
   },
   {
    "d": "2026-12-23 07:48",
@@ -4014,7 +3972,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-23 20:57",
@@ -4552,7 +4510,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 37
+   "more": 38
   },
   {
    "d": "2026-12-24 11:17",
@@ -4567,7 +4525,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 80
+   "more": 84
   },
   {
    "d": "2026-12-24 11:35",
@@ -4582,7 +4540,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-24 11:35",
@@ -4597,7 +4555,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-24 11:36",
@@ -4724,7 +4682,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-24 13:40",
@@ -4781,7 +4739,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 136
+   "more": 141
   },
   {
    "d": "2026-12-24 14:17",
@@ -4796,7 +4754,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-24 14:20",
@@ -4881,7 +4839,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 107
+   "more": 112
   },
   {
    "d": "2026-12-24 16:09",
@@ -4896,7 +4854,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 115
+   "more": 124
   },
   {
    "d": "2026-12-24 16:20",
@@ -4925,7 +4883,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-24 16:47",
@@ -4954,7 +4912,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-24 16:51",
@@ -4969,7 +4927,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-24 17:10",
@@ -5054,7 +5012,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 30
   },
   {
    "d": "2026-12-24 18:59",
@@ -5811,6 +5769,48 @@
    "ma": false,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-27 06:47",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Micron Stock Is Up More Than 160% in 2026. Should You Wait Until January to Sell?",
+   "u": "https://www.fool.com/investing/2026/12/26/micron-stock-is-up-more-than-160-in-2026-should-you-wait-until-january-to-sell/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-27 08:07",
+   "s": "PLTR",
+   "nm": "팔란티어 PLTR",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "에이전트 일터",
+   "t": "Palantir CEO Alex Karp sends strong warning to wealthy Americans",
+   "u": "https://www.thestreet.com/technology/palantir-alex-karp-warning-to-wealthy-americans-who-benefits-from-ai-boom?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-27 09:00",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "[오늘의 딜 PICK] [영상] 삼성전자, 하만 인수금액 2배인 모덱서스 품는 이유 - 딜사이트",
+   "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE96WldReHBzMjlISVlGRHUtSWNmaG85b3BNUXEyLTB6R1h1bTd6UTROTF9NZnFzRU1wUjFOT3ZGR3IyeVpfajZYREhINnVPYms?oc=5",
+   "src": "딜사이트",
+   "ma": true,
+   "warn": false,
+   "big": false
   }
  ]
 }
