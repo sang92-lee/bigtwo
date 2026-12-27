@@ -1,8 +1,8 @@
 {
- "t": "2026-12-27T18:27:49+09:00",
+ "t": "2026-12-27T19:37:13+09:00",
  "n": 400,
- "new": 5,
- "fails": 0,
+ "new": 1,
+ "fails": 1,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -133,21 +133,6 @@
   "SEI": "Solaris"
  },
  "items": [
-  {
-   "d": "2026-12-20 14:05",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK네트웍스, 글로벌 통합물류 전문기업 'FSK L&S' 인수로 사업 확대 박차 - 비즈월드",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5lQ0F0YUF6Q2ZGc0JQeU9lS0xnSllkalREQkVQQ0gyTWFhNl9fWUVkbVdraTNWT2Zjb1Z6YlJ5bFUyTEJfdjk3QlhUNTBkYTh0dWc0U2R3UUxOS19yN1RVY1J6U2l1ZC1GQmc?oc=5",
-   "src": "비즈월드",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 1
-  },
   {
    "d": "2026-12-20 14:50",
    "s": "TSLA",
@@ -2990,7 +2975,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-23 07:40",
@@ -3005,7 +2990,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-23 07:48",
@@ -4440,7 +4425,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 41
   },
   {
    "d": "2026-12-24 11:17",
@@ -4455,7 +4440,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 89
+   "more": 91
   },
   {
    "d": "2026-12-24 11:35",
@@ -4612,7 +4597,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-24 13:40",
@@ -4784,7 +4769,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 137
+   "more": 141
   },
   {
    "d": "2026-12-24 16:20",
@@ -4942,7 +4927,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-24 18:59",
@@ -5209,7 +5194,21 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
+  },
+  {
+   "d": "2026-12-25 09:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "마이크론 추격에 삼성·SK 증설 속도전…AI 메모리 주도권 주목 - PRESS9",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE15VV8zcS1VQjM5dERpNHJPd0FpT3pHVWZWZUJLekVoakh2MjVRWUk0WWZhakRDUkY0TlJydlVQLVlCSGMxM1J1VEtULVFkN1pGVFM2WW9qQWpMbzNuYW5tTDBCSG9wQQ?oc=5",
+   "src": "PRESS9",
+   "ma": false,
+   "warn": false,
+   "big": false
   },
   {
    "d": "2026-12-25 10:48",
