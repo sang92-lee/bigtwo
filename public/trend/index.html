@@ -1489,14 +1489,14 @@ const WATCH0=['ANF','AAPL','LLY','ABNB','ZS'];
 const PKEY='tt-paper';
 function loadPP(){let p=null;try{p=JSON.parse(localStorage.getItem(PKEY)||'null')}catch(e){}return p||{cash:100000,start:100000,pos:[],hist:[],watch:WATCH0.slice()}}
 function savePP(p){try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}syncPush()}
-const QC={};
+const QC={},QT={};   // QT: 그 값을 받은 때(오늘 탭에 들어올 때 1분 넘은 값이 있으면 새로 받음)
 // 같은 종목을 여러 곳에서 동시에 물어도 요청은 한 번만(받는 중이면 그 약속을 같이 기다림). 전에는 오늘 탭·겨루기·환율이 같은 종목을 따로따로 받았음
 function quote(s){const P=quote.p||(quote.p={});return QC[s]?Promise.resolve(QC[s]):P[s]||(P[s]=(heldS(s)?quoteY(s):quote0(s)).finally(()=>{delete P[s]}))}
 // 상장 1년이 안 된 종목: 들고 있는 것은 일봉 61개부터 받음(손절선·판단을 봐야 하니까). 고르는 화면의 1년 기준은 그대로
 const heldS=s=>loadMine().some(h=>h.s===s);
 const quoteY=s=>quote0(s,null,ACQ_MIN).then(q=>{const L=q.look,m=q.ma,a=m[1][L]!=null&&m[2][L]!=null,b=L>=22&&m[2][L-22]!=null;   // 아직 없는 이동평균이 걸린 추세 조건은 '통과'로 세지 않음
-  q.tp=q.tp.map((v,k)=>v&&[a,a,b,a,true,true,true][k]);return QC[s]=q});
-async function quote0(s,upto,min){const r=await fetch('/api/chart?s='+encodeURIComponent(s));if(!r.ok)throw new Error('no');const q=mkQ(s,await r.json(),upto,min);if(!upto&&q.bars.length>=260)QC[s]=q;return q}
+  q.tp=q.tp.map((v,k)=>v&&[a,a,b,a,true,true,true][k]);QT[s]=Date.now();return QC[s]=q});
+async function quote0(s,upto,min){const r=await fetch('/api/chart?s='+encodeURIComponent(s));if(!r.ok)throw new Error('no');const q=mkQ(s,await r.json(),upto,min);if(!upto&&q.bars.length>=260){QC[s]=q;QT[s]=Date.now()}return q}
 // 가상 계좌는 상장 1년이 안 된 종목도 사고판다(스캔의 새내기주 신호). 피벗 60일·거래량 50일을 세려면 일봉 61개는 있어야 함
 const ACQ_MIN=61;
 // 받은 일봉으로 이동평균·추세 템플릿·피벗·단계를 셈. upto(YYYY-MM-DD)를 주면 그날까지의 봉만 씀
@@ -3164,11 +3164,16 @@ async function todayTab(){navRoot();const RT=todayTab.rt=(todayTab.rt||0)+1,stal
   if(stale())return;
   let engP=null,engEl=null;
   // 장중 실시간 (12/08 해기 "실시간으로 보여주면 좋잖아 장중에"): 겨루기 카드만 새 가격으로 다시 그려 바꿔 끼움(liveTick이 1분마다 부름). 펼친 칸 안에서 무언가 열어 보는 중이면 건너뜀
-  todayTab.live=async()=>{if(stale()||!engEl||!engEl.isConnected||todayTab.busy)return;const open=()=>engEl.querySelector('.engp details[open],.engp .ehr[aria-expanded="true"]');if(open())return;
+  // 12/29 해기 "모델들이 가진 애들은 실시간 가격 반영되도록, 내가 볼 때": 전에는 종목을 펼쳐 보는 중이면 건너뛰어서 정작 보고 있을 때 값이 멈춰 있었음 → 펼친 자리를 기억했다가 새 카드에서 다시 엶
+  const openKey=x=>(x.matches('details')?'d|'+((x.querySelector('summary')||x).textContent||'').replace(/[\d.,+\-%]/g,''):'r|'+((x.querySelector('.ehn b')||x).textContent||'')),
+    openAll=c=>[...c.querySelectorAll('.engp details,.engp .ehr')],isOpen=x=>x.matches('details')?x.open:x.getAttribute('aria-expanded')==='true',
+    keysOf=c=>{const n={};return openAll(c).map(x=>{const k=openKey(x);n[k]=(n[k]||0)+1;return[x,k+'|'+n[k]]})};
+  todayTab.live=async()=>{if(stale()||!engEl||!engEl.isConnected||todayTab.busy)return;
     todayTab.busy=1;try{ACP=null;const S=await loadAcctS(),syms=new Set(['SPY','KRW=X',...R.map(x=>x.s),...(S?[S.lab,S.cl,S.cz,S.cz2].flatMap(A=>(A&&A.pos)||[]).map(p=>p.s):[])]);syms.forEach(k=>{delete QC[k]});
       await Promise.all(R.map(async x=>{try{x.q=await quote(x.s)}catch(e){}}));const c=await engCard(D,R,R.length===H.length);
-      if(c&&!stale()&&engEl.isConnected&&!open()){c.classList.add('gz');c.hidden=engEl.hidden;engEl.replaceWith(c);engEl=c}}catch(e){}todayTab.busy=0};
-  if(D&&MKV0){const ph=holdH(engBox([el('div',{class:'card sub',cx:'loading',text:'조회 중… 종목 가격을 불러와 계산하고 있어요'})]),'eng'+(engCard.sel||''));ph.classList.add('gz');if(!ph.classList.contains('hold'))ph.classList.add('hold0','eng');ph.hidden=!!todayTab.blind;buy.before(ph);engP=engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c);keepH(c,'eng'+(engCard.sel||''));engEl=c}else ph.remove()}).catch(e=>{console.error(e);if(ph.isConnected)ph.replaceWith(engBox([el('div',{class:'card sub',text:'두 계좌를 불러오지 못했어요 ('+String(e&&e.message||e).slice(0,80)+'). 새로고침해 보고, 그래도 안 되면 이 화면을 보내 주세요.'})]))})}
+      if(c&&!stale()&&engEl.isConnected){const was=new Set(keysOf(engEl).filter(([x])=>isOpen(x)).map(([,k])=>k)),y0=scrollY;keysOf(c).forEach(([x,k])=>{if(was.has(k)&&!isOpen(x)){if(x.matches('details'))x.open=true;else x.click()}});
+        c.classList.add('gz');c.hidden=engEl.hidden;engEl.replaceWith(c);engEl=c;if(Math.abs(scrollY-y0)>1)scrollTo(0,y0)}}catch(e){}todayTab.busy=0};
+  if(D&&MKV0){const ph=holdH(engBox([el('div',{class:'card sub',cx:'loading',text:'조회 중… 종목 가격을 불러와 계산하고 있어요'})]),'eng'+(engCard.sel||''));ph.classList.add('gz');if(!ph.classList.contains('hold'))ph.classList.add('hold0','eng');ph.hidden=!!todayTab.blind;buy.before(ph);engP=engCard(D,R,R.length===H.length).then(c=>{if(c&&ph.isConnected){c.classList.add('gz');c.hidden=!!todayTab.blind;ph.replaceWith(c);keepH(c,'eng'+(engCard.sel||''));engEl=c;if(Object.keys(QC).some(k=>Date.now()-(QT[k]||0)>60000))liveTick(1)}else ph.remove()}).catch(e=>{console.error(e);if(ph.isConnected)ph.replaceWith(engBox([el('div',{class:'card sub',text:'두 계좌를 불러오지 못했어요 ('+String(e&&e.message||e).slice(0,80)+'). 새로고침해 보고, 그래도 안 되면 이 화면을 보내 주세요.'})]))})}
 
   // 먼저 맞히기: 미너비니 답(겨루기 카드)을 보기 전에 종목마다 내 답부터 고른다. 맞힌 비율이 쌓임
   {const T=today(),GA=loadGuess(),day=GA[T]||(GA[T]={}),cat=a=>a==='팔기'?'전량 팔기':/절반 팔기|비중 줄이기|일부 이익/.test(a)?'일부 팔기':a.startsWith('손절선 올')?'손절 올림':'보유',OPT=['보유','손절 올림','일부 팔기','전량 팔기'];
@@ -4030,8 +4035,10 @@ const PRAC_DESC={full:'보는 법 없이 처음부터 끝까지',warn:'돌파 �
 //   새 상자를 앞에 끼워 두면 $('view')가 새 상자를 집어서 탭 그리는 함수는 그대로 씀. 도중에 다른 탭을 누르면 바로 바꿔 끼움
 // 장중 실시간: 미국 장(뉴욕 평일 9:30~16:05)이나 한국 장(평일 9:00~15:35)이 열려 있고, 오늘 탭 첫 화면이 켜져 있을 때만 1분마다. 휴장일엔 쉼
 const mktLive=t=>{const n=mktMin(false,t),k=mktMin(true,t);return(n>=570&&n<=usEnd(t)+5)||(k>=540&&k<=935)};
-const liveTick=()=>{if(document.hidden||tab!=='today'||NAVD||!todayTab.live||!mktLive()||Date.now()-(liveTick.t||0)<55000)return;liveTick.t=Date.now();todayTab.live()};
-setInterval(liveTick,60000);addEventListener('visibilitychange',liveTick);
+// 12/29 "내가 볼 때": 화면을 다시 보거나 오늘 탭에 들어오면 바로(20초 안에 받은 게 없을 때), 정규장엔 1분마다, 미국 장전·장후·주간거래 때는 5분마다. 서버가 미국 종목을 1분만 기억하는 시간대(chartTtl)와 같음
+const extLive=t=>{const d=new Date(new Date(t||Date.now()).toLocaleString('en-US',{timeZone:'America/New_York'})),w=d.getDay(),m=d.getHours()*60+d.getMinutes();return(w>=1&&w<=4)||(w===0&&m>=1200)||(w===5&&m<1200)};
+const liveTick=f=>{const reg=mktLive();if(document.hidden||tab!=='today'||NAVD||!todayTab.live||!(reg||extLive())||Date.now()-liveTick.t<(f===1?20000:reg?55000:295000))return;liveTick.t=Date.now();todayTab.live()};liveTick.t=Date.now();
+setInterval(liveTick,60000);addEventListener('visibilitychange',()=>liveTick(1));
 const softRefresh=async()=>{const RUN={today:()=>todayTab(),watch:()=>watch($('view')),mine:()=>mine($('view')),mkt:()=>market($('view')),flow:()=>flowTab()},t0=tab,run=RUN[t0];if(!run)return;
   const old=$('view'),r=old.getBoundingClientRect(),nv=old.cloneNode(false),st0=old.getAttribute('style');
   nv.style.cssText=`position:fixed;left:${r.left}px;top:${Math.max(0,r.top)}px;width:${r.width}px;visibility:hidden;pointer-events:none`;old.parentNode.insertBefore(nv,old);
