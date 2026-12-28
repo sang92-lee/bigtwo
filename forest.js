@@ -405,7 +405,7 @@ export class Forest {
       const nn = d.n === undefined ? me.n : nice(d.n, 8, me.n); if (nn !== me.n) { if (me.nc) return out({error: 'once'}, 409); if (this.taken(nn, me.id)) return out({error: 'name'}, 409); }
       const look = () => [me.k, me.n, me.c, me.cl, me.o, me.ac, me.dc, me.ho || 0, !!d.on, me.w.slice(0, 3).map(w => w.k + w.c)].join(), was = look() + (me.on > t);
       if (d.k !== undefined) { if (!okKind(d.k)) return out({error: 'kind'}, 400); me.k = d.k; }
-      if (nn !== me.n) { me.n = nn; me.nc = 1; } for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc); if (d.ho !== undefined) me.ho = num(d.ho, 4);
+      if (nn !== me.n) { me.n = nn; me.nc = 1; } for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc); if (d.ho !== undefined) me.ho = num(d.ho, 5);
       if (d.w !== undefined) { const w = this.works(d.w, me.w); for (const x of me.w) if (x.ph && !w.some(y => y.i === x.i)) await this.st.delete(`p:${me.id}:${x.i}`); me.w = w; }
       // 오늘 뜬 단의 합을 받아서 늘어난 만큼만 나무에 입힌다 (여러 번 보내도 두 번 세지 않는다)
       let tr = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
