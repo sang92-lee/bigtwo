@@ -269,6 +269,7 @@ export class Forest {
     const u = await this.st.get('k:' + a); if (!me && !u) return out({error: 'join'}, 403);
     if (me) for (const i of me.q || []) { const r = await this.st.get('q:' + i); if (r?.m[me.id]) await this.outRoom(r, me.id); }
     if (me) for (const q of [...(await this.ps()).values()]) if (q.f === me.id || q.to === me.id) await this.psDel(q);
+    if (me) for (const q of [...(await this.hp()).values()]) { if (q.w === me.id) await this.hpDel(q); else if (q.u.includes(me.id)) { q.u = q.u.filter(i => i !== me.id); await this.st.put('ht:' + q.i, q); } }
     if (me) for (const q of [...(await this.bd()).values()]) { if (q.w === me.id) await this.bdDel(q); else if (q.c.some(c => c.w === me.id) || q.l.includes(me.id)) { q.c = q.c.filter(c => c.w !== me.id); q.l = q.l.filter(i => i !== me.id); await this.st.put('bd:' + q.i, q); } }
     if (me) { this.said.delete(me.id); for (const [i, v] of await this.st.list({prefix: 'vo:'})) if (v.id === me.id && v.k === 'v') await this.st.delete(i); for (const w of me.w) if (w.ph) await this.st.delete(`p:${me.id}:${w.i}`); this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); }
     if (u) { await this.st.delete('k:' + a); await this.st.delete('u:' + u); for (const x of await this.st.get('bi:' + u) || []) await this.st.delete('bf:' + u + ':' + x); await this.st.delete('bi:' + u); await this.st.delete('b:' + u); }
@@ -341,6 +342,35 @@ export class Forest {
     if (op === 'del') { await this.psDel(q); return out({ok: 1}); }
     return out({error: 'op'}, 400);
   }
+  // 막힌 단 도움: 견습소 수업(a~j)과 첫 컵받침의 단(j0~j16)마다 넘긴 방법을 모은다. 막힌 사람과 넘긴 사람 수는 주민 기록(hz)에서 센다
+  async hp() { if (!this.Q) this.Q = new Map([...(await this.st.list({prefix: 'ht:'})).values()].map(q => [q.i, q])); return this.Q; }
+  hpKey(s, r) { return /^[a-j]$/.test(s || '') && (r == null || r === '' || (s === 'j' && /^\d{1,2}$/.test(String(r)) && +r <= 16)) ? s + (r == null || r === '' ? '' : +r) : ''; }
+  hpNum(k, me) { let n = 0, ok = 0; for (const h of this.H.values()) { const z = h.hz?.[k]; if (z) { n++; if (z === 2) ok++; } } return {k: n, ok, me: me?.hz?.[k] || 0}; }
+  async hpDel(q) { this.Q.delete(q.i); await this.st.delete('ht:' + q.i); }
+  async help(d, me, t) {
+    const Q = await this.hp(), k = this.hpKey(d.s, d.r), own = OWN.includes(me.id), put = v => this.st.put('ht:' + v.i, v), set = async v => { if ((me.hz?.[k] || 0) < v || v === 1) { me.hz = {...me.hz, [k]: v}; await this.save(me); } };
+    if (!k) return out({error: 'bad'}, 400); if (me.hid) return out({error: 'none'}, 404);
+    if (d.op === 'st' || d.op === 'ok') { if (this.slow('hs' + me.id, 40, 36e5)) return out({error: 'slow'}, 429); await set(d.op === 'st' ? 1 : 2); return out(this.hpNum(k, me)); }
+    if (d.op === 'new') {
+      if (me.mt > t) return out({error: 'mute', d: Math.ceil((me.mt - t) / DAY)}, 403);
+      const x = String(d.x || '').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, 200); if (!x) return out({error: 'bad'}, 400);
+      const f = await this.foul(me, x, t); if (f) return out({error: f.x === 'mute' ? 'mute' : 'foul', d: f.d, n: f.n}, 403);
+      const z = x.normalize('NFKC'); if (LINK.test(z) || /01\d[\s.\-]?\d{3,4}[\s.\-]?\d{4}|\d{9,}/.test(z)) return out({error: 'link'}, 400);
+      if (this.slow('hn' + me.id, 10, 36e5)) return out({error: 'slow'}, 429);
+      const v = {i: newId(), s: d.s, r: k.length > 1 ? +d.r : null, x, w: me.id, n: me.n, g: ['ko', 'en', 'ja'].includes(d.g) ? d.g : 'ko', t, u: [], rp: []}; Q.set(v.i, v); await put(v);
+      const l = [...Q.values()].filter(q => q.s === v.s && q !== v); if (l.length >= 100) await this.hpDel(l.sort((a, b) => a.u.length - b.u.length || a.t - b.t)[0]);  // 수업마다 100개까지, 도움이 가장 적었던 오래된 것부터 뺀다
+      return out({i: v.i});
+    }
+    const q = Q.get(String(d.i || '')); if (!q || q.s !== d.s || (q.rp.length >= 3 && !own && q.w !== me.id)) return out({error: 'none'}, 404);
+    if (d.op === 'up') {
+      if (q.w === me.id) return out({error: 'none'}, 404); if (this.slow('hu' + me.id, 60, 36e5)) return out({error: 'slow'}, 429); const on = !q.u.includes(me.id);
+      if (on && q.u.length < 1000) { q.u.push(me.id); if (me.hz?.[k] === 1) await set(2); if (!this.slow('ht' + q.i + me.id, 1, DAY)) this.ping(q.w, {q: 'tip', w: me.n}); } else if (!on) q.u = q.u.filter(i => i !== me.id);
+      await put(q); return out({u: q.u.length, uy: q.u.includes(me.id) ? 1 : 0, ...this.hpNum(k, me)});
+    }
+    if (d.op === 'del') { if (!own && q.w !== me.id) return out({error: 'none'}, 404); await this.hpDel(q); return out({ok: 1}); }
+    if (d.op === 'rep') { if (q.w === me.id) return out({error: 'none'}, 404); if (this.slow('br' + me.id, 10, 36e5)) return out({error: 'slow'}, 429); if (!q.rp.includes(me.id) && t - (me.b || t) > DAY) { q.rp.push(me.id); await put(q); } await this.vocAdd('r', this.H.get(q.w) || {id: q.w, n: q.n}, '막힌 단 방법: ' + q.x, t); return out({ok: 1}); }
+    return out({error: 'op'}, 400);
+  }
   async bd() { if (!this.B) this.B = new Map([...(await this.st.list({prefix: 'bd:'})).values()].map(q => [q.i, q])); return this.B; }
   async bdDel(q) { this.B.delete(q.i); await this.st.delete('bd:' + q.i); await this.st.delete('bp:' + q.i); }
   bdView(q, me, full) { const l = q.c.filter(c => !c.r || c.r.length < 3); return {i: q.i, t: q.t, k: q.k, x: full ? q.x : q.x.slice(0, 160), w: q.w, n: this.H.get(q.w)?.n || q.n, ph: q.ph || 0, th: q.l.length, my: !!me && q.w === me.id, ty: !!me && q.l.includes(me.id), cn: l.length, ...(full ? {c: l.map(c => ({i: c.i, t: c.t, x: c.x, w: c.w, n: this.H.get(c.w)?.n || c.n, my: !!me && c.w === me.id}))} : {})}; }
@@ -383,6 +413,12 @@ export class Forest {
     if (G && p === 'kal') return this.kal(req, u, null, me, t, true);
     if (G && p === 'vapid') return out({k: (await this.vapid()).k});
     if (G && p === 'voc') { if (!me || !OWN.includes(me.id)) return out({own: 0}); const l = [...(await this.st.list({prefix: 'vo:'})).values()].sort((x, y) => y.t - x.t); return out({own: 1, l}); }
+    if (G && p === 'help') {
+      const l = [...(await this.hp()).values()].filter(q => !this.H.get(q.w)?.hid && (q.rp.length < 3 || (me && q.w === me.id))), s = u.searchParams.get('s'), g = u.searchParams.get('g');
+      if (s === null) { const c = {}; let my = 0; for (const q of l) { c[q.s] = (c[q.s] || 0) + 1; if (me && q.w === me.id) my += q.u.length; } return out({c, my}); }
+      const k = this.hpKey(s, u.searchParams.get('r')); if (!k) return out({error: 'bad'}, 400);
+      return out({...this.hpNum(k, me), l: l.filter(q => q.s === s).sort((a, b) => (b.g === g) - (a.g === g) || b.u.length - a.u.length || b.t - a.t).map(q => ({i: q.i, x: q.x, r: q.r, w: q.w, n: this.H.get(q.w)?.n || q.n, u: q.u.length, uy: !!me && q.u.includes(me.id) ? 1 : 0, my: !!me && q.w === me.id ? 1 : 0}))});
+    }
     if (G && p === 'board') {
       const B = await this.bd(), i = u.searchParams.get('i'), ok = q => q && !q.hid && !this.H.get(q.w)?.hid; if (i) { const q = B.get(i); return ok(q) ? out(this.bdView(q, me, 1)) : out({error: 'none'}, 404); }
       const k = u.searchParams.get('k'), b = +u.searchParams.get('b') || Infinity, l = [...B.values()].filter(q => ok(q) && q.t < b && (!k || q.k === +k)).sort((x, y) => y.t - x.t); return out({l: l.slice(0, 20).map(q => this.bdView(q, me)), more: l.length > 20});
@@ -471,6 +507,7 @@ export class Forest {
     if (p === 'leave') return this.leave(me, a);
     if (!me) return out({error: 'join'}, 403);
     if (p === 'board') return this.board(d, me, t);
+    if (p === 'help') return me ? this.help(d, me, t) : out({error: 'none'}, 404);
     if (p === 'pal') return this.pal(d, me, t);
     if (p === 'pat') return me ? this.pat(d, me, t) : out({error: 'none'}, 404);
     if (p === 'kal') return this.kal(req, u, d, me, t, false);
