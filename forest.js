@@ -145,13 +145,14 @@ export class Forest {
     let f = 1; while ((n.get(f) || 0) >= LOTS) f++;
     return {f, s: this.lots(f)[0]};
   }
+  chView(w, me) { return w.ch.map(c => ({k: c.k, r: c.r, t: c.t, n: this.H.get(c.id)?.n || '이사 간 뜨친', my: !!me && c.id === me.id ? 1 : 0})).reverse(); }  // 작품에 붙은 응원, 새것부터
   works(a, old = []) {
     const o = [], seen = new Set();
     for (const w of Array.isArray(a) ? a.slice(0, WORKS) : []) {
       const i = String(w?.i || ''); if (!/^[a-z0-9]{4,20}$/.test(i) || seen.has(i)) continue; seen.add(i);
       const was = old.find(x => x.i === i);
       o.push({i, n: nice(w.n, 16, '뜨는 중인 것'), k: WK.includes(w.k) ? w.k : 'etc', c: HEX.test(w.c) ? w.c : '#AE3A5B', m: (Array.isArray(w.m) ? w.m : []).filter(c => HEX.test(c)).slice(0, 3), fz: w.fz ? 1 : 0,
-        r: num(w.r, 99999), g: num(w.g, 99999), u: w.u === 'cm' ? 'cm' : '단', t: num(w.t, 4e7), d: w.d ? 1 : 0, y: nice(w.y, 20, ''), nd: nice(w.nd, 20, ''), ph: was?.ph || 0});
+        r: num(w.r, 99999), g: num(w.g, 99999), u: w.u === 'cm' ? 'cm' : '단', t: num(w.t, 4e7), d: w.d ? 1 : 0, y: nice(w.y, 20, ''), nd: nice(w.nd, 20, ''), ph: was?.ph || 0, ...(was?.ch ? {ch: was.ch} : {})});
     }
     return o;
   }
@@ -450,7 +451,7 @@ export class Forest {
     if (G && p === 'house') {
       const h = this.H.get(u.searchParams.get('id')); if (!this.open(h, me?.id)) return out({error: 'none'}, 404);
       const mine = h.id === me?.id, cnt = Array(GIFTS).fill(0); for (const g of h.g) cnt[g.k]++;
-      return out({...this.card(h, t), f: h.f, w: h.w, cnt, pal: this.link(me, h), sent: !!me && h.g.some(g => g.id === me.id && t - g.t < DAY / 2), ...(mine ? {mine: 1, hid: h.hid ? 1 : 0, from: h.g.slice(-12).reverse().map(g => ({k: g.k, t: g.t, id: g.id, n: this.H.get(g.id)?.n || '이사 간 뜨친'}))} : {})});
+      return out({...this.card(h, t), f: h.f, w: h.w.map(w => w.ch ? {...w, ch: this.chView(w, me)} : w), cnt, pal: this.link(me, h), sent: !!me && h.g.some(g => g.id === me.id && t - g.t < DAY / 2), ...(mine ? {mine: 1, hid: h.hid ? 1 : 0, from: h.g.slice(-12).reverse().map(g => ({k: g.k, t: g.t, id: g.id, n: this.H.get(g.id)?.n || '이사 간 뜨친'}))} : {})});
     }
     if (G) return out({error: 'path'}, 404);
     if (req.method !== 'POST') return out({error: 'method'}, 405);
@@ -538,9 +539,9 @@ export class Forest {
       let tr = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
         const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
       }
-      me.on = d.on ? t + DAY / 2 : 0;  // 화면을 끄거나 딴 앱을 봐도 쉬기를 누를 때까지 뜨는 중. 깜빡 잊은 경우만 열두 시간 뒤에 풀린다
+      me.on = d.on === 2 ? t + 12e5 : d.on ? t + DAY / 2 : 0;  // 화면을 끄거나 딴 앱을 봐도 쉬기를 누를 때까지 뜨는 중. 깜빡 잊은 경우만 열두 시간 뒤에 풀린다
       if (d.cp === 0) { if (this.C.delete(me.id)) this.sat(); delete me.st; } else if (!d.on && me.st) me.st.on = 0;
-      me.t = t; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, f: me.f, s: me.s, n: me.n, ...(tr ? {tr} : {})});
+      me.t = t; const cq = me.cq; delete me.cq; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, ...(cq?.length ? {cq} : {}), f: me.f, s: me.s, n: me.n, ...(tr ? {tr} : {})});
     }
     if (p === 'tree') {  // 완성한 작품을 큰 나무에 걸고 내리기 (한 집에 셋까지)
       const l = me.tr || [], i = String(d.i || '');
@@ -549,6 +550,12 @@ export class Forest {
       await this.save(me); return out(this.treeView(me, t));
     }
     const to = this.H.get(d.to);
+    // 작품에 응원 붙이기: 몇 단에서 붙였는지 함께 남는다. 한 작품에 세 시간에 한 번, 40개까지
+    if (p === 'wch') {
+      if (!this.open(to, '') || to.id === me.id || me.hid) return out({error: 'none'}, 404); const w = to.w.find(w => w.i === d.i), k = +d.k; if (!w) return out({error: 'none'}, 404); if (![0, 1, 2].includes(k)) return out({error: 'bad'}, 400);
+      if ((w.ch || []).some(c => c.id === me.id && t - c.t < 108e5)) return out({error: 'sent'}, 409); if (this.slow('wc' + me.id, 40, 36e5)) return out({error: 'slow'}, 429);
+      w.ch = [...(w.ch || []), {id: me.id, k, r: w.r, t}].slice(-40); to.cq = [...(to.cq || []), {n: me.n, k, r: w.r, u: w.u, w: w.n}].slice(-10); await this.save(to); this.tell({wc: 1}, b => b.id === to.id); return out({ch: this.chView(w, me)});
+    }
     if (p === 'gift') {
       if (!this.open(to, '') || to.id === me.id) return out({error: 'none'}, 404); const k = +d.g; if (!(Number.isInteger(k) && k >= 0 && k < GIFTS)) return out({error: 'gift'}, 400);
       if (to.g.some(g => g.id === me.id && t - g.t < DAY / 2)) return out({error: 'sent'}, 409);
