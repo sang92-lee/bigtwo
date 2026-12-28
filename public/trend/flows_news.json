@@ -1,7 +1,7 @@
 {
- "t": "2026-12-29T00:27:34+09:00",
+ "t": "2026-12-29T02:27:36+09:00",
  "n": 400,
- "new": 4,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -134,34 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-21 14:27",
-   "s": "012450.KS",
-   "nm": "한화에어로스페이스",
-   "f": "space",
-   "fk": "우주",
-   "b": "",
-   "t": "한화에어로스페이스, 노르웨이와 727억 규모 시뮬레이터 공급 계약 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE52VVRZRVNHOUZSQXpnMWVidFp6TjB4NVFUZGsxYnFsMEtQb09Ja1Vmcm1nYWtjMnlLVHNxZ001dExDT3dScUZ5QU1XdkRPeHk3THBSLVhrNlBBZmktdkFmN3BwZjJfNGlvYjhNcWVkOC11dzg?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-21 14:37",
-   "s": "005380.KS",
-   "nm": "현대차",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "",
-   "t": "현대모비스, 1조6000억원 매수청구 불구 램프사업 6000억원 매각 강행…현대차그룹 지배구조 개편 신호탄 되나 - 필드뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1vZ19NY0ZCVVViRDRYb2UxMXcwTUxwUU55WlZXX25TZmpOZHFXQy1xeXpOTzA5Nm1FT2U2TlBOcE5kNE9TeGtEcWlSMWF0UXhUVTV6R2hsWS01X2dpeDJZMTJSWU1tN2hrdVHSAWxBVV95cUxPZ0xidE5ybVQ3WEN5Zk1EOGoyXy1OVnpkSVE5REF3WXo2NzJjSy1zSjdMUTFoeVE0RDFyQWkwOEFqNF9SaGxZQW90VkhfQUp2TDlXTXNJMGpBQUFvZS1IaldsRXJqbDdSMTUzZ08?oc=5",
-   "src": "필드뉴스",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-21 14:55",
    "s": "005930.KS",
@@ -1895,7 +1867,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-23 07:40",
@@ -1910,7 +1882,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-23 07:48",
@@ -3360,7 +3332,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 117
+   "more": 118
   },
   {
    "d": "2026-12-24 11:35",
@@ -3674,7 +3646,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 158
+   "more": 159
   },
   {
    "d": "2026-12-24 16:09",
@@ -3689,7 +3661,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 180
+   "more": 181
   },
   {
    "d": "2026-12-24 16:20",
@@ -4114,7 +4086,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-25 09:00",
@@ -4717,7 +4689,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-27 14:47",
@@ -4942,7 +4914,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 12
   },
   {
    "d": "2026-12-28 07:23",
@@ -5126,7 +5098,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-28 09:28",
@@ -5155,7 +5127,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 41
   },
   {
    "d": "2026-12-28 10:10",
@@ -5184,7 +5156,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-28 10:22",
@@ -5255,7 +5227,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 20
+   "more": 23
   },
   {
    "d": "2026-12-28 11:35",
@@ -5481,7 +5453,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 12
+   "more": 14
   },
   {
    "d": "2026-12-28 14:22",
@@ -5622,7 +5594,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-28 16:54",
@@ -5693,7 +5665,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-28 19:05",
@@ -5802,6 +5774,34 @@
    "b": "자본",
    "t": "Even on the Worst Day to Buy Amazon in the Dot-Com Bubble, $1,000 Still Became More Than $45,000",
    "u": "https://247wallst.com/investing/2026/12/28/even-on-the-worst-day-to-buy-amazon-in-the-dot-com-bubble-1000-still-became-more-than-45000/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 00:09",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "How Investors May Respond To Broadcom (AVGO) Raised AI Revenue Guidance",
+   "u": "https://finance.yahoo.com/technology/ai/articles/investors-may-respond-broadcom-avgo-150925446.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 00:24",
+   "s": "BE",
+   "nm": "블룸에너지 BE",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "Bloom Energy stock outlook for 2027: bull case, bear case, and peer comparison",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-stock-outlook-2027-152451165.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
