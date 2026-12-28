@@ -8,7 +8,7 @@ const KINDS = 'hamster cat rabbit bear dog giraffe fox panda chick sheep penguin
 const WK = 'scarf hat mitten sock sweater vest bag blanket shawl toy coaster etc'.split(' ');
 const BAD = /시발|씨발|병\s?신(?!발|경)|좆|보지|자지|섹스|새끼|지랄|느금|창녀|fuck|shit|bitch|cunt|nigg|死ね|まんこ|ちんこ|セックス|sex|porn/i;
 // 말하기에서 거르는 말. 뜨개 이야기에 흔한 '다시 발목', '해보지', '새끼손가락'은 지나가게 한다
-const TALK = [/(^|[^가-힣])시\s?발(?!목|뒤|등|볼|끝|점|가락|바닥)|[아이야]시발(?!목|뒤|등|볼|끝|점|가락)|씨\s?발|ㅅㅂ|ㅆㅂ|병\s?신(?!발|경)|ㅂㅅ|좆|섹스|지랄|ㅈㄹ|느금|창녀|개새|미친\s?[년놈]|썅|뒈져|(^|\s)[보자]지(?=$|[를에가빨털])|자살해|죽어버려/, /새\s?끼(?!\s?(손|발|고양|강아|곰|양|오리|돼지|토끼|새|캣|때))/, /fuck|\bshit|bitch|cunt|nigg|\bsex\b|porn|死ね|まんこ|ちんこ|セックス/i];
+const TALK = [/(^|[^가-힣])시\s?발(?!목|뒤|등|볼|끝|점|가락|바닥)|[아이야]시발(?!목|뒤|등|볼|끝|점|가락)|씨\s?발|ㅅㅂ|ㅆㅂ|병\s?신(?!발|경)|ㅂㅅ|좆|섹스|지랄|(^|\s)지\s랄(?!라)|ㅈㄹ|느금|창녀|개새(?!우)|미친\s?[년놈]|썅|뒈져|(^|\s)[보자]지(?=$|[를에가빨털])|자살해|죽어버려/, /새\s?끼(?!\s?(손|발|고양|강아|곰|양|오리|돼지|토끼|새|캣|때))/, /fuck|\bshit|bitch|cunt|nigg|\bsex\b|porn|死ね|まんこ|ちんこ|セックス/i];
 const LINK = /https?:|www\.|[a-z0-9]\.(com|net|org|kr|jp|me|io|gg|ly|xyz)\b|@|오픈\s?(채팅|톡)|카톡\s?(아이디|id)|공일공/i;
 const OWN = ['gohshli29z'];  // 의견과 신고를 읽는 집(만든 사람)
 const HEX = /^#[0-9a-f]{6}$/i, ID = /^[a-z0-9]{10}$/;
@@ -17,7 +17,18 @@ const DC = v => /^[0-9]{5}$/.test(v) ? v : '00000';
 const RPY = ['욕설이나 괴롭힘', '야하거나 불쾌한 내용', '광고나 도배', '전화번호 같은 개인 정보', '다른 이유'];
 const why = d => (RPY[d.y] && Number.isInteger(d.y) ? `[${RPY[d.y]}] ` + (d.yx ? text(d.yx, 200) + ' / ' : '') : '');
 const text = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
-const nice = (s, n, d) => { const t = text(s, n); return !t || BAD.test(t.replace(/\s/g, '')) ? d : t; };
+// 코코의 검열: 올라오는 말을 모두 먼저 살펴본다. bad 상처 주는 말, adult 야한 말, ad 광고, link 링크와 연락처, spam 되풀이
+// 뜨개 이야기('다시 발목', '새끼손가락', '건강간식', '강아지 토토', '도서관 대출')는 지나가게 한다
+const HURT = [/(^|[^가-힣])([시씨]이+발|씨+바+알|시바+알|씨바(?=$|[^가-힣]))/, /(^|\s)(꺼져(?=$|라)|닥쳐(?=$|라)|닥치라고|꺼지라고)/, /찐따|한남충|맘충|급식충|틀딱|(?<![0-9팔구])등신(?!대|불|비)|죽여\s?버린|죽을래|f[*@]ck|sh1t|\bfuk\b|ばかやろう|くたばれ/];
+const LEWD = /야동|음란|조건\s?만남|원나잇|(^|\s)(자위|성관계)(?=$|\s|하|행|를|를)|(?<!건)강간|몸캠|노출\s?사진|벗은\s?(사진|몸)|가슴\s?보여\s?(줘|주)|(?<!\d)19금(?!액)|onlyfans|\bnudes?\b|\bエロ|エッチな|裸の?写真/;
+const ADS = /바카라|카지노|(스포츠|사설|안전)\s?토토|토토\s?(사이트|추천)|먹튀|(무직자|급전|소액|신용|당일)\s?대출|텔레\s?그램|수익\s?(보장|인증)|고수익|부업\s?(문의|하실|가능|모집)|재택\s?알바|(코인|주식|투자)\s?리딩|팔로워?\s?(늘려|판매)|casino|viagra|telegram|whats\s?app|crypto\s?(signal|invest)|カジノ|副業|稼げ/;
+const CALL = /01\d[\s.\-]?\d{3,4}[\s.\-]?\d{4}|\d{6}\s?-\s?[1-4]\d{6}|\d{9,}|(라인|인스타|디스코드)\s?(아이디|id|디엠|dm)|디엠\s?(줘|주세요|보내)/;
+export function see(s) {
+  const z = String(s).replace(/[^ㄱ-ㆎ]+/g, m => m.normalize('NFKC')).toLowerCase(), q = z.replace(/(?<=[가-힣ㄱ-ㅎ])[^가-힣ㄱ-ㅎa-z\s]+(?=[가-힣ㄱ-ㅎ])/g, ''), hit = r => r.test(z) || r.test(q);  // q: '시1발', '시.발'처럼 사이에 끼운 것을 뺀 글
+  if (TALK.some(hit) || HURT.some(hit)) return 'bad'; if (hit(LEWD)) return 'adult'; if (hit(ADS)) return 'ad'; if (LINK.test(z) || CALL.test(z)) return 'link';
+  if (/([^\sㅋㅎㅠㅜㅡ.~!?♡♥ㆍ^-])\1{14,}/.test(z) || /(.{2,12}?)\1{7,}/.test(z.replace(/[\sㅋㅎㅠㅜ.~!?-]/g, ''))) return 'spam'; return '';
+}
+const nice = (s, n, d) => { const t = text(s, n); return !t || BAD.test(t.replace(/\s/g, '')) || ['bad', 'adult', 'ad'].includes(see(t)) ? d : t; };
 const num = (v, m) => { v = Math.floor(+v); return v > 0 ? Math.min(v, m) : 0; };
 // 그린 캐릭터는 정해진 모양의 글자만 받는다 (앱의 dDec과 같은 규칙)
 export function okKind(k) {
@@ -330,16 +341,16 @@ export class Forest {
     const no = x => { try { ws.send(JSON.stringify({x})); } catch (e) {} }, at = a.p || (h && this.C.has(h.id) ? a.s : null); if (!h || h.hid || !at) return no('far');
     const s = text(c, 40); if (!s) return; const t = Date.now(); if (h.mt > t) { try { ws.send(JSON.stringify({x: 'mute', d: Math.ceil((h.mt - t) / DAY)})); } catch (e) {} return; }
     const q = await this.foul(h, s, t); if (q) { try { ws.send(JSON.stringify(q)); } catch (e) {} return; }
-    if (LINK.test(s.normalize('NFKC')) || s.normalize('NFKC').replace(/\D/g, '').length > 6) return no('link'); if (this.slow('tk' + h.id, 6, 15e3)) return no('slow');
+    if (s.normalize('NFKC').replace(/\D/g, '').length > 6) return no('link'); if ((this.said.get(h.id) || []).slice(-3).filter(v => v[1] === s && t - v[0] < 6e4).length >= 3) return no('spam'); if (this.slow('tk' + h.id, 6, 15e3)) return no('slow');
     const l = this.said.get(h.id) || []; this.said.delete(h.id); this.said.set(h.id, [...l, [Date.now(), s]].slice(-6)); if (this.said.size > 500) this.said.delete(this.said.keys().next().value);
     const ok = q => q && Math.abs(q[0] - at[0]) < 700 && Math.abs(q[1] - at[1]) < 900; this.tell({t: [h.id, h.n, s]}, b => b.id === h.id || ok(b.p || b.s));
   }
-  // 욕은 전하지 않고 센다. 다섯 번이면 7일 동안 말하거나 글을 쓸 수 없다. 한 달 동안 없으면 처음부터 다시 센다
+  // 코코가 막은 말은 전하지 않는다. 욕과 야한 말은 센다. 다섯 번이면 7일 동안 말하거나 글을 쓸 수 없다. 한 달 동안 없으면 처음부터 다시 센다
   async foul(h, s, t) {
-    if (!TALK.some(r => r.test(s.normalize('NFKC')))) return null;
-    const c = h.bw && t - h.bw[1] < 30 * DAY ? h.bw[0] : 0; if (this.slow('tb' + h.id, 20, 6e4)) return {x: 'bad', n: 5 - c};
-    const n = c + 1; h.bw = [n % 5, t]; if (n >= 5) { h.mt = t + 7 * DAY; await this.vocAdd('r', h, '욕설 5번으로 7일 동안 말하기가 막혔어요. 마지막 말: ' + s.slice(0, 120), t); }
-    await this.save(h); return n >= 5 ? {x: 'mute', d: 7} : {x: 'bad', n: 5 - n};
+    const k = see(s); if (!k) return null; if (k !== 'bad' && k !== 'adult') return {x: k};
+    const c = h.bw && t - h.bw[1] < 30 * DAY ? h.bw[0] : 0; if (this.slow('tb' + h.id, 20, 6e4)) return {x: k, n: 5 - c};
+    const n = c + 1; h.bw = [n % 5, t]; if (n >= 5) { h.mt = t + 7 * DAY; await this.vocAdd('r', h, '욕설이나 야한 말 5번으로 7일 동안 말하기가 막혔어요. 마지막 말: ' + s.slice(0, 120), t); }
+    await this.save(h); return n >= 5 ? {x: 'mute', d: 7} : {x: k, n: 5 - n};
   }
   // 정보 나눔터: 글 300개까지, 오래된 것부터 지운다. 글 하나에 답글 50개
   // 뜨친에게 보낸 도안: 받는 사람만 볼 수 있고, 받거나 14일이 지나면 지운다
@@ -372,8 +383,7 @@ export class Forest {
     if (d.op === 'new') {
       if (me.mt > t) return out({error: 'mute', d: Math.ceil((me.mt - t) / DAY)}, 403);
       const x = String(d.x || '').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, 200); if (!x) return out({error: 'bad'}, 400);
-      const f = await this.foul(me, x, t); if (f) return out({error: f.x === 'mute' ? 'mute' : 'foul', d: f.d, n: f.n}, 403);
-      const z = x.normalize('NFKC'); if (LINK.test(z) || /01\d[\s.\-]?\d{3,4}[\s.\-]?\d{4}|\d{9,}/.test(z)) return out({error: 'link'}, 400);
+      const f = await this.foul(me, x, t); if (f) return out({error: f.x === 'bad' ? 'foul' : f.x, d: f.d, n: f.n}, f.x === 'link' ? 400 : 403);
       if (this.slow('hn' + me.id, 10, 36e5)) return out({error: 'slow'}, 429);
       const v = {i: newId(), s: d.s, r: k.length > 1 ? +d.r : null, x, w: me.id, n: me.n, g: ['ko', 'en', 'ja'].includes(d.g) ? d.g : 'ko', t, u: [], rp: []}; Q.set(v.i, v); await put(v);
       const l = [...Q.values()].filter(q => q.s === v.s && q !== v); if (l.length >= 100) await this.hpDel(l.sort((a, b) => a.u.length - b.u.length || a.t - b.t)[0]);  // 수업마다 100개까지, 도움이 가장 적었던 오래된 것부터 뺀다
@@ -397,8 +407,8 @@ export class Forest {
     if (d.op === 'new' || d.op === 're') {
       if (me.hid) return out({error: 'none'}, 404); if (me.mt > t) return out({error: 'mute', d: Math.ceil((me.mt - t) / DAY)}, 403);
       const x = String(d.x || '').normalize('NFC').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, d.op === 'new' ? 600 : 300); if (!x) return out({error: 'bad'}, 400);
-      const f = await this.foul(me, x, t); if (f) return out({error: f.x === 'mute' ? 'mute' : 'foul', d: f.d, n: f.n}, 403);
-      const z = x.normalize('NFKC'); if (LINK.test(z) || /01\d[\s.\-]?\d{3,4}[\s.\-]?\d{4}|\d{9,}/.test(z)) return out({error: 'link'}, 400);
+      const f = await this.foul(me, x, t); if (f) return out({error: f.x === 'bad' ? 'foul' : f.x, d: f.d, n: f.n}, f.x === 'link' ? 400 : 403);
+      if (d.op === 'new' && [...B.values()].some(v => v.w === me.id && v.x === x && t - v.t < DAY)) return out({error: 'spam'}, 403);
       if (this.slow('bd' + d.op + me.id, d.op === 'new' ? 5 : 20, 36e5)) return out({error: 'slow'}, 429);
       if (d.op === 're') { if (!q || q.hid) return out({error: 'none'}, 404); if (q.c.length >= 50) return out({error: 'full'}, 409); q.c.push({i: newId(), w: me.id, n: me.n, x, t}); await put(q); return out(this.bdView(q, me, 1)); }
       const v = {i: newId(), t, k: num(d.k, 2), x, w: me.id, n: me.n, ph: 0, c: [], l: [], r: [], hid: 0}; B.set(v.i, v); await put(v);
