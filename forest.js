@@ -71,8 +71,6 @@ export class Forest {
       for (const v of (await this.st.list({prefix: 'h:'})).values()) { this.H.set(v.id, v); this.key.set(v.a, v.id); if (v.st?.on && v.on > Date.now()) this.C.set(v.id, {...v.st}); }
       // 주인이 잘못 만들었다고 내린 집: 지도에서 빼되, 되돌릴 수 있게 따로 둔다
       for (const i of GONE) { const h = this.H.get(i); if (h) { await this.st.put('gone:' + i, h); await this.st.delete('h:' + i); this.H.delete(i); this.key.delete(h.a); } }
-      // 만든 사람이 부탁한 집 이름 바꾸기 (한 번만)
-      { const h = this.H.get(OWN[0]), n = '아따 뜨숲'; if (h?.n === '뜨뜨미지근' && !this.taken(n, h.id)) { h.n = n; await this.st.put('h:' + h.id, h); } }
       this.A = await this.st.list({prefix: 'al:'});
       this.tr = (await this.st.get('tree')) || {n: 1, r: 0, g: 300, d: 0, s: [], by: {}, nx: []};
     });
@@ -167,6 +165,7 @@ export class Forest {
     if (!/^[0-9a-z가-힣ぁ-んァ-ヶー一-龠_]{2,12}$/.test(id) || !/^[0-9a-f]{48}$/.test(k)) return out({error: 'bad'}, 400);
     const u = await hash('id:' + id), na = await hash(k);
     if (d.m === 'pw') return this.repass(d, a, me, u, na);
+    if (d.m === 'id') return this.reid(d, a, me, id, u, na);
     // 같은 곳에서 한 아이디를 열 번, 여러 곳에서 합쳐 예순 번 틀리면 십 분 쉰다 (남이 틀려서 주인까지 못 들어오는 일을 줄인다)
     if (this.slow((nw ? 'an' : 'ai') + ip, nw ? 20 : 30, 6e5) || (!nw && (this.slow('au' + u + ip, 10, 6e5) || this.slow('ag' + u, 60, 6e5)))) return out({error: 'slow'}, 429);
     const was = await this.st.get('u:' + u);
@@ -180,12 +179,26 @@ export class Forest {
   // 비밀번호 바꾸기: 열쇠가 바뀌므로 다른 폰에서는 모두 로그아웃된다
   async repass(d, a, me, u, na) {
     if (!a || this.slow('pw' + a, 6, 6e5)) return out({error: a ? 'slow' : 'login'}, a ? 429 : 401);
-    if (await this.st.get('k:' + a) !== u) return out({error: 'login'}, 401);
+    const o = await this.st.get('u:' + u), B = o?.u || u; if (o?.a !== a || await this.st.get('k:' + a) !== B) return out({error: 'login'}, 401);
     if (na === a) return out({error: 'same'}, 400); if (this.key.has(na) || await this.st.get('k:' + na)) return out({error: 'bad'}, 409);
-    const was = await this.st.get('u:' + u) || {}; await this.st.put('u:' + u, {...was, a: na}); await this.st.put('k:' + na, u); await this.st.delete('k:' + a);
+    await this.st.put('u:' + u, {...o, a: na}); await this.rekey(a, me, na, B); return out({ok: 1});
+  }
+  // 아이디 바꾸기: 기록 상자는 처음 아이디 자리(B)에 그대로 두고 새 아이디가 그 자리를 가리킨다. 처음 아이디는 남이 못 쓰게 표시만 남긴다
+  async reid(d, a, me, id, u, na) {
+    if (!a || this.slow('pw' + a, 6, 6e5)) return out({error: a ? 'slow' : 'login'}, a ? 429 : 401);
+    const ou = await hash('id:' + String(d.o || '').normalize('NFC').toLowerCase()), o = await this.st.get('u:' + ou), B = o?.u || ou; if (o?.a !== a || await this.st.get('k:' + a) !== B) return out({error: 'login'}, 401);
+    if (ou === u || na === a) return out({error: 'same'}, 400); if (BAD.test(id)) return out({error: 'bad'}, 400);
+    const to = await this.st.get('u:' + u); if (to && !(u === B && to.mv)) return out({error: 'taken'}, 409);
+    if (this.key.has(na) || await this.st.get('k:' + na)) return out({error: 'taken'}, 409);
+    const {a: _, u: __, mv: ___, ...keep} = o; await this.st.put('u:' + u, {...keep, a: na, ...(u === B ? {} : {u: B})});
+    if (ou !== B) await this.st.delete('u:' + ou); if (u !== B) await this.st.put('u:' + B, {mv: u});
+    await this.rekey(a, me, na, B); return out({ok: 1});
+  }
+  // 열쇠를 새것으로 바꾸고 다른 폰은 내보낸다
+  async rekey(a, me, na, B) {
+    await this.st.put('k:' + na, B); await this.st.delete('k:' + a);
     if (me) { this.key.delete(a); me.a = na; this.key.set(na, me.id); await this.save(me); }
     for (const w of this.state.getWebSockets?.() || []) { const q = w.deserializeAttachment(); if (me && q?.id === me.id) try { w.send('{"out":1}'); w.close(1000); } catch (e) {} }
-    return out({ok: 1});
   }
   // 뜨친: 요청을 보내고 받은 사람이 수락해야 서로 뜨친이 된다. 거절은 보낸 사람에게 알리지 않는다
   link(me, h) { return !me || !h ? 0 : me.fr?.includes(h.id) ? 1 : me.rq?.some(q => q.id === h.id) ? 3 : h.rq?.some(q => q.id === me.id) || h.no?.some(q => q.id === me.id && Date.now() - q.t < 14 * DAY) ? 2 : 0; }
@@ -275,7 +288,7 @@ export class Forest {
     if (me) for (const q of [...(await this.hp()).values()]) { if (q.w === me.id) await this.hpDel(q); else if (q.u.includes(me.id)) { q.u = q.u.filter(i => i !== me.id); await this.st.put('ht:' + q.i, q); } }
     if (me) for (const q of [...(await this.bd()).values()]) { if (q.w === me.id) await this.bdDel(q); else if (q.c.some(c => c.w === me.id) || q.l.includes(me.id)) { q.c = q.c.filter(c => c.w !== me.id); q.l = q.l.filter(i => i !== me.id); await this.st.put('bd:' + q.i, q); } }
     if (me) { this.said.delete(me.id); for (const [i, v] of await this.st.list({prefix: 'vo:'})) if (v.id === me.id && v.k === 'v') await this.st.delete(i); for (const w of me.w) if (w.ph) await this.st.delete(`p:${me.id}:${w.i}`); this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); }
-    if (u) { await this.st.delete('k:' + a); await this.st.delete('u:' + u); for (const x of await this.st.get('bi:' + u) || []) await this.st.delete('bf:' + u + ':' + x); await this.st.delete('bi:' + u); await this.st.delete('b:' + u); }
+    if (u) { const mv = (await this.st.get('u:' + u))?.mv; if (mv) await this.st.delete('u:' + mv); await this.st.delete('k:' + a); await this.st.delete('u:' + u); for (const x of await this.st.get('bi:' + u) || []) await this.st.delete('bf:' + u + ':' + x); await this.st.delete('bi:' + u); await this.st.delete('b:' + u); }
     if (me) { const T = this.tr; delete T.by[me.id]; for (const q of T.s) if (q[2] === me.id) q[2] = ''; T.nx = T.nx.filter(q => q[0] !== me.id); await this.st.put('tree', T); }
     if (me) { this.seen(me); const L = ['g', 'rq', 'no'], at = q => (q.id || q) === me.id;
       for (const h of this.H.values()) if (L.some(k => h[k]?.some(at)) || h.rp.includes(me.id) || h.fr?.includes(me.id)) { for (const k of L) if (h[k]) h[k] = h[k].filter(q => !at(q)); h.rp = h.rp.filter(i => i !== me.id); if (h.fr) h.fr = h.fr.filter(i => i !== me.id); await this.save(h); } }
