@@ -287,7 +287,7 @@ export class Forest {
     w.serializeAttachment({q: newId(), t: Date.now(), id: '', p: null}); this.count(); return new Response(null, {status: 101, webSocket: c});
   }
   tell(o, ok, not) { const s = JSON.stringify(o); for (const w of this.socks()) if (w !== not && (!ok || ok(w.deserializeAttachment()))) try { w.send(s); } catch (e) {} }
-  seen(h) { this.tell({u: h.id, f: h.f}, b => b.p || b.s); }  // 모습이나 집이 바뀌면 숲을 보는 사람에게 바로 알린다
+  seen(h) { this.tell({u: h.id, f: h.f}, b => b.p || b.s || (h.fr || []).includes(b.id)); }  // 모습이나 집이 바뀌면 숲을 보는 사람에게 바로 알린다
   sat() { this.tell({c: 1}, b => b.p || b.s); }  // 누가 앉거나 일어나면 숲을 보는 사람에게 바로 알린다
   count(not) { const n = new Set(); for (const w of this.socks()) if (w !== not) { const a = w.deserializeAttachment(); n.add(a.id || a.q); } this.tell({n: n.size}, null, not); }
   async webSocketMessage(ws, m) {
@@ -499,7 +499,8 @@ export class Forest {
       let tr = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
         const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
       }
-      me.on = d.on ? t + 6 * 6e4 : 0; me.t = t; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, f: me.f, s: me.s, n: me.n, ...(tr ? {tr} : {})});
+      me.on = d.on ? t + 60 * 6e4 : 0;  // 화면을 끄고 뜨는 동안은 소식이 없어도 한 시간까지 뜨는 중으로 둔다
+      me.t = t; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, f: me.f, s: me.s, n: me.n, ...(tr ? {tr} : {})});
     }
     if (p === 'tree') {  // 완성한 작품을 큰 나무에 걸고 내리기 (한 집에 셋까지)
       const l = me.tr || [], i = String(d.i || '');
