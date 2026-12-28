@@ -14,6 +14,8 @@ const OWN = ['gohshli29z'];  // 의견과 신고를 읽는 집(만든 사람)
 const HEX = /^#[0-9a-f]{6}$/i, ID = /^[a-z0-9]{10}$/;
 const ACC = v => /^[a-z]{1,12}$/.test(v) ? v : '';
 const DC = v => /^[0-9]{5}$/.test(v) ? v : '00000';
+const RPY = ['욕설이나 괴롭힘', '야하거나 불쾌한 내용', '광고나 도배', '전화번호 같은 개인 정보', '다른 이유'];
+const why = d => (RPY[d.y] && Number.isInteger(d.y) ? `[${RPY[d.y]}] ` + (d.yx ? text(d.yx, 200) + ' / ' : '') : '');
 const text = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const nice = (s, n, d) => { const t = text(s, n); return !t || BAD.test(t.replace(/\s/g, '')) ? d : t; };
 const num = (v, m) => { v = Math.floor(+v); return v > 0 ? Math.min(v, m) : 0; };
@@ -384,7 +386,7 @@ export class Forest {
       await put(q); return out({u: q.u.length, uy: q.u.includes(me.id) ? 1 : 0, ...this.hpNum(k, me)});
     }
     if (d.op === 'del') { if (!own && q.w !== me.id) return out({error: 'none'}, 404); await this.hpDel(q); return out({ok: 1}); }
-    if (d.op === 'rep') { if (q.w === me.id) return out({error: 'none'}, 404); if (this.slow('br' + me.id, 10, 36e5)) return out({error: 'slow'}, 429); if (!q.rp.includes(me.id) && t - (me.b || t) > DAY) { q.rp.push(me.id); await put(q); } await this.vocAdd('r', this.H.get(q.w) || {id: q.w, n: q.n}, '막힌 단 방법: ' + q.x, t); return out({ok: 1}); }
+    if (d.op === 'rep') { if (q.w === me.id) return out({error: 'none'}, 404); if (this.slow('br' + me.id, 10, 36e5)) return out({error: 'slow'}, 429); if (!q.rp.includes(me.id) && t - (me.b || t) > DAY) { q.rp.push(me.id); await put(q); } await this.vocAdd('r', this.H.get(q.w) || {id: q.w, n: q.n}, why(d) + '막힌 단 방법: ' + q.x, t); return out({ok: 1}); }
     return out({error: 'op'}, 400);
   }
   async bd() { if (!this.B) this.B = new Map([...(await this.st.list({prefix: 'bd:'})).values()].map(q => [q.i, q])); return this.B; }
@@ -406,7 +408,7 @@ export class Forest {
     if (!q || (q.hid && !own)) return out({error: 'none'}, 404); const c = d.c ? q.c.find(c => c.i === d.c) : null; if (d.c && !c) return out({error: 'none'}, 404);
     if (d.op === 'th') { if (q.w !== me.id) { if (q.l.includes(me.id)) q.l = q.l.filter(i => i !== me.id); else if (q.l.length < 500) q.l.push(me.id); await put(q); } return out({th: q.l.length, ty: q.l.includes(me.id)}); }
     if (d.op === 'del') { if (!own && (c || q).w !== me.id) return out({error: 'none'}, 404); if (c) { q.c = q.c.filter(v => v !== c); await put(q); } else await this.bdDel(q); return out({ok: 1}); }
-    if (d.op === 'rep') { const v = c || q; if (v.w === me.id) return out({error: 'none'}, 404); if (this.slow('br' + me.id, 10, 36e5)) return out({error: 'slow'}, 429); v.r ||= []; if (!v.r.includes(me.id) && t - (me.b || t) > DAY) v.r.push(me.id); if (!c && q.r.length >= 3) q.hid = 1; await put(q); await this.vocAdd('r', this.H.get(v.w) || {id: v.w, n: v.n}, '정보원 글: ' + v.x.slice(0, 200), t); return out({ok: 1}); }
+    if (d.op === 'rep') { const v = c || q; if (v.w === me.id) return out({error: 'none'}, 404); if (this.slow('br' + me.id, 10, 36e5)) return out({error: 'slow'}, 429); v.r ||= []; if (!v.r.includes(me.id) && t - (me.b || t) > DAY) v.r.push(me.id); if (!c && q.r.length >= 3) q.hid = 1; await put(q); await this.vocAdd('r', this.H.get(v.w) || {id: v.w, n: v.n}, why(d) + '정보원 글: ' + v.x.slice(0, 200), t); return out({ok: 1}); }
     return out({error: 'op'}, 400);
   }
   async vocAdd(k, h, x, t) { const l = [...(await this.st.list({prefix: 'vo:'})).keys()].sort(); for (const i of l.slice(0, Math.max(0, l.length - 499))) await this.st.delete(i); const i = 'vo:' + String(t).padStart(14, '0') + newId(); await this.st.put(i, {i, t, k, id: h?.id || '', n: h?.n || '', x}); }
@@ -580,7 +582,8 @@ export class Forest {
     if (p === 'report') {
       if (!to || to.id === me.id) return out({error: 'none'}, 404); if (!to.rp.includes(me.id)) to.rp.push(me.id);
       if (to.rp.filter(i => t - (this.H.get(i)?.b || t) > DAY).length >= 3) to.hid = 1; await this.save(to);
-      if (d.c && !this.slow('rt' + me.id, 5, 36e5)) await this.vocAdd('r', to, (this.said.get(to.id) || []).map(q => q[1]).join(' / ') || '(남은 말 없음)', t);
+      const sd = (this.said.get(to.id) || []).map(q => q[1]), one = text(d.x, 60);
+      if ((d.c || why(d)) && !this.slow('rt' + me.id, 5, 36e5)) await this.vocAdd('r', to, why(d) + (d.c ? (one ? (sd.includes(one) ? '신고된 말: ' : '신고된 말(서버에 안 남아 확인 안 됨): ') + one + ' / ' : '') + '마지막 말: ' + (sd.join(' / ') || '(남은 말 없음)') : '집 신고'), t);
       return out({ok: 1});
     }
     return out({error: 'path'}, 404);
