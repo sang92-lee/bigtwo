@@ -1,7 +1,7 @@
 {
- "t": "2026-12-28T12:27:37+09:00",
+ "t": "2026-12-28T14:27:36+09:00",
  "n": 400,
- "new": 26,
+ "new": 12,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -134,162 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-21 07:30",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "[증시키워드] 삼성전자·SK하이닉스 혼조…안랩 5%대 급등·두산에너빌리티 원전 수주 기대 - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RWlRiSEZqU3pxY2ZxQXJHN2dZeEJxZ0RUeEhZSjRZSUd5bHU0dm9EMl9RYzJCNnVMRkhwSTVRYW9pNnVGOHdHenBlaElRTFcyelZDaw?oc=5",
-   "src": "이투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 07:30",
-   "s": "053800.KQ",
-   "nm": "안랩",
-   "f": "sec",
-   "fk": "보안",
-   "b": "위협 탐지",
-   "t": "[증시키워드] 삼성전자·SK하이닉스 혼조…안랩 5%대 급등·두산에너빌리티 원전 수주 기대 - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RWlRiSEZqU3pxY2ZxQXJHN2dZeEJxZ0RUeEhZSjRZSUd5bHU0dm9EMl9RYzJCNnVMRkhwSTVRYW9pNnVGOHdHenBlaElRTFcyelZDaw?oc=5",
-   "src": "이투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 07:30",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "[증시키워드] 삼성전자·SK하이닉스 혼조…안랩 5%대 급등·두산에너빌리티 원전 수주 기대 - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RWlRiSEZqU3pxY2ZxQXJHN2dZeEJxZ0RUeEhZSjRZSUd5bHU0dm9EMl9RYzJCNnVMRkhwSTVRYW9pNnVGOHdHenBlaElRTFcyelZDaw?oc=5",
-   "src": "이투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 07:30",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "[증시키워드] 삼성전자·SK하이닉스 혼조…안랩 5%대 급등·두산에너빌리티 원전 수주 기대 - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RWlRiSEZqU3pxY2ZxQXJHN2dZeEJxZ0RUeEhZSjRZSUd5bHU0dm9EMl9RYzJCNnVMRkhwSTVRYW9pNnVGOHdHenBlaElRTFcyelZDaw?oc=5",
-   "src": "이투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 07:30",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "[증시키워드] 삼성전자·SK하이닉스 혼조…안랩 5%대 급등·두산에너빌리티 원전 수주 기대 - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RWlRiSEZqU3pxY2ZxQXJHN2dZeEJxZ0RUeEhZSjRZSUd5bHU0dm9EMl9RYzJCNnVMRkhwSTVRYW9pNnVGOHdHenBlaElRTFcyelZDaw?oc=5",
-   "src": "이투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 07:41",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "SK증권 “HD현대중공업, 2조 페루 잠수함 수주 기대…내년 잠수함 시장 주목” - 팝콘뉴스",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8zZDBfXzJaU2lJUkdJY3JMekhhV09Qd3pybEJVTXdwcVgyUGkydUprNzRVTjN6TURRYXh1RWgxZFQ1Zm1ZTGp3OTdKS1ZwbzlRRHNqZjViY1pTcHQyX2l0Y19HalRoYXFLbmRVRGRR0gFyQVVfeXFMTUViX1g0d3gxT3UtZElPekE2VTEteHQ0UnBwcGtNbGhORDB5Nl9lQ1pQcElvdTVGMWZIQkF0XzJxbFNOYWxFWG9hUkJxM2tsYkRkY0J0VGE4NEs1RFJ4MmdXejlQdE9Sam90WTFYU0NEbTFB?oc=5",
-   "src": "팝콘뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-21 07:41",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK증권 “HD현대중공업, 2조 페루 잠수함 수주 기대…내년 잠수함 시장 주목” - 팝콘뉴스",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8zZDBfXzJaU2lJUkdJY3JMekhhV09Qd3pybEJVTXdwcVgyUGkydUprNzRVTjN6TURRYXh1RWgxZFQ1Zm1ZTGp3OTdKS1ZwbzlRRHNqZjViY1pTcHQyX2l0Y19HalRoYXFLbmRVRGRR0gFyQVVfeXFMTUViX1g0d3gxT3UtZElPekE2VTEteHQ0UnBwcGtNbGhORDB5Nl9lQ1pQcElvdTVGMWZIQkF0XzJxbFNOYWxFWG9hUkJxM2tsYkRkY0J0VGE4NEs1RFJ4MmdXejlQdE9Sam90WTFYU0NEbTFB?oc=5",
-   "src": "팝콘뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-21 07:56",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "iM증권 “두산에너빌리티, 美 223억 달러 발전소 사업 수혜…원전 수주도 가속화” - 팝콘뉴스",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xcDVSdGFwc183TTNfMHRhQ3Awcy1oS3hMc0QxUnlvVHozenZ1cmpxVXlpNEsxNFhaeXhiMGFuQm9UU2d4TWlRT3hPVVFwdnY2VXlzZkIxQVRTS2RaLVBCY2FoakFYc205RGRHbkxR0gFyQVVfeXFMTlVRdnA2MlA3bFNDMk1oOEQtamJHYWswTU0yc01lZ2pNcnlzVmFNS2VMOEJHS3JQTWktNjF5UlBqNEpoTzJRM2R0UlB5dDNQMWtTdjNCdEIyaWxCMkEtMk5MY1VhZlR0NlZSZ3E1eVFVVFVn?oc=5",
-   "src": "팝콘뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 15
-  },
-  {
-   "d": "2026-12-21 07:56",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "iM증권 “두산에너빌리티, 美 223억 달러 발전소 사업 수혜…원전 수주도 가속화” - 팝콘뉴스",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xcDVSdGFwc183TTNfMHRhQ3Awcy1oS3hMc0QxUnlvVHozenZ1cmpxVXlpNEsxNFhaeXhiMGFuQm9UU2d4TWlRT3hPVVFwdnY2VXlzZkIxQVRTS2RaLVBCY2FoakFYc205RGRHbkxR0gFyQVVfeXFMTlVRdnA2MlA3bFNDMk1oOEQtamJHYWswTU0yc01lZ2pNcnlzVmFNS2VMOEJHS3JQTWktNjF5UlBqNEpoTzJRM2R0UlB5dDNQMWtTdjNCdEIyaWxCMkEtMk5MY1VhZlR0NlZSZ3E1eVFVVFVn?oc=5",
-   "src": "팝콘뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 33
-  },
-  {
-   "d": "2026-12-21 08:00",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "[단독] 삼성전자, TV사업부문 매각하나...LG전자와 빅딜 가능성 '솔솔' - 청년일보",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9nR2dZRjRMT2MzUml0Q29pUkl2ZEtrLTN6YmpUTTZOTmRoTkZFa21MWnhpYzZjRFoyWW5BMGR1MHJ4T25NLUd6bEM5c2s0X2lRM1I3dGNQcW9nY2w3dVRVLTMycUpGclUxM1E?oc=5",
-   "src": "청년일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 08:00",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[단독] 삼성전자, TV사업부문 매각하나...LG전자와 빅딜 가능성 '솔솔' - 청년일보",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9nR2dZRjRMT2MzUml0Q29pUkl2ZEtrLTN6YmpUTTZOTmRoTkZFa21MWnhpYzZjRFoyWW5BMGR1MHJ4T25NLUd6bEM5c2s0X2lRM1I3dGNQcW9nY2w3dVRVLTMycUpGclUxM1E?oc=5",
-   "src": "청년일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-21 08:00",
    "s": "034730.KS",
@@ -2380,7 +2224,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 26
   },
   {
    "d": "2026-12-23 07:40",
@@ -2395,7 +2239,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-23 07:48",
@@ -3845,7 +3689,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 106
+   "more": 108
   },
   {
    "d": "2026-12-24 11:35",
@@ -4159,7 +4003,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 150
+   "more": 152
   },
   {
    "d": "2026-12-24 16:09",
@@ -4174,7 +4018,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 171
+   "more": 173
   },
   {
    "d": "2026-12-24 16:20",
@@ -4599,7 +4443,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 28
   },
   {
    "d": "2026-12-25 09:00",
@@ -4910,6 +4754,20 @@
    "big": true
   },
   {
+   "d": "2026-12-26 07:21",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "AZ 16조 리듬 인수계약 뜯어보니…LG화학 비만약 득실은 - 이데일리",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxObkxDSjduQWNYcUpVMEM1bndIMU0taHNlNTBkT3ZRbGhORWlBQ1JxMUFxZzg3aEtmTFdvWXh0UVBQMk1lY2RiYnR6VlFkSm1qWkRZamVnWDlKcmFrOGNLUWdVbWNsbFVGaGZyb2ltRjdYdHFxYUJpSGZjZS13bHlQVw?oc=5",
+   "src": "이데일리",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-26 07:52",
    "s": "003550.KS",
    "nm": "LG",
@@ -5188,7 +5046,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-27 14:47",
@@ -5609,7 +5467,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 7
   },
   {
    "d": "2026-12-28 10:10",
@@ -5710,18 +5568,19 @@
    "big": false
   },
   {
-   "d": "2026-12-28 11:41",
+   "d": "2026-12-28 11:35",
    "s": "000210.KS",
    "nm": "DL",
    "f": "valueup",
    "fk": "지배구조",
    "b": "자산정리",
-   "t": "DL 자회사 DL이앤씨, 2,017억 원 공사 수주…인덕원~동탄 복선전철 5공구 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5semtoUHBHMmxnZVRyaWRpU1VyNWM3VTA0cm05a2w4dWt3V2lMcEY2dVJRTGRwd3ZacktDSnczSGFBOE5xdXZrbnAxd0RhN2MxckU5Nm12WkVKZEJkckpZcFhudGZKdWl5RWFHcQ?oc=5",
-   "src": "파이낸스투데이",
+   "t": "DL이앤씨, 매출 대비 2.73% 인덕원동탄 복선전철 공사 수주 - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE90Qnk2VXBCeFFzWWI5Z2FYNzRCVzdVT2ZLMmpzVjRsbFZfdWRYZTlfVnIzMlFqSTBNaGlRZGVwSDdFcGtJLXRHbXBzVm9jYzJ5VmdZLWhIc2dVU1UyWWV5QXB2bjFPSXQ3djA5V0c4akt2QQ?oc=5",
+   "src": "톱스타뉴스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "more": 2
   },
   {
    "d": "2026-12-28 11:45",
@@ -5803,6 +5662,146 @@
    "t": "[2023년 12월]DL이앤씨, 국가철도공단과 2017억원 규모 공급계약 - 데이터투자",
    "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1RQm40Qzl2Mm5ZY09rc3dnTVNISHhaWDBtRXhCY3pNTXR1Ujc2U1E1Zk9SeHh4U3lWUGRHX20tOVRadGdwWWJ5aDliOEhVOGJEVERjVXUyWGc0U19NdGJmZ0k3U29HRzRTd0ZIQzZHVmJGam8?oc=5",
    "src": "데이터투자",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-28 12:52",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Microsoft CEO Satya Nadella Questions Whether AI Is Actually Making People’s Lives Better – Warns ‘Golden Ages’ Need Agency",
+   "u": "https://stocktwits.com/news-articles/markets/equity/microsoft-satya-nadella-ai-golden-age-human-impact-david-mona-lisa/cNdMe99RaBy?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 12:59",
+   "s": "001440.KS",
+   "nm": "대한전선",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전선·버스덕트",
+   "t": "대한전선, 연간 영업이익 2000억 원 돌파 전망…수주잔고 4.3조 확보 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9NR2l0LUo4UmJkSUx0ZVhKNmZzSWN6VGxuZFUwbllxa2M0N3F2dHQ5N19IaFRiUXRJemh1OURBZzR3cFBGZnJjUTZTRzFUM3RnbmlKc0lUaEtlOFUwcVZLcUNSRmVPcDVPVlNiMkdMSXhRYTQ?oc=5",
+   "src": "데이터투자",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-28 13:45",
+   "s": "402340.KS",
+   "nm": "SK스퀘어",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SK스퀘어, 하이닉스 배당 한 번에 2.9조...누적 4.4조로 14년 전 인수대금 넘긴다 - 인사이트",
+   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wYWJMT3hHSlhhY2FScGR0YVF6MWJUbWczMGtHdVUzbXVyV3FfdGtCc08tN21tTnhzZVl5U2hmbDdDYThiRF9xZnBVMzhLdw?oc=5",
+   "src": "인사이트",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-28 13:49",
+   "s": "352820.KS",
+   "nm": "하이브",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "",
+   "t": "[이슈] 방시혁 하이브 의장 소환 조사…공소청, 상장 전 지분 매각 과정 수사 - 서울타임즈뉴스",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5ObzdZdkhFMVFzcWtrQzN3d3RjSWtIT3lUOFdSMVpXZ1dUalZZRFVzQ0VjTnVJQlhrZGRNMHYwUzFTSlkxbnUwV0FjbWIyR3lDMHVaUWp6Wk9QVy1ycEEzQWxETTVJMmJUTnJN?oc=5",
+   "src": "서울타임즈뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 13:50",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스 6000억 램프 매각…중국 공장 멈추고 노조 반발 - 센머니",
+   "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1LOG00R3Z4MHFxQ3NKWWVmcFRlSFBZdmZrX1BBRjc0LU84bUVTNktQOFpzSC1rX1Z4VGl1ek1kdnlScVAxQnJCT2ZycVZZek0?oc=5",
+   "src": "센머니",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-28 13:52",
+   "s": "298040.KS",
+   "nm": "효성중공업",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "효성중공업, 진흥기업 매각 본격화...건설부문 홀로서기 시험대 - 뉴스웨이",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1YOE80NFNwWk9UV2UxTmx5aGFKYWNsMGo3YzdsaWNmeGljbDFUcFhwUmlINExVNXVrbTlYRlFJM2J0UndFYTlWOXllcXZ3Z0dENnFTS0lLV2pVaTdYdC1rVmRIVjlqUEZYRUE?oc=5",
+   "src": "뉴스웨이",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 13:59",
+   "s": "207940.KS",
+   "nm": "삼성바이오로직스",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "삼성바이오로직스, JP모건서 ‘초격차’ 전략 공개… 223억달러 수주 넘어선다 - 이코노미톡뉴스",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1sUWJtcU1VWmRLT29GaGJNcjZBNWdVVm1HZDNQZzJTVmc2YmpuVWVpLTZnSDFRN1FUdmlyRnFlUGs4VWN2eHBGTHJURS02WUM5bWxWRkVad1Z0b1dGd2NfZFVmNGhjbDQ5Wm5MdkdR?oc=5",
+   "src": "이코노미톡뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-28 14:11",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "가스터빈 2031년 물량까지 예약…두산에너빌리티, 원전 수주 공백 메운다 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB6NjgyRU1KaXhERWRkOVV6MlFxd2NtT0VXRmRCUE9IeVNsdWtmbU1Oek1hWmEzM2FDclQzNXhSQmlBSUtEdlprb3hIRmhpbWxtRzFnRw?oc=5",
+   "src": "이투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 14:11",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
+   "t": "가스터빈 2031년 물량까지 예약…두산에너빌리티, 원전 수주 공백 메운다 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB6NjgyRU1KaXhERWRkOVV6MlFxd2NtT0VXRmRCUE9IeVNsdWtmbU1Oek1hWmEzM2FDclQzNXhSQmlBSUtEdlprb3hIRmhpbWxtRzFnRw?oc=5",
+   "src": "이투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 14:21",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "브이엠, SK하이닉스와 453억 원 공급계약…매출액 대비 31.40% - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5DMDZ6ay1neEdUOXlGQUI2UWZSRVhQblZVMG9sLWppSlZUSkhYdElsMWtoRkFmTDRqdl9TSk1SSmttOGtZRFdFT0hIZFZTdFptWlJlS2lFU2Uxbi1nVTVFS2dNTVJLU0xsdzB3Mw?oc=5",
+   "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
    "big": true
