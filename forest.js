@@ -68,7 +68,7 @@ export class Forest {
   constructor(state, env) {
     this.state = state; this.env = env || {}; this.st = state.storage; this.H = new Map(); this.key = new Map(); this.rate = new Map(); this.C = new Map(); this.said = new Map();
     state.blockConcurrencyWhile(async () => {
-      for (const v of (await this.st.list({prefix: 'h:'})).values()) { this.H.set(v.id, v); this.key.set(v.a, v.id); }
+      for (const v of (await this.st.list({prefix: 'h:'})).values()) { this.H.set(v.id, v); this.key.set(v.a, v.id); if (v.st?.on && v.on > Date.now()) this.C.set(v.id, {...v.st}); }
       // 주인이 잘못 만들었다고 내린 집: 지도에서 빼되, 되돌릴 수 있게 따로 둔다
       for (const i of GONE) { const h = this.H.get(i); if (h) { await this.st.put('gone:' + i, h); await this.st.delete('h:' + i); this.H.delete(i); this.key.delete(h.a); } }
       this.A = await this.st.list({prefix: 'al:'});
@@ -134,6 +134,7 @@ export class Forest {
     let o; try { o = JSON.parse(j.content.filter(q => q.type === 'text').map(q => q.text).join('')); } catch (e) { return out({error: 'ai'}, 502); }
     return out({l: okBalls(o, z.w, z.h), left: YARN_DAY - n.u[me.id]});
   }
+  gone(i, q, t) { return t - q.t > SEAT_MS && !(q.on && this.H.get(i)?.on > t); }  // 뜨는 중이면 화면이 꺼져 있어도 자리를 지킨다
   save(h) { return this.st.put('h:' + h.id, h); }
   lots(f) { const u = new Set(); for (const h of this.H.values()) if (h.f === f) u.add(h.s); return [...Array(LOTS).keys()].filter(i => !u.has(i)); }
   // 옆집으로 부른 사람이 있으면 그 숲부터, 없으면 앞 숲부터 빈 터를 채운다
@@ -400,7 +401,7 @@ export class Forest {
     if (G && p === 'me') return me ? out({...this.card(me, t), f: me.f}) : out({error: 'none'}, 404);
     if (G && p === 'patpg') { const q = me && (await this.ps(t)).get(u.searchParams.get('i')), b = q?.ok && q.to === me.id && await this.st.get(`pp:${q.i}:${+u.searchParams.get('n')}`); return b ? new Response(b, {headers: {'content-type': 'image/jpeg', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'"}}) : out({error: 'none'}, 404); }
     if (G && p === 'pals') return me ? out({...this.pals(me, t), pt: [...(await this.ps(t)).values()].filter(q => q.ok && q.to === me.id).map(q => ({i: q.i, n: q.n, m: q.m, k: q.k, r: q.r, u: q.u, t: q.t}))}) : out({error: 'none'}, 404);
-    if (G && p === 'camps') { const n = Array(CAMPS).fill(0), l = n.map(() => []); for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i); else { n[q.r]++; const h = this.H.get(i); if (h && !h.hid && l[q.r].length < 6) l[q.r].push({i, n: h.n, tm: q.on ? Math.round((t - q.s) / 1000) : 0, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: q.y, on: q.on, hk: q.h}); } return out({n, l}); }
+    if (G && p === 'camps') { const n = Array(CAMPS).fill(0), l = n.map(() => []); for (const [i, q] of this.C) if (this.gone(i, q, t)) this.C.delete(i); else { n[q.r]++; const h = this.H.get(i); if (h && !h.hid && l[q.r].length < 6) l[q.r].push({i, n: h.n, tm: q.on ? Math.round((t - q.s) / 1000) : 0, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: q.y, on: q.on, hk: q.h}); } return out({n, l}); }
     if (G && p === 'name') {  // 이 이름을 쓸 수 있는지, 바꿀 기회가 남았는지
       const q = u.searchParams.get('q'), left = me?.nc ? 0 : 1; if (!q) return out({left});
       const n = nice(q, 8, ''); if (!n) return out({left, bad: 1}); return out(this.taken(n, me?.id) ? {left, n, taken: 1, s: this.freeName(n, me?.id)} : {left, n, ok: 1});
@@ -473,13 +474,14 @@ export class Forest {
     if (p === 'pal') return this.pal(d, me, t);
     if (p === 'pat') return me ? this.pat(d, me, t) : out({error: 'none'}, 404);
     if (p === 'kal') return this.kal(req, u, d, me, t, false);
-    // 공터: 저장하지 않고 기억만 한다. 70초 소식이 없으면 일어난 것으로 본다. 한 자리에 일곱 명, 넘치면 옆자리가 새로 생긴다
+    // 공터: 70초 소식이 없으면 일어난 것으로 본다. 뜨는 중이면 화면이 꺼져 있어도 앉아 있는다. 한 자리에 일곱 명, 넘치면 옆자리가 새로 생긴다
     if (p === 'camp') {
-      const r = Math.floor(+d.r); if (!(r >= 0 && r < CAMPS)) { if (this.C.delete(me.id)) this.sat(); return out({ok: 1}); }
-      for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i);
+      const r = Math.floor(+d.r); if (!(r >= 0 && r < CAMPS)) { if (this.C.delete(me.id)) this.sat(); if (me.st) { delete me.st; await this.save(me); } return out({ok: 1}); }
+      for (const [i, q] of this.C) if (this.gone(i, q, t)) this.C.delete(i);
       let q = this.C.get(me.id);
       if (!q || q.r !== r) { const n = new Map(); for (const v of this.C.values()) if (v.r === r) n.set(v.g, (n.get(v.g) || 0) + 1); let g = [...n].filter(v => v[1] < 7).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0]; if (g === undefined) { g = 1; while (n.has(g)) g++; } q = {r, g, b: t, e: null, et: 0}; this.C.set(me.id, q); this.sat(); }
       q.t = t; q.on = d.on ? 1 : 0; q.s = t - Math.max(0, Math.min(864e5, (+d.tm || 0) * 1000)); q.h = d.h ? 1 : 0; q.y = HEX.test(d.y) ? d.y : '#AE3A5B'; if (Number.isInteger(d.e) && d.e >= 0 && d.e < 5) { q.e = d.e; q.et = t; }
+      if (!me.st || me.st.r !== q.r || me.st.g !== q.g || me.st.on !== q.on || me.st.y !== q.y || Math.abs(me.st.s - q.s) > 6e4) { me.st = {...q}; if (q.on && !(me.on > t)) me.on = t + DAY / 2; await this.save(me); }
       const l = []; for (const [i, v] of this.C) { const h = this.H.get(i); if (i !== me.id && h && !h.hid && v.r === r && v.g === q.g) l.push({id: i, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: v.y, on: v.on, tm: v.on ? Math.round((t - v.s) / 1000) : 0, hk: v.h, e: t - v.et < 40000 ? v.e : null, b: v.b}); }
       return out({g: q.g, l: l.sort((a, b) => a.b - b.b)});
     }
@@ -499,7 +501,8 @@ export class Forest {
       let tr = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
         const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
       }
-      me.on = d.on ? t + 60 * 6e4 : 0;  // 화면을 끄고 뜨는 동안은 소식이 없어도 한 시간까지 뜨는 중으로 둔다
+      me.on = d.on ? t + DAY / 2 : 0;  // 화면을 끄거나 딴 앱을 봐도 쉬기를 누를 때까지 뜨는 중. 깜빡 잊은 경우만 열두 시간 뒤에 풀린다
+      if (d.cp === 0) { if (this.C.delete(me.id)) this.sat(); delete me.st; } else if (!d.on && me.st) me.st.on = 0;
       me.t = t; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, f: me.f, s: me.s, n: me.n, ...(tr ? {tr} : {})});
     }
     if (p === 'tree') {  // 완성한 작품을 큰 나무에 걸고 내리기 (한 집에 셋까지)
