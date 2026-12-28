@@ -1,7 +1,7 @@
 {
- "t": "2026-12-29T02:27:36+09:00",
+ "t": "2026-12-29T04:27:51+09:00",
  "n": 400,
- "new": 2,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -134,62 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-21 14:55",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "삼성물산 | 하이테크 수주 역대 최대 전망, 삼성전자 배당 확대가 더하는 성장 동력 - 네이버 프리미엄콘텐츠",
-   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWk5maHRxa1pfZFVxYnppQkMyblVsY1IyTVZNWk9mbTIyRlhPbTQ5MG5iQjlXOVhDOElFdVZpelJsSlVFSk5FRXZBUHdRb1RUcUczZ2dhNEpVZWpsQzBZdV9mYjNpcFlUby1ocnJZc1EyRXVGb2xpRGExb25uMmZJZ0Nab0tXYUtm?oc=5",
-   "src": "네이버 프리미엄콘텐츠",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-21 15:00",
-   "s": "068270.KS",
-   "nm": "셀트리온",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "【주목】 ‘美 제약기업 인수’ 제 2의 셀트리온은…? - 아시아경제",
-   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWW91ZDFtaFpRRHZHaEdMcWI4S0hpQV9oVjRHYVBOQzVaY3hNcm9NM0UxTlNRZ3A1UzJ4bGs2VUZQdkNIdU5HSjVQZ05zc2paOWNCTS1MaGRWeHExNl9pb0FPdTZMSzBrbExBbXlhRE5vcHd4ZmFybkFOaU4yYnNZcVl3?oc=5",
-   "src": "아시아경제",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 15:47",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 금융",
-   "t": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
-   "u": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 15:47",
-   "s": "AMZN",
-   "nm": "아마존 AMZN",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
-   "u": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
   {
    "d": "2026-12-21 15:47",
    "s": "GOOGL",
@@ -1867,7 +1811,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 33
   },
   {
    "d": "2026-12-23 07:40",
@@ -1882,7 +1826,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 35
+   "more": 36
   },
   {
    "d": "2026-12-23 07:48",
@@ -3332,7 +3276,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 118
+   "more": 119
   },
   {
    "d": "2026-12-24 11:35",
@@ -3646,7 +3590,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 159
+   "more": 160
   },
   {
    "d": "2026-12-24 16:09",
@@ -3661,7 +3605,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 181
+   "more": 182
   },
   {
    "d": "2026-12-24 16:20",
@@ -4086,7 +4030,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 42
+   "more": 44
   },
   {
    "d": "2026-12-25 09:00",
@@ -4621,6 +4565,34 @@
    "big": true
   },
   {
+   "d": "2026-12-26 22:16",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SKIET, 2000억 차입금 만기 연장…SK이노베이션 합병 이후로 - 토요경제",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9KOWRFUE5paktFT3pEVFQzam9MTkhrcXloa0l4YnJZbzU5c3dDRHloaV9uOFFTdnZ2UWt5UklTNjlxbEtTOFdUSGdOaExRM3U5STNjUnZRd0FSMkthZnZfN9IBb0FVX3lxTE1RVGtwZ0REZkM2dUtsY0MtVEtXSHo5WkRSLUtxQUptWnFVOWg0OHNRdTdMbC1WUHc5aG5VNDZFcTdTbW1uaGQySkJGX1JhdFZydm0zdnpUUThacldtN3pYR0JBa3RPYkRqNmlPYmpkMA?oc=5",
+   "src": "토요경제",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-26 22:16",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "SKIET, 2000억 차입금 만기 연장…SK이노베이션 합병 이후로 - 토요경제",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9KOWRFUE5paktFT3pEVFQzam9MTkhrcXloa0l4YnJZbzU5c3dDRHloaV9uOFFTdnZ2UWt5UklTNjlxbEtTOFdUSGdOaExRM3U5STNjUnZRd0FSMkthZnZfN9IBb0FVX3lxTE1RVGtwZ0REZkM2dUtsY0MtVEtXSHo5WkRSLUtxQUptWnFVOWg0OHNRdTdMbC1WUHc5aG5VNDZFcTdTbW1uaGQySkJGX1JhdFZydm0zdnpUUThacldtN3pYR0JBa3RPYkRqNmlPYmpkMA?oc=5",
+   "src": "토요경제",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-27 02:10",
    "s": "042660.KS",
    "nm": "한화오션",
@@ -4689,7 +4661,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 20
   },
   {
    "d": "2026-12-27 14:47",
@@ -4914,7 +4886,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-28 07:23",
@@ -5098,7 +5070,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-28 09:28",
@@ -5127,7 +5099,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 41
+   "more": 46
   },
   {
    "d": "2026-12-28 10:10",
@@ -5156,7 +5128,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-28 10:22",
@@ -5227,7 +5199,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 23
+   "more": 26
   },
   {
    "d": "2026-12-28 11:35",
@@ -5453,7 +5425,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 14
+   "more": 16
   },
   {
    "d": "2026-12-28 14:22",
@@ -5568,6 +5540,20 @@
    "big": false
   },
   {
+   "d": "2026-12-28 15:51",
+   "s": "420770.KQ",
+   "nm": "기가비스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판 장비",
+   "t": "기가비스 수주 68억5571만원, 매출 대비 13.07% - 데일리인베스트",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84cU1oY211MmRyWktVd0g0ZWg5ai1VYW56MHNJbzQtZ0lyaW83aFItRV9TWlRPV2NuWFFzTFp2MTFUMHN4NTBBSjQ3bzNTYzRKbUF4eEVuRnA5N2JrLTVVNFYzQmhwMC1UdGVn0gFvQVVfeXFMT25xVWZkbloxMndSS29hYWxNQmlVSXZGMUlmZTROaF9ZTjRYYXlNZF9KUmE2aWVvaTY5SkEyc1hya01jaUhDRVpqd242aERHeDhNNDZxb3EwbnAta1d0LXFYOElWNlNvUThyT2xZMmZj?oc=5",
+   "src": "데일리인베스트",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-28 15:52",
    "s": "420770.KQ",
    "nm": "기가비스",
@@ -5580,21 +5566,6 @@
    "ma": false,
    "warn": false,
    "big": false
-  },
-  {
-   "d": "2026-12-28 16:05",
-   "s": "420770.KQ",
-   "nm": "기가비스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "기판 장비",
-   "t": "기가비스, 일본 반도체 기판 제조회사와 69억원 규모 공급계약 - 핀포인트뉴스",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBqcHV2dHZhdGJJWGxTdGRhbTZneGNNSGFhdnBBOWpHY0RXLTN5cEtUT3FDT1M5ZWxNV0dwaFppNlZFZk50eDczVXJhUzhUWncwUWhTbkQyM3JjZnFNTXRmZUVYQmlXM2RfVlBIVHY4bExHQW8?oc=5",
-   "src": "핀포인트뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 7
   },
   {
    "d": "2026-12-28 16:54",
@@ -5665,7 +5636,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-28 19:05",
@@ -5749,7 +5720,8 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-28 22:55",
@@ -5802,6 +5774,34 @@
    "b": "현장 발전",
    "t": "Bloom Energy stock outlook for 2027: bull case, bear case, and peer comparison",
    "u": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-stock-outlook-2027-152451165.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 03:49",
+   "s": "DHR",
+   "nm": "다나허 DHR",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "진단·장비",
+   "t": "Danaher (DHR) Outlook Improved as Bioprocessing Orders and Core Businesses Rebound",
+   "u": "https://finance.yahoo.com/healthcare/articles/danaher-dhr-outlook-improved-bioprocessing-184955568.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 04:12",
+   "s": "KLAC",
+   "nm": "케이엘에이 KLAC",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "KLA Corp stock analysis: fairly valued as earnings forecasts drive the outlook",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/kla-corp-stock-analysis-fairly-191229860.html?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
    "warn": false,
