@@ -7,5 +7,5 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
-  Permissions-Policy: camera=(self), geolocation=(self), microphone=(), payment=(), usb=()
+  Permissions-Policy: camera=(self), geolocation=(self), microphone=(self), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000
