@@ -1,7 +1,7 @@
 {
- "t": "2026-12-28T16:27:35+09:00",
+ "t": "2026-12-28T18:27:40+09:00",
  "n": 400,
- "new": 9,
+ "new": 6,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -134,92 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-21 09:02",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "‘통합 대한항공’ 공식 출범…6년만 합병 마무리 - 코리아쉬핑가제트",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9VWjlDYVlGaTgzWWFTYTAzOFJkOW9LWmhuWUJ2blY2REhMTHJDVDUtZWJreG14MFl0dnJfcVdQekZhMkx6QnhtWGxpci10b0xLbmw1X29jTjlVcUptQk05bGRMcWd1VlE?oc=5",
-   "src": "코리아쉬핑가제트",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 09:11",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "물적분할 불확실성 해소한 현대모비스...다음 변수는 자원 재배분-하나 - 인포스탁데일리",
-   "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA1ODYzaTU1ZU9LcXljbmNLR2o4TTRfb0hvcG45cUJFM2FadmRPNld6azhLSnJvdEpSVklsU2cxNjR0RUdrbDNXZ3o4bWM0amcyQUR2WGtyS21ySER5eEpTNjR1dWZFRGRaVnFJYXRZa2gyOXNmTHc?oc=5",
-   "src": "인포스탁데일리",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 09:20",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "LG전자, 브로드컴 제치고 美 메타 '인스타 전용칩' 수주 - 한국신용신문",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1ON0cxb01NUkVIWHZCTzRsWGVVbTYwWGNWRGFIcVFnVXFYeV8wVkx4bHI0b1ZCREYzTERBZmpzRWNQa1o3Ty1PRy1nUnVpYkpRN0lKdVU5Qk5mRS1aQ1lWN0dOQ0tBejJFSHJz?oc=5",
-   "src": "한국신용신문",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 09:31",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스, 램프사업 분할 강행 소식에 연이틀 '급등' - TradingView",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBTZUJrTk1SYTk2ODJHVUlyaU52eEYtbWQ5V2Vnei1STzZRM0N4V2ZMYlRSSFZxZmpMZWcwbzdVb1lkMDI4Qkh4WldCSmQ2MW0zRlQ4QTQ1YTBMY1pBcWcxVEUyWkc3cVVY?oc=5",
-   "src": "TradingView",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 09:32",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "유니테스트, SK하이닉스와 356억원 규모 공급계약 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9tYUpsM2YzTUdHVFJfeHN6UW4xY1FtX3NVWGJvWVMzUU5KT0twN3JBeTFWN21VTVp3U2pwYnhtV25zRGVCM0JSYTlJdnN1NkZ3Y0xaa29NazFaLVFKQlpZOE5aQmtibUlUNkRtZVdab3VwM3c?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 162
-  },
-  {
-   "d": "2026-12-21 09:39",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 도시정비 수주 사상 첫 11조원…상향 목표도 넘어 - 파이낸셜포스트",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAyMXpUWTU2ZjI3SzE2YVlBeS1IOFpEb2ZPMkhqc0ZXYnBac1pUOTIxb1lVaE9JRGZxaHNxQnNKUERtOUVLOG5SNXVMbUhWMWdLNmZMWjNmeFRxOTh4WGt2ZWMwclF6WnptNXpOSHJ5aWcxNmMz?oc=5",
-   "src": "파이낸셜포스트",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 1
-  },
   {
    "d": "2026-12-21 09:57",
    "s": "352820.KS",
@@ -2109,7 +2023,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 28
   },
   {
    "d": "2026-12-23 07:40",
@@ -3574,7 +3488,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 110
+   "more": 112
   },
   {
    "d": "2026-12-24 11:35",
@@ -3888,7 +3802,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 153
+   "more": 154
   },
   {
    "d": "2026-12-24 16:09",
@@ -3903,7 +3817,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 175
+   "more": 176
   },
   {
    "d": "2026-12-24 16:20",
@@ -4328,7 +4242,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 32
   },
   {
    "d": "2026-12-25 09:00",
@@ -4931,7 +4845,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-27 14:47",
@@ -5156,7 +5070,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-28 07:23",
@@ -5325,7 +5239,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-28 09:28",
@@ -5354,7 +5268,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 11
+   "more": 16
   },
   {
    "d": "2026-12-28 10:10",
@@ -5382,7 +5296,8 @@
    "src": "서울파이낸스",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-28 10:22",
@@ -5467,7 +5382,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 8
   },
   {
    "d": "2026-12-28 11:35",
@@ -5692,7 +5607,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 4
   },
   {
    "d": "2026-12-28 14:22",
@@ -5779,6 +5694,20 @@
    "big": true
   },
   {
+   "d": "2026-12-28 15:41",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산건설, ‘위브’ 25주년 맞아 브랜드 경쟁력 강화…도시정비 수주는 6조 돌파 - MTN 머니투데이방송",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBKenZSVjNoZ2dVRHMtOGN6QVJydkFFVG4tVjJyTmZha0NxOUh5U2NZQ0VyYmtpSHBxYk5hcWxUX1ZUcUxhWGJ1aHhmY054V0lqMUdWeFhubENmNzdyM3BJ?oc=5",
+   "src": "MTN 머니투데이방송",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-28 15:46",
    "s": "420770.KQ",
    "nm": "기가비스",
@@ -5788,6 +5717,20 @@
    "t": "기가비스, 반도체 기판 검사·수리장비 수주…계약기간 2027년 11월까지 - 파이낸스투데이",
    "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBwVlpLa1p0M3pnSTVpMlVSU2NSTVhFQktNdHA3M29JdDNtdUx1UGVOZ0t2ZFJjUzdrMmp3WWlXRWpqLVZySnBaRUFMSnlzWGpaUGx1ZFFCVGNiYjlscW1vbVdiZUlNWVUta3I4Ng?oc=5",
    "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 15:52",
+   "s": "420770.KQ",
+   "nm": "기가비스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판 장비",
+   "t": "기가비스, 매출 대비 13.07% 해외 단일 공급계약 체결 - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE80ZVBscnpaQ3BtUHdITHZaRGVHb2M4bndjT3F4d3JETXRpeXZOZXptOXdQcUQwV1hTNk5xMUFmMTF5QUZRTzlwS19FSGlSdk5fV3d2ZVQzODBiTWtMRTdIdXpDMmZzNWxjc0hLVnFWSTN0dw?oc=5",
+   "src": "톱스타뉴스",
    "ma": false,
    "warn": false,
    "big": false
@@ -5805,7 +5748,63 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
+  },
+  {
+   "d": "2026-12-28 16:54",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "박상신 DL이앤씨 대표 플랜트본부장 '겸직'…‘적자·수주난’ 정면돌파 - 인사이트코리아",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtXzZLRHoyRUVkbF9uaHdGMTU1aWJCWW1TVGVhcmRWMEQwM0hNU0FmTDg2aDNCTHVRMzZQNldLLVFhd0tfUldYdWlzM2NqOGtMV2s4MzJqTlcyMUZWY0k3MDFjc0l6QUNYLTNjRG4yWl93U1nSAXdBVV95cUxQSkFzd0dLVWpueWZZYzVDNDF6SzJaaUdnMi1odVRBbXBSMWhtUE9WNE5HSmxpLXBOdXZ4ZVJoWDZOaGRaZE1ENXh0NWVGb2ZQZUFxOEpTQ2xibmlOWkZOU3dlUERfQ2RhT3ZOTTQtX2ZGLWRYYmdMMA?oc=5",
+   "src": "인사이트코리아",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 17:08",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "미국 발전소 투자 다시 불붙나…두산에너빌리티, 가스터빈 수주 기대 커진다 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BU2hsVWVkOERxUTc5Q0h4a2l0V2dVZ2NmZjV2VHdjdDBad196OVR4aW5Pb0l6OUVnd3pJNU5tT1BuRHlOWjB2RHdVUWNSUTFmUnhSbXR4cDZuT1M0NFBtdWp6dmo2TEdfUm12N3BQVGI1YUE?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 17:08",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
+   "t": "미국 발전소 투자 다시 불붙나…두산에너빌리티, 가스터빈 수주 기대 커진다 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BU2hsVWVkOERxUTc5Q0h4a2l0V2dVZ2NmZjV2VHdjdDBad196OVR4aW5Pb0l6OUVnd3pJNU5tT1BuRHlOWjB2RHdVUWNSUTFmUnhSbXR4cDZuT1M0NFBtdWp6dmo2TEdfUm12N3BQVGI1YUE?oc=5",
+   "src": "핀포인트뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 17:36",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ, 중앙일보 인수 마무리…지분 36% 확보 - 뉴스핌",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9iS29VUmZKRjNTN1hUSXRkLXdNWWladnVrNlI2T3NnZ3pxbGJWY3lHdUVYUUtBc2psLXVqT2R2OTNhMHM1ZVJ1U0VuY3NqS2k4c1g4a01nOWNFQkZW?oc=5",
+   "src": "뉴스핌",
+   "ma": true,
+   "warn": false,
+   "big": false
   }
  ]
 }
