@@ -65,7 +65,28 @@ export class Forest {
       for (const v of (await this.st.list({prefix: 'h:'})).values()) { this.H.set(v.id, v); this.key.set(v.a, v.id); }
       // 주인이 잘못 만들었다고 내린 집: 지도에서 빼되, 되돌릴 수 있게 따로 둔다
       for (const i of GONE) { const h = this.H.get(i); if (h) { await this.st.put('gone:' + i, h); await this.st.delete('h:' + i); this.H.delete(i); this.key.delete(h.a); } }
+      this.tr = (await this.st.get('tree')) || {n: 1, r: 0, g: 300, d: 0, s: [], by: {}, nx: []};
     });
+  }
+  // 큰 나무: 숲 전체에 한 그루. 다 같이 뜬 단이 옷이 된다. 다 입히면 이틀 동안 자랑하고 새 옷을 시작한다
+  treeAdd(id, c, n, t) {
+    const T = this.tr; this.treeRoll(t);
+    if (T.d) { const l = T.nx.find(q => q[0] === id && q[1] === c); if (l) l[2] += n; else if (T.nx.length < 500) T.nx.push([id, c, n]); return; }
+    const l = T.s.at(-1); if (l && l[2] === id && l[0] === c) l[1] += n; else T.s.push([c, n, id]);
+    // 줄이 너무 많아지면 가장 얇은 이웃 줄에 합친다
+    if (T.s.length > 60) { let k = 1; for (let i = 1; i < T.s.length - 1; i++) if (T.s[i][1] < T.s[k][1]) k = i; T.s[k - 1][1] += T.s[k][1]; T.s.splice(k, 1); }
+    T.by[id] = [(T.by[id]?.[0] || 0) + n, t]; T.r += n; if (T.r >= T.g) T.d = t;
+  }
+  treeRoll(t) {
+    const T = this.tr; if (!T.d || t - T.d < 2 * DAY) return;
+    const nx = T.nx, g = Math.min(6000, Math.max(300, Object.keys(T.by).length * 100)); this.tr = {n: T.n + 1, r: 0, g, d: 0, s: [], by: {}, nx: []}; for (const [i, c, n] of nx) this.treeAdd(i, c, n, t);
+  }
+  treeView(me, t) {
+    this.treeRoll(t); const T = this.tr, by = Object.entries(T.by).sort((x, y) => y[1][1] - x[1][1]), hg = [];
+    for (const h of this.H.values()) if (h.tr && !h.hid) for (const w of h.tr) hg.push({id: h.id, hn: h.n, ...w, ph: h.w.find(x => x.i === w.i)?.ph || 0});
+    hg.sort((x, y) => y.at - x.at);
+    return {n: T.n, r: T.r, g: T.g, d: T.d ? 1 : 0, s: T.s.map(q => [q[0], q[1], me && q[2] === me.id ? 1 : 0]), cnt: by.length, hc: hg.length, hg: hg.slice(0, 60),
+      by: by.map(([i, q]) => [this.H.get(i), q[0]]).filter(q => q[0] && !q[0].hid).slice(0, 40).map(([h, r]) => ({id: h.id, n: h.n, k: h.k, c: h.c, r})), me: me ? {r: (T.by[me.id]?.[0] || 0) + T.nx.reduce((a, q) => a + (q[0] === me.id ? q[2] : 0), 0), tr: (me.tr || []).map(w => w.i)} : null};
   }
   // 같은 사람이 너무 자주 부르면 잠깐 막는다 (기억만 하고 저장하지 않는다)
   slow(k, max, ms) { const t = Date.now(); if (this.rate.size > 20000) for (const q of [...this.rate.keys()].slice(0, 5000)) this.rate.delete(q); const r = (this.rate.get(k) || []).filter(x => t - x < ms); if (r.length >= max) return true; r.push(t); this.rate.set(k, r); return false; }
@@ -223,6 +244,7 @@ export class Forest {
     if (me) for (const i of me.q || []) { const r = await this.st.get('q:' + i); if (r?.m[me.id]) await this.outRoom(r, me.id); }
     if (me) { for (const w of me.w) if (w.ph) await this.st.delete(`p:${me.id}:${w.i}`); this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); }
     if (u) { await this.st.delete('k:' + a); await this.st.delete('u:' + u); for (const x of await this.st.get('bi:' + u) || []) await this.st.delete('bf:' + u + ':' + x); await this.st.delete('bi:' + u); await this.st.delete('b:' + u); }
+    if (me) { const T = this.tr; delete T.by[me.id]; for (const q of T.s) if (q[2] === me.id) q[2] = ''; T.nx = T.nx.filter(q => q[0] !== me.id); await this.st.put('tree', T); }
     if (me) { this.seen(me); const L = ['g', 'rq', 'no'], at = q => (q.id || q) === me.id;
       for (const h of this.H.values()) if (L.some(k => h[k]?.some(at)) || h.rp.includes(me.id) || h.fr?.includes(me.id)) { for (const k of L) if (h[k]) h[k] = h[k].filter(q => !at(q)); h.rp = h.rp.filter(i => i !== me.id); if (h.fr) h.fr = h.fr.filter(i => i !== me.id); await this.save(h); } }
     return out({ok: 1});
@@ -281,6 +303,7 @@ export class Forest {
       for (const h of this.H.values()) if (h.f === f && this.open(h, me?.id)) l.push(this.card(h, t));
       return out({f, l: l.sort((x, y) => x.s - y.s), last: Math.max(1, ...[...this.H.values()].map(h => h.f)), gift: me ? me.g.length : 0, rq: me ? (me.rq || []).filter(q => this.H.has(q.id)).length : 0});
     }
+    if (G && p === 'tree') return out(this.treeView(me, t));
     if (G && p === 'me') return me ? out({...this.card(me, t), f: me.f}) : out({error: 'none'}, 404);
     if (G && p === 'pals') return me ? out(this.pals(me, t)) : out({error: 'none'}, 404);
     if (G && p === 'camps') { const n = Array(CAMPS).fill(0), l = n.map(() => []); for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i); else { n[q.r]++; const h = this.H.get(i); if (h && !h.hid && l[q.r].length < 6) l[q.r].push({i, n: h.n, tm: q.on ? Math.round((t - q.s) / 1000) : 0, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: q.y, on: q.on, hk: q.h}); } return out({n, l}); }
@@ -348,7 +371,17 @@ export class Forest {
       if (d.k !== undefined) { if (!okKind(d.k)) return out({error: 'kind'}, 400); me.k = d.k; }
       if (d.n !== undefined) me.n = nice(d.n, 8, me.n); for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc);
       if (d.w !== undefined) { const w = this.works(d.w, me.w); for (const x of me.w) if (x.ph && !w.some(y => y.i === x.i)) await this.st.delete(`p:${me.id}:${x.i}`); me.w = w; }
-      me.on = d.on ? t + 6 * 6e4 : 0; me.t = t; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, f: me.f, s: me.s});
+      // 오늘 뜬 단의 합을 받아서 늘어난 만큼만 나무에 입힌다 (여러 번 보내도 두 번 세지 않는다)
+      let tr = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
+        const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
+      }
+      me.on = d.on ? t + 6 * 6e4 : 0; me.t = t; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, f: me.f, s: me.s, ...(tr ? {tr} : {})});
+    }
+    if (p === 'tree') {  // 완성한 작품을 큰 나무에 걸고 내리기 (한 집에 셋까지)
+      const l = me.tr || [], i = String(d.i || '');
+      if (d.op === 'off') me.tr = l.filter(w => w.i !== i);
+      else { const w = this.works([d.w])[0]; if (!w || !w.d) return out({error: 'bad'}, 400); if (l.length > 2 && !l.some(x => x.i === w.i)) return out({error: 'three'}, 409); delete w.ph; me.tr = [...l.filter(x => x.i !== w.i), {...w, at: t}]; }
+      await this.save(me); return out(this.treeView(me, t));
     }
     const to = this.H.get(d.to);
     if (p === 'gift') {
