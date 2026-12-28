@@ -19,6 +19,8 @@ export function okKind(k) {
   if (typeof k !== 'string' || k.length > 9000 || !/^d:b[0-9][1-9](?:[0-9a-z]{4}){4,}(?:\.[pf][0-9][1-9](?:[0-9a-z]{4})+)*$/.test(k)) return false;
   return k.split('.').length <= 80;
 }
+const PUSH = /^(?:fcm\.googleapis\.com|[a-z0-9-]+\.push\.apple\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)$/;
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const out = (o, status = 200, h = {}) => new Response(JSON.stringify(o), {status, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...h}});
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tteu:' + s)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 40);
 const newId = () => [...crypto.getRandomValues(new Uint8Array(10))].map(b => (b % 36).toString(36)).join('');
@@ -65,8 +67,24 @@ export class Forest {
       for (const v of (await this.st.list({prefix: 'h:'})).values()) { this.H.set(v.id, v); this.key.set(v.a, v.id); }
       // 주인이 잘못 만들었다고 내린 집: 지도에서 빼되, 되돌릴 수 있게 따로 둔다
       for (const i of GONE) { const h = this.H.get(i); if (h) { await this.st.put('gone:' + i, h); await this.st.delete('h:' + i); this.H.delete(i); this.key.delete(h.a); } }
+      this.A = await this.st.list({prefix: 'al:'});
       this.tr = (await this.st.get('tree')) || {n: 1, r: 0, g: 300, d: 0, s: [], by: {}, nx: []};
     });
+  }
+  // 알람: 앱이 닫혀 있어도 울리게 폰의 알림 주소로 신호만 보낸다. 누구의 알람인지, 무슨 알람인지는 받지 않는다
+  async vapid() { let v = await this.st.get('vapid'); if (!v) { const k = await crypto.subtle.generateKey({name: 'ECDSA', namedCurve: 'P-256'}, true, ['sign', 'verify']); v = {k: b64(await crypto.subtle.exportKey('raw', k.publicKey)), j: await crypto.subtle.exportKey('jwk', k.privateKey)}; await this.st.put('vapid', v); } return v; }
+  async wake() { let n = Infinity; for (const v of this.A.values()) for (const q of v.l) n = Math.min(n, q[0]); if (n < Infinity) await this.st.setAlarm(Math.max(n, Date.now() + 50)); else await this.st.deleteAlarm(); }
+  async ring(ep) {
+    const v = await this.vapid(), key = await crypto.subtle.importKey('jwk', v.j, {name: 'ECDSA', namedCurve: 'P-256'}, false, ['sign']), e = o => b64(new TextEncoder().encode(JSON.stringify(o)));
+    const m = e({typ: 'JWT', alg: 'ES256'}) + '.' + e({aud: new URL(ep).origin, exp: Math.floor(Date.now() / 1000) + 43200, sub: 'https://bigtwo.dltkdrndl92.workers.dev'}), g = b64(await crypto.subtle.sign({name: 'ECDSA', hash: 'SHA-256'}, key, new TextEncoder().encode(m)));
+    const r = await fetch(ep, {method: 'POST', redirect: 'manual', headers: {TTL: '900', Urgency: 'high', Authorization: `vapid t=${m}.${g}, k=${v.k}`}}); return r.status;
+  }
+  async alarm() {
+    const t = Date.now(), due = []; for (const [k, v] of this.A) if (v.l.some(q => q[0] <= t + 500)) due.push([k, v]);
+    // 먼저 다음 시각을 적어두고 보낸다. 중간에 멈춰도 같은 알람이 두 번 울리지 않는다
+    for (const [k, v] of due) { v.l = v.l.flatMap(q => { if (q[0] > t + 500) return [q]; if (!q[1]) return []; let n = q[0]; while (n <= t + 500) n += DAY; return [[n, 1]]; }); if (v.l.length) await this.st.put(k, v); else { this.A.delete(k); await this.st.delete(k); } }
+    await this.wake();
+    for (let i = 0; i < due.length; i += 20) await Promise.all(due.slice(i, i + 20).map(async ([k, v]) => { try { const s = await this.ring(v.ep); if (s === 404 || s === 410) { this.A.delete(k); await this.st.delete(k); } else if (s >= 400) console.error('push', s); } catch (e) { console.error('push', String(e).slice(0, 120)); } }));
   }
   // 이름은 숲에서 하나뿐. 띄어쓰기, 대소문자, 문장부호만 다른 것도 같은 이름으로 본다
   taken(n, not) { const f = v => { v = v.normalize('NFKC').toLowerCase().replace(/\s/g, ''); return v.replace(/[\p{P}\p{S}]/gu, '') || v; }, k = f(n); for (const h of this.H.values()) if (h.id !== not && f(h.n) === k) return true; return false; }
@@ -296,6 +314,7 @@ export class Forest {
     const {a, h: me} = await this.who(req);
     if (p === 'box' || p === 'blob') { if (!G && req.method !== 'POST') return out({error: 'method'}, 405); return this.box(req, p, u, a, G); }
     if (G && p === 'kal') return this.kal(req, u, null, me, t, true);
+    if (G && p === 'vapid') return out({k: (await this.vapid()).k});
     if (G && p === 'yarn') return out({on: this.env.ANTHROPIC_API_KEY ? 1 : 0});
     if (G && p === 'map') {
       const m = new Map(); let on = 0; for (const h of this.H.values()) { const q = m.get(h.f) || [0, 0]; q[0]++; if (h.on > t) { q[1]++; on++; } m.set(h.f, q); }
@@ -343,6 +362,14 @@ export class Forest {
     }
     const raw = await req.text(); if (raw.length > 24000) return out({error: 'big'}, 413);
     let d; try { d = JSON.parse(raw || '{}'); } catch (e) { return out({error: 'json'}, 400); } if (!d || typeof d !== 'object') return out({error: 'json'}, 400);
+    if (p === 'alarm') {
+      if (this.slow('al' + await hash(req.headers.get('cf-connecting-ip') || ''), 120, 36e5)) return out({error: 'slow'}, 429);
+      let h = ''; try { const x = new URL(d.ep); if (x.protocol === 'https:' && !x.port && d.ep.length < 1000) h = x.hostname; } catch (e) {}
+      if (!PUSH.test(h)) return out({error: 'bad'}, 400);
+      const k = 'al:' + await hash(d.ep), l = (Array.isArray(d.l) ? d.l : []).slice(0, 10).filter(q => Array.isArray(q) && Number.isFinite(q[0]) && q[0] > t - 6e4 && q[0] < t + 2 * DAY).map(q => [Math.floor(q[0]), q[1] ? 1 : 0]);
+      if (l.length) { if (!this.A.has(k) && this.A.size >= 6000) return out({error: 'full'}, 503); const v = {ep: d.ep, l}; this.A.set(k, v); await this.st.put(k, v); } else if (this.A.delete(k)) await this.st.delete(k);
+      await this.wake(); return out({ok: 1, n: l.length});
+    }
     if (p === 'acct') return this.acct(req, d, a, me);
     if (p === 'join') {
       if (me) return out({id: me.id, f: me.f, s: me.s});
