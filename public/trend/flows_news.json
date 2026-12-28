@@ -1,7 +1,7 @@
 {
- "t": "2026-12-29T04:27:51+09:00",
+ "t": "2026-12-29T08:28:20+09:00",
  "n": 400,
- "new": 5,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -134,62 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-21 15:47",
-   "s": "GOOGL",
-   "nm": "알파벳 GOOGL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "",
-   "t": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
-   "u": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 16:02",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "신성이엔지, '331억원 규모' 삼성전자 P5 공조 사업 수주 - 디일렉",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBwWkFhRXlCLXQ4U2NsS2FXSm5sWWZJdnZSaWt4Q3cyMzNYaHo4NG00ZHJsam1OWFBrWFp2aXd3dGlZc3hYN3BQWkZJcmg2VVo3MklHTU5jdjF1c0dsTklfeGdSd3pmQQ?oc=5",
-   "src": "디일렉",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-21 16:37",
-   "s": "278470.KS",
-   "nm": "에이피알",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "에이피알·구다이글로벌, K-뷰티는 지금...치열한 인디브랜드 인수전 - 녹색경제신문",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9US1FQeWY5YVNuR0E5Zy0wOUQtYXlQR0pVMUZlRDlVRkNTV0lZdU5udW5ySmM2Wm5ycnZOTktHRDFFYm92QjB6cEpOdGJ3V18wN2RUS2lTT0lGTlZNUVpMakxvV1UyY0t5?oc=5",
-   "src": "녹색경제신문",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 16:48",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "삼성SDI, ESS 수주 120GWh 돌파 관측…두 달 새 10개월치 일감 더 따냈나 - 스마트투데이",
-   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1KcnZubFV6TFNFaGlkaUhyaWtfNjlvWGVURThpZzMxcmV6clpGV2ZtLXRxdGcwWlJMZ0o4TkNNQkhnTzM4dlJTSnVnMVg1WWpPR3B4SUlJcHBFX0d6em00?oc=5",
-   "src": "스마트투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-21 17:00",
    "s": "012450.KS",
@@ -1811,7 +1755,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 34
   },
   {
    "d": "2026-12-23 07:40",
@@ -3276,7 +3220,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 119
+   "more": 120
   },
   {
    "d": "2026-12-24 11:35",
@@ -3590,7 +3534,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 160
+   "more": 161
   },
   {
    "d": "2026-12-24 16:09",
@@ -3605,7 +3549,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 182
+   "more": 183
   },
   {
    "d": "2026-12-24 16:20",
@@ -4030,7 +3974,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 44
+   "more": 46
   },
   {
    "d": "2026-12-25 09:00",
@@ -4661,7 +4605,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 22
   },
   {
    "d": "2026-12-27 14:47",
@@ -4886,7 +4830,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-28 07:23",
@@ -5070,7 +5014,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-28 09:28",
@@ -5099,7 +5043,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 46
+   "more": 51
   },
   {
    "d": "2026-12-28 10:10",
@@ -5128,7 +5072,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-28 10:22",
@@ -5199,7 +5143,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 26
+   "more": 29
   },
   {
    "d": "2026-12-28 11:35",
@@ -5425,7 +5369,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 16
+   "more": 18
   },
   {
    "d": "2026-12-28 14:22",
@@ -5636,7 +5580,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-28 19:05",
@@ -5721,7 +5665,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-28 22:55",
@@ -5803,6 +5747,62 @@
    "t": "KLA Corp stock analysis: fairly valued as earnings forecasts drive the outlook",
    "u": "https://finance.yahoo.com/markets/stocks/articles/kla-corp-stock-analysis-fairly-191229860.html?.tsrc=rss",
    "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 04:31",
+   "s": "NTRA",
+   "nm": "나테라 NTRA",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "진단 검사",
+   "t": "Strong Q2 Earnings and Upward Guidance Revision Lifted  Natera’s (NTRA) Relative Returns",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/strong-q2-earnings-upward-guidance-193154805.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 06:50",
+   "s": "298040.KS",
+   "nm": "효성중공업",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "포트폴리오 재편 나선 효성중공업, 계열사 매각 속도 낼까 - 네이버 프리미엄콘텐츠",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxONmt0b2RUcE1VOXloaWpGbHlZaHVMRTZlLU9tS0tRaThyQ1pBaUdvNjZYSDhSR3hRVkVBSGtxN3p0djFURlpldFZ1cXdYZnJrNjd6LXloa3REbWdfU2k5WXlRYWRDVmVtd0RTSXFHWExGbnRBMDVhak5wVnUtUDF2eA?oc=5",
+   "src": "네이버 프리미엄콘텐츠",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 07:00",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "[단독]② 모덱서스 19조 인수 의결… 공시 적정했나? [기업분석] 삼성전자 - 조세일보",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE45bjdfVFQ3azBiRFdydHVzWHdtM0JDSGZHdGR4SFkyZzN5Nm1IVnNINzIzX1htcDlXVGxYM3RZY1FtN3lRRTZCMFZ0R09fTnFJcFhCZjZLdllOTEExUGZ3?oc=5",
+   "src": "조세일보",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-29 07:22",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "글로벌 오일메이저 투자 방향 바뀌나…한화오션·성광벤드 수주 기대 - 핀포인트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BQW05NGQ2SHVFNWdTQ0dQdjlaQWJtbkNBWjVyWE5nN0NNdFZpR2ZRTzdMNUpNZWo3Z2hDSjhBckhhSDR0ZDBjTGpKVXNlcjV1VzBHLWV3QTI4d0lQd3dSWVRBME9mai1fdlpmaXk1VGp1bHc?oc=5",
+   "src": "핀포인트뉴스",
    "ma": false,
    "warn": false,
    "big": false
