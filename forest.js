@@ -115,6 +115,12 @@ export class Forest {
     if (T.s.length > 60) { let k = 1; for (let i = 1; i < T.s.length - 1; i++) if (T.s[i][1] < T.s[k][1]) k = i; T.s[k - 1][1] += T.s[k][1]; T.s.splice(k, 1); }
     T.by[id] = [(T.by[id]?.[0] || 0) + n, t]; T.r += n; if (T.r >= T.g) T.d = t;
   }
+  // 단을 잘못 올렸다가 줄이면 그만큼 내 줄에서 뺀다 (가장 나중 줄부터). 다 입힌 뒤에는 다음 옷 몫에서 뺀다
+  treeSub(id, n) {
+    const T = this.tr; if (T.d) { for (const l of T.nx) if (l[0] === id && n > 0) { const k = Math.min(l[2], n); l[2] -= k; n -= k; } T.nx = T.nx.filter(l => l[2] > 0); return; }
+    let cut = 0; for (let i = T.s.length - 1; i >= 0 && n > 0; i--) if (T.s[i][2] === id) { const k = Math.min(T.s[i][1], n); T.s[i][1] -= k; n -= k; cut += k; }
+    T.s = T.s.filter(q => q[1] > 0); T.r = Math.max(0, T.r - cut); if (T.by[id]) { T.by[id][0] = Math.max(0, T.by[id][0] - cut); if (!T.by[id][0]) delete T.by[id]; }
+  }
   treeRoll(t) {
     const T = this.tr; if (!T.d || t - T.d < 2 * DAY) return;
     const nx = T.nx, g = Math.min(6000, Math.max(300, Object.keys(T.by).length * 100)); this.tr = {n: T.n + 1, r: 0, g, d: 0, s: [], by: {}, nx: []}; for (const [i, c, n] of nx) this.treeAdd(i, c, n, t);
@@ -461,7 +467,7 @@ export class Forest {
     if (G && p === 'wood') {
       const f = num(u.searchParams.get('f'), 99999) || me?.f || 1, l = [];
       for (const h of this.H.values()) if (h.f === f && this.open(h, me?.id)) l.push(this.card(h, t));
-      return out({f, l: l.sort((x, y) => x.s - y.s), last: Math.max(1, ...[...this.H.values()].map(h => h.f)), gift: me ? me.g.length : 0, rq: me ? (me.rq || []).filter(q => this.H.has(q.id)).length + [...(await this.ps(t)).values()].filter(q => q.ok && q.to === me.id).length : 0});
+      return out({f, l: l.sort((x, y) => x.s - y.s), last: Math.max(1, ...[...this.H.values()].map(h => h.f)), gift: me ? me.g.length : 0, ml: me ? (me.ml || []).filter(q => q.t > (me.mr || 0) && t - q.t < 30 * DAY).length : 0, rq: me ? (me.rq || []).filter(q => this.H.has(q.id)).length + [...(await this.ps(t)).values()].filter(q => q.ok && q.to === me.id).length : 0});
     }
     if (G && p === 'tree') return out(this.treeView(me, t));
     if (G && p === 'me') return me ? out({...this.card(me, t), f: me.f}) : out({error: 'none'}, 404);
@@ -480,7 +486,7 @@ export class Forest {
     if (G && p === 'house') {
       const h = this.H.get(u.searchParams.get('id')); if (!this.open(h, me?.id)) return out({error: 'none'}, 404);
       const mine = h.id === me?.id, cnt = Array(GIFTS).fill(0); for (const g of h.g) cnt[g.k]++;
-      return out({...this.card(h, t), f: h.f, w: h.w.map(w => w.ch ? {...w, ch: this.chView(w, me)} : w), cnt, pal: this.link(me, h), sent: !!me && h.g.some(g => g.id === me.id && t - g.t < DAY / 2), ...(mine ? {mine: 1, hid: h.hid ? 1 : 0, from: h.g.slice(-12).reverse().map(g => ({k: g.k, t: g.t, id: g.id, n: this.H.get(g.id)?.n || '이사 간 뜨친'}))} : {})});
+      return out({...this.card(h, t), f: h.f, w: h.w.map(w => w.ch ? {...w, ch: this.chView(w, me)} : w), cnt, pal: this.link(me, h), sent: !!me && h.g.some(g => g.id === me.id && t - g.t < DAY / 2), ...(mine ? {mine: 1, ml: (h.ml || []).filter(q => q.t > (h.mr || 0) && t - q.t < 30 * DAY).length, hid: h.hid ? 1 : 0, from: h.g.slice(-12).reverse().map(g => ({k: g.k, t: g.t, id: g.id, n: this.H.get(g.id)?.n || '이사 간 뜨친'}))} : {})});
     }
     if (G) return out({error: 'path'}, 404);
     if (req.method !== 'POST') return out({error: 'method'}, 405);
@@ -567,7 +573,7 @@ export class Forest {
       if (d.w !== undefined) { const w = this.works(d.w, me.w); for (const x of me.w) if (x.ph && !w.some(y => y.i === x.i)) await this.st.delete(`p:${me.id}:${x.i}`); me.w = w; }
       // 오늘 뜬 단의 합을 받아서 늘어난 만큼만 나무에 입힌다 (여러 번 보내도 두 번 세지 않는다)
       let tr = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
-        const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
+        const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (me.kr?.[0] === kr[0] && n < was) { this.treeSub(me.id, was - n); me.kr = [kr[0], n]; await this.st.put('tree', this.tr); } else if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
       }
       me.on = d.on === 2 ? t + 12e5 : d.on ? t + DAY / 2 : 0;  // 화면을 끄거나 딴 앱을 봐도 쉬기를 누를 때까지 뜨는 중. 깜빡 잊은 경우만 열두 시간 뒤에 풀린다
       if (d.cp === 0) { if (this.C.delete(me.id)) this.sat(); delete me.st; }
@@ -581,6 +587,18 @@ export class Forest {
       await this.save(me); return out(this.treeView(me, t));
     }
     const to = this.H.get(d.to);
+    // 쪽지: 뜨친끼리만 넣을 수 있다. 받는 집 우편함에 30통까지, 30일 동안 남는다. 받는 사람만 본다
+    if (p === 'mail') {
+      const live = l => (l || []).filter(q => t - q.t < 30 * DAY);
+      if (d.op === 'send') {
+        if (!to || to.id === me.id || me.hid || !(me.fr || []).includes(to.id)) return out({error: 'none'}, 404);
+        const s = nice(d.s, 120, ''); if (!s) return out({error: 'bad'}, 400);
+        if (this.slow('ml' + me.id, 12, 36e5)) return out({error: 'slow'}, 429);
+        to.ml = [...live(to.ml), {k: t.toString(36) + Math.random().toString(36).slice(2, 6), id: me.id, s, t}].slice(-30); await this.save(to); this.tell({ml: 1}, b => b.id === to.id); return out({ok: 1});
+      }
+      me.ml = live(me.ml); if (d.op === 'del') me.ml = me.ml.filter(q => q.k !== String(d.k)); me.mr = t; await this.save(me);
+      return out({l: me.ml.slice().reverse().map(q => ({k: q.k, id: q.id, s: q.s, t: q.t, n: this.H.get(q.id)?.n || '이사 간 뜨친', pal: (me.fr || []).includes(q.id) ? 1 : 0}))});
+    }
     // 작품에 응원 붙이기: 몇 단에서 붙였는지 함께 남는다. 한 작품에 세 시간에 한 번, 40개까지
     if (p === 'wch') {
       if (!this.open(to, '') || to.id === me.id || me.hid) return out({error: 'none'}, 404); const w = to.w.find(w => w.i === d.i), k = +d.k; if (!w) return out({error: 'none'}, 404); if (![0, 1, 2].includes(k)) return out({error: 'bad'}, 400);
