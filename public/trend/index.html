@@ -2143,12 +2143,14 @@ let ACP=null;const loadAcctS=()=>ACP||(ACP=fetch('acct.json?d='+new Date().toISO
 // 지금 값 (12/08 해기 "오늘자 수익률이 없어"): 서버는 아침에 종가로만 적어서 밤 장중에는 그래프가 지난 종가에서 멈춰 있었고, '나'만 지금 값이라 같은 날끼리 견주지 못했음.
 // 서버 기록(asof) 뒤에 새 장(a)이 있으면 그 장의 지금 가격으로 계좌 값을 폰에서 셈. 서버 계좌는 안 건드리고(보여 주기만), 아침 판단이 오면 그 값으로 바뀜.
 // 아침 운용과 같게: 그 장에서 손절선에 닿은 종목은 손절 값(시작가가 더 낮으면 시작가)으로 셈
-async function acctLive(A,a,fx){let v=A.cash;const hit=[],pos=await Promise.all((A.pos||[]).map(async p=>{let px=p.last||p.cost,sh=0;try{const q=await quote(p.s);let i=q.T.length-1;while(i>0&&bD(q,i)>a)i--;px=q.bars[i][3];
+// 12/29: 상장 1년이 안 된 종목(일봉 260개 미만)은 quote가 '짧다'며 실패해서 지금 값 대신 산 값이 그대로 나왔음(해기 "모델들이 가진 애들은 실시간 가격 반영되도록") → 계좌 값 셀 때는 일봉 61개부터 받음(아침 운용 acctFill과 같은 잣대)
+const quoteA=s=>quote(s).catch(()=>{const P=quoteA.p||(quoteA.p={});return P[s]||(P[s]=quote0(s,null,ACQ_MIN).finally(()=>{delete P[s]}))});
+async function acctLive(A,a,fx){let v=A.cash;const hit=[],pos=await Promise.all((A.pos||[]).map(async p=>{let px=p.last||p.cost,sh=0;try{const q=await quoteA(p.s);let i=q.T.length-1;while(i>0&&bD(q,i)>a)i--;px=q.bars[i][3];
     if(p.stop){let j=i;while(j>0&&(p.chk?bD(q,j-1)>p.chk:bD(q,j-1)>=p.date))j--;for(;j<=i&&(p.chk?bD(q,j)>p.chk:bD(q,j)>=p.date);j++)if(q.bars[j][2]<=p.stop){px=Math.min(q.bars[j][0],p.stop);hit.push(acNm(p));sh=1;break}}
     if(!sh&&q.ext&&i===q.T.length-1)px=q.ext.p}catch(e){}
     v+=p.qty*px*(isKR(p.s)?1:fx);return{...p,last:px}}));return{v:Math.round(v),pos,hit}}
 // 새 장은 아직 없는데 장 밖 값(장전·장후·주간거래)만 있을 때 (12/16 해기 "겨루기도 내 자산이랑 같은 실시간 값"): 서버가 적은 종가 값에 그 차이만 더함
-async function acctExt(A,fx){let v=(A.hist.at(-1)||[])[1]||0;const pos=await Promise.all((A.pos||[]).map(async p=>{let px=p.last||p.cost;try{const q=await quote(p.s);if(q.ext){v+=p.qty*(q.ext.p-q.price)*(isKR(p.s)?1:fx);px=q.ext.p}}catch(e){}return{...p,last:px}}));return{v:Math.round(v),pos,hit:[]}}
+async function acctExt(A,fx){let v=(A.hist.at(-1)||[])[1]||0;const pos=await Promise.all((A.pos||[]).map(async p=>{let px=p.last||p.cost;try{const q=await quoteA(p.s);if(q.ext){v+=p.qty*(q.ext.p-q.price)*(isKR(p.s)?1:fx);px=q.ext.p}}catch(e){}return{...p,last:px}}));return{v:Math.round(v),pos,hit:[]}}
 // 앱에 비추기: 겨루기·일지·진척이 쓰는 모양(tt-eng, tt-cl) 그대로 서버 계좌를 옮겨 둠. '나'의 값(hist[2])만 폰에서 채움
 function mirE(E,S,mv,lv){const st=S.start,A=S.mm;if(!E||E.srv!==st.d){let my=mv;const o=E&&E.hist&&E.hist.find(x=>x[0]===st.asof);if(o&&o[2]>0)my=o[2];E={srv:st.d,start:{d:st.d,my,e0:st.cash},hist:[]}}
   const old=new Map((E.hist||[]).map(x=>[x[0],x])),L=A.hist.length-1;
