@@ -267,6 +267,7 @@ export class Forest {
   async leave(me, a) {
     const u = await this.st.get('k:' + a); if (!me && !u) return out({error: 'join'}, 403);
     if (me) for (const i of me.q || []) { const r = await this.st.get('q:' + i); if (r?.m[me.id]) await this.outRoom(r, me.id); }
+    if (me) for (const q of [...(await this.bd()).values()]) { if (q.w === me.id) await this.bdDel(q); else if (q.c.some(c => c.w === me.id) || q.l.includes(me.id)) { q.c = q.c.filter(c => c.w !== me.id); q.l = q.l.filter(i => i !== me.id); await this.st.put('bd:' + q.i, q); } }
     if (me) { this.said.delete(me.id); for (const [i, v] of await this.st.list({prefix: 'vo:'})) if (v.id === me.id && v.k === 'v') await this.st.delete(i); for (const w of me.w) if (w.ph) await this.st.delete(`p:${me.id}:${w.i}`); this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); }
     if (u) { await this.st.delete('k:' + a); await this.st.delete('u:' + u); for (const x of await this.st.get('bi:' + u) || []) await this.st.delete('bf:' + u + ':' + x); await this.st.delete('bi:' + u); await this.st.delete('b:' + u); }
     if (me) { const T = this.tr; delete T.by[me.id]; for (const q of T.s) if (q[2] === me.id) q[2] = ''; T.nx = T.nx.filter(q => q[0] !== me.id); await this.st.put('tree', T); }
@@ -307,13 +308,40 @@ export class Forest {
   async talk(ws, a, h, c) {
     const no = x => { try { ws.send(JSON.stringify({x})); } catch (e) {} }, at = a.p || (h && this.C.has(h.id) ? a.s : null); if (!h || h.hid || !at) return no('far');
     const s = text(c, 40); if (!s) return; const t = Date.now(); if (h.mt > t) { try { ws.send(JSON.stringify({x: 'mute', d: Math.ceil((h.mt - t) / DAY)})); } catch (e) {} return; }
-    // 욕은 전하지 않고 센다. 다섯 번이면 7일 동안 말할 수 없다. 한 달 동안 없으면 처음부터 다시 센다
-    if (TALK.some(r => r.test(s.normalize('NFKC')))) {
-      if (this.slow('tb' + h.id, 20, 6e4)) return; const n = (h.bw && t - h.bw[1] < 30 * DAY ? h.bw[0] : 0) + 1; h.bw = [n % 5, t]; if (n >= 5) { h.mt = t + 7 * DAY; await this.vocAdd('r', h, '욕설 5번으로 7일 동안 말하기가 막혔어요. 마지막 말: ' + s, t); }
-      await this.save(h); try { ws.send(JSON.stringify(n >= 5 ? {x: 'mute', d: 7} : {x: 'bad', n: 5 - n})); } catch (e) {} return;
-    } if (LINK.test(s.normalize('NFKC')) || s.normalize('NFKC').replace(/\D/g, '').length > 6) return no('link'); if (this.slow('tk' + h.id, 6, 15e3)) return no('slow');
+    const q = await this.foul(h, s, t); if (q) { try { ws.send(JSON.stringify(q)); } catch (e) {} return; }
+    if (LINK.test(s.normalize('NFKC')) || s.normalize('NFKC').replace(/\D/g, '').length > 6) return no('link'); if (this.slow('tk' + h.id, 6, 15e3)) return no('slow');
     const l = this.said.get(h.id) || []; this.said.delete(h.id); this.said.set(h.id, [...l, [Date.now(), s]].slice(-6)); if (this.said.size > 500) this.said.delete(this.said.keys().next().value);
     const ok = q => q && Math.abs(q[0] - at[0]) < 700 && Math.abs(q[1] - at[1]) < 900; this.tell({t: [h.id, h.n, s]}, b => b.id === h.id || ok(b.p || b.s));
+  }
+  // 욕은 전하지 않고 센다. 다섯 번이면 7일 동안 말하거나 글을 쓸 수 없다. 한 달 동안 없으면 처음부터 다시 센다
+  async foul(h, s, t) {
+    if (!TALK.some(r => r.test(s.normalize('NFKC')))) return null;
+    const c = h.bw && t - h.bw[1] < 30 * DAY ? h.bw[0] : 0; if (this.slow('tb' + h.id, 20, 6e4)) return {x: 'bad', n: 5 - c};
+    const n = c + 1; h.bw = [n % 5, t]; if (n >= 5) { h.mt = t + 7 * DAY; await this.vocAdd('r', h, '욕설 5번으로 7일 동안 말하기가 막혔어요. 마지막 말: ' + s.slice(0, 120), t); }
+    await this.save(h); return n >= 5 ? {x: 'mute', d: 7} : {x: 'bad', n: 5 - n};
+  }
+  // 정보 나눔터: 글 300개까지, 오래된 것부터 지운다. 글 하나에 답글 50개
+  async bd() { if (!this.B) this.B = new Map([...(await this.st.list({prefix: 'bd:'})).values()].map(q => [q.i, q])); return this.B; }
+  async bdDel(q) { this.B.delete(q.i); await this.st.delete('bd:' + q.i); await this.st.delete('bp:' + q.i); }
+  bdView(q, me, full) { const l = q.c.filter(c => !c.r || c.r.length < 3); return {i: q.i, t: q.t, k: q.k, x: full ? q.x : q.x.slice(0, 160), w: q.w, n: this.H.get(q.w)?.n || q.n, ph: q.ph || 0, th: q.l.length, my: !!me && q.w === me.id, ty: !!me && q.l.includes(me.id), cn: l.length, ...(full ? {c: l.map(c => ({i: c.i, t: c.t, x: c.x, w: c.w, n: this.H.get(c.w)?.n || c.n, my: !!me && c.w === me.id}))} : {})}; }
+  async board(d, me, t) {
+    const B = await this.bd(), q = B.get(String(d.i || '')), own = OWN.includes(me.id), put = v => this.st.put('bd:' + v.i, v);
+    if (d.op === 'new' || d.op === 're') {
+      if (me.hid) return out({error: 'none'}, 404); if (me.mt > t) return out({error: 'mute', d: Math.ceil((me.mt - t) / DAY)}, 403);
+      const x = String(d.x || '').normalize('NFC').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, d.op === 'new' ? 600 : 300); if (!x) return out({error: 'bad'}, 400);
+      const f = await this.foul(me, x, t); if (f) return out({error: f.x === 'mute' ? 'mute' : 'foul', d: f.d, n: f.n}, 403);
+      const z = x.normalize('NFKC'); if (LINK.test(z) || /01\d[\s.\-]?\d{3,4}[\s.\-]?\d{4}|\d{9,}/.test(z)) return out({error: 'link'}, 400);
+      if (this.slow('bd' + d.op + me.id, d.op === 'new' ? 5 : 20, 36e5)) return out({error: 'slow'}, 429);
+      if (d.op === 're') { if (!q || q.hid) return out({error: 'none'}, 404); if (q.c.length >= 50) return out({error: 'full'}, 409); q.c.push({i: newId(), w: me.id, n: me.n, x, t}); await put(q); return out(this.bdView(q, me, 1)); }
+      const v = {i: newId(), t, k: num(d.k, 2), x, w: me.id, n: me.n, ph: 0, c: [], l: [], r: [], hid: 0}; B.set(v.i, v); await put(v);
+      if (B.size > 300) for (const o of [...B.values()].sort((a, b) => a.t - b.t).slice(0, B.size - 300)) await this.bdDel(o);
+      return out(this.bdView(v, me, 1));
+    }
+    if (!q || (q.hid && !own)) return out({error: 'none'}, 404); const c = d.c ? q.c.find(c => c.i === d.c) : null; if (d.c && !c) return out({error: 'none'}, 404);
+    if (d.op === 'th') { if (q.w !== me.id) { if (q.l.includes(me.id)) q.l = q.l.filter(i => i !== me.id); else if (q.l.length < 500) q.l.push(me.id); await put(q); } return out({th: q.l.length, ty: q.l.includes(me.id)}); }
+    if (d.op === 'del') { if (!own && (c || q).w !== me.id) return out({error: 'none'}, 404); if (c) { q.c = q.c.filter(v => v !== c); await put(q); } else await this.bdDel(q); return out({ok: 1}); }
+    if (d.op === 'rep') { const v = c || q; if (v.w === me.id) return out({error: 'none'}, 404); if (this.slow('br' + me.id, 10, 36e5)) return out({error: 'slow'}, 429); v.r ||= []; if (!v.r.includes(me.id) && t - (me.b || t) > DAY) v.r.push(me.id); if (!c && q.r.length >= 3) q.hid = 1; await put(q); await this.vocAdd('r', this.H.get(v.w) || {id: v.w, n: v.n}, '정보원 글: ' + v.x.slice(0, 200), t); return out({ok: 1}); }
+    return out({error: 'op'}, 400);
   }
   async vocAdd(k, h, x, t) { const l = [...(await this.st.list({prefix: 'vo:'})).keys()].sort(); for (const i of l.slice(0, Math.max(0, l.length - 499))) await this.st.delete(i); const i = 'vo:' + String(t).padStart(14, '0') + newId(); await this.st.put(i, {i, t, k, id: h?.id || '', n: h?.n || '', x}); }
   webSocketClose(ws) { this.bye(ws); }
@@ -327,6 +355,7 @@ export class Forest {
       const b = w && !h.hid && await this.st.get(`p:${h.id}:${i}`);
       return b ? new Response(b, {headers: {'content-type': 'image/jpeg', 'cache-control': 'private, max-age=600', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'"}}) : out({error: 'none'}, 404);
     }
+    if (G && p === 'boardph') { const q = (await this.bd()).get(u.searchParams.get('i')), b = q?.ph && !q.hid && await this.st.get('bp:' + q.i); return b ? new Response(b, {headers: {'content-type': 'image/jpeg', 'cache-control': 'private, max-age=600', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'"}}) : out({error: 'none'}, 404); }
     if (G && p === 'live') return this.live(req, u);
     if (G && this.slow('g' + await hash(req.headers.get('cf-connecting-ip') || ''), 1500, 6e4)) return out({error: 'slow'}, 429);
     const {a, h: me} = await this.who(req);
@@ -334,6 +363,10 @@ export class Forest {
     if (G && p === 'kal') return this.kal(req, u, null, me, t, true);
     if (G && p === 'vapid') return out({k: (await this.vapid()).k});
     if (G && p === 'voc') { if (!me || !OWN.includes(me.id)) return out({own: 0}); const l = [...(await this.st.list({prefix: 'vo:'})).values()].sort((x, y) => y.t - x.t); return out({own: 1, l}); }
+    if (G && p === 'board') {
+      const B = await this.bd(), i = u.searchParams.get('i'), ok = q => q && !q.hid && !this.H.get(q.w)?.hid; if (i) { const q = B.get(i); return ok(q) ? out(this.bdView(q, me, 1)) : out({error: 'none'}, 404); }
+      const k = u.searchParams.get('k'), b = +u.searchParams.get('b') || Infinity, l = [...B.values()].filter(q => ok(q) && q.t < b && (!k || q.k === +k)).sort((x, y) => y.t - x.t); return out({l: l.slice(0, 20).map(q => this.bdView(q, me)), more: l.length > 20});
+    }
     if (G && p === 'yarn') return out({on: this.env.ANTHROPIC_API_KEY ? 1 : 0});
     if (G && p === 'map') {
       const m = new Map(); let on = 0; for (const h of this.H.values()) { const q = m.get(h.f) || [0, 0]; q[0]++; if (h.on > t) { q[1]++; on++; } m.set(h.f, q); }
@@ -373,6 +406,10 @@ export class Forest {
       else { if (b.length < 200 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) return out({error: 'jpeg'}, 400); await this.st.put(`p:${me.id}:${i}`, b); w.ph = t; }
       await this.save(me); return out({ok: 1, ph: w.ph});
     }
+    if (p === 'boardph') {
+      const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 160000) return out({error: 'big'}, 413); if (b.length < 200 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) return out({error: 'jpeg'}, 400);
+      const q = (await this.bd()).get(u.searchParams.get('i')); if (!me || q?.w !== me.id || t - q.t > 36e5) return out({error: 'none'}, 404); await this.st.put('bp:' + q.i, b); q.ph = t; await this.st.put('bd:' + q.i, q); return out({ok: 1});
+    }
     if (p === 'yarn') return this.yarn(req, me, t);
     if (p === 'kalph') {  // 함뜨 오늘 사진: 방 사람만 본다
       const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 160000) return out({error: 'big'}, 413); if (b.length && (b.length < 200 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff)) return out({error: 'jpeg'}, 400);
@@ -407,6 +444,7 @@ export class Forest {
     }
     if (p === 'leave') return this.leave(me, a);
     if (!me) return out({error: 'join'}, 403);
+    if (p === 'board') return this.board(d, me, t);
     if (p === 'pal') return this.pal(d, me, t);
     if (p === 'kal') return this.kal(req, u, d, me, t, false);
     // 공터: 저장하지 않고 기억만 한다. 70초 소식이 없으면 일어난 것으로 본다. 한 자리에 일곱 명, 넘치면 옆자리가 새로 생긴다
