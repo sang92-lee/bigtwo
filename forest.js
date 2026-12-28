@@ -6,7 +6,7 @@ const KAL_MAX = 12, KAL_MINE = 5, KAL_ALL = 3000, KAL_KEEP = 30 * DAY;  // 함�
 const GONE = ['h0wv1f6hzz'], PALS = 100, ASKS = 50;
 const KINDS = 'hamster cat rabbit bear dog giraffe fox panda chick sheep penguin pig frog koala hog'.split(' ');
 const WK = 'scarf hat mitten sock sweater vest bag blanket shawl toy coaster etc'.split(' ');
-const BAD = /시발|씨발|병신|좆|보지|자지|섹스|새끼|지랄|느금|창녀|fuck|shit|sex|porn/i;
+const BAD = /시발|씨발|병신|좆|보지|자지|섹스|새끼|지랄|느금|창녀|fuck|shit|bitch|cunt|nigg|死ね|まんこ|ちんこ|セックス|sex|porn/i;
 const HEX = /^#[0-9a-f]{6}$/i, ID = /^[a-z0-9]{10}$/;
 const ACC = v => /^[a-z]{1,12}$/.test(v) ? v : '';
 const DC = v => /^[0-9]{5}$/.test(v) ? v : '00000';
@@ -151,12 +151,12 @@ export class Forest {
     return o;
   }
   open(h, me) { return h && (!h.hid || h.id === me); }
-  card(h, t) { return {id: h.id, s: h.s, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, o: h.o, dc: h.dc, ho: h.ho || 0, on: h.on > t ? 1 : 0, rest: t - h.t > 45 * DAY ? 1 : 0, day: t - h.t < DAY ? 1 : 0, w: h.w.slice(0, 3).map(w => [w.k, w.c, /코바늘/.test(w.nd) ? 1 : 0]), nw: h.w.length}; }
+  card(h, t) { return {id: h.id, s: h.s, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, o: h.o, dc: h.dc, ho: h.ho || 0, on: h.on > t ? 1 : 0, rest: t - h.t > 45 * DAY ? 1 : 0, day: t - h.t < DAY ? 1 : 0, w: h.w.slice(0, 3).map(w => [w.k, w.c, /코바늘|crochet|かぎ針/i.test(w.nd) ? 1 : 0]), nw: h.w.length}; }
   async who(req) { const k = req.headers.get('x-yarn') || ''; if (!/^[0-9a-f]{48}$/.test(k)) return {}; const a = await hash(k); return {a, h: this.H.get(this.key.get(a))}; }
   // 계정: 아이디마다 열쇠의 해시만 적어 둔다. 비밀번호는 폰에서 열쇠로 바뀌어 오므로 서버는 모른다
   async acct(req, d, a, me) {
     const id = String(d.id || '').normalize('NFC').toLowerCase(), k = String(d.k || ''), nw = d.m === 'new', ip = await hash(req.headers.get('cf-connecting-ip') || '');
-    if (!/^[0-9a-z가-힣_]{2,12}$/.test(id) || !/^[0-9a-f]{48}$/.test(k)) return out({error: 'bad'}, 400);
+    if (!/^[0-9a-z가-힣ぁ-んァ-ヶー一-龠_]{2,12}$/.test(id) || !/^[0-9a-f]{48}$/.test(k)) return out({error: 'bad'}, 400);
     const u = await hash('id:' + id), na = await hash(k);
     if (d.m === 'pw') return this.repass(d, a, me, u, na);
     // 같은 곳에서 한 아이디를 열 번, 여러 곳에서 합쳐 예순 번 틀리면 십 분 쉰다 (남이 틀려서 주인까지 못 들어오는 일을 줄인다)
