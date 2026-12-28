@@ -68,6 +68,9 @@ export class Forest {
       this.tr = (await this.st.get('tree')) || {n: 1, r: 0, g: 300, d: 0, s: [], by: {}, nx: []};
     });
   }
+  // 이름은 숲에서 하나뿐. 띄어쓰기, 대소문자, 문장부호만 다른 것도 같은 이름으로 본다
+  taken(n, not) { const f = v => { v = v.normalize('NFKC').toLowerCase().replace(/\s/g, ''); return v.replace(/[\p{P}\p{S}]/gu, '') || v; }, k = f(n); for (const h of this.H.values()) if (h.id !== not && f(h.n) === k) return true; return false; }
+  freeName(n, not) { if (!this.taken(n, not)) return n; for (let i = 2; ; i++) { const v = [...n].join('').slice(0, 8 - String(i).length).trim() + i; if (!this.taken(v, not)) return v; } }
   // 큰 나무: 숲 전체에 한 그루. 다 같이 뜬 단이 옷이 된다. 다 입히면 이틀 동안 자랑하고 새 옷을 시작한다
   treeAdd(id, c, n, t) {
     const T = this.tr; this.treeRoll(t);
@@ -307,6 +310,10 @@ export class Forest {
     if (G && p === 'me') return me ? out({...this.card(me, t), f: me.f}) : out({error: 'none'}, 404);
     if (G && p === 'pals') return me ? out(this.pals(me, t)) : out({error: 'none'}, 404);
     if (G && p === 'camps') { const n = Array(CAMPS).fill(0), l = n.map(() => []); for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i); else { n[q.r]++; const h = this.H.get(i); if (h && !h.hid && l[q.r].length < 6) l[q.r].push({i, n: h.n, tm: q.on ? Math.round((t - q.s) / 1000) : 0, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: q.y, on: q.on, hk: q.h}); } return out({n, l}); }
+    if (G && p === 'name') {  // 이 이름을 쓸 수 있는지, 바꿀 기회가 남았는지
+      const q = u.searchParams.get('q'), left = me?.nc ? 0 : 1; if (!q) return out({left});
+      const n = nice(q, 8, ''); if (!n) return out({left, bad: 1}); return out(this.taken(n, me?.id) ? {left, n, taken: 1, s: this.freeName(n, me?.id)} : {left, n, ok: 1});
+    }
     if (G && p === 'find') {
       const q = text(u.searchParams.get('q'), 8).toLowerCase(); if (!q) return out({l: []});
       const l = []; for (const h of this.H.values()) if (!h.hid && h.n.toLowerCase().includes(q)) { l.push({id: h.id, n: h.n, f: h.f, s: h.s, k: h.k, c: h.c, on: h.on > t ? 1 : 0}); if (l.length === 20) break; }
@@ -343,8 +350,9 @@ export class Forest {
       // 같은 인터넷 주소에서 한 시간에 30집까지 (주소는 저장하지 않는다)
       if (this.slow('ip' + await hash(req.headers.get('cf-connecting-ip') || ''), 30, 36e5)) return out({error: 'slow'}, 429);
       if (!okKind(d.k)) return out({error: 'kind'}, 400);
-      const h = {id: newId(), a, ...this.place(ID.test(d.near) ? d.near : ''), n: nice(d.n, 8, '뜨친'), k: d.k, c: HEX.test(d.c) ? d.c : '#E8B25C', cl: HEX.test(d.cl) ? d.cl : '#D98891', ac: ACC(d.ac), dc: DC(d.dc), o: HEX.test(d.o) ? d.o : '#F09A9F', w: this.works(d.w), on: 0, t, b: t, g: [], rp: [], hid: 0};
-      this.H.set(h.id, h); this.key.set(a, h.id); await this.save(h); this.seen(h); return out({id: h.id, f: h.f, s: h.s});
+      let nm = nice(d.n, 8, '뜨친'); if (nm === '뜨친') nm = this.freeName(nm); else if (this.taken(nm)) return out({error: 'name'}, 409);
+      const h = {id: newId(), a, ...this.place(ID.test(d.near) ? d.near : ''), n: nm, k: d.k, c: HEX.test(d.c) ? d.c : '#E8B25C', cl: HEX.test(d.cl) ? d.cl : '#D98891', ac: ACC(d.ac), dc: DC(d.dc), o: HEX.test(d.o) ? d.o : '#F09A9F', w: this.works(d.w), on: 0, t, b: t, g: [], rp: [], hid: 0};
+      this.H.set(h.id, h); this.key.set(a, h.id); await this.save(h); this.seen(h); return out({id: h.id, f: h.f, s: h.s, n: h.n});
     }
     if (p === 'leave') return this.leave(me, a);
     if (!me) return out({error: 'join'}, 403);
@@ -367,15 +375,16 @@ export class Forest {
       this.seen(me); me.f = f; me.s = s; await this.save(me); this.seen(me); return out({ok: 1, f, s});
     }
     if (p === 'put') {
+      const nn = d.n === undefined ? me.n : nice(d.n, 8, me.n); if (nn !== me.n) { if (me.nc) return out({error: 'once'}, 409); if (this.taken(nn, me.id)) return out({error: 'name'}, 409); }
       const look = () => [me.k, me.n, me.c, me.cl, me.o, me.ac, me.dc, me.ho || 0, !!d.on, me.w.slice(0, 3).map(w => w.k + w.c)].join(), was = look() + (me.on > t);
       if (d.k !== undefined) { if (!okKind(d.k)) return out({error: 'kind'}, 400); me.k = d.k; }
-      if (d.n !== undefined) me.n = nice(d.n, 8, me.n); for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc); if (d.ho !== undefined) me.ho = num(d.ho, 4);
+      if (nn !== me.n) { me.n = nn; me.nc = 1; } for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc); if (d.ho !== undefined) me.ho = num(d.ho, 4);
       if (d.w !== undefined) { const w = this.works(d.w, me.w); for (const x of me.w) if (x.ph && !w.some(y => y.i === x.i)) await this.st.delete(`p:${me.id}:${x.i}`); me.w = w; }
       // 오늘 뜬 단의 합을 받아서 늘어난 만큼만 나무에 입힌다 (여러 번 보내도 두 번 세지 않는다)
       let tr = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
         const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
       }
-      me.on = d.on ? t + 6 * 6e4 : 0; me.t = t; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, f: me.f, s: me.s, ...(tr ? {tr} : {})});
+      me.on = d.on ? t + 6 * 6e4 : 0; me.t = t; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, f: me.f, s: me.s, n: me.n, ...(tr ? {tr} : {})});
     }
     if (p === 'tree') {  // 완성한 작품을 큰 나무에 걸고 내리기 (한 집에 셋까지)
       const l = me.tr || [], i = String(d.i || '');
