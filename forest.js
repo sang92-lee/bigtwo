@@ -319,6 +319,8 @@ export class Forest {
   }
   tell(o, ok, not) { const s = JSON.stringify(o); for (const w of this.socks()) if (w !== not && (!ok || ok(w.deserializeAttachment()))) try { w.send(s); } catch (e) {} }
   seen(h) { this.tell({u: h.id, f: h.f}, b => b.p || b.s || (h.fr || []).includes(b.id)); }  // 모습이나 집이 바뀌면 숲을 보는 사람에게 바로 알린다
+  // 앉은 채로 뜨기 시작하거나 쉬거나 인사하면 바로 알린다. 같은 사람 일로는 1.5초에 한 번만
+  stir(q, yes, t) { if (yes && t - (q.ct || 0) > 1500) { q.ct = t; this.sat(); } }
   sat() { this.tell({c: 1}, b => b.p || b.s); }  // 누가 앉거나 일어나면 숲을 보는 사람에게 바로 알린다
   count(not) { const n = new Set(); for (const w of this.socks()) if (w !== not) { const a = w.deserializeAttachment(); n.add(a.id || a.q); } this.tell({n: n.size}, null, not); }
   async webSocketMessage(ws, m) {
@@ -545,7 +547,8 @@ export class Forest {
       for (const [i, q] of this.C) if (this.gone(i, q, t)) this.C.delete(i);
       let q = this.C.get(me.id);
       if (!q || q.r !== r) { const n = new Map(); for (const v of this.C.values()) if (v.r === r) n.set(v.g, (n.get(v.g) || 0) + 1); let g = [...n].filter(v => v[1] < 7).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0]; if (g === undefined) { g = 1; while (n.has(g)) g++; } q = {r, g, b: t, e: null, et: 0}; this.C.set(me.id, q); this.sat(); }
-      q.t = t; q.on = d.on ? 1 : 0; q.s = t - Math.max(0, Math.min(864e5, (+d.tm || 0) * 1000)); q.h = d.h ? 1 : 0; q.y = HEX.test(d.y) ? d.y : '#AE3A5B'; if (Number.isInteger(d.e) && d.e >= 0 && d.e < 5) { q.e = d.e; q.et = t; }
+      const o0 = q.on, e0 = q.et; q.t = t; q.on = d.on ? 1 : 0; q.s = t - Math.max(0, Math.min(864e5, (+d.tm || 0) * 1000)); q.h = d.h ? 1 : 0; q.y = HEX.test(d.y) ? d.y : '#AE3A5B'; if (Number.isInteger(d.e) && d.e >= 0 && d.e < 5) { q.e = d.e; q.et = t; }
+      this.stir(q, o0 !== undefined && o0 !== q.on || q.et !== e0, t);
       if (!me.st || me.st.r !== q.r || me.st.g !== q.g || me.st.on !== q.on || me.st.y !== q.y || Math.abs(me.st.s - q.s) > 6e4) { me.st = {...q}; if (q.on && !(me.on > t)) me.on = t + DAY / 2; await this.save(me); }
       const l = []; for (const [i, v] of this.C) { const h = this.H.get(i); if (i !== me.id && h && !h.hid && v.r === r && v.g === q.g) l.push({id: i, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: v.y, on: v.on, tm: v.on ? Math.round((t - v.s) / 1000) : 0, hk: v.h, e: t - v.et < 40000 ? v.e : null, b: v.b}); }
       return out({g: q.g, l: l.sort((a, b) => a.b - b.b)});
@@ -567,7 +570,8 @@ export class Forest {
         const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
       }
       me.on = d.on === 2 ? t + 12e5 : d.on ? t + DAY / 2 : 0;  // 화면을 끄거나 딴 앱을 봐도 쉬기를 누를 때까지 뜨는 중. 깜빡 잊은 경우만 열두 시간 뒤에 풀린다
-      if (d.cp === 0) { if (this.C.delete(me.id)) this.sat(); delete me.st; } else if (!d.on && me.st) me.st.on = 0;
+      if (d.cp === 0) { if (this.C.delete(me.id)) this.sat(); delete me.st; }
+      else { const q = this.C.get(me.id), on = d.on === 2 ? null : d.on ? 1 : 0; if (q && on !== null && q.on !== on) { q.on = on; q.t = t; if (on) q.s = t; me.st = {...q}; this.stir(q, 1, t); } else if (!d.on && me.st) me.st.on = 0; }
       me.t = t; const cq = me.cq; delete me.cq; await this.save(me); if (look() + (me.on > t) !== was) this.seen(me); return out({ok: 1, ...(cq?.length ? {cq} : {}), f: me.f, s: me.s, n: me.n, ...(tr ? {tr} : {})});
     }
     if (p === 'tree') {  // 완성한 작품을 큰 나무에 걸고 내리기 (한 집에 셋까지)
