@@ -267,6 +267,7 @@ export class Forest {
   async leave(me, a) {
     const u = await this.st.get('k:' + a); if (!me && !u) return out({error: 'join'}, 403);
     if (me) for (const i of me.q || []) { const r = await this.st.get('q:' + i); if (r?.m[me.id]) await this.outRoom(r, me.id); }
+    if (me) for (const q of [...(await this.ps()).values()]) if (q.f === me.id || q.to === me.id) await this.psDel(q);
     if (me) for (const q of [...(await this.bd()).values()]) { if (q.w === me.id) await this.bdDel(q); else if (q.c.some(c => c.w === me.id) || q.l.includes(me.id)) { q.c = q.c.filter(c => c.w !== me.id); q.l = q.l.filter(i => i !== me.id); await this.st.put('bd:' + q.i, q); } }
     if (me) { this.said.delete(me.id); for (const [i, v] of await this.st.list({prefix: 'vo:'})) if (v.id === me.id && v.k === 'v') await this.st.delete(i); for (const w of me.w) if (w.ph) await this.st.delete(`p:${me.id}:${w.i}`); this.H.delete(me.id); this.C.delete(me.id); this.key.delete(a); await this.st.delete('h:' + me.id); }
     if (u) { await this.st.delete('k:' + a); await this.st.delete('u:' + u); for (const x of await this.st.get('bi:' + u) || []) await this.st.delete('bf:' + u + ':' + x); await this.st.delete('bi:' + u); await this.st.delete('b:' + u); }
@@ -321,6 +322,24 @@ export class Forest {
     await this.save(h); return n >= 5 ? {x: 'mute', d: 7} : {x: 'bad', n: 5 - n};
   }
   // 정보 나눔터: 글 300개까지, 오래된 것부터 지운다. 글 하나에 답글 50개
+  // 뜨친에게 보낸 도안: 받는 사람만 볼 수 있고, 받거나 14일이 지나면 지운다
+  async ps(t = Date.now()) { if (!this.P) this.P = new Map([...(await this.st.list({prefix: 'ps:'})).values()].map(q => [q.i, q])); for (const q of [...this.P.values()]) if (t - q.t > (q.ok ? 14 * DAY : 36e5)) await this.psDel(q); return this.P; }
+  async psDel(q) { this.P.delete(q.i); await this.st.delete('ps:' + q.i); for (let n = 0; n < q.r.length; n++) await this.st.delete(`pp:${q.i}:${n}`); }
+  async pat(d, me, t) {
+    const M = await this.ps(t), V = [...M.values()], q = M.get(d.i), op = d.op;
+    const link = v => { try { const x = new URL(String(v || '')); return /^https?:$/.test(x.protocol) && !x.username && x.hostname.includes('.') && x.href.length <= 300 ? x.href : ''; } catch (e) { return ''; } };
+    if (op === 'new') {
+      const h = this.H.get(d.to); if (!h || this.link(me, h) !== 1) return out({error: 'none'}, 404); if (this.slow('ps' + me.id, 20, DAY)) return out({error: 'slow'}, 429);
+      if (V.filter(q => q.to === h.id).length >= 10 || V.filter(q => q.f === me.id).length >= 20) return out({error: 'full'}, 409);
+      const r = (Array.isArray(d.r) ? d.r : []).slice(0, 30).map(v => Math.max(.1, Math.min(10, +v || 1))), l = (Array.isArray(d.u) ? d.u : []).slice(0, 10).filter(Array.isArray).map(v => [link(v[0]), nice(v[1], 40, '')]).filter(v => v[0]); if (!r.length && !l.length) return out({error: 'bad'}, 400);
+      const v = {i: newId(), f: me.id, n: me.n, to: h.id, m: nice(d.m, 40, '도안'), k: WK.includes(d.k) ? d.k : 'etc', r, u: l, t, up: 0, ok: 0}; M.set(v.i, v); await this.st.put('ps:' + v.i, v); return out({i: v.i});
+    }
+    if (!q || (q.f !== me.id && (q.to !== me.id || !q.ok))) return out({error: 'none'}, 404);
+    if (op === 'done') { if (q.f !== me.id || q.ok) return out({error: 'none'}, 404); for (let n = 0; n < q.r.length; n++) if (!(q.up & 1 << n)) return out({error: 'bad'}, 400); q.ok = 1; q.t = t; await this.st.put('ps:' + q.i, q); this.ping(q.to, {q: 'pat', w: me.n}); return out({ok: 1}); }
+    if (op === 'one') return out({i: q.i, n: q.n, m: q.m, k: q.k, r: q.r, u: q.u});
+    if (op === 'del') { await this.psDel(q); return out({ok: 1}); }
+    return out({error: 'op'}, 400);
+  }
   async bd() { if (!this.B) this.B = new Map([...(await this.st.list({prefix: 'bd:'})).values()].map(q => [q.i, q])); return this.B; }
   async bdDel(q) { this.B.delete(q.i); await this.st.delete('bd:' + q.i); await this.st.delete('bp:' + q.i); }
   bdView(q, me, full) { const l = q.c.filter(c => !c.r || c.r.length < 3); return {i: q.i, t: q.t, k: q.k, x: full ? q.x : q.x.slice(0, 160), w: q.w, n: this.H.get(q.w)?.n || q.n, ph: q.ph || 0, th: q.l.length, my: !!me && q.w === me.id, ty: !!me && q.l.includes(me.id), cn: l.length, ...(full ? {c: l.map(c => ({i: c.i, t: c.t, x: c.x, w: c.w, n: this.H.get(c.w)?.n || c.n, my: !!me && c.w === me.id}))} : {})}; }
@@ -375,11 +394,12 @@ export class Forest {
     if (G && p === 'wood') {
       const f = num(u.searchParams.get('f'), 99999) || me?.f || 1, l = [];
       for (const h of this.H.values()) if (h.f === f && this.open(h, me?.id)) l.push(this.card(h, t));
-      return out({f, l: l.sort((x, y) => x.s - y.s), last: Math.max(1, ...[...this.H.values()].map(h => h.f)), gift: me ? me.g.length : 0, rq: me ? (me.rq || []).filter(q => this.H.has(q.id)).length : 0});
+      return out({f, l: l.sort((x, y) => x.s - y.s), last: Math.max(1, ...[...this.H.values()].map(h => h.f)), gift: me ? me.g.length : 0, rq: me ? (me.rq || []).filter(q => this.H.has(q.id)).length + [...(await this.ps(t)).values()].filter(q => q.ok && q.to === me.id).length : 0});
     }
     if (G && p === 'tree') return out(this.treeView(me, t));
     if (G && p === 'me') return me ? out({...this.card(me, t), f: me.f}) : out({error: 'none'}, 404);
-    if (G && p === 'pals') return me ? out(this.pals(me, t)) : out({error: 'none'}, 404);
+    if (G && p === 'patpg') { const q = me && (await this.ps(t)).get(u.searchParams.get('i')), b = q?.ok && q.to === me.id && await this.st.get(`pp:${q.i}:${+u.searchParams.get('n')}`); return b ? new Response(b, {headers: {'content-type': 'image/jpeg', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'"}}) : out({error: 'none'}, 404); }
+    if (G && p === 'pals') return me ? out({...this.pals(me, t), pt: [...(await this.ps(t)).values()].filter(q => q.ok && q.to === me.id).map(q => ({i: q.i, n: q.n, m: q.m, k: q.k, r: q.r, u: q.u, t: q.t}))}) : out({error: 'none'}, 404);
     if (G && p === 'camps') { const n = Array(CAMPS).fill(0), l = n.map(() => []); for (const [i, q] of this.C) if (t - q.t > SEAT_MS) this.C.delete(i); else { n[q.r]++; const h = this.H.get(i); if (h && !h.hid && l[q.r].length < 6) l[q.r].push({i, n: h.n, tm: q.on ? Math.round((t - q.s) / 1000) : 0, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: q.y, on: q.on, hk: q.h}); } return out({n, l}); }
     if (G && p === 'name') {  // 이 이름을 쓸 수 있는지, 바꿀 기회가 남았는지
       const q = u.searchParams.get('q'), left = me?.nc ? 0 : 1; if (!q) return out({left});
@@ -398,13 +418,18 @@ export class Forest {
     if (G) return out({error: 'path'}, 404);
     if (req.method !== 'POST') return out({error: 'method'}, 405);
     if (!a && p !== 'voc') return out({error: 'key'}, 401);
-    if (a && this.slow(a, 40, 6e4)) return out({error: 'slow'}, 429);
+    if (a && p !== 'patpg' && this.slow(a, 40, 6e4)) return out({error: 'slow'}, 429);
     if (p === 'photo') {
       const i = u.searchParams.get('i'), w = me?.w.find(w => w.i === i); if (!w) return out({error: 'none'}, 404);
       const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 160000) return out({error: 'big'}, 413);
       if (!b.length) { w.ph = 0; await this.st.delete(`p:${me.id}:${i}`); }
       else { if (b.length < 200 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) return out({error: 'jpeg'}, 400); await this.st.put(`p:${me.id}:${i}`, b); w.ph = t; }
       await this.save(me); return out({ok: 1, ph: w.ph});
+    }
+    if (p === 'patpg') {
+      const q = me && (await this.ps(t)).get(u.searchParams.get('i')), n = +u.searchParams.get('n'); if (!q || q.f !== me.id || q.ok || !(Number.isInteger(n) && n >= 0 && n < q.r.length)) return out({error: 'none'}, 404); if (this.slow('pp' + me.id, 120, 6e5)) return out({error: 'slow'}, 429);
+      const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 320000) return out({error: 'big'}, 413); if (b.length < 200 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) return out({error: 'jpeg'}, 400);
+      await this.st.put(`pp:${q.i}:${n}`, b); q.up |= 1 << n; await this.st.put('ps:' + q.i, q); return out({ok: 1});
     }
     if (p === 'boardph') {
       const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 160000) return out({error: 'big'}, 413); if (b.length < 200 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) return out({error: 'jpeg'}, 400);
@@ -446,6 +471,7 @@ export class Forest {
     if (!me) return out({error: 'join'}, 403);
     if (p === 'board') return this.board(d, me, t);
     if (p === 'pal') return this.pal(d, me, t);
+    if (p === 'pat') return me ? this.pat(d, me, t) : out({error: 'none'}, 404);
     if (p === 'kal') return this.kal(req, u, d, me, t, false);
     // 공터: 저장하지 않고 기억만 한다. 70초 소식이 없으면 일어난 것으로 본다. 한 자리에 일곱 명, 넘치면 옆자리가 새로 생긴다
     if (p === 'camp') {
