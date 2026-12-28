@@ -1,7 +1,7 @@
 {
- "t": "2026-12-28T18:27:40+09:00",
+ "t": "2026-12-28T20:27:27+09:00",
  "n": 400,
- "new": 6,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -134,34 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-21 09:57",
-   "s": "352820.KS",
-   "nm": "하이브",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "",
-   "t": "日 엔터기업 요아니, 100억엔 조달…‘일본판 하이브’ 목표로 한국 M&A 확대 - 알파경제",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9tRmlVZjh1OWFUWW9jdWdXemVMRmRyLXlUeWlScVo5TVRJVWFXWkZOZ3VKR1VQU2JnUmNnblVoZXRwMGh4c21UVkJwWEZjS05FUHNlYzh2UDhQMXJjNWstT1VjQm9wdTBEZ1ZBZ2NR?oc=5",
-   "src": "알파경제",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-21 09:58",
-   "s": "005380.KS",
-   "nm": "현대차",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "",
-   "t": "[특징주] CES 기대감에 램프사업 물적분할 추진…현대차그룹株 장초반 강세 - Chosunbiz",
-   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPQWFfMExNUUZoNlJKYlJwVDYwdTZrekR1MzhndnBvMEFxSW5mMEhleUg3Z3Vva3VTMGtQa2FCVkZjOGZhcDcxZHhmYXhzbERzUlNXdGpjU0ZKbURyODU4ZzVKSkl2a2J1MFRZbVQ2cVBONVFYazVyWkdVRGRMYUNNV0QzRFg2by1f0gGcAUFVX3lxTE4yOXF1S29ucTZSenZqSDE0VDczc2daYUZ2azZkTDdHNWFQaldzV2lSUUlPV3BXZHFCODFGelNiejM0bnBoT2tjcnRCbVN3NkNiU25JbEgzNHRYUUFDSk9aRzhWOWhVYUNfN1liNVNCbHdCZzhoS2k5YUdmT0VBTVdjUkVqMnhjcmx4aFNDdS0yVEF6WnlHRjBpYUdnYQ?oc=5",
-   "src": "Chosunbiz",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-21 10:11",
    "s": "005380.KS",
@@ -2023,7 +1995,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 28
+   "more": 29
   },
   {
    "d": "2026-12-23 07:40",
@@ -2038,7 +2010,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 31
   },
   {
    "d": "2026-12-23 07:48",
@@ -3488,7 +3460,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 112
+   "more": 114
   },
   {
    "d": "2026-12-24 11:35",
@@ -3802,7 +3774,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 154
+   "more": 155
   },
   {
    "d": "2026-12-24 16:09",
@@ -3817,7 +3789,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 176
+   "more": 177
   },
   {
    "d": "2026-12-24 16:20",
@@ -4242,7 +4214,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 34
   },
   {
    "d": "2026-12-25 09:00",
@@ -4845,7 +4817,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 10
   },
   {
    "d": "2026-12-27 14:47",
@@ -5070,7 +5042,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-28 07:23",
@@ -5085,6 +5057,21 @@
    "ma": true,
    "warn": false,
    "big": true
+  },
+  {
+   "d": "2026-12-28 07:31",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "HD현대중공업, 군산조선소 연내 매각 불발..7800억원 규모 거래 내년으로 - 한국정경신문",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBFNWlNdXFISk1GUHlZbVFUdjhpZEFpNEpEQy1ieVIwZ2N5LWM2MnlJSHlJSFJjZnRQOVBYbEo2aXlacm8wQ1lMRWs5X090cU5JNFE?oc=5",
+   "src": "한국정경신문",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "more": 1
   },
   {
    "d": "2026-12-28 07:48",
@@ -5239,7 +5226,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-28 09:28",
@@ -5268,7 +5255,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 21
   },
   {
    "d": "2026-12-28 10:10",
@@ -5297,7 +5284,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-28 10:22",
@@ -5342,20 +5329,6 @@
    "big": true
   },
   {
-   "d": "2026-12-28 10:37",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "HD현대중공업 군산조선소 매각 연기…내년 3월 말로 늦춰 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE42MUJIQnZKem5EU0R0MDFHaWN4R01FVGswTjVhSzU0OWJBR1lDY0plbDY1b2RoUkdodUtfVDJnUk1KdWlBYThJRl9TTXViUkFOOXVKZkh2akZLME1MNmxGLWI0ZHQ1bV9Z?oc=5",
-   "src": "자본시장뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-28 11:13",
    "s": "207940.KS",
    "nm": "삼성바이오로직스",
@@ -5382,7 +5355,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 11
   },
   {
    "d": "2026-12-28 11:35",
@@ -5607,7 +5580,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 6
   },
   {
    "d": "2026-12-28 14:22",
@@ -5748,7 +5721,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-28 16:54",
@@ -5804,6 +5777,34 @@
    "src": "뉴스핌",
    "ma": true,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 19:05",
+   "s": "010120.KS",
+   "nm": "LS ELECTRIC",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "LS에코에너지 베트남 법인, 호찌민시전력공사 지중케이블 수주 - 파이낸셜뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1WaU1IaWliQTM2V2F0ZGtKU05SWUFvYXRRWEEwM2w1eVpERmFtVGFONEdTN2llODdFYW5NNGJKYWJ3VkZGZmRSeExoeHc3dnktSFE4bmdSa1Y4QQ?oc=5",
+   "src": "파이낸셜뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-28 19:33",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Trump Lets the Chip Bill Pass, Warns China Will “Greatly Accelerate Their Chipmaking.” Nvidia’s China Sales Aren’t Coming Back",
+   "u": "https://www.tikr.com/blog/trump-lets-the-chip-bill-pass-warns-china-will-greatly-accelerate-their-chipmaking-nvidias-china-sales-arent-coming-back?ref=yahoofinance&tlnk=yf-261228-pq7pxh3x&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
