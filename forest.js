@@ -71,6 +71,8 @@ export class Forest {
       for (const v of (await this.st.list({prefix: 'h:'})).values()) { this.H.set(v.id, v); this.key.set(v.a, v.id); if (v.st?.on && v.on > Date.now()) this.C.set(v.id, {...v.st}); }
       // 주인이 잘못 만들었다고 내린 집: 지도에서 빼되, 되돌릴 수 있게 따로 둔다
       for (const i of GONE) { const h = this.H.get(i); if (h) { await this.st.put('gone:' + i, h); await this.st.delete('h:' + i); this.H.delete(i); this.key.delete(h.a); } }
+      // 만든 사람이 부탁한 집 이름 바꾸기 (한 번만)
+      { const h = this.H.get(OWN[0]), n = '아따 뜨숲'; if (h?.n === '뜨뜨미지근' && !this.taken(n, h.id)) { h.n = n; await this.st.put('h:' + h.id, h); } }
       this.A = await this.st.list({prefix: 'al:'});
       this.tr = (await this.st.get('tree')) || {n: 1, r: 0, g: 300, d: 0, s: [], by: {}, nx: []};
     });
@@ -345,7 +347,7 @@ export class Forest {
   }
   // 막힌 단 도움: 견습소 수업(a~l)과 첫 컵받침의 단(j0~j16)마다 넘긴 방법을 모은다. 막힌 사람과 넘긴 사람 수는 주민 기록(hz)에서 센다
   async hp() { if (!this.Q) this.Q = new Map([...(await this.st.list({prefix: 'ht:'})).values()].map(q => [q.i, q])); return this.Q; }
-  hpKey(s, r) { return /^[a-l]$/.test(s || '') && (r == null || r === '' || (s === 'j' && /^\d{1,2}$/.test(String(r)) && +r <= 16)) ? s + (r == null || r === '' ? '' : +r) : ''; }
+  hpKey(s, r) { return /^[a-m]$/.test(s || '') && (r == null || r === '' || (s === 'j' && /^\d{1,2}$/.test(String(r)) && +r <= 16)) ? s + (r == null || r === '' ? '' : +r) : ''; }
   hpNum(k, me) { let n = 0, ok = 0; for (const h of this.H.values()) { const z = h.hz?.[k]; if (z) { n++; if (z === 2) ok++; } } return {k: n, ok, me: me?.hz?.[k] || 0}; }
   async hpDel(q) { this.Q.delete(q.i); await this.st.delete('ht:' + q.i); }
   async help(d, me, t) {
