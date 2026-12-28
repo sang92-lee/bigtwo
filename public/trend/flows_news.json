@@ -1,7 +1,7 @@
 {
- "t": "2026-12-28T20:27:27+09:00",
+ "t": "2026-12-28T21:04:18+09:00",
  "n": 400,
- "new": 3,
+ "new": 0,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -2010,7 +2010,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 31
+   "more": 32
   },
   {
    "d": "2026-12-23 07:48",
@@ -3460,7 +3460,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 114
+   "more": 115
   },
   {
    "d": "2026-12-24 11:35",
@@ -3774,7 +3774,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 155
+   "more": 156
   },
   {
    "d": "2026-12-24 16:09",
@@ -3789,7 +3789,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 177
+   "more": 178
   },
   {
    "d": "2026-12-24 16:20",
@@ -4214,7 +4214,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-25 09:00",
@@ -4817,7 +4817,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 12
   },
   {
    "d": "2026-12-27 14:47",
@@ -5042,7 +5042,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-28 07:23",
@@ -5226,7 +5226,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-28 09:28",
@@ -5255,7 +5255,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 26
   },
   {
    "d": "2026-12-28 10:10",
@@ -5284,7 +5284,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-28 10:22",
@@ -5355,7 +5355,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 14
   },
   {
    "d": "2026-12-28 11:35",
@@ -5580,7 +5580,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 8
   },
   {
    "d": "2026-12-28 14:22",
@@ -5721,7 +5721,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-28 16:54",
