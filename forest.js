@@ -130,7 +130,7 @@ export class Forest {
     return o;
   }
   open(h, me) { return h && (!h.hid || h.id === me); }
-  card(h, t) { return {id: h.id, s: h.s, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, o: h.o, dc: h.dc, on: h.on > t ? 1 : 0, rest: t - h.t > 45 * DAY ? 1 : 0, day: t - h.t < DAY ? 1 : 0, w: h.w.slice(0, 3).map(w => [w.k, w.c, /코바늘/.test(w.nd) ? 1 : 0]), nw: h.w.length}; }
+  card(h, t) { return {id: h.id, s: h.s, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, o: h.o, dc: h.dc, ho: h.ho || 0, on: h.on > t ? 1 : 0, rest: t - h.t > 45 * DAY ? 1 : 0, day: t - h.t < DAY ? 1 : 0, w: h.w.slice(0, 3).map(w => [w.k, w.c, /코바늘/.test(w.nd) ? 1 : 0]), nw: h.w.length}; }
   async who(req) { const k = req.headers.get('x-yarn') || ''; if (!/^[0-9a-f]{48}$/.test(k)) return {}; const a = await hash(k); return {a, h: this.H.get(this.key.get(a))}; }
   // 계정: 아이디마다 열쇠의 해시만 적어 둔다. 비밀번호는 폰에서 열쇠로 바뀌어 오므로 서버는 모른다
   async acct(req, d, a, me) {
@@ -367,9 +367,9 @@ export class Forest {
       this.seen(me); me.f = f; me.s = s; await this.save(me); this.seen(me); return out({ok: 1, f, s});
     }
     if (p === 'put') {
-      const look = () => [me.k, me.n, me.c, me.cl, me.o, me.ac, me.dc, !!d.on, me.w.slice(0, 3).map(w => w.k + w.c)].join(), was = look() + (me.on > t);
+      const look = () => [me.k, me.n, me.c, me.cl, me.o, me.ac, me.dc, me.ho || 0, !!d.on, me.w.slice(0, 3).map(w => w.k + w.c)].join(), was = look() + (me.on > t);
       if (d.k !== undefined) { if (!okKind(d.k)) return out({error: 'kind'}, 400); me.k = d.k; }
-      if (d.n !== undefined) me.n = nice(d.n, 8, me.n); for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc);
+      if (d.n !== undefined) me.n = nice(d.n, 8, me.n); for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc); if (d.ho !== undefined) me.ho = num(d.ho, 4);
       if (d.w !== undefined) { const w = this.works(d.w, me.w); for (const x of me.w) if (x.ph && !w.some(y => y.i === x.i)) await this.st.delete(`p:${me.id}:${x.i}`); me.w = w; }
       // 오늘 뜬 단의 합을 받아서 늘어난 만큼만 나무에 입힌다 (여러 번 보내도 두 번 세지 않는다)
       let tr = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
