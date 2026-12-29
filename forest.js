@@ -9,6 +9,7 @@ const FOLK0 = Math.floor(Date.UTC(2026, 11, 28) / DAY), FOLK = [
   {n: '알록이', k: 'chick', c: '#F2C25B', cl: '#B79CCB', ac: 'ribbon', o: '#F0C878', h: [9, 12], pd: 7, pre: 51, nd: '코바늘 4mm', p: [['무지개 담요', 'blanket', '#E58A9A', 140, ['#F2C25B', '#8FB3CC']], ['알록달록 양말', 'sock', '#B79CCB', 50, ['#93B08C']]]},
   {n: '꾸벅이', k: 'koala', c: '#B9B4C4', cl: '#F3E3C8', ac: 'hat', o: '#7E8CB8', h: [23, 2], pd: 5, pre: 20, nd: '대바늘 6mm', p: [['밤하늘 조끼', 'vest', '#7E8CB8', 100], ['포근한 장갑', 'mitten', '#F3E3C8', 40]]},
   {n: '첫코', k: 'hog', c: '#C9A98A', cl: '#F09A9F', ac: 'flower', o: '#F09A9F', h: [17, 19], pd: 3, pre: 5, nd: '코바늘 5mm', p: [['첫 컵받침', 'coaster', '#F09A9F', 15], ['둘째 컵받침', 'coaster', '#8FBAD6', 15], ['셋째 컵받침', 'coaster', '#F2C25B', 15]]},
+  {n: '솔솔이', k: 'panda', c: '#F6E3C5', cl: '#B79CCB', ac: 'glass', o: '#B99BD0', h: [15, 18], pd: 6, pre: 44, nd: '대바늘 4mm', p: [['라벤더 스웨터', 'sweater', '#B79CCB', 160], ['작은 곰 인형', 'toy', '#C9A98A', 36]]},
 ];
 const KAL_MAX = 12, KAL_MINE = 5, KAL_ALL = 3000, KAL_KEEP = 30 * DAY;  // 함뜨: 한 방에 열둘, 한 사람이 다섯 방, 끝나고 30일 뒤 지운다
 const GONE = ['h0wv1f6hzz'], PALS = 100, ASKS = 50;
@@ -92,7 +93,10 @@ export class Forest {
       for (const v of (await this.st.list({prefix: 'h:'})).values()) { this.H.set(v.id, v); this.key.set(v.a, v.id); if (v.st?.on && v.on > Date.now()) this.C.set(v.id, {...v.st}); }
       // 주인이 잘못 만들었다고 내린 집: 지도에서 빼되, 되돌릴 수 있게 따로 둔다
       for (const i of GONE) { const h = this.H.get(i); if (h) { await this.st.put('gone:' + i, h); await this.st.delete('h:' + i); this.H.delete(i); this.key.delete(h.a); } }
-      if (this.env.FOLK) for (const [i, b] of FOLK.entries()) { const id = 'cocofolk0' + (i + 1); if (!this.H.has(id)) { const now = Date.now(), h = {id, a: 'folk:' + id, ...this.place(''), n: this.freeName(b.n), k: b.k, c: b.c, cl: b.cl, ac: b.ac, dc: '00000', o: b.o, w: [], on: 0, t: now, b: now, g: [], rp: [], hid: 0, bot: i + 1}; this.H.set(id, h); await this.st.put('h:' + id, h); } }
+      // 코코 주민은 숲마다 한 집씩 산다 (i번째 주민은 i번째 숲). 그 숲이 꽉 찼으면 빈 터가 있는 앞 숲으로
+      if (this.env.FOLK) for (const [i, b] of FOLK.entries()) { const id = 'cocofolk0' + (i + 1), f = i + 1, e = this.lots(f), at = e.length ? {f, s: e[0]} : this.place(''); let h = this.H.get(id);
+        if (!h) { const now = Date.now(); h = {id, a: 'folk:' + id, ...at, n: this.freeName(b.n), k: b.k, c: b.c, cl: b.cl, ac: b.ac, dc: '00000', o: b.o, w: [], on: 0, t: now, b: now, g: [], rp: [], hid: 0, bot: i + 1}; this.H.set(id, h); await this.st.put('h:' + id, h); }
+        else if (h.f !== f && e.length) { h.f = f; h.s = e[0]; await this.st.put('h:' + id, h); } }
       this.A = await this.st.list({prefix: 'al:'});
       this.tr = (await this.st.get('tree')) || {n: 1, r: 0, g: 300, d: 0, s: [], by: {}, nx: []};
     });
