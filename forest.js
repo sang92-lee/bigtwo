@@ -348,6 +348,8 @@ export class Forest {
   tell(o, ok, not) { const s = JSON.stringify(o); for (const w of this.socks()) if (w !== not && (!ok || ok(w.deserializeAttachment()))) try { w.send(s); } catch (e) {} }
   seen(h) { this.tell({u: h.id, f: h.f}, b => b.p || b.s || (h.fr || []).includes(b.id)); }  // 모습이나 집이 바뀌면 숲을 보는 사람에게 바로 알린다
   // 앉은 채로 뜨기 시작하거나 쉬거나 인사하면 바로 알린다. 같은 사람 일로는 1.5초에 한 번만
+  // 모임터 온기: 자리마다 같이 뜬 단수. 사람이 다 떠나고 10분이 지나면 처음으로 돌아간다 (저장하지 않는다)
+  fire(q, t) { this.F ||= new Map(); const k = q.r + ':' + q.g; let f = this.F.get(k); if (!f || t - f.t > 6e5) { f = {n: 0, t, bt: t}; this.F.set(k, f); } return f; }
   stir(q, yes, t) { if (yes && t - (q.ct || 0) > 1500) { q.ct = t; this.sat(); } }
   sat() { this.tell({c: 1}, b => b.p || b.s); }  // 누가 앉거나 일어나면 숲을 보는 사람에게 바로 알린다
   count(not) { const n = new Set(); for (const w of this.socks()) if (w !== not) { const a = w.deserializeAttachment(); n.add(a.id || a.q); } this.tell({n: n.size}, null, not); }
@@ -589,7 +591,8 @@ export class Forest {
       if (!me.st || me.st.r !== q.r || me.st.g !== q.g || me.st.on !== q.on || me.st.y !== q.y || Math.abs(me.st.s - q.s) > 6e4) { me.st = {...q}; if (q.on && !(me.on > t)) me.on = t + DAY / 2; await this.save(me); }
       const l = []; for (const [i, v] of this.C) { const h = this.H.get(i); if (i !== me.id && h && !h.hid && v.r === r && v.g === q.g) l.push({id: i, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: v.y, on: v.on, tm: v.on ? Math.round((t - v.s) / 1000) : 0, hk: v.h, e: t - v.et < 40000 ? v.e : null, b: v.b}); }
       if (q.g === 1) for (const h of this.H.values()) if (h.bot && (h.bot - 1) % CAMPS === r) { const v = this.folkSeat(h, t); if (v) l.push({id: h.id, ...v, e: null, b: h.cb}); }
-      return out({g: q.g, l: l.sort((a, b) => a.b - b.b)});
+      const f = this.fire(q, t); f.t = t; if (l.some(v => String(v.id).startsWith('cocofolk') && v.on)) { const k = Math.floor((t - f.bt) / 45000); if (k > 0) { f.n += Math.min(k, 3); f.bt = t; } } else f.bt = t;
+      return out({g: q.g, l: l.sort((a, b) => a.b - b.b), f: f.n});
     }
     if (p === 'move') {  // 빈 터로 집 옮기기
       const f = Math.floor(+d.f), s = Math.floor(+d.s), last = Math.max(6, ...[...this.H.values()].map(h => h.f));
@@ -604,10 +607,12 @@ export class Forest {
       if (nn !== me.n) { me.n = nn; me.nc = 1; } for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc); if (d.ho !== undefined) me.ho = num(d.ho, 5);
       if (d.w !== undefined) { const w = this.works(d.w, me.w); for (const x of me.w) if (x.ph && !w.some(y => y.i === x.i)) await this.st.delete(`p:${me.id}:${x.i}`); me.w = w; }
       // 오늘 뜬 단의 합을 받아서 늘어난 만큼만 나무에 입힌다 (여러 번 보내도 두 번 세지 않는다)
-      let tr = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
-        const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (me.kr?.[0] === kr[0] && n < was) { this.treeSub(me.id, was - n); me.kr = [kr[0], n]; await this.st.put('tree', this.tr); } else if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
+      let tr = 0, fd = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
+        const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (me.kr?.[0] === kr[0] && n < was) { fd = n - was; this.treeSub(me.id, was - n); me.kr = [kr[0], n]; await this.st.put('tree', this.tr); } else if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; fd = tr; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
       }
       { const ku = num(d.ku, 500); if (ku > 0) { this.treeSub(me.id, ku); await this.st.put('tree', this.tr); } }
+      // 모임터에 앉아 올린 단은 그 자리의 온기가 된다. 줄이면 같이 줄고, 같이 앉은 사람에게 바로 알린다
+      { const q = this.C.get(me.id); if (fd && q && d.cp !== 0) { const f = this.fire(q, t); f.n = Math.max(0, f.n + Math.max(-50, Math.min(50, fd))); f.t = t; this.tell({fr: [me.id, f.n, fd]}, b => { const v = b.id && this.C.get(b.id); return v && v.r === q.r && v.g === q.g; }); } }
       me.on = d.on === 2 ? t + 12e5 : d.on ? t + DAY / 2 : 0;  // 화면을 끄거나 딴 앱을 봐도 쉬기를 누를 때까지 뜨는 중. 깜빡 잊은 경우만 열두 시간 뒤에 풀린다
       if (d.cp === 0) { if (this.C.delete(me.id)) this.sat(); delete me.st; }
       else { const q = this.C.get(me.id), on = d.on === 2 ? null : d.on ? 1 : 0; if (q && on !== null && q.on !== on) { q.on = on; q.t = t; if (on) q.s = t; me.st = {...q}; this.stir(q, 1, t); } else if (!d.on && me.st) me.st.on = 0; }
