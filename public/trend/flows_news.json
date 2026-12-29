@@ -1,7 +1,7 @@
 {
- "t": "2026-12-29T18:27:52+09:00",
+ "t": "2026-12-29T20:27:34+09:00",
  "n": 400,
- "new": 7,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -134,48 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-22 08:14",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스 이틀 새 14%↑…하나證, 램프 매각에 '선택과 집중' 의지 확인 - 매일일보",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0xcHA0QUJHTHNzNEZ6UElTVmRVVEtYOWtDRTRCVVFyeHFHNVRFOENRd3BIWmtObDNkOFJIREtGT0tvNmxvU0oxTVZsTFNQTmJHS2FZNVlTVEZ4QUJJWUs4NGo1YlI?oc=5",
-   "src": "매일일보",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 08:25",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화오션, LNG선 10척 3조2천억원 수주 - 데일리바이트",
-   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQM0xwQmJCOVdTdWlCN0RVUTBzT2I1MVcwbmFqeDhoWUJ4ZDRLcUJyRzdiNHhKUzVqZGVpZXpWRmFWNU1Uem05dHQ5dXNIc0NwalFvZ2dhYmM3Yk1yWnVBVGU2QWNmMWIwYXRwbFJLa1N1alowTlpRSjNETzVJY3RYRkswZmY5U2RVcmRxNWJQMjZ1c1hMSVE?oc=5",
-   "src": "데일리바이트",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-22 08:27",
-   "s": "352820.KS",
-   "nm": "하이브",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "",
-   "t": "경쟁사 시상식에 간판 가수 보낼까…하이브, HLL 인수전에 주주들 애탄다 - 뉴스버즈",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5IM3BwYVFUQ1BXY20tUi1kZ3VFT0VWN1JxUEhRNFEyWUtoY2ZLajIyN0tJYUZQMTNyc2lrZTV2UHAzcWgwbW5vM2hiblI5LUVBVWZXUUZfU2hxVVVGendtTzlTbmZMZy1COVVPLQ?oc=5",
-   "src": "뉴스버즈",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-22 08:31",
    "s": "012330.KS",
@@ -2767,7 +2725,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 124
+   "more": 125
   },
   {
    "d": "2026-12-24 11:35",
@@ -3096,7 +3054,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 187
+   "more": 188
   },
   {
    "d": "2026-12-24 16:20",
@@ -3521,7 +3479,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 55
   },
   {
    "d": "2026-12-25 09:00",
@@ -4152,7 +4110,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 30
+   "more": 32
   },
   {
    "d": "2026-12-27 14:47",
@@ -4377,7 +4335,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-28 07:23",
@@ -4561,7 +4519,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 14
   },
   {
    "d": "2026-12-28 09:28",
@@ -4590,7 +4548,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 74
+   "more": 80
   },
   {
    "d": "2026-12-28 10:10",
@@ -4619,7 +4577,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 12
+   "more": 13
   },
   {
    "d": "2026-12-28 10:22",
@@ -4690,7 +4648,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 44
   },
   {
    "d": "2026-12-28 11:35",
@@ -4916,7 +4874,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 30
+   "more": 33
   },
   {
    "d": "2026-12-28 14:22",
@@ -5127,7 +5085,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 15
   },
   {
    "d": "2026-12-28 19:05",
@@ -5577,7 +5535,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-29 13:08",
@@ -5592,7 +5550,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-29 13:11",
@@ -5775,7 +5733,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-29 17:40",
@@ -5790,7 +5748,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-29 17:43",
@@ -5805,6 +5763,48 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-29 19:13",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Broadcom CEO Hock Tan Delivers Bad News for Nvidia Stock Investors. Is It Time to Sell?",
+   "u": "https://www.fool.com/investing/2026/12/29/broadcom-hock-tan-bad-news-nvidia-stock-time-to-sell/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 19:13",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Broadcom CEO Hock Tan Delivers Bad News for Nvidia Stock Investors. Is It Time to Sell?",
+   "u": "https://www.fool.com/investing/2026/12/29/broadcom-hock-tan-bad-news-nvidia-stock-time-to-sell/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 20:18",
+   "s": "207940.KS",
+   "nm": "삼성바이오로직스",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "삼성바이오로직스, 유럽에서 1803억 규모 위탁생산 추가 수주 - 뉴스1",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBSZktvdVI1b0RfQXZxMURsUVJfU1pIQkFqX2x0Rld6VGU0X28wSUZiVGtxWDRWR1BFVXhYa0F3a3RjVE02OU1PdjI0U3lhTE5FWkE?oc=5",
+   "src": "뉴스1",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }
