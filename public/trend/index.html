@@ -245,7 +245,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .rowi .r .val{font-size:17px;font-weight:600;letter-spacing:-.02em}.rowi .r .val+span{font-size:15px;font-weight:600}
 .more>summary{font-size:15px;font-weight:600;color:var(--link);min-height:44px}.more>summary::after{border-color:var(--link)}
 /* 12. 판정·설명 상자 ------------------------------------------------- */
-.verdict{display:grid;gap:4px;border-radius:var(--r-inner);padding:12px 14px}.verdict b{font-size:17px;font-weight:600}.verdict b.vbig{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.verdict{display:grid;gap:4px;border-radius:var(--r-inner);padding:12px 14px}.grp>.verdict{padding-inline:16px}.verdict b{font-size:17px;font-weight:600}.verdict b.vbig{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
 .verdict.ok{background:var(--ok-bg)}.verdict.bad{background:var(--bad-bg)}.verdict.info{background:var(--info-bg)}.verdict.meh{background:var(--meh-bg)}
 .dlist{display:grid;background:var(--soft);border-radius:14px;overflow:hidden}.grp>.dlist{background:var(--card);border-radius:var(--r-card)}
 .dsec{display:grid;gap:3px;padding:12px 14px}.dsec+.dsec{border-top:.5px solid var(--line)}button.dsec{border:0;border-radius:0;background:none;text-align:left;cursor:pointer;width:100%}
@@ -560,9 +560,9 @@ function draw(cv,q,o={}){
   { // gutter: every label lives right of the chart so nothing covers a candle
     if(o.w52){if(q.hi52[0]>=s)tags.push({v:q.hi52[1],t:'1년최고',col:'--up'});if(q.lo52[0]>=s)tags.push({v:q.lo52[1],t:'1년최저',col:'--down'})}
     tags.forEach(a=>a.y=Math.min(ph-6,Math.max(top+6,y(a.v))));tags.sort((a,b)=>a.y-b.y);
-    for(let k=1;k<tags.length;k++)if(tags[k].y-tags[k-1].y<15)tags[k].y=tags[k-1].y+15;
-    if(tags.length&&tags[tags.length-1].y>ph+4)tags[tags.length-1].y=ph+4;for(let k=tags.length-2;k>=0;k--)if(tags[k+1].y-tags[k].y<15)tags[k].y=tags[k+1].y-15;
-    c.font='500 11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';c.fillStyle=css('--muted');ticks.forEach(v=>{const yy=y(v);if(!tags.some(a=>Math.abs(a.y-yy)<12))c.fillText(+v.toFixed(1),W-R+6,yy+4)});
+    for(let k=1;k<tags.length;k++)if(tags[k].y-tags[k-1].y<17)tags[k].y=tags[k-1].y+17;
+    if(tags.length&&tags[tags.length-1].y>ph+4)tags[tags.length-1].y=ph+4;for(let k=tags.length-2;k>=0;k--)if(tags[k+1].y-tags[k].y<17)tags[k].y=tags[k+1].y-17;
+    c.font='500 11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';c.fillStyle=css('--muted');ticks.forEach(v=>{const yy=y(v);if(!tags.some(a=>Math.abs(a.y-yy)<15))c.fillText(+v.toFixed(1),W-R+6,yy+4)});
     c.font='600 11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';tags.forEach(a=>{const col=css(a.col),gx=W-R+4,gw=R-6;c.strokeStyle=col;c.globalAlpha=.5;c.lineWidth=1;c.beginPath();c.moveTo(W-R-2,y(a.v));c.lineTo(gx,a.y);c.stroke();c.globalAlpha=1;
       c.fillStyle=col+'26';c.beginPath();c.roundRect?c.roundRect(gx,a.y-8,gw,16,8):c.rect(gx,a.y-8,gw,16);c.fill();c.fillStyle=a.dark?'#8a6d00':col;let t=a.t;while(c.measureText(t).width>gw-12&&t.length>1)t=t.slice(0,-1);c.fillText(t,gx+6,a.y+4)});
   }
@@ -571,10 +571,11 @@ function draw(cv,q,o={}){
   if(o.volZone){c.fillStyle=css('--base')+'22';c.fillRect(x(L-10)-cw/2,vt,cw*10,vh)}
   for(let i=s;i<=end;i++){const b=q.bars[i];c.fillStyle=(b[3]>=b[0]?up:dn)+(i===end?'':'55');const h=Math.min(b[4],cap)/cap*vh;c.fillRect(x(i)-Math.max(1,cw*0.7)/2,vt+vh-h,Math.max(1,cw*0.7),h)}
   c.strokeStyle=css('--muted');c.lineWidth=1;c.beginPath();for(let i=s;i<=end;i++){const v=avgVol(q,i)/cap*vh;i===s?c.moveTo(x(i),vt+vh-v):c.lineTo(x(i),vt+vh-v)}c.stroke();
-  c.fillStyle=css('--muted');c.font='11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';c.fillText('거래량 · 선 = 50일 평균',2,vt+10);
+  let vx=2;const VF='11px "Pretendard Variable",Pretendard,-apple-system,sans-serif';
   if(o.volLabel){c.save();c.font='600 11px "Pretendard Variable",Pretendard,sans-serif';const t=o.volLabel,tw=c.measureText(t).width,tx2=Math.max(140,x(end)-10-tw);c.fillStyle=css('--card');c.fillRect(tx2-4,vt,tw+8,14);c.fillStyle=css('--ink');c.textAlign='left';c.fillText(t,tx2,vt+10);c.restore()}
   const xd=x(L);c.strokeStyle=css('--muted');c.globalAlpha=.6;c.setLineDash([2,3]);c.beginPath();c.moveTo(xd,top);c.lineTo(xd,H-14);c.stroke();c.setLineDash([]);c.globalAlpha=1;
-  if(!o.entry||o.end>L){const lbl=o.end>L?'산 날':'오늘',tw=c.measureText(lbl).width+10,xx=Math.max(2,Math.min(xd-tw/2,W-R-tw));c.fillStyle=css('--track');c.beginPath();c.roundRect?c.roundRect(xx,H-14,tw,14,7):c.rect(xx,H-14,tw,14);c.fill();c.fillStyle=css('--ink');c.font='bold 11px "Pretendard Variable",Pretendard,sans-serif';c.fillText(lbl,xx+5,H-3)}
+  if(!o.entry||o.end>L){const lbl=o.end>L?'산 날':'오늘',tw=c.measureText(lbl).width+10,xx=Math.max(2,Math.min(xd-tw/2,W-R-tw));c.fillStyle=css('--track');c.beginPath();c.roundRect?c.roundRect(xx,H-14,tw,14,7):c.rect(xx,H-14,tw,14);c.fill();c.fillStyle=css('--ink');c.font='bold 11px "Pretendard Variable",Pretendard,sans-serif';c.fillText(lbl,xx+5,H-3);vx=xx<118?xx+tw+8:2}
+  c.fillStyle=css('--muted');c.font=VF;c.fillText('거래량 · 선 = 50일 평균',vx,H-3);
   cv._m={hi,lo,top,ph,W,R};
 }
 function chartCard(id,legendExtra){return el('div',{class:'card'},[el('canvas',{id,width:640,height:410,role:'img','aria-label':'주가 차트'}),
@@ -687,8 +688,8 @@ function step(){navDeep();
   if(!QOK){$('view').replaceChildren(el('div',{class:'card sub',text:'문제를 불러오는 중…'}));qLoad().then(ok=>{if(ok)step();else $('view').replaceChildren(el('div',{class:'card sub',text:'문제 데이터를 못 불러왔어요. 새로고침해 주세요.'}))});return}
   const V=$('view');V.replaceChildren();header();
   if(S.i>=S.list.length){return sessionEnd()}
-  const id=S.list[S.i];
-  V.append(el('div',{class:'top'},[el('button',{class:'linkbtn',type:'button',text:'그만하기',onclick:()=>S&&S.free?prac():home()}),el('div',{class:'pbar'},[el('i',{style:`width:${Math.round((S.i+1)/S.list.length*100)}%`})]),el('span',{class:'lv',text:`${S.i+1} / ${S.list.length}`})]));
+  const id=S.list[S.i],one=S.list.length===1,h1=document.querySelector('h1'),nm={replay:'실전 리플레이',real:'미너비니 실제 매매',trade:'매매 한 판'}[id];if(h1&&(nm||h1.textContent==='골라서 하기'))h1.textContent=nm||'수련';
+  V.append(one&&nm?backStudy():el('div',{class:'top'},[el('button',{class:'linkbtn',type:'button',text:'그만하기',onclick:()=>S&&S.free?prac():home()}),el('div',{class:'pbar'},[el('i',{style:`width:${Math.round((S.i+1)/S.list.length*100)}%`})]),el('span',{class:'lv',text:`${S.i+1} / ${S.list.length}`})]));
   if(S.retry.has(id)&&S.seenOnce?.has(id))V.append(el('p',{class:'sub',text:'아까 헷갈린 거, 한 번만 더 볼게요.'}));
   (S.seenOnce||(S.seenOnce=new Set())).add(id);
   if(id==='trade') return trade(V);
@@ -1123,7 +1124,7 @@ function trade(V){
   const L=q.look,ma50=q.ma[0],B=q.bars;
   const T={d:0,lots:[],stopPx:null,stop:null,realized:0,log:[],score:0,max:0,ev:{},marks:[],done:false,endNote:''};
   const cvId='cvT';
-  V.append(el('div',{class:'kicker',text:'실전 매매 한 판 · 산 뒤 120일을 하루씩'}));
+  V.append(el('div',{class:'kicker',text:'산 뒤 120일을 하루씩 · 일이 생길 때마다 골라요'}));
   V.append(chartCard(cvId,'세모 = 산 날 · 노란 점선 = 피벗(문턱) · 빨간 점선 = 손절선'));
   V.append(el('div',{class:'card'},[el('div',{class:'simbar',id:'simbar'})]));
   const box=el('div',{class:'card',id:'tbox'});V.append(box);
@@ -1336,7 +1337,7 @@ async function loadReplay(){if(RP.length)return RP;try{RP=await (await fetch('re
 let RM=[];async function loadReal(){if(RM.length)return RM;try{RM=await (await fetch('real.json?v=1')).json()}catch(e){RM=[]}return RM}
 // real=true: 미너비니 본인이 공개한 2021 대회 매수(real.json). 그가 산 날 40거래일 전부터 하루씩 열고, 끝에 그가 실제로 산 날을 보여 준다
 async function replay(V,real){
-  V.append(el('p',{class:'sub loading',text:'차트 불러오는 중…'}));const RPL=real?await loadReal():await loadReplay();V.replaceChildren();
+  const ld=el('p',{class:'sub loading',text:'차트 불러오는 중…'});V.append(ld);const RPL=real?await loadReal():await loadReplay();ld.remove();
   if(!RPL.length){V.append(el('div',{class:'card',text:'리플레이 데이터를 못 불러왔어요.'}));return}
   const seen=P.rpSeen||(P.rpSeen={});const fresh=RPL.filter(r=>!seen[r.id]);const R0=rnd(fresh.length?fresh:RPL);seen[R0.id]=today();
   const B=R0.bars,H0=R0.hist,ma=[sma(B,50),sma(B,150),sma(B,200)],rsAt=i=>R0.rs&&R0.rs[i]>=0?R0.rs[i]:null;   // 상대강도: 모델 v3와 같은 RS 순위(0~100)
@@ -1350,7 +1351,7 @@ async function replay(V,real){
   const openPnl=()=>G.lots.reduce((a,l)=>a+l.n*(px()/l.cost-1),0);
   const sell=(frac,price)=>{G.lots.forEach(l=>{const n=l.n*frac;G.realized+=n*(price/l.cost-1);G.cur.res+=n*(price/l.cost-1);l.n-=n});G.lots=G.lots.filter(l=>l.n>1e-9);if(!size()){G.cur.exit=G.i;G.trades.push(G.cur);G.cur=null;G.stopPx=null}};
   // layout
-  V.append(el('div',{class:'kicker',text:R0.ent!=null?'미너비니 실제 매매 · 2021년에 그가 산 종목 · 그가 산 날을 맞혀요':'실전 리플레이 · 실제 주가, 하루씩 · 언제 살지 직접 정해요'}));
+  V.append(el('div',{class:'kicker',text:R0.ent!=null?'2021년에 그가 산 종목 · 그가 산 날을 맞혀요':'실제 주가를 하루씩 · 언제 살지 직접 정해요'}));
   // 2026-12-03 해기 "문제 차트 밑에 버튼이 있어야 할 것 같아, 너무 멀어": 차트 → 단추 → 지금 상태 → 해설 순서.
   // 전에는 차트와 단추 사이에 차트 설명 세 줄·상태 줄·해설 카드가 끼어서, 하루 넘길 때마다 화면을 내려야 단추가 보였음. 차트 설명 글은 맨 아래로
   const cc=chartCard('cvR');V.append(cc);
