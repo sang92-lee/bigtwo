@@ -607,6 +607,7 @@ export class Forest {
       let tr = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
         const n = num(kr[1], 500), was = me.kr?.[0] === kr[0] ? me.kr[1] : 0; if (me.kr?.[0] === kr[0] && n < was) { this.treeSub(me.id, was - n); me.kr = [kr[0], n]; await this.st.put('tree', this.tr); } else if (!(me.kr?.[0] > kr[0]) && n > was) { tr = n - was; me.kr = [kr[0], n]; this.treeAdd(me.id, HEX.test(kr[2]) ? kr[2].toUpperCase() : '#C24D6B', tr, t); await this.st.put('tree', this.tr); }
       }
+      { const ku = num(d.ku, 500); if (ku > 0) { this.treeSub(me.id, ku); await this.st.put('tree', this.tr); } }
       me.on = d.on === 2 ? t + 12e5 : d.on ? t + DAY / 2 : 0;  // 화면을 끄거나 딴 앱을 봐도 쉬기를 누를 때까지 뜨는 중. 깜빡 잊은 경우만 열두 시간 뒤에 풀린다
       if (d.cp === 0) { if (this.C.delete(me.id)) this.sat(); delete me.st; }
       else { const q = this.C.get(me.id), on = d.on === 2 ? null : d.on ? 1 : 0; if (q && on !== null && q.on !== on) { q.on = on; q.t = t; if (on) q.s = t; me.st = {...q}; this.stir(q, 1, t); } else if (!d.on && me.st) me.st.on = 0; }
