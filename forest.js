@@ -94,7 +94,7 @@ export class Forest {
       // 주인이 잘못 만들었다고 내린 집: 지도에서 빼되, 되돌릴 수 있게 따로 둔다
       for (const i of GONE) { const h = this.H.get(i); if (h) { await this.st.put('gone:' + i, h); await this.st.delete('h:' + i); this.H.delete(i); this.key.delete(h.a); } }
       // 코코 주민은 숲마다 한 집씩 산다 (i번째 주민은 i번째 숲). 그 숲이 꽉 찼으면 빈 터가 있는 앞 숲으로
-      if (this.env.FOLK) for (const [i, b] of FOLK.entries()) { const id = 'cocofolk0' + (i + 1), f = i + 1, e = this.lots(f), pk = e.includes([7, 4, 10, 2, 9, 5][i]) ? [7, 4, 10, 2, 9, 5][i] : e[(i * 5 + 3) % (e.length || 1)], at = e.length ? {f, s: pk} : this.place('');  // 주민 집은 숲 안에서 저마다 다른 자리 let h = this.H.get(id);
+      if (this.env.FOLK) for (const [i, b] of FOLK.entries()) { const id = 'cocofolk0' + (i + 1), f = i + 1, e = this.lots(f), pk = e.includes([7, 4, 10, 2, 9, 5][i]) ? [7, 4, 10, 2, 9, 5][i] : e[(i * 5 + 3) % (e.length || 1)], at = e.length ? {f, s: pk} : this.place(''); let h = this.H.get(id);
         if (!h) { const now = Date.now(); h = {id, a: 'folk:' + id, ...at, n: this.freeName(b.n), k: b.k, c: b.c, cl: b.cl, ac: b.ac, dc: '00000', o: b.o, w: [], on: 0, t: now, b: now, g: [], rp: [], hid: 0, bot: i + 1, rs: 1}; this.H.set(id, h); await this.st.put('h:' + id, h); }
         else if ((h.f !== f || !h.rs) && e.length) { h.f = f; h.s = pk; h.rs = 1; await this.st.put('h:' + id, h); } }
       this.A = await this.st.list({prefix: 'al:'});
