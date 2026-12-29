@@ -211,7 +211,7 @@ export class Forest {
     if (this.slow((nw ? 'an' : 'ai') + ip, nw ? 20 : 30, 6e5) || (!nw && (this.slow('au' + u + ip, 10, 6e5) || this.slow('ag' + u, 60, 6e5)))) return out({error: 'slow'}, 429);
     const was = await this.st.get('u:' + u);
     if (!nw) { if (!was || was.a !== na) return out({error: 'login'}, 401); return out({id: this.H.get(this.key.get(na))?.id || ''}); }
-    if (was) return out({error: 'taken'}, 409); if (BAD.test(id)) return out({error: 'bad'}, 400);
+    if (was) return was.a === na ? out({id: this.H.get(this.key.get(na))?.id || ''}) : out({error: 'taken'}, 409); if (BAD.test(id)) return out({error: 'bad'}, 400);
     if (me && await this.st.get('k:' + a)) return out({error: 'has'}, 409);
     await this.st.put('u:' + u, {a: na, t: Date.now()}); await this.st.put('k:' + na, u);
     if (me) { this.key.delete(a); me.a = na; this.key.set(na, me.id); await this.save(me); }  // 쓰던 집을 계정에 잇는다
@@ -267,15 +267,15 @@ export class Forest {
     const i = u.searchParams.get('i') || '', at = 'bf:' + k + ':' + i;
     if (p === 'blob') {
       if (!/^[A-Za-z0-9]{4,40}$/.test(i)) return out({error: 'bad'}, 400);
-      if (G) { const b = await this.st.get(at); return b ? new Response(b, {headers: {'content-type': 'image/jpeg', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'"}}) : out({error: 'none'}, 404); }
-      const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 500000) return out({error: 'big'}, 413); if (b.length < 100 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) return out({error: 'jpeg'}, 400);
+      if (G) { const b = await this.st.get(at); const f = b && new Uint8Array(b)[0]; return b ? new Response(b, {headers: {'content-type': f === 0x89 ? 'image/png' : f === 0x52 ? 'image/webp' : 'image/jpeg', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'"}}) : out({error: 'none'}, 404); }
+      const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 500000) return out({error: 'big'}, 413); if (b.length < 100 || !(b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff || b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 || b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42)) return out({error: 'jpeg'}, 400);
       const l = await this.st.get('bi:' + k) || []; if (!l.includes(i)) { if (l.length >= 150) return out({error: 'full'}, 413); l.push(i); await this.st.put('bi:' + k, l); }
       await this.st.put(at, b); return out({ok: 1});
     }
-    const was = await this.st.get('b:' + k), v = Math.floor(+u.searchParams.get('v')) || 0;
+    const b = G ? null : new Uint8Array(await req.arrayBuffer()), was = await this.st.get('b:' + k), v = Math.floor(+u.searchParams.get('v')) || 0;
     if (G) return !was ? out({v: 0}) : was.v === v ? out({v, same: 1}) : out({v: was.v, s: new TextDecoder().decode(was.b)});
     if ((was?.v || 0) !== v) return out({error: 'old'}, 409);
-    const b = new Uint8Array(await req.arrayBuffer()); if (b.length > 1200000) return out({error: 'big'}, 413);
+    if (b.length > 1200000) return out({error: 'big'}, 413);
     const s = new TextDecoder().decode(b); try { if (!Array.isArray(JSON.parse(s).s.projects)) throw 0; } catch (e) { return out({error: 'json'}, 400); }
     const nv = Math.max(Date.now(), v + 1); await this.st.put('b:' + k, {v: nv, b});
     const l = await this.st.get('bi:' + k) || [], keep = l.filter(x => s.includes('"' + x + '"')); if (keep.length !== l.length) { for (const x of l) if (!keep.includes(x)) await this.st.delete('bf:' + k + ':' + x); await this.st.put('bi:' + k, keep); }
@@ -366,11 +366,11 @@ export class Forest {
     if (typeof d.k === 'string') { this.count(); ws.send(JSON.stringify({me: a.id})); }
     if ('p' in d && a.id && !a.r) { if (a.p) this.tell({p: [a.id, ...a.p]}, b => near(b.p || b.s, a.p), ws); if (was && (!a.p || !near(was, a.p))) this.tell({b: a.id}, null, ws); }
     const s = xy(d.s); if (s) { a.s = s; ws.serializeAttachment(a); const l = []; for (const w of this.socks()) { const b = w.deserializeAttachment(); if (w !== ws && b.id && b.id !== a.id && near(s, b.p) && l.length < 60) l.push([b.id, ...b.p]); } ws.send(JSON.stringify({l})); }
-    if ('r' in d || d.rp) { this.room(ws, a, h, d); a = ws.deserializeAttachment(); }
+    if ('r' in d || d.rp) { this.sqRoom(ws, a, h, d); a = ws.deserializeAttachment(); }
     if (typeof d.c === 'string') await this.talk(ws, a, h, d.c);
   }
   // 방: 주인과 뜨친만 들어온다. 같은 방에 있는 사람끼리만 자리와 말을 주고받는다 (여섯까지, 저장하지 않는다)
-  room(ws, a, h, d) {
+  sqRoom(ws, a, h, d) {
     const same = r => b => b.r === r, say = o => { try { ws.send(JSON.stringify(o)); } catch (e) {} }, bit = (x, o) => [o.id, o.n, o.k, o.c, o.cl, o.ac, ...x, (o.w && o.w[0] && o.w[0].c) || '', o.w && o.w[0] && /코바늘/.test(o.w[0].nd || '') ? 1 : 0];
     if ('r' in d) {
       if (a.r) { this.tell({ro: a.id}, same(a.r), ws); a.r = null; a.rp = null; }
@@ -571,7 +571,7 @@ export class Forest {
       if (this.slow('al' + await hash(req.headers.get('cf-connecting-ip') || ''), 120, 36e5)) return out({error: 'slow'}, 429);
       let h = ''; try { const x = new URL(d.ep); if (x.protocol === 'https:' && !x.port && d.ep.length < 1000) h = x.hostname; } catch (e) {}
       if (!PUSH.test(h)) return out({error: 'bad'}, 400);
-      const k = 'al:' + await hash(d.ep), l = (Array.isArray(d.l) ? d.l : []).slice(0, 10).filter(q => Array.isArray(q) && Number.isFinite(q[0]) && q[0] > t - 6e4 && q[0] < t + 2 * DAY).map(q => [Math.floor(q[0]), q[1] ? 1 : 0]);
+      const k = 'al:' + await hash(d.ep), l = (Array.isArray(d.l) ? d.l : []).slice(0, 20).filter(q => Array.isArray(q) && Number.isFinite(q[0]) && q[0] > t - 6e4 && q[0] < t + 60 * DAY).map(q => [Math.floor(q[0]), q[1] ? 1 : 0]);
       if (l.length) { if (!this.A.has(k) && this.A.size >= 6000) return out({error: 'full'}, 503); const v = {ep: d.ep, l}; this.A.set(k, v); await this.st.put(k, v); } else if (this.A.delete(k)) await this.st.delete(k);
       await this.wake(); return out({ok: 1, n: l.length});
     }
