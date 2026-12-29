@@ -431,21 +431,24 @@ export class Forest {
   }
   async bd() { if (!this.B) this.B = new Map([...(await this.st.list({prefix: 'bd:'})).values()].map(q => [q.i, q])); return this.B; }
   async bdDel(q) { this.B.delete(q.i); await this.st.delete('bd:' + q.i); await this.st.delete('bp:' + q.i); }
-  bdView(q, me, full) { const l = q.c.filter(c => !c.r || c.r.length < 3); return {i: q.i, t: q.t, k: q.k, x: full ? q.x : q.x.slice(0, 160), w: q.w, n: this.H.get(q.w)?.n || q.n, ph: q.ph || 0, th: q.l.length, my: !!me && q.w === me.id, ty: !!me && q.l.includes(me.id), cn: l.length, ...(full ? {c: l.map(c => ({i: c.i, t: c.t, x: c.x, w: c.w, n: this.H.get(c.w)?.n || c.n, my: !!me && c.w === me.id}))} : {})}; }
+  bdView(q, me, full) { const l = q.c.filter(c => !c.r || c.r.length < 3); return {i: q.i, t: q.t, k: q.k, x: full ? q.x : q.x.slice(0, 160), w: q.w, n: this.H.get(q.w)?.n || q.n, ph: q.ph || 0, th: q.l.length, my: !!me && q.w === me.id, ty: !!me && q.l.includes(me.id), cn: l.length, ...(q.k === 3 ? {u: q.u || 0, sn: q.s.length, sv: !!me && q.s.includes(me.id), ...(me && (q.w === me.id || q.s.includes(me.id)) ? {a: q.a} : {})} : {}), ...(full ? {c: l.map(c => ({i: c.i, t: c.t, x: c.x, w: c.w, n: this.H.get(c.w)?.n || c.n, my: !!me && c.w === me.id}))} : {})}; }
   async board(d, me, t) {
     const B = await this.bd(), q = B.get(String(d.i || '')), own = OWN.includes(me.id), put = v => this.st.put('bd:' + v.i, v);
     if (d.op === 'new' || d.op === 're') {
       if (me.hid) return out({error: 'none'}, 404); if (me.mt > t) return out({error: 'mute', d: Math.ceil((me.mt - t) / DAY)}, 403);
       const x = String(d.x || '').normalize('NFC').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, d.op === 'new' ? 600 : 300); if (!x) return out({error: 'bad'}, 400);
       const f = await this.foul(me, x, t); if (f) return out({error: f.x === 'bad' ? 'foul' : f.x, d: f.d, n: f.n}, f.x === 'link' ? 400 : 403);
-      if (d.op === 'new' && [...B.values()].some(v => v.w === me.id && v.x === x && t - v.t < DAY)) return out({error: 'spam'}, 403);
+      const qk = d.op === 'new' && num(d.k, 3) === 3, qa = num(d.a, 999); if (qk && (!qa || this.slow('bq' + me.id, 5, DAY))) return out({error: qa ? 'slow' : 'bad'}, qa ? 429 : 400);
+      if (d.op === 'new' && !qk && [...B.values()].some(v => v.w === me.id && v.x === x && t - v.t < DAY)) return out({error: 'spam'}, 403);
       if (this.slow('bd' + d.op + me.id, d.op === 'new' ? 5 : 20, 36e5)) return out({error: 'slow'}, 429);
       if (d.op === 're') { if (!q || q.hid) return out({error: 'none'}, 404); if (q.c.length >= 50) return out({error: 'full'}, 409); q.c.push({i: newId(), w: me.id, n: me.n, x, t}); await put(q); return out(this.bdView(q, me, 1)); }
-      const v = {i: newId(), t, k: num(d.k, 2), x, w: me.id, n: me.n, ph: 0, c: [], l: [], r: [], hid: 0}; B.set(v.i, v); await put(v);
+      const v = {i: newId(), t, k: num(d.k, 3), x, w: me.id, n: me.n, ph: 0, c: [], l: [], r: [], hid: 0, ...(qk ? {a: qa, u: num(d.u, 2), s: []} : {})}; B.set(v.i, v); await put(v);
       if (B.size > 300) for (const o of [...B.values()].sort((a, b) => a.t - b.t).slice(0, B.size - 300)) await this.bdDel(o);
       return out(this.bdView(v, me, 1));
     }
     if (!q || (q.hid && !own)) return out({error: 'none'}, 404); const c = d.c ? q.c.find(c => c.i === d.c) : null; if (d.c && !c) return out({error: 'none'}, 404);
+    // 세어 보기 퀴즈: 한 문제에 하루 세 번까지 답한다. 정답은 낸 사람과 맞힌 사람에게만 보인다
+    if (d.op === 'guess') { if (q.k !== 3 || !q.ph || q.hid || q.w === me.id) return out({error: 'none'}, 404); if (!q.s.includes(me.id)) { if (this.slow('bg' + q.i + me.id, 3, DAY)) return out({error: 'tries'}, 429); if (num(d.v, 999) !== q.a) return out({ok: 0}); if (q.s.length < 1000) q.s.push(me.id); await put(q); } return out({ok: 1, a: q.a, sn: q.s.length}); }
     if (d.op === 'th') { if (q.w !== me.id) { if (q.l.includes(me.id)) q.l = q.l.filter(i => i !== me.id); else if (q.l.length < 500) q.l.push(me.id); await put(q); } return out({th: q.l.length, ty: q.l.includes(me.id)}); }
     if (d.op === 'del') { if (!own && (c || q).w !== me.id) return out({error: 'none'}, 404); if (c) { q.c = q.c.filter(v => v !== c); await put(q); } else await this.bdDel(q); return out({ok: 1}); }
     if (d.op === 'rep') { const v = c || q; if (v.w === me.id) return out({error: 'none'}, 404); if (this.slow('br' + me.id, 10, 36e5)) return out({error: 'slow'}, 429); v.r ||= []; if (!v.r.includes(me.id) && t - (me.b || t) > DAY) v.r.push(me.id); if (!c && q.r.length >= 3) q.hid = 1; await put(q); await this.vocAdd('r', this.H.get(v.w) || {id: v.w, n: v.n}, why(d) + '정보원 글: ' + v.x.slice(0, 200), t); return out({ok: 1}); }
@@ -479,7 +482,7 @@ export class Forest {
     }
     if (G && p === 'board') {
       const B = await this.bd(), i = u.searchParams.get('i'), ok = q => q && !q.hid && !this.H.get(q.w)?.hid; if (i) { const q = B.get(i); return ok(q) ? out(this.bdView(q, me, 1)) : out({error: 'none'}, 404); }
-      const k = u.searchParams.get('k'), b = +u.searchParams.get('b') || Infinity, l = [...B.values()].filter(q => ok(q) && q.t < b && (!k || q.k === +k)).sort((x, y) => y.t - x.t); return out({l: l.slice(0, 20).map(q => this.bdView(q, me)), more: l.length > 20});
+      const k = u.searchParams.get('k'), b = +u.searchParams.get('b') || Infinity, l = [...B.values()].filter(q => ok(q) && q.t < b && (k ? q.k === +k : q.k !== 3) && (q.k !== 3 || q.ph || q.w === me?.id)).sort((x, y) => y.t - x.t); return out({l: l.slice(0, 20).map(q => this.bdView(q, me)), more: l.length > 20});
     }
     if (G && p === 'yarn') return out({on: this.env.ANTHROPIC_API_KEY ? 1 : 0});
     if (G && p === 'map') {
