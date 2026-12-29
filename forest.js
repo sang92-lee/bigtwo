@@ -22,7 +22,7 @@ const LINK = /https?:|www\.|[a-z0-9]\.(com|net|org|kr|jp|me|io|gg|ly|xyz)\b|@|�
 const OWN = ['gohshli29z'];  // 의견과 신고를 읽는 집(만든 사람)
 const HEX = /^#[0-9a-f]{6}$/i, ID = /^[a-z0-9]{10}$/;
 const ACC = v => /^[a-z]{1,12}$/.test(v) ? v : '';
-const DC = v => /^[0-9]{5}$/.test(v) ? v : '00000'; const RM = v => typeof v === 'string' && (/^[2-5][0-9a-z]{6,31}$/.test(v) || /^z[2-5](?:[fw][0-9a-z]{5}){0,42}$/.test(v)) ? v : '';
+const DC = v => /^[0-9]{5}$/.test(v) ? v : '00000'; const RM = v => typeof v === 'string' && (/^[2-5][0-9a-z]{6,31}$/.test(v) || /^z[2-5](?:[fw][0-9a-z]{5}){0,42}$/.test(v) || /^y[2-5][01](?:[fwkb][0-9a-z]{7}){0,60}$/.test(v)) ? v : '';
 const RPY = ['욕설이나 괴롭힘', '야하거나 불쾌한 내용', '광고나 도배', '전화번호 같은 개인 정보', '다른 이유'];
 const why = d => (RPY[d.y] && Number.isInteger(d.y) ? `[${RPY[d.y]}] ` + (d.yx ? text(d.yx, 200) + ' / ' : '') : '');
 const text = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
