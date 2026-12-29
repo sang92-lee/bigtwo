@@ -195,8 +195,9 @@ export class Forest {
     const tot = Math.max(0, b.pre + Math.floor((dn + Math.min(hr, len) / len) * b.pd) - (b.fr || 0) * Math.floor(dn / 5)), C = b.p.reduce((n, q) => n + q[3], 0), cy = Math.floor(tot / C);
     let r = tot % C, j = 0; while (r >= b.p[j][3]) r -= b.p[j++][3];
     const mk = (i, r, d) => { const [n, k, c, g, m] = b.p[i], id = 'fk' + cy + 'x' + i, was = h.w.find(x => x.i === id); return {i: id, n, k, c, m: m || [], fz: 0, r, g, u: '단', t: 0, d, y: '', nd: b.nd, ph: 0, ...(was?.ch ? {ch: was.ch} : {})}; };
-    h.w = [mk(j, r, 0), ...[...Array(j).keys()].reverse().map(i => mk(i, b.p[i][3], 1))]; h.on = hr < len ? t + 1 : 0; h.t = t - 2 * DAY;
+    h.w = [mk(j, r, 0), ...[...Array(j).keys()].reverse().map(i => mk(i, b.p[i][3], 1))]; h.on = hr < len ? t + 1 : 0; h.t = t - 2 * DAY; h.cs = hr < len ? 1 : hr < len + 2 ? 2 : 0; h.cb = t - hr * 36e5;
   }
+  folkSeat(h, t) { this.folk(h, t); return h.cs ? {n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: h.w[0].c, on: h.cs === 1 ? 1 : 0, tm: h.cs === 1 ? Math.round((t - h.cb) / 1000) : 0, hk: /코바늘/.test(h.w[0].nd) ? 1 : 0} : null; }
   card(h, t) { if (h.bot) this.folk(h, t); return {...(h.bot ? {bot: h.bot} : {}), id: h.id, s: h.s, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, o: h.o, dc: h.dc, ho: h.ho || 0, on: h.on > t ? 1 : 0, rest: t - h.t > 45 * DAY ? 1 : 0, day: t - h.t < DAY ? 1 : 0, w: h.w.slice(0, 3).map(w => [w.k, w.c, /코바늘|crochet|かぎ針/i.test(w.nd) ? 1 : 0]), nw: h.w.length}; }
   async who(req) { const k = req.headers.get('x-yarn') || ''; if (!/^[0-9a-f]{48}$/.test(k)) return {}; const a = await hash(k); return {a, h: this.H.get(this.key.get(a))}; }
   // 계정: 아이디마다 열쇠의 해시만 적어 둔다. 비밀번호는 폰에서 열쇠로 바뀌어 오므로 서버는 모른다
@@ -494,7 +495,7 @@ export class Forest {
     if (G && p === 'me') return me ? out({...this.card(me, t), f: me.f}) : out({error: 'none'}, 404);
     if (G && p === 'patpg') { const q = me && (await this.ps(t)).get(u.searchParams.get('i')), b = q?.ok && q.to === me.id && await this.st.get(`pp:${q.i}:${+u.searchParams.get('n')}`); return b ? new Response(b, {headers: {'content-type': 'image/jpeg', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'"}}) : out({error: 'none'}, 404); }
     if (G && p === 'pals') return me ? out({...this.pals(me, t), pt: [...(await this.ps(t)).values()].filter(q => q.ok && q.to === me.id).map(q => ({i: q.i, n: q.n, m: q.m, k: q.k, r: q.r, u: q.u, t: q.t}))}) : out({error: 'none'}, 404);
-    if (G && p === 'camps') { const n = Array(CAMPS).fill(0), l = n.map(() => []); for (const [i, q] of this.C) if (this.gone(i, q, t)) this.C.delete(i); else { n[q.r]++; const h = this.H.get(i); if (h && !h.hid && l[q.r].length < 6) l[q.r].push({i, n: h.n, tm: q.on ? Math.round((t - q.s) / 1000) : 0, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: q.y, on: q.on, hk: q.h}); } return out({n, l}); }
+    if (G && p === 'camps') { const n = Array(CAMPS).fill(0), l = n.map(() => []); for (const [i, q] of this.C) if (this.gone(i, q, t)) this.C.delete(i); else { n[q.r]++; const h = this.H.get(i); if (h && !h.hid && l[q.r].length < 6) l[q.r].push({i, n: h.n, tm: q.on ? Math.round((t - q.s) / 1000) : 0, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: q.y, on: q.on, hk: q.h}); } for (const h of this.H.values()) if (h.bot) { const v = this.folkSeat(h, t), r = (h.bot - 1) % CAMPS; if (v) { n[r]++; if (l[r].length < 6) l[r].push({i: h.id, ...v}); } } return out({n, l}); }
     if (G && p === 'name') {  // 이 이름을 쓸 수 있는지, 바꿀 기회가 남았는지
       const q = u.searchParams.get('q'), left = me?.nc ? 0 : 1; if (!q) return out({left});
       const n = nice(q, 8, ''); if (!n) return out({left, bad: 1}); return out(this.taken(n, me?.id) ? {left, n, taken: 1, s: this.freeName(n, me?.id)} : {left, n, ok: 1});
@@ -578,6 +579,7 @@ export class Forest {
       this.stir(q, o0 !== undefined && o0 !== q.on || q.et !== e0, t);
       if (!me.st || me.st.r !== q.r || me.st.g !== q.g || me.st.on !== q.on || me.st.y !== q.y || Math.abs(me.st.s - q.s) > 6e4) { me.st = {...q}; if (q.on && !(me.on > t)) me.on = t + DAY / 2; await this.save(me); }
       const l = []; for (const [i, v] of this.C) { const h = this.H.get(i); if (i !== me.id && h && !h.hid && v.r === r && v.g === q.g) l.push({id: i, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, y: v.y, on: v.on, tm: v.on ? Math.round((t - v.s) / 1000) : 0, hk: v.h, e: t - v.et < 40000 ? v.e : null, b: v.b}); }
+      if (q.g === 1) for (const h of this.H.values()) if (h.bot && (h.bot - 1) % CAMPS === r) { const v = this.folkSeat(h, t); if (v) l.push({id: h.id, ...v, e: null, b: h.cb}); }
       return out({g: q.g, l: l.sort((a, b) => a.b - b.b)});
     }
     if (p === 'move') {  // 빈 터로 집 옮기기
