@@ -1,8 +1,8 @@
 {
- "t": "2026-12-30T00:27:37+09:00",
+ "t": "2026-12-30T02:28:02+09:00",
  "n": 400,
- "new": 5,
- "fails": 0,
+ "new": 4,
+ "fails": 1,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -134,63 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-22 10:11",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "원전 전기",
-   "t": "두산에너빌리티, 아마존 SMR 12기 추가 건설에 기자재 수주 기대 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8wVFgzY2NBSFJMNVRRLVlYemU4X3p6aHgzVjJXeGJMdHFOaGJPb2ZHYjdjbHMtR2k3QUcwZ0Y4Y0xXUGVMQmoxM0lVUk1MbUpJMnYtQVpWQzlYNEVtWUhwOFhIQkdkd0xRM3dlWVVVbEhoU1E?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 10:38",
-   "s": "207940.KS",
-   "nm": "삼성바이오로직스",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "삼성바이오로직스, 폴리펩타이드 인수 EU 심사 돌입 - PRESS9",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5SNmJpeUp6dHBzRUVaMUpQQi12Z191NEd4elhsLWpvb1VIRHlkdlNkLUliaFJ3aUlIcVY3Q3JwQVpZU2VqdE5FZFR3MWd4Nmk1X2JidlN3UHAzZlA0NjhyMlRLaGlRZw?oc=5",
-   "src": "PRESS9",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 10:45",
-   "s": "298040.KS",
-   "nm": "효성중공업",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "효성중공업, 부패방지 국제표준 인증…해외 수주 경쟁력 강화 - 데일리안",
-   "u": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPOGhhR1FkQjVuYi1VdDdudU54UFJnaEVuRW9BbC1YTzBGN0plalFZTWZEdTIwUHc4T0pCMl9QcjhvUUhQUWk5OW8wN1VlcjBoTVFmQnlidllUUkFWQUtoMGEyZHptNXdmalY3YlZVRGFsOVZSVTdGQVJnbVJDLXJKY2EwTkh1X3VSbjhWTWxfQUtaNnlBQmhPQW05MW9LLWNaMjJ0N0o1bm5peDkzZThEQzdBOGtab3FvbWRtMzU3d2hXY2NEUTN6c3NaU3l4NE1WMWVRd2l5eXgyVU02QTZUaHNlcUpKZ1daNUd0cU1kTUc2cWNGYWtfNTJ0VTRuZXhCcXNZLTJWeGxXY01KZmRoOUhMd1pEMTBTcDVJSGRTamp0LVdKZHV4SUEtMWVWdw?oc=5",
-   "src": "데일리안",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 315
-  },
-  {
-   "d": "2026-12-22 10:45",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "20조 원 함정 수주전 열린다…HD현대중공업·한화오션, 내년 해외시장 반격 노린다 - Queen 이코노미퀸",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE44dENnYVJZUlN5RnRBSGlTM2JUX2ZINFdkM25oQ2dZbE1ZZ1RXQXA3M0FFOXZfcFE2RmVnQ09kYXhPN0lsdkc3MmtrakhCZWp0b2gxdFZRcFZjQnhkTW43SGl4T3YzRHpGVWc?oc=5",
-   "src": "Queen 이코노미퀸",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
   {
    "d": "2026-12-22 10:46",
    "s": "005930.KS",
@@ -2581,7 +2524,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 128
+   "more": 129
   },
   {
    "d": "2026-12-24 11:35",
@@ -2910,7 +2853,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 190
+   "more": 191
   },
   {
    "d": "2026-12-24 16:20",
@@ -3335,7 +3278,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 61
+   "more": 63
   },
   {
    "d": "2026-12-25 09:00",
@@ -3966,7 +3909,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 38
+   "more": 40
   },
   {
    "d": "2026-12-27 14:47",
@@ -4191,7 +4134,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 23
   },
   {
    "d": "2026-12-28 07:23",
@@ -4375,7 +4318,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-28 09:28",
@@ -4404,7 +4347,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 98
+   "more": 104
   },
   {
    "d": "2026-12-28 10:10",
@@ -4433,7 +4376,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-28 10:22",
@@ -4504,7 +4447,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 53
   },
   {
    "d": "2026-12-28 11:35",
@@ -4744,7 +4687,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 42
+   "more": 45
   },
   {
    "d": "2026-12-28 14:22",
@@ -4941,7 +4884,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 23
   },
   {
    "d": "2026-12-28 19:05",
@@ -5391,7 +5334,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-29 13:08",
@@ -5406,7 +5349,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-29 13:11",
@@ -5575,7 +5518,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-29 17:40",
@@ -5590,7 +5533,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-29 17:40",
@@ -5605,7 +5548,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-29 17:41",
@@ -5620,7 +5563,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-29 17:43",
@@ -5634,6 +5577,20 @@
    "src": "인사이트코리아",
    "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 19:02",
+   "s": "CRWV",
+   "nm": "코어위브 CRWV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "CRWV Stock Alert: Why Steve Eisman Warns That CoreWeave Could Go Bankrupt",
+   "u": "https://www.barchart.com/story/news/9461936/crwv-stock-alert-why-steve-eisman-warns-that-coreweave-could-go-bankrupt?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   },
   {
@@ -5801,6 +5758,48 @@
    "u": "https://247wallst.com/investing/2026/12/29/openai-may-soon-compete-with-nvidia-as-it-wants-to-sell-its-jalapeno-chip/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-30 00:34",
+   "s": "PLTR",
+   "nm": "팔란티어 PLTR",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "에이전트 일터",
+   "t": "Investor names Palantir his top AI stock, but issues a warning",
+   "u": "https://www.thestreet.com/investing/investor-names-palantir-his-top-ai-stock-but-issues-a-warning?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-30 01:15",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "S&P Global casts fresh doubt on Nvidia's financial outlook",
+   "u": "https://www.thestreet.com/investing/nvidia-sp-credit-rating-downgrade?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-30 01:25",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "'M&A 큰손' 된 삼성…SK는 팔았다 - 한국경제",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE85YVc0V2VFeUJpTG44eUxrZ2hjNkpyVHhJWG85bWNKdHJEOGN4ekxuVkFzckFoN1dVcWhLYUZnSUp0U0I3bHgycEF3MGtTbTF1bWFYWXR5M2paQQ?oc=5",
+   "src": "한국경제",
+   "ma": true,
    "warn": false,
    "big": false
   }
