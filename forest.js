@@ -22,7 +22,7 @@ const LINK = /https?:|www\.|[a-z0-9]\.(com|net|org|kr|jp|me|io|gg|ly|xyz)\b|@|�
 const OWN = ['gohshli29z'];  // 의견과 신고를 읽는 집(만든 사람)
 const HEX = /^#[0-9a-f]{6}$/i, ID = /^[a-z0-9]{10}$/;
 const ACC = v => /^[a-z]{1,12}$/.test(v) ? v : '';
-const DC = v => /^[0-9]{5}$/.test(v) ? v : '00000';
+const DC = v => /^[0-9]{5}$/.test(v) ? v : '00000'; const RM = v => /^[2-4][0-9a-z]{6,20}$/.test(v) ? v : '';
 const RPY = ['욕설이나 괴롭힘', '야하거나 불쾌한 내용', '광고나 도배', '전화번호 같은 개인 정보', '다른 이유'];
 const why = d => (RPY[d.y] && Number.isInteger(d.y) ? `[${RPY[d.y]}] ` + (d.yx ? text(d.yx, 200) + ' / ' : '') : '');
 const text = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -519,7 +519,7 @@ export class Forest {
     if (G && p === 'house') {
       const h = this.H.get(u.searchParams.get('id')); if (!this.open(h, me?.id)) return out({error: 'none'}, 404);
       const mine = h.id === me?.id, cnt = Array(GIFTS).fill(0); for (const g of h.g) cnt[g.k]++;
-      return out({...this.card(h, t), f: h.f, w: h.w.map(w => w.ch ? {...w, ch: this.chView(w, me)} : w), cnt, pal: this.link(me, h), sent: !!me && h.g.some(g => g.id === me.id && t - g.t < DAY / 2), ...(mine ? {mine: 1, ml: (h.ml || []).filter(q => q.t > (h.mr || 0) && t - q.t < 30 * DAY).length, hid: h.hid ? 1 : 0, from: h.g.slice(-12).reverse().map(g => ({k: g.k, t: g.t, id: g.id, n: this.H.get(g.id)?.n || '이사 간 뜨친'}))} : {})});
+      return out({...this.card(h, t), rm: h.rm || '', f: h.f, w: h.w.map(w => w.ch ? {...w, ch: this.chView(w, me)} : w), cnt, pal: this.link(me, h), sent: !!me && h.g.some(g => g.id === me.id && t - g.t < DAY / 2), ...(mine ? {mine: 1, ml: (h.ml || []).filter(q => q.t > (h.mr || 0) && t - q.t < 30 * DAY).length, hid: h.hid ? 1 : 0, from: h.g.slice(-12).reverse().map(g => ({k: g.k, t: g.t, id: g.id, n: this.H.get(g.id)?.n || '이사 간 뜨친'}))} : {})});
     }
     if (G) return out({error: 'path'}, 404);
     if (req.method !== 'POST') return out({error: 'method'}, 405);
@@ -604,7 +604,7 @@ export class Forest {
       const nn = d.n === undefined ? me.n : nice(d.n, 8, me.n); if (nn !== me.n) { if (me.nc) return out({error: 'once'}, 409); if (this.taken(nn, me.id)) return out({error: 'name'}, 409); }
       const look = () => [me.k, me.n, me.c, me.cl, me.o, me.ac, me.dc, me.ho || 0, !!d.on, me.w.slice(0, 3).map(w => w.k + w.c)].join(), was = look() + (me.on > t);
       if (d.k !== undefined) { if (!okKind(d.k)) return out({error: 'kind'}, 400); me.k = d.k; }
-      if (nn !== me.n) { me.n = nn; me.nc = 1; } for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc); if (d.ho !== undefined) me.ho = num(d.ho, 5);
+      if (nn !== me.n) { me.n = nn; me.nc = 1; } for (const q of ['c', 'cl', 'o']) if (HEX.test(d[q])) me[q] = d[q]; if (d.ac !== undefined) me.ac = ACC(d.ac); if (d.dc !== undefined) me.dc = DC(d.dc); if (d.rm !== undefined) me.rm = RM(d.rm); if (d.ho !== undefined) me.ho = num(d.ho, 5);
       if (d.w !== undefined) { const w = this.works(d.w, me.w); for (const x of me.w) if (x.ph && !w.some(y => y.i === x.i)) await this.st.delete(`p:${me.id}:${x.i}`); me.w = w; }
       // 오늘 뜬 단의 합을 받아서 늘어난 만큼만 나무에 입힌다 (여러 번 보내도 두 번 세지 않는다)
       let tr = 0, fd = 0; const kr = d.kr; if (Array.isArray(kr) && /^20\d\d-\d\d-\d\d$/.test(kr[0]) && Math.abs(Date.parse(kr[0]) + DAY / 2 - t) < 1.6 * DAY) {
