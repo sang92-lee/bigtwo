@@ -1,8 +1,8 @@
 {
- "t": "2026-12-29T20:29:32+09:00",
+ "t": "2026-12-29T22:27:36+09:00",
  "n": 400,
- "new": 1,
- "fails": 1,
+ "new": 6,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -134,78 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-22 08:31",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "[리포트 브리핑]현대모비스, '그럼에도 불구 램프 사업부 매각 진행' 목표가 580,000원 - iM증권 - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ac3pYTlRsMGhvQjV0Y3VMU3RSQzhSdUJ3T2JiREtpSUd2T3RscWotQUlsRURyQUNPX05WUTVsckZjU3I3YTVoZ1dFZ0xDa2tTOGJ2Q2x3ejJTYk01?oc=5",
-   "src": "뉴스핌",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 08:57",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설·포스코이앤씨, 필리핀서 5719억 도로공사 수주 - 이데일리",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSHdabHg1MnBMdE5iZEN4NVZpXzBGNFhucDZ6a1EtZ3UxbkNXQW5oZF96d19CZ000MldSVGdpTTcwbFJoSzdUZkZJNkVxSVRBa192Y2l4dVJCaWd6dlNRU0VaaFc5a3RSVXNEa0MxOXloQmpicmZjZnpZV1M4Y0tQTA?oc=5",
-   "src": "이데일리",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 2148
-  },
-  {
-   "d": "2026-12-22 09:00",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산퓨얼셀, 다스코와 310억원 규모 연료전지 시스템 공급 계약 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5OSXpGSFNqWHJMX1VXZlNPOVV6RFNidjdqUi1NQ2VNejVrNXU5TS1QNEs5NTdNVlZpU19KR1RDSVdlSFFrM1dGMTFMU1dmTURwM2Z5VjdXbzJjRU5MZF9kUUhWb1h5bTV4a3dNUEtfQ1R4Zw?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 68
-  },
-  {
-   "d": "2026-12-22 09:05",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "The SpaceX/Tesla Merger Is Off (For Now) and Microsoft Wants More AI Safety",
-   "u": "https://www.fool.com/investing/2026/12/21/the-spacex-tesla-merger-is-off-for-now-and-microsoft-wants-more-ai-safety/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 09:05",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "The SpaceX/Tesla Merger Is Off (For Now) and Microsoft Wants More AI Safety",
-   "u": "https://www.fool.com/investing/2026/12/21/the-spacex-tesla-merger-is-off-for-now-and-microsoft-wants-more-ai-safety/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-22 09:16",
    "s": "000150.KS",
@@ -2725,7 +2653,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 126
+   "more": 127
   },
   {
    "d": "2026-12-24 11:35",
@@ -3054,7 +2982,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 188
+   "more": 189
   },
   {
    "d": "2026-12-24 16:20",
@@ -3479,7 +3407,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 59
   },
   {
    "d": "2026-12-25 09:00",
@@ -4110,7 +4038,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 36
   },
   {
    "d": "2026-12-27 14:47",
@@ -4335,7 +4263,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 21
   },
   {
    "d": "2026-12-28 07:23",
@@ -4519,7 +4447,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-28 09:28",
@@ -4548,7 +4476,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 86
+   "more": 92
   },
   {
    "d": "2026-12-28 10:10",
@@ -4577,7 +4505,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-28 10:22",
@@ -4648,7 +4576,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 47
+   "more": 49
   },
   {
    "d": "2026-12-28 11:35",
@@ -4663,6 +4591,20 @@
    "ma": false,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-28 11:35",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "DL이앤씨, 인덕원~동탄 복선전철 5공구 2,017억 원 수주…계약기간 2028년 11월까지 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5wTWpkYWcwWVplZG45X3FiR3BXOUNWVW9xSzJ3X2FJU2RUcVd6M1hzZFpaal9jdnBlMm01VWEzTmViYVBqU0todGRqMzNzUzhyQmxneGtUN1lpaENuYjBKTVM0QkxURjRDYkM4MA?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
   },
   {
    "d": "2026-12-28 11:45",
@@ -4761,7 +4703,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-28 12:59",
@@ -4874,7 +4816,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 39
   },
   {
    "d": "2026-12-28 14:22",
@@ -5017,20 +4959,6 @@
    "big": false
   },
   {
-   "d": "2026-12-28 16:54",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "박상신 DL이앤씨 대표 플랜트본부장 '겸직'…‘적자·수주난’ 정면돌파 - 인사이트코리아",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtXzZLRHoyRUVkbF9uaHdGMTU1aWJCWW1TVGVhcmRWMEQwM0hNU0FmTDg2aDNCTHVRMzZQNldLLVFhd0tfUldYdWlzM2NqOGtMV2s4MzJqTlcyMUZWY0k3MDFjc0l6QUNYLTNjRG4yWl93U1nSAXdBVV95cUxQSkFzd0dLVWpueWZZYzVDNDF6SzJaaUdnMi1odVRBbXBSMWhtUE9WNE5HSmxpLXBOdXZ4ZVJoWDZOaGRaZE1ENXh0NWVGb2ZQZUFxOEpTQ2xibmlOWkZOU3dlUERfQ2RhT3ZOTTQtX2ZGLWRYYmdMMA?oc=5",
-   "src": "인사이트코리아",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
    "d": "2026-12-28 17:08",
    "s": "000150.KS",
    "nm": "두산",
@@ -5085,7 +5013,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 19
   },
   {
    "d": "2026-12-28 19:05",
@@ -5535,7 +5463,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-29 13:08",
@@ -5550,7 +5478,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-29 13:11",
@@ -5733,7 +5661,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-29 17:40",
@@ -5748,7 +5676,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 3
+   "more": 4
   },
   {
    "d": "2026-12-29 17:41",
@@ -5763,7 +5691,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 2
   },
   {
    "d": "2026-12-29 17:43",
@@ -5804,6 +5732,76 @@
    "u": "https://www.fool.com/investing/2026/12/29/broadcom-hock-tan-bad-news-nvidia-stock-time-to-sell/?.tsrc=rss",
    "src": "Yahoo",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 20:55",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "Can RKLB's Iridium Acquisition Transform Its Satellite Services?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/rklbs-iridium-acquisition-transform-satellite-115500362.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 21:05",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Micron Stock Is Down 39% Since June. Are Cheap Chinese Chips A Reason To Sell?",
+   "u": "https://www.trefis.com/stock/mu/articles/639518/micron-stock-is-down-39-since-june-are-cheap-chinese-chips-a-reason-to-sell/2026-12-29?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 21:28",
+   "s": "TSM",
+   "nm": "TSMC TSM",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 위탁생산",
+   "t": "Taiwan Warns Trump That America's AI Ambitions Need Its Chips",
+   "u": "https://finance.yahoo.com/technology/ai/articles/taiwan-warns-trump-americas-ai-122854612.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 21:35",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "TrendForce Warns of 8% NAND Price Drop as Micron Faces Pressure",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/trendforce-warns-8-nand-price-123521861.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 21:58",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "조사방해 과태료·국민연금 반대 이력 박학규 사장…삼성전자 M&A 컨트롤타워에 - 뉴스필드",
+   "u": "https://news.google.com/rss/articles/CBMiugJBVV95cUxPMlo2ay1zRTFVRUg5SnpxVzNjVTR5NlRBMG90V1d3WnRmSjV6Y3MzWnZoaVlHWWVJM1BFcExBYkwyZTFUQVNIVDVoNGp2OC1laURZci1pSzBfTktuTkdWM3p0SzI1NF9wRS1LMzh6RUt1V1dwbGQ3eERpeFl5TldwQVkwYjQ4Z1RWTzYyY1ZKZ2xvUUowRUVWLUxKdTZuY3ZUNzB3SmVZazBRNEhsUDlqTFlpNDBsT0NJRDlmeVZPMXk5QlVNMXRFNHZsODUtMTlWT3RrdU5sbF9aTzI2eThRd1BKR2JKdUI4dldfallENUwxblZnRjZiZmxjYmpTZmJlOEtVRlRBaGdNcGFaUTJfWVpOVjFjMV90NGl4ZTFJa1NRZWpmejJucGJraGhOa2UwcDZWTHdDQVNXdw?oc=5",
+   "src": "뉴스필드",
+   "ma": true,
    "warn": false,
    "big": false
   }
