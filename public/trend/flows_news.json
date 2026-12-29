@@ -1,8 +1,8 @@
 {
- "t": "2026-12-30T02:28:02+09:00",
+ "t": "2026-12-30T04:27:29+09:00",
  "n": 400,
  "new": 4,
- "fails": 1,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -134,50 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-22 10:46",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "삼성전자 이어 트레인도 9조원 인수 추진…AI 데이터센터 냉각 경쟁 가열 - 임팩트온",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9KVG5fbHMtbEFBUVNSdEdNeWwzLTJYU0NOVFhhel9vMUlNb0tuX0FXallfb0ZCWWdiX2hYMHF1Nk9HZTFGNmNSSDgwSFVZd3Y2S01acTM3OFAxV3FnOGNXcFVtRUJPWDdlV3c?oc=5",
-   "src": "임팩트온",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-22 10:48",
-   "s": "298040.KS",
-   "nm": "효성중공업",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "\"북미·유럽 전력시장 수주 더 하려\" 효성중공업, 반부패 인증 - https://www.catchnews.kr/",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0yM19BVHBqRk5qY0thMzVLemNzcXloM1RYaktYbE5VdjJwMTFvOW1TYU5iWVRZVWZhcHJLOEktLUNGdzdrVF9qNGdKM1gwcWZjNlpkaVdaX2hzTnJHZ1RzRHplZkxmMUZDeFlv?oc=5",
-   "src": "https://www.catchnews.kr/",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 36
-  },
-  {
-   "d": "2026-12-22 10:50",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "삼성전자·SK하이닉스, 이달 반도체 장비 3623억 원 발주…증설 본격화 - 스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9td09TWGRPamlIMnlOZ0pCYUxfVEtoR1FaWDA3QlRlcEZ1UzBjZkhXRFVEWWJCV1g3SW9MZUFyN2txWkptWUhMc05DUlMyTG9VVTZqVGNQWktCbThRdmZEWkhpSTBDRmpZenRYTTEtbjBSTy1RbFl3OG00bHFxQlE?oc=5",
-   "src": "스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 12
-  },
   {
    "d": "2026-12-22 10:50",
    "s": "000660.KS",
@@ -2524,7 +2480,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 129
+   "more": 130
   },
   {
    "d": "2026-12-24 11:35",
@@ -2853,7 +2809,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 191
+   "more": 192
   },
   {
    "d": "2026-12-24 16:20",
@@ -3278,7 +3234,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 63
+   "more": 65
   },
   {
    "d": "2026-12-25 09:00",
@@ -3909,7 +3865,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 42
   },
   {
    "d": "2026-12-27 14:47",
@@ -4134,7 +4090,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 24
   },
   {
    "d": "2026-12-28 07:23",
@@ -4318,7 +4274,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 19
   },
   {
    "d": "2026-12-28 09:28",
@@ -4347,7 +4303,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 104
+   "more": 109
   },
   {
    "d": "2026-12-28 10:10",
@@ -4376,7 +4332,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 17
+   "more": 18
   },
   {
    "d": "2026-12-28 10:22",
@@ -4447,7 +4403,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 53
+   "more": 55
   },
   {
    "d": "2026-12-28 11:35",
@@ -4687,7 +4643,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 45
+   "more": 48
   },
   {
    "d": "2026-12-28 14:22",
@@ -4884,7 +4840,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 23
+   "more": 25
   },
   {
    "d": "2026-12-28 19:05",
@@ -5334,7 +5290,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-29 13:08",
@@ -5349,7 +5305,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-29 13:11",
@@ -5518,7 +5474,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-29 17:40",
@@ -5533,7 +5489,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-29 17:40",
@@ -5548,7 +5504,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 7
   },
   {
    "d": "2026-12-29 17:41",
@@ -5563,7 +5519,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-29 17:43",
@@ -5790,17 +5746,59 @@
    "big": false
   },
   {
-   "d": "2026-12-30 01:25",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "'M&A 큰손' 된 삼성…SK는 팔았다 - 한국경제",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE85YVc0V2VFeUJpTG44eUxrZ2hjNkpyVHhJWG85bWNKdHJEOGN4ekxuVkFzckFoN1dVcWhLYUZnSUp0U0I3bHgycEF3MGtTbTF1bWFYWXR5M2paQQ?oc=5",
-   "src": "한국경제",
-   "ma": true,
+   "d": "2026-12-30 02:32",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Michael Burry Says the AI Bubble Is Busted, Warns on Nvidia and Shorts Palantir (PLTR) Again",
+   "u": "https://finance.yahoo.com/technology/ai/articles/michael-burry-says-ai-bubble-173201946.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-30 02:32",
+   "s": "PLTR",
+   "nm": "팔란티어 PLTR",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "에이전트 일터",
+   "t": "Michael Burry Says the AI Bubble Is Busted, Warns on Nvidia and Shorts Palantir (PLTR) Again",
+   "u": "https://finance.yahoo.com/technology/ai/articles/michael-burry-says-ai-bubble-173201946.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-30 03:05",
+   "s": "DHR",
+   "nm": "다나허 DHR",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "진단·장비",
+   "t": "Does Danaher (DHR) Look Reasonable After Raised Guidance And Cash Flow?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/does-danaher-dhr-look-reasonable-180556797.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
    "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-30 03:40",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Michael Burry Sends a Chilling Warning for Nvidia Stock Investors",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-sends-chilling-warning-184045481.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
    "big": false
   }
  ]
