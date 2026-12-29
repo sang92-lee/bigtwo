@@ -97,6 +97,12 @@ def main():
         json.dump(q or {}, open(os.path.join(HERE, '..', 'public', 'trend', 'cz2_ask.json'), 'w', encoding='utf-8'), ensure_ascii=False)
         print('매도 판단에 넘길 모습:', (q['asof'], [h['s'] for h in q['hold']]) if q else '없음 (오늘 것은 이미 돌았음)')
         return
+    if not any(x.startswith('--q=') for x in sys.argv):   # 주문·체결 시각 적기 (acct_times.py). 실패해도 계좌는 그대로 씀
+        try:
+            import acct_times
+            S = acct_times.stamp(json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}, S)
+        except Exception as e:  # noqa: BLE001
+            print('주문·체결 시각 적기 실패 (계좌는 그대로):', e)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(S, f, ensure_ascii=False, separators=(',', ':'))
     for k, nm in (('mm', '미너비니'), ('cl', 'Claude'), ('lab', '시험 규칙'), ('ch', '도전자'), ('labc', 'Claude 쪽 시험 규칙'), ('cz', '크레이지'), ('cz2', '크레이지2')):
