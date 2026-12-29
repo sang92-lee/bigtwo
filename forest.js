@@ -2,6 +2,14 @@
 // 폰이 가진 비밀 글자(tok)가 열쇠이고, 서버에는 해시로만 남긴다. 계정(acct)은 아이디와 비밀번호로 폰에서 그 열쇠를 다시 만드는 방법이다.
 // 자유롭게 쓰는 글은 이름(8자)과 작품 이름(16자)뿐. 선물은 정해진 것만 보낼 수 있다.
 export const LOTS = 12, WORKS = 8, GIFTS = 5, DAY = 864e5, CAMPS = 6, SEAT_MS = 7e4;
+// 코코 주민: 사람이 아니라 정해진 대로 움직이는 주민. 앱은 이름 옆에 '코코 주민'이라고 밝힌다. h: 뜨는 시간(한국 시각), pd: 하루에 뜨는 단, fr: 닷새마다 푸는 단
+const FOLK0 = Math.floor(Date.UTC(2026, 11, 28) / DAY), FOLK = [
+  {n: '보풀이', k: 'sheep', c: '#F3E9DA', cl: '#8FBAD6', ac: 'muff', o: '#8FBAD6', h: [20, 23], pd: 4, pre: 34, nd: '대바늘 5mm', p: [['크림 목도리', 'scarf', '#E9DCC3', 120], ['하늘 모자', 'hat', '#8FBAD6', 44]]},
+  {n: '또롱이', k: 'fox', c: '#E5956A', cl: '#93B08C', ac: 'beret', o: '#E5956A', h: [13, 16], pd: 9, pre: 12, fr: 14, nd: '코바늘 5mm', p: [['다시 뜨는 가방', 'bag', '#93B08C', 60], ['단풍 숄', 'shawl', '#D9694A', 90]]},
+  {n: '알록이', k: 'chick', c: '#F2C25B', cl: '#B79CCB', ac: 'ribbon', o: '#F0C878', h: [9, 12], pd: 7, pre: 51, nd: '코바늘 4mm', p: [['무지개 담요', 'blanket', '#E58A9A', 140, ['#F2C25B', '#8FB3CC']], ['알록달록 양말', 'sock', '#B79CCB', 50, ['#93B08C']]]},
+  {n: '꾸벅이', k: 'koala', c: '#B9B4C4', cl: '#F3E3C8', ac: 'hat', o: '#7E8CB8', h: [23, 2], pd: 5, pre: 20, nd: '대바늘 6mm', p: [['밤하늘 조끼', 'vest', '#7E8CB8', 100], ['포근한 장갑', 'mitten', '#F3E3C8', 40]]},
+  {n: '첫코', k: 'hog', c: '#C9A98A', cl: '#F09A9F', ac: 'flower', o: '#F09A9F', h: [17, 19], pd: 3, pre: 5, nd: '코바늘 5mm', p: [['첫 컵받침', 'coaster', '#F09A9F', 15], ['둘째 컵받침', 'coaster', '#8FBAD6', 15], ['셋째 컵받침', 'coaster', '#F2C25B', 15]]},
+];
 const KAL_MAX = 12, KAL_MINE = 5, KAL_ALL = 3000, KAL_KEEP = 30 * DAY;  // 함뜨: 한 방에 열둘, 한 사람이 다섯 방, 끝나고 30일 뒤 지운다
 const GONE = ['h0wv1f6hzz'], PALS = 100, ASKS = 50;
 const KINDS = 'hamster cat rabbit bear dog giraffe fox panda chick sheep penguin pig frog koala hog'.split(' ');
@@ -84,6 +92,7 @@ export class Forest {
       for (const v of (await this.st.list({prefix: 'h:'})).values()) { this.H.set(v.id, v); this.key.set(v.a, v.id); if (v.st?.on && v.on > Date.now()) this.C.set(v.id, {...v.st}); }
       // 주인이 잘못 만들었다고 내린 집: 지도에서 빼되, 되돌릴 수 있게 따로 둔다
       for (const i of GONE) { const h = this.H.get(i); if (h) { await this.st.put('gone:' + i, h); await this.st.delete('h:' + i); this.H.delete(i); this.key.delete(h.a); } }
+      if (this.env.FOLK) for (const [i, b] of FOLK.entries()) { const id = 'cocofolk0' + (i + 1); if (!this.H.has(id)) { const now = Date.now(), h = {id, a: 'folk:' + id, ...this.place(''), n: this.freeName(b.n), k: b.k, c: b.c, cl: b.cl, ac: b.ac, dc: '00000', o: b.o, w: [], on: 0, t: now, b: now, g: [], rp: [], hid: 0, bot: i + 1}; this.H.set(id, h); await this.st.put('h:' + id, h); } }
       this.A = await this.st.list({prefix: 'al:'});
       this.tr = (await this.st.get('tree')) || {n: 1, r: 0, g: 300, d: 0, s: [], by: {}, nx: []};
     });
@@ -176,7 +185,15 @@ export class Forest {
     return o;
   }
   open(h, me) { return h && (!h.hid || h.id === me); }
-  card(h, t) { return {id: h.id, s: h.s, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, o: h.o, dc: h.dc, ho: h.ho || 0, on: h.on > t ? 1 : 0, rest: t - h.t > 45 * DAY ? 1 : 0, day: t - h.t < DAY ? 1 : 0, w: h.w.slice(0, 3).map(w => [w.k, w.c, /코바늘|crochet|かぎ針/i.test(w.nd) ? 1 : 0]), nw: h.w.length}; }
+  folk(h, t) {
+    const b = FOLK[h.bot - 1]; if (!b) return;
+    const [a, z] = b.h, len = (z - a + 24) % 24, k = t + (9 - a) * 36e5, dn = Math.max(0, Math.floor(k / DAY) - FOLK0), hr = (k % DAY) / 36e5;
+    const tot = Math.max(0, b.pre + Math.floor((dn + Math.min(hr, len) / len) * b.pd) - (b.fr || 0) * Math.floor(dn / 5)), C = b.p.reduce((n, q) => n + q[3], 0), cy = Math.floor(tot / C);
+    let r = tot % C, j = 0; while (r >= b.p[j][3]) r -= b.p[j++][3];
+    const mk = (i, r, d) => { const [n, k, c, g, m] = b.p[i], id = 'fk' + cy + 'x' + i, was = h.w.find(x => x.i === id); return {i: id, n, k, c, m: m || [], fz: 0, r, g, u: '단', t: 0, d, y: '', nd: b.nd, ph: 0, ...(was?.ch ? {ch: was.ch} : {})}; };
+    h.w = [mk(j, r, 0), ...[...Array(j).keys()].reverse().map(i => mk(i, b.p[i][3], 1))]; h.on = hr < len ? t + 1 : 0; h.t = t - 2 * DAY;
+  }
+  card(h, t) { if (h.bot) this.folk(h, t); return {...(h.bot ? {bot: h.bot} : {}), id: h.id, s: h.s, n: h.n, k: h.k, c: h.c, cl: h.cl, ac: h.ac, o: h.o, dc: h.dc, ho: h.ho || 0, on: h.on > t ? 1 : 0, rest: t - h.t > 45 * DAY ? 1 : 0, day: t - h.t < DAY ? 1 : 0, w: h.w.slice(0, 3).map(w => [w.k, w.c, /코바늘|crochet|かぎ針/i.test(w.nd) ? 1 : 0]), nw: h.w.length}; }
   async who(req) { const k = req.headers.get('x-yarn') || ''; if (!/^[0-9a-f]{48}$/.test(k)) return {}; const a = await hash(k); return {a, h: this.H.get(this.key.get(a))}; }
   // 계정: 아이디마다 열쇠의 해시만 적어 둔다. 비밀번호는 폰에서 열쇠로 바뀌어 오므로 서버는 모른다
   async acct(req, d, a, me) {
@@ -224,7 +241,7 @@ export class Forest {
   pals(me, t) { const c = i => { const h = this.H.get(i); return h && !h.hid ? {...this.card(h, t), f: h.f} : null; }; return {fr: (me.fr || []).map(c).filter(Boolean), rq: (me.rq || []).slice().reverse().map(q => { const h = c(q.id); return h && {...h, t: q.t}; }).filter(Boolean), sent: [...this.H.values()].filter(h => !h.hid && this.link(me, h) === 2).slice(0, 50).map(h => c(h.id))}; }
   ping(id, o) { this.tell(o, b => b.id === id); }
   async pal(d, me, t) {
-    const h = this.H.get(d.to), m = d.m, rm = (l, i) => (l || []).filter(q => (q.id || q) !== i); if (!h || h.id === me.id) return out({error: 'none'}, 404);
+    const h = this.H.get(d.to), m = d.m, rm = (l, i) => (l || []).filter(q => (q.id || q) !== i); if (!h || h.id === me.id || h.bot) return out({error: 'none'}, 404);
     const now = this.link(me, h), join = async () => { if ((me.fr || []).length >= PALS || (h.fr || []).length >= PALS) return out({error: 'full'}, 409); me.fr = [...rm(me.fr, h.id), h.id]; h.fr = [...rm(h.fr, me.id), me.id]; for (const [x, y] of [[me, h], [h, me]]) { x.rq = rm(x.rq, y.id); x.no = rm(x.no, y.id); } await this.save(me); await this.save(h); this.ping(h.id, {q: 'yes', w: me.n}); return out({ok: 1, pal: 1}); };
     if (m === 'ask') {
       if (now === 1 || now === 2) return out({ok: 1, pal: now}); if (now === 3) return join();
@@ -461,8 +478,8 @@ export class Forest {
     }
     if (G && p === 'yarn') return out({on: this.env.ANTHROPIC_API_KEY ? 1 : 0});
     if (G && p === 'map') {
-      const m = new Map(); let on = 0; for (const h of this.H.values()) { const q = m.get(h.f) || [0, 0]; q[0]++; if (h.on > t) { q[1]++; on++; } m.set(h.f, q); }
-      return out({all: this.H.size, on, f: [...m].sort((x, y) => x[0] - y[0]).slice(0, 400).map(([f, q]) => [f, ...q])});
+      const m = new Map(); let on = 0, bot = 0; for (const h of this.H.values()) { const q = m.get(h.f) || [0, 0]; q[0]++; if (h.bot) bot++; else if (h.on > t) { q[1]++; on++; } m.set(h.f, q); }
+      return out({all: this.H.size - bot, bot, on, f: [...m].sort((x, y) => x[0] - y[0]).slice(0, 400).map(([f, q]) => [f, ...q])});
     }
     if (G && p === 'wood') {
       const f = num(u.searchParams.get('f'), 99999) || me?.f || 1, l = [];
@@ -612,7 +629,7 @@ export class Forest {
     }
     // 서로 다른 세 집이 신고하면 가려진다. 갓 이사 온 집의 신고는 하루 뒤부터 센다
     if (p === 'report') {
-      if (!to || to.id === me.id) return out({error: 'none'}, 404); if (!to.rp.includes(me.id)) to.rp.push(me.id);
+      if (!to || to.id === me.id) return out({error: 'none'}, 404); if (to.bot) return out({ok: 1}); if (!to.rp.includes(me.id)) to.rp.push(me.id);
       if (to.rp.filter(i => t - (this.H.get(i)?.b || t) > DAY).length >= 3) to.hid = 1; await this.save(to);
       const sd = (this.said.get(to.id) || []).map(q => q[1]), one = text(d.x, 60);
       if ((d.c || why(d)) && !this.slow('rt' + me.id, 5, 36e5)) await this.vocAdd('r', to, why(d) + (d.c ? (one ? (sd.includes(one) ? '신고된 말: ' : '신고된 말(서버에 안 남아 확인 안 됨): ') + one + ' / ' : '') + '마지막 말: ' + (sd.join(' / ') || '(남은 말 없음)') : '집 신고'), t);

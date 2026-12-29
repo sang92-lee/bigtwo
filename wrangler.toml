@@ -19,3 +19,7 @@ class_name = "Forest"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Forest"]
+
+# 뜨숲 코코 주민: 정해진 대로 움직이는 AI 주민 5집을 숲에 둔다 (forest.js FOLK)
+[vars]
+FOLK = "1"
