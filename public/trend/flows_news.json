@@ -1,7 +1,7 @@
 {
- "t": "2026-12-29T08:28:20+09:00",
+ "t": "2026-12-29T12:27:51+09:00",
  "n": 400,
- "new": 4,
+ "new": 10,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -134,147 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-21 17:00",
-   "s": "012450.KS",
-   "nm": "한화에어로스페이스",
-   "f": "space",
-   "fk": "우주",
-   "b": "",
-   "t": "[오늘의 주요 공시·21일] 한화에어로스페이스, 방사청서 8611억 수주 - 세이프머니",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9GSzdOY0IteElWSFNYZ3lVUzJJVURQWFQ4dXFRQ1N6dHAtOFRYdldpS2x6Zy1JNXJMWks5NnZtTEk2eGtSd3lGTzB2VUlpY3U0RVNOTllaV2syblI1MV9IbWVwZ3BXMV8tbV9tcDhB?oc=5",
-   "src": "세이프머니",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-21 17:00",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "제너셈, SK하이닉스에 80억원 규모 후공정 장비 공급…내년 추가 수주 전망 - 디일렉",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4tY21SQmpjSk5XcHhuRjNaaGZQVWw3Q0FZZExRZEYwR0ZCdVdxYjBIZXRVN05keV9mQXp5V3hrRUxDcDNIZEhXM1lTZ3haOHBoUmxnNmp4aGdIcnU5a2FhV0dQNTlZZw?oc=5",
-   "src": "디일렉",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 17:00",
-   "s": "009540.KS",
-   "nm": "HD한국조선해양",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "HD한국조선해양, 3084억 원 규모 LPG선 수주 - https://www.2news.co.kr/",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5CMFpWa3ZBaXRqLUdZNU1ybnc5eE1qTjdLcUJKOW1CcHRnVGlyb2JZOXREY2NYb1ItY2N2aGI4TlFpYThlb3FjOTc2ZlBBZWFiM1huZXdFcGVvay11Q0VVbUNYUHVMTU1p?oc=5",
-   "src": "https://www.2news.co.kr/",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-21 17:22",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "[핫이슈] SK이노, SK인천석화 지분 매각·공동경영…신평사 등급 하향검토 - 뉴스워치",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1WR21UWm5EejFpaE5fSnhZR0N4TFNPZUZ4LXZDRHJ2MW9wd0JBYUs0MUxzd1YxM3VfajJzdnhmUXpaU1VLTVBsRWNyUUU0YW1kZ2pJempoOFhEUG5sTnRMRTEtWmlOTHd2?oc=5",
-   "src": "뉴스워치",
-   "ma": true,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 18:20",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SK이노베이션, SKIET 합병 앞두고 분리막 생산거점 폴란드에 집중 - 뉴스저널리즘",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9MSFQ3dnZoY3RFM3RKN3cyZ0FwcUtyc0lpWXUtdkUtb1lvUjRxa2RQU2hJM1FuREZiWUw5Y1RlQk04TnJNX29mY2JuM0QwRi1jakJ4dVNtazFyYmJuQlVSY3ZMMnBYamN4dl9j?oc=5",
-   "src": "뉴스저널리즘",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 220
-  },
-  {
-   "d": "2026-12-21 18:53",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 금융",
-   "t": "A Former Top Wall Street Semiconductor Analyst Just Issued a Major Warning on Nvidia and Other AI Infrastructure Stocks. Is Now the Time to Sell?",
-   "u": "https://www.fool.com/investing/2026/12/21/a-former-top-wall-street-semiconductor-analyst-just-issued-a-major-warning-on-nvidia-and-other-ai-infrastructure-stocks-is-now-the-time-to-sell/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 19:43",
-   "s": "ANT",
-   "nm": "앤트로픽 ANT",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "최전선 모델",
-   "t": "‘Bull Markets Die From Too Much Supply,’ Jim Cramer Warned. Anthropic Joins the Nasdaq-100 Today With About 1 Billion More Shares Free to Sell by Feb. 2",
-   "u": "https://247wallst.com/investing/2026/12/21/bull-markets-die-from-too-much-supply-jim-cramer-warned-anthropic-joins-the-nasdaq-100-today-with-about-1-billion-more-shares-free-to-sell-by-feb-2/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": true
-  },
-  {
-   "d": "2026-12-21 20:09",
-   "s": "001440.KS",
-   "nm": "대한전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "호반그룹, 2027년 임원 인사…대한전선 글로벌 사업·건설 수주 강화 - SBS Biz",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5wbFVnM0JVYXpDYnZTSTdKRGVKc1RxZ3MtUkNTNUJTcE1xcnVrVUVPaTFEamJqX2VpSWdjQ0NjUF9YTjMxcXViS3M5Y1lRUFgyYTNROElxU2FfR1dqQmM4NzhhdUt5N3pLZ0VnctIBWEFVX3lxTE1wYjg3bzJuTENGN053TGxxQ0dKZW5pVmRpeVN3Q0t5WVppSzdSWFpUV0YzaktnWXZ6dU9UNC1PaVlfV3ZjRThGdUdmc0c2VW14R1kybW56Z2w?oc=5",
-   "src": "SBS Biz",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 21:06",
-   "s": "RKLB",
-   "nm": "로켓랩 RKLB",
-   "f": "space",
-   "fk": "우주",
-   "b": "발사",
-   "t": "Can RKLB's $591M Contract Expand Its Satellite Manufacturing Business?",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/rklbs-591m-contract-expand-satellite-120600125.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 21:10",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "What Must Be True To Buy Tesla Stock Now?",
-   "u": "https://www.trefis.com/stock/tsla/articles/637036/what-must-be-true-to-buy-tesla-stock-now/2026-12-21?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-21 22:18",
    "s": "ANT",
@@ -1755,7 +1614,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 35
   },
   {
    "d": "2026-12-23 07:40",
@@ -1770,7 +1629,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 37
   },
   {
    "d": "2026-12-23 07:48",
@@ -3220,7 +3079,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 120
+   "more": 121
   },
   {
    "d": "2026-12-24 11:35",
@@ -3534,7 +3393,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 161
+   "more": 162
   },
   {
    "d": "2026-12-24 16:09",
@@ -3549,7 +3408,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 183
+   "more": 184
   },
   {
    "d": "2026-12-24 16:20",
@@ -3974,7 +3833,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 46
+   "more": 48
   },
   {
    "d": "2026-12-25 09:00",
@@ -4605,7 +4464,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 22
+   "more": 24
   },
   {
    "d": "2026-12-27 14:47",
@@ -4830,7 +4689,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 15
   },
   {
    "d": "2026-12-28 07:23",
@@ -5014,7 +4873,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-28 09:28",
@@ -5043,7 +4902,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 51
+   "more": 56
   },
   {
    "d": "2026-12-28 10:10",
@@ -5072,7 +4931,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 8
+   "more": 9
   },
   {
    "d": "2026-12-28 10:22",
@@ -5143,7 +5002,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 29
+   "more": 32
   },
   {
    "d": "2026-12-28 11:35",
@@ -5369,7 +5228,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 18
+   "more": 21
   },
   {
    "d": "2026-12-28 14:22",
@@ -5580,7 +5439,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 5
+   "more": 7
   },
   {
    "d": "2026-12-28 19:05",
@@ -5665,7 +5524,7 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-28 22:55",
@@ -5804,6 +5663,146 @@
    "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BQW05NGQ2SHVFNWdTQ0dQdjlaQWJtbkNBWjVyWE5nN0NNdFZpR2ZRTzdMNUpNZWo3Z2hDSjhBckhhSDR0ZDBjTGpKVXNlcjV1VzBHLWV3QTI4d0lQd3dSWVRBME9mai1fdlpmaXk1VGp1bHc?oc=5",
    "src": "핀포인트뉴스",
    "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 09:13",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "AI 데이터센터 전력 수요에 두산 가스터빈 수주 12기로 확대 - 재경일보",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1qbDYyN1loYURpWDhqODJLdUw0OXBvM1JFRW5tUkw1R1BSd3RueVJrTlVPYXRHMTI1NGdsR2FkVEtPTEd6eGNvdG1lSQ?oc=5",
+   "src": "재경일보",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 09:18",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "[특징주] 브이엠, SK하이닉스와 대규모 공급계약 체결에 4%대 강세 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9acDZmWnRDUV9mN0lfWW1kamJLbU1oNlpMWkpySTExZUV3aVRKRkdnY2dQdVoyNUtKcHBnc1kyN3pfcWtGeDZUNHJjQlFGWFBnUFJPMQ?oc=5",
+   "src": "이투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 09:18",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[특징주] 브이엠, SK하이닉스와 대규모 공급계약 체결에 4%대 강세 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9acDZmWnRDUV9mN0lfWW1kamJLbU1oNlpMWkpySTExZUV3aVRKRkdnY2dQdVoyNUtKcHBnc1kyN3pfcWtGeDZUNHJjQlFGWFBnUFJPMQ?oc=5",
+   "src": "이투데이",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 09:41",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "SK하이닉스, 첫 태양광 PPA 2년 만에 해지…탑선 매각 추진 여파 [비즈360] - 헤럴드경제",
+   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB2VDUwYVc4T1AzSll5alFRT1hSVWVPbVRva1ZXZ1pKOFNmcUEwSFRsY2JGVFJsLXBQT0VFRTBxdUcwWU9uTDJ4TGRsQld6OHVhRmxrX21R?oc=5",
+   "src": "헤럴드경제",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 09:41",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK하이닉스, 첫 태양광 PPA 2년 만에 해지…탑선 매각 추진 여파 [비즈360] - 헤럴드경제",
+   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB2VDUwYVc4T1AzSll5alFRT1hSVWVPbVRva1ZXZ1pKOFNmcUEwSFRsY2JGVFJsLXBQT0VFRTBxdUcwWU9uTDJ4TGRsQld6OHVhRmxrX21R?oc=5",
+   "src": "헤럴드경제",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 09:59",
+   "s": "078930.KS",
+   "nm": "GS",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "필리핀 라구나호 도로공사 5,719억원 수주…GS건설·포스코이앤씨 맞손 - 전문건설신문",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1DdUk2di1HXzVjejltdGF5cGhfXzBTQ0JfUzlqZ3pEZUpxLUsyMWV4djJSeUNPODViQW1zbkFnV0ZNRldFd1V0R2FoQTlCTUhpS2xIa2dUY2YzNm9MdC1LeFZBSWRabEZqdGdF?oc=5",
+   "src": "전문건설신문",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-29 10:02",
+   "s": "010120.KS",
+   "nm": "LS ELECTRIC",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "美 빅테크 데이터센터 뚫은 LS일렉트릭 자회사, 한전 5년치 변압기 발주도 최다 수주 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9QOF9vOGpnTExQMnBnb1RNN05XbmJPWG8zQlU5UmxydU9maHdGNVlScmYxRERLcm1JZ3hnOWJHQXVsbGZqVklDRVRJNFphdjJlLUxfSzJrWExiWkl1SVdCbEo2dTNyWDlST2JkMkk1MnB0bWs?oc=5",
+   "src": "데이터투자",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 10:15",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "한진중공업홀딩스, 대륜이엔에스 670억 공급계약…두산퓨얼셀에 도시가스 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBjZUQ0X3NZSERoeTFMUXNTN1p3NTlkNDBCdWt5LW1uY1lsdC1LX2RybUhoREdGX1didGNiYTNQRDJpclZPWGhpcWtaTTBOSW1QT2JkUDYzZjlEaVdqSnEzV1JqM0gyaWRSRzNjaQ?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-29 11:34",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "손정의 SK하이닉스 인수 검토 중단…자금 부담은 여전 - 재경일보",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1ZT0FmSXFEeDVYd2xWekVZYWdBc2xNZ3p3VlM5MVpyZVBDelE1dlB6NW5KeHo0cWhlSmxfSlNjRHI0NGcxd2Rja0xMTQ?oc=5",
+   "src": "재경일보",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 11:34",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "손정의 SK하이닉스 인수 검토 중단…자금 부담은 여전 - 재경일보",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1ZT0FmSXFEeDVYd2xWekVZYWdBc2xNZ3p3VlM5MVpyZVBDelE1dlB6NW5KeHo0cWhlSmxfSlNjRHI0NGcxd2Rja0xMTQ?oc=5",
+   "src": "재경일보",
+   "ma": true,
    "warn": false,
    "big": false
   }
