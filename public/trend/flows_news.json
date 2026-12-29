@@ -1,7 +1,7 @@
 {
- "t": "2026-12-29T22:27:36+09:00",
+ "t": "2026-12-30T00:27:37+09:00",
  "n": 400,
- "new": 6,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -134,78 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-22 09:16",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산퓨얼셀 수주 310억원, 매출 대비 6.82% - 데일리인베스트",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB3WEtvWHlqbkROaGktanRybFlFYlpMUjZlUnpFaHNOdzBXRl81SlBMbEczLVB2ZmNIV2V4a1pwd3V4NHZSZERDNEszZXZCWkJpV0VxQjgxc3VSelRBV2FhNTZ4UXREMmY4NU8yZNIBb0FVX3lxTE1GcHVqX3I3ZkJTRE9hOGhsNlJzbVpwTm1HNnhiRjF4VEY5WlZCLWgwSXgtLWpPbUNIeDllb2dkOGRYd19TQ3hWSDlkYW1DZFp4WnhKc1huS0taZ3JaRmRJX3pTMF8zMFlUYzN3MG8zMA?oc=5",
-   "src": "데일리인베스트",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 30
-  },
-  {
-   "d": "2026-12-22 09:18",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산퓨얼셀, 명지3호에너지와 299억원 규모 공급계약 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1lRkl3amlrVk5mMHMzc3drX2phcFgyRklhcUZUZlBoTjRaTS1XTjBtSGR2N1lzcENHNWpmWHB5dEZPSXZrMGdrVnQ0eEkzVkRJRXFKZTFORk1kRlNhSkhLNHVBeDlKVUpwVlpmQ05mcWREYms?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-22 09:19",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설, 필리핀 라구나호 호반도로 건설공사 공동 수주 - 뉴스투데이",
-   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9EOXk4UnhDVUdNUm50Ty1qOXZnbS1kNFhPdFlIQXU0c1Z6ZlJabVp1UHVrV0c3T29CUVdYUFJsb1dlQW5fVGs0NDBqZ0pTclpKckpibXQ5VUhRN2tHM0E?oc=5",
-   "src": "뉴스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 14
-  },
-  {
-   "d": "2026-12-22 09:55",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK쉴더스, 순손실 1542억…대주주 인수금융 부담에 희망퇴직까지 - 산경투데이",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBEaHJCT2Zsay1SdUNqV2o2LUxFYUVMMkxzRmdhRlFRSk04X2pvcUMzY1dKVTQ5dXd4c09CS281UU9WUjlJcG03Z2o2aGlZT0x6cjRHdkIwVVF2ZUpNMTMyWEE1SUdudnphd3RSYWpFWEPSAXRBVV95cUxNNVpXTm13dFl2aDRYSFBHdjJRRXhMX3MtRXBFY3Z1MUpTZVFPTnZOQ3RJNEs3ak1IWGVNRFE2OHBoMHNGRVJHb2M0RTdaMmRScDVtOEZRaDN3REpjOGxwY1VPYS1IN0s3MFFMVEFNLTctdEZtRQ?oc=5",
-   "src": "산경투데이",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-22 10:03",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "한화엔진·HD현대중공업, 해외 함정 수주 기대에 조선주 동반 상승 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAzTUxMTkxBZUxUdHhPWUdmT3ZmVkR3UjVWc3VGNEMzaGtlNXYyenlBX2V3R2s1c2tLektwQVc1MUhIR2xYMnI5UDAtOVg1bkxYOTBWWUUwTEZsM1lEelU2Y09lSUcwemk1THlCRW5jS00yd28?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-22 10:11",
    "s": "034020.KS",
@@ -2653,7 +2581,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 127
+   "more": 128
   },
   {
    "d": "2026-12-24 11:35",
@@ -2982,7 +2910,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 189
+   "more": 190
   },
   {
    "d": "2026-12-24 16:20",
@@ -3407,7 +3335,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 59
+   "more": 61
   },
   {
    "d": "2026-12-25 09:00",
@@ -4038,7 +3966,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 36
+   "more": 38
   },
   {
    "d": "2026-12-27 14:47",
@@ -4263,7 +4191,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 22
   },
   {
    "d": "2026-12-28 07:23",
@@ -4447,7 +4375,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 16
+   "more": 17
   },
   {
    "d": "2026-12-28 09:28",
@@ -4476,7 +4404,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 92
+   "more": 98
   },
   {
    "d": "2026-12-28 10:10",
@@ -4505,7 +4433,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-28 10:22",
@@ -4576,7 +4504,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 49
+   "more": 51
   },
   {
    "d": "2026-12-28 11:35",
@@ -4816,7 +4744,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 39
+   "more": 42
   },
   {
    "d": "2026-12-28 14:22",
@@ -5013,7 +4941,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 21
   },
   {
    "d": "2026-12-28 19:05",
@@ -5463,7 +5391,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 5
+   "more": 6
   },
   {
    "d": "2026-12-29 13:08",
@@ -5478,7 +5406,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 7
+   "more": 8
   },
   {
    "d": "2026-12-29 13:11",
@@ -5646,7 +5574,8 @@
    "src": "비즈니스포스트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "more": 1
   },
   {
    "d": "2026-12-29 17:40",
@@ -5661,7 +5590,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-29 17:40",
@@ -5676,7 +5605,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 4
+   "more": 5
   },
   {
    "d": "2026-12-29 17:41",
@@ -5691,7 +5620,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 2
+   "more": 3
   },
   {
    "d": "2026-12-29 17:43",
@@ -5792,6 +5721,20 @@
    "big": false
   },
   {
+   "d": "2026-12-29 21:50",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Dropping CXMT From the Blacklist Makes It Easier for Apple to Buy Chinese Memory. Micron’s Phone Pullback Looks Timely",
+   "u": "https://www.tikr.com/blog/apple-cxmt-chinese-memory-micron-stock?ref=yahoofinance&tlnk=yf-261229-f3c2rchw&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
    "d": "2026-12-29 21:58",
    "s": "005930.KS",
    "nm": "삼성전자",
@@ -5802,6 +5745,62 @@
    "u": "https://news.google.com/rss/articles/CBMiugJBVV95cUxPMlo2ay1zRTFVRUg5SnpxVzNjVTR5NlRBMG90V1d3WnRmSjV6Y3MzWnZoaVlHWWVJM1BFcExBYkwyZTFUQVNIVDVoNGp2OC1laURZci1pSzBfTktuTkdWM3p0SzI1NF9wRS1LMzh6RUt1V1dwbGQ3eERpeFl5TldwQVkwYjQ4Z1RWTzYyY1ZKZ2xvUUowRUVWLUxKdTZuY3ZUNzB3SmVZazBRNEhsUDlqTFlpNDBsT0NJRDlmeVZPMXk5QlVNMXRFNHZsODUtMTlWT3RrdU5sbF9aTzI2eThRd1BKR2JKdUI4dldfallENUwxblZnRjZiZmxjYmpTZmJlOEtVRlRBaGdNcGFaUTJfWVpOVjFjMV90NGl4ZTFJa1NRZWpmejJucGJraGhOa2UwcDZWTHdDQVNXdw?oc=5",
    "src": "뉴스필드",
    "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 23:03",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Micron's AI boom carries a costly warning for shoppers",
+   "u": "https://www.thestreet.com/investing/microns-ai-boom-carries-a-costly-warning-for-shoppers?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 23:28",
+   "s": "007660.KS",
+   "nm": "이수페타시스",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "이수페타시스, 제이오 인수 무산 소송 항소 - 디일렉",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE13Y2R3QjB0aXJRXzlRMkxnM1dlbWUtajc2TzhTUVZ6WEVrb2swX2pJZ09NVFdlTXpudTlrUlJnOFZlT0otai1DeVAyUTB3QWpKYy01OEx3VkV2SFJvaGFqWmZ3MzYwdw?oc=5",
+   "src": "디일렉",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 23:52",
+   "s": "TSLA",
+   "nm": "테슬라 TSLA",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "완성 로봇",
+   "t": "‘Combined They Would Be a More Powerful Force,’ Says ARK’s Brett Winton. Tesla Has Sunk 14% This Year. Here’s When He Expects Merger Talks to Resume",
+   "u": "https://247wallst.com/investing/2026/12/29/combined-they-would-be-a-more-powerful-force-says-arks-brett-winton-tesla-has-sunk-14-this-year-heres-when-he-expects-merger-talks-to-resume/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-30 00:08",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "OpenAI May Soon Compete With Nvidia as It Wants to Sell Its Jalapeno Chip",
+   "u": "https://247wallst.com/investing/2026/12/29/openai-may-soon-compete-with-nvidia-as-it-wants-to-sell-its-jalapeno-chip/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
    "warn": false,
    "big": false
   }
