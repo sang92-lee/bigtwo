@@ -361,21 +361,39 @@ export class Forest {
     a.t = Date.now(); const was = a.p, wid = a.id;
     if (typeof d.k === 'string') { a.id = this.H.get(this.key.get(key))?.id || ''; a.p = null; if (was && wid) this.tell({b: wid}, null, ws); }
     const h = a.id && this.H.get(a.id);
-    if ('p' in d) a.p = h && !h.hid ? xy(d.p) : null;
+    if ('p' in d && !a.r) a.p = h && !h.hid ? xy(d.p) : null;
     ws.serializeAttachment(a);
     if (typeof d.k === 'string') { this.count(); ws.send(JSON.stringify({me: a.id})); }
-    if ('p' in d && a.id) { if (a.p) this.tell({p: [a.id, ...a.p]}, b => near(b.p || b.s, a.p), ws); if (was && (!a.p || !near(was, a.p))) this.tell({b: a.id}, null, ws); }
+    if ('p' in d && a.id && !a.r) { if (a.p) this.tell({p: [a.id, ...a.p]}, b => near(b.p || b.s, a.p), ws); if (was && (!a.p || !near(was, a.p))) this.tell({b: a.id}, null, ws); }
     const s = xy(d.s); if (s) { a.s = s; ws.serializeAttachment(a); const l = []; for (const w of this.socks()) { const b = w.deserializeAttachment(); if (w !== ws && b.id && b.id !== a.id && near(s, b.p) && l.length < 60) l.push([b.id, ...b.p]); } ws.send(JSON.stringify({l})); }
+    if ('r' in d || d.rp) { this.room(ws, a, h, d); a = ws.deserializeAttachment(); }
     if (typeof d.c === 'string') await this.talk(ws, a, h, d.c);
+  }
+  // 방: 주인과 뜨친만 들어온다. 같은 방에 있는 사람끼리만 자리와 말을 주고받는다 (여섯까지, 저장하지 않는다)
+  room(ws, a, h, d) {
+    const same = r => b => b.r === r, say = o => { try { ws.send(JSON.stringify(o)); } catch (e) {} }, bit = (x, o) => [o.id, o.n, o.k, o.c, o.cl, o.ac, ...x];
+    if ('r' in d) {
+      if (a.r) { this.tell({ro: a.id}, same(a.r), ws); a.r = null; a.rp = null; }
+      const T = typeof d.r === 'string' && this.H.get(d.r);
+      if (!T) { ws.serializeAttachment(a); return; }
+      if (!h || h.hid || T.hid || !(T.id === h.id || this.link(h, T) === 1)) { ws.serializeAttachment(a); return say({rx: 'no'}); }
+      const l = []; for (const w of this.socks()) { const b = w.deserializeAttachment(), o = w !== ws && b.r === T.id && b.id !== h.id && this.H.get(b.id); if (o && !l.some(q => q[0] === o.id)) l.push(bit(b.rp || [160, 205], o)); }
+      if (l.length >= 6) { ws.serializeAttachment(a); return say({rx: 'full'}); }
+      const was = a.p; a.r = T.id; a.rp = [160, 205]; a.p = null; ws.serializeAttachment(a); if (was) this.tell({b: h.id}, null, ws);
+      say({rl: l, rid: T.id}); this.tell({ri: bit(a.rp, h)}, same(T.id), ws); return;
+    }
+    const p = Array.isArray(d.rp) && d.rp.length === 2 && d.rp.every(v => Number.isInteger(v) && v >= 0 && v <= 320) ? d.rp : null;
+    if (a.r && a.id && p) { a.rp = p; ws.serializeAttachment(a); this.tell({rm: [a.id, ...p]}, same(a.r), ws); }
   }
   // 말하기: 이어진 사람 중 가까이 있는 사람에게만 전한다. 저장하지 않고, 신고를 살필 수 있게 마지막 몇 마디만 잠깐 기억한다
   async talk(ws, a, h, c) {
-    const no = x => { try { ws.send(JSON.stringify({x})); } catch (e) {} }, at = a.p || (h && this.C.has(h.id) ? a.s : null); if (!h || h.hid || !at) return no('far');
+    const no = x => { try { ws.send(JSON.stringify({x})); } catch (e) {} }, at = a.r ? [0, 0] : a.p || (h && this.C.has(h.id) ? a.s : null); if (!h || h.hid || !at) return no('far');
     const s = text(c, 40); if (!s) return; const t = Date.now(); if (h.mt > t) { try { ws.send(JSON.stringify({x: 'mute', d: Math.ceil((h.mt - t) / DAY)})); } catch (e) {} return; }
     const q = await this.foul(h, s, t); if (q) { try { ws.send(JSON.stringify(q)); } catch (e) {} return; }
     if (s.normalize('NFKC').replace(/\D/g, '').length > 6) return no('link'); if ((this.said.get(h.id) || []).slice(-3).filter(v => v[1] === s && t - v[0] < 6e4).length >= 3) return no('spam'); if (this.slow('tk' + h.id, 6, 15e3)) return no('slow');
     const l = this.said.get(h.id) || []; this.said.delete(h.id); this.said.set(h.id, [...l, [Date.now(), s]].slice(-6)); if (this.said.size > 500) this.said.delete(this.said.keys().next().value);
-    const ok = q => q && Math.abs(q[0] - at[0]) < 700 && Math.abs(q[1] - at[1]) < 900; this.tell({t: [h.id, h.n, s]}, b => b.id === h.id || ok(b.p || b.s));
+    if (a.r) return void this.tell({t: [h.id, h.n, s]}, b => b.r === a.r);
+    const ok = q => q && Math.abs(q[0] - at[0]) < 700 && Math.abs(q[1] - at[1]) < 900; this.tell({t: [h.id, h.n, s]}, b => !b.r && (b.id === h.id || ok(b.p || b.s)));
   }
   // 코코가 막은 말은 전하지 않는다. 욕과 야한 말은 센다. 다섯 번이면 7일 동안 말하거나 글을 쓸 수 없다. 한 달 동안 없으면 처음부터 다시 센다
   async foul(h, s, t) {
@@ -465,7 +483,7 @@ export class Forest {
   async vocAdd(k, h, x, t) { const l = [...(await this.st.list({prefix: 'vo:'})).keys()].sort(); for (const i of l.slice(0, Math.max(0, l.length - 499))) await this.st.delete(i); const i = 'vo:' + String(t).padStart(14, '0') + newId(); await this.st.put(i, {i, t, k, id: h?.id || '', n: h?.n || '', x}); }
   webSocketClose(ws) { this.bye(ws); }
   webSocketError(ws) { this.bye(ws); }
-  bye(ws) { const a = ws.deserializeAttachment(); try { ws.close(1000); } catch (e) {} if (a?.id && a.p) this.tell({b: a.id}, null, ws); this.count(ws); }
+  bye(ws) { const a = ws.deserializeAttachment(); try { ws.close(1000); } catch (e) {} if (a?.id && a.p) this.tell({b: a.id}, null, ws); if (a?.id && a.r) this.tell({ro: a.id}, b => b.r === a.r, ws); this.count(ws); }
   async fetch(req) { try { return await this.route(req); } catch (e) { console.error('forest', String(e?.stack || e).slice(0, 400)); return out({error: 'busy'}, 503); } }
   async route(req) {
     const u = new URL(req.url), p = u.pathname.replace(/^\/api\/forest\/?/, ''), t = Date.now(), G = req.method === 'GET';
