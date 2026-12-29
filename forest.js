@@ -371,7 +371,7 @@ export class Forest {
   }
   // 방: 주인과 뜨친만 들어온다. 같은 방에 있는 사람끼리만 자리와 말을 주고받는다 (여섯까지, 저장하지 않는다)
   room(ws, a, h, d) {
-    const same = r => b => b.r === r, say = o => { try { ws.send(JSON.stringify(o)); } catch (e) {} }, bit = (x, o) => [o.id, o.n, o.k, o.c, o.cl, o.ac, ...x];
+    const same = r => b => b.r === r, say = o => { try { ws.send(JSON.stringify(o)); } catch (e) {} }, bit = (x, o) => [o.id, o.n, o.k, o.c, o.cl, o.ac, ...x, (o.w && o.w[0] && o.w[0].c) || '', o.w && o.w[0] && /코바늘/.test(o.w[0].nd || '') ? 1 : 0];
     if ('r' in d) {
       if (a.r) { this.tell({ro: a.id}, same(a.r), ws); a.r = null; a.rp = null; }
       const T = typeof d.r === 'string' && this.H.get(d.r);
@@ -652,8 +652,8 @@ export class Forest {
         if (this.slow('ml' + me.id, 12, 36e5)) return out({error: 'slow'}, 429);
         to.ml = [...live(to.ml), {k: t.toString(36) + Math.random().toString(36).slice(2, 6), id: me.id, s, t}].slice(-30); await this.save(to); this.tell({ml: 1}, b => b.id === to.id); return out({ok: 1});
       }
-      me.ml = live(me.ml); if (d.op === 'del') me.ml = me.ml.filter(q => q.k !== String(d.k)); me.mr = t; await this.save(me);
-      return out({l: me.ml.slice().reverse().map(q => ({k: q.k, id: q.id, s: q.s, t: q.t, n: this.H.get(q.id)?.n || '이사 간 뜨친', pal: (me.fr || []).includes(q.id) ? 1 : 0}))});
+      me.ml = live(me.ml); if (d.op === 'del') me.ml = me.ml.filter(q => q.k !== String(d.k)); const mr0 = me.mr || 0; me.mr = t; await this.save(me);
+      return out({l: me.ml.slice().reverse().map(q => ({k: q.k, id: q.id, s: q.s, t: q.t, ...(q.t > mr0 ? {nw: 1} : {}), n: this.H.get(q.id)?.n || '이사 간 뜨친', pal: (me.fr || []).includes(q.id) ? 1 : 0}))});
     }
     // 작품에 응원 붙이기: 몇 단에서 붙였는지 함께 남는다. 한 작품에 세 시간에 한 번, 40개까지
     if (p === 'wch') {
