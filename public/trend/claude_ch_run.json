@@ -1,1 +1,1 @@
-{"t": "2026-12-29T07:11:59+09:00", "ok": false, "how": "cli", "n": 0, "msg": "실패 1: rror_type\":\"rate_limit_error\",\"api_error_origin\":\"first_party\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 11:40pm (UTC)\",\"type\":\"result\",\"duration_ms\":262,\"uuid\":\"ff640d22-dace-4a3b-99b4-b17785c73bd5\",\"queued_turn_count\":0,\"result_index\":0}\n"}
+{"t": "2026-12-29T13:46:27+09:00", "ok": true, "how": "Claude Code·Max 구독", "n": 8, "msg": "산다 5 · 안 산다 3 · 다시 판단 4(바뀜 0)"}
