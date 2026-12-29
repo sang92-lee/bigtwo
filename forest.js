@@ -431,7 +431,13 @@ export class Forest {
   }
   async bd() { if (!this.B) this.B = new Map([...(await this.st.list({prefix: 'bd:'})).values()].map(q => [q.i, q])); return this.B; }
   async bdDel(q) { this.B.delete(q.i); await this.st.delete('bd:' + q.i); await this.st.delete('bp:' + q.i); }
-  bdView(q, me, full) { const l = q.c.filter(c => !c.r || c.r.length < 3); return {i: q.i, t: q.t, k: q.k, x: full ? q.x : q.x.slice(0, 160), w: q.w, n: this.H.get(q.w)?.n || q.n, ph: q.ph || 0, th: q.l.length, my: !!me && q.w === me.id, ty: !!me && q.l.includes(me.id), cn: l.length, ...(q.k === 3 ? {u: q.u || 0, sn: q.s.length, sv: !!me && q.s.includes(me.id), ...(me && (q.w === me.id || q.s.includes(me.id)) ? {a: q.a} : {})} : {}), ...(full ? {c: l.map(c => ({i: c.i, t: c.t, x: c.x, w: c.w, n: this.H.get(c.w)?.n || c.n, my: !!me && c.w === me.id}))} : {})}; }
+  // 코코 주민의 좋아요: 주민마다 까다로운 기준이 있고, 채운 글에만 누른다. 신고가 하나라도 있으면 아무도 안 누른다
+  folkLike(q) {
+    if (q.hid || (q.r || []).length) return 0; const th = q.l.length, cn = new Set(q.c.filter(c => c.w !== q.w && (!c.r || !c.r.length)).map(c => c.w)).size, age = Date.now() - q.t;
+    if (q.k === 3) { const s = q.s.length, g = Math.max(q.g || 0, s); return (s >= 2 && s * 2 >= g) + (s >= 3 && s * 3 >= g * 2) + (s >= 5 && age > DAY); }
+    return (th >= 2 && cn >= 1) + (!!q.ph && cn >= 2 && q.x.length >= 80) + (th >= 4 && age > DAY);
+  }
+  bdView(q, me, full) { const l = q.c.filter(c => !c.r || c.r.length < 3); return {i: q.i, t: q.t, k: q.k, x: full ? q.x : q.x.slice(0, 160), w: q.w, n: this.H.get(q.w)?.n || q.n, ph: q.ph || 0, th: q.l.length, my: !!me && q.w === me.id, ty: !!me && q.l.includes(me.id), cn: l.length, fl: this.folkLike(q), ...(q.k === 3 ? {u: q.u || 0, sn: q.s.length, sv: !!me && q.s.includes(me.id), ...(me && (q.w === me.id || q.s.includes(me.id)) ? {a: q.a} : {})} : {}), ...(full ? {c: l.map(c => ({i: c.i, t: c.t, x: c.x, w: c.w, n: this.H.get(c.w)?.n || c.n, my: !!me && c.w === me.id}))} : {})}; }
   async board(d, me, t) {
     const B = await this.bd(), q = B.get(String(d.i || '')), own = OWN.includes(me.id), put = v => this.st.put('bd:' + v.i, v);
     if (d.op === 'new' || d.op === 're') {
@@ -448,7 +454,7 @@ export class Forest {
     }
     if (!q || (q.hid && !own)) return out({error: 'none'}, 404); const c = d.c ? q.c.find(c => c.i === d.c) : null; if (d.c && !c) return out({error: 'none'}, 404);
     // 세어 보기 퀴즈: 한 문제에 하루 세 번까지 답한다. 정답은 낸 사람과 맞힌 사람에게만 보인다
-    if (d.op === 'guess') { if (q.k !== 3 || !q.ph || q.hid || q.w === me.id) return out({error: 'none'}, 404); if (!q.s.includes(me.id)) { if (this.slow('bg' + q.i + me.id, 3, DAY)) return out({error: 'tries'}, 429); if (num(d.v, 999) !== q.a) return out({ok: 0}); if (q.s.length < 1000) q.s.push(me.id); await put(q); } return out({ok: 1, a: q.a, sn: q.s.length}); }
+    if (d.op === 'guess') { if (q.k !== 3 || !q.ph || q.hid || q.w === me.id) return out({error: 'none'}, 404); if (!q.s.includes(me.id)) { if (this.slow('bg' + q.i + me.id, 3, DAY)) return out({error: 'tries'}, 429); q.g = (q.g || 0) + 1; if (num(d.v, 999) !== q.a) { await put(q); return out({ok: 0}); } if (q.s.length < 1000) q.s.push(me.id); await put(q); } return out({ok: 1, a: q.a, sn: q.s.length}); }
     if (d.op === 'th') { if (q.w !== me.id) { if (q.l.includes(me.id)) q.l = q.l.filter(i => i !== me.id); else if (q.l.length < 500) q.l.push(me.id); await put(q); } return out({th: q.l.length, ty: q.l.includes(me.id)}); }
     if (d.op === 'del') { if (!own && (c || q).w !== me.id) return out({error: 'none'}, 404); if (c) { q.c = q.c.filter(v => v !== c); await put(q); } else await this.bdDel(q); return out({ok: 1}); }
     if (d.op === 'rep') { const v = c || q; if (v.w === me.id) return out({error: 'none'}, 404); if (this.slow('br' + me.id, 10, 36e5)) return out({error: 'slow'}, 429); v.r ||= []; if (!v.r.includes(me.id) && t - (me.b || t) > DAY) v.r.push(me.id); if (!c && q.r.length >= 3) q.hid = 1; await put(q); await this.vocAdd('r', this.H.get(v.w) || {id: v.w, n: v.n}, why(d) + '정보원 글: ' + v.x.slice(0, 200), t); return out({ok: 1}); }
