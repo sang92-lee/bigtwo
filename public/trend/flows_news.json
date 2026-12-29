@@ -1,7 +1,7 @@
 {
- "t": "2026-12-29T12:27:51+09:00",
+ "t": "2026-12-29T14:27:37+09:00",
  "n": 400,
- "new": 10,
+ "new": 8,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -134,121 +134,6 @@
   "DRI": "Darden"
  },
  "items": [
-  {
-   "d": "2026-12-21 22:18",
-   "s": "ANT",
-   "nm": "앤트로픽 ANT",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "최전선 모델",
-   "t": "Microsoft Backs OpenAI and Anthropic as Nadella Warns AI Could Cost Everyone More for Cybersecurity",
-   "u": "https://247wallst.com/investing/2026/12/21/microsoft-backs-openai-and-anthropic-as-nadella-warns-ai-could-cost-everyone-more-for-cybersecurity/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 23:11",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "아시아나항공 합병 대한항공: 티켓 마일리지 주식 영향 - FinanceFeeds",
-   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOVDMtRmZ1eXBJdXk3VTJRNi1UWkh6V0tOaWlqb3E4aTJvUHhXQ0VRTVNzYTdwUTBlUFI1SzVjQjItSGxCZkpiamQxWlVHU2F5S3ZPY0tueDRxVHZERjM3azRScFd2VzNjWHY2WmlVLUVWcmh0allEakVWUHlYeEVXV3JmcE1sYTR3MlV4anZCVnZzQlRzZUx2MHVJaw?oc=5",
-   "src": "FinanceFeeds",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 23:29",
-   "s": "ANT",
-   "nm": "앤트로픽 ANT",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "최전선 모델",
-   "t": "Anthropic stock valuation and technical outlook after Nasdaq-100 inclusion",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-valuation-technical-outlook-142932438.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 23:30",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "Microsoft CEO Warns of a 'Permanent Tax' From AI Cyberattacks",
-   "u": "https://finance.yahoo.com/technology/ai/articles/microsoft-ceo-warns-permanent-tax-143048456.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "more": 13
-  },
-  {
-   "d": "2026-12-21 23:46",
-   "s": "NTSK",
-   "nm": "넷스코프",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "Netskope (NTSK) Net New ARR Exceeds Expectations, Prompting Full-Year Revenue Guidance Raise",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/netskope-ntsk-net-arr-exceeds-144631648.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-21 23:52",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "“Less of a Propensity to Buy the Dip” in AI Stocks. Micron’s Own Buyback Has Stepped In",
-   "u": "https://www.tikr.com/blog/less-of-a-propensity-to-buy-the-dip-in-ai-stocks-microns-own-buyback-has-stepped-in?ref=yahoofinance&tlnk=yf-261221-59qrjq9x&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 00:33",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SKIET, 주총서 SK이노베이션과의 합병안 가결-증권플러스 - 증권플러스",
-   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9TWGdaRkwzYlgxTU4zVHpyemRKbGdhd2YxNHRpa2VHdjd1eGViR0s2Y3hGWWM3ODhpeXZ2YmZrS2w0SlNTRXFXcWxNSjJCSTBULUU2ZHAydw?oc=5",
-   "src": "증권플러스",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 149
-  },
-  {
-   "d": "2026-12-22 00:33",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SKIET, 주총서 SK이노베이션과의 합병안 가결-증권플러스 - 증권플러스",
-   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9TWGdaRkwzYlgxTU4zVHpyemRKbGdhd2YxNHRpa2VHdjd1eGViR0s2Y3hGWWM3ODhpeXZ2YmZrS2w0SlNTRXFXcWxNSjJCSTBULUU2ZHAydw?oc=5",
-   "src": "증권플러스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 127
-  },
   {
    "d": "2026-12-22 01:07",
    "s": "MOD",
@@ -3079,7 +2964,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 121
+   "more": 122
   },
   {
    "d": "2026-12-24 11:35",
@@ -3393,7 +3278,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 162
+   "more": 163
   },
   {
    "d": "2026-12-24 16:09",
@@ -3408,7 +3293,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 184
+   "more": 185
   },
   {
    "d": "2026-12-24 16:20",
@@ -3833,7 +3718,7 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 48
+   "more": 50
   },
   {
    "d": "2026-12-25 09:00",
@@ -4464,7 +4349,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 24
+   "more": 26
   },
   {
    "d": "2026-12-27 14:47",
@@ -4689,7 +4574,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 16
   },
   {
    "d": "2026-12-28 07:23",
@@ -4873,7 +4758,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 10
+   "more": 11
   },
   {
    "d": "2026-12-28 09:28",
@@ -4902,7 +4787,7 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 56
+   "more": 62
   },
   {
    "d": "2026-12-28 10:10",
@@ -4931,7 +4816,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 9
+   "more": 10
   },
   {
    "d": "2026-12-28 10:22",
@@ -5002,7 +4887,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 32
+   "more": 35
   },
   {
    "d": "2026-12-28 11:35",
@@ -5228,7 +5113,7 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 21
+   "more": 24
   },
   {
    "d": "2026-12-28 14:22",
@@ -5439,7 +5324,7 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 7
+   "more": 9
   },
   {
    "d": "2026-12-28 19:05",
@@ -5779,6 +5664,34 @@
    "big": true
   },
   {
+   "d": "2026-12-29 10:56",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스, 1.6조원 매수청구 수용…램프 분할·매각 추진 - 한국투데이",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1qSDJOQldBa0k1RUVsZGxtRzc5RmdCMGc1RU5Sel94OUFWU0pLUmsweEFic0NtZ3FGYmZmcVFFWHY5ZHlRbXNtYXd3YTlMOXF6SzhybnNUQWNhaUV6Njlza1BfbWstSm9RM3c?oc=5",
+   "src": "한국투데이",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-29 11:07",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[SK 최태원 재산분할 딜 해부①] 델 일가 5440억과 한투증권 4천억, 9440억 만든 '두 갈래 매각' - 비즈니스포스트",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9tX1NoMjRWRjd4QmdvZXI0Qld0eTROeEhLMEo4Yy1QcDkwdG1MQVByOW1fdTl2S2JUZHVKdVlMZFpFbDlGRm4teEgtckcyb2VrTlRFX1F1czdBWUpOQklwTGpSczdSdVNXc1Fpd3pzZS1PVG8?oc=5",
+   "src": "비즈니스포스트",
+   "ma": true,
+   "warn": false,
+   "big": true
+  },
+  {
    "d": "2026-12-29 11:34",
    "s": "000660.KS",
    "nm": "SK하이닉스",
@@ -5805,6 +5718,91 @@
    "ma": true,
    "warn": false,
    "big": false
+  },
+  {
+   "d": "2026-12-29 12:59",
+   "s": "000150.KS",
+   "nm": "두산",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "두산에너빌리티, 수주 10조원에도 주가 60% 하락…현금유출·보증부담 과제 - 파이낸셜포스트",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1EREhvbEk2RjJvZDVqMzFwTnpNZ3dNMTlzVlZseWxkZVhYOF9IckxkSmFvWXZSNXRNR0J0dDlyUldmd2VmSXVVeHc5NHUyX29OcVBoQ1FXZERMQTJyMWZicmFoaXZsRjludFFNYzFKUllXOEdP?oc=5",
+   "src": "파이낸셜포스트",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-29 12:59",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
+   "t": "두산에너빌리티, 수주 10조원에도 주가 60% 하락…현금유출·보증부담 과제 - 파이낸셜포스트",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1EREhvbEk2RjJvZDVqMzFwTnpNZ3dNMTlzVlZseWxkZVhYOF9IckxkSmFvWXZSNXRNR0J0dDlyUldmd2VmSXVVeHc5NHUyX29OcVBoQ1FXZERMQTJyMWZicmFoaXZsRjludFFNYzFKUllXOEdP?oc=5",
+   "src": "파이낸셜포스트",
+   "ma": false,
+   "warn": false,
+   "big": true
+  },
+  {
+   "d": "2026-12-29 13:01",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
+   "t": "원전 수주 늦어도 가스터빈이 버팀목…두산에너빌리티 내년 실적 주목 - 재경일보",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9rZkkyT0toSHh0eHc2QThTNDJjTU1jVEYzbkR1R0hoT18tV1g0bDVDcm85WVUwbWlWdVBsNGI0dzdrWGxtYm1EQmx6dw?oc=5",
+   "src": "재경일보",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 13:08",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ씨푸드, CJ제일제당과 2027년 상품공급 계약…계약금액 1,711억 원 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaY2dycmtEcm1XREtnZlhyUlVHRFNhTnhKaEtqcmxnV1ROajg2b0tVMkxuRTNNb2ZCRlBycnBOMWpTRjNLRXByY3VkVWV4OG5xZXdyajVGM0dJZkxwZzJfLUd2SWxWU08zdC1Fbg?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "more": 2
+  },
+  {
+   "d": "2026-12-29 13:11",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ씨푸드, 매출 대비 89.0% 규모 CJ제일제당 상품공급 계약 연장 - 톱스타뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE4xZTNGYkxVWENBQmVNSE0tVUctbGZwbjVoaDliTXNxSjBpb2x4SGRuQ19waTJhZFMyaWstdzJWa0Y1NTQzX2pXZjNSVGVXc1RJOTBXelBjQko0aC1wTHdEUTlFR1o3dlVWZm9jUVF6dHlRdw?oc=5",
+   "src": "톱스타뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false
+  },
+  {
+   "d": "2026-12-29 13:13",
+   "s": "035760.KQ",
+   "nm": "CJ ENM",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "CJ씨푸드 수주 1710억원, 매출 대비 89% - 데일리인베스트",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5rY0Vsd1M2WWNxZ1gweU9xbnpCWUI3RDlCY2JwSDRER19lVFp4eVd3Wk1SOGlDSmZKOUhYOUlXdVRZRllZTkJvblZfZlZOZGdTMlh6bER0eU0tTE5jNTRBQ0RnQXVkUkY2SVlTek5aWdIBb0FVX3lxTE5rY0Vsd1M2WWNxZ1gweU9xbnpCWUI3RDlCY2JwSDRER19lVFp4eVd3Wk1SOGlDSmZKOUhYOUlXdVRZRllZTkJvblZfZlZOZGdTMlh6bER0eU0tTE5jNTRBQ0RnQXVkUkY2SVlTek5aWQ?oc=5",
+   "src": "데일리인베스트",
+   "ma": false,
+   "warn": false,
+   "big": true
   }
  ]
 }
