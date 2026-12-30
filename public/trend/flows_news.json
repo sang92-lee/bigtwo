@@ -1,7 +1,7 @@
 {
- "t": "2026-12-31T03:38:59+09:00",
+ "t": "2026-12-31T04:27:35+09:00",
  "n": 404,
- "new": 4,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -222,50 +222,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 09:47",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "계룡건설산업, 기흥 사무2동 신축공사 3,958억 원 수주… 삼성전자와 계약 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBWdjFsN202VHp5R05ZczdSQWRELUZpSnR2N3p2WE1tTDlvQzEycEhDV0hkRW90enV1UEI1Y3R3TC1oUHVrQlg4ZjhHOWpIdThvTFVod2l1dk4tQTJhLXhydEcxdG5yZEc5eHByTQ?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 0,
-   "srcs": [
-    "파이낸스투데이"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "크기가 작거나 한두 곳만 씀"
-  },
-  {
-   "d": "2026-12-23 09:58",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "DL이앤씨, 공공주택 수주잔고 4조3387억원…도심복합사업 2곳에 37.2% - https://www.ppss.kr/",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE81dnZWMEFEYmF1MEJkZ0hTajA2SlkxcGw3SHFpWUZzSEplMUdCZHBGV1BUQU5RTmM0Ry1uSGoyNTVnY1NZY2JiSkhNU2tFZUJ5eVhJOGpVNG9fN3F2Qmo4dE8xWHc?oc=5",
-   "src": "https://www.ppss.kr/",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "srcs": [
-    "https://www.ppss.kr/"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 10:02",
@@ -8793,9 +8749,10 @@
    "warn": false,
    "big": true,
    "srcs": [
-    "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html"
+    "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html",
+    "https://app.moby.co/home/news/news-broadcom-will-lend-oracle-157-billion-to-buy-broadcoms-own-chips"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8815,9 +8772,10 @@
    "warn": false,
    "big": true,
    "srcs": [
-    "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html"
+    "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html",
+    "https://app.moby.co/home/news/news-broadcom-will-lend-oracle-157-billion-to-buy-broadcoms-own-chips"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -9066,6 +9024,28 @@
    "lvw": "인수·계약·전망·규제가 아님"
   },
   {
+   "d": "2026-12-31 02:50",
+   "s": "PLTR",
+   "nm": "팔란티어 PLTR",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "에이전트 일터",
+   "t": "What Do Palantir's Contract Liabilities Reveal About Future Growth?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/palantirs-contract-liabilities-reveal-future-175000693.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/palantirs-contract-liabilities-reveal-future-175000693.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
    "d": "2026-12-31 03:07",
    "s": "CRWD",
    "nm": "크라우드스트라이크 CRWD",
@@ -9080,6 +9060,28 @@
    "big": false,
    "srcs": [
     "https://www.thestreet.com/investing/crowdstrike-warning-wyoming-cyberattack-machine-keys"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 03:50",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "Rocket Lab Is Up Nearly 10-Fold Since 2023. Too Late to Buy?",
+   "u": "https://www.fool.com/investing/2026/12/30/rocket-lab-is-up-nearly-10-fold-since-2023-too-late-to-buy/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/30/rocket-lab-is-up-nearly-10-fold-since-2023-too-late-to-buy/"
    ],
    "more": 0,
    "lv": 0,
