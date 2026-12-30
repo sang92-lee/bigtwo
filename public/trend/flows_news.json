@@ -1,5 +1,5 @@
 {
- "t": "2026-12-31T00:27:45+09:00",
+ "t": "2026-12-31T02:27:35+09:00",
  "n": 404,
  "new": 7,
  "fails": 0,
@@ -222,160 +222,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 07:24",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "“합병 효과 내년부터 본격화”…하나증권, 대한항공 목표가 4만1000→4만5000원 - 매일경제 마켓",
-   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1QcHRVQm1GVWhTRGJQQzNJM3FubzBjTTFwLUhHRzk4VkpIdkZWZ281ai1TWmlZWmxDS2FtX0dQcDFOU0c4MXdQR2VCZFJJaEs4Q0E?oc=5",
-   "src": "매일경제 마켓",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "매일경제 마켓"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
-   "d": "2026-12-23 07:38",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "하나증권 \"대한항공, 아시아나 합병 효과 본격화…MRO 공장 완공 기대\" - 팝콘뉴스",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBLLWQtTlZHWWQ5UEhBUXJhQWlsa0tqcHotb2k4YWxWc3NZU1NUVEllczMzY19FSVdsZUV1TndFenRjUXdrME9TdzNBcFRzMnIybF9HQm9qZTl6VU9RRV9saEdfWmVqVGZUVnBIQkZ5bw?oc=5",
-   "src": "팝콘뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "팝콘뉴스"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
-   "d": "2026-12-23 07:40",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노베이션, SK아이이테크놀로지 흡수·합병비율 1대 0.1174540 - 에너지플랫폼뉴스",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9LSVBlY2dIdUhpcnRJbHVxdE05TlhEcGNGLVU5VXJxZVpLUHQ1QTdWdFlPdXVkYTRlWGlDYnZ6Q21nTkViaWJJaGxGQ2piMW01YzRfMXdwekhYMDV3YU44ZnpIV0FETDBvYVRsQUlR0gFwQVVfeXFMUEVWV2FraHpNOEdZUGhkY0Z0RC0xNVR4OVdFME9qN3FMNXhmX3pjdm5kcWJMRktIOHlYNy1oOXk2QXF1UkgtV0NiUDd1VW5TeEhFUjhQTVJyTWR5Z1hwYTFBcWk3VzFmYXdWRW1jZS1qaw?oc=5",
-   "src": "에너지플랫폼뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "에너지플랫폼뉴스"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 07:40",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SK이노베이션, SK아이이테크놀로지 흡수·합병비율 1대 0.1174540 - 에너지플랫폼뉴스",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9LSVBlY2dIdUhpcnRJbHVxdE05TlhEcGNGLVU5VXJxZVpLUHQ1QTdWdFlPdXVkYTRlWGlDYnZ6Q21nTkViaWJJaGxGQ2piMW01YzRfMXdwekhYMDV3YU44ZnpIV0FETDBvYVRsQUlR0gFwQVVfeXFMUEVWV2FraHpNOEdZUGhkY0Z0RC0xNVR4OVdFME9qN3FMNXhmX3pjdm5kcWJMRktIOHlYNy1oOXk2QXF1UkgtV0NiUDd1VW5TeEhFUjhQTVJyTWR5Z1hwYTFBcWk3VzFmYXdWRW1jZS1qaw?oc=5",
-   "src": "에너지플랫폼뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "에너지플랫폼뉴스"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
-  },
-  {
-   "d": "2026-12-23 07:48",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노·SKIET 합병안 이사회 통과…내년 2월1일 합병 예정 - 연합인포맥스",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1SQWI0UGZaWFNybmZIYk9ZUzFJSVFGX2RZU3pXMUZxbnZHNmRHNEJCbFVzQVNFQlFPR2JaZ3RXeG1UdnJOVTdwWHp3alRoMVM3Q296WVlHVFRBRF9FX1VGbUJVTll1VXZQNHdneENDZjA?oc=5",
-   "src": "연합인포맥스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "연합인포맥스"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 08:12",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "[분석] SK이노베이션·SKIET 합병 '체질 개선'…전기차 둔화·분리막 경쟁 정면 돌파 - 파이낸셜포스트",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1JbXotcEZGOUhnSzJxQjgwT1JzR2FlT3ZmcHY3d0ZZMl9rUjZPMGdsTE9xNmdwZG5peXdTWFRUblRKRHVmazlyM0hkblc4RWxUTTVTdHdCYlZQY1FTVnRGWlNES043bHcyS0Q3MVhnSXBvbU1L?oc=5",
-   "src": "파이낸셜포스트",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "파이낸셜포스트"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
-   "d": "2026-12-23 08:41",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "대한항공 항공우주사업 매출과 군용기 MROU 수주잔고 - The Economy Korea",
-   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4zejZ5MWlIUThSQUFMVU16WWV1Q3pWVERZdTFTR0x0cmh4WUpKZ3NnbmhoV0YwUnhKakVIaFpYOVNuTzdSdGR0eS1ldk5yNFRaVFJ1Q0l3dU40Y2p5dzlR?oc=5",
-   "src": "The Economy Korea",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "The Economy Korea"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 08:42",
@@ -8656,9 +8502,10 @@
    "warn": false,
    "big": false,
    "srcs": [
-    "디일렉"
+    "디일렉",
+    "Traders Union"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -9041,6 +8888,28 @@
    "lvw": "의견·전망·소문"
   },
   {
+   "d": "2026-12-30 23:50",
+   "s": "MSFT",
+   "nm": "마이크로소프트 MSFT",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "CoreWeave Could Become a Microsoft Takeover Target Near Build Cost. Its $62 Billion of Debt Is the Catch",
+   "u": "https://www.tikr.com/blog/coreweave-could-become-a-microsoft-takeover-target-near-build-cost-its-62-billion-of-debt-is-the-catch?ref=yahoofinance&tlnk=yf-261230-5ghpmqfj&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "https://www.tikr.com/blog/coreweave-could-become-a-microsoft-takeover-target-near-build-cost-its-62-billion-of-debt-is-the-catch"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
    "d": "2026-12-31 00:00",
    "s": "BE",
    "nm": "블룸에너지 BE",
@@ -9077,6 +8946,138 @@
    "big": false,
    "srcs": [
     "뉴스핌"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-31 00:27",
+   "s": "ASML",
+   "nm": "에이에스엠엘 ASML",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "Trump Refused to Sign the Chip Bill—Why That Quiet Move Has Me Buying ASML Now",
+   "u": "https://247wallst.com/investing/2026/12/30/trump-refused-to-sign-the-chip-bill-why-that-quiet-move-has-me-buying-asml-now/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/30/trump-refused-to-sign-the-chip-bill-why-that-quiet-move-has-me-buying-asml-now/"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "정부 규제",
+   "step": "시행",
+   "lvw": "정부 규제가 실제로 움직임"
+  },
+  {
+   "d": "2026-12-31 01:03",
+   "s": "RBRK",
+   "nm": "루브릭 RBRK",
+   "f": "sec",
+   "fk": "보안",
+   "b": "데이터 복구",
+   "t": "Rubrik CEO warns companies could perish as AI cyberattacks trigger a 2027 reckoning",
+   "u": "https://finance.yahoo.com/markets/article/rubrik-ceo-warns-companies-could-perish-as-ai-cyberattacks-trigger-a-2027-reckoning-160326588.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/article/rubrik-ceo-warns-companies-could-perish-as-ai-cyberattacks-trigger-a-2027-reckoning-160326588.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 01:33",
+   "s": "ORCL",
+   "nm": "오라클 ORCL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "신생클라우드",
+   "t": "Michael Burry has blunt warning for Oracle stock investors",
+   "u": "https://www.thestreet.com/investing/stocks/michael-burry-has-a-blunt-warning-for-oracle-stock-investors?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/investing/stocks/michael-burry-has-a-blunt-warning-for-oracle-stock-investors"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 01:34",
+   "s": "ORCL",
+   "nm": "오라클 ORCL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "신생클라우드",
+   "t": "Top Midday Stories: SpaceX Covertly Used Anthropic AI Models to Train Grok; Oracle Arranges to Borrow $15.7 Billion to Buy OpenAI Chips",
+   "u": "https://finance.yahoo.com/technology/ai/articles/top-midday-stories-spacex-covertly-163422215.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/top-midday-stories-spacex-covertly-163422215.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 01:34",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "Top Midday Stories: SpaceX Covertly Used Anthropic AI Models to Train Grok; Oracle Arranges to Borrow $15.7 Billion to Buy OpenAI Chips",
+   "u": "https://finance.yahoo.com/technology/ai/articles/top-midday-stories-spacex-covertly-163422215.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/top-midday-stories-spacex-covertly-163422215.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 02:09",
+   "s": "UNP",
+   "nm": "유니언퍼시픽 UNP",
+   "f": "trans",
+   "fk": "운송",
+   "b": "",
+   "t": "Union Pacific (UNP) Stock Could Be 11% Overvalued After Merger Scrutiny",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/union-pacific-unp-stock-could-170917191.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/union-pacific-unp-stock-could-170917191.html"
    ],
    "more": 0,
    "lv": 0,
