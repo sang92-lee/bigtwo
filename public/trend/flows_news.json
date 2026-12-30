@@ -1,7 +1,7 @@
 {
- "t": "2026-12-30T18:27:45+09:00",
+ "t": "2026-12-30T20:03:15+09:00",
  "n": 401,
- "new": 8,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -156,116 +156,6 @@
    "kind": "실적 전망",
    "step": "",
    "lvw": "회사 실적 전망이 바뀜"
-  },
-  {
-   "d": "2026-12-23 00:51",
-   "s": "MRVL",
-   "nm": "마벨 MRVL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "Credo Is Down 29.6% in 2026 While Marvell Nearly Doubled. Is It Time to Sell, or Load Up?",
-   "u": "https://www.tikr.com/blog/credo-is-down-29-6-in-2026-while-marvell-nearly-doubled-is-it-time-to-sell-or-load-up?ref=yahoofinance&tlnk=yf-261222-2m6xr5x3&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "https://www.tikr.com/blog/credo-is-down-29-6-in-2026-while-marvell-nearly-doubled-is-it-time-to-sell-or-load-up"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-23 01:05",
-   "s": "UBER",
-   "nm": "우버 UBER",
-   "f": "robotaxi",
-   "fk": "자율주행",
-   "b": "",
-   "t": "Darden Restaurants Raises Guidance as Uber Deal Adds a New Growth Catalyst",
-   "u": "https://www.marketbeat.com/articles/darden-restaurants-raises-guidance-as-uber-deal-adds-a-new-growth-catalyst/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "https://www.marketbeat.com/articles/darden-restaurants-raises-guidance-as-uber-deal-adds-a-new-growth-catalyst/"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-23 01:05",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "공정위, 다우·CJ컨소시엄 중앙일보 경영권 인수 최종 승인 - 시애틀N",
-   "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9FNzRiVWpiQnRJNS1SNFVNZTBqWUtXd2ZpWFhLY1pNOW9nSmc1dlNMbkNDYXMtVXI1azdsVEwwY3NBOWkzd3FwVmI0SVk?oc=5",
-   "src": "시애틀N",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "시애틀N"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 01:52",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK이노베이션, SKIET 합병 승인…배터리 소재 사업 재편 본격화 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "글로벌이코노믹"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 01:52",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SK이노베이션, SKIET 합병 승인…배터리 소재 사업 재편 본격화 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNmxFZ3FablR0T3piRUd5Um5VMi1wX0RzUkVMWVNvQWtuNGtFQjJwZ29WbEQxVVdwTGt3TlQtbjJXdk1iM3VNVE9NVWpHQUJvRDdhT1JqOWt1X040WkFkV2JvTDFzaHRqSTB6NldZazItemRobU81X2tTTzNxb1JNYlNMUzM?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "글로벌이코노믹"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-23 02:45",
@@ -8322,9 +8212,10 @@
    "srcs": [
     "다나와 자동차",
     "뉴시스",
-    "연합인포맥스"
+    "연합인포맥스",
+    "CNB뉴스"
    ],
-   "more": 2,
+   "more": 3,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8964,6 +8855,50 @@
    "lvw": "의견·전망·소문"
   },
   {
+   "d": "2026-12-30 17:30",
+   "s": "267260.KS",
+   "nm": "HD현대일렉트릭",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "씽크풀 : HD현대일렉트릭 수주공시 - 영덕남부풍력발전 EPC 2,225억원 (매출액대비 5.45 %) - ThinkPool",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1Jck1HaC1NNlo2TzRyNk1DWE5IejJBOUNCZkVZejZCX1ZWbnk0UlJ3YkRmbnZGSkNoLXQyd3dFSmtNSEplQm9hTXlLUUZmMlJhbEswQw?oc=5",
+   "src": "ThinkPool",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "ThinkPool"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-30 17:35",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "광무, 삼성전자 주식 35만 9,620주 매각 예정일...2026년 12월에서 2027년 12월로 1년 연장 - Investing.com 한국어",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9jeW00S2JlZDJYRXF6WE92NGtQY2h0NkVfSHAtN0I3c0lYVEY4YXI2dWVjTmNobjBOYVU5ZENXdThvUmpqQW94bXJ6d1NpdmxOcE5JOU15OWI3dWF1SnJCSVZhb0hLZ0xncDM0ODV3dmJoTjQ?oc=5",
+   "src": "Investing.com 한국어",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "Investing.com 한국어"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
    "d": "2026-12-30 18:11",
    "s": "ASML",
    "nm": "에이에스엠엘 ASML",
@@ -9006,6 +8941,72 @@
    "kind": "",
    "step": "",
    "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
+   "d": "2026-12-30 18:55",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "코스닥 2.27% 오르며 폐장…에코프로비엠 9.96% 급등, 삼성SDI는 1조원대 미국 배터리사 인수 결정 - https://www.newscenterkorea.com/",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE84blFIVFQxUTlocEwzTjcxaDFEbkQwY2xET0xpaUZiYS1BWVoybm1BbFozVVZLTUxHck8wVmJsUGdXdlJPUzBxdzlkTW4yOTBWT3dfVnlielN6VGtrNU95N2FjSk1hazVERTB4VUdMRDBzQQ?oc=5",
+   "src": "https://www.newscenterkorea.co",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "https://www.newscenterkorea.co"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "인수·매각",
+   "step": "발표",
+   "lvw": "1조 원(10억 달러) 이상"
+  },
+  {
+   "d": "2026-12-30 19:26",
+   "s": "BRK-B",
+   "nm": "버크셔 BRK-B",
+   "f": "fin",
+   "fk": "금융",
+   "b": "",
+   "t": "Berkshire Hathaway Is Sending a Clear Warning As 2027 Approaches: 3 Things Investors Should Do",
+   "u": "https://www.fool.com/investing/2026/12/30/berkshire-hathaway-is-sending-a-clear-warning-as-2027-approaches-3-things-investors-should-do/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/30/berkshire-hathaway-is-sending-a-clear-warning-as-2027-approaches-3-things-investors-should-do/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 19:27",
+   "s": "267260.KS",
+   "nm": "HD현대일렉트릭",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "[분석] HD현대일렉트릭 2225억 풍력 EPC 수주…'텀 시트' 선서명 구조 - 파이낸셜포스트",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5Idks5QW9mY0tSMURybWZwUmU1ZUI3ZkUzM0JZOWR5RUhOXzRuR2Z0T3VmWXJNUlFRNmVCTE44QVJiNDhRekV2YUFaMDFmc1JVczdWZDd2bmpuczkyMTVGMUtEUFVhd1k5R01oblN4cDVoa0tJ?oc=5",
+   "src": "파이낸셜포스트",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "파이낸셜포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   }
  ]
 }
