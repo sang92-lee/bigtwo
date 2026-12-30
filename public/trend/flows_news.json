@@ -1,7 +1,7 @@
 {
- "t": "2026-12-30T16:27:24+09:00",
- "n": 400,
- "new": 7,
+ "t": "2026-12-30T18:27:45+09:00",
+ "n": 401,
+ "new": 8,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -136,72 +136,6 @@
  },
  "items": [
   {
-   "d": "2026-12-22 22:35",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "HD현대중공업, 이지스구축함 다산정약용함 조기 인도... SK이노베이션, SKIET 흡수합병 승인 [시경Today-조선·배터리] - 시장경제신문",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ZcFpRWVdGcGR3YV9ReVcxQ2hRZmZjQ014SnJDVkUxOWFoZUNlakRnSjNLWlBueXNESDBBMHF1dEhISkNpc1JPUmZ5REJkUXozM21mNmRCM1oybDJ6cEpjSy0ySXpvYlk1YUx2amVHTU8?oc=5",
-   "src": "시장경제신문",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "시장경제신문"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-22 22:40",
-   "s": "CRWV",
-   "nm": "코어위브 CRWV",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "‘Big Short’ Investor Steve Eisman Warns CoreWeave May Go Bankrupt. Is IREN the Safer AI Cloud Stock?",
-   "u": "https://247wallst.com/investing/2026/12/22/big-short-investor-steve-eisman-warns-coreweave-may-go-bankrupt-is-iren-the-safer-ai-cloud-stock/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "https://247wallst.com/investing/2026/12/22/big-short-investor-steve-eisman-warns-coreweave-may-go-bankrupt-is-iren-the-safer-ai-cloud-stock/"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-22 22:59",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "Billionaire David Tepper Is Invoking 1929 to Warn About AI Spending. Should You Sell Nvidia and Micron Stock?",
-   "u": "https://www.fool.com/investing/2026/12/22/billionaire-david-tepper-is-invoking-1929-to-warn-about-ai-spending-should-you-sell-nvidia-and-micron-stock/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "srcs": [
-    "https://www.fool.com/investing/2026/12/22/billionaire-david-tepper-is-invoking-1929-to-warn-about-ai-spending-should-you-sell-nvidia-and-micron-stock/"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
    "d": "2026-12-22 23:34",
    "s": "ETON",
    "nm": "이튼 ETON",
@@ -222,72 +156,6 @@
    "kind": "실적 전망",
    "step": "",
    "lvw": "회사 실적 전망이 바뀜"
-  },
-  {
-   "d": "2026-12-23 00:03",
-   "s": "COHR",
-   "nm": "코히런트 COHR",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "통신 연결",
-   "t": "BofA’s Vivek Arya Upgraded Coherent to Buy With a $325 Target Last Week. Today It’s Tumbling 12% as Chip Stocks Sell Off on China Curbs",
-   "u": "https://247wallst.com/investing/2026/12/22/bofas-vivek-arya-upgraded-coherent-to-buy-with-a-325-target-last-week-today-its-tumbling-12-as-chip-stocks-sell-off-on-china-curbs/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "https://247wallst.com/investing/2026/12/22/bofas-vivek-arya-upgraded-coherent-to-buy-with-a-325-target-last-week-today-its-tumbling-12-as-chip-stocks-sell-off-on-china-curbs/"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-23 00:07",
-   "s": "298040.KS",
-   "nm": "효성중공업",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "[심층 분석] 효성중공업, ISO 37001 인증으로 글로벌 전력시장 준법경영 강화…해외 수주 경쟁력의 새로운 변수 - 뉴스밸류",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE12YXBPWC00SmNZaERGd21hQ0pNOGhWTnhWZ3hDWlYyVmNsY1Q0ZXN3b0hpQjlwLXllems5YnByVnZlNWVGRFJBT0NDUUNjVE5pMTJYZlhvMTlVZnhOVDNnTmIxMUtzT2Rmbmc?oc=5",
-   "src": "뉴스밸류",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "뉴스밸류"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 00:21",
-   "s": "PANW",
-   "nm": "팔로알토 PANW",
-   "f": "sec",
-   "fk": "보안",
-   "b": "위협 탐지",
-   "t": "Encryption Upgrades Now Run on “AI Timelines,” Not Quantum, Warns a Palo Alto Executive. That Pulls Demand Forward",
-   "u": "https://www.tikr.com/blog/encryption-upgrades-now-run-on-ai-timelines-not-quantum-warns-a-palo-alto-executive-that-pulls-demand-forward?ref=yahoofinance&tlnk=yf-261222-mfvh6x86&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "srcs": [
-    "https://www.tikr.com/blog/encryption-upgrades-now-run-on-ai-timelines-not-quantum-warns-a-palo-alto-executive-that-pulls-demand-forward"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 00:51",
@@ -8450,11 +8318,13 @@
    "src": "다나와 자동차",
    "ma": true,
    "warn": false,
-   "big": false,
+   "big": true,
    "srcs": [
-    "다나와 자동차"
+    "다나와 자동차",
+    "뉴시스",
+    "연합인포맥스"
    ],
-   "more": 0,
+   "more": 2,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8863,6 +8733,28 @@
    "lvw": "의견·전망·소문"
   },
   {
+   "d": "2026-12-30 14:47",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "노타, 삼성전자 AI SW 추가 수주…안정적 수익 기반 확보 - 파이낸셜뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9GRXJkNVh0ZWRycEYwS1hGQkk4X0xJaWV0N3VkS3NFWG13OFVrdDAwajRrVWIzbDlHOUpLcFNaYW4yc2tpSXQ0ZWFSWFRrOXRsTzFWWmNUR2JlQQ?oc=5",
+   "src": "파이낸셜뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "파이낸셜뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
    "d": "2026-12-30 15:43",
    "s": "402340.KS",
    "nm": "SK스퀘어",
@@ -8883,28 +8775,6 @@
    "kind": "",
    "step": "",
    "lvw": "크기가 작거나 한두 곳만 씀"
-  },
-  {
-   "d": "2026-12-30 15:52",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "예스티, 삼성전자 장비 공급계약 종료일 정정… 2027년 11월30일까지 연장 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JWVFIWmc0Sld5dEROTGprZDhNbTFMMFJHV2dmWFdKS3J1SncyYlJfUzVQQlpSS05kTENUMjN0QjExbjlqVGpVRjNwMTNpbEdZdng5dE80ZVczZGpGVWlLWGlHMzNKWG5sYWNXRA?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "파이낸스투데이"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-30 16:05",
@@ -8971,6 +8841,171 @@
    "kind": "",
    "step": "",
    "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-30 16:34",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "에코프로비엠, SK이노베이션 양극재 공급계약 10조원→1조5850억원 정정…약 84.3% 감소 - CBC뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1NQ0NhcXhWTzUwb0ZMaUpVdl96Nkc3VGY3cDRkdGx5ejhWOWVzZDNpS2I3SjVDb2o2eVY2TVI5Vm1vek9naE5RdzlxNVN4MGZqRkdEai03VEtMaXRvZ0dvdzc4eVZicHk5?oc=5",
+   "src": "CBC뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "CBC뉴스"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "큰 계약",
+   "step": "발표",
+   "lvw": "1조 원(10억 달러) 이상"
+  },
+  {
+   "d": "2026-12-30 16:44",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI, 스텔란티스 합작사 지분 전량 인수…美 단독 거점 확대 - 데일리안",
+   "u": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNNlI3UEtvUldlMlZaZmtKcThIYTU1aGw4di1qYVFzeHo5UEN2OFlKZ0I2ZnRvRkROTzlnc2RKMWl3TnN4RDh3T0pPb3cyVWRZOVpQM1pSVHVfRUlMWjlybnJJY29vLTZkVHJNcUliTVAtR09jcG5VZXZ0Slo0bnZ2MUdzZmRESlhwX2VXcG9FVTZKTkxtNmFvaXZNWWtfdVVCR0NieU8zWF96cFoweS12Y21lREdLM09wbjNWS04yNzFZTUFQQnhpT2lVbUtkeFdfQmZoZkdKS2R2QXduZEg4emhpY3RkSzVSNnNiOUVHZmxSdXRPYS1iMnE0QXVmLS1LcDBR?oc=5",
+   "src": "데일리안",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "데일리안",
+    "신아일보",
+    "메트로신문",
+    "www.dt.co.kr",
+    "FETV",
+    "ER 이코노믹리뷰",
+    "한국면세뉴스",
+    "뷰어스",
+    "블로터",
+    "www.moneystorm.kr",
+    "서울타임즈뉴스",
+    "뉴데일리 경제"
+   ],
+   "more": 11,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-30 16:50",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI, 북미 배터리 사업의 새 장 연다...스텔란티스 보유 지분 전량 인수 - 소비자경제",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1KM2xTUHN0djRvcTFxb3N2VlJVa3FsRHdCQWFLaXk5UFZTbVVnUUpSZ1hxRnQ0LW9kdE5CNkRlWmE5dFZoOWlPTzFrdC03REYwTUstWHJweUFtaWtIYlNXM185MFlpUTVGSW1B?oc=5",
+   "src": "소비자경제",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "소비자경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-30 16:55",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "삼성전자, GaN 양산도 못 하고 DB하이텍에 장비 매각 검토 - 디일렉",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9NNVp5NDljTTFHMGhsa1dUZm0yZkt5OXhRMjJXMWxhSTdjRlV2RFhnSHRHRHBtMGtfdEZIcm96ZTJZNFliN2NGX2NhNlotV3FRTFE1U0RocUNOQTJ6dGNtaEFsekFTdw?oc=5",
+   "src": "디일렉",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "디일렉"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-30 16:55",
+   "s": "000990.KS",
+   "nm": "DB하이텍",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "삼성전자, GaN 양산도 못 하고 DB하이텍에 장비 매각 검토 - 디일렉",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9NNVp5NDljTTFHMGhsa1dUZm0yZkt5OXhRMjJXMWxhSTdjRlV2RFhnSHRHRHBtMGtfdEZIcm96ZTJZNFliN2NGX2NhNlotV3FRTFE1U0RocUNOQTJ6dGNtaEFsekFTdw?oc=5",
+   "src": "디일렉",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "디일렉"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-30 18:11",
+   "s": "ASML",
+   "nm": "에이에스엠엘 ASML",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "SK Hynix to buy $6.9 billion of ASML DUV scanners through 2028",
+   "u": "https://finance.yahoo.com/technology/articles/sk-hynix-buy-6-9-091107732.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "https://finance.yahoo.com/technology/articles/sk-hynix-buy-6-9-091107732.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 18:16",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "6년1개월 만에 통합 대한항공 출범…조원태 한진그룹 회장 \"시간 돌려도 아시아나 인수\" - 뉴시스",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAzeDkzNDBReTdMOHZ6dG1qVEtmQWEtQlRZNTJiVFBMUDE2ZVJEdlJXNURzdHNZMHpLS2xRMU5xbFNqSlhNQkRrdGNwMWNvR3VYTGtHMktXUUNoclJMTkRfbdIBeEFVX3lxTE41RFlMVVM4enNGOVFibVczZjVzLXVfVFRvNW41aUw1ZXlUZjRDb0EwelUzLXRmTDVCeEJXVVgtRGRLQjloNGlJdmFTRWZlR2lnNFliRjlwSHFtMWdaM1RmRVFLYXliVXlLTWptSDJncmhIWjZkQWRaTA?oc=5",
+   "src": "뉴시스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "뉴시스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   }
  ]
 }
