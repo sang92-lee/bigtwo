@@ -1,6 +1,6 @@
 {
- "t": "2026-12-30T20:27:35+09:00",
- "n": 401,
+ "t": "2026-12-30T22:27:32+09:00",
+ "n": 403,
  "new": 3,
  "fails": 0,
  "en": {
@@ -178,28 +178,6 @@
    "kind": "정부 규제",
    "step": "통과",
    "lvw": "정부 규제가 실제로 움직임"
-  },
-  {
-   "d": "2026-12-23 04:32",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Morgan Stanley’s 2027 Outlook: What’s Next for SpaceX and Tesla?",
-   "u": "https://finance.yahoo.com/technology/articles/morgan-stanley-2027-outlook-next-193244986.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "https://finance.yahoo.com/technology/articles/morgan-stanley-2027-outlook-next-193244986.html"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 05:51",
@@ -8170,9 +8148,11 @@
     "뉴시스",
     "연합인포맥스",
     "CNB뉴스",
-    "SBS Biz"
+    "SBS Biz",
+    "화이트페이퍼",
+    "이뉴스투데이"
    ],
-   "more": 4,
+   "more": 6,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8829,9 +8809,10 @@
    "warn": false,
    "big": true,
    "srcs": [
-    "ThinkPool"
+    "ThinkPool",
+    "데일리인베스트"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -9012,6 +8993,72 @@
    "kind": "",
    "step": "",
    "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-30 20:36",
+   "s": "TSM",
+   "nm": "TSMC TSM",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 위탁생산",
+   "t": "Taiwan’s Chip Export Orders Rose Over 100%, and Piper Sandler Warns of “Double-Ordering.” That’s a Risk for TSMC",
+   "u": "https://www.tikr.com/blog/taiwans-chip-export-orders-rose-over-100-and-piper-sandler-warns-of-double-ordering-thats-a-risk-for-tsmc?ref=yahoofinance&tlnk=yf-261230-33ph8qx4&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/taiwans-chip-export-orders-rose-over-100-and-piper-sandler-warns-of-double-ordering-thats-a-risk-for-tsmc"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 21:20",
+   "s": "CRWV",
+   "nm": "코어위브 CRWV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "Forget CoreWeave: Galaxy Digital Has More to Gain From the Takeover Case",
+   "u": "https://www.tikr.com/blog/forget-coreweave-galaxy-digital-has-more-to-gain-from-the-takeover-case?ref=yahoofinance&tlnk=yf-261230-g9x7hgqf&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/forget-coreweave-galaxy-digital-has-more-to-gain-from-the-takeover-case"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-30 21:47",
+   "s": "BE",
+   "nm": "블룸에너지 BE",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "Bloom Energy’s $4.6 Billion Revenue Target Could Change Its Stock Outlook",
+   "u": "https://247wallst.com/investing/2026/12/30/bloom-energys-4-6-billion-revenue-target-could-change-its-stock-outlook-2/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/30/bloom-energys-4-6-billion-revenue-target-could-change-its-stock-outlook-2/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   }
  ]
 }
