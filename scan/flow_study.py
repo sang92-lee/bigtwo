@@ -209,8 +209,9 @@ def jnew(f):
     return out
 # 큰 소식 (flow_news.py가 2시간마다 무료 뉴스 목록에서 모음, 해기 2026-12-05 "삼성전자 모덱서스 인수했던데 왜 공부에 안 나왔지"):
 # 지난 공부 뒤에 나온 인수·합병·실적 경고 소식이 있으면 그 물길을 맨 먼저. 오늘 이미 공부했으면 내일로
-NEWS = [x for x in ((rd(os.path.join(OUT, 'flows_news.json'), {}) or {}).get('items') or []) if x.get('ma') or x.get('warn')]
-def news_of(fid, after=''): return [x for x in NEWS if x.get('f') == fid and x.get('d', '')[:10] > (after or '')]
+# 2026-12-30부터 크기를 news_size.py가 매김: 실제로 일어난 큰일(lv 2)만 공부를 당김. 유명인 경고·전망·되풀이는 안 당김
+NEWS = [x for x in ((rd(os.path.join(OUT, 'flows_news.json'), {}) or {}).get('items') or []) if x.get('lv')]
+def news_of(fid, after=''): return [x for x in NEWS if x.get('f') == fid and (x.get('bd') or x.get('d', ''))[:10] > (after or '')]
 # 겨루기 계좌(미너비니 lab·크레이지 cz·크레이지2 cz2, 12/30 전에는 화면에서 뺀 mm·cl을 보고 있었음)가 들고 있는 종목의 물길 (해기 2026-12-05 "고쳐": 들고 있는 것부터 공부)
 try:
     _A = rd(os.path.join(OUT, 'acct.json'), {}) or {}
