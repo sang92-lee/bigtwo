@@ -239,17 +239,13 @@ const pcOn=p=>{const t=S.timer;return!!(t&&t.pid==p.id&&t.r0!=null&&p.rows-t.r0>
 // 실뭉치 시계: 꼭지 달린 실뭉치에 바늘이 돈다
 pcIc=()=>`<svg class="pci" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 3.500h6M16 4v4M25 8l2-2" fill="none" stroke="#6B3346" stroke-width="2.600" stroke-linecap="round"/><circle cx="16" cy="18.500" r="11" fill="#EE93A6" stroke="#6B3346" stroke-width="2.200"/><path d="M7 14.500Q14 8.500 24.500 13M5.800 20Q9 16.500 13 15.500M9 26Q9.500 22.500 12 21M15 28.500Q17 24.500 26 21" fill="none" stroke="#C4607A" stroke-width="1.700" stroke-linecap="round"/><circle cx="16" cy="18.500" r="6.800" fill="#FFF9EF"/><g class="pch"><path d="M16 18.500V13.800" stroke="#6B3346" stroke-width="2.400" stroke-linecap="round"/></g><circle cx="16" cy="18.500" r="1.500" fill="#6B3346"/></svg>`,
 /* 뜨기 화면: 카드 맨 아래 단(밑단)처럼 붙는 줄. 없으면 빈 글. 누르면 작품 자세히로 간다 */
-pcBar=p=>{
- const v=pcNow(p),on=pcOn(p);
- return v?`<button type="button" class="pcv${on?' on':''}" data-a="openP" data-id="${p.id}">${pcIc()}<span class="pcn">Pace</span><b>${pcM(v)}</b><small>${pcU()}</small><em>${on?'Timing now':'Last time'}</em></button>`:S.timer?.pid==p.id&&U(p)!='cm'?`<button type="button" class="pcv on wt" data-a="openP" data-id="${p.id}">${pcIc()}<span class="pcn">Pace</span><em>Shows after one row</em></button>`:''
-},
 // 재는 동안 숫자만 바꾼다. 버튼을 통째로 다시 만들지 않아 바늘이 안 튄다
 pcTick=()=>{
  const p=cur(),e=document.querySelector('.now .pcv');
  if(!p||!e||!S.timer||e.classList.contains('wt'))return;
  const b=e.querySelector('b'),v=pcM(pcNow(p)),on=pcOn(p);
  if(b.textContent!=v)b.textContent=v;
- if(e.classList.contains('on')!=on){e.classList.toggle('on',on);e.querySelector('em').textContent=on?'Timing now':'Last time'}
+ if(e.classList.contains('on')!=on){e.classList.toggle('on',on);e.querySelector('em').textContent=on?'Timing':'Last time'}
 },
 // 카드 위쪽: 대바늘에 걸린 코와 그 아래로 뜬 두 단. y 는 실 색
 pcNd=y=>{
@@ -258,24 +254,9 @@ pcNd=y=>{
  pt=(i,h,q)=>`<pattern id="${i}" width="14" height="${h}" patternUnits="userSpaceOnUse">${q}</pattern>`,
  dk=mix(y,'#4B1F33',.42);
  return`<svg class="pcw" aria-hidden="true"><defs>${pt('pcwp',50,l(g,5.6,O)+l(g,3.2,y)+`<rect y="22" width="14" height="28" fill="${dk}"/><path d="${v(24)}${v(36)}" fill="${y}"/>`)}${pt('pcwq',50,l(f,5.6,O)+l(f,3.2,y))}</defs><rect width="100%" height="50" fill="url(#pcwp)"/><rect class="pcw1" x="-12" y="11" height="7" rx="3.500" fill="#E6BE8E" stroke="#6B4636" stroke-width="2"/><rect width="100%" height="21" fill="url(#pcwq)"/><circle cx="-13" cy="14.500" r="5.500" fill="#F2C25B" stroke="#6B4636" stroke-width="2"/></svg>`
-},
-/* 쉴 때 카드. s 뜬 초, d 뜬 단, v 페이스(pcAdd 가 돌려준 값) */
-pcEnd=(p,s,d,v)=>{
- const c=pcCmp(p);
- return`<div class="pcz" role="status">${pcNd(pcol(p))}<button type="button" class="pcx" data-a="pcX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button><p class="pch1">Nice knitting, take a rest</p><dl><div class="m"><dt>Pace</dt><dd>${pcM(v)}<small>${pcU()}</small></dd></div><div><dt>Knitting time</dt><dd>${hm(s)}</dd></div><div><dt>Knitted</dt><dd>${r1(d)}${(r1(d))==1&&U(p)!='cm'?' row':U(p)}</dd></div></dl>${c?`<p class="pcup">${c}</p>`:''}</div>`
-},
-/* 작품 자세히: 지난 열 번을 실 한 가닥으로 잇는다. 위로 갈수록 빠르다 */
-pcRow=p=>{
- const l=(p.pc||[]).slice(-10),n=l.length;
- if(!n||U(p)=='cm')return'';
- const v=l.at(-1)[1],a=pcAvg(p),c=pcCmp(p),W=300,H=92,q=l.map(x=>x[1]),mn=Math.min(...q,a),mx=Math.max(...q,a),r=Math.max(mx-mn,a*.25,4),m0=(mn+mx)/2,
- Y=s=>+(H/2+(s-m0)/r*56).toFixed(1),X=i=>+(n>1?16+i*(W-36)/(n-1):W/2).toFixed(1),
- day=t=>{const d=new Date(t);return dk(t)==dk()?'Today':`${d.getMonth()+1}.${d.getDate()}`},
- L=l.map((x,i)=>[X(i),Y(x[1])]),
- path=L.map(([x,y],i)=>{if(!i)return`M${x} ${y}`;const[a0,b0]=L[i-1],h=(x-a0)*.42;return`C${(a0+h).toFixed(1)} ${b0} ${(x-h).toFixed(1)} ${y} ${x} ${y}`}).join(''),
- [ex,ey]=L[n-1];
- return`<div class="sec">Pace</div><div class="pcg"><div class="pcgt"><span class="pcgv">${pcM(v)}<small>${pcU()}</small></span>${n>1?`<span class="pcga"><small>Average of last ${Math.min(5,n)}</small>${pcM(a)}</span>`:''}</div>${n>1?`<svg class="pcgs" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pace of last ${n}: ${q.map(pcM).join(', ')}"><path class="av" d="M4 ${Y(a)}H${W-4}"/><path class="y1" d="${path}"/><path class="y2" d="${path}"/>${L.slice(0,-1).map(([x,y])=>`<circle class="dt" cx="${x}" cy="${y}" r="4.200"/>`).join('')}<g transform="translate(${ex} ${ey})"><circle r="10" fill="#EE93A6" stroke="#6B3346" stroke-width="2.200"/><path d="M-7-3Q0-9 7.500-4M-8.500 2Q0-4 9 1M-4 8Q-2 3 6 4" fill="none" stroke="#B4506B" stroke-width="1.700" stroke-linecap="round"/></g></svg><div class="pcgx"><span>${day(l[0][0])}</span><span>Higher is faster</span><span>${day(l.at(-1)[0])}</span></div>`:'<p class="pcg1">Each time you knit with the timer, the yarn grows by one dot</p>'}${c?`<p class="pcup">${c}</p>`:''}</div>`
 };
+/* 쉴 때 카드. s 뜬 초, d 뜬 단, v 페이스(pcAdd 가 돌려준 값) */
+/* 작품 자세히: 지난 열 번을 실 한 가닥으로 잇는다. 위로 갈수록 빠르다 */
 // 쉴 때 카드: 8초 뒤나 아무 데나 누르면 사라진다
 let pcZt=0;
 function pcHide(){clearTimeout(pcZt);const e=document.querySelector('.pcz');if(!e)return;e.classList.add('bye');setTimeout(()=>e.remove(),200)}
@@ -365,6 +346,51 @@ function comeback(){
  wake(1);
  if(Date.now()-t.last>12*3600e3)sheet(`<h2>Still knitting?</h2><p>The timer has been running for ${hm(running())}. Your last row was counted ${hm((Date.now()-t.last)/1000)} ago.</p><div class="row"><button class="btn" data-a="keep">Yes, kept knitting</button><button class="btn main" data-a="trim">Only up to the last row</button></div><button class="tcl" data-a="secS" data-id="${t.pid}">I'll fix the time myself</button>`)
 }
+// 바늘 글에서 찾는 말(코바늘·crochet·かぎ針 / 대바늘·줄바늘·장갑바늘·knitting·circular·棒針·輪針). 번역기가 건드리지 않게 부호로 적는다
+const PCKC=new RegExp('\\ucf54\\ubc14\\ub298|crochet|\\u304b\\u304e\\u91dd','i'),PCKK=new RegExp('\\ub300\\ubc14\\ub298|\\uc904\\ubc14\\ub298|\\uc7a5\\uac11\\ubc14\\ub298|knitting|circular|\\u68d2\\u91dd|\\u8f2a\\u91dd','i');
+// 이 작품이 코바늘('c')인지 대바늘('k')인지. 바늘통에서 고른 바늘을 먼저 보고, 없으면 적어 둔 바늘 글에서 읽는다. 모르면 ''
+const pcK=p=>{
+ const n=p?.nd&&(S.ndl||[]).find(q=>q.id==p.nd),t=p?.needle||'';
+ return n?(n.t=='c'?'c':'k'):PCKC.test(t)?'c':PCKK.test(t)?'k':''
+},
+// 종류마다 내 평균(초). 작품마다 지난 다섯 번을 단수로 무게를 줘서 모은다. 섞은 평균은 만들지 않는다
+pcKA=()=>{
+ const o={c:[0,0],k:[0,0]};
+ for(const p of S.projects){const k=pcK(p);if(!k||U(p)=='cm')continue;for(const q of(p.pc||[]).slice(-5)){o[k][0]+=q[1]*q[2];o[k][1]+=q[2]}}
+ return{c:o.c[1]?Math.round(o.c[0]/o.c[1]):0,k:o.k[1]?Math.round(o.k[0]/o.k[1]):0}
+};
+/* 페이스에 바늘 종류 보이기. 04-timer.js 의 pcBar, pcEnd, pcRow 를 아래 것으로 바꾼다. 나머지 pc… 는 그대로 쓴다
+   밖에서 받는 것: pcK(p) → 'c' 코바늘, 'k' 대바늘, '' 모름 / pcKA() → {c:초 또는 0, k:초 또는 0} */
+const pcKn=k=>k=='c'?'Crochet hook':'Needles',
+// 바늘 그림과 이름. 모르면 빈 글. 그림은 바늘 창 ndIc 와 같은 선
+pcKi=k=>k?`<i class="pck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${k=='c'?'M7 21L12 8C13.400 3.400 19 4.600 17.600 9.200':'M5 20.500L16 7.500M17.200 4.600a1.500 1.500 0 1 0 .01 0'}"/></svg>${pcKn(k)}</i>`:'',
+// 내 평균: 종류마다 한 칸. 지금 작품의 종류(k)를 돋보이게. 기록이 없는 종류는 빼고, 둘 다 없으면 빈 글
+pcKr=k=>{
+ const a=pcKA(),l=['c','k'].filter(q=>a[q]);
+ return l.length?`<div class="pcka"><p>My average</p><div>${l.map(q=>`<span${q==k?' class="on"':''}>${pcKi(q)}<b>${pcM(a[q])}<small>${pcU()}</small></b></span>`).join('')}</div></div>`:''
+},
+/* 뜨기 화면: 카드 맨 아래 띠 */
+pcBar=p=>{
+ const v=pcNow(p),on=pcOn(p);
+ return v?`<button type="button" class="pcv${on?' on':''}" data-a="openP" data-id="${p.id}">${pcIc()}<span class="pcn">Pace${pcKi(pcK(p))}</span><b>${pcM(v)}</b><small>${pcU()}</small><em>${on?'Timing':'Last time'}</em></button>`:S.timer?.pid==p.id&&U(p)!='cm'?`<button type="button" class="pcv on wt" data-a="openP" data-id="${p.id}">${pcIc()}<span class="pcn">Pace${pcKi(pcK(p))}</span><em>Shows after one row</em></button>`:''
+},
+/* 쉴 때 카드. s 뜬 초, d 뜬 단, v 페이스 */
+pcEnd=(p,s,d,v)=>{
+ const c=pcCmp(p);
+ return`<div class="pcz" role="status">${pcNd(pcol(p))}<button type="button" class="pcx" data-a="pcX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button><p class="pch1">Nice knitting, take a rest</p><dl><div class="m"><dt>Pace${pcKi(pcK(p))}</dt><dd>${pcM(v)}<small>${pcU()}</small></dd></div><div><dt>Knitting time</dt><dd>${hm(s)}</dd></div><div><dt>Knitted</dt><dd>${r1(d)}${(r1(d))==1&&U(p)!='cm'?' row':U(p)}</dd></div></dl>${c?`<p class="pcup">${c}</p>`:''}</div>`
+},
+/* 작품 자세히 */
+pcRow=p=>{
+ const l=(p.pc||[]).slice(-10),n=l.length;
+ if(!n||U(p)=='cm')return'';
+ const v=l.at(-1)[1],a=pcAvg(p),c=pcCmp(p),W=300,H=92,q=l.map(x=>x[1]),mn=Math.min(...q,a),mx=Math.max(...q,a),r=Math.max(mx-mn,a*.25,4),m0=(mn+mx)/2,
+ Y=s=>+(H/2+(s-m0)/r*56).toFixed(1),X=i=>+(n>1?16+i*(W-36)/(n-1):W/2).toFixed(1),
+ day=t=>{const d=new Date(t);return dk(t)==dk()?'Today':`${d.getMonth()+1}.${d.getDate()}`},
+ L=l.map((x,i)=>[X(i),Y(x[1])]),
+ path=L.map(([x,y],i)=>{if(!i)return`M${x} ${y}`;const[a0,b0]=L[i-1],h=(x-a0)*.42;return`C${(a0+h).toFixed(1)} ${b0} ${(x-h).toFixed(1)} ${y} ${x} ${y}`}).join(''),
+ [ex,ey]=L[n-1];
+ return`<div class="sec">Pace</div><div class="pcg"><div class="pcgt"><span class="pcgv">${pcM(v)}<small>${pcU()}</small></span>${n>1?`<span class="pcga"><small>Average of last ${Math.min(5,n)}</small>${pcM(a)}</span>`:''}</div>${n>1?`<svg class="pcgs" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pace of last ${n}: ${q.map(pcM).join(', ')}"><path class="av" d="M4 ${Y(a)}H${W-4}"/><path class="y1" d="${path}"/><path class="y2" d="${path}"/>${L.slice(0,-1).map(([x,y])=>`<circle class="dt" cx="${x}" cy="${y}" r="4.200"/>`).join('')}<g transform="translate(${ex} ${ey})"><circle r="10" fill="#EE93A6" stroke="#6B3346" stroke-width="2.200"/><path d="M-7-3Q0-9 7.500-4M-8.500 2Q0-4 9 1M-4 8Q-2 3 6 4" fill="none" stroke="#B4506B" stroke-width="1.700" stroke-linecap="round"/></g></svg><div class="pcgx"><span>${day(l[0][0])}</span><span>Higher is faster</span><span>${day(l.at(-1)[0])}</span></div>`:'<p class="pcg1">Each time you knit with the timer, the yarn grows by one dot</p>'}${pcKr(pcK(p))}${c?`<p class="pcup">${c}</p>`:''}</div>`
+};
 /* ---------- 단 세기 ---------- */
 let AC;
 const ac=()=>{AC||=new(window.AudioContext||webkitAudioContext)();if(AC.state!='running')AC.resume();return AC};
@@ -1871,7 +1897,7 @@ function settings(){
  smk('set',settings),sheet(`<h2>Account and settings</h2>${nwNew()?`<div class="grp">${NWR()}</div>`:''}<div class="grp"><div class="gr acc">${dFace2()}<span><b>${esc(S.town?.n||S.acct||'Guest')}</b><small>${S.acct?`Logged in as ${esc(S.acct)}`:'Not logged in yet'}</small></span></div>${S.town?gon('nameS','Change name','Your name in Knitwood, one change only'):''}${bxRow()}${S.town&&!S.acct?gon('kShow','See home key')+gon('twLeave','Move out of Knitwood','Leave your house and move out'):''}</div>
  <h3>While knitting</h3><div class="grp">${grw('Ask if I logged my rows','When no rows are added for a while',pick('opt.ask',o.ask,[[0,'Off'],[20,'20 min'],[30,'30 min'],[60,'1 hour']]))}${grw('Wrist break reminder','While the screen is on',pick('opt.brk',o.brk,[[0,'Off'],[20,'20 min'],[40,'40 min'],[60,'1 hour']]))}${swr('opt.hap',o.hap!==false,'Buzz on tap')}${S.town?swr('opt.fm',o.fm!==false,'Get notes from Coco residents'):''}${gon('alSheet','Alarm','You can also tap the wall clock')}${gon('snd','Sound','Music, background, needles')}</div>
  <h3>Knitwood village</h3><div class="grp">${swr('opt.mm',o.mm!==false,'Show mini map')}${swr('opt.ch',o.ch!==false,'Show what others say')}${S.blk?.length?gon('tkList','People you muted',`${S.blk.length} here`):''}</div>
- <h3>App</h3><div class="grp">${nwNew()?'':NWR()}${gon('voc','Send feedback','Tell us what\'s awkward or what you\'d like')}${gon('tpRe','Show the tips again','Shows each tab\'s tips one by one again')}${gon('prv','Privacy','What we save and who can see it')}${grw('Language','',`<div class="pick seg">${LANGS.map(([k,n])=>`<button type="button" data-a="lang" data-id="${k}" aria-pressed="${k==LANG}">${n}</button>`).join('')}</div>`)}${isApp()?window.TteuNative?gon('nvPin','Put a widget on the home screen','Count a row without opening the app'):'':(AND?'':gon('install','Install on home screen','Opens right away, like an app'))}${/Android/i.test(navigator.userAgent)&&!window.TteuNative&&!/TteusupApp/.test(navigator.userAgent)?gon('apk','Install the app','Widgets and a knitting timer notification'):''}<details class="gr fz"><summary>Save separately as a file</summary><p class="muted">${S.backup?`Last saved: ${dk(S.backup)}`:'Apart from your account, you can also save all your records as a single file.'}</p><div class="row"><button class="btn" data-a="backup">Save as file</button><button class="btn" data-a="restore">Load</button></div><button class="btn wd" data-a="snaps">Go back a few days</button></details></div><p class="muted ver">${'Knitwood'} 210</p>`)
+ <h3>App</h3><div class="grp">${nwNew()?'':NWR()}${gon('voc','Send feedback','Tell us what\'s awkward or what you\'d like')}${gon('tpRe','Show the tips again','Shows each tab\'s tips one by one again')}${gon('prv','Privacy','What we save and who can see it')}${grw('Language','',`<div class="pick seg">${LANGS.map(([k,n])=>`<button type="button" data-a="lang" data-id="${k}" aria-pressed="${k==LANG}">${n}</button>`).join('')}</div>`)}${isApp()?window.TteuNative?gon('nvPin','Put a widget on the home screen','Count a row without opening the app'):'':(AND?'':gon('install','Install on home screen','Opens right away, like an app'))}${/Android/i.test(navigator.userAgent)&&!window.TteuNative&&!/TteusupApp/.test(navigator.userAgent)?gon('apk','Install the app','Widgets and a knitting timer notification'):''}<details class="gr fz"><summary>Save separately as a file</summary><p class="muted">${S.backup?`Last saved: ${dk(S.backup)}`:'Apart from your account, you can also save all your records as a single file.'}</p><div class="row"><button class="btn" data-a="backup">Save as file</button><button class="btn" data-a="restore">Load</button></div><button class="btn wd" data-a="snaps">Go back a few days</button></details></div><p class="muted ver">${'Knitwood'} 211</p>`)
 }
 const dFace2=()=>`<svg viewBox="-68 -162 136 178">${critter(S.me.kind,S.me.color,{cloth:S.me.cloth,acc:S.me.acc,knit:false})}</svg>`;
 // 꾸미기 창 맨 위에 붙어 있는 미리보기: 첫 화면과 같은 그림을 크게 잘라 보여준다
