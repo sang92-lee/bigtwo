@@ -1,7 +1,7 @@
 {
- "t": "2026-12-30T22:27:32+09:00",
- "n": 403,
- "new": 3,
+ "t": "2026-12-31T00:27:45+09:00",
+ "n": 404,
+ "new": 7,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -222,138 +222,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 05:57",
-   "s": "ASML",
-   "nm": "에이에스엠엘 ASML",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "ASML China export curbs outlook: scenarios, odds, and key triggers",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/asml-china-export-curbs-outlook-205727274.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "https://finance.yahoo.com/markets/stocks/articles/asml-china-export-curbs-outlook-205727274.html"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-23 06:00",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "AI 공조 격돌…삼성 'M&A' vs. LG '자력 승부' - 뉴스톱",
-   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAyYUFjOW1pWnlNNDJVNTJ1MXR0NnF4cjJlbUY1YmtJZFlHUU9nTG54LW1Sd0l5ck5iVXBZQmdmNXpGaFhVVzJJeU4yYV9TTzZLRzN4MXJNTC1EdmRObVE?oc=5",
-   "src": "뉴스톱",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "뉴스톱"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
-  },
-  {
-   "d": "2026-12-23 06:10",
-   "s": "000210.KS",
-   "nm": "DL",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자산정리",
-   "t": "\"불황땐 공공이 효자\"....DL이앤씨 공공주택 수주잔고 4.3조, 역대 최대 - 소비자가 만드는 신문",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1GVFM5eGNfbmlmRDdNLWxzcUV5dW9tWWZhbEpLVDQyTnhGajZOZmRmZDg0eXlYSGdodVVvdS14Wk5DaHg1VnVBeHNmbUw1V0pUWjNWU3lhYm5CelJYcHM0V0p0SzAxQVBPUGdnTEY0MzA5am8?oc=5",
-   "src": "소비자가 만드는 신문",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "srcs": [
-    "소비자가 만드는 신문"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 07:00",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "[2026 키워드-반도체팹] 삼성물산·삼성E&A·SK에코플랜트, 역대급 수주와 아쉬운 이익률 - www.fetv.co.kr",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5vNEF5WFpiSVN4eTZlSEVrd3ROQTlFQ2psZVRVRUpkOHZKMUVFNXlTYnhNSDlPbTRxdVlGYzdVTjJsMDFkbjRHYkRkVVpEb2JDTlNBSlBYdzc3Y3RnQkxfRm5VTjZtYzdr?oc=5",
-   "src": "www.fetv.co.kr",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "www.fetv.co.kr"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 07:00",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "K-화학, ‘반짝 호황’ 벌써 끝났다 … LG·롯데·한화, 자산매각·자본확충 ‘안간힘’ - CEO스코어데일리",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5PZjRrUFZZUHZqSTFHOWtuMnVXaU9JV3o2dFplYnRhRVNkOHVoZ3Y2algwdUpBUjhWY1BTUkxHREZmb3lwOXM2RWJueElzUk9kUlNDOVFUc0RwV1JBUEY1enhraHFyeFlKU24w?oc=5",
-   "src": "CEO스코어데일리",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "CEO스코어데일리"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
-  },
-  {
-   "d": "2026-12-23 07:15",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "하나證 “대한항공, 2027년 유류비 감소·합병 효과 기대…목표가 상향” - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1SbHM1MHFGT3A3c1F3djlwTlEyWjBORjZBV2tXbWJXWGhhdTJtcElWOWZIQks0dWRPUFIzT2FSakx3eHVhXzk1cVJ2dmFka0toa0dLRg?oc=5",
-   "src": "이투데이",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "이투데이"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 07:24",
@@ -8743,9 +8611,10 @@
     "한경매거진",
     "소비자경제",
     "재경일보",
-    "톱스타뉴스"
+    "톱스타뉴스",
+    "현대경제신문"
    ],
-   "more": 3,
+   "more": 4,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8854,9 +8723,10 @@
    "warn": false,
    "big": true,
    "srcs": [
-    "https://finance.yahoo.com/technology/articles/sk-hynix-buy-6-9-091107732.html"
+    "https://finance.yahoo.com/technology/articles/sk-hynix-buy-6-9-091107732.html",
+    "https://finance.yahoo.com/markets/stocks/article/sk-hynix-to-buy-7-billion-of-asml-lithography-machines-to-boost-ai-chip-output-152120310.html"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8995,6 +8865,28 @@
    "lvw": "일어난 일인지 제목으로 모름"
   },
   {
+   "d": "2026-12-30 20:30",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "30일 기업 주요 공시… SK하이닉스 9조3135억 장비·삼성SDI 1조821억 지분 인수 - 뉴스클레임",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBPdUFpekJEMDBnWmNCVkVTMWpuVklSVXpSR19WdHF5ZEhRSW1ZNUhJaUZMVjZtVXpiR1VVNEZzbzVQRnB4MEZpQlJ6R2ZhU192Q3BIWTh0RWZqSmRiNm5icF9ramlRTFd1WVNzNXVOSknSAXRBVV95cUxNMWN1Szk0OGFQcEFrejNpVFdvVnhJTXBDaFBZYkYwcmFtZzl3LXpwYWpISzM4elhfeElpNWx6UzQ3LVVKRl9LYmpzQ0NyOTI5Qlp3bUdocE9QNFhxejFrX2h1eTJmQUNCdWF6RjdOU25TdGdNRQ?oc=5",
+   "src": "뉴스클레임",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "뉴스클레임"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
    "d": "2026-12-30 20:36",
    "s": "TSM",
    "nm": "TSMC TSM",
@@ -9059,6 +8951,138 @@
    "kind": "",
    "step": "",
    "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 22:34",
+   "s": "ORCL",
+   "nm": "오라클 ORCL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "신생클라우드",
+   "t": "Meta’s S&P Warning vs. Oracle’s Downgrade Risk: Which AI Spender Hits the Credit Wall First?",
+   "u": "https://247wallst.com/investing/2026/12/30/metas-sp-warning-vs-oracles-downgrade-risk-which-ai-spender-hits-the-credit-wall-first/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/30/metas-sp-warning-vs-oracles-downgrade-risk-which-ai-spender-hits-the-credit-wall-first/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 23:18",
+   "s": "AVGO",
+   "nm": "브로드컴 AVGO",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "통신 연결",
+   "t": "Broadcom reportedly lending Oracle $15.7B to buy OpenAI chips",
+   "u": "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 23:18",
+   "s": "ORCL",
+   "nm": "오라클 ORCL",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "신생클라우드",
+   "t": "Broadcom reportedly lending Oracle $15.7B to buy OpenAI chips",
+   "u": "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 23:50",
+   "s": "CRWV",
+   "nm": "코어위브 CRWV",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "CoreWeave Could Become a Microsoft Takeover Target Near Build Cost. Its $62 Billion of Debt Is the Catch",
+   "u": "https://www.tikr.com/blog/coreweave-could-become-a-microsoft-takeover-target-near-build-cost-its-62-billion-of-debt-is-the-catch?ref=yahoofinance&tlnk=yf-261230-5ghpmqfj&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "https://www.tikr.com/blog/coreweave-could-become-a-microsoft-takeover-target-near-build-cost-its-62-billion-of-debt-is-the-catch"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-31 00:00",
+   "s": "BE",
+   "nm": "블룸에너지 BE",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "Bloom Energy's Cash, Not Its Price, Is The Warning",
+   "u": "https://www.trefis.com/stock/be/articles/640388/bloom-energy-s-cash-not-its-price-is-the-warning/2026-12-30?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://www.trefis.com/stock/be/articles/640388/bloom-energy-s-cash-not-its-price-is-the-warning/2026-12-30"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 00:12",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "[유럽 특징주] 스텔란티스 1.6% 하락...삼성SDI에 美 배터리 합작 지분 매각 - 뉴스핌",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBEajFLelJ6LXVNN09QRW1aYjAtR3MteWpLTlZpTi04VmdpTG8zZ3BsVmZCUnlXaUdjQkxNWTVsTEZubHBEMWZPZ0hxVFR3UEE3NGZ2aGRqT0NLOUMw?oc=5",
+   "src": "뉴스핌",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "뉴스핌"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   }
  ]
 }
