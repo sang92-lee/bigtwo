@@ -2586,7 +2586,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   const past=A=>A.tl.length>1?el('details',{class:'addbox more'},[el('summary',{text:'지난 한 일'}),el('div',{class:'dlist',cx:'mt8'},A.tl.slice(-8).reverse().map(([d,a])=>el('div',{class:'dsec'},[el('b',{text:md(d)}),...a.map(t=>el('p',{class:'t15',cx:'dots',text:'· '+t}))])))]):null;
   const jb=el('button',{type:'button',class:'btn ghost',text:(loadJ()[today()]?'투자 일지 보기':'투자 일지 · 오늘 한 줄 쓰기'),onclick:()=>journal()});
   const cJ=C?clJudge(J):null;let PXs=null;try{PXs=await loadFlowPx();await flowIndex()}catch(e){}
-  let sigEl=null;const drawSig=()=>{const op=!!(sigEl&&sigEl.open),b=sigBox(S0.mm,C,J,PXs,drawSig)||el('span');if(op&&b.tagName==='DETAILS')b.open=true;if(sigEl&&sigEl.parentNode)sigEl.replaceWith(b);sigEl=b};drawSig();
+  let sigEl=null;const drawSig=()=>{const op=!!(sigEl&&sigEl.open),b=sigBox(sigAcct(S0),C,J,PXs,drawSig)||el('span');if(op&&b.tagName==='DETAILS')b.open=true;if(sigEl&&sigEl.parentNode)sigEl.replaceWith(b);sigEl=b};drawSig();
   // 나: 내 종목을 두 계좌와 같은 모양으로(수량 넣은 것만). 현금은 내 주식 탭 평가금액 카드에 넣은 값
   // '나'의 출발 값이 어떻게 셈해졌나 (12/04 해기 '24.9%는 안 맞아' — 직접 맞춰 볼 수 있게)
   const myStart=()=>{const X=E.start.myL;if(!X||!E.start.my)return null;const fx=fxNow(),ln=X.L.map(([s,n,p])=>`${(isKR(s)&&KO[s])||nmBig(s)} ${n}주 × ${isKR(s)?Math.round(p).toLocaleString()+'원':'$'+p.toFixed(2)} = ${won(n*p*(isKR(s)?1:fx))}`);
@@ -2631,6 +2631,8 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   return engBox([el('div',{class:'mm',cx:'vsc'},[warn,kv,pane,gph,el('div',{class:'row',cx:'vsjb'},[jb])])])}
 // ===== 신호마다 누가 골랐나: 같은 그물(SEPA 신호)에서 모델 · Claude · 나의 선택과 그 뒤 결과. 오늘 신호는 내가 먼저 고르기 전엔 Claude 답을 가린다 =====
 const PKK='tt-pick',loadPick=()=>{try{return JSON.parse(localStorage.getItem(PKK)||'{}')}catch(e){return{}}},savePick=p=>{try{localStorage.setItem(PKK,JSON.stringify(p))}catch(e){}syncPush()};
+// 신호 칸의 '미너비니': 12/30 신호부터 지금 계좌(lab), 그 전은 그때 굴리던 옛 계좌(mm). flows_px.py의 NEW와 같은 날
+const sigAcct=S=>{const N='2026-12-30',O=S.mm||{},L=S.lab;if(!L)return O;const j=(k,i)=>[...(O[k]||[]).filter(x=>x[i]<N),...(L[k]||[]).filter(x=>x[i]>=N)];return{buys:j('buys',1),tl:j('tl',0)}};
 function sigBox(E,C,J,PX,redraw){const ALL=((PX&&PX.hits)||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.s<b.s?-1:1),H=ALL.slice(0,40);if(!H.length)return null;
   const bought=A=>{const S=new Set();if(A&&A.buys){A.buys.forEach(([s,d])=>S.add(s+'|'+d));return S}((A&&A.tl)||[]).forEach(([d,acts])=>(acts||[]).forEach(t=>{const m=String(t).match(/^([A-Z][A-Z0-9.\-]*) \d+주 샀어요/);if(m)S.add(m[1]+'|'+d)}));return S},MB=bought(E),ORD=new Set(),PK=loadPick(),mine=new Set();((E&&E.tl)||[]).forEach(([d,acts])=>(acts||[]).forEach(t=>{const m=String(t).match(/^([A-Z][A-Z0-9.\-]*) \d+주 살 주문/);if(m)ORD.add(m[1]+'|'+d)}));
   try{[...loadMine(),...loadClosed()].forEach(h=>(h.trades||[]).forEach(t=>{if(t[1]==='매수')mine.add(h.s+'|'+t[0])}))}catch(e){}
@@ -2656,7 +2658,7 @@ function sigBox(E,C,J,PX,redraw){const ALL=((PX&&PX.hits)||[]).slice().sort((a,b
   return el('details',{class:'addbox more'},[el('summary',{text:`신호마다 누가 골랐나 · ${ALL.length}개`}),el('div',{class:'dlist',cx:'mt8'},[
     el('div',{class:'dsec'},[el('b',{text:'고른 것의 평균 결과 (신호 값에서 지금까지)'}),
       el('div',{class:'fb',cx:'mt8'},[ln('나',sI,'내가 고른 것'),ln('미너비니',sM,'미너비니 계좌가 산 것'),ln('Claude',sC,'물길 + 생각으로 고른 것'),ln('물길만',sF,'물길 지도에 있던 것만'),ln('신호 전부',sA,'고르지 않고 다 샀다면')]),
-      el('p',{class:'sub',cx:'mt8',text:'물길만 − 신호 전부 = 고수들 의견의 힘\nClaude − 물길만 = Claude 생각의 힘\n손절에 닿은 건 손절 값으로 쳐요.\n\'시장보다\'는 같은 기간 S&P500과 견준 값이에요.'+(nDone<20?`\n결과가 나온 신호가 아직 ${nDone}건이에요. 20건은 쌓여야 견줄 만해요.`:'')})]),
+      el('p',{class:'sub',cx:'mt8',text:'미너비니는 12월 30일 신호부터 지금 규칙의 계좌예요. 그 전은 옛 규칙이에요.\n물길만 − 신호 전부 = 고수들 의견의 힘\nClaude − 물길만 = Claude 생각의 힘\n손절에 닿은 건 손절 값으로 쳐요.\n\'시장보다\'는 같은 기간 S&P500과 견준 값이에요.'+(nDone<20?`\n결과가 나온 신호가 아직 ${nDone}건이에요. 20건은 쌓여야 견줄 만해요.`:'')})]),
     where('어디가 잘됐나 · 물길별',h=>h.on?h.fl:h.fl?'물길 약함':'물길 없음'),where('어디가 잘됐나 · 유형별',h=>h.prof&&TYS[h.prof.ty]),where('어디가 잘됐나 · 등급별',h=>h.g?h.g+'등급':null),where('어디가 잘됐나 · 시장 상태별',h=>h.prof&&h.prof.mk),
     el('div',{class:'dsec'},[el('p',{class:'sub',cx:'m0',text:'신호가 난 날의 모습으로 나눠요. 뒤에 알게 된 것은 안 섞어요.\n\'시장보다\'는 그 칸 전부의 평균이에요.\n5건이 안 되는 칸은 아직 참고만 해요.'})]),...rows])])}
 // Claude 계좌 시작 금액(고정): 정해 둔 금액(2억) → 처음 돈 → 첫 기록

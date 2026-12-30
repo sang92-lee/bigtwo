@@ -158,8 +158,11 @@ try:
                     m = re.match(r'^([A-Z][A-Z0-9.\-]*) \d+주 ' + pat, str(t))
                     if m: S.add((m.group(1), r[0]))
             return S
-        MB = {tuple(b) for b in (AC.get('mm') or {}).get('buys') or []}; MO = acts('mm', '살 주문')   # buys = [종목, 신호 날]
-        CB = {tuple(b) for b in (AC.get('cl') or {}).get('buys') or []}
+        # 미너비니 = 앱 겨루기의 '미너비니' 계좌. 12/30 신호부터 lab(고친 규칙), 그 전 신호는 그때 굴리던 mm 기록 그대로 (지난 줄은 안 바꿈)
+        NEW = '2026-12-30'; pick = lambda old, new: {b for b in old if b[1] < NEW} | {b for b in new if b[1] >= NEW}
+        buys = lambda k: {tuple(b) for b in (AC.get(k) or {}).get('buys') or []}   # buys = [종목, 신호 날]
+        MB = pick(buys('mm'), buys('lab')); MO = pick(acts('mm', '살 주문'), acts('lab', '살 주문'))
+        CB = buys('cl')
         for h in HITS:
             k = (h['s'], h['d'])
             if 'cl' not in h:
@@ -187,6 +190,29 @@ try:
                 try: D[s] = (dd[s] if isinstance(dd.columns, pd.MultiIndex) else dd).dropna(subset=['Close'])
                 except Exception: pass
         except Exception as e: print('hits download fail', e)
+    # 신호 순간의 수급 숫자 채우기 (2026-12-30): 큰 거래량 상승일·하락일(acc·dis), 고점에서 얼마나(off), 한 달·석 달 수익(r1m·r3m)이
+    #   지도에 있는 종목만 적혀서 신호 29개 중 26개가 빈칸이었음 → 지도 밖 신호도 신호 날까지의 일봉으로 같은 식으로 셈.
+    #   신호 날이 지난 뒤에 채운 줄은 bf=1 (그 뒤 배당 보정으로 값이 조금 다를 수 있음). 이미 적힌 값은 안 바꿈
+    def at_sig(sym, d):
+        x = D.get(sym)
+        if x is None or not len(x): return None
+        late = str(x.index[-1].date()) > d; x = x.loc[:d]
+        if not len(x) or str(x.index[-1].date()) != d: return None
+        c, hh, v = x['Close'], x['High'], x['Volume']; r = c.pct_change(); v50 = v.rolling(50).mean().shift(1); n = len(c); px = float(c.iloc[-1])
+        big = lambda m: int((m & (v >= 1.5*v50)).tail(50).sum()) if n >= 100 else None   # 50일 창이 다 차야 셈 (막 상장한 종목은 빈칸)
+        return dict(acc=big(r >= 0.02), dis=big(r <= -0.02), off=round((px/float(hh.tail(252).max())-1)*100, 1) if n >= 22 else None,
+                    r1m=round((px/float(c.iloc[-22])-1)*100, 1) if n >= 22 else None, r3m=round((px/float(c.iloc[-64])-1)*100, 1) if n >= 64 else None, late=late)
+    for h in HITS:
+        p = h.get('prof')
+        if not p or p.get('acc') is not None or p.get('bf'): continue
+        try: o = at_sig(h['s'], h['d'])
+        except Exception as e: o = None; print('prof fill fail', h['s'], e)
+        if not o: continue
+        late = o.pop('late')
+        for k, q in o.items():
+            if p.get(k) is None: p[k] = q
+        if late: p['bf'] = 1
+    json.dump(HITS, open(HP, 'w'), ensure_ascii=False, separators=(',', ':'))   # 채운 값도 기록에 남김 (아래 결과 칸은 날마다 다시 세는 값이라 여기 안 적음)
     # 같은 기간 시장(S&P500 = SPY 종가)과 견주기: 장이 다 빠진 때 난 신호가 전부 틀린 것으로 읽히지 않게 (해기 2026-12-12 "그날의 장에 따라서도")
     #  mret = 신호 날 종가 → 결과 잰 날 종가의 시장 수익, ex = ret - mret (%p). 손절에 닿은 신호는 닿은 날까지의 시장 수익(hmret)도 적는다
     MC = {}
