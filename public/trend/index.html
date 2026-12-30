@@ -2413,7 +2413,7 @@ async function flowCard(){loadFlowPx();loadLvlog();loadStudy();loadAG();loadCall
       c.res?el('div',{class:'verdict '+(c.hit?'ok':'bad')},[el('span',{class:'why',text:c.res})]):null,
       el('details',{class:'addbox more'},[el('summary',{text:'이유와 틀렸다면'}),el('div',{class:'dlist',cx:'mt8'},[['이유',c.why],['반대로 볼 점',c.con],['틀렸다면',c.wrong],['기준',c.base]].filter(z=>z[1]).map(z=>el('div',{class:'dsec'},[el('b',{text:z[0]}),el('p',{class:'t15',text:z[1]})])))])])})):null;
   // 지도 밖 후보 공부(flow_study.py가 지도 물길과 하루씩 번갈아 봄): 아직 지도에 안 올라간 것만, 새것부터. 이유를 찾으면 지도로 올라가서 여기서 빠짐
-  const outG=()=>{const ids=new Set(F.flows.map(f=>f.id)),got=new Set(),L2=SD.slice().reverse().filter(r=>/^[gij]-/.test(r.id||'')&&!ids.has(r.id)&&!got.has(r.id)&&got.add(r.id)).slice(0,8);if(!L2.length)return null;
+  const outG=()=>{const ids=new Set(F.flows.map(f=>f.id)),got=new Set(),L2=SD.slice().reverse().filter(r=>/^[gijs]-/.test(r.id||'')&&!ids.has(r.id)&&!got.has(r.id)&&got.add(r.id)).slice(0,8);if(!L2.length)return null;
     return grp('물길 밖 후보',L2.length,null,[el('div',{class:'card'},L2.map(r=>el('details',{class:'addbox more','data-sid':r.id,ontoggle:e=>{if(e.currentTarget.open&&NS.has(r.id)){studyMark(SD,r.id);seen([])}}},[el('summary',{},[`${r.k} · ${(VD[r.verdict]||VD.unknown)[0]}`,NS.has(r.id)?el('span',{class:'chip',cx:'new',text:'새 공부'}):null]),studyBox({id:r.id})])))])};
   // '물길 밖' 칸 (12/05 해기: 건설 옆 사각형 → 오른쪽 끝, 물길 줄 없이): 누르면 맨 아래 물길 밖 후보로 내려감. 새 공부가 있으면 주황 점, 누르면 그 칸을 펼침
   // 새 공부가 지도 밖이면 이름을 붙이고, 누르면 그 칸까지 내려가 펼침
