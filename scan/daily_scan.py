@@ -482,7 +482,7 @@ try:
     near_ = near_[:60]
     # 미너비니 추천 목록(focus): 오늘 돌파·돌파 직전만이 아니라, 추세가 살아 있고(추세 템플릿·RS 70↑·박스 깊이 35%↓) 회사가 살 후보(A)·지켜봄(B)인 종목 전부.
     # 자리(zone): near 피벗 3% 안 / base 베이스 만드는 중(피벗 3% 넘게 아래) / buy 피벗 위 5% 안(거래량 붙으면 아직 사는 자리) / ext 피벗 위 5% 넘음(쫓지 않고 다음 베이스)
-    focus_ = []; brk3_ = []; buy4_ = False
+    focus_ = []; brk3_ = []; buy4_ = False; brkq_ = []
     try:
         # v4 유형: 한 가지 기준 대신 유형을 먼저 가르고 유형마다 다른 기준으로 (company.judge_ty). 기관 선호주·새내기주는 추세 템플릿 밖에서도 후보에 넣음
         import re as _re, warnings as _w
@@ -586,6 +586,10 @@ try:
         focus_ = sorted([x for x in fc_ if x['cg'] in 'ABL'], key=lambda x: ('ABLC'.index(x['cg']), x.get('nl', 0), -x['rs']))
         _seen = set(); focus_ = [x for x in focus_ if not ((kk_ := (tuple(x['eh']), tuple(x['rh']), x.get('ind')) if x['eh'] else (x['s'],)) in _seen or _seen.add(kk_))][:200]   # 같은 회사의 다른 증권(유닛 등) 겹침 빼기
         if buy4_: brk3_ = brk_; brk_ = [x for x in focus_ if x.get('v4')]; print('v4 사는 종목', [(x['s'], x['cg'], x['pr'][0]) for x in brk_], '· v3 신호', [x['s'] for x in brk3_])
+        # 총점으로 통과(2026-12-30): 거래량만 1.0~1.4배라 빠진 후보에 점수를 붙임. 미너비니 계좌만 71.4점 이상을 삼(앱 mmD). 다른 계좌·신호 목록은 그대로.
+        try:
+            import soft_score; brkq_ = soft_score.pick(focus_, brk_, frames, spy) if buy4_ else []; print('총점 후보', [(x['s'], x['vol'], x['sc']) for x in brkq_])
+        except Exception as e: print('brkq failed:', e)
         print('미너비니 추천', [(x['s'], x['cg'], x['zone']) for x in focus_ if x['cg'] == 'A'], '지켜봄', sum(x['cg'] == 'B' for x in focus_), '차트 대장', sum(x['cg'] == 'L' for x in focus_)); print('유형별', {q: (sum(x.get('ty') == q for x in focus_), sum(x.get('ty') == q and x['cg'] == 'A' for x in focus_)) for q in ('lead', 'inst', 'cyc', 'turn', 'ipo')})
     except Exception as e: print('focus failed:', e)
     # 주가의 네 단계(scan/stage.py). 2026-12-06 해기 "미너비니 추천에 1단계도 보고하고, 지금 종목이 1단계인지 2단계인지도 알려줘"
@@ -624,7 +628,7 @@ try:
     try: _pm = json.loads(_AGP).get('mk') or {}
     except Exception: _pm = {}
     _bf = None if not MO['bad'] else _pm.get('bf') if _pm.get('bad') else MO['asof']
-    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since'), bf=_bf), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, brk3=brk3_, buy4=buy4_, near=near_[:60], focus=focus_, st1=st1_, ppb=[], ppn=[],
+    json.dump(dict(asof=MO['asof'], model=1, ver=MO.get('ver'), mi=MO.get('mi'), mk=dict(ok=MO['ok'], bad=MO['bad'], sit=MO.get('sit'), since=MO.get('since'), bf=_bf), risk=MO['risk'], maxpos=MO['maxpos'], brk=brk_, brkq=brkq_, brk3=brk3_, buy4=buy4_, near=near_[:60], focus=focus_, st1=st1_, ppb=[], ppn=[],
                    watch=sorted(cols_[j] for j in np.where(setup_)[0]), brd=BRD), open(os.path.join(HERE, '..', 'public', 'trend', 'agrade.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('model', MO['asof'], 'ok', MO['ok'], 'bad', MO['bad'], 'picks', len(brk_), 'near', len(near_), 'watch', int(setup_.sum()))
 except Exception as e:

@@ -2032,7 +2032,7 @@ async function czAsk(A0,D,X,fx,c0){const A=JSON.parse(JSON.stringify(A0)),cs={it
 //   그리고 셈 잘못 둘(own): 실적 앞 줄이기와 '조정장 뒤엔 절반 크기'를 서버의 빈 저장소 말고 이 계좌의 돈과 매매로 봄. 실적 4일 안이고 이익이 10%가 안 되면 더 사지도 않음 [55·203줄]. 다시 돌린 기록은 넣으나 빼나 똑같음
 //   11/30~12/28 자료를 보고 고른 조합. lab.rp(12/29) 종가까지의 기록은 이 규칙으로 다시 돌린 값이라 좋게 나오고, 그 뒤만 앞을 모르고 쌓는 기록. 옛 규칙은 mm 계좌가 그대로 이어 가므로 둘을 견주면 됨
 const mmSig=(D,hv)=>(D.brk||[]).filter(x=>!hv.has(x.s)&&mmOK(x)).sort((a,b)=>sepaSc(b,'brk')-sepaSc(a,'brk')||b.rs-a.rs||b.vol-a.vol).map(x=>({s:x.s,px:x.px,stop:x.stop,k:x.co!=null?(x.g==='A'?1:0.66):sepaK(sepaG(x,'brk')),why:`${x.g}등급${flowTag(x.s)}`,o:x})),
-  MML={nm:'미너비니',day:2,once:1,own:1},mmD=D=>({...D,brk:(D.brk||[]).filter(x=>!(x.ty==='ipo'&&x.nl)&&!(x.cg==='L'&&x.rs<98))}),
+  MML={nm:'미너비니',day:2,once:1,own:1},mmD=(D,X)=>{const f=x=>!(x.ty==='ipo'&&x.nl)&&!(x.cg==='L'&&x.rs<98),b=(D.brk||[]).filter(f),h=new Set(b.map(x=>x.s)),fl=new Set(((X&&X.xs)||[]).filter(x=>String(x.wt||'').startsWith('물길')).map(x=>x.s));return{...D,brk:[...b,...(D.brkq||[]).filter(x=>f(x)&&!h.has(x.s)&&x.sc+(fl.has(x.s)?4:0)>=71.4)]}},
   mmWho=X=>(D,hv,did)=>{const P=mmSig(D,hv),h=new Set(P.map(x=>x.s));if(X&&X.mp)X.mp.forEach(x=>{if(!hv.has(x.s)&&!h.has(x.s))P.push({s:x.s,px:x.px,stop:x.stop,k:0.66,why:x.wt+' · 20일 고점을 새로 넘음',o:{piv:x.piv}})});else did.push('후보 자료가 안 와서 오늘은 미너비니 신호만 봤어요');return P};
 const labRk=(L,pl,r)=>L&&!pl?Math.min(0.025,Math.max(0.0125,r)):r;
 async function labMore(A,D,d,fx,keep,did,q,L,ern){const k=s=>isKR(s)?1:fx,eq=(A.cash+A.pos.reduce((a,p)=>a+p.qty*(p.last||p.cost)*k(p.s),0))/fx;
@@ -2137,7 +2137,7 @@ async function acctRun(){if(/[?&]fill=1/.test(location.search)){let S=null;try{c
     const nx=d=>{const t=new Date(d+'T12:00:00Z');do t.setUTCDate(t.getUTCDate()+1);while(t.getUTCDay()%6===0);return t.toISOString().slice(0,10)};
     for(const d of ds){const M=await fetch('_rp/mkt_'+d+'.json').then(r=>r.json()),D=await fetch('_rp/ag_'+d+'.json').then(r=>r.json());if(!M.ag)M.ag=D;MKV0=mktVerdict(M);
       const XC=await fetch('_rp/cz_'+d+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
-      for(const[k,w,L,D1]of[['mm',null],['cl',clPick],['lab',mmWho(XC),MML,mmD(D)]]){const X=S[k],n0=X.tl.length,h0=X.hist.length;await acctDay(X,D1||D,w,fx,L);const ld=nx(d)<(st||'')?st:nx(d);X.tl.slice(n0).forEach(t=>t[2]=ld);X.hist.slice(h0).forEach(h=>h[2]=ld)}S.asof=D.asof}
+      for(const[k,w,L,D1]of[['mm',null],['cl',clPick],['lab',mmWho(XC),MML,mmD(D,XC)]]){const X=S[k],n0=X.tl.length,h0=X.hist.length;await acctDay(X,D1||D,w,fx,L);const ld=nx(d)<(st||'')?st:nx(d);X.tl.slice(n0).forEach(t=>t[2]=ld);X.hist.slice(h0).forEach(h=>h[2]=ld)}S.asof=D.asof}
     S.cl.wait=0;S.fx=Math.round(fx*100)/100;S.t=new Date().toISOString();S.ran=['replay',ds];return S}}
   const M=await loadMkt();MKV0=mktVerdict(M);const D=(M&&M.ag)||await loadAG(),J=await loadCJ();
   let S=null;try{const r=await fetch('acct.json?n='+Date.now());if(r.ok)S=await r.json()}catch(e){}
@@ -2151,7 +2151,7 @@ async function acctRun(){if(/[?&]fill=1/.test(location.search)){let S=null;try{c
   const KJ=chJ(J,await loadCH());
   const r1=await acctDay(S.mm,D,null,fx,1),cW=clWait(S.cl,D,KJ||J);S.cl.wait=cW;const lc=labC(),r2=cW?false:KJ?await acctDay(S.cl,D,lc.who,fx,lc.L):await acctDay(S.cl,D,clPick,fx);
   // 처음(11/30)부터 지금 규칙이었다면의 계좌 둘(12/21). lab은 12/23부터 겨루기의 '미너비니' 줄이고 12/31 아침부터 고친 규칙(MML)으로 돎. labc는 화면에 안 나오고 기록만 이어 감
-  if(S.lab){const X=await loadCZ();await acctDay(S.lab,mmD(D),mmWho(X&&X.asof===D.asof?X:null),fx,MML)}
+  if(S.lab){const X=await loadCZ(),X1=X&&X.asof===D.asof?X:null;await acctDay(S.lab,mmD(D,X1),mmWho(X1),fx,MML)}
   if(S.labc&&KJ){const w=clWait(S.labc,D,KJ);S.labc.wait=w;if(!w)await acctDay(S.labc,D,lc.who,fx,lc.L)}
   if(S.cz){const X=await loadCZ();await acctDay(S.cz,D,czWho(X&&X.asof===D.asof?X:null),fx,CZL)}
   if(S.cz2){const X0=await loadCZ(),X=czX2(X0&&X0.asof===D.asof?X0:null);
@@ -2563,7 +2563,7 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
       K.how?el('p',{class:'sub',cx:'m0',text:'추린 길: '+K.how}):null,
       K.miss&&K.miss.length?el('details',{class:'addbox more'},[el('summary',{text:`아깝게 뺀 종목 ${K.miss.length}`}),el('div',{class:'dlist',cx:'mt8'},K.miss.map(z=>el('div',{class:'dsec'},[el('b',{text:(isKR(z.s)&&z.nm)||nmBig(z.s)}),el('p',{class:'t15',cx:'m0',text:z.why})])))]):null])};
   // 미너비니가 고른 순서 (12/18 해기 "미너비니가 고른 순서도 넣어줘"): Claude 칸과 같은 모양. 오늘 사는 신호(계좌가 사는 순서: SEPA 점수 → RS → 거래량) 다음에 회사 A 후보를 스캔 순서대로, 다섯까지
-  const mmPickS=()=>{if(!D||!D.asof)return null;const sg=mmD(D).brk.filter(mmOK).sort((a,b)=>sepaSc(b,'brk')-sepaSc(a,'brk')||b.rs-a.rs||b.vol-a.vol),s0=new Set(sg.map(x=>x.s));if(CX&&CX.asof===D.asof)(CX.mp||[]).forEach(x=>{if(!s0.has(x.s))sg.push({...(['near','focus','st1','watch'].map(k=>(D[k]||[]).find(z=>z.s===x.s)).find(Boolean)||{}),...x})});const ss=new Set(sg.map(x=>x.s)),N=(D.focus&&D.focus.length?D.focus:D.near||[]).filter(x=>!ss.has(x.s)),L=[...sg.map(x=>[x,1]),...(N.some(x=>x.cg)?N.filter(x=>x.cg==='A'):N).map(x=>[x,0])].slice(0,5);
+  const mmPickS=()=>{if(!D||!D.asof)return null;const sg=mmD(D,CX&&CX.asof===D.asof?CX:null).brk.filter(mmOK).sort((a,b)=>sepaSc(b,'brk')-sepaSc(a,'brk')||b.rs-a.rs||b.vol-a.vol),s0=new Set(sg.map(x=>x.s));if(CX&&CX.asof===D.asof)(CX.mp||[]).forEach(x=>{if(!s0.has(x.s))sg.push({...(['near','focus','st1','watch'].map(k=>(D[k]||[]).find(z=>z.s===x.s)).find(Boolean)||{}),...x})});const ss=new Set(sg.map(x=>x.s)),N=(D.focus&&D.focus.length?D.focus:D.near||[]).filter(x=>!ss.has(x.s)),L=[...sg.map(x=>[x,1]),...(N.some(x=>x.cg)?N.filter(x=>x.cg==='A'):N).map(x=>[x,0])].slice(0,5);
     const row=([x,on],i)=>{const KR=isKR(x.s),cur=v=>KR?Number(v).toLocaleString()+'원':'$'+v,dd=x.dist!=null?x.dist:x.px&&x.piv?x.px/x.piv-1:null,
         more=el('div',{class:'ehd',hidden:true},[el('div',{class:'dlist'},[...ehTxt(x).split(' · ').filter(Boolean).map(t=>[t.slice(0,2),t.slice(3)]),['사는 조건',on?'오늘 사는 신호가 났어요':x.piv?`피벗 ${cur(x.piv)}를 거래량 1.4배 이상으로 넘으면`:''],['손절',x.stop?cur(x.stop):'']].filter(z=>z[1]).map(([k,t])=>el('div',{class:'dsec'},[el('b',{text:k}),el('p',{class:'t15',cx:'m0',text:t})])))]),
         b=el('button',{type:'button',class:'ehr','aria-expanded':'false',onclick:()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));more.hidden=!o}},[
