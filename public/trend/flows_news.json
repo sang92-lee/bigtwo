@@ -1,7 +1,7 @@
 {
- "t": "2026-12-31T02:27:35+09:00",
+ "t": "2026-12-31T03:38:59+09:00",
  "n": 404,
- "new": 7,
+ "new": 4,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -222,94 +222,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 08:42",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "테슬라 대규모 수주에도…삼성SDI 목표가 17% 하향 - 파이낸셜뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBrMnRuc0drQlpZRWdGRFFsNk9BcnZZX1ZrUHhxZDlKZWRuS2U0aUxwNzJXVG5TaWUwNExSZUdMZU9jOVM3cml5eldUMTFBRkV3SFlHYkttQU15Zw?oc=5",
-   "src": "파이낸셜뉴스",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "srcs": [
-    "파이낸셜뉴스"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
-   "d": "2026-12-23 08:43",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "DB증권 “삼성SDI, ESS 수주 120GWh 달성에도 전기차 부진”…목표가↓ - 팝콘뉴스",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE02cXZCTHVid1lmQVhYT1Q5cGlWN0N3UXNUc0FRVHVxRk12ZjdQdkFvSGN3eF95cnlLdHlVM1poaDlpTElPNmpEZzFNYjZxV3pCV3NqYkxsSkVjVGtsQWhvdVJfalotakYxNkNrWWln0gFyQVVfeXFMTVkxelhJc19PV1AzczBwRmdEUExKZ1JHd1Z4dHFtc3ZQQTN5TWNXM2ZESUpCRkJKTl83VF9mY19wd3UtdFBuNUEzaXd2aUlqLUdPN05xY2xRUlZuXy1RRHdXaDBOOGIyQTZaUEFFQlY5Q2V3?oc=5",
-   "src": "팝콘뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "팝콘뉴스"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
-   "d": "2026-12-23 08:47",
-   "s": "010140.KS",
-   "nm": "삼성중공업",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "유진투자證 \"삼성중공업, 고선가 수주 효과 2028년까지…FLNG·FDC로 성장 동력 확보\" - Chosunbiz",
-   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT2w1enZKZS1iZ1lOM2VtbThZYkVPM2txa0dIUmhEdDI0Nm5TbjkzVkVySnBsODdjcXZONEl2c2pFbmdBbzV6M3p3UG5zSTFMbzdJcGktYmxNbUdXX2tNSGI0V0hkSXhhT3BYVUJ4M1BIMU5IblNfUHhZSExacFdxdG9yLXdLSy15?oc=5",
-   "src": "Chosunbiz",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "Chosunbiz"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 09:10",
-   "s": "207940.KS",
-   "nm": "삼성바이오로직스",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "삼성바이오로직스, 연말 수주 곳간 더 채웠다…일주일 새 1077억↑ - 한스경제",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBqZ1lHOFdZMG02TEViMWV2Sjk0U2QyT0lqM3dXbEdFWkc4UG9WN0tPNVpzbG42QWViOFdzc0l5djZuc1RPTGNjTTNtNmhxYlhIYXZtdTFtdVdMVTVyWko3YmZLcEtydkRObm9HStIBb0FVX3lxTE9YOGdtdE1NamJPZEZ5dXd4TFBVZm1jMm81VmllcFNaeTFGb0hEcnJfbXhJbnd2WUd2eWg0R1l3SEJwRzFtb3NDb1o2TTdWUzRLalBCV2Y5MElZbTc2TFRKS1VyY0dGR2NsN3JIZ2xWQQ?oc=5",
-   "src": "한스경제",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "srcs": [
-    "한스경제"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 09:47",
@@ -7864,9 +7776,10 @@
     "CNB뉴스",
     "SBS Biz",
     "화이트페이퍼",
-    "이뉴스투데이"
+    "이뉴스투데이",
+    "웹이코노미"
    ],
-   "more": 6,
+   "more": 7,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8223,9 +8136,10 @@
    "big": true,
    "srcs": [
     "https://finance.yahoo.com/technology/ai/articles/oracle-seeks-borrow-16-bln-033612825.html",
-    "https://stocktwits.com/news-articles/markets/equity/oracle-reportedly-seeks-16b-loan-to-buy-openais-ai-chips/cNdy8kXRafq"
+    "https://stocktwits.com/news-articles/markets/equity/oracle-reportedly-seeks-16b-loan-to-buy-openais-ai-chips/cNdy8kXRafq",
+    "https://nypost.com/2026/12/30/business/oracle-borrowing-up-to-16b-to-buy-openais-jalapeno-chips-report/"
    ],
-   "more": 1,
+   "more": 2,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8318,6 +8232,50 @@
    "kind": "",
    "step": "",
    "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
+   "d": "2026-12-30 15:52",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "28.9조 ‘장보고-N’ 속도 낸다...한화오션·HD현대重, 핵잠 수주 ‘맞대결’ - 인천매거진",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAzaGhEQ1NaWVNUXzB6VUdHOFc1RVhhUUE0dXBYdHU1aUJsM0xoYlJEeExJX29WVHY3b3VLNDBRRXdzOEFwUnJQc3RxSk5DclcxRkNQQWQ5cC0xaFhrWnFDNEtYNzhKbjNCU3fSAW5BVV95cUxOSEJIWEc2anhERkZpSGVodUdabFFVbmQzQk1aRzNiWWJPMU9vNkNGUWpianJjMUEzMkdlejlpOXZ2aVBWN2t2TnJlNm1CeVRRZ2ZqcnhENjF6d3JZdUlMeXM2U0xZX2xFNGZvWDQtQQ?oc=5",
+   "src": "인천매거진",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "인천매거진"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-30 15:52",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "28.9조 ‘장보고-N’ 속도 낸다...한화오션·HD현대重, 핵잠 수주 ‘맞대결’ - 인천매거진",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAzaGhEQ1NaWVNUXzB6VUdHOFc1RVhhUUE0dXBYdHU1aUJsM0xoYlJEeExJX29WVHY3b3VLNDBRRXdzOEFwUnJQc3RxSk5DclcxRkNQQWQ5cC0xaFhrWnFDNEtYNzhKbjNCU3fSAW5BVV95cUxOSEJIWEc2anhERkZpSGVodUdabFFVbmQzQk1aRzNiWWJPMU9vNkNGUWpianJjMUEzMkdlejlpOXZ2aVBWN2t2TnJlNm1CeVRRZ2ZqcnhENjF6d3JZdUlMeXM2U0xZX2xFNGZvWDQtQQ?oc=5",
+   "src": "인천매거진",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "인천매거진"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-30 16:05",
@@ -9084,6 +9042,50 @@
    "kind": "",
    "step": "",
    "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-31 02:49",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Apple's memory costs are surging — why that's a warning for Micron and Samsung",
+   "u": "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 03:07",
+   "s": "CRWD",
+   "nm": "크라우드스트라이크 CRWD",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "CrowdStrike sent an early warning before four state emergencies",
+   "u": "https://www.thestreet.com/investing/crowdstrike-warning-wyoming-cyberattack-machine-keys?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/investing/crowdstrike-warning-wyoming-cyberattack-machine-keys"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   }
  ]
 }
