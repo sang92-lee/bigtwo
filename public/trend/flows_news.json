@@ -1,7 +1,7 @@
 {
- "t": "2026-12-30T05:54:27+09:00",
+ "t": "2026-12-30T12:27:34+09:00",
  "n": 400,
- "new": 1,
+ "new": 23,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -131,339 +131,10 @@
   "MP": "MP Materials",
   "GRAL": "GRAIL",
   "SEI": "Solaris",
-  "DRI": "Darden"
+  "DRI": "Darden",
+  "CLS": "Celestica"
  },
  "items": [
-  {
-   "d": "2026-12-22 10:56",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "원티드랩, SK증권과 유동성공급계약 체결… 2026년 12월29일 시작 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBEcDUxd0FfM0c2TGxZd1BDalEtYnlfWUNhc2pxa1k4aFFIOVJHWHhUUVFVdFY0NDRYMThQX1NCM3h4OThsLVNTUTROdG9BQlRvTFNlUUNIVEhPOEpfcWpWSThMdnI5N0o3SG5tVA?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 39
-  },
-  {
-   "d": "2026-12-22 11:06",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "BNK투자증권 \"CJ·CJ올리브영 합병 가능성 높아, 자회사 가치 재평가 기대\" - 비즈니스포스트",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4wazkzdmd6TzdZUk1YYU9DS0d3cm9udzFUQnFiSkF1VFZuNmNNQkVtYTRKOUYwVnV4TjFQT0xqQjYzNzc4aE9CTFBjRHp4TUk4NWhOM2RrX0JOY1dKNEFaMHpKNkRDU3R1NzdmTWZqd0FDdzA?oc=5",
-   "src": "비즈니스포스트",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 11:09",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "SK하이닉스, 솔리다임 인수 조건 해제 눈앞…낸드사업 더 유리해진다 - 블로터",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBDYnNSQnBuaGxtU0w0S1VyOFV1ODRwN1R3XzFuQkltSzJXa0xYbDFSNGpNWFZKSlpuMmNzb3U5ejdFb0NHUElWdDFfVHo4UTdTUDJjcGNkcjhlY20tcGRER3NMVlhHNjMx0gFsQVVfeXFMTVhId3JubmZONE5lLTJSbGVpSXJJUWJjZkxvM1Fnc1pkT1BOaVQ5Y3hQbzdiVnI2VXdJUEllU21kN29JTHE5ekpVc0FOazZQdUlISTBiZTBTUlExU3JyZGQ1TEk4dHJCMVFRSkcx?oc=5",
-   "src": "블로터",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 11:10",
-   "s": "298040.KS",
-   "nm": "효성중공업",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "효성중공업, 국제 반부패 경영 인증 획득…글로벌 수주 신뢰도 제고 - 워크투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ZdG9RbFNuUzJXS1ZXSUZmZl9uSEJVQTg0MmJYNm91WC1taE5XRkJ5WFFRVkZhMi1idjdtMlpxR3c5dnZXN0YtMHp2VktwemUtalJXZVhySS0zSDV4TFRuZmpTdzhJZF9jdnpRZA?oc=5",
-   "src": "워크투데이",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 11:12",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "제이티, 삼성전자와 121억 원 공급계약… 최근 매출액 대비 31.64% - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wR3Q4V2ZYNnBDcmlPaHlBVHpfeTAzTXBzbjVyVkF2N0pJSVliZUhKYVhXUVRENWJsaHJNZmpMQTM2WnVTckZ2eE5CVHk0VEx6ckZpTVYxeGQyampTUmdlRHhKUXRlanYxSkhMcQ?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 72
-  },
-  {
-   "d": "2026-12-22 11:14",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "제이티, 매출 31.64% 규모 삼성전자 Sorter 공급 계약 체결 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1CYkM3V29JY2lsMXhMQ1g0Rm53bjdSNlhiRHdXdGF2Y3lqNHM5ZDVlaHNqbVBDWlRtbWl0ZUZ5cjRmSjlXWkZlMndETk93V2xBakhLUDlqR1pYVXNURWZDRkRta056djlaSGVBeW13d01kQQ?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 36
-  },
-  {
-   "d": "2026-12-22 11:19",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SKIET, SK이노베이션 합병안 주총 통과…\"내년 2월1일 예정\" - 뉴시스",
-   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5BdjdHMVdUM2RfTnoxbUxhMFRGSjZDZ3ZtNDNLS094ajMyekh3NEdJME44aG11elBQLVdCa0pMVTNXRXpkUlhjU3lZdDNVZW9yU0NoQ1dOakFTMGFZQnNqT3loVm1vRmVaNmVJYnlpNGlIY0xSZzlGSdIBeEFVX3lxTE5BdjdHMVdUM2RfTnoxbUxhMFRGSjZDZ3ZtNDNLS094ajMyekh3NEdJME44aG11elBQLVdCa0pMVTNXRXpkUlhjU3lZdDNVZW9yU0NoQ1dOakFTMGFZQnNqT3loVm1vRmVaNmVJYnlpNGlIY0xSZzlGSQ?oc=5",
-   "src": "뉴시스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 441
-  },
-  {
-   "d": "2026-12-22 11:30",
-   "s": "003490.KS",
-   "nm": "대한항공",
-   "f": "exp",
-   "fk": "공연·여행",
-   "b": "항공",
-   "t": "조종사 서열 못 푼 대한항공…'합병 후유증' 유나이티드항공 닮나 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5Edmx1YlJWYlAxSXFpdXBiejJTLWM0dkFBNE5sZ2dXY3lXeVI2b3RRc3Jfa1lBd2UxM1ozSThBbllSbGFYUE9xNExlUHVPd3p1LW84bWw2aGxuN2N4WW9jV2VmeDVvYVM1?oc=5",
-   "src": "자본시장뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 12:25",
-   "s": "ANT",
-   "nm": "앤트로픽 ANT",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "최전선 모델",
-   "t": "‘The AI Bubble Has Popped’: Michael Burry Nears Short Bet Against Anthropic, Warns Trillion-Dollar AI Valuations Are Unjustified",
-   "u": "https://finance.yahoo.com/technology/ai/articles/ai-bubble-popped-michael-burry-032536034.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 13:41",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "SK오션플랜트, SUS 화학제품운반선 1척 추가 수주…718억→1077억 - 페로타임즈",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5xMmI3M1d5TGhsUVNfM0hlaXItSDc0Snkyd0YyTGN0R0hLejVpZkctcy1xN0ROSjZDZGFXWnFWN3FXQzJjQ2dIRDdYTG5selBneGFhRXkyY3RGdjB1elZlcmRXbW5CalA2XzROSw?oc=5",
-   "src": "페로타임즈",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-22 13:44",
-   "s": "437730.KQ",
-   "nm": "삼현",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "삼현, 방사청과 46억원 규모 레이저대공무기 부품 공급계약…방산 MRO 확대 - 중앙이코노미뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE80WGVUY0xLOW5WMFZtRU5wbnM0bVFaMFBWUFNBYU5yUDFEeWI5TURqMXpwWVluNGlwYUxoTDJqNHdydEpaMEw3Tk44N3JJd01pNlJmTDFuZEhmcjdOY3J3RThvUXFlSDN6cmlQWHVqRnJUZw?oc=5",
-   "src": "중앙이코노미뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 100
-  },
-  {
-   "d": "2026-12-22 13:57",
-   "s": "437730.KQ",
-   "nm": "삼현",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "삼현, 방위사업청과 레이저대공무기용 전원공급조립체 공급계약 맺어 - 데일리포스트",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAwdVk0LV9FWGVmQllOcFBuT214YUxVNTJEdlN3VWQtQU92c0lKcmRlenJJVzVjOHBNVGgtZkhUeGxwalc1MWxkMnFIamJTOXdOWl94TnFfSVgtdW1JMVJITDBKSjdSdmNCcVRibV9GRdIBc0FVX3lxTE9PX3FEeXB3WHJjc2RveVBQbF9wVWVlYk1zQ09INzgyYVhHNEt4VjRhOElJNXRBVkxlUGtSV2lWODJQS0IwYWtQZ2djNlotTlFJV3ZqWjJBWV81RkFoRzhJbGNiR1ZKVlZQWEp5emhvMmd4dGM?oc=5",
-   "src": "데일리포스트",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 14:36",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "SK이노베이션-SKIET 합병 확정 수순…주총서 찬성 94.6% - 블로터",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5kQ0ZraUdNd0piN1FjeTBaaDU4akVxSnc5a1hQMmZaYUhibS15TEl2SWRIWlc4aTNOVHNPR1F6YmdWZ3llTEFLUUxNOHItd2pkVUd2ekMwblpTYUlQZndDSDhkdnFjekN20gFsQVVfeXFMUEFqeElqUTFNNlotZlJITkNiVWZTMmV6c1Fud2ZFb0gzUWJtNGw4TzQ2RnJmb0V5YmJsdTRWUmJ5clg0OTZWX25FZFU0cDI5UzhDSjAwUEJsbkcyclZyUmp5eDd2a2JxVHRrTE14?oc=5",
-   "src": "블로터",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 72
-  },
-  {
-   "d": "2026-12-22 14:39",
-   "s": "001440.KS",
-   "nm": "대한전선",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전선·버스덕트",
-   "t": "대한전선, 완도금일 해상풍력 5980억원 수주 눈앞 - 디일렉",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5fampIVDlfclBoazh0aWE5T0dGTlNHZzN4X0dtZkNBcjRGc3lUeEdhNUxNV2JKemNBbXJ5c1lsY2N3WFAxX3IxSUl6ZjcxalFNT2xMZlo3Z1Vndko5N0NEUjN1QXZxdw?oc=5",
-   "src": "디일렉",
-   "ma": false,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-22 15:00",
-   "s": "012450.KS",
-   "nm": "한화에어로스페이스",
-   "f": "space",
-   "fk": "우주",
-   "b": "",
-   "t": "한화에어로스페이스, 공급계약 공시 정정…현금 효과는 대금 일정 확인 먼저 - 데일리연합",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE51SE1Va1ZMYzRiQngySkdpcm5PRDNDYy1udEgxZW1MWGlYSG5tMUdMUzhaR0NZdUFZZDB0bld4Z0xGeURZdGJScm9OTE5VMVNxQzZqRXo4TV9Pdw?oc=5",
-   "src": "데일리연합",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 15:07",
-   "s": "004370.KS",
-   "nm": "농심",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K푸드",
-   "t": "농심, 올곧 전환사채 150억 인수…냉동식품 성장성 주목 - 데일리안",
-   "u": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQR0F3ZXZsM3QwR050SUlzU0k3VF9seDJEWTFIWTdDQ25fQWo2YzRWMGlhbzBFc2gzMWxwTVBRVWp1RlhTdEUtT1JJWkMtOEx1SXFaUF92aVV1TU55N1FyR3FyWnFZNkpMNXZlSEItZW96WnBYWTVrb3p1QW1vX3N1YkxJcWFpWnBVOXBkcmhYOWlobXRrekRfWmVuZHpGZDVoZVBucG1hel9BWWE2RExlNlRWejJ3Uk04SFpzS2x5aklCaU4wZGxtbWtMSlVCSVhSV1FfakNvMHVyX3p1aXp5REVPMG5NY2FGQjBFdUgwMnlabnRrSGp4OWxQaDNBallJOHhV?oc=5",
-   "src": "데일리안",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-22 15:13",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "합병 LG 통신사 규모는 연매출 7조7천억원대 - 아이뉴스24",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9wS2w0MFF4aTZVdHByLVFfX2hBRGt4Q2cwOVVSbHZwS2o4MkZ4YVNmM0pRUnBsYW1OUlFCY1hSQ3NFYi1rN0JQVWxfaXFtWERxdjBaYQ?oc=5",
-   "src": "아이뉴스24",
-   "ma": true,
-   "warn": false,
-   "big": true
-  },
-  {
-   "d": "2026-12-22 15:23",
-   "s": "MSFT",
-   "nm": "마이크로소프트 MSFT",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "자본",
-   "t": "“We’re Living on Borrowed Time,” Warns Microsoft President Brad Smith. AI Hackers Hit Nearly 80 Other Agencies After Microsoft Flaw",
-   "u": "https://www.tikr.com/blog/were-living-on-borrowed-time-warns-microsoft-president-brad-smith-ai-hackers-hit-nearly-80-other-agencies-after-microsoft-flaw?ref=yahoofinance&tlnk=yf-261222-65644wqx&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 15:30",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "[단독] 다우키움·CJ 중앙일보 인수, 공정위 문턱 넘었다… 연내 워크아웃 졸업 확실시 - Chosunbiz",
-   "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQTjRybmJlTExxTVV2X3hXakNQcElRX0hYTkZXWFJDTHJmRGVvYW1hbHNFemphTEdwM2g5aFZ6WktVRzM1dFJmc1RJMDNQSUplenI1RjFlWUpDTFpjYXB5aVhDdXdVdmJfY2g1Zk0zZFJoekd2bmREWE1FUVBpZTMxWUY1Z0tNVG8?oc=5",
-   "src": "Chosunbiz",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 142
-  },
-  {
-   "d": "2026-12-22 15:38",
-   "s": "ETN",
-   "nm": "이튼 ETN",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "Zacks Industry Outlook Highlights Eaton, Emerson Electric, Powell Industries and Franklin Electric",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-industry-outlook-highlights-eaton-063800112.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 16:04",
-   "s": "267260.KS",
-   "nm": "HD현대일렉트릭",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "HD현대일렉트릭 | 초고압 변압기 추가 증설, 2030년까지 성장동력 확보 - 네이버 프리미엄콘텐츠",
-   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOMF8xTmZVTnpMcXhUU2RzQk5WbllMVlQxamlCc2V1WjVZTFhOdTR0WVg4WW1wUll6LXBNYzVBeXVBWFo2RGNLdlhmLTJNVnBnczJGanpPOHBXTVUybXhXOVJqTldLVVVhT1QwaTdPX3FqNWlSTTZrRVhmNXpKOTVkQkFsM2RMRy11?oc=5",
-   "src": "네이버 프리미엄콘텐츠",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
-  {
-   "d": "2026-12-22 16:06",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "공정위, 다우키움·CJ의 중앙일보 인수 승인…\"경쟁제한성 없어\" - 뉴시스",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBuVkNXYnc3THBDYkY2Tzl1V2ZaOHpHZldQRV90SGVoSVFnc25hLTY3VUZFUTQ5NHhUaTQ0YWxNcGVvbEFxUEhNWUFibE0yRldEUHNBUjRlSHM3VmRsLWlYM9IBeEFVX3lxTE1lZkYyTEV5RGNzaFNHZWtyQzN5STRRWk5xM0NHTHJXSzJqSW1NSHBXWlktYTBZVFNoU2hyTTZmYlBGQ2NQNGRpNFFSZGd6dFBZWFNKMFRIU3FjanFzc09BMGJxb25HXy1mMWhFYk1QT0M1R1l1N3dCMQ?oc=5",
-   "src": "뉴시스",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 390
-  },
-  {
-   "d": "2026-12-22 16:06",
-   "s": "010140.KS",
-   "nm": "삼성중공업",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "삼성중공업, 고난도 셔틀탱커·LNG선 건조 역량·선별 수주 전략…연말 목표 달성 가시권 - 위키리크스한국",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yOUQ3QUdZclFsamFJSEExaUpDaEpzRmk2cFRqRTJ4OWZxc3JXeFFwRi1IZE1kNmNsX2w4WHZCZVN3SWdrMGw2aDN3VW9EMGRjTVhTQUdCbXR2ZDFpakNqQlJZcjJKOXQzRUdEZms2cmk?oc=5",
-   "src": "위키리크스한국",
-   "ma": false,
-   "warn": false,
-   "big": false
-  },
   {
    "d": "2026-12-22 16:11",
    "s": "267250.KS",
@@ -476,7 +147,15 @@
    "src": "비즈니스포스트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "비즈니스포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-22 16:25",
@@ -490,7 +169,15 @@
    "src": "주간한국",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "주간한국"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-22 16:33",
@@ -504,7 +191,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://stocktwits.com/news-articles/markets/equity/mu-nvda-amd-beth-kindig-next-gen-ai-memory-worsen-dram-shortage/cNdhIOaRa4B"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-22 16:33",
@@ -518,7 +213,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://stocktwits.com/news-articles/markets/equity/mu-nvda-amd-beth-kindig-next-gen-ai-memory-worsen-dram-shortage/cNdhIOaRa4B"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-22 16:47",
@@ -532,7 +235,15 @@
    "src": "컨슈머타임스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "컨슈머타임스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-22 17:00",
@@ -546,7 +257,15 @@
    "src": "뉴스투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "뉴스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-22 17:00",
@@ -560,7 +279,15 @@
    "src": "데일리인베스트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "데일리인베스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-22 17:15",
@@ -574,7 +301,15 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-22 17:35",
@@ -588,7 +323,15 @@
    "src": "https://www.ppss.kr/",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.ppss.kr/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-22 21:52",
@@ -602,7 +345,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/22/i-let-you-down-jensen-huang-just-told-nvidia-employees-the-same-day-investors-got-a-warning-from-washington-the-first-5-times-chip-export-rules-tightened-the-stock-was-higher-a-year-later/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-22 22:24",
@@ -616,7 +367,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/nadella-warns-ai-cyberattacks-could-be-a-permanent-tax-on-the-world-palo-alto-is-first-in-line-to-collect"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-22 22:35",
@@ -630,7 +389,15 @@
    "src": "시장경제신문",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "시장경제신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-22 22:40",
@@ -645,7 +412,14 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 11
+   "more": 0,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/22/big-short-investor-steve-eisman-warns-coreweave-may-go-bankrupt-is-iren-the-safer-ai-cloud-stock/"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-22 22:59",
@@ -659,7 +433,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/22/billionaire-david-tepper-is-invoking-1929-to-warn-about-ai-spending-should-you-sell-nvidia-and-micron-stock/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-22 23:34",
@@ -673,7 +455,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/healthcare/articles/eton-raises-2026-outlook-hemangeol-143400516.html"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "실적 전망",
+   "step": "",
+   "lvw": "회사 실적 전망이 바뀜"
   },
   {
    "d": "2026-12-23 00:03",
@@ -687,7 +477,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/22/bofas-vivek-arya-upgraded-coherent-to-buy-with-a-325-target-last-week-today-its-tumbling-12-as-chip-stocks-sell-off-on-china-curbs/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 00:07",
@@ -701,7 +499,15 @@
    "src": "뉴스밸류",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스밸류"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 00:21",
@@ -715,7 +521,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/encryption-upgrades-now-run-on-ai-timelines-not-quantum-warns-a-palo-alto-executive-that-pulls-demand-forward"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 00:51",
@@ -729,7 +543,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/credo-is-down-29-6-in-2026-while-marvell-nearly-doubled-is-it-time-to-sell-or-load-up"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 01:05",
@@ -743,7 +565,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.marketbeat.com/articles/darden-restaurants-raises-guidance-as-uber-deal-adds-a-new-growth-catalyst/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 01:05",
@@ -758,7 +588,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 0,
+   "srcs": [
+    "시애틀N"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 01:52",
@@ -773,7 +610,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 15
+   "more": 0,
+   "srcs": [
+    "글로벌이코노믹"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 01:52",
@@ -787,7 +631,15 @@
    "src": "글로벌이코노믹",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "글로벌이코노믹"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-23 02:45",
@@ -801,7 +653,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 03:27",
@@ -815,7 +675,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/article/mohamed-el-erian-has-a-warning-for-jensen-huang-as-the-nvidia-ceo-returns-to-the-spotlight-182704642.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 03:40",
@@ -829,7 +697,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/nvidia-falls-4-as-congress-passes-chip-export-curbs-schumer-warns-of-the-first-step-of-many"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "정부 규제",
+   "step": "통과",
+   "lvw": "정부 규제가 실제로 움직임"
   },
   {
    "d": "2026-12-23 04:32",
@@ -843,7 +719,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/articles/morgan-stanley-2027-outlook-next-193244986.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 05:51",
@@ -857,7 +741,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-43-9b-stock-acquisition-205103974.html"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "인수·매각",
+   "step": "발표",
+   "lvw": "1조 원(10억 달러) 이상"
   },
   {
    "d": "2026-12-23 05:51",
@@ -871,7 +763,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-43-9b-stock-acquisition-205103974.html"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "인수·매각",
+   "step": "발표",
+   "lvw": "1조 원(10억 달러) 이상"
   },
   {
    "d": "2026-12-23 05:57",
@@ -885,7 +785,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/asml-china-export-curbs-outlook-205727274.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 06:00",
@@ -899,7 +807,15 @@
    "src": "뉴스톱",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스톱"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-23 06:10",
@@ -913,7 +829,15 @@
    "src": "소비자가 만드는 신문",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "소비자가 만드는 신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 07:00",
@@ -927,7 +851,15 @@
    "src": "www.fetv.co.kr",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "www.fetv.co.kr"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 07:00",
@@ -941,7 +873,15 @@
    "src": "CEO스코어데일리",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "CEO스코어데일리"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-23 07:15",
@@ -955,7 +895,15 @@
    "src": "이투데이",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 07:24",
@@ -970,7 +918,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 106
+   "more": 0,
+   "srcs": [
+    "매일경제 마켓"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 07:38",
@@ -985,7 +940,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 0,
+   "srcs": [
+    "팝콘뉴스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 07:40",
@@ -1000,7 +962,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 35
+   "more": 0,
+   "srcs": [
+    "에너지플랫폼뉴스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 07:40",
@@ -1015,7 +984,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 37
+   "more": 0,
+   "srcs": [
+    "에너지플랫폼뉴스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-23 07:48",
@@ -1030,7 +1006,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 13
+   "more": 0,
+   "srcs": [
+    "연합인포맥스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 08:12",
@@ -1044,7 +1027,15 @@
    "src": "파이낸셜포스트",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "파이낸셜포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 08:41",
@@ -1058,7 +1049,15 @@
    "src": "The Economy Korea",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "The Economy Korea"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 08:42",
@@ -1072,7 +1071,15 @@
    "src": "파이낸셜뉴스",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "파이낸셜뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 08:43",
@@ -1087,7 +1094,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 0,
+   "srcs": [
+    "팝콘뉴스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 08:47",
@@ -1102,7 +1116,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 0,
+   "srcs": [
+    "Chosunbiz"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 09:10",
@@ -1116,7 +1137,15 @@
    "src": "한스경제",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "한스경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 09:47",
@@ -1131,7 +1160,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 77
+   "more": 0,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-23 09:58",
@@ -1145,7 +1181,15 @@
    "src": "https://www.ppss.kr/",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "https://www.ppss.kr/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 10:02",
@@ -1159,7 +1203,15 @@
    "src": "센머니",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "센머니"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 10:02",
@@ -1173,7 +1225,15 @@
    "src": "센머니",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "센머니"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 10:02",
@@ -1187,7 +1247,15 @@
    "src": "센머니",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "센머니"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 10:28",
@@ -1201,7 +1269,15 @@
    "src": "조세일보",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "조세일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 10:47",
@@ -1216,7 +1292,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 15
+   "more": 0,
+   "srcs": [
+    "센트럴경제"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-23 10:49",
@@ -1231,7 +1314,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 21
+   "more": 0,
+   "srcs": [
+    "토요경제"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 10:49",
@@ -1246,7 +1336,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 18
+   "more": 0,
+   "srcs": [
+    "토요경제"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 10:51",
@@ -1260,7 +1357,15 @@
    "src": "연합뉴스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "연합뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-23 10:56",
@@ -1274,7 +1379,15 @@
    "src": "CBC뉴스",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "CBC뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-23 10:57",
@@ -1288,7 +1401,15 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 10:57",
@@ -1302,7 +1423,15 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 11:01",
@@ -1316,7 +1445,15 @@
    "src": "더팩트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "더팩트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 11:01",
@@ -1330,7 +1467,15 @@
    "src": "더팩트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "더팩트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 11:10",
@@ -1344,7 +1489,15 @@
    "src": "하우징헤럴드",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "하우징헤럴드"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 11:39",
@@ -1358,7 +1511,15 @@
    "src": "뉴스필드",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스필드"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 11:40",
@@ -1372,7 +1533,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": true
+   "big": true,
+   "srcs": [
+    "https://www.thestreet.com/investing/anthropics-230-billion-loss-is-what-investor-advocates-warned-nasdaq-and-qqq-investors-about"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 11:58",
@@ -1386,7 +1555,15 @@
    "src": "폴리뉴스 Polinews",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "폴리뉴스 Polinews"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 12:00",
@@ -1400,7 +1577,15 @@
    "src": "금융경제신문",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "금융경제신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-23 12:24",
@@ -1414,7 +1599,15 @@
    "src": "PRESS9",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "PRESS9"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 12:24",
@@ -1428,7 +1621,15 @@
    "src": "PRESS9",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "PRESS9"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 13:56",
@@ -1442,7 +1643,15 @@
    "src": "뉴스핌",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스핌"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 13:59",
@@ -1456,7 +1665,15 @@
    "src": "PRESS9",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "PRESS9"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 14:00",
@@ -1470,7 +1687,15 @@
    "src": "톱스타뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "톱스타뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 14:00",
@@ -1484,7 +1709,15 @@
    "src": "PRESS9",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "PRESS9"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 14:02",
@@ -1499,7 +1732,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 48
+   "more": 0,
+   "srcs": [
+    "디지털투데이"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 14:10",
@@ -1513,7 +1753,15 @@
    "src": "비즈니스포스트",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "비즈니스포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 14:12",
@@ -1527,7 +1775,15 @@
    "src": "뉴스핌",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스핌"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 14:17",
@@ -1541,7 +1797,15 @@
    "src": "글로벌이코노믹",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "글로벌이코노믹"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 14:19",
@@ -1555,7 +1819,15 @@
    "src": "뉴스클레임",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스클레임"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 14:20",
@@ -1569,7 +1841,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/23/asml-just-issued-a-major-warning-and-it-could-be-great-news-for-micron-investors/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 14:20",
@@ -1583,7 +1863,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/23/asml-just-issued-a-major-warning-and-it-could-be-great-news-for-micron-investors/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 14:48",
@@ -1597,7 +1885,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://stocktwits.com/news-articles/markets/equity/dan-ives-jensen-huang-wrong-nvidia-succession-battle-spill-into-2027/cNdKOFeRaIH"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 15:06",
@@ -1611,7 +1907,15 @@
    "src": "잡포스트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "잡포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 15:11",
@@ -1626,7 +1930,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 31
+   "more": 0,
+   "srcs": [
+    "비즈니스포스트"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 15:16",
@@ -1640,7 +1951,15 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-23 15:17",
@@ -1655,7 +1974,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 191
+   "more": 0,
+   "srcs": [
+    "중앙이코노미뉴스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 15:41",
@@ -1669,7 +1995,15 @@
    "src": "디지털투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "디지털투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 15:54",
@@ -1683,7 +2017,15 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 15:58",
@@ -1697,7 +2039,15 @@
    "src": "녹색경제신문",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "녹색경제신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 16:19",
@@ -1711,7 +2061,15 @@
    "src": "네이버 프리미엄콘텐츠",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "네이버 프리미엄콘텐츠"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 16:24",
@@ -1726,7 +2084,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 134
+   "more": 0,
+   "srcs": [
+    "데이터투자"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 16:24",
@@ -1741,7 +2106,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 225
+   "more": 0,
+   "srcs": [
+    "데이터투자"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-23 16:24",
@@ -1755,7 +2127,15 @@
    "src": "민주신문",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "민주신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-23 16:32",
@@ -1769,7 +2149,15 @@
    "src": "톱스타뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "톱스타뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 16:32",
@@ -1783,7 +2171,15 @@
    "src": "톱스타뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "톱스타뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 17:08",
@@ -1797,7 +2193,15 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 17:09",
@@ -1811,7 +2215,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://stocktwits.com/news-articles/markets/equity/csco-stock-cisco-ai-opportunity-cyberattack-post-quantum-cryptocragy-tokens/cNdKLLLRae5"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 17:12",
@@ -1826,7 +2238,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 25
+   "more": 0,
+   "srcs": [
+    "필드뉴스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-23 17:14",
@@ -1841,7 +2260,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 0,
+   "srcs": [
+    "Traders Union"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 17:17",
@@ -1855,7 +2281,15 @@
    "src": "허프포스트코리아",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "허프포스트코리아"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 17:31",
@@ -1869,7 +2303,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/23/3-numbers-from-micron-s-earnings-that-are-a-major-warning-for-investors-that-the-stock-may-have-already-peaked/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 18:53",
@@ -1883,7 +2325,15 @@
    "src": "IndexBox",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "IndexBox"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 19:13",
@@ -1897,7 +2347,15 @@
    "src": "Traders Union",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "Traders Union"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 20:14",
@@ -1912,7 +2370,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 0,
+   "srcs": [
+    "조선일보"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 20:57",
@@ -1926,7 +2391,15 @@
    "src": "메가경제",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "메가경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 21:52",
@@ -1940,7 +2413,15 @@
    "src": "FA저널",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "FA저널"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 22:30",
@@ -1954,7 +2435,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.benzinga.com/markets/prediction-markets/26/12/64400529/trendforce-oracle-ai-server-forecast"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 22:37",
@@ -1968,7 +2457,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/healthcare/articles/mrk-vs-pfe-drugmaker-holds-133700944.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 22:52",
@@ -1982,7 +2479,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/23/dan-ives-raises-his-spacex-stock-price-target-to-250-and-still-expects-a-tesla-merger-in-2027/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 23:00",
@@ -1997,7 +2502,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 64
+   "more": 0,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-acquire-terra-140000671.html"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-24 00:07",
@@ -2011,7 +2523,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/video/markets-outlook-bitcoin-security-threats-sps-credit-rating-cut-of-nvidia-150733105.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 00:37",
@@ -2025,7 +2545,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/technology/asml-blunt-warning-congress-china-business"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 01:00",
@@ -2039,7 +2567,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.trefis.com/stock/mp/articles/637913/one-reason-to-buy-mp-materials-stock-now/2026-12-23"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 01:26",
@@ -2053,7 +2589,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "https://finance.yahoo.com/energy/articles/ge-vernova-gev-october-2026-162600068.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 01:48",
@@ -2067,7 +2611,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/articles/cma-microsoft-business-software-ecosystem-164800859.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 01:55",
@@ -2081,7 +2633,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/23/lumentum-is-up-71-this-year-but-a-china-review-clouds-its-pending-takeover-what-will-it-take-to-get-lite-stock-to-700/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-24 02:50",
@@ -2095,7 +2655,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/arista-networks-soars-19-in-a-week-on-jabils-ai-outlook-and-nvidias-rebound-take-profits-or-buy-more"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 02:50",
@@ -2109,7 +2677,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/arista-networks-soars-19-in-a-week-on-jabils-ai-outlook-and-nvidias-rebound-take-profits-or-buy-more"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 03:02",
@@ -2123,7 +2699,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.supplychaindive.com/news/union-pacific-fumbles-latest-stb-directives-for-norfolk-southern-merger/886639/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 04:56",
@@ -2137,7 +2721,15 @@
    "src": "글로벌이코노믹",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "글로벌이코노믹"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-24 05:02",
@@ -2152,7 +2744,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 14
+   "more": 0,
+   "srcs": [
+    "https://www.tikr.com/blog/musk-teslas-first-customer-cybercab-delivered-itself-naturally-now-tesla-has-to-sell-thousands-more"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 05:13",
@@ -2166,7 +2765,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/investing/stocks/jim-cramer-blunt-warning-oracle-stock-bears"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 05:20",
@@ -2180,7 +2787,15 @@
    "src": "대한경제",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "대한경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 05:51",
@@ -2194,7 +2809,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "http://www.intellinews.com/taiwans-tsmc-to-sell-twd6-9bn-in-green-bonds/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 06:05",
@@ -2208,7 +2831,15 @@
    "src": "생생비즈플러스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "생생비즈플러스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 06:05",
@@ -2222,7 +2853,15 @@
    "src": "생생비즈플러스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "생생비즈플러스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-24 07:00",
@@ -2236,7 +2875,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.trefis.com/stock/be/articles/637912/what-needs-to-be-true-to-buy-bloom-energy-stock/2026-12-23"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 07:00",
@@ -2250,7 +2897,15 @@
    "src": "CEO스코어데일리",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "CEO스코어데일리"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 07:12",
@@ -2265,7 +2920,14 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 35
+   "more": 0,
+   "srcs": [
+    "한국경제"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 07:12",
@@ -2280,7 +2942,14 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 36
+   "more": 0,
+   "srcs": [
+    "한국경제"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 07:30",
@@ -2295,7 +2964,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 0,
+   "srcs": [
+    "자본시장뉴스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-24 08:12",
@@ -2309,7 +2985,15 @@
    "src": "이투데이",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 09:28",
@@ -2323,7 +3007,15 @@
    "src": "팩트인뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "팩트인뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 09:28",
@@ -2337,7 +3029,15 @@
    "src": "팩트인뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "팩트인뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-24 10:08",
@@ -2351,7 +3051,15 @@
    "src": "한국미디어일보",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "한국미디어일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 10:11",
@@ -2365,7 +3073,15 @@
    "src": "에너지경제신문",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "에너지경제신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-24 10:28",
@@ -2379,7 +3095,15 @@
    "src": "한국경제",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "한국경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-24 10:33",
@@ -2393,7 +3117,15 @@
    "src": "www3.edaily.co.kr",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "www3.edaily.co.kr"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 11:08",
@@ -2407,7 +3139,15 @@
    "src": "머니투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "머니투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-24 11:09",
@@ -2421,7 +3161,15 @@
    "src": "와이드경제",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "와이드경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-24 11:10",
@@ -2435,7 +3183,15 @@
    "src": "뉴스저널리즘",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스저널리즘"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 11:10",
@@ -2450,7 +3206,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 41
+   "more": 0,
+   "srcs": [
+    "매일경제 마켓"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 11:17",
@@ -2465,7 +3228,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 131
+   "more": 0,
+   "srcs": [
+    "뉴스락"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 11:35",
@@ -2480,7 +3250,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 0,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-24 11:35",
@@ -2495,7 +3272,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 0,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 11:36",
@@ -2509,7 +3293,15 @@
    "src": "CEO저널",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "CEO저널"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-24 11:40",
@@ -2523,7 +3315,15 @@
    "src": "뉴스티앤티",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스티앤티"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-24 11:40",
@@ -2537,7 +3337,15 @@
    "src": "뉴스티앤티",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스티앤티"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-24 11:40",
@@ -2551,7 +3359,15 @@
    "src": "뉴스티앤티",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스티앤티"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 12:30",
@@ -2565,7 +3381,15 @@
    "src": "매일경제",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "매일경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 12:36",
@@ -2579,7 +3403,15 @@
    "src": "뉴스웨이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "뉴스웨이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 13:00",
@@ -2593,7 +3425,15 @@
    "src": "데이터포커스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "데이터포커스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-24 13:00",
@@ -2607,7 +3447,15 @@
    "src": "데이터포커스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "데이터포커스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 13:00",
@@ -2622,7 +3470,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 32
+   "more": 0,
+   "srcs": [
+    "증권플러스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 13:40",
@@ -2636,7 +3491,15 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 13:44",
@@ -2650,7 +3513,15 @@
    "src": "현대경제신문",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "현대경제신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-24 13:51",
@@ -2664,7 +3535,15 @@
    "src": "톱스타뉴스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "톱스타뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 14:08",
@@ -2679,7 +3558,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 143
+   "more": 0,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 14:17",
@@ -2694,7 +3580,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 33
+   "more": 0,
+   "srcs": [
+    "위키리크스한국"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 14:20",
@@ -2708,7 +3601,15 @@
    "src": "데일리인베스트",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "데일리인베스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 14:24",
@@ -2722,7 +3623,15 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-24 14:54",
@@ -2736,7 +3645,15 @@
    "src": "잡포스트",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "잡포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-24 15:10",
@@ -2750,7 +3667,15 @@
    "src": "잡포스트",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "잡포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 15:13",
@@ -2764,7 +3689,15 @@
    "src": "Traders Union",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "Traders Union"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-24 16:05",
@@ -2779,7 +3712,14 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 164
+   "more": 0,
+   "srcs": [
+    "서울경제"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 16:09",
@@ -2794,7 +3734,14 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 193
+   "more": 0,
+   "srcs": [
+    "이투데이"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-24 16:20",
@@ -2808,7 +3755,15 @@
    "src": "뉴스퀘스트",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "뉴스퀘스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 16:33",
@@ -2823,7 +3778,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 34
+   "more": 0,
+   "srcs": [
+    "데이터투자"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-24 16:47",
@@ -2837,7 +3799,15 @@
    "src": "뉴스웨이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "뉴스웨이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-24 16:48",
@@ -2852,7 +3822,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 33
+   "more": 0,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 16:51",
@@ -2867,7 +3844,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 29
+   "more": 0,
+   "srcs": [
+    "비즈워치"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 17:10",
@@ -2881,7 +3865,15 @@
    "src": "데일리연합",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "데일리연합"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-24 17:20",
@@ -2895,7 +3887,15 @@
    "src": "디지털투데이",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "디지털투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 17:27",
@@ -2909,7 +3909,15 @@
    "src": "뉴스클레임",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스클레임"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 17:35",
@@ -2923,7 +3931,15 @@
    "src": "이코노미트리뷴",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이코노미트리뷴"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 17:48",
@@ -2937,7 +3953,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://stocktwits.com/news-articles/markets/equity/excited-to-join-them-and-support-10-times-more-open-source-ai-hugging-face-ceo-says-nvidia-buyout-on-track/cNdknZWRa7D"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-24 18:30",
@@ -2952,7 +3976,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 40
+   "more": 0,
+   "srcs": [
+    "머니투데이"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 18:59",
@@ -2966,7 +3997,15 @@
    "src": "Investing.com 한국어",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "Investing.com 한국어"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-24 19:09",
@@ -2980,7 +4019,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/jabil-jbl-lifts-outlook-q1-100900019.html"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "실적 전망",
+   "step": "",
+   "lvw": "회사 실적 전망이 바뀜"
   },
   {
    "d": "2026-12-24 19:10",
@@ -2994,7 +4041,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/cybercabs-are-quickly-becoming-my-daily-driver-says-uber-co-founder-travis-kalanick-thats-a-warning-for-uber"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 19:52",
@@ -3008,7 +4063,15 @@
    "src": "비즈니스포스트",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "비즈니스포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-24 20:09",
@@ -3022,7 +4085,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/csx-csx-stock-looks-fully-110921502.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 20:09",
@@ -3036,7 +4107,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/investors-may-respond-jabil-jbl-110950688.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 21:27",
@@ -3050,7 +4129,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/articles/rising-hbm-demand-strengthen-microns-122700924.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 21:50",
@@ -3064,7 +4151,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "https://www.tikr.com/blog/sandisk-stock-free-cash-flow-contract-floors"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-25 00:00",
@@ -3078,7 +4173,15 @@
    "src": "더구루",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "더구루"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-25 00:24",
@@ -3092,7 +4195,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/24/i-own-nvidia-and-alphabet-here-s-what-it-would-take-for-me-to-buy-microsoft-stock-in-2027/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-25 00:24",
@@ -3106,7 +4217,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/24/i-own-nvidia-and-alphabet-here-s-what-it-would-take-for-me-to-buy-microsoft-stock-in-2027/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-25 01:30",
@@ -3120,7 +4239,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.trefis.com/stock/sndk/articles/638437/is-it-too-early-to-buy-sandisk-stock/2026-12-24"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-25 01:50",
@@ -3134,7 +4261,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/pjms-ceo-warns-of-a-legitimate-reliability-threat-and-possible-outages-in-2027-thats-pricing-power-for-constellation-and-vistra"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-25 02:09",
@@ -3148,7 +4283,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/articles/fortinet-ftnt-adds-enterprise-dlp-170941667.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-25 02:55",
@@ -3162,7 +4305,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/24/we-could-see-deal-talks-resume-after-the-new-year-says-the-future-funds-gary-black-of-a-spacex-merger-tesla-is-up-9-in-a-week/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-25 03:03",
@@ -3176,7 +4327,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "https://stocktwits.com/news-articles/markets/equity/beyond-obesity-how-eli-lilly-30-b-plus-acquisition-spree-is-reshaping-its-drug-pipeline/cNdlRLzRaJ8"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-25 07:17",
@@ -3190,7 +4349,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/investing/stocks/jim-cramer-splits-nvidia-amd-stocks-ceo-warning"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-25 07:59",
@@ -3204,7 +4371,15 @@
    "src": "뉴스워치",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스워치"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-25 08:04",
@@ -3219,7 +4394,14 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 67
+   "more": 0,
+   "srcs": [
+    "Daum"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-25 09:00",
@@ -3233,7 +4415,15 @@
    "src": "PRESS9",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "PRESS9"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-25 10:48",
@@ -3247,7 +4437,15 @@
    "src": "데일리바이트",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "데일리바이트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-25 10:48",
@@ -3261,7 +4459,15 @@
    "src": "데일리바이트",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "데일리바이트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-25 11:50",
@@ -3275,7 +4481,15 @@
    "src": "딜북뉴스",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "딜북뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-25 12:34",
@@ -3289,7 +4503,15 @@
    "src": "Korea IT Times",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "Korea IT Times"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-25 12:34",
@@ -3303,7 +4525,15 @@
    "src": "Korea IT Times",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "Korea IT Times"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-25 14:01",
@@ -3317,7 +4547,15 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-25 16:22",
@@ -3331,7 +4569,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/falling-p-es-mean-stocks-tend-to-miss-or-disappoint-per-michael-batnick-microns-shrinking-multiple-is-a-warning"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-25 17:18",
@@ -3345,7 +4591,15 @@
    "src": "폴리뉴스 Polinews",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "폴리뉴스 Polinews"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-25 17:57",
@@ -3359,7 +4613,15 @@
    "src": "https://www.moneystorm.kr/",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.moneystorm.kr/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-25 18:50",
@@ -3373,7 +4635,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/warning-for-anthropic-at-2-1-trillion-its-producing-risk-faster-than-we-can-assess-it-per-david-sacks"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-25 19:46",
@@ -3387,7 +4657,15 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-25 21:36",
@@ -3401,7 +4679,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/6-of-households-pay-for-ai-pnc-says-thats-doubling-every-11-months-alphabet-and-microsoft-have-room-to-sell"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-25 21:36",
@@ -3415,7 +4701,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/6-of-households-pay-for-ai-pnc-says-thats-doubling-every-11-months-alphabet-and-microsoft-have-room-to-sell"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-26 01:07",
@@ -3429,7 +4723,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/okta-stock-takeover-microsoft-alphabet"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-26 01:07",
@@ -3443,7 +4745,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/okta-stock-takeover-microsoft-alphabet"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-26 01:07",
@@ -3457,7 +4767,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/okta-stock-takeover-microsoft-alphabet"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-26 02:09",
@@ -3471,7 +4789,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/25/oracle-is-down-38-this-year-while-michael-burry-issues-a-could-fail-warning-what-would-it-take-to-get-orcl-stock-back-to-150/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-26 03:18",
@@ -3485,7 +4811,15 @@
    "src": "CBC뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "CBC뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-26 04:26",
@@ -3499,7 +4833,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/25/micron-is-up-225-in-the-past-year-has-the-window-to-buy-the-stock-closed/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-26 04:50",
@@ -3513,7 +4855,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/warning-for-palo-alto-cybers-74-margins-mean-a-fight-into-the-stone-age-per-josh-brown"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-26 07:00",
@@ -3527,7 +4877,15 @@
    "src": "더구루",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "더구루"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-26 07:21",
@@ -3541,7 +4899,15 @@
    "src": "이데일리",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "이데일리"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-26 07:52",
@@ -3555,7 +4921,15 @@
    "src": "네이버 프리미엄콘텐츠",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "네이버 프리미엄콘텐츠"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-26 09:00",
@@ -3569,7 +4943,15 @@
    "src": "에너지경제신문",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "에너지경제신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-26 09:58",
@@ -3583,7 +4965,15 @@
    "src": "뉴스필드",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스필드"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-26 10:00",
@@ -3597,7 +4987,15 @@
    "src": "자본시장뉴스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "자본시장뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-26 11:30",
@@ -3611,7 +5009,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/elon-musks-net-worth-nears-023007112.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-26 11:58",
@@ -3625,7 +5031,15 @@
    "src": "한국정경신문",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "한국정경신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-26 12:26",
@@ -3639,7 +5053,15 @@
    "src": "알파경제",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "알파경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-26 14:08",
@@ -3653,7 +5075,15 @@
    "src": "Traders Union",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "Traders Union"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "인수·매각",
+   "step": "발표",
+   "lvw": "1조 원(10억 달러) 이상"
   },
   {
    "d": "2026-12-26 14:30",
@@ -3667,7 +5097,15 @@
    "src": "미래경제",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "미래경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-26 14:30",
@@ -3681,7 +5119,15 @@
    "src": "미래경제",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "미래경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-26 15:44",
@@ -3695,7 +5141,15 @@
    "src": "다나와 자동차",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "다나와 자동차"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-26 16:19",
@@ -3709,7 +5163,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://stocktwits.com/news-articles/markets/equity/michael-burry-warns-netflix-big-dumb-deal-warner-bros-setback-bullish-broadcom/cNd8Ck4RaB4"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-26 16:54",
@@ -3723,7 +5185,15 @@
    "src": "파이낸셜투데이",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "파이낸셜투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-26 19:32",
@@ -3737,7 +5207,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/26/nvidia-stock-wall-street-analysts-cut-price-targets-sell/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-26 19:55",
@@ -3751,7 +5229,15 @@
    "src": "뉴스케이프",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "뉴스케이프"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-26 22:16",
@@ -3765,7 +5251,15 @@
    "src": "토요경제",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "토요경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-26 22:16",
@@ -3779,7 +5273,15 @@
    "src": "토요경제",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "토요경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-27 02:10",
@@ -3793,7 +5295,15 @@
    "src": "재경일보",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "재경일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-27 06:47",
@@ -3807,7 +5317,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/26/micron-stock-is-up-more-than-160-in-2026-should-you-wait-until-january-to-sell/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-27 08:07",
@@ -3821,7 +5339,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/technology/palantir-alex-karp-warning-to-wealthy-americans-who-benefits-from-ai-boom"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-27 09:00",
@@ -3835,7 +5361,15 @@
    "src": "딜사이트",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "딜사이트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-27 14:41",
@@ -3850,7 +5384,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 44
+   "more": 0,
+   "srcs": [
+    "증권플러스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-27 14:47",
@@ -3864,7 +5405,15 @@
    "src": "파이낸셜뉴스",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "파이낸셜뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-27 17:00",
@@ -3878,7 +5427,15 @@
    "src": "데일리25",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "데일리25"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-27 18:03",
@@ -3892,7 +5449,15 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-27 18:03",
@@ -3906,7 +5471,37 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
+  },
+  {
+   "d": "2026-12-27 21:00",
+   "s": "096770.KS",
+   "nm": "SK이노베이션",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "분리막 업황 악화에 SK이노베이션·SKIET 합병…비용 부담 줄인다 - 쿠키뉴스",
+   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8wb1lDXzBIbXhRaFpNdXVWNG04c0pqYTU4TlBmam0xUzk5OU54SEwweVRnNExVRjlxckRucHBoaEJSTG00LXloam1pR1hIYWpzMDZJM18wb2ZwSGxqWlVJSlhLVU9vcTNjQ01hVVZDWG4yY0E1ckZyc3BMSHU?oc=5",
+   "src": "쿠키뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "쿠키뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-27 21:18",
@@ -3920,7 +5515,15 @@
    "src": "이뉴스코리아",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "이뉴스코리아"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-27 22:22",
@@ -3934,7 +5537,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/27/good-idea-buy-alphabet-stock-before-2027-yes-and-no/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-27 22:29",
@@ -3948,7 +5559,15 @@
    "src": "다나와 자동차",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "다나와 자동차"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-28 00:20",
@@ -3962,7 +5581,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/warning-for-micron-value-guys-start-pitching-memory-names-at-the-tail-end-of-the-cycle-per-porter-collins"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 01:38",
@@ -3976,7 +5603,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/27/beyond-nvidia-and-amazon-3-ai-stocks-i-d-love-to-buy-in-2027/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 01:38",
@@ -3990,7 +5625,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/27/beyond-nvidia-and-amazon-3-ai-stocks-i-d-love-to-buy-in-2027/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 04:53",
@@ -4004,7 +5647,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/27/i-own-alphabet-stock-do-i-really-need-to-buy-spacex-and-anthropic-in-2027/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 04:53",
@@ -4018,7 +5669,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/27/i-own-alphabet-stock-do-i-really-need-to-buy-spacex-and-anthropic-in-2027/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 06:00",
@@ -4032,7 +5691,15 @@
    "src": "Chosunbiz",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "Chosunbiz"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 06:15",
@@ -4046,7 +5713,15 @@
    "src": "뉴스1",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "뉴스1"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 07:00",
@@ -4060,7 +5735,15 @@
    "src": "조세일보",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "조세일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 07:00",
@@ -4074,7 +5757,15 @@
    "src": "팝콘뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "팝콘뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 07:01",
@@ -4089,7 +5780,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 25
+   "more": 0,
+   "srcs": [
+    "Chosunbiz"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 07:23",
@@ -4103,7 +5801,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/27/steve-ballmer-paid-a-record-2-billion-for-the-clippers-in-2014-and-said-it-doesnt-look-like-the-craziest-thing-ive-ever-acquired-the-nba-just-sold-a-las-vegas-team-for-10-5-billion-the-sam/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 07:31",
@@ -4118,7 +5824,14 @@
    "ma": true,
    "warn": false,
    "big": true,
-   "more": 1
+   "more": 0,
+   "srcs": [
+    "한국정경신문"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 07:48",
@@ -4132,7 +5845,15 @@
    "src": "이데일리",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이데일리"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 07:59",
@@ -4146,7 +5867,15 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 08:07",
@@ -4160,7 +5889,15 @@
    "src": "뉴스프리존",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스프리존"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 08:29",
@@ -4174,7 +5911,15 @@
    "src": "OBC 뉴스",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "OBC 뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 08:29",
@@ -4188,7 +5933,15 @@
    "src": "OBC 뉴스",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "OBC 뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 08:32",
@@ -4202,7 +5955,15 @@
    "src": "데이터투자",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "데이터투자"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 08:34",
@@ -4216,7 +5977,15 @@
    "src": "OBC 뉴스",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "OBC 뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 08:45",
@@ -4230,7 +5999,15 @@
    "src": "데일리인베스트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "데일리인베스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 08:56",
@@ -4244,7 +6021,15 @@
    "src": "데이터투자",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "데이터투자"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 08:58",
@@ -4258,7 +6043,16 @@
    "src": "연합인포맥스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "연합인포맥스",
+    "KB Think"
+   ],
+   "more": 1,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 09:01",
@@ -4273,7 +6067,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 20
+   "more": 0,
+   "srcs": [
+    "경제타임스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 09:28",
@@ -4287,7 +6088,15 @@
    "src": "한국주택경제신문",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "한국주택경제신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 09:41",
@@ -4302,7 +6111,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 114
+   "more": 0,
+   "srcs": [
+    "전자신문"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 10:10",
@@ -4316,7 +6132,15 @@
    "src": "코리아쉬핑가제트",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "코리아쉬핑가제트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 10:17",
@@ -4331,7 +6155,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 19
+   "more": 0,
+   "srcs": [
+    "서울파이낸스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 10:22",
@@ -4345,7 +6176,15 @@
    "src": "바이오타임즈",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "바이오타임즈"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 10:28",
@@ -4359,7 +6198,15 @@
    "src": "내외경제TV",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "내외경제TV"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 10:28",
@@ -4373,7 +6220,15 @@
    "src": "내외경제TV",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "내외경제TV"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-28 11:13",
@@ -4387,7 +6242,15 @@
    "src": "데이터투자",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "데이터투자"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 11:35",
@@ -4402,7 +6265,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 57
+   "more": 0,
+   "srcs": [
+    "톱스타뉴스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 11:35",
@@ -4416,7 +6286,15 @@
    "src": "SBS Biz",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "SBS Biz"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 11:35",
@@ -4430,7 +6308,15 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 11:45",
@@ -4444,7 +6330,15 @@
    "src": "CEO저널",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "CEO저널"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 11:49",
@@ -4458,7 +6352,15 @@
    "src": "뉴시스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "뉴시스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 12:00",
@@ -4472,7 +6374,15 @@
    "src": "데일리팜",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "데일리팜"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-28 12:09",
@@ -4486,7 +6396,15 @@
    "src": "에너지플랫폼뉴스",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "에너지플랫폼뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 12:09",
@@ -4500,7 +6418,15 @@
    "src": "에너지플랫폼뉴스",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "에너지플랫폼뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 12:13",
@@ -4514,7 +6440,15 @@
    "src": "데이터투자",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "데이터투자"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 12:52",
@@ -4529,7 +6463,14 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 3
+   "more": 0,
+   "srcs": [
+    "https://stocktwits.com/news-articles/markets/equity/microsoft-satya-nadella-ai-golden-age-human-impact-david-mona-lisa/cNdMe99RaBy"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 12:59",
@@ -4543,7 +6484,15 @@
    "src": "데이터투자",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "데이터투자"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 13:45",
@@ -4557,7 +6506,15 @@
    "src": "인사이트",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "인사이트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-28 13:49",
@@ -4571,7 +6528,15 @@
    "src": "서울타임즈뉴스",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "서울타임즈뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 13:50",
@@ -4585,7 +6550,15 @@
    "src": "센머니",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "센머니"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 13:52",
@@ -4599,7 +6572,15 @@
    "src": "뉴스웨이",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스웨이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-28 14:11",
@@ -4613,7 +6594,15 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 14:11",
@@ -4627,7 +6616,15 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 14:21",
@@ -4642,7 +6639,17 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 51
+   "more": 3,
+   "srcs": [
+    "파이낸스투데이",
+    "톱스타뉴스",
+    "디지털투데이",
+    "에너지경제신문"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-28 14:22",
@@ -4656,7 +6663,15 @@
    "src": "업코리아",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "업코리아"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 14:45",
@@ -4670,7 +6685,15 @@
    "src": "스페셜경제",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "스페셜경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 14:47",
@@ -4684,7 +6707,15 @@
    "src": "잡포스트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "잡포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 14:47",
@@ -4698,7 +6729,15 @@
    "src": "잡포스트",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "잡포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 15:10",
@@ -4712,7 +6751,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/energy/articles/zacks-industry-outlook-highlights-exxonmobil-061000450.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 15:39",
@@ -4726,7 +6773,15 @@
    "src": "핀포인트뉴스",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "핀포인트뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 15:41",
@@ -4740,7 +6795,15 @@
    "src": "MTN 머니투데이방송",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "MTN 머니투데이방송"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 15:46",
@@ -4754,7 +6817,15 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 15:51",
@@ -4768,7 +6839,15 @@
    "src": "데일리인베스트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "데일리인베스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-28 15:52",
@@ -4782,7 +6861,15 @@
    "src": "톱스타뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "톱스타뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-28 17:08",
@@ -4796,7 +6883,15 @@
    "src": "핀포인트뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "핀포인트뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 17:08",
@@ -4810,7 +6905,15 @@
    "src": "핀포인트뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "핀포인트뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-28 17:14",
@@ -4824,7 +6927,15 @@
    "src": "디일렉",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "디일렉"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 17:36",
@@ -4839,7 +6950,14 @@
    "ma": true,
    "warn": false,
    "big": false,
-   "more": 27
+   "more": 0,
+   "srcs": [
+    "뉴스핌"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 19:05",
@@ -4853,7 +6971,15 @@
    "src": "파이낸셜뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "파이낸셜뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-28 19:33",
@@ -4867,7 +6993,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/trump-lets-the-chip-bill-pass-warns-china-will-greatly-accelerate-their-chipmaking-nvidias-china-sales-arent-coming-back"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "정부 규제",
+   "step": "시행",
+   "lvw": "정부 규제가 실제로 움직임"
   },
   {
    "d": "2026-12-28 21:20",
@@ -4881,7 +7015,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/28/is-sandisk-too-late-to-buy-after-its-195-run-in-2026/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 21:52",
@@ -4895,7 +7037,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.trefis.com/stock/sndk/articles/638923/sandisk-sndk-stock-s-fall-bargain-or-warning/2026-12-28"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 22:05",
@@ -4909,7 +7059,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/28/if-you-re-going-to-buy-nvidia-stock-now-here-s-how-you-should-do-it/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 22:17",
@@ -4924,7 +7082,14 @@
    "ma": false,
    "warn": true,
    "big": false,
-   "more": 3
+   "more": 0,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/microsoft-ceo-sends-stark-warning-131728374.html"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 22:55",
@@ -4938,7 +7103,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/cisco-systems-csco-technical-outlook-135501280.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-28 23:32",
@@ -4952,7 +7125,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/28/even-on-the-worst-day-to-buy-amazon-in-the-dot-com-bubble-1000-still-became-more-than-45000/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 00:09",
@@ -4966,7 +7147,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/investors-may-respond-broadcom-avgo-150925446.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 00:24",
@@ -4980,7 +7169,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-stock-outlook-2027-152451165.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 03:49",
@@ -4994,7 +7191,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/healthcare/articles/danaher-dhr-outlook-improved-bioprocessing-184955568.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 04:12",
@@ -5008,7 +7213,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/kla-corp-stock-analysis-fairly-191229860.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 04:31",
@@ -5022,7 +7235,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/strong-q2-earnings-upward-guidance-193154805.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 06:50",
@@ -5036,7 +7257,15 @@
    "src": "네이버 프리미엄콘텐츠",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "네이버 프리미엄콘텐츠"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-29 07:00",
@@ -5050,7 +7279,15 @@
    "src": "조세일보",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "조세일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 07:22",
@@ -5064,7 +7301,15 @@
    "src": "핀포인트뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "핀포인트뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 09:13",
@@ -5078,7 +7323,15 @@
    "src": "재경일보",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "재경일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-29 09:18",
@@ -5092,7 +7345,15 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 09:18",
@@ -5106,7 +7367,15 @@
    "src": "이투데이",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 09:41",
@@ -5120,7 +7389,15 @@
    "src": "헤럴드경제",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "헤럴드경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 09:41",
@@ -5134,7 +7411,15 @@
    "src": "헤럴드경제",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "헤럴드경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 09:59",
@@ -5148,7 +7433,15 @@
    "src": "전문건설신문",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "전문건설신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 10:02",
@@ -5162,7 +7455,15 @@
    "src": "데이터투자",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "데이터투자"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 10:15",
@@ -5176,7 +7477,15 @@
    "src": "파이낸스투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 10:56",
@@ -5190,7 +7499,15 @@
    "src": "한국투데이",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "한국투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 11:07",
@@ -5204,7 +7521,15 @@
    "src": "비즈니스포스트",
    "ma": true,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "비즈니스포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 11:34",
@@ -5218,7 +7543,15 @@
    "src": "재경일보",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "재경일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 11:34",
@@ -5232,7 +7565,15 @@
    "src": "재경일보",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "재경일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 12:59",
@@ -5246,7 +7587,15 @@
    "src": "파이낸셜포스트",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "파이낸셜포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 12:59",
@@ -5260,7 +7609,15 @@
    "src": "파이낸셜포스트",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "파이낸셜포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 13:01",
@@ -5274,7 +7631,15 @@
    "src": "재경일보",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "재경일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-29 13:07",
@@ -5289,7 +7654,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 9
+   "more": 0,
+   "srcs": [
+    "데일리인베스트"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 13:08",
@@ -5304,7 +7676,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 11
+   "more": 0,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 13:11",
@@ -5318,7 +7697,15 @@
    "src": "톱스타뉴스",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "톱스타뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 13:30",
@@ -5332,7 +7719,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/ross-gerber-says-ai-needs-043004326.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 14:44",
@@ -5346,7 +7741,15 @@
    "src": "데이터투자",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "데이터투자"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 15:04",
@@ -5360,7 +7763,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-lly-stock-may-060438384.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 15:18",
@@ -5374,7 +7785,15 @@
    "src": "잡포스트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "잡포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-29 15:18",
@@ -5388,7 +7807,15 @@
    "src": "잡포스트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "잡포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 15:19",
@@ -5402,7 +7829,15 @@
    "src": "잡포스트",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "잡포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-29 15:30",
@@ -5416,7 +7851,15 @@
    "src": "데일리연합",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "데일리연합"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 15:55",
@@ -5430,7 +7873,15 @@
    "src": "아시아투데이",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "아시아투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-29 16:06",
@@ -5444,7 +7895,15 @@
    "src": "비즈니스포스트",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "비즈니스포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 16:46",
@@ -5458,7 +7917,38 @@
    "src": "잡포스트",
    "ma": false,
    "warn": false,
-   "big": true
+   "big": true,
+   "srcs": [
+    "잡포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
+   "d": "2026-12-29 16:55",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "동부건설, SK 반도체 생산부속시설 공사 수주…3213…-증권플러스 - 증권플러스",
+   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBoc0huN25SMmhUNk9URW4xbzRhLVJacFRVcU9iYjRPY3J6aDFvQ2J4ajB1UnJDRFE1MkJqNG1DYzVCcmFYUTlEV2h3b25VUTVXV05iUEV6VQ?oc=5",
+   "src": "증권플러스",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "증권플러스",
+    "뉴시스"
+   ],
+   "more": 1,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-29 17:07",
@@ -5473,7 +7963,14 @@
    "ma": false,
    "warn": false,
    "big": false,
-   "more": 4
+   "more": 0,
+   "srcs": [
+    "비즈니스포스트"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 17:40",
@@ -5488,7 +7985,15 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 1,
+   "srcs": [
+    "톱스타뉴스",
+    "디지털투데이"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-29 17:40",
@@ -5503,7 +8008,14 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 8
+   "more": 0,
+   "srcs": [
+    "톱스타뉴스"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "다른 회사 이야기"
   },
   {
    "d": "2026-12-29 17:41",
@@ -5518,7 +8030,15 @@
    "ma": false,
    "warn": false,
    "big": true,
-   "more": 6
+   "more": 1,
+   "srcs": [
+    "Traders Union",
+    "뉴스1"
+   ],
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-29 17:43",
@@ -5532,7 +8052,15 @@
    "src": "인사이트코리아",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "인사이트코리아"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 19:02",
@@ -5546,7 +8074,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.barchart.com/story/news/9461936/crwv-stock-alert-why-steve-eisman-warns-that-coreweave-could-go-bankrupt"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 19:13",
@@ -5560,7 +8096,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/29/broadcom-hock-tan-bad-news-nvidia-stock-time-to-sell/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 19:13",
@@ -5574,7 +8118,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2026/12/29/broadcom-hock-tan-bad-news-nvidia-stock-time-to-sell/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 20:55",
@@ -5588,7 +8140,15 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/rklbs-iridium-acquisition-transform-satellite-115500362.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 21:05",
@@ -5602,7 +8162,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.trefis.com/stock/mu/articles/639518/micron-stock-is-down-39-since-june-are-cheap-chinese-chips-a-reason-to-sell/2026-12-29"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 21:28",
@@ -5616,7 +8184,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/taiwan-warns-trump-americas-ai-122854612.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 21:35",
@@ -5630,7 +8206,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/trendforce-warns-8-nand-price-123521861.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 21:50",
@@ -5644,7 +8228,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/apple-cxmt-chinese-memory-micron-stock"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 21:58",
@@ -5658,7 +8250,15 @@
    "src": "뉴스필드",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "뉴스필드"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-29 23:03",
@@ -5672,7 +8272,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/investing/microns-ai-boom-carries-a-costly-warning-for-shoppers"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-29 23:28",
@@ -5686,7 +8294,16 @@
    "src": "디일렉",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": true,
+   "srcs": [
+    "디일렉",
+    "www.ppss.kr"
+   ],
+   "more": 1,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-29 23:52",
@@ -5700,7 +8317,37 @@
    "src": "Yahoo",
    "ma": true,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/29/combined-they-would-be-a-more-powerful-force-says-arks-brett-winton-tesla-has-sunk-14-this-year-heres-when-he-expects-merger-talks-to-resume/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-30 00:00",
+   "s": "034020.KS",
+   "nm": "두산에너빌리티",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "원전 전기",
+   "t": "두산에너빌리티 채용·연봉·복지 총정리… 박지원 회장과 원전 수주 - 뉴스클레임",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1TX3pjUzhfdVJhMld6MVJGeEdvQVFfTGJvMzFaUU1hZk4yVnJnb1ZEN0g1ZGRLd3dJczNOSFFPUWdhYjBFcVlmZ19OZVdXdUwwdnBpT3lVOFZ4bmdpSmRQUlh1VVZvaThSRUlFbTBvMlbSAXRBVV95cUxPVjd1d1NFQ0VESVVON1Z1NUhRYXpBX1F2QTh1cjBDVmpkSzhwVVEyaEpUOEJZSHF6MkdOWGd5MDdfRnQtT2h5ZGEzMUR1ZW4xeHZZNDZhRXhUX3prQm5GU0ExSWpCZVJHRVRRX1RGVmptMFJRTQ?oc=5",
+   "src": "뉴스클레임",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "뉴스클레임"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-30 00:08",
@@ -5714,7 +8361,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://247wallst.com/investing/2026/12/29/openai-may-soon-compete-with-nvidia-as-it-wants-to-sell-its-jalapeno-chip/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-30 00:34",
@@ -5728,7 +8383,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/investing/investor-names-palantir-his-top-ai-stock-but-issues-a-warning"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-30 01:15",
@@ -5742,7 +8405,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/investing/nvidia-sp-credit-rating-downgrade"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-30 02:32",
@@ -5756,7 +8427,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/michael-burry-says-ai-bubble-173201946.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-30 02:32",
@@ -5770,7 +8449,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/michael-burry-says-ai-bubble-173201946.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-30 03:05",
@@ -5784,7 +8471,15 @@
    "src": "Yahoo",
    "ma": false,
    "warn": false,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/does-danaher-dhr-look-reasonable-180556797.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-30 03:40",
@@ -5798,7 +8493,475 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/michael-burry-sends-chilling-warning-184045481.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 06:00",
+   "s": "003490.KS",
+   "nm": "대한항공",
+   "f": "exp",
+   "fk": "공연·여행",
+   "b": "항공",
+   "t": "조원태 “아시아나 인수, 돌아가도 같은 결정”…통합 대한항공, 항공우주 키운다 - 이투데이",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1vckMzUHRlMjRTT3pDV3VCTFlmczVGc2hRSU1RRk41aUluOENVUVdlZkxiS1JfZF9yLWM2UW1xY1VoREdXQks5bnVzWW05LVk2WWhILQ?oc=5",
+   "src": "이투데이",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "이투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
+   "d": "2026-12-30 06:00",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "재산분할 9440억이 끝이 아니다…SK 최태원 앞에 놓인 3중 청구서 - 땅집고",
+   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5Fd19kbXljakdLVlJrYTdtX3ZIdmRVTWRHdG5LRmF6OE9GRmxMRkhKalJ2UTFWaDlHMGZOcWJNR1FuaEVRdGtCc0JPUXhvU2RjRVVrdWduMVBXS1hURHdaQjd4VWZqSm1aTjlOM1hUVFJqdVRUYVNSaldVV0doZjjSAXNBVV95cUxNRldKb3psT0p1c3puNF9ZNVVFbnlqcEtoNm9jM1BBcE5VczY3NnRzb0NLTHNhQUVwdVhzanRrN0prMUJRTkVFYlBuZW1pZFBnTWVITUNzUV9ZQWV3LUZ4dERIcjRxVTRfRHVyWk1uNnVKcWMw?oc=5",
+   "src": "땅집고",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "땅집고"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 06:19",
+   "s": "MU",
+   "nm": "마이크론 MU",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "Micron Falls 5% on Softer Memory Price Outlook as Pentagon Delists China Rival",
+   "u": "https://www.tikr.com/blog/micron-falls-5-on-softer-memory-price-outlook-as-pentagon-delists-china-rival?ref=yahoofinance&tlnk=yf-261229-7rh7jr52&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/micron-falls-5-on-softer-memory-price-outlook-as-pentagon-delists-china-rival"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 06:40",
+   "s": "192820.KS",
+   "nm": "코스맥스",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "美서도 통했다 'K뷰티 성공 공식'…코스맥스, 인디 브랜드 타고 증설 - 뉴스1",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE93VWx3NHlFUmNiVmdEaGdJemV0aUgzYUlNWmtTdFd0dlpWa2pMZ0puNDFWUG02b3hpb3VIUm0xZzg1S3g3RTFydVZSMnZBbS1hNmwtZXAzRDdNUkhOa1NJ?oc=5",
+   "src": "뉴스1",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "뉴스1"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-30 06:52",
+   "s": "009150.KS",
+   "nm": "삼성전기",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "삼성전기, AI 부품 수주 5조원 넘어…내년 이익 4조9192억원 전망 - 재경일보",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5VaDhfVWpIVy1PeHlZT1FVM2lEcTYwZlZpQkUtR2gzLWNRZ3R5TUctSl9JZGl1ZnotRklOUDIyZUlEN3d4ZU9NRVhtaw?oc=5",
+   "src": "재경일보",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "재경일보"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "큰 계약",
+   "step": "발표",
+   "lvw": "1조 원(10억 달러) 이상"
+  },
+  {
+   "d": "2026-12-30 07:40",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "Anthropic Can Dominate AI And Still Be A Terrible Investment, Warns Analyst",
+   "u": "https://stocktwits.com/news-articles/markets/equity/anthropic-can-dominate-ai-and-still-be-a-terrible-investment-warns-analyst/cNdDIkbRafQ?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://stocktwits.com/news-articles/markets/equity/anthropic-can-dominate-ai-and-still-be-a-terrible-investment-warns-analyst/cNdDIkbRafQ"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-30 08:32",
+   "s": "278470.KS",
+   "nm": "에이피알",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "한투證 “에이피알, 美·유럽 매출 고성장…내년 인수 효과도 기대” - Chosunbiz",
+   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPb205VWhTdnFYRzJjd1pYVDRielREMGZ2MmR5cW5CQWM1YWpydExzcGs4Wkl2bUg4WTFJQmhsWmtJUWZIQU5zaGoyRFN6ZFY0dk5BMDl6blBWRTBHaHhSTHN3ZjJub1VUTTBsOEJ5RjNxSDllNVBTUUhDbDZJZE15dGdSaFp3VkxX0gGcAUFVX3lxTE40LWFxWllfU1piRXBxbXVOQ2NuNVlOa0d2WV9sWUsta3ZUMUwtUDhYUXZ1TmJsT3AzQWhLTlRBenZ4cEpURUJrYllVTlRaQUtfajJxMHBFR1JXbnpEdWNxY25feXJJMERmb0hCRkt5NE5scGJOLWJHV1FyM1Q1UFRlLTFENk81b0R4ZDdPMjdjemV5elFseFNXbHp6Yg?oc=5",
+   "src": "Chosunbiz",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "Chosunbiz",
+    "증권일보",
+    "에너지경제신문"
+   ],
+   "more": 2,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-30 08:41",
+   "s": "207940.KS",
+   "nm": "삼성바이오로직스",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "삼성바이오로직스, 수주 늘고 노사는 갈림길…찬반투표 결과 주목 By FinancialPost - Investing.com 한국어",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBQbjE4dlVRSlRzNmtIdFBtTkozaFc3X29JNmd6Y2p6dVV3RnFhdDVCUkVRZlI3Szd5MVdtS0ZXSUp6TDU3alhMdFhhMnRCc3lLOVpTOTEwa204U2lfdEtGMzNiNG5XOU14Z19ramlVN3g?oc=5",
+   "src": "Investing.com 한국어",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "Investing.com 한국어"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-30 08:53",
+   "s": "010140.KS",
+   "nm": "삼성중공업",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "호실적에도 주가 쉰 조선 3사···상선 수주 질주한 삼성중공업 - 뉴스프리존",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5lU1lPc1RVdFRDNzBDU1hRU2JvdDdQeGhRRlRJUzRUTGU0QVdnVXNZTGREaldGeURZTU5sZFRKOUptZ1ZtYkRueXYzUUhKdnIwM3ZUUVBpdnF3SGtid1hPeGxFZkgwbjM3N05lX1g0REdWYzTSAXdBVV95cUxNTkdCb2dtdmNMMTJvdEhBZnNXS2o4YU5jODhoYnpORzI2aVVUUm1mbTJ4M2FaNkxkdkFfWUtxYTF3V25BWkRUTW9nM1V2eTVKWmxzRFpaTVcxZXl1VFhlS2lsUkVnd3VXUE5tYmtDOHNQMGozUFlMRQ?oc=5",
+   "src": "뉴스프리존",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "뉴스프리존"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-30 09:25",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "동부건설, 연간 반도체 수주 1조 돌파…SK하이닉스 전 사업장 참여 - 머니투데이",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE91eVFFaVV4WnM4YWVkVG1tRmYwV21vSWgwUHdNd3Izd0RtUVB4Q1RhUG85Z09laVVFeDhCUVN1VDJUNmxMYjhJa1NzRHBNWXJ2bUZpbXZUekxOMnozZXNjUkdLT3BPN0hmOWfSAW9BVV95cUxNMG9RTm5UUXpKRDg0OTMyMWJUZ0FRUHpnSWp5NU1DOXRqUldseENBWGxVcFRPZ0NPMG1HaGxTRkM1SVVKb2xLaE8tSnBUVzRyUTJ0eTFCdXpXcmFJNWRZUTBMQ3hucmV2eDlDa19xeDA?oc=5",
+   "src": "머니투데이",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "머니투데이",
+    "FETV",
+    "신아일보",
+    "데이터투자",
+    "더팩트",
+    "헤럴드경제",
+    "CNB뉴스"
+   ],
+   "more": 6,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-30 09:51",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "노타, 삼성전자와 AI 소프트웨어 공급계약 체결…계약금액은 2027년 말 공개 예정 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1RcU5iTmlBcGFncXgwUDJUbFo3QVBNd1MxYXd6QUFwT0pQbTR5Xzlya2d0LV82c0pibEFoUnNob1J3NDdKUnJYMHhkWElTbUZmbWl1R1oyTktUNVE1TmxtMVFCY0N1UTRfV1RJMg?oc=5",
+   "src": "파이낸스투데이",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "파이낸스투데이",
+    "톱스타뉴스",
+    "머니투데이"
+   ],
+   "more": 2,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-30 10:00",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "동부건설, SK하이닉스 용인 반도체 클러스터 공사 수주…3213억원 규모 - 직썰",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9OUkM0MHVockhhSE5iekpSci0xb1Nqd2NnZTd4di12ZXJKRFRfUGozd0tzUnNocndwUmdHcU5wV3hpZmZmRm80MU11R2dJZkRmVW41SXZ3dFNSZzI2cldpRUllVWdoZ2M20gFsQVVfeXFMT3ZHMlpxM0ZiQjJUZXI3bkZLamVlVW55QXdpWnRTZ2FDQ2VCYVRlOURTVXZEZjBpNEJOQ1VGSmlkeVlpbk5GSDhQd0N0QlBmN2Qzb0NJZ1duN1EtY3lScFdQTjBHWm9TQ3pNTzZ6?oc=5",
+   "src": "직썰",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "직썰",
+    "연합인포맥스",
+    "핀포인트뉴스",
+    "이투데이",
+    "쿠키뉴스",
+    "오피니언뉴스",
+    "국토일보",
+    "스마트비즈",
+    "매일경제",
+    "연합뉴스",
+    "데일리안"
+   ],
+   "more": 10,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
+   "d": "2026-12-30 10:03",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "SK하이닉스 파트너 창원기전, 엘티씨 인수… 반도체 산업 핵심 밸류체인 확보 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE45dXFuMWNUaHhzX2dBNFVBSEF6Y1Mxelo5Zmp6MGZSeHYxLVgzWUc2Vy1CREtSbW85UjRCS2dkRmZwdmFySFFrdDVic3Z6WDJ3LXJybWhySE56RjZpVlR5Tk1Za005NklXM1dRZDBkdEJteW8?oc=5",
+   "src": "데이터투자",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "데이터투자"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-30 10:03",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "SK에 키파운드리 매각한 알케미스트, 19회 거짓 보고로 기관주의 - 넘버스",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA1VDFpeWpGdW9WUTE1UUc3dVppR2xENW5qLVM4Q213SGhZN1NmV1d0eTY4eFo2OVZQa05hWTE3UGpWdFNURHhrV1FwQXRiNjZSV3BmdEZtRlF0TnhYNlZUdzQwSU5COHFCcEVz?oc=5",
+   "src": "넘버스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "넘버스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-30 10:06",
+   "s": "009150.KS",
+   "nm": "삼성전기",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "삼성전기, 기판·콘덴서 동시 수주 5조..내년 영업이익 5조 눈앞 - 한국정경신문",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ESXZ2emZlSkhnQnVLeEdyblh5V2lPY1poWHRTaVk3VkFIZDBVdC0weUtBVy1Fb1dIZXhFUzFFa2tiSDFnVTZuWlhuMGhTT2wxa0E?oc=5",
+   "src": "한국정경신문",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "한국정경신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-30 10:49",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "동부건설, SK하이닉스 용인 생산부속시설·변전소 단독 수주 - 컨슈머타임스",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBqNk9WVnhyb0x0T1JDbmhaM19odGhmY3pLUVBtZ3dEaWtrMHpORDJZOTZJVWJobGRPNDVKT3k1ZVRJdWxRLTNBOTJGaDlybXJ5dUxwd1EwdVU2cUxNU0xGTHJZZlp3N0Rjd1E?oc=5",
+   "src": "컨슈머타임스",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "컨슈머타임스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-30 10:53",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "대우건설, LG CNS가 운영할 AI 데이터센터 짓는다…이틀 새 8670억 수주 [공시pick] - 조세일보",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE81dEtVdTdFN2FFVEZOS0k0Z1dUOG1LdGNnVThpYnp0amk1UlN5dExGamJpWGZYbUJKc2M4WlhrZmNFczYyOVM0UVlWakN0Ync0LUw0bTlHRHluVmVIVF9R?oc=5",
+   "src": "조세일보",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "조세일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
+   "d": "2026-12-30 11:16",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "올해 글로벌 M&A 5년만에 5조달러 돌파...삼성전자도 145억달러 '메가딜' 가세 - 생생비즈플러스",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8zUTB5WDFrV09tbU5HMkNpYTZoX0dSbjctN2R0QWlCcXRLUUNfbWxpcXRtRTlpMzU2MjVFdnhnemZZT3Y5d3ZDVVZYb1BXSUNxY1FVQ3JKYmdjejRRaGJQbnBJNFktU2cyRDNiOQ?oc=5",
+   "src": "생생비즈플러스",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "생생비즈플러스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-30 11:38",
+   "s": "267250.KS",
+   "nm": "HD현대",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "수주 호조 HD현대 4개사, 신용등급 전망 '긍정적' 상향 - 한국신용신문",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE50MjMtYzNPXzJMM2JGczNSZzlodkpxWENpUTQ2RHlrN1c2SEsweU5nbTY2N0pNVVFiZGJIUVNZaHloeDFub0g1cnl0TVc2ZFBpSFl1dlgxYTRPeEJRbS15ek54WmFvSTV2VGgw?oc=5",
+   "src": "한국신용신문",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "한국신용신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-30 12:07",
+   "s": "005930.KS",
+   "nm": "삼성전자",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "위드텍, 삼성전자와 33억원 규모 공급계약 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9fbEMyZ1ZObVg5MDFWc0FVZk1LVzd0OFN3OWVMUUtkTTdmNjJPWjZXdVNDN0REOWh3NDlaeFlTcDFVMnR4LVZiWTdhTmJOdTM4QnZteUY5WmlZVmZ1Z2YwOFFIV0lvclNOVGpGMXBEN3dvZ0E?oc=5",
+   "src": "데이터투자",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "데이터투자"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   }
  ]
 }
