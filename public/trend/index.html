@@ -2491,7 +2491,7 @@ const engBox=kids=>el('section',{class:'grp'},kids);
 async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math.abs(v)>=1e8?(Math.abs(v)/1e8).toFixed(2)+'억':Math.round(Math.abs(v)/1e4).toLocaleString()+'만')+'원';
   // 2026-12-04: 미너비니·Claude 계좌는 서버가 매일 아침 운용(acct.json). 폰은 보여 주기만 하고, 나의 값만 폰에서 셈
   // 12/23 해기 "미너비니에 정석 그래프 모델 두는 건 어때" "클로드 그래프 없애도 되겠지": 미너비니 자리에 정석(lab: 11/30부터 지금 미너비니 규칙으로 돈 계좌)을 놓고 Claude 칸·줄은 뺌.
-  //   전 미너비니(mm, 옛 규칙)·Claude(cl) 계좌는 서버가 그대로 운용하고 기록만 쌓음. 화면 이름은 '미너비니'(해기 "정석이라 하지말고")(신호마다 누가 골랐나·홈 위젯·아침 알림이 씀). 첫 점은 다른 줄과 같은 날에 맞춤
+  //   전 미너비니(mm, 옛 규칙)·Claude(cl) 계좌는 서버가 그대로 운용하고 기록만 쌓음. 화면 이름은 '미너비니'(해기 "정석이라 하지말고")(신호마다 누가 골랐나가 씀). 첫 점은 다른 줄과 같은 날에 맞춤
   const S0=await loadAcctS(),LB=S0&&S0.lab,M0=S0&&S0.mm,LD=new Map(((M0&&M0.hist)||[]).map(h=>[h[0],h[2]])),S=LB&&LB.hist.length&&M0?{...S0,mm:{...LB,hist:[...M0.hist.filter(h=>h[0]<LB.hist[0][0]),...LB.hist.map(([a,v,d])=>[a,v,LD.get(a)||d])]}}:S0;
   if(!S||!S.mm)return engBox([el('div',{class:'card sub',text:'미너비니·크레이지 계좌는 매일 아침 스캔 뒤 서버가 사고팔아요. 첫 운용이 올라오면 여기에 보여요.'})]);
   loadCJ();quote('SPY').catch(()=>{});[S.mm,S.cl,S.cz,S.cz2].flatMap(A=>(A&&A.pos)||[]).forEach(p=>{quote(p.s).catch(()=>{})});   // 두 계좌 종목 값도 미리 같이 받음(지금 값 셈이 환율·SPY 뒤에 줄줄이 기다리지 않게)
@@ -2509,10 +2509,10 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
     const mid=LV?E.hist.slice(1):E.hist.slice(1,-1),A=await myAt(R,[S.start.asof,...mid.map(x=>x[0])]),m=A[0]&&A[0].v;
     if(m>0){E.start.my=m;E.start.mySig=sig;E.start.myL={L:A[0].L,cash:A[0].cash};if(E.hist[0])E.hist[0][2]=m;mid.forEach((x,i)=>{const o=A[i+1];if(o&&o.v>0)x[2]=o.v});saveEng(E)}}catch(e){}}}
   const h=E.hist,ev=LV?LV.E.v:(h.at(-1)||[])[1]||S.start.cash;
-  let J=null,SL=null;let CX=null;try{[J,SL,CX]=await Promise.all([loadCJ(),loadSell(),loadCZ()])}catch(e){}const C=mirC(S),cv=LV&&LV.C?LV.C.v:(C.hist.at(-1)||[])[1]||S.start.cash,Z=S.cz&&S.cz.hist.length?S.cz:null,zv=Z?(LV&&LV.Z?LV.Z.v:Z.hist.at(-1)[1]):0,Y=S.cz2&&S.cz2.hist.length?S.cz2:null,yv=Y?(LV&&LV.Y?LV.Y.v:Y.hist.at(-1)[1]):0;
+  let J=null,SL=null;let CX=null;try{[J,SL,CX]=await Promise.all([loadCJ(),loadSell(),loadCZ()])}catch(e){}const C=mirC(S),Z=S.cz&&S.cz.hist.length?S.cz:null,zv=Z?(LV&&LV.Z?LV.Z.v:Z.hist.at(-1)[1]):0,Y=S.cz2&&S.cz2.hist.length?S.cz2:null,yv=Y?(LV&&LV.Y?LV.Y.v:Y.hist.at(-1)[1]):0;
   const e0=E.start.e0,m0=E.start.my,er=ev/e0-1,mr=m0>0&&mv>0?mv/m0-1:null;let sr=null;try{if(SQ)sr=LV?pxNow(SQ)/spClose(SQ,h[0][0])-1:spRet(SQ,h[0][0],E.asof)}catch(e){}
-  // 숫자 칸: 넷 다 겨루기를 시작한 날(11/30)부터 지금까지 수익률. Claude는 12/02에 들어왔지만 11/30에 시작한 걸로 침(그 전은 현금 = 0%). 칸마다 지금 금액
-  const c0=C?clBase(C,cv):null,amt=v=>won(v).replace(/원$/,'');
+  // 숫자 칸: 모두 겨루기를 시작한 날(11/30)부터 지금까지 수익률. 칸마다 지금 금액
+  const amt=v=>won(v).replace(/원$/,'');
   // 2026-12-03 해기 "수익률만 나오고, 나·미너비니·Claude를 클릭하면 정보가 아래 나오게": 처음엔 수익률 네 칸만. 칸(id가 있는 것)을 누르면 그 계좌가 바로 아래(pane)에 펼쳐지고, 다시 누르면 접힘.
   // 고른 칸은 engCard.sel에 기억해서 화면을 다시 그려도 그대로(앱을 새로 켜면 접힌 채로)
   const pane=el('div',{class:'engp',hidden:true});
@@ -2520,10 +2520,10 @@ async function engCard(D,R,full){let E=loadEng();const won=v=>(v<0?'-':'')+(Math
   // 순서는 앱 어디서나 나 · 미너비니 · 크레이지 · 크레이지2 · S&P500 (12/05 해기 "나가 맨 앞으로 통일")
   const kv=el('div',{class:'kv',cx:Y?'vs4 vs5':'vs4'},[tile('나',mr,mv>0?amt(mv):'현금 안 넣음',null,'m'),tile('미너비니',ev/e0-1,amt(ev),null,'e'),Z?tile('크레이지',zv/Z.hist[0][1]-1,amt(zv),null,'z'):null,Y?tile('크레이지2',yv/Y.hist[0][1]-1,amt(yv),null,'y'):null,tile('S&P500',sr,'지수')]);
   // 오늘 한 일: 미너비니와 Claude를 이름표 칸 두 줄로 (긴 건 3개까지, 나머지는 일지)
-  const fxx=fxNow(),last=E.tl.at(-1),lastC=C&&C.tl.at(-1),lines=a=>a.slice(0,3).join('\n')+(a.length>3?`\n외 ${a.length-3}개 · 투자 일지에서 다 봐요`:'');
-  // 폰 홈 화면 겨루기 위젯(안드로이드 앱)에 숫자를 넘김: 11/30부터 넷의 수익률·시장 날씨·오늘 한 일 한 줄 (앱 밖 브라우저면 아무 일 없음)
+  const fxx=fxNow(),last=E.tl.at(-1),lines=a=>a.slice(0,3).join('\n')+(a.length>3?`\n외 ${a.length-3}개 · 투자 일지에서 다 봐요`:'');
+  // 폰 홈 화면 겨루기 위젯(안드로이드 앱)에 숫자를 넘김(12/30부터 Claude 대신 크레이지): 11/30부터 넷의 수익률·시장 날씨·오늘 한 일 한 줄 (앱 밖 브라우저면 아무 일 없음)
   try{if(window.TrendNative&&TrendNative.setWidget){const got=(t,re)=>((t&&t[1])||[]).map(x=>(String(x).match(re)||[])[1]).filter(Boolean),say=(nm,t)=>{const b=got(t,/^(.+?) \d+주 샀어요/),s=got(t,/^(.+?) \d+주 팔았어요/);return nm+' '+(b.length?b.slice(0,2).join('·')+' 샀어요':s.length?s.slice(0,2).join('·')+' 팔았어요':'쉼')};
-    TrendNative.setWidget(JSON.stringify({start:md(E.start.d),asof:LV?md(LV.a)+' 지금':md(E.asof)+' 종가',e:ev/e0-1,m:mr,s:sr,c:C?cv/c0-1:null,mk:MKV0?(MKV0.big||MKV0.word||''):'',note:say('미너비니',last)+(C?' · '+say('Claude',lastC):'')}))}}catch(e){}
+    TrendNative.setWidget(JSON.stringify({start:md(E.start.d),asof:LV?md(LV.a)+' 지금':md(E.asof)+' 종가',e:ev/e0-1,m:mr,s:sr,z:Z?zv/Z.hist[0][1]-1:null,mk:MKV0?(MKV0.big||MKV0.word||''):'',note:say('미너비니',last)+(Z?' · '+say('크레이지',Z.tl.at(-1)):'')}))}}catch(e){}
   const doE=last?last[1].map(t=>t.replace(/엔진/g,'미너비니')):[];
   // 펼친 칸의 형식: 세 계좌가 같은 순서·같은 모양 — ① 한 일 ② 들고 있는 것 ③ 더 보기(접는 줄) ④ 단추. 묶음마다 회색 이름표 한 줄 + 내용, 모두 왼쪽 끝을 맞춤
   // (2026-12-03 해기 "아래 정보들 순서 정렬이 다 애매한데, 딱 형식 정리되어 나오게": 전에는 이름표 칸·굵은 제목·안쪽 상자·파란 줄이 섞여 왼쪽 끝이 제각각이었음)
