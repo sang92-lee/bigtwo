@@ -19,7 +19,7 @@ OP_KO = re.compile(r'\?|특징주|목표가|목표주가|\[?기업분석|\[분�
 # 단계: 뒤집힘 > 끝남 > 승인 > 발표
 # 큰 계약은 '새로 따낸 한 건'만: 금액과 수주·계약이 붙어 있어야 하고, 쌓인 합계(잔고·총액·누적)는 새 일이 아님
 WON = re.compile(r'(?:조|억)\s?(?:원|달러|불)?(?:\s?(?:규모|대|어치))?(?:의|에)?\s?(?:\S+\s){0,3}?\S*(?:수주|공급 ?계약|계약|증설|투자)|(?:수주|공급 ?계약|계약 체결)[^.]{0,12}\d[\d,.]*\s?(?:조|억)|\b(?:wins?|won|awarded|signs?|signed|secures?|lands?)\b', re.I)
-SUM = re.compile(r'잔고|총액|누적|합산|연간|올해|눈앞|돌파|싹쓸이|쓸어|실적|backlog|total', re.I)
+SUM = re.compile(r'잔고|총액|누적|합산|연간|올해|눈앞|돌파|싹쓸이|쓸어|실적|넘어|넘겨|넘었|넘긴|몰렸|\d+대 ?(?:건설사|그룹|기업)|\d+곳|동시 수주|backlog|total', re.I)   # 12/30: '수주 5조원 넘어'·'10대 건설사 71조 수주'도 쌓인 합계
 STEP = [('무산·연기', re.compile(r'무산|불발|연기|해지|중단|철회|terminat|scrap|calls? off|abandon|delay', re.I)), ('끝남', re.compile(r'완료|마무리|납입|complet|closes?\b|closed|신규 보유|품으로|출범', re.I)),
         ('승인', re.compile(r'승인|통과|의결|approv|clears?\b', re.I)), ('발표', re.compile(r'체결|합의|확정|결정|최종|계약|공시|억 ?원?에|조 ?원?에|억 ?원? ?(?:인수|투입)|조 ?원? ?(?:인수|투입)|\bto (?:acquire|buy|sell)\b|\bacquires\b|agree[sd]? to|acquisition of|\bawarded\b|\bwins?\b|\bsigns?\b|수주', re.I))]
 
