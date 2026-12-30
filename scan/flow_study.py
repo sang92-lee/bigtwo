@@ -10,6 +10,8 @@
 #     지도에 없는 물길 후보(해기 2026-12-04 "물길 공부도 알아서 하나씩")도 하루씩 번갈아 공부: 지도 물길 하루, 새 후보 하루.
 #     후보 = ① 숫자: 업종 그룹 상위 30위 안인데 지도에 없는 종목이 추천 목록(A·B)에 둘 이상 ② 글: 한 곳만 말해 쌓아 둔 이야기(flows_cand.json).
 #     숫자 후보 먼저. 공부한 후보는 30일 동안 다시 안 봄. found면 새 물길로 지도에 올림(물 높이는 뒤의 flow_judge가 정함)
+#     신호 종목 먼저(해기 2026-12-30 "수정할 거 해봐"): 12월 미너비니 신호 29건 중 26건이 지도에 없던 종목이었음 → 최근 14일 신호 중 지도에 없는 종목의 산업을
+#     하루 하나, 맨 먼저 공부함(겨루기 계좌가 들고 있는 것 → 새 신호 차례). 이유를 찾았고 있는 물길의 한 갈래면 그 물길에 붙이고(to), 아니면 새 물길로. 회사 하나만의 사정이면 안 올림
 #     --list: 아직 공부한 적 없는 물길 id를 차례로 찍기만 함(전부 공부할 때 study.yml이 씀)
 #  2) 근거: 코드가 숫자를 먼저 정리해 준다(지어내지 못하게) — 지도에 걸린 회사의 가격·수급, 업종 ETF, 업종 그룹 순위,
 #     미너비니 추천 목록 속 종목의 실적. 여기에 Claude가 웹 검색으로 '왜'에 대한 사실(정책·금리·수요·공급·실적·큰손)을 찾아 출처와 함께 댄다.
@@ -64,7 +66,7 @@ def apply(F, A):
             why=A.get('why', ''), wrong=A.get('wrong', ''), who=[], br=[], read=nf.get('read') or [], big=[], cal=[], pw=0, tr='flat', pwn='새로 넣어서 물 높이는 숫자로 곧 정해요.', since=A['d'], v=F.get('ver', 1) + 1))
         f = F['flows'][-1]; F['ver'] = F.get('ver', 1) + 1
     if not f: return 0
-    f['study'] = dict(d=A['d'], v=A['verdict'], t=A.get('sum', ''))
+    if not A.get('attach'): f['study'] = dict(d=A['d'], v=A['verdict'], t=A.get('sum', ''))   # attach = 신호 종목을 이 물길에 붙이기만 함(물길 전체를 공부한 건 아님)
     # 공부하다 보이면 다 넣기(해기 2026-12-04 "공부하다가 보이면 좋은거 이런건 다 넣어줘"): 판정과 상관없이
     # 돈을 막는 사건은 반대 의견(dam)에, 확인한 좋은 사실은 공부한 내용(memo)에. 같은 일은 한 번
     for key, cap in (('dam', 6), ('memo', 12)):
@@ -84,12 +86,15 @@ def apply(F, A):
     if A.get('wrong'): f['wrong'] = A['wrong']
     if A.get('flow'): f['flow'] = A['flow']
     if A.get('short'): f['short'] = A['short']
-    if f.get('st') == 'unk': f['st'] = 'new'
+    if f.get('st') == 'unk' and not A.get('attach'): f['st'] = 'new'
     w = dict(n=WHO, d=A['d'], t=short(A.get('sum', '')))
     L = f.setdefault('who', [])
     if not any(y.get('n') == WHO and y.get('d') == A['d'] for y in L): L.append(w); del L[:-12]
     for b in A.get('br') or []:
-        if any(x['n'] == b['n'] for x in f.setdefault('br', [])): continue
+        o = next((x for x in f.setdefault('br', []) if x['n'] == b['n']), None)
+        if o:
+            if A.get('attach'): o['cos'] = list(dict.fromkeys((o.get('cos') or []) + b['cos']))   # 있는 갈래면 회사만 더함
+            continue
         f['br'].append(dict(n=b['n'], sub=b['sub'], st='new', note=b['note'], cos=b['cos'], who=[], pw=0, tr='flat',
                             pwn='새로 넣어서 물 높이는 숫자로 곧 정해요.', since=A['d'], v=nv)); new += 1
     for c in A.get('big') or []:
@@ -206,10 +211,10 @@ def jnew(f):
 # 지난 공부 뒤에 나온 인수·합병·실적 경고 소식이 있으면 그 물길을 맨 먼저. 오늘 이미 공부했으면 내일로
 NEWS = [x for x in ((rd(os.path.join(OUT, 'flows_news.json'), {}) or {}).get('items') or []) if x.get('ma') or x.get('warn')]
 def news_of(fid, after=''): return [x for x in NEWS if x.get('f') == fid and x.get('d', '')[:10] > (after or '')]
-# 두 계좌(미너비니·Claude)가 들고 있는 종목의 물길 (해기 2026-12-05 "고쳐": 들고 있는 것부터 공부)
+# 겨루기 계좌(미너비니 lab·크레이지 cz·크레이지2 cz2, 12/30 전에는 화면에서 뺀 mm·cl을 보고 있었음)가 들고 있는 종목의 물길 (해기 2026-12-05 "고쳐": 들고 있는 것부터 공부)
 try:
     _A = rd(os.path.join(OUT, 'acct.json'), {}) or {}
-    HELD = {p['s'] for k in ('mm', 'cl') for p in ((_A.get(k) or {}).get('pos') or [])}
+    HELD = {p['s'] for k in ('lab', 'cz', 'cz2') for p in ((_A.get(k) or {}).get('pos') or [])}
 except Exception: HELD = set()
 def held_of(f):
     cs = [c for b in f.get('br') or [] for c in b.get('cos') or []] + list(f.get('big') or [])
@@ -224,7 +229,7 @@ def rank(f):
     if mv and age >= 1: return (mv[0], -int(f.get('pw') or 0), mv[1])
     if f.get('st') == 'unk' and not d: return (0, 0, '아직 모르는 물길이고 공부한 적이 없음')
     H = held_of(f)
-    if H and age >= 7: return (0.7, -age, f"두 계좌가 들고 있는 종목({', '.join(H)})의 물길 · 지난 공부 {age if d else '없음'}{'일 전' if d else ''}")
+    if H and age >= 7: return (0.7, -age, f"겨루기 계좌가 들고 있는 종목({', '.join(H)})의 물길 · 지난 공부 {age if d else '없음'}{'일 전' if d else ''}")
     J = jnew(f)
     if J and (not d or days(d) >= 1 and d < max(j['d'] for j in J)): return (0.5, -age, 'Claude 계좌가 고른 종목의 갈래가 지도에 없음: ' + ', '.join(f"{j['b']}({j['s']})" for j in J))
     if f.get('st') == 'unk' and age >= 7: return (1, -age, f'아직 모르는 물길 · 지난 공부 {age}일 전')
@@ -234,6 +239,14 @@ def rank(f):
         return (2.5, -age, f"물 높이 {f.get('pw')}로 센데 반대 의견이 하나도 없음 · 지난 공부 {age}일 전")
     if age >= 14: return (3, -age, '2주 넘게 안 봄' if d else '공부한 적 없음')
     return (9, 0, '')
+def sigs():
+    """최근 14일 미너비니 신호인데 지도(갈래·큰 회사)에 없는 종목. 겨루기 계좌가 들고 있는 것 먼저, 그다음 새 신호. 30일 안에 공부한 건 뺌"""
+    on = {TK[c]['s'] for x in F['flows'] for c in list(x.get('big') or []) + [c for b in x.get('br') or [] for c in b.get('cos') or []] if c in TK}
+    H = {}
+    for h in PX.get('hits') or []:
+        if h.get('s') and h['s'] not in on and 0 <= days(h.get('d', '')) <= 14 and h['d'] > (H.get(h['s']) or {}).get('d', ''): H[h['s']] = h
+    L = [dict(id='s-' + slug(s_), kind='sig', s=s_, d=h['d'], h=h, held=s_ in HELD) for s_, h in H.items()]
+    return sorted((c for c in L if days(last.get(c['id'], '')) > 30), key=lambda c: (not c['held'], days(c['d']), c['s']))
 def slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:24]
 def cands():
     """지도에 없는 물길 후보: 숫자(업종 그룹 상위 30위 + 지도 밖 추천 종목 둘 이상) 먼저, 그다음 글(flows_cand.json, 새것부터). 30일 안에 공부한 건 뺌"""
@@ -259,13 +272,19 @@ if not pick:
     mc = sorted(((rank(x), i, x) for i, x in enumerate(F['flows'])), key=lambda z: (z[0][0], z[0][1], z[1]))[0]
     if len(TD) >= DAYMAX: print('flow_study: 오늘 몫', DAYMAX, '건을 다 함'); status(True, 'skip', f'오늘 공부 {len(TD)}건을 다 했어요 (하루 {DAYMAX}건까지)'); sys.exit(0)
     CL = [c for c in cands() if c['kind'] == 'num' or c['id'].startswith('j-')]
-    c_done = any(str(r.get('id', '')).startswith(('g-', 'i-', 'j-')) for r in TD); o_done = any(str(r.get('reason', '')).startswith('밀린 것') for r in TD)
-    if mc[0][0] > 0.5:   # 오늘 소식이 있는 물길(큰 소식·새 글·물 높이 바뀜·처음 보는 '아직 모름'·Claude 계좌의 새 갈래)이 먼저. 없으면 밀린 것 하나, 후보 하나
+    c_done = any(str(r.get('id', '')).startswith(('g-', 'i-', 'j-')) for r in TD); SG = [] if any(str(r.get('id', '')).startswith('s-') for r in TD) else sigs(); o_done = any(str(r.get('reason', '')).startswith('밀린 것') for r in TD)
+    if SG: CAND = SG[0]   # 신호는 났는데 지도에 없는 종목: 하루 하나, 맨 먼저
+    elif mc[0][0] > 0.5:   # 오늘 소식이 있는 물길(큰 소식·새 글·물 높이 바뀜·처음 보는 '아직 모름'·Claude 계좌의 새 갈래)이 먼저. 없으면 밀린 것 하나, 후보 하나
         if CL and not c_done and (CL[0]['id'].startswith('j-') or o_done or mc[0][0] == 9): CAND = CL[0]
         elif o_done or mc[0][0] == 9: print('flow_study: 오늘 소식이 있는 물길은 다 봄'); status(True, 'skip', '오늘 소식이 있는 물길은 다 봤어요'); sys.exit(0)
+elif pick.startswith('s-'): CAND = next((c for c in sigs() if c['id'] == pick), None)   # 신호 종목 하나를 골라 공부
 if CAND:
     c = CAND
-    if c['kind'] == 'num':
+    if c['kind'] == 'sig':
+        nk = (rd(os.path.join(OUT, 'names_ko.json'), {}) or {}).get(c['s']); g_ = ((IND.get('s') or {}).get(c['s']) or ['모름'])[0]
+        f = dict(id=c['id'], k=nk or c['s'], flow='(지도에 없음)', ind=g_, st='unk', why='아직 지도에 없어요. 미너비니 신호가 먼저 난 종목이에요.', pwn='없음', who=[], br=[], pw=0, tr='flat')
+        reason = f"신호는 났는데 지도에 없는 종목 · {nk or ''} {c['s']} ({c['d']} 신호{', 겨루기 계좌가 들고 있음' if c['held'] else ''})"
+    elif c['kind'] == 'num':
         f = dict(id=c['id'], k=c['grp'], flow='(지도에 없음)', ind=c['grp'], st='unk', why='아직 지도에 없어요. 숫자가 먼저 보여서 고른 후보예요.', pwn='없음', who=[], br=[], pw=0, tr='flat')
         reason = f"지도에 없는 후보 · 업종 그룹 {c['rank']}위({c['score']}점)인데 지도 밖 추천 종목 {len(c['xs'])}개"
     else:
@@ -334,12 +353,22 @@ if JN:
     PACK += ("\n\n## Claude 계좌 판단이 이 물길에 붙인 갈래 (지도엔 아직 없음)\n" + '\n'.join(f"- {j['b']} · {j['nm']} {j['s']} ({j['d']}): {j['why']} / 틀렸다면: {j['wrong']}" for j in JN)
              + "\n이 갈래도 숫자와 검색으로 직접 따져요. 이유가 확인되면 chain에 같은 이름으로 넣고, 아니면 sum에 왜 아닌지 한 줄 적어요.")
 if CAND:
-    if CAND['kind'] == 'num':
+    if CAND['kind'] == 'sig':
+        h = CAND['h']; p_ = h.get('prof') or {}; z = FO.get(CAND['s']) or {}; i_ = (IND.get('s') or {}).get(CAND['s'])
+        PACK += (f"\n\n## 이 종목은 신호가 났는데 지도에 없어요\n{f['k']} {CAND['s']} · {CAND['d']} 미너비니 신호({h.get('why') or ''}) · 신호 날 종가 {h.get('px')}, RS {p_.get('rs')}, 거래량 평소의 {p_.get('vol')}배,"
+                 f" 이익 {p_.get('eps')}% 매출 {p_.get('rev')}%(작년 같은 분기 대비), 한 달 {p_.get('r1m')}% 석 달 {p_.get('r3m')}%".replace('None%', '모름').replace('None배', '모름')
+                 + (f" · 지금 이익 {z.get('eh')} 매출 {z.get('rh')}" if z else '') + (f" · 업종 {i_[0]} {i_[1]}위/{i_[2]}" if i_ else '')
+                 + "\n이 회사가 속한 산업에 돈이 오는 까닭이 있는지 따져요. 주가가 올랐다는 것만으로는 이유가 아니에요. 인수·일회성 이익·임상 결과처럼 이 회사 하나만의 사정이면 verdict는 partial로 두고 sum에 그렇게 적어요."
+                 + f"\nfound면 chain의 갈래 하나에 {CAND['s']}를 꼭 넣고, 같은 흐름으로 이익이 느는 다른 회사도 찾아요.")
+    elif CAND['kind'] == 'num':
         PACK += (f"\n\n## 이 후보는 아직 지도에 없어요\n업종 그룹 '{CAND['grp']}'이 130개 중 {CAND['rank']}위({CAND['score']}점)인데, 지도에 없는 이 업종 종목이 추천 목록에 있어요:\n"
                  + '\n'.join(f"  - {x['s']} | 등급 {x.get('cg')} | 이익 {x.get('eh')} 매출 {x.get('rh')} | RS {x.get('rs')} | 유형 {x.get('ty', '')}" for x in CAND['xs']))
     else:
         PACK += f"\n\n## 이 후보는 아직 지도에 없어요\n{CAND.get('n')}({CAND.get('d')}): {CAND['idea']}\n" + (f"주소: {CAND.get('u')}\n" if CAND.get('u') else f"Claude 계좌가 이 이야기로 {CAND.get('s')}를 골랐어요.\n") + "숫자는 아직 없어요. 관련 상장사를 찾아 검색으로 실적·주가를 확인해요."
-    PACK += "\n지금 지도의 물길: " + ' / '.join(f"{x['k']}({x.get('ind')})" for x in F['flows']) + ". 이 후보가 이미 있는 물길의 한 갈래일 뿐이면 새 물길이 아니에요: verdict는 partial로 두고 sum에 어느 물길에 붙는지 적어요."
+    if CAND['kind'] == 'sig':
+        PACK += ("\n지금 지도의 물길 (id | 이름 | 갈래):\n" + '\n'.join(f"  - {x['id']} | {x['k']}({x.get('ind')}) | {', '.join(b['n'] for b in x.get('br') or [])}" for x in F['flows'])
+                 + "\n이유를 찾았고 이미 있는 물길의 한 갈래면 JSON에 \"to\": \"그 물길 id\"를 넣고, chain에 새 갈래(또는 있는 갈래 이름 그대로)를 적어요. 어디에도 안 맞으면 to는 비워요(새 물길이 돼요). 억지로 붙이지 않아요.")
+    else: PACK += "\n지금 지도의 물길: " + ' / '.join(f"{x['k']}({x.get('ind')})" for x in F['flows']) + ". 이 후보가 이미 있는 물길의 한 갈래일 뿐이면 새 물길이 아니에요: verdict는 partial로 두고 sum에 어느 물길에 붙는지 적어요."
     PACK += "\n이유가 확인되면(found) 새 물길로 지도에 올라가요. 판정과 상관없이 JSON에 \"k\"(이 후보를 부를 쉬운 한국어 이름, 6자 안)와 \"ind\"(산업 이름, 12자 안)도 넣어요."
 SYSTEM = """너는 해기의 앱 '불기둥 챔피언'의 물길 지도에서, 아직 이유를 모르는 물길 하나를 스스로 공부하는 분석가다.
 물길 = 돈이 몰려 흐르는 산업 이야기("○○가 온다")와 그 사슬. 다른 작업은 블로그·텔레그램이 한 말을 지도에 옮긴다. 너는 남의 말을 옮기지 않고, 숫자와 사실로 직접 따져 본다.
@@ -467,6 +496,11 @@ for b in (R.get('chain') or [])[:3]:
         if not same: newtk[nm] = {'s': s, 'm': want[s]}
         cos.append(same or nm); whys.append(dict(nm=same or nm, why=clip(c.get('why'), 120)))
     chain.append(dict(n=clip(b.get('n'), 8), sub=clip(b.get('sub'), 7), note=clip(b.get('note'), 140), cos=cos, why=whys))
+SIG = CAND if CAND and CAND['kind'] == 'sig' else None; to = ''
+if SIG:
+    to = clip(R.get('to'), 40); to = to if any(x['id'] == to for x in F['flows']) else ''
+    if verdict == 'found' and not any(c.get('s') == SIG['s'] for c in ({**TK, **newtk}.get(n) or {} for b in chain for n in b['cos'])):
+        verdict = 'partial'; print('flow_study: 갈래에 신호 종목이 없음 → partial로')
 rec = dict(d=TODAY, id=f['id'], k=(clip(R.get('k'), 8) if CAND and R.get('k') else f.get('k')), new=bool(CAND), q=clip(R.get('q'), 100), reason=reason, flowing=R.get('flowing') if R.get('flowing') in ('yes', 'mixed', 'no') else 'mixed',
            flow_note=clip(R.get('flow_note'), 200), num=num, hyp=hyp, verdict=verdict, sum=clip(R.get('sum'), 260), why=clip(R.get('why'), 220) if verdict == 'found' else '',
            wrong=clip(R.get('wrong'), 170), next=clip(R.get('next'), 150), chain=chain, chk=[clip(x, 150) for x in (R.get('chk') or []) if clip(x, 150)][:5], src=src,
@@ -480,14 +514,17 @@ dam = [dict(b=okb(x), d=clip(x.get('d'), 10) or TODAY, t=clip(x.get('t'), 80), h
        for x in (R.get('dam') or [])[:2] if isinstance(x, dict) and clip(x.get('t'), 80) and isu(x)]
 memo = [dict(b=okb(x), d=clip(x.get('d'), 10) or TODAY, t=clip(x.get('t'), 140), s=clip(x.get('s'), 20) or '출처', u=clip(x.get('u'), 300))
         for x in (R.get('memo') or [])[:3] if isinstance(x, dict) and clip(x.get('t'), 140) and isu(x)]
-rec.update(dam=dam, memo=memo)
+rec.update(dam=dam, memo=memo, **({'to': to} if to else {}))
 
 # ---------- 4) 지도에 얹고 기록 ----------
 A = dict(id=f['id'], d=TODAY, verdict=verdict, sum=rec['sum'], dam=dam, memo=memo)
 if verdict == 'found':
     A.update(why=rec['why'], wrong=rec['wrong'], flow=clip(R.get('flow'), 20), short=clip(R.get('short'), 6), tk=newtk,
              br=[dict(n=b['n'], sub=b['sub'], note=b['note'], cos=b['cos']) for b in chain if b['cos']])
-    if CAND:
+    if to:   # 있는 물길에 갈래·회사만 더함 (물길의 이유·이름은 안 건드림)
+        for k_ in ('why', 'wrong', 'flow', 'short'): A.pop(k_, None)
+        A.update(id=to, attach=1)
+    elif CAND:
         A['newf'] = dict(k=clip(R.get('k'), 8) or clip(R.get('short'), 6) or clip(f.get('k'), 8), ind=clip(R.get('ind'), 14) or clip(f.get('ind'), 14),
                          read=[dict(t=f"{CAND.get('n')}: {CAND['idea'][:40]}", u=CAND['u'])] if CAND.get('u') else [])
 F = rd(P_FL)   # 그사이 다른 작업이 고쳤을 수 있어 다시 읽음
