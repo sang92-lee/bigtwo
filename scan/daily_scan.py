@@ -48,11 +48,18 @@ except Exception as e:
 print('universe', len(U))
 
 # 2) 가격 3년치 (모델이 3년치로 15년 백테스트와 같은 판단을 냄) (나눠서 받기)
+SPL = {}   # 주식 분할 {종목: [(분할일, 몇 배)…]} — 분할 전 주당 이익을 지금 주식 수로 맞추는 데 씀(sec_q.split_k)
 def dl(tickers):
     for k in range(3):
-        try: return yf.download(tickers, period='3y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False)
+        try: raw = yf.download(tickers, period='3y', interval='1d', auto_adjust=True, actions=True, group_by='ticker', threads=True, progress=False); break
         except Exception as e: print('download retry', e); time.sleep(5)
-    return None
+    else: return None
+    kd = lambda c: c[-1] if isinstance(c, tuple) else c
+    for c in raw.columns:
+        if kd(c) == 'Stock Splits' and isinstance(c, tuple):
+            z = raw[c]; z = [(str(t)[:10], float(r)) for t, r in z[z > 0].items()]
+            if z: SPL[c[0]] = z
+    return raw.loc[:, [kd(c) not in ('Dividends', 'Stock Splits', 'Capital Gains') for c in raw.columns]]   # 가격 칸만 (전과 같은 모양)
 frames = {}; young = {}   # young: 상장 1년 안 된 새내기주(주가 30~259일). 모델 행렬에는 안 넣고 추천 목록의 새내기주 유형에만 씀
 for i in range(0, len(U), 300):
     part = U[i:i + 300]; raw = dl(part)
@@ -432,7 +439,7 @@ except Exception as e:
 # 6-4) 모델 그대로 (15년 백테스트 연 23% 엔진 = scan/model_bt.py). 오늘의 A등급·시장 판단·관심 기준을 모델이 낸다
 try:
     import model_today, sec_q
-    t0 = time.time(); SQ = sec_q.fetch(list(frames) + list(young)); print('sec', len(SQ), '%.0fs' % (time.time() - t0))
+    t0 = time.time(); SQ = sec_q.fetch(list(frames) + list(young), SPL); print('sec', len(SQ), '분할', len(SPL), '%.0fs' % (time.time() - t0))
     MO, MG = model_today.run(frames, spy, RAWU, SQ)
     k_ = MG['NI'] - 1; cols_ = MG['cols']; last_ = lambda X: (X.values if hasattr(X, 'values') else X)[k_]
     v_ = last_(MG['V']) / last_(MG['v50']); C_ = last_(MG['C']); PV_ = last_(MG['piv']); RS_ = np.nan_to_num(last_(MG['RSR']))
