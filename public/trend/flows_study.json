@@ -1,204 +1,6 @@
 [
  {
   "d": "2026-12-18",
-  "id": "g-restaurants",
-  "k": "캐주얼외식",
-  "new": false,
-  "q": "가성비 캐주얼 식당으로 손님이 옮겨 가는 이유가 지금도 맞고, 돈은 사슬의 어디로 가나?",
-  "reason": "공부 뒤 큰 소식 1건: Aramark’s Avendra International Acquires Spanish-Based Coper",
-  "flowing": "mixed",
-  "flow_note": "6종목 석 달 가운데 값 +2.2%로 지도 전체(-5.1%)보다 낫고 모두 200일선 위예요. 다만 식당 업종은 25위, 식자재유통은 8위라 돈은 유통 쪽이 더 세고 CAKE는 한 달 -13%예요.",
-  "num": {
-   "n": 6,
-   "r1m": 4.0,
-   "r3m": 2.2,
-   "a50": 4,
-   "a200": 6,
-   "a50h": [
-    3,
-    5,
-    4
-   ],
-   "acc": 11,
-   "dis": 10,
-   "pw": 3,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "패스트푸드값이 올라 손님이 가성비 캐주얼로 옮겨 감",
-    "for": [
-     "치즈케이크 비교매출 +15.2%, 손님 +9.5%로 캐주얼 지수보다 940bp 앞섬 (NRN·Benzinga 실적 통화, 2026-10월 말)",
-     "칠리스 비교매출 +10.1%, 손님 +6.4%, 연간 목표도 올림 (브링커 발표·Zacks, 2026-10-28)",
-     "맥도날드 미국 비교매출 -0.2%, 패스트푸드 업계 손님 -2.6% (AP, RMS 집계, 2026-11-04)"
-    ],
-    "against": [
-     "외식 전체 손님 -1.9%, 같은 매장 매출 +1.7%는 값 인상 덕분 (블랙박스, 2026-12-04)",
-     "맥도날드가 9~10월 비교매출 플러스로 돌아섰고 묶음 할인을 내년 초 전국 출시 목표 (AP, 2026-11-04)",
-     "매기아노스 -3.4%, 노스 이탈리아 -3%: 캐주얼이어도 가성비 아니면 짐 (각 사 발표, 2026-10월)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "체인보다 동네 독립식당이 늘어 식자재 유통이 돈을 범",
-    "for": [
-     "US 푸즈 독립식당 물량 +5.0%, 체인 -1.5%, 22분기 연속 점유율 상승 (SEC 8-K, 2026-11월)",
-     "식자재유통 업종 84점 8위, CHEF·USFD·PFGC·UNFI 추천 목록에 듦 (지도 숫자 2026-12-16)"
-    ],
-    "against": [
-     "US 푸즈 매출 104억 달러로 예상 106.1억 밑돌고 매출 목표를 4~6%에서 4~5%로 좁힘 (24/7 Wall St, 2026-11월)",
-     "USFD 매출 증가율 2~4%로 느림, 이익 증가는 비용 절감 몫도 큼 (지도 숫자)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "단체급식(아라마크)도 같은 흐름에 올라탐",
-    "for": [
-     "50일선·200일선 위, 1년 고점에서 -8.1% (지도 숫자 2026-12-16)"
-    ],
-    "against": [
-     "손님 이동과 직접 이어지는 근거를 못 찾음; 코페라마 인수도 검색으로 확인 못 함",
-     "큰 거래량 하락일 4 > 상승일 3 (지도 숫자)"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "found",
-  "sum": "칠리스·치즈케이크 손님 증가와 맥도날드·패스트푸드 손님 감소가 서로 다른 출처로 다시 확인돼 이유는 맞아요. 다만 업계 전체 손님은 줄어 이기는 브랜드만 이기고, 주가로 보면 돈은 식당보다 독립식당에 납품하는 식자재 유통 쪽이 더 세요. 아라마크는 이 흐름과의 연결을 확인 못 했어요.",
-  "why": "패스트푸드값이 올라 값 차이가 줄자 손님이 가성비 캐주얼로 옮겨요. 칠리스 손님 +6.4%, 치즈케이크 +9.5%인데 맥도날드 미국 비교매출 -0.2%, 패스트푸드 손님 -2.6%예요. 외식 전체 손님은 -1.9%라 이기는 브랜드만 이기고, 독립식당 납품(US 푸즈 +5.0%)을 하는 식자재 유통 주가가 더 세요.",
-  "wrong": "맥도날드 묶음 할인 전국 출시 뒤 패스트푸드 손님이 플러스로 돌고, 칠리스·치즈케이크 손님 증가가 0% 근처로 꺾이면 이 이동은 끝난 거예요. CAKE가 50일선 아래에서 더 빠지는 것도 신호예요.",
-  "next": "12/18 다던 2분기 올리브가든 비교매출(예상 약 3%), 1월 말 칠리스 4분기(목표 4~6%)·CAKE 매출(10.4~10.5억 달러), 2월 맥도날드 4분기 미국",
-  "chain": [
-   {
-    "n": "캐주얼다이닝",
-    "sub": "가성비 식당",
-    "note": "손님이 패스트푸드에서 넘어오는 자리예요. 같은 캐주얼 안에서도 값 대비 만족이 큰 브랜드만 손님이 늘고 그만큼 매장 이익이 커져요.",
-    "cos": [
-     "브링커 인터내셔널 EAT",
-     "치즈케이크팩토리 CAKE",
-     "BJ's 레스토랑 BJRI"
-    ],
-    "why": [
-     {
-      "nm": "브링커 인터내셔널 EAT",
-      "why": "칠리스 비교매출 +10.1%, 손님 +6.4%, 연 매출 목표 62.3억~63.3억 달러로 올림"
-     },
-     {
-      "nm": "치즈케이크팩토리 CAKE",
-      "why": "비교매출 +15.2%, 손님 +9.5%. 다만 주가는 한 달 -13.3%, 50일선 아래"
-     },
-     {
-      "nm": "BJ's 레스토랑 BJRI",
-      "why": "손님 급증 보도(NRN), RS 90, 50일선 위. 이익률 숫자는 확인 못 함"
-     }
-    ]
-   },
-   {
-    "n": "식자재유통",
-    "sub": "식당 납품",
-    "note": "체인 물량은 줄어도 동네 독립식당 납품이 늘어요. 마진이 좋은 독립식당 비중이 커져 유통사 이익이 매출보다 빨리 늘어요.",
-    "cos": [
-     "셰프스웨어하우스 CHEF",
-     "US 푸즈 USFD",
-     "퍼포먼스 푸드 그룹 PFGC"
-    ],
-    "why": [
-     {
-      "nm": "셰프스웨어하우스 CHEF",
-      "why": "고급 독립식당 납품. 이익 +60·55·52%, 매출 +5~11%, RS 93, 1년 고점에서 -3.9%"
-     },
-     {
-      "nm": "US 푸즈 USFD",
-      "why": "독립식당 물량 +5.0%, 체인 -1.5%. 석 달 +18.2%, 이익 +29·49%"
-     },
-     {
-      "nm": "퍼포먼스 푸드 그룹 PFGC",
-      "why": "식자재 유통 주도주 목록에 듦, 이익 +21·37%, 매출 +4~8%, RS 82"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "칠리스 손님 +6.4%: 맞음 (Zacks. 업계지 NRN은 '약 6%'), 비교매출 +10.1%도 맞음",
-   "치즈케이크 손님 +9.5%, 캐주얼 지수보다 940bp 앞섬: 맞음 (NRN·Benzinga 실적 통화)",
-   "BJ's 손님 +8.3%, 매장 이익률 12.5%→14.7%: 확인 못 함 (손님 급증 보도 제목만 봄)",
-   "맥도날드 미국 -0.2%, 패스트푸드 손님 -2.6%: 맞음. 단 -2.6%는 블랙박스가 아니라 RMS 집계 (AP 2026-11-04)",
-   "맥도날드 1,900개 매장 8주 묶음 할인 시험, 내년 초 전국 목표: 맞음 (AP·NRN)"
-  ],
-  "src": [
-   {
-    "t": "U.S. Restaurant Visits Fell 1.9% Through Early November, Black Box Intelligence Found",
-    "u": "https://www.vinetur.com/en/20261204112635/us-restaurant-visits-fell-19-through-early-november-black-box-intelligence-found.html",
-    "d": "2026-12-04"
-   },
-   {
-    "t": "Brinker International Reports First Quarter Fiscal 2027 Results and Updates Fiscal 2027 Gu",
-    "u": "https://www.franchising.com/news/20261028_brinker_international_reports_first_quarter_fiscal_2027_results_and_updates.html",
-    "d": "2026-10-28"
-   },
-   {
-    "t": "McDonald's US foot traffic falls as more customers struggle with the high cost of living (",
-    "u": "https://www.ksat.com/business/2026/11/04/mcdonalds-us-foot-traffic-falls-as-more-customers-struggle-with-the-high-cost-of-living/",
-    "d": "2026-11-04"
-   },
-   {
-    "t": "Cheesecake Factory Q3 2026 Earnings Call Transcript",
-    "u": "https://www.benzinga.com/node/62641425",
-    "d": "2026-10"
-   },
-   {
-    "t": "US Foods Q3 FY2026 earnings release (Form 8-K Ex 99.1)",
-    "u": "https://www.sec.gov/Archives/edgar/data/0001665918/000166591826000053/usfd09262026ex991.htm",
-    "d": "2026-11"
-   },
-   {
-    "t": "Can Cheesecake Factory Sustain Its 15.2% Comps Surge Into 2027 (Zacks)",
-    "u": "https://zacks.com/stock/news/3027135/can-cheesecake-factory-sustain-its-15-2-comps-surge-into-2027",
-    "d": "2026-11"
-   },
-   {
-    "t": "Darden Restaurants earnings on deck: Can Olive Garden bounce back? (Investing.com)",
-    "u": "https://www.investing.com/news/earnings/darden-restaurants-earnings-on-deck-can-olive-garden-bounce-back-93CH-5092962",
-    "d": "2026-12"
-   }
-  ],
-  "px": {
-   "CAKE": 95.12,
-   "EAT": 201.67,
-   "BJRI": 62.37,
-   "ARMK": 57.31,
-   "CHEF": 113.93,
-   "USFD": 108.91
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [],
-  "memo": [
-   {
-    "b": "캐주얼다이닝",
-    "d": "2026-10-28",
-    "t": "브링커가 2027 회계연도 매출 목표를 62.3억~63.3억 달러, 주당이익을 13.30~13.90달러로 올렸어요. 53번째 주가 매출을 약 2% 더해 줘요.",
-    "s": "브링커 1분기 발표(franchisi",
-    "u": "https://www.franchising.com/news/20261028_brinker_international_reports_first_quarter_fiscal_2027_results_and_updates.html"
-   },
-   {
-    "b": "",
-    "d": "2026-11-14",
-    "t": "중간값 외식 체인은 2018년 이후 같은 매장 손님을 21% 잃었어요. 전체 파이가 줄어드는 가운데 몫을 빼앗는 싸움이에요.",
-    "s": "Vinetur(블랙박스 자료)",
-    "u": "https://www.vinetur.com/en/20261114111060/restaurant-chains-have-lost-21-of-comparable-traffic-since-2018.html"
-   },
-   {
-    "b": "",
-    "d": "2026-11-04",
-    "t": "맥도날드는 묶음 시험 1,900곳 말고도 약 4,000곳이 이미 싼 묶음을 팔아, 전체 매장의 약 40%가 가성비 반격 중이에요.",
-    "s": "Nation's Restaurant ",
-    "u": "https://www.nrn.com/quick-service/mcdonald-s-u-s-same-store-sales-decline-on-weak-traffic"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-18",
   "id": "valueup",
   "k": "지배구조",
   "new": false,
@@ -13510,6 +13312,242 @@
     "t": "6월엔 기술주보다 43%포인트 뒤졌던 헬스케어가 올해 수익률에서 기술을 앞질렀어요. 기술 펀드(XLK)는 10-6 최고가보다 17.4% 아래예요",
     "s": "24/7 Wall St.",
     "u": "https://247wallst.com/investing/2026/12/24/healthcare-stocks-are-beating-tech-in-2026-after-trailing-by-43-points-in-june/"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2026-12-31",
+  "id": "sec",
+  "k": "보안",
+  "new": false,
+  "q": "보안주에 돈이 계속 몰리는 진짜 이유가 'AI 공격의 실제 피해'인가, 아니면 다른 것인가",
+  "reason": "오늘 새 글 2건: 싱가포르에서 창이공항 승객 170만 명 여권 정보 등 해킹이 잇따라 경보를 올렸고, 당국은 / 구글이 직원 계정 허점으로 뚫려 제미나이 4 모델 두 개 코드를 도둑맞았어요(회사 공시).",
+  "flowing": "yes",
+  "flow_note": "14개 중 13개가 50일선 위, 한 달 가운데 값 +27.5%(지도 전체 +2.8%), 큰 거래량 상승일 94 대 하락일 51이에요. 기술 ETF는 3달 -15.4%인데 보안주는 따로 올라요. 물 높이는 12월 초 5에서 4로 조금 식었어요.",
+  "num": {
+   "n": 14,
+   "r1m": 27.5,
+   "r3m": 31.9,
+   "a50": 13,
+   "a200": 13,
+   "a50h": [
+    11,
+    14,
+    13
+   ],
+   "acc": 94,
+   "dis": 51,
+   "pw": 4,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "AI 공격이 실제 피해로 번져 보안을 미룰 수 없게 됐다",
+    "for": [
+     "구글이 직원 계정을 털려 제미나이 4 모델 2개 코드를 도둑맞았고, 이를 '중대한 사고'로 공시했어요 (CNBC·2026-12-29)",
+     "메릴랜드 실업급여 새 신청이 12-08부터 막혔고, 2027년까지 못 열어요. 기존 신청자 주간 확인만 임시로 열었어요 (Spokesman·2026-12-25)",
+     "싱가포르가 두 달 새 사고 33건 넘게 알려지자 12-21 경보를 올렸고, 경찰은 AI 에이전트 공격 도구를 지목했어요 (AI Weekly)",
+     "숫자: 14개 중 13개가 50일선 위, 한 달 +27.5%, 큰 거래량 상승일 94 대 하락일 51"
+    ],
+    "against": [
+     "17개 주 공격은 익명 관계자 말이에요. AI를 어떻게 썼는지는 아직 안 밝혀졌어요 (GovTech·AP 보도)",
+     "창이공항 유출과 AI 도구를 직접 잇는 발표는 못 찾았어요. 구글도 모델 가중치까지 털렸는지는 말하지 않았어요",
+     "가트너 2027년 전체 보안 지출은 +11.2%로 평소 속도예요. 주가가 수요보다 앞서 있을 수 있어요"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "1월 새 규칙(새 암호 구매·상장사 공시)이 수요 날짜를 못박았다",
+    "for": [
+     "상장사 정보보호 공시 시행령이 10-27 공포됐고 2027-01-01 시행이 확정됐어요 (바이라인네트워크·2026-10-20)",
+     "국가안보 시스템은 2027-01-01부터 새 암호를 지원하는 장비만 사야 해요 (지도 공부 내용)"
+    ],
+    "against": [
+     "소기업은 2029년부터 공시해요. '정보보호 투자'를 어떻게 셀지 정할 가이드라인도 아직 없어요 (법무법인 세종)",
+     "공시는 얼마 쓰는지 밝히라는 규칙이지, 더 쓰라는 규칙이 아니에요"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "큰 인수가 이어지며 보안 회사 몸값을 다시 매기는 중",
+    "for": [
+     "크라우드가 지스케일러를 439억 달러에, 팔로알토가 어플라이드 컴퓨트를 45억 달러에 사기로 했어요 (지도 공부 내용·12월)"
+    ],
+    "against": [
+     "크라우드는 석 달 +2.8%예요. 주식이 늘어날 걱정에 인수 뒤 오히려 눌렸어요",
+     "팔로알토는 인수 때문에 이익률이 최대 2%포인트 깎일 수 있다고 했어요"
+    ],
+    "conf": "낮음"
+   }
+  ],
+  "verdict": "found",
+  "sum": "돈은 아직 세게 와요. 가장 그럴듯한 이유는 AI 공격이 실제 피해로 번진 거예요. 구글 공시, 메릴랜드 장기 마비, 싱가포르 경보 상향이 서로 따로 확인됐어요. 다만 AI를 어떻게 썼는지 밝힌 곳은 적고, 전체 보안 지출은 +11%대예요. 실제 매출로 이어지는지는 1~3월 실적에서 봐야 해요.",
+  "why": "AI를 쓴 공격이 실제 피해로 번졌어요. 구글은 직원 계정이 털려 제미나이 4 코드를 도둑맞고 중대 사고로 공시했어요(12-29). 메릴랜드 실업급여 새 신청은 12-08부터 막혀 2027년까지 가요. 싱가포르는 연쇄 해킹에 경보를 올렸어요. 나델라는 AI 보안비를 '영구적인 세금'이라 했어요.",
+  "wrong": "해킹 소식은 계속 나오는데 보안 회사 반복 매출이 더 빨라지지 않거나, 피해 회사들이 '중대하지 않다'며 예산을 안 늘리면 이유가 틀린 거예요. 50일선 위 종목이 10개 아래로 줄면 돈이 빠지는 신호예요.",
+  "next": "01-26 컴볼트 구독 반복 매출 12.05억 달러 넘는지, 3월 초 크라우드 4분기 반복 매출 67.12억 달러 넘는지, 메릴랜드 새 신청 재개일, 구글 추가 공시(가중치 도난 여부)",
+  "chain": [
+   {
+    "n": "신원·권한",
+    "sub": "계정 지키기",
+    "note": "구글 사고는 직원 계정 하나로 뚫렸어요. AI 에이전트가 늘수록 사람·기계 계정을 지키는 곳이 막히는 자리예요. 다만 옥타는 큰 거래량 하락일이 더 많아요.",
+    "cos": [
+     "옥타 OKTA",
+     "라온시큐어"
+    ],
+    "why": [
+     {
+      "nm": "옥타 OKTA",
+      "why": "신원 관리 대표 회사예요. 한 달 +17.5%지만 4분기 이익 전망이 낮았고, 큰 거래량 상승일 1·하락일 2예요"
+     },
+     {
+      "nm": "라온시큐어",
+      "why": "한국 인증·신원 보안 회사예요. 석 달 +151.6%로 이미 크게 올랐어요"
+     }
+    ]
+   },
+   {
+    "n": "위협 탐지",
+    "sub": "기계 속도 방",
+    "note": "AI 에이전트 공격은 사람 속도로 못 막아요. 많은 기기를 한꺼번에 보고 자동으로 막는 회사가 돈을 벌어요. 미국 대표 회사들은 매출이 빨라지고 있어요.",
+    "cos": [
+     "크라우드스트라이크 CRWD",
+     "팔로알토 PANW",
+     "안랩",
+     "지니언스"
+    ],
+    "why": [
+     {
+      "nm": "크라우드스트라이크 CRWD",
+      "why": "매출 증가율 23→26→26→28%로 빨라져요. 반복 매출은 62.6억 달러로 +27%예요. 석 달 +2.8%로 덜 올랐어요"
+     },
+     {
+      "nm": "팔로알토 PANW",
+      "why": "매출 증가율 15→31→34→39%로 빨라져요. 이익은 들쭉날쭉해요. RS 98, 1년 고점에서 -2.4%예요"
+     },
+     {
+      "nm": "안랩",
+      "why": "3분기 매출 795억·영업이익 109억 원으로 늘었어요. 석 달 +399%로 이미 크게 올랐어요"
+     },
+     {
+      "nm": "지니언스",
+      "why": "단말 탐지·망 접근 통제 회사예요. 석 달 +383%로 이미 크게 올랐어요"
+     }
+    ]
+   },
+   {
+    "n": "데이터 복구",
+    "sub": "멈춘 뒤 살리",
+    "note": "메릴랜드처럼 몇 주씩 멈추면 '얼마나 빨리 되살리나'가 돈이에요. 백업·복구 회사의 구독 매출이 실제로 늘고 있어요.",
+    "cos": [
+     "루브릭 RBRK",
+     "컴볼트 CVLT"
+    ],
+    "why": [
+     {
+      "nm": "루브릭 RBRK",
+      "why": "10월 분기 매출 +32%, 구독 1년 치 17.8억 달러 +32%예요. 1년 고점에서 -1.5%예요"
+     },
+     {
+      "nm": "컴볼트 CVLT",
+      "why": "구독 반복 매출 11.04억 달러 +20%예요. 전체 매출은 +13% 안팎이에요. RS 96, 다음 실적은 01-26이에요"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "메릴랜드 12-08부터 꺼짐: 맞음. 새 신청은 2027년까지 막혀요. 기존 신청자 주간 확인만 임시 창구로 열었어요 (Spokesman·CBS)",
+   "최소 17개 주 공격: 보도는 맞음(AP). 다만 익명 관계자 말이고, AI를 어떻게 썼는지는 확인 안 됐어요. 뉴저지·위스콘신·펜실베이니아는 복구했어요",
+   "나델라 '영구적인 세금': 맞음. 12-20 X·링크드인 글이고, 다이먼 비판에 답한 거예요 (Fortune·2026-12-21)",
+   "가트너 AI 보안 2027년 +68.7%: 맞음. 47.8억 달러이고 가트너 08-26 발표예요. 전체 2,761억 달러는 2차 자료로만 확인했어요",
+   "한국 1월부터 모든 상장사 공시: 거의 맞음. 2027-01-01 시행이지만 소기업은 2029년부터, 스팩은 빠져요"
+  ],
+  "src": [
+   {
+    "t": "Google says attacker stole code of Gemini AI models in cyber breach",
+    "u": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+    "d": "2026-12-29"
+   },
+   {
+    "t": "Google says the Gemini hack was material. It hasn't said why",
+    "u": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+    "d": "2026-12-30"
+   },
+   {
+    "t": "Cybersecurity incident at Changi Airport",
+    "u": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "Singapore Raises Cyber Alert as Breaches Hit Changi, NHG, Pools",
+    "u": "https://aiweekly.co/alerts/singapore-raises-cyber-alert-as-breaches-hit-changi-nhg-pools",
+    "d": "2026-12-21"
+   },
+   {
+    "t": "Maryland unemployment outage enters third week with new claims still blocked",
+    "u": "https://www.spokesman.com/stories/2026/dec/25/maryland-unemployment-outage-enters-third-week-wit/",
+    "d": "2026-12-25"
+   },
+   {
+    "t": "Report: AI-powered cyber attacks hit employment systems in 17 states",
+    "u": "https://www.govtech.com/security/report-ai-powered-cyber-attacks-hit-employment-systems-in-17-states",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "Microsoft CEO Satya Nadella on AI cybersecurity risks",
+    "u": "https://fortune.com/2026/12/21/microsoft-ceo-satya-nadella-ai-cybersecurity-risks-hackers-anthropic-openai-tech/",
+    "d": "2026-12-21"
+   },
+   {
+    "t": "정보보호 공시 의무, 2027년부터 전체 상장사로 확대",
+    "u": "https://byline.network/2026/10/20-654/",
+    "d": "2026-10-20"
+   },
+   {
+    "t": "Gartner Forecasts the Market for Securing AI Will Reach $4.8 Billion in 2027",
+    "u": "https://www.gartner.com/en/newsroom/press-releases/2026-08-26-gartner-forecasts-the-market-for-securing-ai-will-reach-almost-5-billion-in-2027",
+    "d": "2026-08-26"
+   }
+  ],
+  "px": {
+   "CRWD": 272.1,
+   "PANW": 522.92,
+   "ZS": 304.39,
+   "053800.KQ": 383000.0,
+   "CVLT": 198.36,
+   "OKTA": 254.05,
+   "042510.KQ": 28050.0,
+   "263860.KQ": 91400.0,
+   "NET": 417.01,
+   "LAES": 1.93,
+   "RBRK": 164.62,
+   "FTNT": 214.82,
+   "CHKP": 195.93,
+   "FFIV": 465.82
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [],
+  "memo": [
+   {
+    "b": "위협 탐지",
+    "d": "2026-12-27",
+    "t": "싱가포르 경찰·사이버보안청이 해외 공격자가 ARTEX·CyberStrikeAI·Cairn 같은 AI 에이전트 공격 도구를 썼다고 밝혔어요. 경보는 12-21에 올렸어요(두 달 새 사고 33건 넘음)",
+    "s": "AI Weekly",
+    "u": "https://aiweekly.co/alerts/singapore-raises-cyber-alert-as-breaches-hit-changi-nhg-pools"
+   },
+   {
+    "b": "신원·권한",
+    "d": "2026-12-29",
+    "t": "구글은 직원 계정 하나로 시험용 클라우드가 뚫렸다고 했어요. 그 이틀 전에는 프랑스 AI 회사 미스트랄도 시험 환경 보안 사고를 밝혔어요",
+    "s": "CNBC",
+    "u": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
+   },
+   {
+    "b": "",
+    "d": "2026-12-25",
+    "t": "여러 주에서 실업급여 결제 처리를 맡은 운영 업체 CGI가 결제 시스템을 내렸어요(애리조나·콜로라도 등 6개 주). 업체 한 곳이 뚫리면 여러 주가 같이 멈춰요",
+    "s": "Spokesman-Review",
+    "u": "https://www.spokesman.com/stories/2026/dec/25/maryland-unemployment-outage-enters-third-week-wit/"
    }
   ],
   "applied": true
