@@ -1,7 +1,7 @@
 {
- "t": "2027-01-01T03:56:13+09:00",
+ "t": "2027-01-01T04:27:37+09:00",
  "n": 404,
- "new": 2,
+ "new": 5,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -240,116 +240,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 20:57",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "보조금 2080만원 차이에…삼성SDI, 中 BYD 밀고 타타대우 전기트럭 배터리 수주 - 메가경제",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBTQ0JYSDlLY3N3R1JSWGlvZGQ4dVE4S05qaTRacXNfbzBndzczZFZtbzZDbVp2cE1TN2NlTE9FMUJGdmFIQ0U3NE9tUTdkQXlsWjRjazBDYmFweHlEaTdBdmpLWWo5bHU0a0FrYjIzWG1WSlJs0gFyQVVfeXFMTm1lR2daQl9aSzdqQi0zQTV3T0V4N3NuM0NMX2FjcDdFT2NJQXFxSTdrZlZndGJWZ0xmRkRPdm9yc2FLc3ZBcHdEeV8xSDBGdmlUZl9wY3U4R2N6elZ4cXBjbWlhaFRsZ19lOV8yVmpqRlRn?oc=5",
-   "src": "메가경제",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "메가경제"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 21:52",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "선도전기, SK하이닉스에 23억 규모 청주 P&T7 인버터 패널 설치공사 수주 - FA저널",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1VSlYzRlZTanlwdS1ndGZldXdlNjNSOEJNOEIyMV94SXFoM1FsVmFKckN5VlBabFFuUG12TmdpTnlTdndQcXRBTUVXaGtTX1lVNEdVdVJLdnotZzVlRjFxY3B1WXlqbEVEM0dF?oc=5",
-   "src": "FA저널",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "FA저널"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
-   "d": "2026-12-23 22:30",
-   "s": "ORCL",
-   "nm": "오라클 ORCL",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "신생클라우드",
-   "t": "TrendForce Cuts AI Server Growth Forecast, Warns of Risks to Oracle",
-   "u": "https://www.benzinga.com/markets/prediction-markets/26/12/64400529/trendforce-oracle-ai-server-forecast?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "srcs": [
-    "https://www.benzinga.com/markets/prediction-markets/26/12/64400529/trendforce-oracle-ai-server-forecast"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-23 22:37",
-   "s": "MRK",
-   "nm": "머크 MRK",
-   "f": "health",
-   "fk": "헬스케어",
-   "b": "",
-   "t": "MRK vs. PFE: Which Drugmaker Holds an Edge Amid Soft 2027 Outlook?",
-   "u": "https://finance.yahoo.com/healthcare/articles/mrk-vs-pfe-drugmaker-holds-133700944.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "https://finance.yahoo.com/healthcare/articles/mrk-vs-pfe-drugmaker-holds-133700944.html"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-23 22:52",
-   "s": "TSLA",
-   "nm": "테슬라 TSLA",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "Dan Ives Raises His SpaceX Stock Price Target to $250 and Still Expects a Tesla Merger in 2027",
-   "u": "https://247wallst.com/investing/2026/12/23/dan-ives-raises-his-spacex-stock-price-target-to-250-and-still-expects-a-tesla-merger-in-2027/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "https://247wallst.com/investing/2026/12/23/dan-ives-raises-his-spacex-stock-price-target-to-250-and-still-expects-a-tesla-merger-in-2027/"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 23:00",
@@ -8593,6 +8483,50 @@
    "lvw": "의견·전망·소문"
   },
   {
+   "d": "2026-12-31 11:29",
+   "s": "005380.KS",
+   "nm": "현대차",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "",
+   "t": "현대모비스, 현대차ㆍ기아 뺀 작년 해외 완성차 수주액 13조원 돌파 - 다나와 자동차",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ENmFHS3RPdkJRUkRwWlJRYVZZVnBOaENFbTlMM01LNTFTMFJkaGdKU04xeDdsRHlmZ1RESkhrS0FxWW5LVFFzRG5pQ2VKaWR1d2RBM2o4aXU2ZzZwMGc?oc=5",
+   "src": "다나와 자동차",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "다나와 자동차"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-31 11:29",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스, 현대차ㆍ기아 뺀 작년 해외 완성차 수주액 13조원 돌파 - 다나와 자동차",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ENmFHS3RPdkJRUkRwWlJRYVZZVnBOaENFbTlMM01LNTFTMFJkaGdKU04xeDdsRHlmZ1RESkhrS0FxWW5LVFFzRG5pQ2VKaWR1d2RBM2o4aXU2ZzZwMGc?oc=5",
+   "src": "다나와 자동차",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "다나와 자동차"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
    "d": "2026-12-31 11:34",
    "s": "006400.KS",
    "nm": "삼성SDI",
@@ -8786,6 +8720,28 @@
    "big": false,
    "srcs": [
     "아시아투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-31 14:53",
+   "s": "005380.KS",
+   "nm": "현대차",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "",
+   "t": "현대차 및 기아, 포비아와 글로벌 시장 차량에 시트 기술 공급 계약 체결 - 다나와 자동차",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ra3BvMVdERnp3VU43YnBXQlM1UU56QTU3MmFpUEdfajNPQVNRNUtrQTFzR1A4LTU5RWNrcGdtamxOc0tkLVRkUzFMOTEtcjh2TXpsV1lxWFJ2UzlOdmVz?oc=5",
+   "src": "다나와 자동차",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "다나와 자동차"
    ],
    "more": 0,
    "lv": 0,
@@ -9143,6 +9099,50 @@
    "big": false,
    "srcs": [
     "https://finance.yahoo.com/markets/stocks/articles/reddit-rddt-reasonable-40-revenue-180729848.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-01 04:03",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Wall Street veteran warns Anthropic stock investors about Nvidia",
+   "u": "https://www.thestreet.com/investing/stocks/wall-street-veteran-warns-anthropic-stock-investors-about-nvidia?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/investing/stocks/wall-street-veteran-warns-anthropic-stock-investors-about-nvidia"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-01 04:03",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "Wall Street veteran warns Anthropic stock investors about Nvidia",
+   "u": "https://www.thestreet.com/investing/stocks/wall-street-veteran-warns-anthropic-stock-investors-about-nvidia?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/investing/stocks/wall-street-veteran-warns-anthropic-stock-investors-about-nvidia"
    ],
    "more": 0,
    "lv": 0,
