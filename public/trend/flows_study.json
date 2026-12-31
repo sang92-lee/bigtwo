@@ -1,270 +1,6 @@
 [
  {
   "d": "2026-12-18",
-  "id": "sec",
-  "k": "보안",
-  "new": false,
-  "q": "보안 물길에 아직 돈이 오나, 온다면 지금 가장 그럴듯한 이유는 무엇인가",
-  "reason": "공부 뒤 큰 소식 2건: Palo Alto Networks to Acquire Clutch Security to Discover an / Jim Cramer Warns AI Will Be “Dead Weight” for Everyone but C",
-  "flowing": "yes",
-  "flow_note": "14개 모두 200일선 위, 한 달 가운데 값 +39.3%예요(지도 전체 +3.7%). 50일선 위 12개, 큰 거래량 상승일 91·하락일 53이에요. 장비 업종이 130개 중 3·4위인데 소프트웨어 ETF는 석 달 -7.4%예요.",
-  "num": {
-   "n": 14,
-   "r1m": 39.3,
-   "r3m": 18.9,
-   "a50": 12,
-   "a200": 14,
-   "a50h": [
-    3,
-    13,
-    12
-   ],
-   "acc": 91,
-   "dis": 53,
-   "pw": 4,
-   "tr": "flat"
-  },
-  "hyp": [
-   {
-    "t": "AI를 쓴 공격이 실제 피해로 번져 보안 지출이 '필수'가 됐다",
-    "for": [
-     "포춘: 상장사 12곳 넘게 해킹 공시(아멕스·다든 등), 프린시펄 퇴직연금 고객 약 2주 접속 막힘 (Fortune, 2026-12-15)",
-     "팔로알토 대표 아로라: '이런 위협은 처음', 대응 인력 300~400명이 한계래요 (바클레이스 기술 컨퍼런스, 2026-12-10)",
-     "숫자: 14개 중 12개 50일선 위, 장비 업종 그룹 3위·4위/130 (지도 숫자, 2026-12-16)"
-    ],
-    "against": [
-     "팁랭크스: 사건끼리 이어졌다는 증거도, 이번 사건에 AI를 썼다는 증거도 없대요 (TipRanks, 2026-12 중순)",
-     "소프트웨어 ETF 석 달 -7.4%, 크라우드·루브릭은 50일선 아래예요. 보안주라고 다 돈이 가진 않아요"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "국가안보국 양자 암호 권고로 장비·암호 교체를 앞당긴다",
-    "for": [
-     "국가안보국 권고(PP-26-4956): 새 암호로 '바로' 옮기라고 했어요 (NSA·CyberScoop, 2026-12-02)",
-     "다음 날 팔로알토 약 +14%, 큰 미국 보안주 4곳이 +13.2~14.3% 올랐어요 (Yahoo·Admiral Markets, 2026-12-03)"
-    ],
-    "against": [
-     "새 기한을 만든 게 아니라 원래 일정(2027·2030·2031년)을 다시 강조한 거예요 (Encryption Consulting·CSO Online, 12월)",
-     "버리: 양자 걱정만으로는 지금 주가가 설명 안 된대요. 팔로알토·크라우드 공매도를 늘렸어요 (투자 소식지, 2026-12-08)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "한국은 연쇄 해킹으로 소형 보안주에 돈이 몰린다",
-    "for": [
-     "LG CNS와 계열사 4곳 계정 유출이 알려진 날 안랩이 장중 +13.9~21.8% 올랐어요 (아주경제·글로벌이코노믹, 2026-12-17)",
-     "증권가 올해 영업이익 전망: 안랩 +27.6%, 지니언스 +74.3% (한국경제TV, 2026-12-14)"
-    ],
-    "against": [
-     "따로 나온 공시나 회사별 호재는 없대요. 안랩은 투자경고에서 풀렸지만 다시 지정될 수 있어요 (2026-12-17)",
-     "금융보안원 내년 예산 증가율이 15.2%·9.5%로 보도마다 달라요 (이코노미사이언스·머니투데이)"
-    ],
-    "conf": "보통"
-   }
-  ],
-  "verdict": "found",
-  "sum": "돈은 아직 세게 와요. 가장 그럴듯한 이유는 AI 공격이 실제 피해로 번진 거예요. 포춘이 상장사 12곳 넘는 해킹 공시를 모았고, 팔로알토 대표도 처음 보는 위협이라 했어요. 양자 암호 권고는 새 기한이 아니라 원래 일정을 다시 강조한 거라 보조 이유예요. 다만 50일선 위가 13개에서 12개로 줄었고 크라우드·지스케일러가 흔들려요.",
-  "why": "AI를 쓴 공격이 실제 피해로 번졌어요. 12-15 포춘은 상장사 12곳 넘게 해킹을 공시했다고 했고, 팔로알토 대표는 12-10에 '이런 위협은 처음'이라고 했어요. 12-02 국가안보국 양자 암호 권고로 장비 교체 기대도 붙었어요. 한국은 연쇄 해킹에 소형 보안주가 한 달 +68~194%예요. 다만 소프트웨어 쪽은 약해요.",
-  "wrong": "공시된 해킹이 AI와 상관없다고 밝혀지거나, 1~2월 실적에서 보안 회사 전망이 안 오르면 이야기만 남은 거예요. 50일선 위가 12개에서 7개 아래로 줄거나, 안랩이 투자경고에 다시 걸린 뒤 큰 거래량으로 떨어지면 돈이 빠지는 신호예요.",
-  "next": "2027-01-01 국가안보 시스템 새 암호 구매 규칙 시행, 01-26 컴볼트 구독 반복 매출 12.05억 달러 이상, 2월 팔로알토 전망 145.2억 달러 유지, 50일선 위 12→7개 이하인지 봐요",
-  "chain": [
-   {
-    "n": "위협 탐지",
-    "sub": "공격 대응",
-    "note": "공격이 실제 사고가 되면 막고 치우는 사람과 도구가 모자라요. 팔로알토 대응팀도 한계래요. 사고 대응·탐지 회사가 먼저 돈을 벌어요.",
-    "cos": [
-     "팔로알토 PANW",
-     "안랩",
-     "지니언스",
-     "크라우드스트라이크 CRWD"
-    ],
-    "why": [
-     {
-      "nm": "팔로알토 PANW",
-      "why": "대응 인력 300~400명 풀가동. 석 달 +21.4%, 50일선 위, 큰 거래량 상승일 5/하락일 2, 업종 안 1등"
-     },
-     {
-      "nm": "안랩",
-      "why": "증권가 올해 영업이익 +27.6% 전망. 석 달 +384% 이미 크게 오름"
-     },
-     {
-      "nm": "지니언스",
-      "why": "증권가 올해 영업이익 +74.3% 전망. 석 달 +239% 이미 크게 오름"
-     },
-     {
-      "nm": "크라우드스트라이크 CRWD",
-      "why": "반복 매출 +27%로 빨라지는데 주가는 50일선 아래, 석 달 -4.3%예요"
-     }
-    ]
-   },
-   {
-    "n": "신원·권한",
-    "sub": "에이전트",
-    "note": "AI 에이전트가 늘수록 '누가 무엇을 열 수 있나' 관리가 병목이에요. 팔로알토가 클러치를 사들이고 옥타는 이익이 빨라져요.",
-    "cos": [
-     "옥타 OKTA",
-     "팔로알토 PANW",
-     "라온시큐어"
-    ],
-    "why": [
-     {
-      "nm": "옥타 OKTA",
-      "why": "이익 +133·20·76·179%, 매출 +11~12%, 주가 힘(RS) 97. 미너비니 목록에 들어 있어요"
-     },
-     {
-      "nm": "팔로알토 PANW",
-      "why": "클러치 인수(11월 보도 약 5억 달러, 반복 매출 약 1천만 달러), 사이버아크와 함께 신원 보안을 키워요"
-     },
-     {
-      "nm": "라온시큐어",
-      "why": "석 달 +110.6% 이미 크게 오름, 50일선 위"
-     }
-    ]
-   },
-   {
-    "n": "암호 바꾸기",
-    "sub": "양자 내성",
-    "note": "2027-01-01부터 국가안보 시스템은 새 암호를 지원하는 장비만 살 수 있어요. 바꿔 주는 길목에 선 회사가 받아요.",
-    "cos": [
-     "클라우드플레어 NET",
-     "팔로알토 PANW",
-     "실SQ LAES"
-    ],
-    "why": [
-     {
-      "nm": "클라우드플레어 NET",
-      "why": "매출 +34·34·36·39%로 빨라지고 있어요. 사람 트래픽 73%가 이미 새 암호예요"
-     },
-     {
-      "nm": "팔로알토 PANW",
-      "why": "권고 다음 날(12-03) 약 +14% 올랐어요"
-     },
-     {
-      "nm": "실SQ LAES",
-      "why": "한 달 +162%지만 1년 고점에서 -45.3%예요. 이익 숫자는 확인 못 함"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "팔로알토 1년 매출 전망 145.2~145.7억 달러: 이번에는 검색하지 않아 확인 못 함",
-   "금융보안원 예산 +15%: 숫자가 다름. 15.2%(이코노미사이언스·뉴스토마토)와 9.5%(머니투데이 10-19)로 갈리고, 금융권 전체가 아니라 금융보안원 예산이에요",
-   "12-02 국가안보국 암호 경고: 맞음(PP-26-4956). 다만 새 기한은 없고 원래 일정을 다시 강조한 거예요",
-   "고츠 9.5만 주(약 3,820만 달러) 매도, 직접 보유 30% 감소, 미리 정한 매도 계획 표시 없음: 맞음(12-02 공시)",
-   "버리 팔로알토·크라우드 공매도: 맞음. 12-08 투자 소식지에서 공매도를 늘렸다고 밝혔어요"
-  ],
-  "src": [
-   {
-    "t": "We have never seen a threat environment like this before: Dozens of publicly traded compan",
-    "u": "https://fortune.com/2026/12/15/companies-targeted-in-ai-cyber-attacks",
-    "d": "2026-12-15"
-   },
-   {
-    "t": "Never Seen A Threat Environment Like This Before: Palo Alto CEO Warns As Cybersecurity Sto",
-    "u": "https://stocktwits.com/news-articles/markets/equity/never-seen-a-threat-environment-like-this-before-palo-alto-ceo-warns-as-cybersecurity-stocks-rally-on-rising-attacks-ai-fears/cN582IzR9U6",
-    "d": "2026-12-11"
-   },
-   {
-    "t": "CrowdStrike, Palo Alto, and SailPoint Stocks Rise as Global Cyberattacks Fuel AI Security ",
-    "u": "https://www.tipranks.com/news/crowdstrike-palo-alto-and-sailpoint-stocks-rise-as-global-cyberattacks-fuel-ai-security-fears",
-    "d": "2026-12-15"
-   },
-   {
-    "t": "NSA post-quantum cryptography advisory",
-    "u": "https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "NSA's PQC Advisory and the 2027 CNSA 2.0 Deadline",
-    "u": "https://www.encryptionconsulting.com/nsa-pqc-advisory-cnsa-2-0-2027-deadline/",
-    "d": "2026-12-03"
-   },
-   {
-    "t": "Palo Alto Networks Is Up 154% in 2026 as the NSA Pushes Post-Quantum Encryption",
-    "u": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-154-2026-125237056.html",
-    "d": "2026-12-10"
-   },
-   {
-    "t": "Michael Burry Follows Through On His Plan To Short PANW, CRWD",
-    "u": "https://stocktwits.com/news-articles/markets/equity/michael-burry-follows-through-on-his-plan-to-short-panw-crwd-amid-cybersecurity-rally-while-going-long-on-retail-plays/cN5KTJ6R9HU",
-    "d": "2026-12-08"
-   },
-   {
-    "t": "A Palo Alto Networks Director Just Sold 30% of His Direct Stake",
-    "u": "https://www.webull.com/news/16030176545498112",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "Palo Alto Networks to buy AI security startup Clutch for $500 million",
-    "u": "https://americanbazaaronline.com/2026/11/06/palo-alto-networks-to-buy-ai-security-startup-clutch-for-500-million-491739/",
-    "d": "2026-11-06"
-   },
-   {
-    "t": "[특징주] 해킹 피해 속출에 보안주 주목…안랩, 21%대 상승",
-    "u": "https://www.ajunews.com/view/20261217141025246",
-    "d": "2026-12-17"
-   }
-  ],
-  "px": {
-   "CRWD": 235.13,
-   "PANW": 455.27,
-   "ZS": 262.15,
-   "053800.KQ": 308000.0,
-   "CVLT": 173.18,
-   "OKTA": 209.54,
-   "042510.KQ": 27300.0,
-   "263860.KQ": 64700.0,
-   "NET": 348.51,
-   "LAES": 3.0,
-   "RBRK": 113.48,
-   "FTNT": 174.13,
-   "CHKP": 165.2,
-   "FFIV": 436.95
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "위협 탐지",
-    "d": "2026-12-17",
-    "t": "안랩 투자경고종목: 오늘 풀렸지만 주가가 더 뛰면 다시 지정될 수 있어요",
-    "hit": "안랩 12-16 장중 신고가 뒤 -10.91%(24.5만 원), 12-17 장중 +13.9~21.8%. 한 달 +194%라 다시 지정될 수 있어요",
-    "who": [
-     {
-      "n": "글로벌이코노믹",
-      "d": "2026-12-17",
-      "u": "https://www.g-enews.com/article/Economy/2026/12/20261217091812384744093b5d4e_1"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "위협 탐지",
-    "d": "2026-12-15",
-    "t": "포춘이 공시를 모아 보니 아멕스·스탠리블랙앤데커·다든 등 상장사 12곳 넘게 해킹을 밝혔어요. 올스테이트는 11-18에 침입을 알아채고 앱 여러 개를 내렸어요",
-    "s": "Fortune",
-    "u": "https://fortune.com/2026/12/15/companies-targeted-in-ai-cyber-attacks"
-   },
-   {
-    "b": "암호 바꾸기",
-    "d": "2026-12-02",
-    "t": "국가안보 시스템은 2027-01-01부터 새로 살 때 새 암호(CNSA 2.0)를 지원해야 해요. 옛 장비는 2030년 말까지 빼고, 2031년 말까지 완전히 바꿔야 해요",
-    "s": "Quantum Computing Re",
-    "u": "https://quantumcomputingreport.com/nsa-advises-immediate-acceleration-of-post-quantum-cryptography-transition-ahead-of-2027-cnsa-2-0-procurement-mandate/"
-   },
-   {
-    "b": "",
-    "d": "2026-10-09",
-    "t": "금융보안원이 해킹당해 금융사 약 48곳의 파일 130여 개가 빠져나간 것으로 보여요. 그 뒤 예산을 점검·중소 금융사 지원 쪽으로 다시 나누는 걸 검토해요",
-    "s": "머니투데이",
-    "u": "https://www.mt.co.kr/finance/2026/10/19/2026101914364712944"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-18",
   "id": "dc",
   "k": "데이터센터",
   "new": false,
@@ -13489,5 +13225,293 @@
    }
   ],
   "applied": false
+ },
+ {
+  "d": "2026-12-31",
+  "id": "dc",
+  "k": "데이터센터",
+  "new": false,
+  "q": "큰손이 현금으로 사는 칩은 커지고 빚으로 짓는 데이터센터는 막힌다는 이유가, 수출 규제법이 서명 없이 시행되는 지금도 맞나요?",
+  "reason": "공부 뒤 큰 소식 1건: Trump Refused to Sign the Chip Bill—Why That Quiet Move Has ",
+  "flowing": "mixed",
+  "flow_note": "50일선 위 종목이 한 달 새 7→29개(58개 중)로 늘었지만 큰 거래량 하락일(213)이 상승일(158)보다 많아요. 반도체 ETF는 석 달 -28%, 반도체 업종은 119위인데 통신장비 업종은 1위(93점)예요.",
+  "num": {
+   "n": 58,
+   "r1m": 2.5,
+   "r3m": -23.9,
+   "a50": 29,
+   "a200": 13,
+   "a50h": [
+    7,
+    26,
+    29
+   ],
+   "acc": 158,
+   "dis": 213,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "큰손이 현금으로 사는 칩(맞춤형 칩·고대역폭 메모리·네트워크)만 실적이 커요",
+    "for": [
+     "마이크론 분기 매출 636억 달러(+366%), 다음 분기 약 680억 달러 안내, 2027년 고대역폭 메모리 매진 (StockAnalysis·INSIDE 2026-12-17)",
+     "브로드컴 AI 반도체 223억 달러(+245%), 다음 분기 260억, 2027년 AI 전망 1,150억→1,250억 달러 (StockAnalysis·Futurum 2026-12-09)",
+     "통신장비 업종이 130개 중 1위(93점), 아리스타 주가 힘(RS) 94·1년 고점에서 -2.1%, 브로드컴은 50일선 위이고 추천 목록에 있어요 (12/30 숫자)"
+    ],
+    "against": [
+     "반도체 ETF 석 달 -28%, 반도체 업종 119위/130, 마이크론도 석 달 -34%로 50일선 아래예요 (12/30 숫자)",
+     "중국 칩 수출 규제법이 서명 없이 1/1 시행돼 블랙웰 중국 판매가 막혀요 (CBS·ABC 2026-12 말)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "금리와 신용이 비싸져 빚으로 짓는 데이터센터가 막혀요",
+    "for": [
+     "연준이 12/09 0.25%p 올려 4.00~4.25%, 2027년 중간값 4.6%로 더 올림을 예고했어요 (Advisor Perspectives·Central Banking 2026-12-09)",
+     "테라울프 52.5억 달러 채권 이자 10.25%, 액면 97.5에 팔림. 앤트로픽이 이자 1.6875%p를 대신 내요 (FourWeekMBA·investingLive 2026-12 중순)",
+     "S&P가 엔비디아를 AA→AA-로 내리고 전망 '부정적'. AI 보증 약 1,180억 달러가 걸렸어요 (StockAnalysis·investingLive 2026-12-22)"
+    ],
+    "against": [
+     "메타가 뒤에 있는 코어위브 43억 달러 대출엔 주문이 몰려 금리를 낮췄어요. 큰손 보증이 있으면 돈은 아직 모여요 (지도 공부 내용)",
+     "코어위브는 한 달 +12.2%로 50일선 위예요. 빚 짓는 쪽 주가가 바닥에서 돌아서는 중이에요 (12/30 숫자)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "전기가 모자라 짓기가 늦어지고, 자기 전기를 갖춘 쪽으로 돈이 가요",
+    "for": [
+     "PJM이 12/16 메릴랜드·워싱턴DC·북버지니아에서 2027년 여름부터 데이터센터 전기를 먼저 끊을 수 있다고 했고, 2027/28년엔 6.5기가와트가 모자라요 (T&D World·TechRadar 2026-12)",
+     "가스관 윌리엄스·킨더모건은 50일선·200일선 위에서 '타는 중'이에요 (12/30 숫자)"
+    ],
+    "against": [
+     "유틸리티 ETF 20일 -1.2%, 전력 업종(Power Generation)은 52점으로 가운데예요. 레드번은 가스터빈이 남아돈다고 봐요 (12/30 숫자·지도)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "마이크론·브로드컴 공식 숫자와 통신장비 업종 1위가 '현금 칩'을 받치고, 연준 인상·테라울프 10.25%·엔비디아 AA-는 '빚 짓기 압박'을 따로 받쳐요. 수출 규제법은 서명 없이 1/1 시행돼 중국 몫이 막혀요. 반도체 전체와 메모리 주가는 약해서 돈은 큰손이 직접 내는 자리에만 와요.",
+  "why": "큰손이 현금으로 사는 칩은 실적이 커요(마이크론 분기 636억·다음 약 680억 달러, 2027년 고대역폭 메모리 매진, 브로드컴 AI 223억 +245%·다음 260억). 빚으로 짓는 쪽은 비싸져요(연준 12/09 4.00~4.25%, 테라울프 10.25%, 엔비디아 AA-). 중국 칩 수출 규제법은 서명 없이 1/1 시행돼요.",
+  "wrong": "브로드컴이 1월 분기 AI 260억 달러를 못 채우거나, 마이크로소프트·메타가 1월 말 투자 안내를 줄이거나, 빚 짓는 쪽 채권 금리가 내려가 코어위브·오라클이 칩보다 세지면 이 갈림은 틀린 거예요.",
+  "next": "1/1 수출법 시행 뒤 상무부 허가·중국 보복, 1/26~27 연준, 1월 말 마이크로소프트·메타 투자 안내, 3월 브로드컴 AI 260억·마이크론 665~695억 달러",
+  "chain": [
+   {
+    "n": "현금 칩",
+    "sub": "맞춤칩·망",
+    "note": "큰손이 자기 현금으로 맞춤형 칩과 그 칩을 잇는 네트워크를 사요. 만들 수 있는 양이 병목이라 주문을 받은 브로드컴·아리스타가 돈을 벌어요.",
+    "cos": [
+     "브로드컴 AVGO",
+     "아리스타 ANET"
+    ],
+    "why": [
+     {
+      "nm": "브로드컴 AVGO",
+      "why": "AI 반도체 223억 달러(+245%), 다음 분기 260억 안내. 매출 +97%, 50일선 위"
+     },
+     {
+      "nm": "아리스타 ANET",
+      "why": "AI 네트워크 장비. 매출 +58%·이익 +82%, 주가 힘(RS) 94, 1년 고점에서 -2.1%"
+     }
+    ]
+   },
+   {
+    "n": "메모리",
+    "sub": "고대역폭",
+    "note": "AI 칩 하나마다 고대역폭 메모리가 꼭 붙어요. 2027년 치가 매진이라 공급이 병목이에요. 다만 범용 D램·낸드 현물값은 꺾였어요.",
+    "cos": [
+     "마이크론 MU",
+     "SK하이닉스"
+    ],
+    "why": [
+     {
+      "nm": "마이크론 MU",
+      "why": "분기 매출 636억 달러(+366%), 다음 약 680억 안내. 그래도 주가는 석 달 -34%"
+     },
+     {
+      "nm": "SK하이닉스",
+      "why": "고대역폭 메모리 대표 공급사. 주가 석 달 -35.1%, 50일선 아래"
+     }
+    ]
+   },
+   {
+    "n": "빚 짓기",
+    "sub": "압박 쪽",
+    "note": "빚으로 짓는 쪽은 금리 인상과 신용 하락에 돈값이 올라가요. 돈을 버는 곳이 아니라 막히는 자리예요. 큰손 보증이 있는 빚만 아직 모여요.",
+    "cos": [
+     "오라클 ORCL",
+     "코어위브 CRWV"
+    ],
+    "why": [
+     {
+      "nm": "오라클 ORCL",
+      "why": "분기 투자 308억 달러에 영업현금은 64억. 1년 고점에서 -54.4%"
+     },
+     {
+      "nm": "코어위브 CRWV",
+      "why": "메타가 뒤에 선 대출만 잘 모여요. 1년 고점에서 -61.1%, 한 달 +12.2%"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "마이크론 분기 636억·다음 680억±15억 달러: 맞음 (StockAnalysis 12/17에선 약 680억, 8-K 범위는 665~695억)",
+   "2027년 고대역폭 메모리 매진: 맞음 (INSIDE·StockAnalysis 12/17)",
+   "브로드컴 AI 223억 +245%: 맞음. 자체 안내보다 6억 달러 많았고 다음 분기는 260억이에요 (FourWeekMBA·Crypto Briefing)",
+   "연준 12/09 4.00~4.25%: 맞음. 0.25%p 올렸고 2027년 중간값은 4.6%예요 (Advisor Perspectives)",
+   "테라울프 채권 10.25%: 맞음. 12/28 결제는 2차 출처 한 곳만 '완료'라고 해 확인 못 함"
+  ],
+  "src": [
+   {
+    "t": "Trump says he won't sign chip export control bill but will let it become law",
+    "u": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
+    "d": "2026-12-28"
+   },
+   {
+    "t": "A new law will bar advanced AI chip sales to China starting Jan. 1",
+    "u": "https://cbsnews.com/news/export-controls-modernization-act-ai-chips-china",
+    "d": "2026-12-29"
+   },
+   {
+    "t": "What The New Chip Export Bill Means For China (And For Us)",
+    "u": "https://www.forbes.com/sites/timbajarin/2026/12/29/what-the-new-chip-export-bill-means-for-china-and-for-us/",
+    "d": "2026-12-29"
+   },
+   {
+    "t": "Micron revenue grows 366% to $63.6B and guides to $68B",
+    "u": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "Micron sees the memory shortage tightening into 2028 after a record quarter",
+    "u": "https://thenextweb.com/news/micron-record-quarter-memory-shortage-2028",
+    "d": "2026-12-17"
+   },
+   {
+    "t": "Broadcom forecasts $38.7B quarter as AI chip revenue more than triples",
+    "u": "https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Broadcom Raises FY 2027 AI Guidance to $125 Billion",
+    "u": "https://futurumgroup.com/insights/broadcom-raises-fy-2027-ai-guidance-to-125-billion-as-xpus-take-share/",
+    "d": "2026-12-10"
+   },
+   {
+    "t": "Fed's Interest Rate Decision: December 9, 2026",
+    "u": "https://www.advisorperspectives.com/dshort/updates/2026/12/09/feds-interest-rate-decision-december-9-2026?topic=inflation",
+    "d": "2026-12-09"
+   },
+   {
+    "t": "Anthropic to Pay $89M a Year as TeraWulf Prices at 10.25%",
+    "u": "https://fourweekmba.com/ai-anthropic-to-pay-89m-a-year-as-terawulf-prices-at-10-25/",
+    "d": "2026-12-15"
+   },
+   {
+    "t": "S&P cuts Nvidia from AA to AA- over weak controls and export probes",
+    "u": "https://stockanalysis.com/news/nvidia-credit-rating-cut-sp-aa-minus/",
+    "d": "2026-12-22"
+   }
+  ],
+  "px": {
+   "NVDA": 136.67,
+   "TSM": 341.38,
+   "AVGO": 393.69,
+   "MSFT": 462.17,
+   "AMZN": 271.84,
+   "GOOGL": 282.05,
+   "005930.KS": 176100.0,
+   "000660.KS": 1124000.0,
+   "VRT": 180.58,
+   "ETN": 331.14,
+   "267260.KS": 575000.0,
+   "010120.KS": 156600.0,
+   "CARR": 49.4,
+   "MOD": 253.54,
+   "MRVL": 157.96,
+   "COHR": 244.52,
+   "LITE": 620.41,
+   "FN": 335.39,
+   "MTSI": 229.15,
+   "009150.KS": 888000.0,
+   "AMKR": 29.83,
+   "222800.KQ": 98900.0,
+   "353200.KS": 77800.0,
+   "042700.KS": 162000.0,
+   "AMAT": 291.13,
+   "TER": 217.18,
+   "058470.KQ": 53600.0,
+   "095340.KQ": 108600.0,
+   "CRWV": 53.82,
+   "BE": 210.36,
+   "WMB": 74.04,
+   "KMI": 34.04,
+   "ET": 19.52,
+   "126340.KQ": 103900.0,
+   "089890.KQ": 29150.0,
+   "006400.KS": 473500.0,
+   "373220.KS": 367000.0,
+   "000500.KS": 232500.0,
+   "001440.KS": 21500.0,
+   "298040.KS": 2231000.0,
+   "062040.KS": 141300.0,
+   "GEV": 807.05,
+   "PWR": 669.24,
+   "LRCX": 175.84,
+   "KLAC": 137.29,
+   "ASML": 1367.67,
+   "240810.KQ": 69400.0,
+   "084370.KQ": 68600.0,
+   "281820.KS": 103300.0,
+   "FLNC": 6.04,
+   "ORCL": 113.42,
+   "ANET": 233.24,
+   "420770.KQ": 85200.0,
+   "MU": 698.22,
+   "CEG": 270.99,
+   "VST": 142.48,
+   "TLN": 437.03,
+   "034020.KS": 55800.0
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-12-28",
+    "t": "트럼프가 서명 없이 칩 수출 규제법을 그대로 법으로 두어 1/1부터 시행돼요",
+    "hit": "엔비디아 블랙웰 중국 판매 금지, H200 같은 아래 칩은 따로 허가를 받아야 해요. 동맹국 장비사(에이에스엠엘)는 150일 안에 맞춰야 해요",
+    "who": [
+     {
+      "n": "ABC News",
+      "d": "2026-12-28",
+      "u": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-12-29",
+    "t": "새 수출법도 상무부가 의회에 15일 전에 알리면 아래 등급 칩 수출은 허가할 수 있어요. 어기면 벌금이 거래액의 최대 4배로 2배 늘었어요",
+    "s": "Forbes",
+    "u": "https://www.forbes.com/sites/timbajarin/2026/12/29/what-the-new-chip-export-bill-means-for-china-and-for-us/"
+   },
+   {
+    "b": "메모리",
+    "d": "2026-12-17",
+    "t": "마이크론 최고경영자는 2027·2028년 모두 메모리 수요가 공급보다 많다고 했어요. 지금 협상은 대부분 2028년 물량이래요",
+    "s": "The Next Web",
+    "u": "https://thenextweb.com/news/micron-record-quarter-memory-shortage-2028"
+   },
+   {
+    "b": "",
+    "d": "2026-12-22",
+    "t": "엔비디아 등급을 내린 이유는 돈이 아니라 내부 통제·수출 조사예요. 무디스는 11/18에 Aa1을 유지해 S&P보다 두 단계 높아요",
+    "s": "StockAnalysis",
+    "u": "https://stockanalysis.com/news/nvidia-credit-rating-cut-sp-aa-minus/"
+   }
+  ],
+  "applied": true
  }
 ]
