@@ -4079,8 +4079,11 @@ mine.live=async()=>{const V=$('view'),busy=()=>!!document.activeElement&&/^(INPU
   mine.on=1;try{const key=d=>((d.querySelector('summary')||d).textContent||'').replace(/[\d.,+\-%$]/g,''),was=[...V.querySelectorAll('details[open]')].map(key),y0=scrollY;[...loadMine().map(h=>h.s),'SPY','KRW=X'].forEach(s=>{delete QC[s]});
     await softRefresh();const N=$('view'),o=(LSTATE.mine||{}).open||null,on=N.querySelector('.rowi[aria-expanded="true"]'),sh=on?on.dataset.s:null;if(tab==='mine'&&o!==sh){const b=[...N.querySelectorAll('.rowi')].find(x=>x.dataset.s===(o||sh));if(b)b.click()}
     N.querySelectorAll('details').forEach(d=>{if(!d.open&&was.includes(key(d)))d.open=true});if(tab==='mine'&&Math.abs(scrollY-y0)>1)scrollTo(0,y0)}catch(e){console.error(e)}mine.on=0};
-const softRefresh=async()=>{const RUN={today:()=>todayTab(),watch:()=>watch($('view')),mine:()=>mine($('view')),mkt:()=>market($('view')),flow:()=>flowTab()},t0=tab,run=RUN[t0];if(!run)return;
-  const old=$('view'),r=old.getBoundingClientRect(),nv=old.cloneNode(false),st0=old.getAttribute('style');
+// 12/31 해기 "가끔 화면이 사라지는 경우가 있네": 새로 그리기 둘이 겹치면 뒤엣것이 아직 안 보이는 상자를 '지금 화면'으로 알고 그 숨김 스타일을 새 화면에 되돌려 놓아 화면이 빈 채로 남았음.
+// 옆으로 미는 중에 겹쳐도 밀려 있던 위치가 새 화면에 남았음. → 한 번에 하나만 돌고, 바꿔 끼울 때 상자 스타일은 늘 비움(#view에 직접 넣는 스타일은 넘기기 움직임뿐)
+const softRefresh=async()=>{while(softRefresh.p)await softRefresh.p;let fin;softRefresh.p=new Promise(r=>{fin=r});try{await softRefresh1()}finally{softRefresh.p=null;fin()}};
+const softRefresh1=async()=>{const RUN={today:()=>todayTab(),watch:()=>watch($('view')),mine:()=>mine($('view')),mkt:()=>market($('view')),flow:()=>flowTab()},t0=tab,run=RUN[t0];if(!run)return;
+  const old=$('view'),r=old.getBoundingClientRect(),nv=old.cloneNode(false);
   nv.style.cssText=`position:fixed;left:${r.left}px;top:${Math.max(0,r.top)}px;width:${r.width}px;visibility:hidden;pointer-events:none`;old.parentNode.insertBefore(nv,old);
   const wait=ms=>new Promise(r=>setTimeout(r,ms)),t1=Date.now();let fin=false,last=Date.now();
   // 다 채워진 뒤에 바꿔 끼움: 그리기가 끝났고 · '불러오는 중'(.loading)이나 기다리는 칸([data-wait])이 없고 · 0.45초 동안 새 화면이 더 안 바뀜.
@@ -4089,7 +4092,7 @@ const softRefresh=async()=>{const RUN={today:()=>todayTab(),watch:()=>watch($('v
   try{Promise.resolve().then(run).catch(()=>{}).then(()=>{fin=true});
     while(tab===t0&&Date.now()-t1<12000&&(!fin||nv.querySelector('.loading,[data-wait]')||Date.now()-last<450))await wait(90)}catch(e){}
   mo.disconnect();
-  if(old.isConnected)old.remove();if(st0==null)nv.removeAttribute('style');else nv.setAttribute('style',st0);VMO.disconnect();VMO.observe(nv,{childList:true})};
+  if(old.isConnected)old.remove();nv.removeAttribute('style');VMO.disconnect();VMO.observe(nv,{childList:true});if(softRefresh.swap)softRefresh.swap(nv)};
 (()=>{const P=el('div',{class:'ptr','aria-hidden':'true',text:'당겨서 새로고침'});document.body.append(P);let y0=null,dy=0,busy=false;
   const ok=()=>!busy&&(!NAVD||tab==='mkt')&&['today','watch','mine','mkt','flow'].includes(tab)&&(window.scrollY||document.documentElement.scrollTop||0)<=0,set=v=>{P.style.transform=`translate(-50%,${v}px)`};
   addEventListener('touchstart',e=>{y0=ok()&&e.touches.length===1?e.touches[0].clientY:null;dy=0},{passive:true});
@@ -4105,28 +4108,29 @@ let nbarUp=()=>{};{const nb=$('nbar'),h=document.querySelector('h1');let q=0;con
 const VMO=new MutationObserver(()=>{nbarUp();const hd=document.querySelector('header'),f=$('view').firstElementChild,old=hd.querySelector('.back');if(f&&f.classList.contains('back')){if(old&&old!==f)old.remove();hd.prepend(f)}else if(old&&!NAVD)old.remove()});VMO.observe($('view'),{childList:true});$('tToday').addEventListener('click',todayTab);$('tFlow').addEventListener('click',flowTab);flowBadge();$('tHome').addEventListener('click',home);$('setB').addEventListener('click',settings);$('tLib').addEventListener('click',lib);$('tPrac').addEventListener('click',prac);$('tMine').addEventListener('click',()=>mine($('view')));$('tWatch').addEventListener('click',()=>watch($('view')));$('tSurge').addEventListener('click',()=>surge($('view')));
 // 옆으로 밀어서 탭 넘기기: 드래그하는 동안 화면이 손가락을 따라오고, 놓으면 넘어가거나 제자리로 돌아온다
 (()=>{const ORDER=['home','prac','surge','watch','mine','lib'],GO={surge:()=>surge($('view')),home:()=>home(),prac:()=>prac(),watch:()=>watch($('view')),mine:()=>mine($('view')),lib:()=>lib()};
-  const V=$('view');let sx=0,sy=0,st=0,ok=false,drag=false,dx=0;
+  let V=$('view'),sx=0,sy=0,st=0,ok=false,drag=false,dx=0;
   const idx=()=>ORDER.indexOf(tab==='paper'?'prac':tab);
   // 안쪽에 옆으로 스크롤되는 칸이 있으면 그 칸이 손가락을 가져간다(탭 넘기기 안 함)
   const hscroll=n=>{for(;n&&n!==V;n=n.parentElement){const o=getComputedStyle(n).overflowX;if((o==='auto'||o==='scroll')&&n.scrollWidth>n.clientWidth+1)return true}return false};
   const set=(x,anim)=>{V.style.transition=anim?'transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s':'none';V.style.transform=x?`translateX(${x}px)`:'';V.style.opacity=x?String(Math.max(.35,1-Math.abs(x)/innerWidth*.9)):''};
   // 손가락 하나(포인터)만 따라간다. 시작할 때마다 이전 상태를 지워서, 한 번 넘긴 뒤에도 다음 넘기기가 막히지 않게 한다
   let pid=null,busy=0,tm=0,noclick=0;
-  V.addEventListener('click',e=>{if(Date.now()<noclick){e.stopPropagation();e.preventDefault()}},true);
+  const noClick=e=>{if(Date.now()<noclick){e.stopPropagation();e.preventDefault()}};
   const clean=()=>{clearTimeout(tm);V.style.transition='';V.style.transform='';V.style.opacity=''};
-  V.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(Date.now()<busy)return;const tg=e.target;
+  const down=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(Date.now()<busy)return;const tg=e.target;
     pid=null;drag=false;dx=0;clean();
     if(idx()<0||tg.closest('canvas,input,textarea,select,.fbar,.steps,.opts')||document.querySelector('#view .top')||hscroll(tg))return;
-    pid=e.pointerId;sx=e.clientX;sy=e.clientY;st=Date.now()},{passive:true});
-  V.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const mx=e.clientX-sx,my=e.clientY-sy;
+    pid=e.pointerId;sx=e.clientX;sy=e.clientY;st=Date.now()};
+  const move=e=>{if(e.pointerId!==pid)return;const mx=e.clientX-sx,my=e.clientY-sy;
     if(!drag){if(Math.abs(mx)<10&&Math.abs(my)<10)return;if(Math.abs(my)>Math.abs(mx)){pid=null;return}drag=true}
-    const i=idx(),edge=(mx>0&&i===0)||(mx<0&&i===ORDER.length-1);dx=edge?mx*.25:mx;set(dx,false)},{passive:true});
+    const i=idx(),edge=(mx>0&&i===0)||(mx<0&&i===ORDER.length-1);dx=edge?mx*.25:mx;set(dx,false)};
   const end=e=>{if(e.pointerId!==pid)return;pid=null;if(!drag)return;drag=false;noclick=Date.now()+350;const i=idx(),j=i+(dx<0?1:-1),fast=Date.now()-st<300&&Math.abs(dx)>40;
     if((Math.abs(dx)>innerWidth*.28||fast)&&j>=0&&j<ORDER.length){hap('tick');const w=innerWidth*(dx<0?-1:1);busy=Date.now()+420;set(w,true);
       tm=setTimeout(()=>{GO[ORDER[j]]();window.scrollTo({top:0});set(-w*.6,false);requestAnimationFrame(()=>requestAnimationFrame(()=>set(0,true)));tm=setTimeout(clean,260)},200)}
     else{set(0,true);tm=setTimeout(clean,240)}};
   const cancel=e=>{if(e&&e.pointerId!==undefined&&e.pointerId!==pid)return;const was=drag;pid=null;drag=false;dx=0;if(was){set(0,true);tm=setTimeout(clean,240)}else clean()};
-  V.addEventListener('pointerup',end,{passive:true});V.addEventListener('pointercancel',cancel,{passive:true});
+  const bind=()=>{V.addEventListener('click',noClick,true);V.addEventListener('pointerdown',down,{passive:true});V.addEventListener('pointermove',move,{passive:true});V.addEventListener('pointerup',end,{passive:true});V.addEventListener('pointercancel',cancel,{passive:true})};bind();
+  softRefresh.swap=n=>{if(n===V)return;pid=null;drag=false;dx=0;V=n;bind()};
   window.addEventListener('pageshow',()=>cancel());
 })();
 
