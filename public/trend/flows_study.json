@@ -1,246 +1,6 @@
 [
  {
   "d": "2026-12-19",
-  "id": "agent",
-  "k": "AI 에이전트",
-  "new": false,
-  "q": "AI 에이전트 물길로 오는 돈이 정말 AI 보안·신원 매출 때문인가, 메모리·계약 자동화도 같은 이유로 묶이나",
-  "reason": "공부 뒤 큰 소식 3건: Should You Sell Palantir Stock After Michael Burry's Latest  / Is Palantir's Slowing Contract Growth a Warning Sign or a Mi",
-  "flowing": "mixed",
-  "flow_note": "팔로알토 한 달 +50.7%로 업종 그룹 1위, 옥타·세일포인트·클라우드플레어 50일선 위에 주가 힘 94~97. 메모리 3종목은 석 달 -28~-57%예요. 큰 거래량 상승 28·하락 29로 팽팽해요.",
-  "num": {
-   "n": 11,
-   "r1m": 20.7,
-   "r3m": 13.1,
-   "a50": 8,
-   "a200": 8,
-   "a50h": [
-    2,
-    4,
-    8
-   ],
-   "acc": 28,
-   "dis": 29,
-   "pw": 3,
-   "tr": "up"
-  },
-  "hyp": [
-   {
-    "t": "에이전트 보안·신원 매출이 실제로 붙기 시작했어요",
-    "for": [
-     "세일포인트 AI 반복매출이 한 분기 약 5000만 늘어 1억2000만 달러 넘음, 연말 목표 1억 조기 달성 (회사 발표·2026-12-08)",
-     "팔로알토 AI 보안(Prisma AIRS) 연간 반복매출 약 1억7000만, 한 분기 새 +45% (Zacks·2026-11-18)",
-     "크라우드스트라이크 순신규 반복매출 4억1920만 달러로 사상 최대 +58%, 에이전트 보안 제품 반응 강하대요 (pulse2·2026-11-23)"
-    ],
-    "against": [
-     "옥타는 에이전트 매출이 아직 작다고 직접 말했고 매출은 +12%예요 (Motley Fool·2026-12-02)",
-     "팔로알토 올해 차세대 보안 반복매출 안내 +26~27%로 1분기 +66%보다 크게 느려요 (Zacks·2026-11-18)",
-     "크라우드스트라이크는 좋은 실적에도 발표 뒤 주가 -12.7% (webull·2026-11-23)"
-    ],
-    "conf": "높음"
-   },
-   {
-    "t": "12/2 정부 양자 내성 암호 경고가 12월 보안주를 밀었어요",
-    "for": [
-     "국가안보국이 12/2 '양자 내성 암호로 즉시 옮겨라' 지침을 냄 (Defense One·2026-12-02)",
-     "앤트로픽이 11/30 격자 암호 약점 증명 2건 공개, 보안주 대부분 이틀 새 올랐대요 (stockanalysis·2026-12-02)"
-    ],
-    "against": [
-     "앤트로픽은 '지금 쓰는 보안에 실제 영향은 없다'고 했고, 정부도 어떤 발견 때문인지 밝히지 않았어요",
-     "경고가 매출로 이어진 숫자는 아직 없어요. 팔로알토 다음 날 +14%는 확인 못 함"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "메모리도 에이전트 돈을 같이 받는다",
-    "for": [
-     "마이크론 1분기 매출 636억1000만 달러 사상 최대, 2분기 안내 680억 (stocktitan·2026-12-17)"
-    ],
-    "against": [
-     "같은 날 시간외 주가 약 -8%, 상반기 설비투자 약 240억으로 줄임 (BigGo·2026-12-17)",
-     "SK하이닉스·삼성전자·샌디스크 석 달 -28~-57%, 모두 50일선 아래"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "found",
-  "sum": "돈은 AI 보안·신원으로 와요. 세일포인트(1억2000만)·팔로알토(1억7000만)·크라우드스트라이크(순신규 +58%)가 따로 맞고 주가 힘도 업종 1위예요. 12월 급등엔 정부 암호 경고 몫이 있고 메모리는 따로 빠져요. 도큐사인은 17.4%는 맞지만 매출 +9.6%에 에이전트 매출 숫자가 없어 갈래에서 빼요.",
-  "why": "에이전트가 일하려면 무엇을 해도 되는지 검사할 신원·보안이 먼저 필요해요. 세일포인트 AI 반복매출이 한 분기 약 5000만 늘어 1억2000만(12/8), 팔로알토 AI 보안이 약 1억7000만으로 한 분기 +45%(11/18), 크라우드스트라이크 순신규 반복매출 사상 최대 +58%(11/23)예요. 12/2 정부 암호 경고가 주가를 더 밀었어요.",
-  "wrong": "2월 팔로알토 AI 보안이 1억7000만에서 거의 안 늘거나, 3월 세일포인트 AI 반복매출 증가가 5000만보다 크게 줄면 틀린 거예요. 암호 경고가 잊히며 보안주가 50일선 아래로 돌아가도 그래요.",
-  "next": "2월 중순 팔로알토 2분기 AI 보안 1억7000만 넘나, 2월 클라우드플레어 4분기 8억4600만, 3월 초 크라우드스트라이크 4분기, 3월 세일포인트 반복매출 13억9000만·옥타 8억3700만~8억4100만.",
-  "chain": [
-   {
-    "n": "에이전트 신원",
-    "sub": "권한 검사",
-    "note": "에이전트마다 신원과 권한을 줘야 일을 맡길 수 있어서 여기가 먼저 막혀요. 보안·신원 회사가 에이전트 수만큼 돈을 받아요.",
-    "cos": [
-     "팔로알토 PANW",
-     "세일포인트",
-     "크라우드스트라이크 CRWD",
-     "옥타 OKTA"
-    ],
-    "why": [
-     {
-      "nm": "팔로알토 PANW",
-      "why": "AI 보안 약 1억7000만, 한 분기 +45%. 매출 34억4000만 +39%. 업종 그룹 1위, 한 달 +50.7%"
-     },
-     {
-      "nm": "세일포인트",
-      "why": "AI 반복매출 1억2000만(+약 5000만). 2029 회계연도 AI 반복매출 8억 이상이 목표"
-     },
-     {
-      "nm": "크라우드스트라이크 CRWD",
-      "why": "순신규 반복매출 4억1920만 +58%, 에이전트 보안 제품 반응 강함(숫자 미공개). 주가 힘 94"
-     },
-     {
-      "nm": "옥타 OKTA",
-      "why": "남은 계약 50억1900만 +17%, 첫 에이전트 보안 계약. 에이전트 매출은 아직 작고 매출 +12%"
-     }
-    ]
-   },
-   {
-    "n": "에이전트 길",
-    "sub": "요청 통로",
-    "note": "에이전트 요청이 지나는 네트워크에서 막고 거르는 자리예요. 요청이 늘수록 쓴 만큼 돈을 받아요.",
-    "cos": [
-     "클라우드플레어 NET"
-    ],
-    "why": [
-     {
-      "nm": "클라우드플레어 NET",
-      "why": "매출 +39%, 에이전트 요청 1년 새 1700% 넘게 늘었대요. 2027년 양자 내성 전환 목표. 주가 힘 94"
-     }
-    ]
-   }
-  ],
-  "chk": [
-   "세일포인트 AI 반복매출 약 +5000만→1억2000만 달러(12/8): 맞음",
-   "팔로알토 AI 보안 출시 5분기 만에 약 1억7000만(11/18): 맞음. 고객 수는 1000곳 넘음/1100곳 넘음으로 출처마다 달라요",
-   "12/2 정부 양자 내성 암호 경고: 맞음(국가안보국 지침). 다음 날 팔로알토 약 +14%는 확인 못 함",
-   "옥타 남은 계약 50억1900만 +17%·4분기 매출 안내 8억3700만~8억4100만: 맞음",
-   "도큐사인 AI 계약관리 15.1%→17.4%, 연말 목표 19~20%: 맞음. 반복매출 증가 안내 9~9.25%예요"
-  ],
-  "src": [
-   {
-    "t": "SailPoint Q3 fiscal 2027 ARR rose 25% to 1.30 billion dollars as SaaS ARR grew 37%",
-    "u": "https://startwithidentity.com/blog/2026-12-08-sailpoint-q3-fiscal-2027-arr-rose-25-percent-to-1-30-billion-as-saas-arr-grew-37-percent/",
-    "d": "2026-12-08"
-   },
-   {
-    "t": "SailPoint posts 37% SaaS ARR surge, AI ARR tops $120M",
-    "u": "https://www.saasrise.com/news/sailpoint-posts-37-saas-arr-surge-ai-arr-tops-120m-in-q3-fy2027-5233b9a9-11f1-453d-b859-749dcdc68c6d",
-    "d": "2026-12-08"
-   },
-   {
-    "t": "Zacks: Palo Alto Networks fiscal Q1 2027",
-    "u": "https://www.zacks.com/stock/news/3032539/",
-    "d": "2026-11-18"
-   },
-   {
-    "t": "Palo Alto Networks Reports Fiscal First Quarter 2027 Financial Results",
-    "u": "https://finviz.com/news/424847/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
-    "d": "2026-11-18"
-   },
-   {
-    "t": "NSA urges faster shift to quantum-resistant encryption",
-    "u": "https://defenseone.com/threats/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption/417520",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "NSA urges an immediate push to post-quantum encryption after AI companies disclose cryptog",
-    "u": "https://stockanalysis.com/news/nsa-urges-faster-post-quantum-encryption-upgrades/",
-    "d": "2026-12-02"
-   },
-   {
-    "t": "Micron Posts Record $63.61 Billion in Fiscal Q1 2027 Revenue",
-    "u": "https://www.stocktitan.net/news/MU/micron-technology-inc-reports-record-results-for-the-first-quarter-qjlfmydl3gzl.html",
-    "d": "2026-12-17"
-   },
-   {
-    "t": "Micron's Fiscal Q1 Revenue Hits Record $63.6 Billion, Yet Shares Fall Nearly 8% After Hour",
-    "u": "https://finance.biggo.com/news/df76369d-0829-46b0-abbd-ad74d51f9acf",
-    "d": "2026-12-17"
-   },
-   {
-    "t": "CrowdStrike Reports Record ARR And Cash Flow As Falcon Platform Adoption Accelerates",
-    "u": "https://pulse2.com/crowdstrike-reports-record-arr-and-cash-flow-as-falcon-platform-adoption-accelerates/",
-    "d": "2026-11-23"
-   },
-   {
-    "t": "CrowdStrike surprises with strong Q3 CY2026 but stock drops 12.7%",
-    "u": "https://www.webull.com/news/15973514111873024",
-    "d": "2026-11-23"
-   }
-  ],
-  "px": {
-   "000660.KS": 1225000.0,
-   "SNDK": 96.55,
-   "005930.KS": 178100.0,
-   "MU": 859.81,
-   "NET": 366.05,
-   "OKTA": 212.77,
-   "PANW": 465.99,
-   "SAIL": 25.68,
-   "PLTR": 194.8,
-   "EXLS": 43.03,
-   "SHOP": 166.63
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "메모리",
-    "d": "2026-12-17",
-    "t": "마이크론이 기록 실적에도 생산 시작 비용 증가·설비투자 축소로 주가가 밀렸어요",
-    "hit": "1분기 매출 636억1000만 사상 최대에도 시간외 약 -8%. 상반기 설비투자 약 240억 달러로 낮춤",
-    "who": [
-     {
-      "n": "BigGo Finance",
-      "d": "2026-12-17",
-      "u": "https://finance.biggo.com/news/df76369d-0829-46b0-abbd-ad74d51f9acf"
-     }
-    ]
-   },
-   {
-    "b": "에이전트 신원",
-    "d": "2026-11-23",
-    "t": "크라우드스트라이크가 좋은 실적에도 주식으로 하는 큰 인수를 함께 발표하자 주가가 빠졌어요",
-    "hit": "매출 15억8000만 +28%에도 주가 -12.7%. 지스케일러를 주식 약 439억 달러에 사기로 했어요",
-    "who": [
-     {
-      "n": "Webull",
-      "d": "2026-11-23",
-      "u": "https://www.webull.com/news/15973514111873024"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "에이전트 신원",
-    "d": "2026-12-08",
-    "t": "세일포인트가 2029 회계연도에 AI 반복매출 8억 달러 이상, 전체 21억 이상을 목표로 다시 확인했어요. 지금 1억2000만의 약 7배예요",
-    "s": "Start with Identity",
-    "u": "https://startwithidentity.com/blog/2026-12-08-sailpoint-q3-fiscal-2027-arr-rose-25-percent-to-1-30-billion-as-saas-arr-grew-37-percent/"
-   },
-   {
-    "b": "에이전트 신원",
-    "d": "2026-11-23",
-    "t": "크라우드스트라이크 반복매출 62억6000만 달러, 원하는 제품을 골라 쓰는 계약(Falcon Flex) 27억9000만으로 두 배. 에이전트 보안 제품도 새로 냈어요",
-    "s": "pulse2",
-    "u": "https://pulse2.com/crowdstrike-reports-record-arr-and-cash-flow-as-falcon-platform-adoption-accelerates/"
-   },
-   {
-    "b": "",
-    "d": "2026-11-30",
-    "t": "앤트로픽이 격자 기반 암호 약점 증명 2건을 공개했지만 '지금 보안에 실제 영향은 없다'고 했어요. 정부 경고는 어떤 발견 때문인지 밝히지 않았어요",
-    "s": "Defense One",
-    "u": "https://defenseone.com/threats/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption/417520"
-   }
-  ],
-  "applied": true
- },
- {
-  "d": "2026-12-19",
   "id": "cons",
   "k": "소비재",
   "new": false,
@@ -13615,5 +13375,153 @@
    }
   ],
   "applied": true
+ },
+ {
+  "d": "2027-01-01",
+  "id": "s-gm",
+  "k": "GM재평가",
+  "new": true,
+  "q": "GM이 12월 21일 크게 오르며 신호가 난 게 자동차 산업에 돈이 오기 때문인가, GM 한 회사의 사정인가",
+  "reason": "신호는 났는데 지도에 없는 종목 · 제너럴 모터스 컴퍼니 GM (2026-12-21 신호)",
+  "flowing": "mixed",
+  "flow_note": "GM은 12/21 하루 +7.4%(거래량 1.6배), 한 달 +12.1%로 셉니다. 하지만 자동차 제조 그룹은 57위/130, 자동차 그룹 24점·부품 38점이고 추천 146종목에 완성차가 없어요.",
+  "num": {
+   "n": 0,
+   "pw": 0,
+   "tr": "flat"
+  },
+  "hyp": [
+   {
+    "t": "나스닥 이전·나스닥100 편입으로 지수 펀드 매수가 몰렸다",
+    "for": [
+     "11월 상장 시장을 뉴욕증권거래소→나스닥으로 옮기고 12/21 나스닥100에 편입, 그날 +7.4% (Benzinga·Trefis 2026-12-21)",
+     "편입일 종가 91.43달러, 그 주 +7.72% (GM Authority 2026-12-24)"
+    ],
+    "against": [
+     "지수 편입 매수는 한 번에 끝나는 수급이라 산업 이유가 아니에요",
+     "같은 업종 다른 회사로 번진다는 숫자가 없어요(업종 57위)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "2027년 자동차 이익이 다시 는다(관세 비용 안정·하이브리드)",
+    "for": [
+     "골드만삭스가 2027년 세계 자동차 이익 +20%로 보고 GM을 업종 최선호주로 꼽음 (Benzinga 2026-12-21)",
+     "올해 관세 비용은 25억~35억 달러 범위 중 낮은 쪽 예상 (GM 3분기 실적 2026-10-20)"
+    ],
+    "against": [
+     "미국 새 차 판매 2026년 약 1,600만 대로 4년 만에 첫 감소 예상, 2027년도 1,600만~1,620만 대로 거의 그대로 (Cox·Edmunds 2026-12)",
+     "자동차 그룹 24점·부품 38점으로 업종이 약해요"
+    ],
+    "conf": "낮음"
+   },
+   {
+    "t": "돈을 많이 벌어 자기 주식을 대량으로 사들여 주당이익이 커진다",
+    "for": [
+     "올해 자사주 63억 달러 매입, 희석 후 주식 수 약 8억 6,600만 주(2,700만 주 감소), 200억 달러 새 매입 승인 (GM 3분기 실적 2026-10-20)",
+     "자동차 부문 잉여현금 전망 115억~125억 달러로 올림 (2026-10-20)"
+    ],
+    "against": [
+     "GM만의 재무 선택이라 산업 흐름은 아니에요",
+     "3분기 매출은 +3%로 거의 안 늘었어요"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "partial",
+  "sum": "12월 GM 상승은 나스닥100 편입(한 번뿐인 지수 매수)과 큰 자사주 매입이라는 GM 한 회사 사정이 가장 커요. 2027년 자동차 이익이 는다는 건 골드만삭스 전망 하나뿐이고, 미국 판매는 거의 늘지 않고 업종 순위도 낮아서 산업 물길로 보기 어려워요.",
+  "why": "",
+  "wrong": "이 판단이 틀렸다면 포드·스텔란티스·부품사도 50일선 위에서 큰 거래량으로 오르고, 자동차 그룹 순위가 30위 안으로 오르며, 1월 판매가 1,650만 대 속도를 넘을 거예요.",
+  "next": "1월 초 12월 미국 판매 실적(Cox 예상 연환산 1,620만 대), 1월 말~2월 초 GM 4분기 실적과 2027년 전망(이자·세금 전 조정 이익이 150억 달러를 넘는지), 포드 4분기 실적과 주가 흐름",
+  "chain": [],
+  "chk": [
+   "신호 날 종가 91.43달러는 GM Authority·MarketXLS 12/21 종가와 맞음",
+   "이익 +176%는 조정 주당이익 기준이면 3.70달러 대 작년 2.80달러로 약 +32%예요. 작년 일회성 전기차 손실 때문에 기준이 낮은 효과로 보이지만, 작년 회계상 순이익은 직접 확인 못 함",
+   "매출 +3%는 3분기 매출 약 500억 달러, +3%와 맞음 (2026-10-20)"
+  ],
+  "src": [
+   {
+    "t": "GM Stock Jumps On Goldman's Auto Profit Call And Nasdaq-100 Debut",
+    "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64357589/gm-stock-jumps-on-goldmans-auto-profit-call-and-nasdaq-100-debut-whats-going-on",
+    "d": "2026-12-21"
+   },
+   {
+    "t": "Why Did General Motors Stock Move?",
+    "u": "https://www.trefis.com/stock/gm/articles/637698/why-did-general-motors-stock-move/2026-12-22",
+    "d": "2026-12-22"
+   },
+   {
+    "t": "GM Stock Value Analysis Dec 21 - Dec 24 2026",
+    "u": "https://gmauthority.com/blog/2026/12/gm-stock-value-analysis-performance-december-21-december-24-2026/",
+    "d": "2026-12-24"
+   },
+   {
+    "t": "GM (GM) Q3 2026 Earnings Call Transcript",
+    "u": "https://www.fool.com/earnings/call-transcripts/2026/10/20/gm-gm-q3-2026-earnings-call-transcript/",
+    "d": "2026-10-20"
+   },
+   {
+    "t": "General Motors (GM) earnings Q3 2026",
+    "u": "https://www.cnbc.com/2026/10/20/general-motors-gm-earnings-q3-2026.html",
+    "d": "2026-10-20"
+   },
+   {
+    "t": "New vehicle sales in US projected to fall for first time in four years",
+    "u": "https://fordauthority.com/2026/12/new-vehicle-sales-in-us-projected-to-fall-for-first-time-in-four-years/",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "Cox forecasts modest growth in 2027: 16.2 million in sales",
+    "u": "https://news.dealershipguy.com/p/cox-forecasts-modest-growth-in-2027-16-2-million-in-sales",
+    "d": "2026-12-16"
+   },
+   {
+    "t": "Edmunds forecasts 16 million",
+    "u": "https://www.cbtnews.com/edmunds-forecasts-16-million/",
+    "d": "2026-12"
+   }
+  ],
+  "px": {},
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "",
+    "d": "2026-12-16",
+    "t": "미국 새 차 판매가 4년 만에 처음 줄 것이라는 전망",
+    "hit": "Cox 기준 2026년 연환산 1,600만 대로 2025년(약 1,630만 대)보다 적고, 2027년도 1,620만 대로 거의 그대로",
+    "who": [
+     {
+      "n": "Ford Authority (Cox ",
+      "d": "2026-12-16",
+      "t": "미국 새 차 판매가 4년 만에 처음 줄 것이라는 전망",
+      "u": "https://fordauthority.com/2026/12/new-vehicle-sales-in-us-projected-to-fall-for-first-time-in-four-years/"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2026-10-20",
+    "t": "GM은 올해 자사주 63억 달러를 사서 주식 수를 2,700만 주 줄였고, 200억 달러를 더 살 수 있게 승인했어요. 시가총액의 25% 넘는 크기예요",
+    "s": "TradingKey (GM 3분기 실",
+    "u": "https://www.tradingkey.com/news/transcripts/262226615-tradingkey"
+   },
+   {
+    "b": "",
+    "d": "2026-10-20",
+    "t": "올해 관세 비용은 25억~35억 달러 범위 중 낮은 쪽, 전기차 관련 비용은 2025년 중반부터 누적 74억 달러예요. 올해 전기차 손실은 10억~15억 달러 줄 것으로 봐요",
+    "s": "Motley Fool (GM 3분기 ",
+    "u": "https://www.fool.com/earnings/call-transcripts/2026/10/20/gm-gm-q3-2026-earnings-call-transcript/"
+   },
+   {
+    "b": "",
+    "d": "2026-12-21",
+    "t": "골드만삭스가 2027년 세계 자동차 이익이 20% 늘 것으로 보고(비용 안정·하이브리드 판매) GM을 업종 최선호주로 꼽았어요",
+    "s": "Benzinga",
+    "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64357589/gm-stock-jumps-on-goldmans-auto-profit-call-and-nasdaq-100-debut-whats-going-on"
+   }
+  ],
+  "applied": false
  }
 ]

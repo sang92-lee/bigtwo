@@ -1,8 +1,8 @@
 {
- "t": "2026-12-31T22:27:31+09:00",
+ "t": "2027-01-01T00:27:26+09:00",
  "n": 404,
- "new": 5,
- "fails": 2,
+ "new": 4,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -240,94 +240,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 17:08",
-   "s": "012450.KS",
-   "nm": "한화에어로스페이스",
-   "f": "space",
-   "fk": "우주",
-   "b": "",
-   "t": "한화에어로스페이스, 공급계약 유보기한 2027년 말로 연장… 계약금액 등 비공개 - 파이낸스투데이",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB1MDgzbVFZdnhhZUM3LVAwVTBIUFViWUozZURIV2pxa1pPR1Q2cmNKcy03QWhoN2ZTT3V0dWwxVEVKNzJWbVdyWHFNazI0Uy1Iai1DV3gwVHQ2Ync1a1dtZmtMVWdRellBWTJfNQ?oc=5",
-   "src": "파이낸스투데이",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "파이낸스투데이"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 17:09",
-   "s": "CSCO",
-   "nm": "시스코",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "CSCO Stock Heads For Best Year Since 2003 — Cisco Product Chief Warns AI Agents Could Push Cybersecurity Into A ‘Larger Market Than Coding’",
-   "u": "https://stocktwits.com/news-articles/markets/equity/csco-stock-cisco-ai-opportunity-cyberattack-post-quantum-cryptocragy-tokens/cNdKLLLRae5?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "srcs": [
-    "https://stocktwits.com/news-articles/markets/equity/csco-stock-cisco-ai-opportunity-cyberattack-post-quantum-cryptocragy-tokens/cNdKLLLRae5"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-23 17:12",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "구광모, AI 승부수 띄웠는데, LG전자 냉각 수주 3조에도 공조 영업익 2186억 증발… 투자부담·수익악화 '이중고' - 필드뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1xdjk4cWtUME1tNWNyZG9pQnJFYnRlY203QS1zTGpnV0FtLVJjTE1hVnBuTFdEQmx0LU45eUhwWWNqYXJJeDA0dXJkS0ZBclRLXy15VG94MXBqc3phTEhQeE9ZVGpUUm1o0gFsQVVfeXFMUGp2b0t3bThTWS1JdlRPdUoyMmZqUXl0bHluMnNYOGlocjR4dTdld0I0NTR4TDJhajU4SHN6VVNoQXU5X0FzSEl1RHUtLUVvYmU5bWZ3d2JZZlZlbXNWS21USXlKbG5vSFBoOHgw?oc=5",
-   "src": "필드뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 0,
-   "srcs": [
-    "필드뉴스"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 17:14",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "삼성전자·SK하이닉스, 메모리 장기 공급계약 최장 7년으로 연장 - Traders Union",
-   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxOOW44SGJDUXRJQTRvLUxUR3hSVkhFRWJZUndzdkVUOWYtZFRNdVd2Y0NSWG5LX2NCZWNEUG1BbWg3ZTJEYlFOSDNlTDBrTXoySVc1RjVLeHN2OHY1VFYwSHladTlIOTFfOXhtT2NGYXRveTlqR3JaOWVGbm9wdWtpR2dFVS0ycWVfSndXb0xKMU1OZmItS0dNSXhKUDY4dw?oc=5",
-   "src": "Traders Union",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "Traders Union"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 17:17",
@@ -6141,6 +6053,28 @@
    "lvw": "일어난 일인지 제목으로 모름"
   },
   {
+   "d": "2026-12-29 17:00",
+   "s": "007660.KS",
+   "nm": "이수페타시스",
+   "f": "",
+   "fk": "",
+   "b": "",
+   "t": "증설, 또 증설... 이수페타시스, 7공장 투자협약 - 디일렉",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1wNmRiV0ljVXRQOTZ2SHJOd2RjSkx2RU1yVDJRS0RkaldCXzBRWUlnS2x2SG1DQV9POVdmS3JKczdBVUtKd3hBcU16cFVUNHJLaFVCOElWelVpMXhsNzVDbklVbEFWZw?oc=5",
+   "src": "디일렉",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "디일렉"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
    "d": "2026-12-29 17:07",
    "s": "207940.KS",
    "nm": "삼성바이오로직스",
@@ -9149,6 +9083,72 @@
    "kind": "",
    "step": "",
    "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-31 22:26",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "Anthropic CEO Delivers Stark AI Warning as Hack Threat Reaches 3 Firms",
+   "u": "https://finance.yahoo.com/technology/ai/articles/anthropic-ceo-delivers-stark-ai-132601336.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/anthropic-ceo-delivers-stark-ai-132601336.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 22:36",
+   "s": "PLTR",
+   "nm": "팔란티어 PLTR",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "에이전트 일터",
+   "t": "Palantir stock hits record high as its biggest Pentagon contract surges",
+   "u": "https://finance.yahoo.com/technology/article/palantir-stock-hits-record-high-as-its-biggest-pentagon-contract-surges-133636052.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/article/palantir-stock-hits-record-high-as-its-biggest-pentagon-contract-surges-133636052.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2027-01-01 00:07",
+   "s": "352820.KS",
+   "nm": "하이브",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "",
+   "t": "하이브, 허스트중앙 인수 우협 선정…패션·뷰티 광고 지형 변화 예고 - 테넌트뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE44T0JzX1h0eWFnQzM1WGlmUFI3M1NibzA4X1lBaVhfc2tJcHJrVzFPS3Bva2ZoRnByT2RmZHc3d3ZqSHNlWTd1VFBrb2s?oc=5",
+   "src": "테넌트뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "테넌트뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   }
  ]
 }
