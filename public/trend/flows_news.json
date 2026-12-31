@@ -1,7 +1,7 @@
 {
- "t": "2026-12-31T09:34:00+09:00",
+ "t": "2026-12-31T12:27:29+09:00",
  "n": 404,
- "new": 16,
+ "new": 10,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -222,226 +222,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 11:40",
-   "s": "ANT",
-   "nm": "앤트로픽 ANT",
-   "f": "agent",
-   "fk": "AI 에이전트",
-   "b": "최전선 모델",
-   "t": "Anthropic’s $230 billion selloff vindicates a warning to Nasdaq investors",
-   "u": "https://www.thestreet.com/investing/anthropics-230-billion-loss-is-what-investor-advocates-warned-nasdaq-and-qqq-investors-about?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": true,
-   "srcs": [
-    "https://www.thestreet.com/investing/anthropics-230-billion-loss-is-what-investor-advocates-warned-nasdaq-and-qqq-investors-about"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-23 11:58",
-   "s": "010120.KS",
-   "nm": "LS ELECTRIC",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "전력",
-   "t": "수주는 쌓이는데 현금은 마른다…LS전선, 아홉 달 새 차입 1조2853억원 늘어 - 폴리뉴스 Polinews",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1hWkJwNU9VclNBLTFtR1hPckdSaDFkeWxIZjFReEZHcmU1b0l6bUhqQWl1S3RiQlVGcDg4bF9ZbzI4bGZkN01TMXBuS1VfRHdzT09IRVdhSUZJWlFvZ0k5LWo4c1c1cjlhckFJZm13?oc=5",
-   "src": "폴리뉴스 Polinews",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "srcs": [
-    "폴리뉴스 Polinews"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 12:00",
-   "s": "105560.KS",
-   "nm": "KB금융",
-   "f": "fin",
-   "fk": "금융",
-   "b": "",
-   "t": "KB금융은 5조원 벌고 하나금융은 수천억 적자... 보험사 인수의 명암 - 금융경제신문",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBkSTA2ZGNaYUhkbUZPMmlDMDFCY0R2cG5KNDRZUWZfSXBpRXNfMzNpUDliaENQRlJObGw2dGdWVVAzajY4RjZDc0JsXzdzZ0gzT0xFUGxxNF93SG9mV3J3cmlYTkNXTE9VeU52atIBb0FVX3lxTE5iQmN6bFlUcGJ4Z1ZXcFUySTVrMkJoNl9BeWRBaGw2T0Yxd3Y1aVE1QjBIYkpnZVo1bHM2S2J3SV9QTERnOUlTYkRaalh1Wml4RUFjN1lsT2MxT1Vwb1F4Y3d4WWZnOGh1ZGV2MDIzdw?oc=5",
-   "src": "금융경제신문",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "srcs": [
-    "금융경제신문"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
-  },
-  {
-   "d": "2026-12-23 12:24",
-   "s": "005380.KS",
-   "nm": "현대차",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "",
-   "t": "현대모비스, 현대차·기아 외 수주 2년 새 5.6배…독자 성장 가속 - PRESS9",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1MZlcyTUdCamJhRHpQVnF2ZTdEOEkyTWdaM1VuRXozLWQyY3JqU2pzXzQxUC1RaXBhWU5iREcyXzhQcWFZakNDSEVuSkpkNXBVYXJRdFlJaU1IbUpmRWFxcUtlemRvdw?oc=5",
-   "src": "PRESS9",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "PRESS9"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 12:24",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스, 현대차·기아 외 수주 2년 새 5.6배…독자 성장 가속 - PRESS9",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1MZlcyTUdCamJhRHpQVnF2ZTdEOEkyTWdaM1VuRXozLWQyY3JqU2pzXzQxUC1RaXBhWU5iREcyXzhQcWFZakNDSEVuSkpkNXBVYXJRdFlJaU1IbUpmRWFxcUtlemRvdw?oc=5",
-   "src": "PRESS9",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "PRESS9"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 13:56",
-   "s": "035760.KQ",
-   "nm": "CJ ENM",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "드라마",
-   "t": "상장·합병 복잡해진 CJ올리브영…CJ 3세 승계 새변수 - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1rNWhhYUFGQ2NudmdTYkxZc0FzNWZUZG5WRjd5MXpDTDZfUlgzdE1VWk5kalVBTUNhaW9Bc1lBSW1GZlJ4Z1FOdW1OZlFUUjRtZUNsOVE5NU1MaWIt?oc=5",
-   "src": "뉴스핌",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "뉴스핌"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 13:59",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스, 아틀라스 경쟁사도 잠재 고객…CES서 로봇 수주전 - PRESS9",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE80R282S2FsV1hIOEN4NVhuWVZYcEVONTl0NmRfS19TbHdtZjJOdkU0M2k2RVZSTXFUc3p5YmpBZm9tZ3JFOUU4UGVwaXFTRkNVZUFhYXB5UzJxTXpxSGRrb2RWaWh4dw?oc=5",
-   "src": "PRESS9",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "PRESS9"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 14:00",
-   "s": "005930.KS",
-   "nm": "삼성전자",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "멜콘, 삼성전자에 초정밀 정제제어시스템 공급 계약 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5qNzdPUHdraXYzNDFIOEY1a1p2SngwSVE0THJxVmJpTm9fRTFvUnpRWmt6LVlrOEJTLUZBV3RLbFZsSy1KSGptamFHajF3dXhzVjYzT0V5OHhnR210d0h4SXVNNHBqLWd5MkhFSlBPVkpLdw?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "톱스타뉴스"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 14:00",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "현대모비스, 현지 R&D 앞세워 글로벌 수주전…북미 '빅3' 공략 - PRESS9",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5fRmE5V1BtMFc0ZDY5WVVOVTI2R1U5aFR2dDZOS3VLOTV2MXdtRzczejNXZEtUdDZkcDhmQkpBZ2FTc1A3ZkVlYWw4TG5NTVVqaFFVeG54Yl9DTDJZOE9iSm1MRTVXUQ?oc=5",
-   "src": "PRESS9",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "PRESS9"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
-   "d": "2026-12-23 14:02",
-   "s": "042660.KS",
-   "nm": "한화오션",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "한화엔진, 한화오션과 1757억5261만원 규모 선박용 엔진 공급계약 체결 - 디지털투데이",
-   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9zM2s1VmNwOURscXNxNm1DWUZ1bU5wSUljdjlNb0VvbzJtcU9uc1BXMkFrV3RLWlVYbjVqTDg1UmFHTGpNRE9ZOGdFb3V3TEh3eUY3V2gzUk50VEhtaGJCcHBTbl82Wkk2Vm5Sb2ZvQTNjV3VOb0lpY0p6OA?oc=5",
-   "src": "디지털투데이",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 0,
-   "srcs": [
-    "디지털투데이"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 14:10",
@@ -6695,9 +6475,11 @@
     "FA저널",
     "현대경제신문",
     "뉴스핌",
-    "데일리바이트"
+    "데일리바이트",
+    "한국공공정책신문",
+    "증권플러스"
    ],
-   "more": 7,
+   "more": 9,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -7433,9 +7215,10 @@
     "화이트페이퍼",
     "이뉴스투데이",
     "웹이코노미",
-    "M포스트"
+    "M포스트",
+    "파이낸셜뉴스"
    ],
-   "more": 8,
+   "more": 9,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8068,9 +7851,10 @@
     "소비자경제",
     "재경일보",
     "톱스타뉴스",
-    "현대경제신문"
+    "현대경제신문",
+    "인베스트조선"
    ],
-   "more": 4,
+   "more": 5,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8610,6 +8394,28 @@
    "lvw": "정부 규제가 실제로 움직임"
   },
   {
+   "d": "2026-12-31 00:31",
+   "s": "253450.KQ",
+   "nm": "스튜디오드래곤",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "드라마",
+   "t": "스튜디오드래곤, ‘스토브리그’ 제작사 길픽쳐스 인수 - JTBC",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9wMVUzX2R4M1RkMi1FOHk4RUt2Vm9iaU53akp6aVhnQ041a3NxT3hKQVJkTEs4WGxIYlp5MHJfNEdTdklic2JRMVJGYmVDandPSEsyTQ?oc=5",
+   "src": "JTBC",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "JTBC"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
    "d": "2026-12-31 01:03",
    "s": "RBRK",
    "nm": "루브릭 RBRK",
@@ -8696,6 +8502,28 @@
    "kind": "",
    "step": "",
    "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 01:53",
+   "s": "267260.KS",
+   "nm": "HD현대일렉트릭",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "북미 홀린 HD현대일렉트릭, 올해 수주 목표 6조원 - SBS Biz",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9CYzhiSmoybEN3UnhlY29HS2VnNzctb0FPSjdFUnkxX1J1VHU4ellUTmdweU5NVjVFQWxtMXNYMTBIMFhFVHZVc0xSVDF2akFpV3dEcDNFbFhMNnNiT1lITkFlLWM4SnBpSVhEONIBWEFVX3lxTE9JVlZXZnZ1YjVyMlg4T1VEbW8zSWYzRFotV1dmOFNiYXlEYXdVUDMxOEVjRlNPdnktVm5ncmZBbFJGUUI4ejF6VUgtbmZEM0UyaVJfaUlKSFM?oc=5",
+   "src": "SBS Biz",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "SBS Biz"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-31 02:09",
@@ -9092,6 +8920,182 @@
    "kind": "",
    "step": "",
    "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 09:37",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Elon Musk’s Nvidia post misses a big 2027 stock warning",
+   "u": "https://www.thestreet.com/investing/stocks/elon-musk-nvidia-post-misses-2027-stock-warning?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://www.thestreet.com/investing/stocks/elon-musk-nvidia-post-misses-2027-stock-warning"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 10:10",
+   "s": "NET",
+   "nm": "클라우드플레어 NET",
+   "f": "sec",
+   "fk": "보안",
+   "b": "암호 바꾸기",
+   "t": "How AI Contract Wins At Cloudflare (NET) Has Changed Its Investment Story",
+   "u": "https://finance.yahoo.com/technology/ai/articles/ai-contract-wins-cloudflare-net-011033032.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/ai-contract-wins-cloudflare-net-011033032.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-31 10:10",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[연말결산 / 10대 그룹②] 최태원의 SK, 하이닉스 최대 실적에도 계열사 매각 나섰다 - 자본시장뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBJSkt0MnZMWHFMYWcyUEpjeG45eDR3M2pmaHlHczk2VURQdVNiU0xwVjVfVjBwVVBQcEh1RjFaR1c3dmNOa3FXTkVUN3VMYjVMYm5KTEJBU3FCamtqenczRl93V2ZwdGNp?oc=5",
+   "src": "자본시장뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "자본시장뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-31 10:56",
+   "s": "000210.KS",
+   "nm": "DL",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자산정리",
+   "t": "파주 신세계아울렛 옆 18년째 흉물 '유령 콘도', DL이 인수한 이유 - 땅집고",
+   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1INHgyUzdQWEdsWndQeGo4RzhYSkEyejV3WDJCYWpwd1BtMG1JZ0FjUUVSYXl4OWdLdHZpYkRhM016T0ZzUEZtS0Vwd3Y2WmxzUnk4WUxtX2YwdHhhUUpHcDE2Njg2a0JBWk5HYlh1YXh3X1BvTkM4TTMyZU1ubEHSAXNBVV95cUxOWlRpQ2hPQU80dzY2TTlfR2stUE9NS29WbUxZTWNERnNSeFE3RHlxTUV6dkEwdXI3RlVHTHZYNzlqX1pWRGppYjRlRkE3a3VOTW5YTVhSbHRGNi1DQ1RySGN0cnRsQU1WMXNSSFdQLUloemJN?oc=5",
+   "src": "땅집고",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "땅집고"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-31 11:11",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI 美 공장, 씨케이솔루션이 ESS 라인으로 바꾼다··LFP 배터리 공사 연속 수주 - 데이터투자",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VTl95dHhvVndkWENRQVNuNXhuOVpyYkdUZ2t4SU0wOTVIOFg1Nk03Wm9kWnIwbHBvaDQxS2k3R3phWDk5UW1yUmppSUZQcWh6MzgtYmRONlg4V2o3dF9pREcyWWNrMUxIeHhwOXF4NEplRDA?oc=5",
+   "src": "데이터투자",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "데이터투자"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-31 11:22",
+   "s": "298040.KS",
+   "nm": "효성중공업",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "[단독] 효성중공업, 스페인 초고압 리액터 2년 연속 수주…대정전 이후 전력망 시장 공략 가속 - 이코노미트리뷴",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE54NllDUTMtTktoWjE0cldNMkc4emhuWkc1WDZqOU9OQzNLeXpodEVBeTBnbDNiRXIzdUV2QlhaUmkyNnkzS0VWd3RCMVlXQ2RqX1EzTmdha09WbDJWRVlxd3RtdkhKUjhLUTg4enhBc2ZiaXNsZ3Jv?oc=5",
+   "src": "이코노미트리뷴",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "이코노미트리뷴"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-31 11:34",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI, 미국 합작사 지분 51% 쥐고도 1조 원 더 쓴다 - 한국M&A경제신문",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1zSmNETVBXemo3eVE2Z053X2pydEVhUHQ2TXF1VS1IcnlRZnNVQ1lEZ18xZ3R4UjR6Z0RHUk8zZU41WkEtMlRiRXoyTkstS0pwLUVFU3U5OFIxMER4R1hMaXpQTkRjRksyMVE?oc=5",
+   "src": "한국M&A경제신문",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "한국M&A경제신문"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 12:10",
+   "s": "003550.KS",
+   "nm": "LG",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "저PBR지주",
+   "t": "[연말결산 / 10대 그룹④] 구광모의 LG, AI 냉각 3조 수주에도 화학에 발목 잡혔다 - 자본시장뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAzanBHSGdYUVdHNVNybGIxN2tqQTN1NTNNY1Q4aGowRzJHRzNEa3pzbzgtNGpINElCR1p4UVFodWR2S29DaVh1bkgwaVhWb2VuMTJXbzJOWmZqMzF5clFqb3NvSnZMMTJv?oc=5",
+   "src": "자본시장뉴스",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "자본시장뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   }
  ]
 }
