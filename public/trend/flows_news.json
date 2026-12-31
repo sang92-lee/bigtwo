@@ -1,8 +1,8 @@
 {
- "t": "2026-12-31T20:31:32+09:00",
+ "t": "2026-12-31T22:27:31+09:00",
  "n": 404,
- "new": 0,
- "fails": 0,
+ "new": 5,
+ "fails": 2,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -132,7 +132,25 @@
   "GRAL": "GRAIL",
   "SEI": "Solaris",
   "DRI": "Darden",
-  "CLS": "Celestica"
+  "CLS": "Celestica",
+  "GWW": "W W",
+  "FAST": "Fastenal",
+  "TXN": "Texas",
+  "ADI": "Analog",
+  "MCHP": "Microchip",
+  "APP": "Applovin",
+  "U": "Unity",
+  "ZETA": "Zeta",
+  "META": "Meta",
+  "RDDT": "Reddit",
+  "EVER": "EverQuote",
+  "MAX": "MediaAlpha",
+  "QNST": "QuinStreet",
+  "BWLP": "BW LPG",
+  "LPG": "Dorian",
+  "VLO": "Valero",
+  "MPC": "Marathon",
+  "PSX": "Phillips"
  },
  "items": [
   {
@@ -222,72 +240,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 16:24",
-   "s": "009540.KS",
-   "nm": "HD한국조선해양",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "HD한국조선해양, LPG·암모니아선 수주 행진…가스선 주도권 굳히나 - 민주신문",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1nRGN5V2dYT2F5YTFDSF82Wmh0a2Z2b2pHZlY0YkNTX0ZBM1gwWWFZN3ZHek80cmJRMS1LUy1meGlqVm1RcWdrSmppV1gxY2xvM0RHa0IzTlQzaDhIWDdKNUxubnNOcXPSAWtBVV95cUxNOXlGM05iR2hiY21mekNCbGlNbllnYV9KQjBFZ0Vzb2R0LWxRVHoyX0tmYWJXRW10Qndheno1UXBsR3NPMFBvT0dRZE9EUUkxTVc4cHVVejRtMFBXOVZqdkNPYXRMc1g5R3BHRQ?oc=5",
-   "src": "민주신문",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "민주신문"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "크기가 작거나 한두 곳만 씀"
-  },
-  {
-   "d": "2026-12-23 16:32",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산에너빌리티, 매출 3.6% 규모 한동평대해상풍력 발전소 공사 수주 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFBfX0Y5ckNkazdZM2Z5dkgtUDg0UWt4Vy11bm5qYzFkRVJMNWNBdDgzeW9ZUnEtYk9hYjNEUWM5VXd5VUFaZm80Y2Zjbnd0dWtFUkd4MFhEdGhCOW1rTUxsZEpqMUhGREFROU1maFk5WEFCQQ?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "톱스타뉴스"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 16:32",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "원전 전기",
-   "t": "두산에너빌리티, 매출 3.6% 규모 한동평대해상풍력 발전소 공사 수주 - 톱스타뉴스",
-   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFBfX0Y5ckNkazdZM2Z5dkgtUDg0UWt4Vy11bm5qYzFkRVJMNWNBdDgzeW9ZUnEtYk9hYjNEUWM5VXd5VUFaZm80Y2Zjbnd0dWtFUkd4MFhEdGhCOW1rTUxsZEpqMUhGREFROU1maFk5WEFCQQ?oc=5",
-   "src": "톱스타뉴스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "톱스타뉴스"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-23 17:08",
@@ -6156,6 +6108,39 @@
    "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
+   "d": "2026-12-29 17:00",
+   "s": "352820.KS",
+   "nm": "하이브",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "",
+   "t": "하이브, '백상 주관' HLL중앙 새 주인되나...인수 유력 - 싱글리스트",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBVWC1xTDE0U1R5WERVSHFFS3VfcFVLUC1qM3pBc0pNMHdqcFoyTy1uOW1kakctZ2s2QzJLWEhDY0hGdVMzdEswLTlwNFlzZXhQSUtsa1lZMWxVMS05Q2xFbElIQkFVZw?oc=5",
+   "src": "싱글리스트",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "싱글리스트",
+    "마이데일리",
+    "매일경제 마켓",
+    "데일리바이트",
+    "뉴시스",
+    "연합뉴스",
+    "비즈니스포스트",
+    "엑스포츠뉴스",
+    "이데일리",
+    "SBS Biz",
+    "시사저널",
+    "연합뉴스TV"
+   ],
+   "more": 11,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
    "d": "2026-12-29 17:07",
    "s": "207940.KS",
    "nm": "삼성바이오로직스",
@@ -6303,9 +6288,10 @@
    "warn": false,
    "big": false,
    "srcs": [
-    "https://www.fool.com/investing/2026/12/29/broadcom-hock-tan-bad-news-nvidia-stock-time-to-sell/"
+    "https://www.fool.com/investing/2026/12/29/broadcom-hock-tan-bad-news-nvidia-stock-time-to-sell/",
+    "https://www.trefis.com/stock/nvda/articles/638645/nvidia-stock-fell-24-while-sales-doubled-which-one-says-sell/2026-12-31"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8243,11 +8229,12 @@
    "src": "Yahoo",
    "ma": false,
    "warn": true,
-   "big": false,
+   "big": true,
    "srcs": [
-    "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html"
+    "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html",
+    "https://www.tikr.com/blog/warning-for-micron-apples-inventory-just-hit-a-record-14-5-billion-memory-buyers-may-have-bought-ahead"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8804,36 +8791,6 @@
    "lvw": "의견·전망·소문"
   },
   {
-   "d": "2026-12-31 12:47",
-   "s": "352820.KS",
-   "nm": "하이브",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "",
-   "t": "하이브, `백상예술대상` 새 주인되나…HLL중앙 매각 우선협상대상자 선정 - 마이데일리",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ZakZRa3RXS0ZHSWNnLUIzT0FPZUlUSzlQczFBbnV4MG13NFIybWJSU1JYb3JQYjktWEk0c2NzbjdnZEdtbkNSbld1dmdBSkRmcmptczVnc0FSUWZ2ZmNGMFpWVHBfQQ?oc=5",
-   "src": "마이데일리",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "마이데일리",
-    "매일경제 마켓",
-    "데일리바이트",
-    "싱글리스트",
-    "뉴시스",
-    "연합뉴스",
-    "비즈니스포스트",
-    "엑스포츠뉴스",
-    "이데일리"
-   ],
-   "more": 8,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
-  },
-  {
    "d": "2026-12-31 13:31",
    "s": "278470.KS",
    "nm": "에이피알",
@@ -8947,6 +8904,28 @@
    "lvw": "일어난 일인지 제목으로 모름"
   },
   {
+   "d": "2026-12-31 14:39",
+   "s": "278470.KS",
+   "nm": "에이피알",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "에이피알, 닥터멜락신 인수 마무리…글로벌 K뷰티 쌍두마차 구축 - 위메이크뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1TNENhRlFIOEdESVprRjFrS1FXU0N3WXFfbTgzelh1Ykl2MXJpUE1lNElTd284SXEwLXdPeEljRndBbHp6WGVjWERJVDNsU3k5M0xPc3pXYW5wc28?oc=5",
+   "src": "위메이크뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "위메이크뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
    "d": "2026-12-31 14:49",
    "s": "267250.KS",
    "nm": "HD현대",
@@ -9007,35 +8986,37 @@
     "일간스포츠",
     "매일경제",
     "스포츠월드",
-    "연합뉴스TV"
+    "연합뉴스TV",
+    "텐아시아"
    ],
-   "more": 3,
+   "more": 4,
    "lv": 0,
    "kind": "",
    "step": "",
    "lvw": "의견·전망·소문"
   },
   {
-   "d": "2026-12-31 15:40",
-   "s": "278470.KS",
-   "nm": "에이피알",
-   "f": "cons",
-   "fk": "소비재",
-   "b": "K뷰티",
-   "t": "에이피알, 닥터멜락신 인수 마무리…글로벌 K뷰티 쌍두마차 구축 - 위메이크뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1TNENhRlFIOEdESVprRjFrS1FXU0N3WXFfbTgzelh1Ykl2MXJpUE1lNElTd284SXEwLXdPeEljRndBbHp6WGVjWERJVDNsU3k5M0xPc3pXYW5wc28?oc=5",
-   "src": "위메이크뉴스",
+   "d": "2026-12-31 15:25",
+   "s": "352820.KS",
+   "nm": "하이브",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "",
+   "t": "하이브, HLL중앙 인수 우선협상대상자로 선정 - 데일리바이트",
+   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQS3BBUFpiTkg0VWFJZmNQNjBMNzhSZF9RMEJoUFBvQ3Zja1o1b2xGclNTNlZlMEpEU1BENUZKNFdiZVU1QzFWMFVYcmMwdXMyd0xoM3NpcTVBS0dVSDZ6b3NtOGg3aWtNUTl1Wnd6ZHVoZ3hLUUtxUUlHZlVGNktzQ3BpVWVMZVp2TEdkZl9UQXVCWksxSEE?oc=5",
+   "src": "데일리바이트",
    "ma": true,
    "warn": false,
    "big": false,
    "srcs": [
-    "위메이크뉴스"
+    "데일리바이트",
+    "엑스포츠뉴스"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
-   "lvw": "크기가 작거나 한두 곳만 씀"
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-31 15:49",
@@ -9082,28 +9063,6 @@
    "lvw": "인수·계약·전망·규제가 아님"
   },
   {
-   "d": "2026-12-31 16:30",
-   "s": "352820.KS",
-   "nm": "하이브",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "",
-   "t": "하이브, ‘백상’ 주관사 품나…HLL중앙 인수 우협 선정 - 시사저널",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5JWXV0WjM5WnItV05Rbkc0YS1lakJBZXAxb1dCQWhzeEJBYkRoSk41UGNYZVRhN19TM0hwZjY0VFlDeVVnemJHamhRNFF3dHQ2cEl0Nkh0U3BUeXk3UWN2YlRlMjh0Z0NaUDI1ZEJvd9IBc0FVX3lxTE9YNmtRV3N6TFpGTkgwUjNoR1pPZU1nNHJHdHZVZXA5NGc0bWt6aVdhSkhlRko0eEVReHpOdEpEZGhQdWVDazJfWlU0V3Z6WnBTMmNLZFFMODhUcW5kQkN1a2prZnk4a0NiZnl1ZzJmSTFMTU0?oc=5",
-   "src": "시사저널",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "시사저널"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
-  },
-  {
    "d": "2026-12-31 17:47",
    "s": "298040.KS",
    "nm": "효성중공업",
@@ -9124,6 +9083,72 @@
    "kind": "",
    "step": "",
    "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
+   "d": "2026-12-31 20:38",
+   "s": "352820.KS",
+   "nm": "하이브",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "",
+   "t": "하이브, 패션 매거진과 국내 시상식을 품은 HLL중앙 인수에 나섰다 - 아이즈매거진 | eyesmag",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxSks1MmM2YlBpbHBrcF91ZjVSbEEyT2xyWE45RVVVamloQUJyUGJyZjQxREhzcDdVMHV5WjExQjZVSjlwN0JGLWVDV3lDTmtqNjFsUU5LbS1GRXJGQ2FVb0c3OHNxcVBWLTY5TUF1aw?oc=5",
+   "src": "아이즈매거진 | eyesmag",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "아이즈매거진 | eyesmag"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-31 21:42",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Opinion: AI Faces “a Very Rough Start to the New Year,” per Dan Niles. Nvidia Holders Shouldn’t Rush to Buy",
+   "u": "https://www.tikr.com/blog/opinion-ai-faces-a-very-rough-start-to-the-new-year-per-dan-niles-nvidia-holders-shouldnt-rush-to-buy?ref=yahoofinance&tlnk=yf-261231-6f9rw9v6&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/opinion-ai-faces-a-very-rough-start-to-the-new-year-per-dan-niles-nvidia-holders-shouldnt-rush-to-buy"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 22:18",
+   "s": "ANT",
+   "nm": "앤트로픽 ANT",
+   "f": "agent",
+   "fk": "AI 에이전트",
+   "b": "최전선 모델",
+   "t": "‘OpenAI Acquired Users, Anthropic Acquired Budgets,’ Says Chamath Palihapitiya",
+   "u": "https://www.benzinga.com/markets/prediction-markets/26/12/64525951/chamath-openai-anthropic-revenue-race?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://www.benzinga.com/markets/prediction-markets/26/12/64525951/chamath-openai-anthropic-revenue-race"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   }
  ]
 }
