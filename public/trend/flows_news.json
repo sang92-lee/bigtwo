@@ -1,8 +1,8 @@
 {
- "t": "2026-12-31T18:27:37+09:00",
+ "t": "2026-12-31T20:24:58+09:00",
  "n": 404,
- "new": 1,
- "fails": 13,
+ "new": 5,
+ "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -222,94 +222,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 15:58",
-   "s": "058610.KQ",
-   "nm": "에스피지",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "日하모닉 수주 71% 급증···에스비비테크·에스피지 시장 침투 기회 잡나 - 녹색경제신문",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBkcFBWamsyVDcxY1l1NG9RT0VuUXZRVFdoRFc3YkpqV0JQMVZ6UEpjVW9xRTNIMWpyMEV0ZFdBRy05ZTh6VFpUaWpNOFROYlFaREVKekRvMFdUeUFRTmZ4YkVfdFRKYklP?oc=5",
-   "src": "녹색경제신문",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "녹색경제신문"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 16:19",
-   "s": "012450.KS",
-   "nm": "한화에어로스페이스",
-   "f": "space",
-   "fk": "우주",
-   "b": "",
-   "t": "한화에어로스페이스 | 2027년 방산 수출 성장 재가속, 신규 대형 수주가 관건 - 네이버 프리미엄콘텐츠",
-   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOV3AwOTQwZnNuS0tTeVRvMG9odGVPUHNJdXhZQldHQ3Q5Y01KUFJkaVJfZklsQkhNT0lvNmdUMS1JV0xBVzM0RzFjaTJXMUZlenlMUzF4NnNTOXdjVks4MXU5MWwzeWdtN2xKTVdPRzlYQ2hqWVlrelBCZmo5cXBHczVieWc0NFd4?oc=5",
-   "src": "네이버 프리미엄콘텐츠",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "네이버 프리미엄콘텐츠"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 16:24",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "두산에너빌리티, 한동평대해상풍력과 6195억원 규모 공급계약 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9TM0VWdUdWSkkxbkx6RlctWEM0UGF0OUJydHQzRG56NllCdXdTdk8xUG5ieFVyWDBXT0Y2bWJJM3dZYmV6ZGhsRU0wdllNU09iZ2lNMnoxZlJtM2p0WXZSVFowS2RJRWlxTWQyQ2syMUo3cmc?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 0,
-   "srcs": [
-    "데이터투자"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 16:24",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "원전 전기",
-   "t": "두산에너빌리티, 한동평대해상풍력과 6195억원 규모 공급계약 - 데이터투자",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9TM0VWdUdWSkkxbkx6RlctWEM0UGF0OUJydHQzRG56NllCdXdTdk8xUG5ieFVyWDBXT0Y2bWJJM3dZYmV6ZGhsRU0wdllNU09iZ2lNMnoxZlJtM2p0WXZSVFowS2RJRWlxTWQyQ2syMUo3cmc?oc=5",
-   "src": "데이터투자",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 0,
-   "srcs": [
-    "데이터투자"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-23 16:24",
@@ -6222,6 +6134,28 @@
    "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
+   "d": "2026-12-29 17:00",
+   "s": "009150.KS",
+   "nm": "삼성전기",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "삼성전기, 첫 패키지 기판 LTA…3600억원 규모 공급계약 체결 - 디일렉",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5FcVdUV2NnZzVSWGlyWmo3TG1uUlVJbnVzQWFZOU9FMDZfYjNJT1NDOHV2U2sxaVpjOEVlaVZMYkdwSnVVMlF6STZpeEswM2w0VDZTQVRRa0s4NXU1QnpvQWVrbHh1QQ?oc=5",
+   "src": "디일렉",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "디일렉"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
    "d": "2026-12-29 17:07",
    "s": "207940.KS",
    "nm": "삼성바이오로직스",
@@ -7339,9 +7273,10 @@
    "warn": false,
    "big": false,
    "srcs": [
-    "뉴스프리존"
+    "뉴스프리존",
+    "서플 뉴스"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -7689,9 +7624,11 @@
    "big": true,
    "srcs": [
     "ThinkPool",
-    "데일리인베스트"
+    "데일리인베스트",
+    "엔지오프레스",
+    "Traders Union"
    ],
-   "more": 1,
+   "more": 3,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8119,28 +8056,6 @@
    "lvw": "인수·계약·전망·규제가 아님"
   },
   {
-   "d": "2026-12-31 00:12",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "[유럽 특징주] 스텔란티스 1.6% 하락...삼성SDI에 美 배터리 합작 지분 매각 - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBEajFLelJ6LXVNN09QRW1aYjAtR3MteWpLTlZpTi04VmdpTG8zZ3BsVmZCUnlXaUdjQkxNWTVsTEZubHBEMWZPZ0hxVFR3UEE3NGZ2aGRqT0NLOUMw?oc=5",
-   "src": "뉴스핌",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "뉴스핌"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
    "d": "2026-12-31 00:27",
    "s": "ASML",
    "nm": "에이에스엠엘 ASML",
@@ -8381,6 +8296,28 @@
    "kind": "",
    "step": "",
    "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 03:23",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "Dongbu, SK hynix 용인 반도체 인프라 공사 수주 - remio",
+   "u": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWG1lSWlGRVo3dDRNZDhBZDhjbWRIUm5hVnNGaG40SF9ONGVYUjZzREkxYTVhVXg0TkFRZVh1cFJFODdUY0ItMlYxQ09zOWM5SEZET3I2R3g1UmNfQl94eGhRSlNjZkthVTBWYUlSRDY3SGE0eHp0Q3JycWNUSWpzUXVCMEMwNXVuSG9VYQ?oc=5",
+   "src": "remio",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "remio"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-31 03:29",
@@ -8884,9 +8821,13 @@
     "매일경제 마켓",
     "데일리바이트",
     "싱글리스트",
-    "뉴시스"
+    "뉴시스",
+    "연합뉴스",
+    "비즈니스포스트",
+    "엑스포츠뉴스",
+    "이데일리"
    ],
-   "more": 4,
+   "more": 8,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8973,13 +8914,37 @@
    "big": false,
    "srcs": [
     "한국경제",
-    "파이낸셜포스트"
+    "파이낸셜포스트",
+    "아주경제"
    ],
-   "more": 1,
+   "more": 2,
+   "lv": 2,
+   "kind": "인수·매각",
+   "step": "무산·연기",
+   "lvw": "언론사 3곳",
+   "bd": "2026-12-31"
+  },
+  {
+   "d": "2026-12-31 14:05",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI, 1조821억 들여 美 스타플러스에너지 지분 전량 인수…북미 단독 생산체제 구축 - 헬스케어N",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1HejR6RmtISG85dEZFaHZmQ1B2c0xPREJWNmFKRjVRdlZTXzZzb0EwOHRMTXRVQzJDSERvN3hSS2g2VVZzMVBXQnpaalBud09DTEQ3ajhtTzV1X0pXR0tZRVJnVkpzd0E3aU93MTNVRmluU0VK?oc=5",
+   "src": "헬스케어N",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "헬스케어N"
+   ],
+   "more": 0,
    "lv": 0,
    "kind": "",
    "step": "",
-   "lvw": "크기가 작거나 한두 곳만 씀"
+   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-31 14:49",
@@ -9040,9 +9005,11 @@
    "big": false,
    "srcs": [
     "일간스포츠",
-    "매일경제"
+    "매일경제",
+    "스포츠월드",
+    "연합뉴스TV"
    ],
-   "more": 1,
+   "more": 3,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -9113,6 +9080,50 @@
    "kind": "",
    "step": "",
    "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2026-12-31 16:30",
+   "s": "352820.KS",
+   "nm": "하이브",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "",
+   "t": "하이브, ‘백상’ 주관사 품나…HLL중앙 인수 우협 선정 - 시사저널",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5JWXV0WjM5WnItV05Rbkc0YS1lakJBZXAxb1dCQWhzeEJBYkRoSk41UGNYZVRhN19TM0hwZjY0VFlDeVVnemJHamhRNFF3dHQ2cEl0Nkh0U3BUeXk3UWN2YlRlMjh0Z0NaUDI1ZEJvd9IBc0FVX3lxTE9YNmtRV3N6TFpGTkgwUjNoR1pPZU1nNHJHdHZVZXA5NGc0bWt6aVdhSkhlRko0eEVReHpOdEpEZGhQdWVDazJfWlU0V3Z6WnBTMmNLZFFMODhUcW5kQkN1a2prZnk4a0NiZnl1ZzJmSTFMTU0?oc=5",
+   "src": "시사저널",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "시사저널"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-31 17:47",
+   "s": "298040.KS",
+   "nm": "효성중공업",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "송전망",
+   "t": "효성중공업, 미국 빅테크와 3천865억원 변압기 공급 계약 - 매일경제 마켓",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5wY2E2SkhmU3drMWJ2aEpjbWdCSlhHOE9ISGxBNEQ1azdrRTIweGRwWkNzb18yTDl5R1N5bGQyc2ZZVDBGWjd3SkdXeFJhS3JRUUE?oc=5",
+   "src": "매일경제 마켓",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "매일경제 마켓"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   }
  ]
 }
