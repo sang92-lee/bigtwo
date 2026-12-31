@@ -1,7 +1,7 @@
 {
- "t": "2026-12-31T12:27:29+09:00",
+ "t": "2026-12-31T14:27:36+09:00",
  "n": 404,
- "new": 10,
+ "new": 6,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -222,138 +222,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 14:10",
-   "s": "078930.KS",
-   "nm": "GS",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "GS건설 해외사업 '버팀목' 중동 플랜트 줄고 수처리도 매각, 허윤홍 철도·전력망으로 새 판 짠다 - 비즈니스포스트",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE95Um9TRWJudFhCNGh4V0s0RkMtVG40NlhkVnp0RWFzeUQ5Njd6RzFVZ3pYUVdST053NThGTExmTHFYUmpDWDMxXzBpdHVENkIyUlVNckhVVksyUVE1N0doaWJXS1VuTVlWdlZXazZObGlNU1U?oc=5",
-   "src": "비즈니스포스트",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "비즈니스포스트"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-23 14:12",
-   "s": "267250.KS",
-   "nm": "HD현대",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "상선 수주 목표 140%, 함정은 13%…HD현대重 복잡해진 도크 셈법 - 뉴스핌",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9UdllWNWNDYlFmS0lFQzRWc3RPRkw0VFFnTTdvdFpZSXJBdHZLOVZHUm5FNVRlRWtGZk55eF96TjZKTElYNnAxTnZOaFVZdUtPLWRZOE5nNkVaQ0VD?oc=5",
-   "src": "뉴스핌",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "뉴스핌"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 14:17",
-   "s": "003550.KS",
-   "nm": "LG",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "저PBR지주",
-   "t": "[2027결산] 완제품에서 '냉각'으로 간 삼성·LG…19조 인수, 3조 수주 베팅 - 글로벌이코노믹",
-   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNR1k1em5xV2tqY0VPaE9zYVQ3REZIME91X0tCLS15ZV9UWDQ5T0NZNUFkNm84ZE8xb1BHQlpXaEJncnotZ3BMODAyczlMYUVjeU5DYjhpN1JxQmlJQ2M4THlWUnYzSnVYME1wdFYweTNTRkFnUWRCUTA2TnhQVVJnMkxaRQ?oc=5",
-   "src": "글로벌이코노믹",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "srcs": [
-    "글로벌이코노믹"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
-   "d": "2026-12-23 14:19",
-   "s": "277810.KQ",
-   "nm": "레인보우로보틱스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "완성 로봇",
-   "t": "[레인보우로보틱스 리스크] 인수정보 이용 혐의 12명 기소… 공급계약 연장·건축법 위반까지 - 뉴스클레임",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5wY01sZkI0dG52N3FrZmNKMkt5MDhVNmNaOVpvd1ZEaHh1aGRnd0d0SHpyal9NcVpUdllPRzNKdE4xTzVIb3NxWGhJODNqWkdTSDVtZ3QwaGNabURhcmYzS0hqTjc2TnIwTHFfV3FvM1DSAXRBVV95cUxNUEJ2UGZNaGswWE1LVTc0dC1YSGVGTmRESG9nb0xVa3EyazBoenpMLWVWaURGYkxuSnNSdWg4QVhoTVlXTGhLY2owc2xRcFdFVTFKaDh5THlxR1hlZ2ZnYU5hOFZWeEVjTjFEd2xxd2lGbVpfeA?oc=5",
-   "src": "뉴스클레임",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "뉴스클레임"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
-   "d": "2026-12-23 14:20",
-   "s": "MU",
-   "nm": "마이크론 MU",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "ASML Just Issued a Major Warning on the MATCH Act -- and It Could Be Great News for Micron Investors",
-   "u": "https://www.fool.com/investing/2026/12/23/asml-just-issued-a-major-warning-and-it-could-be-great-news-for-micron-investors/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "srcs": [
-    "https://www.fool.com/investing/2026/12/23/asml-just-issued-a-major-warning-and-it-could-be-great-news-for-micron-investors/"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-23 14:20",
-   "s": "ASML",
-   "nm": "에이에스엠엘 ASML",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "ASML Just Issued a Major Warning on the MATCH Act -- and It Could Be Great News for Micron Investors",
-   "u": "https://www.fool.com/investing/2026/12/23/asml-just-issued-a-major-warning-and-it-could-be-great-news-for-micron-investors/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "srcs": [
-    "https://www.fool.com/investing/2026/12/23/asml-just-issued-a-major-warning-and-it-could-be-great-news-for-micron-investors/"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-23 14:48",
@@ -6212,6 +6080,28 @@
    "lvw": "인수·계약·전망·규제가 아님"
   },
   {
+   "d": "2026-12-29 14:21",
+   "s": "000660.KS",
+   "nm": "SK하이닉스",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "메모리",
+   "t": "미국 수출통제법 시행에 삼성·SK하이닉스 중국 주문 감소 - 데일리바이트",
+   "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOOHZOeFMxZ3k3WHJpT1dja3o5U1M0dU1meWNGU3Z6ZUZiOFNSb2g1YkdVNl9JazROV0daaDFUd3ducGpmMTVQRnpheHdWaDd3YzVEWEtfX3ZqRWYyTnI4SVZSXzNVenA1MTZzbEJ2NmlDVWV1RGk2QUJfXzB5Nmc5V19QTUt0QQ?oc=5",
+   "src": "데일리바이트",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "데일리바이트"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "정부 규제",
+   "step": "시행",
+   "lvw": "정부 규제가 실제로 움직임"
+  },
+  {
    "d": "2026-12-29 14:44",
    "s": "034020.KS",
    "nm": "두산에너빌리티",
@@ -7852,9 +7742,10 @@
     "재경일보",
     "톱스타뉴스",
     "현대경제신문",
-    "인베스트조선"
+    "인베스트조선",
+    "팍스경제TV"
    ],
-   "more": 5,
+   "more": 6,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -9096,6 +8987,116 @@
    "kind": "",
    "step": "",
    "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-31 12:47",
+   "s": "352820.KS",
+   "nm": "하이브",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "",
+   "t": "하이브, `백상예술대상` 새 주인되나…HLL중앙 매각 우선협상대상자 선정 - 마이데일리",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ZakZRa3RXS0ZHSWNnLUIzT0FPZUlUSzlQczFBbnV4MG13NFIybWJSU1JYb3JQYjktWEk0c2NzbjdnZEdtbkNSbld1dmdBSkRmcmptczVnc0FSUWZ2ZmNGMFpWVHBfQQ?oc=5",
+   "src": "마이데일리",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "마이데일리"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-31 13:31",
+   "s": "278470.KS",
+   "nm": "에이피알",
+   "f": "cons",
+   "fk": "소비재",
+   "b": "K뷰티",
+   "t": "에이피알, '닥터멜락신' 품었다…브랜드501 구주 인수 완료 - 연합인포맥스",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Fd1pOUlc3b0VWR2tJdzc0LTh2cG42YWs5SDU2YVFhN0U5VWlzdEtUSUp2Q1A2d1NDdEVPSDI0SmVPX2NmU1R6RE9DLWZRTl9CQjBhNUlVMW80T0ZjbVpmZDJ4LS1hdWdjQkVJUk1HVkw?oc=5",
+   "src": "연합인포맥스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "연합인포맥스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
+   "d": "2026-12-31 13:32",
+   "s": "207940.KS",
+   "nm": "삼성바이오로직스",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "삼성바이오로직스, PolyPeptide 인수 예정일 정정… 2027년 1월31일로 변경 - 파이낸스투데이",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5ZG5SU280XzN6c1gzVWlPQnlseVJNbW9iQmlQaEhUSm1fVWRxekJPVEpjLW1neEVFZlVXTUMwbnJiV2d6cjVhd2gydXdNdlVNc005S3RoeGhVWXpfU01oc09namxjSENMdUxDTg?oc=5",
+   "src": "파이낸스투데이",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "파이낸스투데이"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-31 13:49",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI, 미국 스타플러스에너지(SPE) 지분 전량 인수…ESS 중심 생산체계 재편 - 이코노뉴스",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4ydFdGYXZuMWdRdDZjaGRQZkp2d3dIME0wTXJTZXozMjNzVmthRTdJTmpOMU1WbTZMQVlXOXB0T1Y4b2hZSWNUblVoQTJ2ZG9sbUdUVlJZMHlOVnl0YTFIX0hMdEs4a0k0V1NyUkphRQ?oc=5",
+   "src": "이코노뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "이코노뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2026-12-31 13:56",
+   "s": "207940.KS",
+   "nm": "삼성바이오로직스",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "",
+   "t": "삼성바이오로직스, 폴리펩타이드그룹 인수 내년 1월로 연기 - 한국경제",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1TUm1sSEhnVjNxN0dCV091SFlmVkxBdHNNcjlCR3lud0tyNjFaTjR2d0wyREt3UUYyOHZUY2FoSTRsWDV5MTdpV3RpUzBpX1JZdXRwdkVXRUNHUQ?oc=5",
+   "src": "한국경제",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "한국경제"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
   }
  ]
 }
