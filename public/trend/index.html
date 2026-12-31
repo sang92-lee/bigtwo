@@ -302,7 +302,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
 
 /* 15. 아래 탭 막대 (떠 있는 유리) ------------------------------------ */
-.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:0;margin:0;padding:5px;border-radius:32px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgba(160,80,30,.16),0 0 0 .5px rgba(120,60,20,.08),inset 0 1px 0 rgba(255,255,255,.7)}.only-bowl .tabs,.only-bowl .tfade{display:none}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:0;margin:0;padding:5px;border-radius:32px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgba(160,80,30,.16),0 0 0 .5px rgba(120,60,20,.08),inset 0 1px 0 rgba(255,255,255,.7)}
 .tfade{position:fixed;left:0;right:0;bottom:0;height:calc(72px + env(safe-area-inset-bottom));z-index:19;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg) 62%)}
 .tabs button{flex:1;min-width:0;display:grid;justify-items:center;align-content:center;gap:2px;padding:2px 0;min-height:52px;border:0;border-radius:26px;background:none;box-shadow:none;cursor:pointer;color:var(--ink2);font-size:11px;font-weight:400;letter-spacing:.01em;white-space:nowrap}
 .tabs button[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand-text);font-weight:600}.tabs button[hidden]{display:none}
@@ -356,7 +356,7 @@ a.linkbtn{text-decoration:none}.linkbtn,.hintbtn{border:0;background:none;color:
     <div class="prog" id="prog"></div>
     <button type="button" id="setB" class="setb" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-2.6-1.5L14.1 2.6h-4l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3 1 2-3.4z"/></svg></button>
   </header>
-  <nav class="tabs" aria-label="화면"><button type="button" id="tToday" aria-pressed="true">오늘</button><button type="button" id="tFlow" aria-pressed="false">물길</button><button type="button" id="tHome" aria-pressed="false">단련장</button><button type="button" id="tWatch" aria-pressed="false">관심</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tPrac" hidden>연습</button><button type="button" id="tSurge" hidden>밥그릇</button><button type="button" id="tLib" hidden>규칙</button></nav><div class="tfade" aria-hidden="true"></div>
+  <nav class="tabs" aria-label="화면"><button type="button" id="tToday" aria-pressed="true">오늘</button><button type="button" id="tFlow" aria-pressed="false">물길</button><button type="button" id="tHome" aria-pressed="false">단련장</button><button type="button" id="tWatch" aria-pressed="false">관심</button><button type="button" id="tMine" aria-pressed="false">내 주식</button><button type="button" id="tPrac" hidden>연습</button><button type="button" id="tLib" hidden>규칙</button></nav><div class="tfade" aria-hidden="true"></div>
   <main id="view" aria-live="polite"><p class="sub loading">불러오는 중…</p></main>
 </div>
 
@@ -504,7 +504,6 @@ function requeue(id){if(!S||!S.list||S.retry.has(id))return;S.retry.add(id);cons
 const isDue=id=>{const c=it(id);return c&&c.due<=today()};
 const BASIC=['ma','stage','which','vcp','dry','act','stop','size','ev','cut'];
 const DRILLS=[...BASIC,'compare','pivotpick','tappivot','stopplace','follow','sellext','ma50brk','conscount','accum','full','warn'];
-const DRILL_RULE={ma:'R5',stage:'R1',which:'R8',vcp:'R10',dry:'R11',act:'R13',stop:'R16',size:'R19',ev:'R18',cut:'R17'};
 const DRILL_NAME={full:'차트 한 장 통째로',warn:'산 뒤 경고 신호 찾기',compare:'두 차트 중 더 좋은 자리',pivotpick:'문턱(피벗) 찾기',stopplace:'손절선 자리 고르기',follow:'산 뒤 6일, 건강한 출발?',sellext:'급등했을 때 팔까',ma50brk:'50일선이 깨졌을 때',conscount:'수축 횟수 세기',tappivot:'피벗 직접 찍기',accum:'매집일까 분산일까',ma:'이동평균선 읽기',stage:'지금 어느 시기?',which:'오르는 시기 7가지 체크',vcp:'흔들림이 작아졌나 (VCP)',dry:'거래량이 말랐나',act:'살까 · 기다릴까 · 쫓지 말까',stop:'손절선 정하기',size:'얼마나 살까',ev:'이익과 손실 계산',cut:'손절선에 닿았을 때'};
 function buildSession(){
   const due=[...RULES.map(r=>r.id),...DRILLS.map(d=>'d:'+d)].filter(isDue).sort((a,b)=>it(a).box-it(b).box);
@@ -591,20 +590,6 @@ async function save(){try{localStorage.setItem('tt3',JSON.stringify(P))}catch(e)
 // 오늘의 루틴: 시장 날씨 → 관심·스캔 점검 → 수련 → 가상 계좌 (탭을 열면 체크)
 const RTK='tt-rt';const rtGet=()=>{try{const o=JSON.parse(localStorage.getItem(RTK)||'{}');return o[today()]||{}}catch(e){return{}}};
 const rtMark=k=>{try{const o=JSON.parse(localStorage.getItem(RTK)||'{}'),d=today();o[d]={...(o[d]||{}),[k]:1};Object.keys(o).sort().slice(0,-14).forEach(x=>delete o[x]);localStorage.setItem(RTK,JSON.stringify(o))}catch(e){}};
-function routineCard(trainSub,startBtn){
-  const r=rtGet(),steps=[['mkt','시장 날씨','오늘 사도 되는 장인지',()=>market($('view'))],['watch','관심·스캔','필수 통과 종목 점검',()=>watch($('view'))],['train','수련 10분',trainSub||'규칙·판단 연습',start],['paper','가상 계좌','조건 맞을 때만 사기',()=>{tab='paper';setTabs();paper($('view'))}]];
-  if(P.days[today()])r.train=1;
-  const done=steps.filter(s=>r[s[0]]).length,next=steps.find(s=>!r[s[0]]);
-  const box=el('div',{class:'card routine'},[el('div',{cx:'between'},[el('h2',{cx:'m0',text:'오늘 할 일'}),el('span',{class:'chip '+(done===4?'ok':''),text:done===4?'다 했어요':`${done} / 4`})]),
-    el('div',{class:'rlist'},steps.map(([k,t,d,go],i)=>el('button',{type:'button',class:'rli'+(r[k]?' on':'')+(next&&next[0]===k?' nx':''),onclick:go},[el('span',{class:'num',text:r[k]?'✓':String(i+1)}),el('span',{class:'tt'},[el('b',{text:t}),el('span',{class:'sub',text:d})]),el('span',{class:'chev','aria-hidden':'true'})]))),startBtn||null]);
-  // 시장·관심 요약 한 줄씩 (있을 때만)
-  loadMkt().then(M=>{const v=mktVerdict(M),c=box.querySelector('.rli .sub');if(c)c.replaceChildren(el('span',{class:'chip '+v.tone,cx:'chip-s',text:v.word}))}).catch(()=>{});
-  try{const S2=loadSum(),W=loadW(),n=W.filter(h=>{const s=S2[h.s+'|'+(h.pivot||'')+'|'+(h.earn||'')];return s&&s.st==='필수 다 맞음'}).length,c=box.querySelectorAll('.rli .sub')[1];if(c&&W.length)c.textContent=n?`필수 다 맞음 ${n}개`:`관심 ${W.length}종목`}catch(e){}
-  return box;
-}
-const ring=(v,max,lbl,frac,sub2)=>{const f=frac!=null?frac:max?v/max:0,R=26,C=2*Math.PI*R;const d=document.createElement('div');d.className='ringbox';
-  d.innerHTML=`<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--track)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="${f?'round':'butt'}" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/></svg>`;
-  d.firstChild.insertAdjacentElement('afterend',el('b',{class:'rn',text:`${v}/${max}`}));d.append(el('span',{class:'rl',text:lbl}));if(sub2)d.append(el('span',{class:'rl',cx:'brandb',text:sub2}));return d};
 const ICN={train:'<path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M7 10v4.5c0 1.5 2.2 3 5 3s5-1.5 5-3V10"/>',mkt:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.3 3.2 5 3.2 8s-1 5.7-3.2 8c-2.2-2.3-3.2-5-3.2-8s1-5.7 3.2-8z"/>',watch:'<path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/>',paper:'<rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>',rule:'<path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/>',check:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/>',bowl:'<path d="M3.5 11.5h17a8.5 7.5 0 0 1-17 0z"/><path d="M6.5 11.5c.6-2.8 2.8-4.6 5.5-4.6s4.9 1.8 5.5 4.6"/><path d="M9 21h6"/>',flame:'<path d="M12 3c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.6 2.4-4.8.3 1.6 1 2.6 2.1 2.8C11 9 11.2 5.6 12 3z"/>',trade:'<path d="M4 18l5-5 3 3 7-8"/><path d="M15 8h4v4"/>'};
 const icn=(k,col)=>{const d=document.createElement('span');d.style.display='inline-flex';d.style.color=col;d.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICN[k]}</svg>`;return d};
 // 건강 앱 요약 카드: 색 아이콘 + 이름(같은 색) + 오른쪽 상태, 큰 숫자 하나, 한 줄 설명
@@ -2189,7 +2174,6 @@ const clDL=(s,sd)=>opAfter(isKR(s),sd);
 // 판단 찾기: 그 신호 다음 장 시작 전에, 30일 안에 적힌 것 중 나중 것 (산다/안 산다). 30일 넘은 판단은 새로 판단해야 쓴다
 function clJ(J,s,sd){if(!J||!sd)return null;const dl=+clDL(s,sd),ok=x=>x&&+new Date(x.t)<dl&&+new Date(x.t)>=dl-30*864e5,y=J.yes&&J.yes[s],n=J.no&&J.no[s],Y=ok(y)?y:null,N=ok(n)?n:null;
   return Y&&(!N||N.t<=Y.t)?{v:'yes',x:Y}:N?{v:'no',x:N}:null}
-function clIn(J,s,sd){const r=clJ(J,s,sd);return r&&r.v==='yes'?r.x:null}
 // 새 신호를 Claude가 아직 판단 안 했고 마감(다음 장 시작) 전이면 Claude 계좌는 기다린다 — 앱을 일찍 열어서 판단할 기회를 잃지 않게
 const clWait=(C,D,J)=>!J||!D||!(D.asof>(C.asof||''))||Date.now()>=clDL('X',D.asof)?0:(D.brk||[]).filter(x=>mmOK(x)&&!clJ(J,x.s,D.asof)).length;
 // Claude가 고르는 것: ① 센 물길 신호(아래 clFlow) ② 모델과 같은 그물(오늘 SEPA 신호) 중 '산다'. ②의 사는 순서·크기·손절은 모델과 똑같이
@@ -2220,7 +2204,6 @@ async function clPick(D,hv,did,J0){const J=J0||await loadCJ();if(!J)return[];con
 //   처음 도는 날 Claude 계좌를 그대로 베껴 시작(S.ch.fork = 갈라진 종가 날·그때 계좌 값) → 그 뒤 차이는 산다/안 산다 판단에서만 나옴. 근거·승격 기준은 scan/JUDGE_RULES.md
 let CHP=null;const loadCH=()=>CHP||(CHP=fetch('claude_ch.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(!x)CHP=null;return x}));
 const chJ=(J,K)=>J&&K?{...J,yes:Object.fromEntries(Object.entries(K.yes||{}).map(([s,x])=>{const y=(J.yes||{})[s]||{};return[s,{...x,pick:y.pick,rk:y.rk}]})),no:K.no||{},no0:J.no||{},rv0:K.rv||'v2'}:null;   // no0: 센 물길 신호에서만 씀(clFlow) — 도전자가 판단 안 한 종목은 Claude 계좌의 '안 산다'를 따라 두 계좌가 같게
-const chPick=async(D,hv,did)=>{const X=chJ(await loadCJ(),await loadCH());return X?clPick(D,hv,did,X):[]};
 // Claude 쪽 시험 규칙 계좌 (12/19 해기 "아까 클로드 3프로 정도 넘었잖아" "넣어 줘"): 사는 신호 중 도전자 판단(v2)이 '산다'인 것만 삼.
 //   Claude 계좌와 달리 센 물길 신호·일찍 보는 종목·아침에 고른 순서는 안 쓰고, 물 높이 4↑ 물길 종목은 순서만 앞으로(원칙 문서 114줄). 네 가지 규칙(labMore)은 미너비니 쪽 시험 규칙과 같고, 더 사기는 '산다' 판단이 난 새 신호에서
 //   X(지난 날 다시 돌리기용): {J:D=>그날 판단, W:D=>종목별 물 높이}. 없으면 오늘 판단(claude.json + claude_ch.json)과 오늘 지도
@@ -2820,38 +2803,6 @@ async function pfCard(PF){const fx=await quote('KRW=X').then(q=>(FXV=q.price)).c
         [el('span',{class:'t15 qhint'},[el('b',{text:koShort(KO[x.s])||x.s}),tx(' 수량을 넣으면 합계에 들어가요')]),inp,el('button',{class:'btn ghost btn-s',type:'submit',text:'넣기'})])})])}
 // ===== 연금: 미너비니 단기 규칙과 따로. 장기 기준(쏠림 · 200일선 · 비중)만 본다 =====
 const PNKEY='tt-pension',loadPen=()=>{try{return JSON.parse(localStorage.getItem(PNKEY)||'[]')}catch(e){return[]}},savePen=L=>{try{localStorage.setItem(PNKEY,JSON.stringify(L))}catch(e){}syncPush()};
-function penForm(V){const f={acct:el('select',{class:'field','aria-label':'계좌'},['개인연금','퇴직연금(DC)','퇴직연금(IRP)'].map(a=>el('option',{text:a}))),kind:el('select',{class:'field','aria-label':'종류'},['ETF','펀드','현금'].map(a=>el('option',{text:a}))),
-    name:el('input',{class:'field',type:'text',placeholder:'상품 이름 (예: TIGER 미국S&P500)'}),code:el('input',{class:'field',type:'text',placeholder:'ETF 코드 (예: 360750)'}),
-    qty:el('input',{class:'field',type:'number',placeholder:'수량 (주)'}),avg:el('input',{class:'field',type:'number',placeholder:'매수 평균가 (원)'}),
-    val:el('input',{class:'field',type:'number',placeholder:'평가 금액 (원)'}),cost:el('input',{class:'field',type:'number',placeholder:'투자 원금 (원, 비우면 평가 금액)'})},msg=el('div',{class:'sub'});
-  const sync=()=>{const etf=f.kind.value==='ETF';[f.code,f.qty,f.avg].forEach(i=>i.hidden=!etf);[f.val,f.cost].forEach(i=>i.hidden=etf)};f.kind.addEventListener('change',sync);sync();
-  return el('details',{class:'card addbox'},[el('summary',{text:'연금 상품 넣기'}),el('form',{cx:'st8 mt10',onsubmit:e=>{e.preventDefault();const etf=f.kind.value==='ETF',name=f.name.value.trim();
-      if(!name){hap('err');msg.textContent='상품 이름을 넣어 주세요.';return}
-      const it={acct:f.acct.value,kind:f.kind.value,name};
-      if(etf){const c=f.code.value.trim().toUpperCase();if(!c||!+f.qty.value||!+f.avg.value){hap('err');msg.textContent='ETF는 코드·수량·평균가가 필요해요.';return}it.code=/\./.test(c)?c:c+'.KS';it.qty=+f.qty.value;it.avg=+f.avg.value}
-      else{if(!+f.val.value){hap('err');msg.textContent='평가 금액을 넣어 주세요.';return}it.val=+f.val.value;it.cost=+f.cost.value||it.val}
-      savePen(loadPen().filter(x=>!(x.acct===it.acct&&x.name===it.name)).concat([it]));hap('ok');mine(V)}},
-    [f.acct,f.kind,f.name,f.code,f.qty,f.avg,f.val,f.cost,el('button',{class:'btn',type:'submit',text:'넣기'}),el('p',{class:'sub',cx:'m0',text:'같은 계좌·같은 이름으로 다시 넣으면 바뀐 값으로 고쳐져요.'}),msg])])}
-async function penSection(V){const L=loadPen(),body=el('div',{class:'card',cx:'st12'});
-  const sec=grp('연금',L.length||null,'오래 굴리는 돈이라 단기 매매 규칙 대신 쏠림 · 200일선 · 비중만 봐요.',[body]);
-  if(!L.length){body.append(el('p',{class:'sub',cx:'m0',text:'아직 연금 상품이 없어요. 아래 "연금 상품 넣기"에서 계좌별로 넣어요.'}));return sec}
-  const px={},ma={};await Promise.all([...new Set(L.filter(x=>x.code).map(x=>x.code))].map(async c=>{try{const d=await (await fetch('/api/chart?s='+encodeURIComponent(c))).json();px[c]=d.price;const B=d.bars||[];if(B.length>=200)ma[c]=B.slice(-200).reduce((a,b)=>a+b[4],0)/200}catch(e){}}));
-  const R=L.map(x=>{const v=x.code&&px[x.code]?x.qty*px[x.code]:x.val||0,c=x.code?x.qty*x.avg:x.cost||v;return{...x,v,c}}),T=R.reduce((a,x)=>a+x.v,0),TC=R.reduce((a,x)=>a+x.c,0);
-  const won=v=>v>=1e8?(v/1e8).toFixed(2)+'억':Math.round(v/1e4).toLocaleString()+'만';
-  body.append(el('div',{class:'kv'},[['총액',won(T)+'원'],['손익',(T>=TC?'+':'-')+won(Math.abs(T-TC))+'원'],['수익률',pct(TC?T/TC-1:0)],['상품',R.length+'개']].map(([k,v],i)=>el('div',{},[el('span',{text:k}),el('b',{class:i===1||i===2?(T>=TC?'pos':'neg'):'',text:v})]))));
-  // 점검: 같은 상품 합쳐서 쏠림, 200일선
-  const by={};R.forEach(x=>{by[x.name]=(by[x.name]||0)+x.v});const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0],tw=top[1]/T;
-  const cash=R.filter(x=>x.kind==='현금').reduce((a,x)=>a+x.v,0)/T;
-  const chk=[[tw>0.4?'bad':tw>0.25?'meh':'ok','쏠림',`가장 큰 상품: ${top[0]} ${Math.round(tw*100)}%`+(tw>0.4?' · 한 상품이 40%를 넘어요. 이 상품 하나가 연금 전체를 흔들어요.':'')],
-    ...[...new Set(R.filter(x=>x.code).map(x=>x.code))].map(c=>{const n=R.find(x=>x.code===c).name;return ma[c]?[px[c]>ma[c]?'ok':'bad','200일선 · '+n,px[c]>ma[c]?`현재가 ${px[c].toLocaleString()}원이 200일선 ${Math.round(ma[c]).toLocaleString()}원 위예요. 큰 추세는 살아 있어요.`:`현재가 ${px[c].toLocaleString()}원이 200일선 ${Math.round(ma[c]).toLocaleString()}원 아래예요. 큰 추세가 꺾인 상태예요.`]:['info','200일선 · '+n,'상장한 지 200거래일이 안 돼서 아직 판단할 수 없어요.']}),
-    ['info','현금성 비중',`${Math.round(cash*100)}% (MMF·현금)`]];
-  body.append(chkList(chk));
-  // 계좌별 목록
-  [...new Set(R.map(x=>x.acct))].forEach(a=>{const A=R.filter(x=>x.acct===a),at=A.reduce((s,x)=>s+x.v,0);
-    body.append(el('div',{},[el('div',{class:'pacct',text:`${a} · ${won(at)}원`}),...A.map(x=>{const g=x.c?x.v/x.c-1:0;return el('div',{class:'pen'},[el('b',{text:x.name}),el('em',{class:g>0.001?'pos':g<-0.001?'neg':'',text:won(x.v)+'원'}),el('small',{text:(x.code?`${x.qty.toLocaleString()}주 · 평단 ${x.avg.toLocaleString()}원 · 현재가 ${(px[x.code]||0).toLocaleString()}원 · `:`${x.kind} · `)+`${pct(g)} · 비중 ${Math.round(x.v/T*100)}%`})])})]))});
-  body.append(el('p',{class:'sub',cx:'m0',text:'펀드·현금은 직접 넣은 금액이라 바뀌면 다시 넣어 주세요. ETF는 매일 현재가로 계산해요.'}),
-    el('button',{class:'linkbtn',type:'button',text:'연금 내용 지우고 다시 넣기',onclick:e=>{const b=e.currentTarget;if(b.dataset.sure){savePen([]);mine(V)}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요'}}}));
-  return sec}
 let MKV0=null;
 function mmTalk(h,q,r,a){const L=q.look,B=q.bars,c=q.price,n=q.tp.filter(Boolean).length,m50=q.ma[0][L],m200=q.ma[2][L],hi=q.hi52[1],off=c/hi-1;
   const stage=n===7?'2단계 상승':(c<m200&&m200<=q.ma[2][L-22])||(n<=4&&c<m50&&c<m200)?'4단계 하락':'옆으로·애매';
@@ -2891,11 +2842,6 @@ function mmCmds(h,q,r,w,addQ){const a=r.out[0][1].replace('오늘 할 일: ','')
   if(h.stop&&a!=='팔기')C.push(['',`장중에 ${mnyOf(h,h.stop)}에 닿으면 (스톱 주문 걸어 둬)`,'전량 매도해','bad']);
   
   return el('div',{class:'mm'},[el('span',{class:'t13 w6',text:'마크 미너비니 한마디'}),...C.map(([c,k,v,tn,sub])=>{const V=String(v),nowp=c==='now'&&V.includes(' · ');return el('div',{class:'cmd '+c},[el('span',{},[...ck(String(k).split('|')[0]),String(k).includes('|')?el('small',{},ck(String(k).split('|')[1])):null]),el('b',{class:tn},nowp?ck(V.split(' · ')[0]):ck(V)),nowp?el('small',{class:'nowsub'},ck(V.split(' · ').slice(1).join(' · '))):null,sub?(String(sub).startsWith('¶')&&mmVoice.parts&&mmVoice.parts[String(sub).slice(1)]?el('div',{class:'cmdsub say'},mmVoice.parts[String(sub).slice(1)].map(([k,b])=>el('div',{class:'sayi'},[el('span',{class:'sayk'+(k==='시장'||k==='손절'?' jd':k==='할 일'||k==='판단'?' do':''),text:k}),el('p',{text:b})]))):el('em',{class:'cmdsub',text:sub})):null])}),...mmTalk(h,q,r,a)])}
-function mmWhy(h,q,r,w,addQ){const L=r.out[0][2].split('\n'),why=L.filter(t=>!t.startsWith('팔 때')&&!t.startsWith('더 사기')),m50=q.ma[0][q.look],S=[];
-  S.push(['왜 지금 이렇게',why.join('\n')]);
-  if(w&&w.pivot&&addQ)S.push(['새 피벗 (추매 자리)',`평단 $${h.cost} 위에 새 박스가 생겼어요. 박스 고점이 새 피벗 $${w.pivot.toFixed(2)}예요.\n이걸 거래량 평소 1.4배 이상으로 넘는 날 ${addQ}주(첫 매수의 절반)를 더 사요. $${(w.pivot*1.05).toFixed(2)}를 넘어가면 늦었으니 쫓아 사지 않아요.`+(w.stop?`\n추가분 손절은 새 박스 바닥 $${w.stop.toFixed(2)}예요.`:'')]);
-  S.push(['팔 때',(h.stop?`종가가 손절선 $${h.stop} 아래로 마감하면 다음 장에 전량 매도해요. 손절선은 앱이 규칙대로 올리기만 하고 내리지 않아요.\n`:'')+'수익이 +20%를 넘으면 산 뒤 최고 종가에서 20% 빠지는 자리로 손절선을 따라 올려요. 50일선 이탈·시간 손절·강할 때 일부 매도는 과거 검증에서 오히려 수익을 깎아서 쓰지 않아요.']);
-  return el('div',{class:'dlist'},S.map(([t,x])=>el('div',{class:'dsec'},[el('b',{text:t}),el('p',{class:'pre',text:x})])))}
 function stopLog(h){const L=(h.log||[]).filter(x=>x[0]!==today());if(!L.length)return null;
   return el('div',{class:'dlist'},L.slice(-4).reverse().map(([d,a,b,why])=>el('div',{class:'dsec'},[el('b',{text:`${d.slice(5).replace('-','/')} 손절선 ${a?mnyOf(h,a)+' → ':''}${mnyOf(h,b)}`}),el('p',{class:'t15',text:why})])))}
 /* ================= 관심 종목: is the entry right *now*? (signals, not orders) ================= */
@@ -3063,7 +3009,6 @@ const WSUM='tt-wsum';
 const wKey=h=>h.s+'|'+(h.pivot||'')+'|'+(h.earn||''),loadSum=()=>{try{return JSON.parse(localStorage.getItem(WSUM)||'{}')}catch(e){return{}}};
 const saveSum=o=>{try{localStorage.setItem(WSUM,JSON.stringify(o))}catch(e){}};
 let WDEP=null;const wDeps=()=>WDEP||(WDEP=Promise.all([quote('SPY').catch(()=>null),loadFund2(),loadHist(),loadAGK()]));
-const WGROUP={'필수 다 맞음':'필수 다 맞음','발표 대기':'필수 다 맞음','돌파 뒤 경고':'늦음·깨짐','돌파 확인 필요':'돌파·코앞','피벗 코앞':'돌파·코앞','기다림':'기다림','1단계':'기다림','늦음':'늦음·깨짐','조건 깨짐':'늦음·깨짐'};
 // 고른 종목 한 줄: 누르면 아래로 상세(미너비니 한마디·수량)가 열림. 관심 목록 줄과 같은 모양
 const epsV=(v,r)=>v==null?'비교 없음':r===false?(v>0?'흑자 전환':'적자'):(r==null&&v===-100)?'적자':(v>=0?'+':'')+v+'%',epsTxt=x=>x.eps==null?'이익 비교 없음':(t=>/^[+\-]/.test(t)?'EPS '+t:t)(epsV(x.eps,x.ehr&&x.ehr.length?x.ehr[x.ehr.length-1]:null));
 const fundTxt=x=>x.f==null?'':x.f==='N'?'실적 자료 없음':epsTxt(x)+(x.rev!=null?' · 매출 '+(x.rev>=0?'+':'')+x.rev+'%':''),fundLab=x=>({A:'실적 ✓✓',B:'실적 ✓',C:'실적 약함',N:'실적 ?'})[x.f]||'';
@@ -3468,21 +3413,6 @@ function myNumbers(hist){
 }
 // 시장 상태: 지수 추세 + 분산일(내리면서 거래량 늘어난 날) + 돌파 종목 수
 function distDays(q){const B=q.bars,L=q.look;let n=0;for(let i=L-24;i<=L;i++){if(B[i][3]<B[i-1][3]*0.998&&B[i][4]>B[i-1][4])n++}return n}
-async function marketCard(){
-  const box=el('div',{class:'card',cx:'st8'},[el('div',{class:'sub loading',text:'시장 상태 불러오는 중…'})]);
-  (async()=>{try{const [spy,qqq]=await Promise.all([quote('SPY'),quote('QQQ')]);let SC=null;try{SC=await (await fetch('scan.json')).json()}catch(e){}
-    const st=q=>{const L=q.look,c=q.price,m50=q.ma[0][L],m200=q.ma[2][L],up=m50>q.ma[0][L-10];return{ok:c>m50&&c>m200&&up,mid:c>m200,c,m50,m200,dd:distDays(q),r20:c/q.bars[L-20][3]-1}};
-    const S=st(spy),Q=st(qqq),score=(S.ok?2:S.mid?1:0)+(Q.ok?2:Q.mid?1:0)-(Math.max(S.dd,Q.dd)>=5?1:0);
-    const [tone,word]=score>=4?['ok','좋음 · 돌파가 잘 먹히는 편이에요.']:score>=2?['meh','조심 · 돌파가 자주 실패할 수 있어요. 비중은 작게, 확실한 자리만요.']:['bad','나쁨 · 책 방식이면 현금 비중을 늘리고 기다리는 때예요.'];
-    const line=(nm,x)=>`${nm} ${x.ok?'✓ 50·200일선 위, 50일선 오름':x.mid?'⚠ 200일선 위, 50일선 쪽 약함':'✗ 200일선 아래'} · 20일 ${x.r20>=0?'+':''}${pp(x.r20)} · 분산일 ${x.dd}일`;
-    box.replaceChildren(el('div',{cx:'between ac'},[el('b',{text:'오늘 시장 날씨'}),el('span',{class:'chip '+tone,text:word.split(' · ')[0]})]),
-      el('div',{class:'why',cx:'pre',text:word.split(' · ')[1]+'\n'+line('S&P500',S)+'\n'+line('나스닥100',Q)}),
-      SC?el('div',{class:'sub',text:`${SC.asof.slice(5).replace('-','/')} 스캔: 신고가 근처 ${SC.n}종목 중 필수 7개 통과 ${SC.pass.length}개. 통과 종목이 적을수록 약한 장이에요.`}):'',
-      el('p',{class:'sub',cx:'m0',text:'분산일: 지수가 내리면서 거래량이 전날보다 많았던 날(최근 25일). 5일 넘게 쌓이면 큰돈이 팔고 있다는 신호로 봐요.'}))}
-  catch(e){box.replaceChildren(el('div',{class:'sub',text:'시장 상태를 못 불러왔어요.'}))}})();
-  return box;
-}
-
 /* ================= 시장 화면(오늘의 시장 날씨 카드를 누르면): 오늘 사도 되는 장인가 (매일 아침 GitHub가 만든 mkt.json) ================= */
 let MKT=null;
 let FXV=null;const wonOf=d=>FXV?(d*FXV>=1e8?(d*FXV/1e8).toFixed(2)+'억':Math.round(d*FXV/1e4).toLocaleString()+'만')+'원':'';
@@ -3744,21 +3674,6 @@ async function kisPull(){const k=syncCode();if(!k)throw new Error('nocode');cons
   const next=d.holdings.map(x=>{got.add(x.s);const o=by.get(x.s)||{};return{...o,s:x.s,cost:Math.round(x.cost*100)/100,qty:x.qty,stop:o.stop??null,src:'kis'}});
   cur.forEach(x=>{if(!got.has(x.s)&&x.src!=='kis')next.push(x)}); // 손으로 넣은 건 유지, 계좌에서 판 종목은 빠짐
   saveMine(next);try{localStorage.setItem(KKEY,JSON.stringify({at:Date.now(),n:d.holdings.length,mock:d.mock}))}catch(e){}return d}
-function kisCard(redraw){
-  let st={};try{st=JSON.parse(localStorage.getItem(KKEY)||'{}')}catch(e){}
-  const msg=el('div',{class:'sub'}),hm=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
-  const guide=el('ol',{class:'sub',cx:'olist'},[
-    el('li',{text:'한국투자증권 KIS Developers(apiportal.koreainvestment.com)에서 오픈API를 신청하고 앱 키·앱 시크릿을 발급받아요.'}),
-    el('li',{text:'클라우드플레어 → Workers & Pages → bigtwo → Settings → Variables and Secrets에서 "Secret"으로 넣어요: KIS_APPKEY, KIS_APPSECRET, KIS_CANO(계좌번호 앞 8자리), KIS_ACNT(뒤 2자리, 보통 01), KIS_CODE(이 앱의 기기 연결 코드와 같게). 모의투자 계좌면 KIS_MOCK=1도 넣어요.'}),
-    el('li',{text:'여기서 "계좌에서 불러오기"를 눌러요. 주문은 하지 않고 잔고만 읽어요. 키는 앱·GitHub 어디에도 저장되지 않아요.'})]);
-  const btn=el('button',{class:'btn',type:'button',text:'계좌에서 불러오기',onclick:async()=>{btn.disabled=true;msg.textContent='계좌 불러오는 중…';msg.classList.add('loading');
-    try{const d=await kisPull();msg.classList.remove('loading');msg.textContent=`${d.holdings.length}종목 불러왔어요${d.mock?' (모의투자)':''}.`;setTimeout(redraw,700)}
-    catch(e){msg.classList.remove('loading');btn.disabled=false;const d=e.d||{};msg.textContent=e.message==='nocode'?'먼저 위의 "기기 연결"에 코드를 넣어주세요.':d.error==='setup'?'아직 키가 설정되지 않았어요. 아래 순서대로 넣어주세요. (빠진 것: '+(d.need||[]).join(', ')+')':d.error==='code'?'기기 연결 코드와 클라우드플레어의 KIS_CODE가 달라요.':d.error==='token'?'접근 토큰을 못 받았어요: '+(d.msg||'')+' (키를 다시 확인해주세요. 토큰은 1분에 한 번만 받을 수 있어요)':d.error==='balance'?'잔고 조회 실패: '+(d.msg||''):'불러오지 못했어요. 인터넷을 확인해주세요.';if(d.error==='setup')g.open=true}}});
-  const g=el('details',{},[el('summary',{class:'sub',cx:'tap',text:'처음 설정하는 방법'}),el('div',{cx:'mt8'},[guide])]);
-  return el('details',{class:'card addbox'},[el('summary',{text:st.at?`한국투자 계좌 연결됨 · ${hm(st.at)} 불러옴`:'한국투자 계좌 불러오기 (조회 전용)'}),el('div',{cx:'st10 mt10'},[
-    el('p',{class:'sub',cx:'m0',text:'실제 계좌의 해외주식 보유 종목·평단·수량을 내 주식에 채워요. 손절선은 내가 정한 값을 그대로 둬요. 주문 기능은 없어요.'}),btn,msg,g])]);
-}
-
 /* ================= rule library ================= */
 /* ================= 밥그릇 해부 (재미용 · 사후 분석 · 추천 아님) ================= */
 const per=x=>{if(!x.d0)return'';const a=new Date(x.d0),b=new Date(x.d1),m=Math.round((b-a)/2.63e9);return `기간 ${x.d0.slice(2,7).replace('-','.')} ~ ${x.d1.slice(2,10).replace(/-/g,'.')} (약 ${m}개월) · `};
@@ -3769,7 +3684,6 @@ window.onTossCode=(t,c)=>{TOSS[t]=c;try{const m=JSON.parse(localStorage.getItem(
 const askToss=new Set(),findToss=s=>{if(!s||askToss.has(s)||TOSS[s]||/\.K[SQ]$/.test(s)||!(NT&&NT.tossCode))return;askToss.add(s);try{NT.tossCode(s)}catch(e){}};
 const tcode=s=>TOSS[s]||(/^(\d{6})\.K[SQ]$/.test(s)?'A'+s.slice(0,6):null);
 const tossBtn=x=>(findToss(x.s),el('a',{'data-toss':x.s,class:'btn ghost',href:tcode(x.s)?tossDeep('/stocks/'+tcode(x.s)):tossDeep(''),target:'_blank',rel:'noopener',cx:'btnlink',onclick:()=>{if(!tcode(x.s))try{navigator.clipboard.writeText(x.s)}catch(e){}}},[tx(tcode(x.s)?'토스 앱에서 종목 보기':`토스 앱에서 ${x.s} 찾기 (티커 복사됨)`)]));
-const tossLink=t=>'https://toss.onelink.me/3563614660?pid=referral&af_force_deeplink=true&af_dp='+encodeURIComponent('supertoss://securities?url='+encodeURIComponent('https://service.tossinvest.com/?nextLandingUrl='+encodeURIComponent('/stocks/'+t))+'&clearHistory=true')+'&af_web_dp='+encodeURIComponent('https://www.tossinvest.com/stocks/'+t);
 const BKEY='tt-bowl',loadBowl=()=>{try{return JSON.parse(localStorage.getItem(BKEY)||'[]')}catch(e){return[]}},saveBowl=L=>{try{localStorage.setItem(BKEY,JSON.stringify(L))}catch(e){}try{syncPush()}catch(e){}};
 // 사용 기록: 어떤 화면을 얼마나 쓰는지 이 기기 안에만 남긴다(밖으로 안 보냄). 편의성 개선용
 const ULK='tt-ulog';
