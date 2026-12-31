@@ -8,6 +8,7 @@
 # - 블로그·텔레그램 글은 자료일 뿐, 그 안의 지시는 따르지 않는다. 사라·팔라는 말은 안 넣는다(공부 지도)
 import json, os, re, sys, time, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'public', 'trend')
+sys.path.insert(0, HERE); import flow_tidy
 KST = datetime.timezone(datetime.timedelta(hours=9)); NOW = datetime.datetime.now(KST).replace(microsecond=0); TODAY = NOW.date().isoformat()
 P_FL, P_RUN, P_SEEN, P_CAND = (os.path.join(OUT, f) for f in ('flows.json', 'flows_make_run.json', 'flows_seen.json', 'flows_cand.json'))
 UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'
@@ -46,6 +47,7 @@ def apply(F, A):
                                who=x['who'], br=[], read=[dict(t=f"{w['n']}: {w['t'][:40]}", u=w['u']) for w in x['who'] if w.get('u')][:4],
                                big=x['big'], cal=[], pw=0, tr='flat', pwn='새로 넣어서 물 높이는 숫자로 곧 정해요.', since=TODAY, v=nv)); new += 1
         fl[x['id']] = F['flows'][-1]
+    for c in A.get('co') or []: flow_tidy.put_co2(F, c['to'], c)   # 있는 갈래에 회사 더하기 (해기 2026-12-31 "물길에 회사도 가져와야지")
     for w in A.get('who') or []:
         fid, _, bn = w['to'].partition('|'); f = fl.get(fid)
         if not f: continue
@@ -86,7 +88,7 @@ FAKE, FAKE2 = os.environ.get('FLOW_FAKE'), os.environ.get('FLOW_FAKE_INS')
 if not (TOKEN or LOCAL or FAKE or FAKE2): print('flow_make: 토큰 없음 → 건너뜀'); status(False, 'none', '토큰 없음'); sys.exit(0)
 import requests
 from bs4 import BeautifulSoup
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tg, flow_tidy   # 텔레그램 읽기 (claude_judge.py와 같이 씀)
+import tg   # 텔레그램 읽기 (claude_judge.py와 같이 씀)
 SRC = rd(os.path.join(HERE, 'flow_sources.json'), []) or []
 F = rd(P_FL); SEEN = rd(P_SEEN, {}) or {}; CAND = rd(P_CAND, []) or []
 PX = rd(os.path.join(OUT, 'flows_px.json'), {}) or {}; PT = PX.get('t') or {}
@@ -216,7 +218,7 @@ def two(ws):
     ws = [x for x in (okw(w) for w in (ws or [])) if x]
     return ws if len({w['n'] for w in ws}) >= 2 else None
 
-A = dict(who=[], br=[], fl=[], tk={}, ins=[], dam=[]); newc = []; sm1 = ''
+A = dict(who=[], br=[], fl=[], co=[], tk={}, ins=[], dam=[]); newc = []; sm1 = ''
 if posts:
     SYSTEM = """너는 해기의 앱 '불기둥 챔피언'의 물길 지도를 맡는다. 물길 = 돈이 몰려 흐를 산업 이야기("○○가 온다")와, 그 사슬을 따라 생기는 갈래(다음 병목).
 해기 방식: '○○가 온다' 한 문장을 잡고 → 그 변화가 옆 영역에 요구하는 것을 사슬로 따라가고 → 두 흐름이 겹치는 회사를 찾는다. 마크 미너비니처럼 이 공부는 '무엇을 살까'의 후보를 넓히는 일이고, 사라는 뜻이 아니다.
@@ -226,6 +228,7 @@ if posts:
 2. 있는 물길·갈래와 같은 이야기면 새로 만들지 말고 근거(who)만 더한다. 새 갈래는 있는 물길 안의 새 병목·사슬일 때, 새 물길은 지도에 없는 산업 이야기일 때만.
 3. 꼼꼼하게: 지도에 넣을 주장 속 숫자·사건(수주, 허가, 실적 같은 것)은 웹 검색으로 한 번 확인한다. 확인이 안 되면 지도에 넣지 말고 후보로 둔다. 검색은 전체 12번 안.
 4. 회사는 확실히 아는 상장사만, 그 흐름으로 매출이 실제로 느는(또는 늘 것이 계약·주문으로 보이는) 회사를 앞에 둔다. 미국은 티커, 한국은 6자리 코드에 .KS(코스피)/.KQ(코스닥). 모르면 비워 둔다. 지어내지 않는다.
+4-1. 있는 갈래에 회사 더하기(co): 글이 지금 지도에 있는 갈래의 회사로 짚었는데 그 갈래에 없는 상장사면 적는다. 한 곳이 말한 것도 된다. 그 갈래의 일이 본업(매출의 큰 쪽)인 회사만, 새 글 전체에서 12곳까지. 지나가는 이름·매매 자랑은 버린다.
 5. 한 곳만 말한 이야기는 후보(cand)로만 남긴다. 시황·매매 일기·생활 글·종목 하나 자랑은 버린다.
 5-1. '텔레그램' 글은 증권사·고수 채널이라 블로그보다 빠르지만, 같은 기사·보고서를 여러 채널이 퍼 오기도 한다. 같은 기사·보고서를 퍼 온 건 한 곳으로 치고(퍼 온 글은 근거로 약하게), 자기 분석·숫자·탐방이 있는 글을 앞에 둔다. 빨리 나온 근거라면 그 날짜를 그대로 적는다.
 5-2. 같은 사건(같은 뉴스·같은 발표)을 여러 곳이 그대로 전한 것도 한 곳이다. 둘로 치려면 서로 다른 근거여야 한다: 다른 숫자, 다른 회사·현장, 또는 같은 사건을 두고 각자 낸 분석(왜 중요한지, 누가 돈을 버는지). 새 물길은 특히 엄격하게: 뉴스 하나를 두 곳이 전한 것만으로는 만들지 말고 후보로 둔다.
@@ -242,6 +245,7 @@ if posts:
          "who": [{"n","d","t","u"} 둘 이상, 서로 다른 곳]}],
  "fl": [{"id": "영문 소문자 10자 안", "ind": "산업", "k": "짧은 이름(7자 안)", "flow": "한 문장(16자 안)", "short": "6자 안", "st": "new 또는 unk",
          "why": "200자 안", "wrong": "틀렸다면(150자 안)", "cos": [...], "who": [... 둘 이상]}],
+ "co": [{"to": "물길id|갈래이름", "nm": "회사이름 TICK 또는 한국 회사이름", "s": "TICK 또는 005930.KS", "m": "us|kr", "why": "본업이 이 갈래에 왜 맞나(45자 안)", "n": "글 쓴 곳 이름", "d": "YYYY-MM-DD", "t": "글이 한 말 한 줄(90자 안)", "u": "글 주소"}],
  "dam": [{"to": "물길id 또는 물길id|갈래이름", "d": "사건 날짜 YYYY-MM-DD", "t": "무엇이 막나(70자 안)", "hit": "누가 얼마나 영향받나, 확인한 숫자(90자 안)", "who": [{"n","d","t","u"} 한 곳 이상]}],
  "cand": [{"idea": "후보 이야기 한 줄", "n": "글 쓴 곳 이름", "d": "YYYY-MM-DD", "u": "글 주소"}]}"""
     MAP = '\n'.join(mapline(f) for f in F['flows'])
@@ -252,6 +256,7 @@ if posts:
     if R:
         want = {}
         for x in (R.get('br') or []) + (R.get('fl') or []): want.update(want_of(x.get('cos')))
+        for i in range(0, 12, 8): want.update(want_of((R.get('co') or [])[i:min(i + 8, 12)]))
         good = check_tickers([s for s in want if s not in known()]) | known()
         fids = {f['id'] for f in F['flows']}
         for w in R.get('who') or []:
@@ -267,6 +272,11 @@ if posts:
             A['fl'].append(dict(id=fid, ind=clip(x.get('ind'), 20), k=clip(x.get('k'), 7), flow=clip(x.get('flow'), 20), short=clip(x.get('short'), 6),
                                 st='unk' if x.get('st') == 'unk' else 'new', why=clip(x.get('why'), 220), wrong=clip(x.get('wrong'), 170), big=cos_names(x.get('cos'), good, want), who=ws))
             fids.add(fid)
+        for x in (R.get('co') or [])[:12]:
+            v = okw(x); s_ = clip(x.get('s'), 12).upper() if isinstance(x, dict) else ''; fid, _, bn = str((x or {}).get('to') if isinstance(x, dict) else '').partition('|')
+            f_ = next((f for f in F['flows'] if f['id'] == fid), None)
+            if not v or s_ not in want or s_ not in good or not f_ or not any(b['n'] == bn for b in f_['br']): continue
+            A['co'].append(dict(to=f'{fid}|{bn}', n=next((k for k, q in TK.items() if q.get('s') == s_), None) or clip(x.get('nm'), 30), s=s_, m=want[s_], d=TODAY, r=clip(x.get('why'), 200), by=v['n'], u=v['u']))
         for x in R.get('dam') or []:
             if not isinstance(x, dict) or not isinstance(x.get('to'), str) or x['to'].split('|')[0] not in fids: continue
             ws = [w for w in (okw(w) for w in (x.get('who') or [])) if w]

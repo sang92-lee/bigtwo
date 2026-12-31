@@ -12,6 +12,59 @@ import re, datetime, json
 BOILER = '물길을 스스로 공부하다 찾은 갈래예요'
 
 
+# ---------- 새로 찾은 회사 (co2, 해기 2026-12-31 "물길에 회사도 가져와야지") ----------
+# 갈래(또는 물길)의 co2 = [{n 이름, s 코드, m us|kr, d 찾은 날, r 까닭, by 어디서, nb 새 갈래 이름, u 글 주소}]. 걸린 회사(cos)와 따로 두는 까닭:
+#  ① 오르는 종목을 훑어 온 것이라 cos에 섞으면 물 높이와 '50일선 위 몇 개'가 저절로 부풂  ② 겨루기 계좌(미너비니·크레이지)의 후보가 바뀜.
+#  지도에 보여 주고 기록만 한다(가격은 flows_px.py의 t2, 신호는 hits의 f2). 계좌가 고르는 데 쓸지는 1/8부터 쌓는 기록을 보고 해기가 정함
+def cos_of(f, TK):
+    """그 물길에 걸린 종목 코드 (갈래 회사 + 큰 주식)"""
+    return {(TK.get(c) or {}).get('s') for c in list(f.get('big') or []) + [c for b in f.get('br') or [] for c in b.get('cos') or []]} - {None}
+
+
+def co2_of(f):
+    return [c for o in [f] + (f.get('br') or []) for c in o.get('co2') or []]
+
+
+def all_syms(F):
+    """지도에 있는 종목 코드 전부 (걸린 회사 + 새로 찾은 회사)"""
+    TK = F.get('tk') or {}
+    return {s for f in F.get('flows') or [] for s in cos_of(f, TK) | {c['s'] for c in co2_of(f)}}
+
+
+KTAIL = re.compile(r'\s*(앤\s*케미컬스|파마슈티컬스|파머수티컬스|테크놀로지스|테크놀로지|인터내셔널|인코퍼레이티드|코퍼레이션|홀딩스|엔터테인먼트|컴퍼니|시스템즈|리미티드|그룹)$')
+
+
+def co_name(s, ko, en=''):
+    """지도에 적을 이름 '한글이름 TICK' (꼬리 떼기는 앱의 koShort와 같음). 한글 이름이 없으면 영어 이름, 그것도 없거나 코드와 같으면 코드만"""
+    n = re.sub(r'\s+(Series [A-Z]|Class [A-Z]|ADR|REIT)$', '', ko or '') or re.sub(r',? (Inc|Corp|Corporation|Company|Ltd|Limited|plc|N[.]V|Holdings?|Group)[.]?(?= |$).*', '', en or '')[:22].strip()
+    for _ in range(3):
+        t = KTAIL.sub('', n)
+        if len(n) <= 9 or t == n or len(t.replace(' ', '')) < 2: break
+        n = t
+    return s if not n or n == s else f'{n} {s}'
+
+
+def why60(s, n=60):
+    """새로 찾은 회사의 설명: n자 안, 문장 끝에서 끊음(중간에 잘린 글이 화면에 나오지 않게). '주가 숫자는 없음' 같은 문장은 뺌(가격은 옆에 따로 나옴)"""
+    P = [p for p in re.split(r'(?<=[.!?])\s+', re.sub(r'\s+', ' ', str(s or '')).strip()) if p and '주가 숫자' not in p]; o = ''
+    for p in P:
+        if len((o + ' ' + p).strip()) > n: break
+        o = (o + ' ' + p).strip()
+    if not o and P: o = P[0][:n - 1].rsplit(' ', 1)[0].rstrip(' ,·(') + '…'
+    return o.rstrip('.')
+
+
+def put_co2(F, to, c):
+    """to = '물길id' 또는 '물길id|갈래이름'. 그 물길에 이미 있는 종목이면 안 넣음. 넣었으면 1"""
+    fid, _, bn = str(to).partition('|'); f = next((x for x in F.get('flows') or [] if x['id'] == fid), None)
+    nm = lambda x: re.sub(r' [A-Z][A-Z.\-]{0,5}$', '', x.get('n') or '')   # A주·C주처럼 같은 회사의 다른 주식은 한 번만
+    if not f or not c.get('s') or c['s'] in cos_of(f, F.get('tk') or {}) or any(x['s'] == c['s'] or (nm(x) and nm(x) == nm(c)) for x in co2_of(f)): return 0
+    o = next((b for b in f.get('br') or [] if b['n'] == bn), None) if bn else None
+    if o is None: o = f; c = dict(c, **({'nb': bn} if bn else {}))   # 갈래가 없으면 물길 전체에
+    c = dict(c, r=why60(c.get('r')))
+    o.setdefault('co2', []).append({k: c[k] for k in ('n', 's', 'm', 'd', 'r', 'by', 'nb', 'u') if c.get(k)}); return 1
+
+
 def _g(t):
     t = re.sub(r'[^0-9A-Za-z가-힣]', '', t or ''); return {t[i:i + 2] for i in range(len(t) - 1)}
 
@@ -115,6 +168,13 @@ def tidy(F, cand=None):
             G = group_who(o.get('who') or [])
             if json.dumps(G, ensure_ascii=False, sort_keys=True) != json.dumps(o.get('who') or [], ensure_ascii=False, sort_keys=True):
                 n['grp'] = n.get('grp', 0) + len(o.get('who') or []) - len(G); o['who'] = G
+    TK = F.get('tk') or {}
+    for f in F.get('flows') or []:   # 새로 찾은 회사가 그 물길의 걸린 회사로 올라왔으면 co2에서 뺌
+        on = cos_of(f, TK)
+        for o in [f] + (f.get('br') or []):
+            K = [c for c in o.get('co2') or [] if c['s'] not in on]
+            if len(K) != len(o.get('co2') or []): n['up'] = n.get('up', 0) + len(o['co2']) - len(K); o['co2'] = K
+            if 'co2' in o and not o['co2']: del o['co2']
     if cand is not None:
         us = map_urls(F); k = [c for c in cand if not (c.get('u') and c['u'] in us)]
         n['cand'] = len(cand) - len(k); cand[:] = k

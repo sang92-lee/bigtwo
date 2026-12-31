@@ -51,43 +51,45 @@ try:
     KRM = dict(ks=ks, kq=kq, tone=tone)
 except Exception as e: print('krmk fail', e)
 T = {}; last = {}
-for s in syms:
-    x = D.get(s)
-    if x is None: continue
-    if len(x) < 220: continue
-    c, h, v = x['Close'], x['High'], x['Volume']; r = c.pct_change(); v50 = v.rolling(50).mean().shift(1)
-    acc = int(((r >= 0.02) & (v >= 1.5*v50)).tail(50).sum()); dis = int(((r <= -0.02) & (v >= 1.5*v50)).tail(50).sum())
-    px = float(c.iloc[-1]); r1m = float(px/c.iloc[-22]-1); r3m = float(px/c.iloc[-64]-1); off = float(px/h.tail(252).max()-1)
-    a50 = bool(px > c.tail(50).mean()); a200 = bool(px > c.tail(200).mean())
-    m50s = c.rolling(50).mean(); h50 = [bool(c.iloc[-1 - k] > m50s.iloc[-1 - k]) for k in (21, 5, 0)]   # 한 달 전·1주 전·지금 50일선 위였나 — 같은 종목으로 '물이 늘었나' (해기 2026-12-03)
-    st = 'ride' if (a50 and a200 and r1m > 0 and acc >= dis) else 'turn' if (a50 and r1m > 0) else 'out' if (not a50 and r1m < 0) else 'wait'
-    # 사는 자리(간이): 추세 조건(150·200일선 위, 정배열, 200일선 한 달 오름, 1년 저가 +30%, 고가 -25% 안) + 30일 고점(피벗)을 거래량 1.4배로 넘음
-    sp = None
-    try:
-        cv, hv, lv, vv = c.values, h.values, x['Low'].values, v.values; t = len(cv)-1
-        m50, m150, m200 = cv[-50:].mean(), cv[-150:].mean(), cv[-200:].mean(); m200p = cv[-221:-21].mean()
-        tt = px > m150 and px > m200 and m150 > m200 and m200 > m200p and m50 > m150 and px > m50 and px >= lv[-252:].min()*1.3 and px >= hv[-252:].max()*0.75
-        piv = lambda b: hv[b-30:b].max(); v50b = lambda b: vv[b-50:b].mean(); tight = lambda b: 1 - lv[b-10:b].min()/hv[b-10:b].max()
-        if tt:
-            if cv[t] > piv(t) and cv[t-1] <= piv(t-1) and vv[t] >= 1.4*v50b(t) and tight(t) <= 0.12 and cv[t] <= piv(t)*1.05: sp = '오늘 돌파'
-            else:
-                for b in (t-1, t-2, t-3):
-                    if cv[b] > piv(b) and cv[b-1] <= piv(b-1) and vv[b] >= 1.4*v50b(b) and tight(b) <= 0.12:
-                        if piv(b) < cv[t] <= piv(b)*1.05 and cv[b:t+1].min() > piv(b): sp = '돌파 뒤 5% 안'
-                        break
-            if sp is None and tight(t+1) <= 0.12 and 0 <= piv(t+1)/cv[t]-1 <= 0.03: sp = '피벗 코앞'
-    except Exception: pass
-    # 센 물길 사는 자리 (2026-12-18 해기 "1등 수익률 방식 클로드 계좌에 이식"): 정배열(추세 조건)인 종목이 오른 날 20일 고점을 넘고 거래량이 50일 평균의 1.3배 이상. 물 높이 4↑인지는 앱이 지도에서 봄.
-    #   해기 "지도가 생긴 이후부터 기준으로 만들자": 지도가 생긴 12/02~12/17(12거래일, 지도 종목 138개, 조합 1,280개)에서 가장 잘 나온 조합(+14.2%, 낙폭 -6.7%, S&P500 -3.7%). 손절·크기·절반 팔기는 앱(index.html clFlow)에서 정함.
-    #   그 구간에선 눌림목·10일 고점을 더해도 결과가 같았고(돈이 네 종목에 다 들어감) 더 사기는 나빴어서 돌파만, 더 사기 없이
-    fs = None
-    try:
-        if tt and cv[t] > cv[t-1] and vv[t] >= 1.3*vv[t-50:t].mean() and cv[t] > hv[t-20:t].max(): fs = '돌파'
-    except Exception: pass
-    # 손절(스캔과 같은 식): 10일 저점 아래 1%, 단 산 값의 -8%보다 깊지 않고 -3%보다 얕지 않게 — Claude 계좌가 물길 종목(한국 포함)을 살 때 씀
-    stp = round(min(max(float(x['Low'].tail(10).min())*0.99, px*0.92), px*0.97), 2) if sp else None
-    T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, h50=h50, acc=acc, dis=dis, st=st, **({'sp': sp, 'stop': stp} if sp else {}), **({'fs': fs, 'fd': str(x.index[-1].date())} if fs else {}))
-    last[s] = str(x.index[-1].date())
+def rows(ss, D, T, last):
+    for s in ss:
+        x = D.get(s)
+        if x is None: continue
+        if len(x) < 220: continue
+        c, h, v = x['Close'], x['High'], x['Volume']; r = c.pct_change(); v50 = v.rolling(50).mean().shift(1)
+        acc = int(((r >= 0.02) & (v >= 1.5*v50)).tail(50).sum()); dis = int(((r <= -0.02) & (v >= 1.5*v50)).tail(50).sum())
+        px = float(c.iloc[-1]); r1m = float(px/c.iloc[-22]-1); r3m = float(px/c.iloc[-64]-1); off = float(px/h.tail(252).max()-1)
+        a50 = bool(px > c.tail(50).mean()); a200 = bool(px > c.tail(200).mean())
+        m50s = c.rolling(50).mean(); h50 = [bool(c.iloc[-1 - k] > m50s.iloc[-1 - k]) for k in (21, 5, 0)]   # 한 달 전·1주 전·지금 50일선 위였나 — 같은 종목으로 '물이 늘었나' (해기 2026-12-03)
+        st = 'ride' if (a50 and a200 and r1m > 0 and acc >= dis) else 'turn' if (a50 and r1m > 0) else 'out' if (not a50 and r1m < 0) else 'wait'
+        # 사는 자리(간이): 추세 조건(150·200일선 위, 정배열, 200일선 한 달 오름, 1년 저가 +30%, 고가 -25% 안) + 30일 고점(피벗)을 거래량 1.4배로 넘음
+        sp = None
+        try:
+            cv, hv, lv, vv = c.values, h.values, x['Low'].values, v.values; t = len(cv)-1
+            m50, m150, m200 = cv[-50:].mean(), cv[-150:].mean(), cv[-200:].mean(); m200p = cv[-221:-21].mean()
+            tt = px > m150 and px > m200 and m150 > m200 and m200 > m200p and m50 > m150 and px > m50 and px >= lv[-252:].min()*1.3 and px >= hv[-252:].max()*0.75
+            piv = lambda b: hv[b-30:b].max(); v50b = lambda b: vv[b-50:b].mean(); tight = lambda b: 1 - lv[b-10:b].min()/hv[b-10:b].max()
+            if tt:
+                if cv[t] > piv(t) and cv[t-1] <= piv(t-1) and vv[t] >= 1.4*v50b(t) and tight(t) <= 0.12 and cv[t] <= piv(t)*1.05: sp = '오늘 돌파'
+                else:
+                    for b in (t-1, t-2, t-3):
+                        if cv[b] > piv(b) and cv[b-1] <= piv(b-1) and vv[b] >= 1.4*v50b(b) and tight(b) <= 0.12:
+                            if piv(b) < cv[t] <= piv(b)*1.05 and cv[b:t+1].min() > piv(b): sp = '돌파 뒤 5% 안'
+                            break
+                if sp is None and tight(t+1) <= 0.12 and 0 <= piv(t+1)/cv[t]-1 <= 0.03: sp = '피벗 코앞'
+        except Exception: pass
+        # 센 물길 사는 자리 (2026-12-18 해기 "1등 수익률 방식 클로드 계좌에 이식"): 정배열(추세 조건)인 종목이 오른 날 20일 고점을 넘고 거래량이 50일 평균의 1.3배 이상. 물 높이 4↑인지는 앱이 지도에서 봄.
+        #   해기 "지도가 생긴 이후부터 기준으로 만들자": 지도가 생긴 12/02~12/17(12거래일, 지도 종목 138개, 조합 1,280개)에서 가장 잘 나온 조합(+14.2%, 낙폭 -6.7%, S&P500 -3.7%). 손절·크기·절반 팔기는 앱(index.html clFlow)에서 정함.
+        #   그 구간에선 눌림목·10일 고점을 더해도 결과가 같았고(돈이 네 종목에 다 들어감) 더 사기는 나빴어서 돌파만, 더 사기 없이
+        fs = None
+        try:
+            if tt and cv[t] > cv[t-1] and vv[t] >= 1.3*vv[t-50:t].mean() and cv[t] > hv[t-20:t].max(): fs = '돌파'
+        except Exception: pass
+        # 손절(스캔과 같은 식): 10일 저점 아래 1%, 단 산 값의 -8%보다 깊지 않고 -3%보다 얕지 않게 — Claude 계좌가 물길 종목(한국 포함)을 살 때 씀
+        stp = round(min(max(float(x['Low'].tail(10).min())*0.99, px*0.92), px*0.97), 2) if sp else None
+        T[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round(r3m*100, 1), off=round(off*100, 1), a50=a50, a200=a200, h50=h50, acc=acc, dis=dis, st=st, **({'sp': sp, 'stop': stp} if sp else {}), **({'fs': fs, 'fd': str(x.index[-1].date())} if fs else {}))
+        last[s] = str(x.index[-1].date())
+rows(syms, D, T, last)
 def agg(names):
     xs = [T[TK[c]['s']] for c in names if c in TK and TK[c]['s'] in T]
     if not xs: return None
@@ -116,6 +118,13 @@ try:
         for b in f['br']:
             for c in b['cos']: put(c, b)
         for c in f.get('big', []): put(c, None)
+    # 새로 찾은 회사(co2, flow_fill.py)의 신호는 on에 섞지 않고 f2에 따로: 어느 물길·갈래와 하는 일이 맞나, 신호 날 그 물이 살아 있었나 (1/8부터 '짝 있는 회사'가 나은지 재는 자료)
+    F2 = {}
+    for f in F['flows']:
+        for o in [f] + f['br']:
+            for c in o.get('co2') or []:
+                on2 = bool(ok(o) or (o is not f and not (o.get('pw') or 0) > 0 and ok(f))); q = F2.get(c['s'])
+                if not q or (on2 and not q['on']): F2[c['s']] = dict(k=f['k'], b=None if o is f else o['n'], on=on2, pw=(o.get('pw') or f.get('pw') or 0), d=c.get('d'))
     have = {(h['s'], h['d']) for h in HITS}
     FBK = {f['k']: f for f in F['flows']}
     def prof(x, m):
@@ -132,7 +141,7 @@ try:
             for h in HITS:
                 if h['s'] == x['s'] and h['d'] == AG['asof'] and 'prof' not in h: h['prof'] = prof(x, m)
             continue
-        HITS.append(dict(s=x['s'], d=AG['asof'], px=x['px'], stop=x.get('stop'), g=x.get('cg') or x.get('g'), why=(x.get('pr') or [''])[0], fl=m.get('fl'), br=m.get('br'), on=bool(m.get('on')), prof=prof(x, m)))
+        HITS.append(dict(s=x['s'], d=AG['asof'], px=x['px'], stop=x.get('stop'), g=x.get('cg') or x.get('g'), why=(x.get('pr') or [''])[0], fl=m.get('fl'), br=m.get('br'), on=bool(m.get('on')), prof=prof(x, m), **({'f2': F2[x['s']]} if x['s'] in F2 and not m else {})))
     # 그날의 선택을 굳혀 적기: claude.json은 종목마다 판단을 하나만 들고 있어서 같은 종목을 다시 판단하면 옛 신호의 판단이 사라지고,
     # 계좌의 '한 일'(tl)도 60줄만 남는다 → 판단 마감(신호 다음 장 시작 전, 앱 clDL과 같음)이 지나면 신호 줄에 한 번 적고 다시 안 바꾼다
     try:
@@ -280,6 +289,27 @@ try:
     TRK = dict(n=len(TR), since=min(r['at'] for r in TR) if TR else None, f=[dict(id=g['id'], k=g['k'], n=g['n'], all=mean(g['a']), new=mean(g['w'])) for g in G.values()])
 except Exception as e: print('track fail', e)
 us = [last[v['s']] for v in TK.values() if v['m'] == 'us' and v['s'] in last]; kr = [last[v['s']] for v in TK.values() if v['m'] == 'kr' and v['s'] in last]
-out = dict(us=max(us) if us else None, kr=max(kr) if kr else None, t=T, f=FL, hits=HITS, krmk=KRM, trk=TRK)
+# 새로 찾은 회사의 가격·상태: 앱의 물길 자세히에서만 보여 줌. t와 따로 두어 위 숫자들은 하나도 안 바뀜
+T2 = {}
+try:
+    import flow_tidy
+    for mk in ('us', 'kr'):
+        ss = sorted({c['s'] for f in F['flows'] for c in flow_tidy.co2_of(f) if (c.get('m') or 'us') == mk} - set(T))
+        if not ss: continue
+        dd = yf.download(ss, period='2y', interval='1d', auto_adjust=True, group_by='ticker', threads=True, progress=False); D2 = {}; lim = (max(us) if us else None) if mk == 'us' else (max(kr) if kr else None)
+        for s in ss:
+            try:
+                x = dd[s].dropna(subset=['Close']); D2[s] = x.loc[:lim] if lim else x   # 지도 회사와 같은 날 종가까지만
+            except Exception: pass
+        rows(ss, D2, T2, {})
+        for s in sorted(set(D2) - set(T2)):   # 상장한 지 얼마 안 돼 200일선이 없는 회사(리프토프 LFTO 같은 곳): 50일선과 한 달·석 달만으로
+            x = D2[s]; c = x['Close']; n = len(x)
+            if n < 51: continue
+            r = c.pct_change(); big = x['Volume'] >= 1.5*x['Volume'].rolling(50).mean().shift(1); px = float(c.iloc[-1]); r1m = px/float(c.iloc[-22]) - 1; a50 = bool(px > c.tail(50).mean())
+            acc, dis = int(((r >= 0.02) & big).tail(50).sum()), int(((r <= -0.02) & big).tail(50).sum())
+            T2[s] = dict(px=round(px, 2), r1m=round(r1m*100, 1), r3m=round((px/float(c.iloc[-64]) - 1)*100, 1) if n >= 64 else None, off=round((px/float(x['High'].max()) - 1)*100, 1), a50=a50, a200=None, acc=acc, dis=dis,
+                         st='ride' if a50 and r1m > 0 and acc >= dis else 'turn' if a50 and r1m > 0 else 'out' if not a50 and r1m < 0 else 'wait', n=n)
+except Exception as e: print('t2 fail', e)
+out = dict(us=max(us) if us else None, kr=max(kr) if kr else None, t=T, t2=T2, f=FL, hits=HITS, krmk=KRM, trk=TRK)
 json.dump(out, open(os.path.join(OUT, 'flows_px.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('flows_px', len(T), '/', len(syms), 'us', out['us'], 'kr', out['kr'], {k: (v['all'] or {}).get('ride') for k, v in FL.items()})
