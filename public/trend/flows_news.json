@@ -1,7 +1,7 @@
 {
- "t": "2027-01-01T02:27:35+09:00",
+ "t": "2027-01-01T03:56:13+09:00",
  "n": 404,
- "new": 3,
+ "new": 2,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -240,50 +240,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 19:13",
-   "s": "010140.KS",
-   "nm": "삼성중공업",
-   "f": "old",
-   "fk": "조선·방산",
-   "b": "조선",
-   "t": "삼성중공업이 앞선 FLNG 시장, 한화오션 북미 수주 모색 - Traders Union",
-   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSHROZlJncnlWT1RjekRXb21NRVNDMjJmNjdheU5EekNUNjZUeTZLcmNlQnFBdFNhUkhTM0hfcmVvSEtyMk9sVHl1LS1neUloUnphRmR2eXlsSUZnaHRZdHpsTFNDLTdQZmk5bGtKLXpnb1YxYnJheHZ2d1VwVThMM0s4bWh3YlM3eFEzdUZsQTVQLV9vMFlOOXdNbw?oc=5",
-   "src": "Traders Union",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "Traders Union"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-23 20:14",
-   "s": "000660.KS",
-   "nm": "SK하이닉스",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "메모리",
-   "t": "SK하이닉스, 서울 강남 옛 르메르디앙호텔 부지 인수…사옥 건립 추진 - 조선일보",
-   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTG1nd2FBYWZyVmY5ZnlhR0xnbkdJZHEzdnlNYWNVT0kxZkN2dTlSR0pzdUliSjNfRlpIU0djMjJmUUZ0Mlh3Wlg1Yl9hUWFVZHlycjZLZDJXck5rVkc1N1hhbnRCUU9hRmY0TERDeE1qM1RpazdTR0FiczcwVFdJYWpTQQ?oc=5",
-   "src": "조선일보",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "조선일보"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-23 20:57",
@@ -8953,6 +8909,28 @@
    "lvw": "인수·계약·전망·규제가 아님"
   },
   {
+   "d": "2026-12-31 16:23",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI, 배터리 단독공장 더블로 간 이유...각형 ESS용 배터리 수주 자신감? - 리버티코리아포스트",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE04eXZPMnlIR3pwSnVqTG1pdW5PYkpCLXpuNDRZUU4wT0NPSGk3Tk1MVUFxWUZfWEpoXzlVM3doMWRHYVhFSkduZC05RlNMWkdkRjZaanhETnp1SjVVMEhFcDBzMjbSAWdBVV95cUxPdWYyNXZxT1htZ1k5Y3I3MmQ3TEJzaC1OQTVKdWFhbVR5bEN4bXQzVnFacG5hOFo2MmdIMnFvcFdmRjJncWVzaVZEbWp0SkE2TUpzd2ZqcXo2UWZmdGRyanJKcEVzdmVz?oc=5",
+   "src": "리버티코리아포스트",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "리버티코리아포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
    "d": "2026-12-31 17:47",
    "s": "298040.KS",
    "nm": "효성중공업",
@@ -9143,6 +9121,28 @@
    "big": false,
    "srcs": [
     "https://www.tikr.com/blog/investors-are-way-too-optimistic-about-per-mile-economics-on-teslas-robotaxi-warns-jim-chanos"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-01 03:07",
+   "s": "RDDT",
+   "nm": "레딧 RDDT",
+   "f": "ads",
+   "fk": "디지털 광고",
+   "b": "큰 플랫폼",
+   "t": "Is Reddit (RDDT) Reasonable After 40% Revenue Growth Guidance?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/reddit-rddt-reasonable-40-revenue-180729848.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/reddit-rddt-reasonable-40-revenue-180729848.html"
    ],
    "more": 0,
    "lv": 0,

@@ -1,60 +1,6 @@
 {
- "t": "2027-01-01T02:29:15+09:00",
+ "t": "2027-01-01T03:57:29+09:00",
  "ok": true,
- "how": "Claude Code·Max 구독",
- "msg": "Biotechnology: Biological Products (No Diagnostic Substances) 공부: 근거 부족 · 반대 의견 1 · 공부한 내용 3",
- "id": "g-biotechnology-biological",
- "verdict": "partial",
- "sum": "큰 제약사의 바이오 회사 인수 붐이 가장 그럴듯하고 근거도 둘 넘게 있어요. 하지만 이 업종은 지도에 이미 있는 '헬스케어(헬스케어·제약)' 물길의 한 갈래예요. 새 물길로 올리지 않고 그 물길의 '인수합병' 갈래 후보로 붙이는 게 맞아요.",
- "add": {
-  "id": "g-biotechnology-biological",
-  "d": "2027-01-01",
-  "verdict": "partial",
-  "sum": "큰 제약사의 바이오 회사 인수 붐이 가장 그럴듯하고 근거도 둘 넘게 있어요. 하지만 이 업종은 지도에 이미 있는 '헬스케어(헬스케어·제약)' 물길의 한 갈래예요. 새 물길로 올리지 않고 그 물길의 '인수합병' 갈래 후보로 붙이는 게 맞아요.",
-  "dam": [
-   {
-    "b": "",
-    "d": "2026-11-22",
-    "t": "FDA가 새바라의 흡입 폐질환 약 결정 기한을 넘기고 새 날짜도 안 줬어요",
-    "hit": "새바라(SVRA) 몰그라모스팀 허가가 늦어져요. FDA는 심사 중이라고만 했고 이유는 확인 못 함",
-    "who": [
-     {
-      "n": "Tech Times",
-      "d": "2026-11-22",
-      "t": "FDA가 새바라의 흡입 폐질환 약 결정 기한을 넘기고 새 날짜도 안 줬어요",
-      "u": "https://www.techtimes.com/articles/331233/20261121/fda-misses-sunday-savara-decision-date-inhaled-lung-drug-no-rejection-no-new-date.htm"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "",
-    "d": "2026-12-24",
-    "t": "라이시아(LYCA)는 10월에 공모가 18달러로 상장해 약 3.65억 달러를 모았고, 12/24 46.81달러로 마감했어요(이미 크게 오름). 알레르기 물질(IgE) 분해 약이 1상에서 96% 줄였대요",
-    "s": "Kalkine·GlobeNewswir",
-    "u": "https://kalkine.com/news/healthcare/lycia-therapeutics-nasdaqlyca-stock-jumps-10-as-ige-degrader-posts-96-reduction-in-phase-1"
-   },
-   {
-    "b": "",
-    "d": "2026-12-01",
-    "t": "영국이 미국과 합의해 2026년 4월부터 국민보건서비스(NHS)가 신약에 내는 실제 값을 25% 올리기로 했어요. 미국 밖 약값이 오르는 쪽이에요",
-    "s": "Health Advances",
-    "u": "https://www.healthadvances.com/insights/blog/sharp-strategy-spotlight-december-18-2026"
-   },
-   {
-    "b": "",
-    "d": "2026-11-03",
-    "t": "암젠은 2026년 전망을 매출 389~397억 달러, 조정 주당이익 22.90~23.70달러로 올렸어요. 마리타이드 생산을 위해 올해 설비투자를 약 26억 달러로 잡았어요",
-    "s": "암젠 보도자료",
-    "u": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results"
-   }
-  ]
- },
- "use": [
-  4.0,
-  17.0,
-  5.0,
-  17.0
- ]
+ "how": "skip",
+ "msg": "사용량 아껴 쉼: 5시간 50.0% · 한 주 23.0% (기준 50·70%)"
 }
