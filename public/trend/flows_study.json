@@ -1,169 +1,6 @@
 [
  {
   "d": "2026-12-20",
-  "id": "trans",
-  "k": "운송",
-  "new": false,
-  "q": "트럭 운임·거절률은 더 오르는데, 왜 운송주에서는 돈이 빠지나요?",
-  "reason": "공부 뒤 큰 소식 1건: Support statements withdrawn in $85B Union Pacific-Norfolk S",
-  "flowing": "no",
-  "flow_note": "8종목 모두 50일선 아래(한 달 전 4개→0개), 한 달 가운데 값 -5.7%(지도 전체 +5.5%). 트럭 그룹 108위/130, 산업재 ETF도 50·200일선 아래, 추천 목록에 트럭·철도 0개예요.",
-  "num": {
-   "n": 8,
-   "r1m": -5.7,
-   "r3m": -0.8,
-   "a50": 0,
-   "a200": 3,
-   "a50h": [
-    4,
-    1,
-    0
-   ],
-   "acc": 8,
-   "dis": 9,
-   "pw": 1,
-   "tr": "down"
-  },
-  "hyp": [
-   {
-    "t": "금리·경기 걱정에 경기 민감한 운송주가 한꺼번에 팔려요",
-    "for": [
-     "연준 추가 인상 우려, 10년 금리 약 4.97%, 11월 소매판매 보합·산업생산 -0.1% (Tickeron·Kalkine, 2026-12 중순)",
-     "트럭·철도·페덱스 8개가 다 같이 빠지고 산업재 ETF도 50·200일선 아래예요(앱 숫자, 12-18)"
-    ],
-    "against": [
-     "출처가 짧은 시장 뉴스 두 개뿐이고 금리 숫자는 따로 확인 못 했어요",
-     "라이더는 석 달 +13.9%, 큰 거래량 상승일 3번으로 버텨요(앱 숫자)"
-    ],
-    "conf": "보통"
-   },
-   {
-    "t": "운임이 꼭대기에 가깝다는 걱정이 먼저 반영돼요",
-    "for": [
-     "스팟 운임 지수 $3.78로 사상 최고 $3.80에 거의 닿았어요 (FreightWaves, 2026-12)",
-     "경유값 내림 → 할증료 매출 줄어요(11월 경유 1년 전 +55%, 10월보다 -6%, Cass)"
-    ],
-    "against": [
-     "거절률 14.18%로 4년 최고 (Sonar, 2026-12-15)",
-     "화물 출하 +6.9%로 넉 달째 늘고 더 빨라졌어요 (Cass 11월)"
-    ],
-    "conf": "낮음"
-   },
-   {
-    "t": "철도 합병 심사가 길어져 철도 쪽 돈이 머뭇거려요",
-    "for": [
-     "STB가 지지 서한 본인 동의 확인을 12-17까지 명령했어요 (STB 결정 51호, 2026-12-08)"
-    ],
-    "against": [
-     "철도보다 트럭 회사가 더 많이 빠졌어요(석 달 KNX -11.9%, LSTR -14.4%)",
-     "CSX·UNP는 아직 200일선 위예요"
-    ],
-    "conf": "낮음"
-   }
-  ],
-  "verdict": "partial",
-  "sum": "트럭이 줄어 운임이 오르는 이야기는 12월 숫자로 더 강해졌어요(거절률 14.18%, 출하 +6.9%). 그런데 주가는 모두 50일선 아래예요. 금리·경기 걱정에 경기 민감주가 함께 팔린다는 설명이 가장 그럴듯하지만, 확인된 근거가 약해서 지도는 고치지 않아요.",
-  "why": "",
-  "wrong": "금리 걱정이 원인이 아니라면, 금리가 진정돼도 운송주는 계속 약하고 성탄절 뒤 거절률이 10% 아래로, 스팟 운임이 $3.5 아래로 빠르게 내려올 거예요.",
-  "next": "1월 초 거절률 12% 위 유지 여부, 1월 중순 Cass 12월 지출(예상 +31%), 2027-01-15 합병 보충 의견, 1월 말 나이트스위프트 4분기 실적이요.",
-  "chain": [],
-  "chk": [
-   "면허 2만8천 건 취소·영어 미달 2만6천 명 운행 정지: 맞음 (미국 교통부·FreightWaves)",
-   "11월 스팟 운임 1년 전 +50%, 거절률 12.9% 대 6.2%: 확인 못 함. 12월 거절률은 더 올라 12-15에 14.18%(Sonar)예요",
-   "나이트스위프트 운임 +9.7%, 라이더 가동률 77%, 유니언퍼시픽 4분기 물량 +10%: 이번에 검색하지 않아 확인 못 함",
-   "Cass 10월 출하 +5.9%·지출 +26.5%: 맞음. 11월은 출하 +6.9%·지출 +31.4%로 더 커졌어요",
-   "12-03 법무부 합병 의견 연기: 확인 못 함. 대신 12-08 STB 지지 서한 확인 명령을 찾았어요"
-  ],
-  "src": [
-   {
-    "t": "Holiday Capacity Squeeze: Tender Rejections Hit 4-Year Highs",
-    "u": "https://www.freightwaves.com/news/holiday-capacity-squeeze-tender-rejections-hit-4-year-highs",
-    "d": "2026-12-15"
-   },
-   {
-    "t": "TL linehaul rates surge 12% in November as capacity tightens",
-    "u": "https://freightwaves.com/news/tl-linehaul-rates-surge-12-in-november-as-capacity-tightens",
-    "d": "2026-12"
-   },
-   {
-    "t": "UP-NS merger fraudulent support letters",
-    "u": "https://www.railwayage.com/regulatory/up-ns-merger-fraudulent-support-letters/",
-    "d": "2026-12-08"
-   },
-   {
-    "t": "STB Orders Review of Support Letters in Union Pacific–Norfolk Southern Case",
-    "u": "https://raillynews.com/2026/12/stb-union-pacific-norfolk-southern-support-letters-review-december-17/",
-    "d": "2026-12"
-   },
-   {
-    "t": "After sidelining 26,000 truck drivers, FMCSA seeks to lock in English rules",
-    "u": "https://www.freightwaves.com/?p=577798",
-    "d": "2026-08"
-   },
-   {
-    "t": "Why Is Direxion Daily Transportation Bull 3X ETF (TPOR) Stock Down Today?",
-    "u": "https://tickeron.com/blogs/why-is-direxion-daily-transportation-bull-3x-etf-tpor-stock-down-3-62-today-65924/",
-    "d": "2026-12"
-   },
-   {
-    "t": "Why the Dow Transportation Average Faces an Oil and Rates Tug-Of-War",
-    "u": "https://kalkine.com/news/industrials/why-the-dow-transportation-average-faces-an-oil-and-rates-tug-of-war",
-    "d": "2026-12"
-   }
-  ],
-  "px": {
-   "UNP": 281.92,
-   "CSX": 48.13,
-   "FDX": 301.16,
-   "ODFL": 168.94,
-   "KNX": 58.51,
-   "SAIA": 312.3,
-   "LSTR": 145.32,
-   "R": 269.11
-  },
-  "how": "Claude Code·Max 구독",
-  "dam": [
-   {
-    "b": "철도",
-    "d": "2026-12-08",
-    "t": "합병 지지 서한이 본인 동의 없이 냈다는 신고로 STB가 서한 전체 확인을 명령했어요",
-    "hit": "서한 53개 중 12개가 공식 서식이 아니었어요(Railway Age 확인). 문제 서한은 빼고 다시 내야 해요",
-    "who": [
-     {
-      "n": "Railway Age",
-      "d": "2026-12-08",
-      "u": "https://www.railwayage.com/regulatory/up-ns-merger-fraudulent-support-letters/"
-     }
-    ]
-   }
-  ],
-  "memo": [
-   {
-    "b": "트럭 운송",
-    "d": "2026-12-15",
-    "t": "트럭 회사가 계약 화물을 거절하는 비율이 14.18%로 4년 만에 가장 높아요. 스팟 운임 지수는 마일당 $3.78로 사상 최고 $3.80 바로 아래예요",
-    "s": "FreightWaves",
-    "u": "https://www.freightwaves.com/news/holiday-capacity-squeeze-tender-rejections-hit-4-year-highs"
-   },
-   {
-    "b": "",
-    "d": "2026-11-30",
-    "t": "11월 화물 출하 +6.9%예요. 42달 줄다가 넉 달째 늘었어요. 운송비 지출은 +31.4%이고, Cass는 2027년 초까지 물량이 늘 거라고 봤어요",
-    "s": "FreightWaves(Cass)",
-    "u": "https://freightwaves.com/news/tl-linehaul-rates-surge-12-in-november-as-capacity-tightens"
-   },
-   {
-    "b": "트럭 운송",
-    "d": "2026-08-10",
-    "t": "영어 기준 미달을 운행 정지 사유로 굳히는 규칙안이 아직 확정 전이에요. 외국인 면허 규칙은 2년에 19만4천 명이 빠질 거라는 추정이 있지만, 소송으로 늦어질 수 있어요",
-    "s": "Federal Register",
-    "u": "https://www.federalregister.gov/documents/2026/08/10/2026-16288/english-language-proficiency-out-of-service-criteria"
-   }
-  ],
-  "applied": false
- },
- {
-  "d": "2026-12-20",
   "id": "dc",
   "k": "데이터센터",
   "new": false,
@@ -13261,6 +13098,300 @@
     "t": "BIA는 정치 광고가 없는 2027년에도 지역 방송사의 스트리밍 광고가 14.3% 늘어 42억 달러가 된다고 봤어요.",
     "s": "StreamingMeme (BIA)",
     "u": "https://www.streamingmeme.com/articles/local-ctv-ad-spend-to-rise-14-3percent-next-year-12-30-2026"
+   }
+  ],
+  "applied": true
+ },
+ {
+  "d": "2027-01-02",
+  "id": "dc",
+  "k": "데이터센터",
+  "new": false,
+  "q": "데이터센터 돈은 정말 오나, 온다면 왜 현금 칩에만 오고 빚으로 짓는 쪽은 막히나",
+  "reason": "오늘 새 글 3건: SK하이닉스가 ASML 심자외선 노광장비를 9.3조 원어치 사요. 옛 방식이지만 회로를 나 / 12월 반도체 수출이 744.5억 달러로 258.5% 늘어 전체 수출의 절반이 넘었대요. ",
+  "flowing": "mixed",
+  "flow_note": "지도 58종목 중 50일선 위가 한 달 새 12→29개로 늘었지만 석 달 가운데 값 -25.8%, 큰 거래량 하락일 212>상승일 158이에요. 통신장비 업종은 1위(93점), 반도체는 26점(118위)이에요.",
+  "num": {
+   "n": 58,
+   "r1m": -0.7,
+   "r3m": -25.8,
+   "a50": 29,
+   "a200": 13,
+   "a50h": [
+    12,
+    27,
+    29
+   ],
+   "acc": 158,
+   "dis": 212,
+   "pw": 2,
+   "tr": "up"
+  },
+  "hyp": [
+   {
+    "t": "큰손이 현금으로 사는 칩·네트워크에는 주문이 계속 몰려요",
+    "for": [
+     "12월 한국 반도체 수출 744.5억 달러(+258.5%), 전체의 52.7% (산업부·FAM타임스 2027-01-01)",
+     "SK하이닉스가 ASML 심자외선 장비 65.3억 유로(9.3조 원) 계약, 3월 11.9조와 합쳐 21조 원대 (공시 2026-12-30)",
+     "아리스타 RS 94·매출 +58%, 브로드컴 이익·매출 빨라지고 50일선 위, 통신장비 업종 1위 (아래 숫자)"
+    ],
+    "against": [
+     "최신 D램 칩 계약값 51→46달러(-9.8%), 오름세 뒤 첫 하락 (트렌드포스 2026-12-31)",
+     "반도체 ETF(SMH) 3달 -30%, 마이크론 -38%·SK하이닉스 -35% (아래 숫자)"
+    ],
+    "conf": "높음"
+   },
+   {
+    "t": "빚 짓기 압박과 중국 막힘이 나머지 자리를 눌러요",
+    "for": [
+     "수출 규제법 1/1 시행: 최상위 칩 중국 허가 18개월 거절, 60일 안 원격 사용 규칙 (Political.org 등 2027-01-01)",
+     "중국이 희토류 전면 금지, 외국 장비까지 묶는 안을 검토 (로이터 2026-12-23)",
+     "알리바바·텐센트·바이트댄스가 삼성·하이닉스 장기계약 물량 축소 추진 (머니투데이 2026-12-21)"
+    ],
+    "against": [
+     "한국 전력기기 한 달 +17~27%, 50일선 위로 돌아서는 중 (아래 숫자)",
+     "중국 보복은 아직 검토 단계이고, 실제 시행은 확인 못 함"
+    ],
+    "conf": "보통"
+   },
+   {
+    "t": "수출 숫자는 좋은데 메모리값 꼭지 걱정이 주가를 눌러요",
+    "for": [
+     "PC 회사 D램 재고가 7~10주에서 12~15주로 늘고, 1분기 계약값 전망을 0~5%로 낮춤 (트렌드포스 2026-12-31)",
+     "삼성전자 1년 고점에서 -52%, SK하이닉스 -62% (아래 숫자)"
+    ],
+    "against": [
+     "PC용 D램 모듈값 280달러 그대로, 옛 칩 28달러 보합 (트렌드포스 2026-12-31)",
+     "마이크론 2027년 고대역폭 메모리 매진·물량 약 80% 계약 (지도 공부 내용)"
+    ],
+    "conf": "보통"
+   }
+  ],
+  "verdict": "found",
+  "sum": "12월 반도체 수출 사상 최대와 SK하이닉스 9.3조 원 장비 계약, 아리스타·브로드컴의 센 주가가 '현금 칩'을 따로따로 받쳐요. 수출 규제법은 1/1부터 시행돼요. 중국이 보복을 예고했고 메모리 계약값도 꺾여서, 돈은 큰손이 직접 내는 자리에만 와요.",
+  "why": "큰손이 현금으로 사는 칩·네트워크는 실적이 커요(브로드컴 다음 분기 AI 260억 달러, 아리스타 업종 1위). 12월 한국 반도체 수출은 744.5억 달러(+258.5%)로 전체의 52.7%였고, SK하이닉스는 장비 9.3조 원어치를 사요. 빚으로 짓는 쪽은 비싸지고, 1/1 시행된 수출 규제법으로 중국 몫이 막혀요.",
+  "wrong": "아리스타·브로드컴이 50일선을 깨거나 통신장비 업종이 1위에서 밀리면 틀린 거예요. 1월 반도체 수출 증가율이 크게 꺾이고 D램 계약값이 1분기에도 내려도 '현금 칩'이 틀린 거예요.",
+  "next": "1/26~27 연준, 1월 말 마이크로소프트·메타 투자 안내, 2/1 1월 수출, 3월 초 원격 사용 규칙, 3월 마이크론 665~695억·브로드컴 AI 260억 달러",
+  "chain": [
+   {
+    "n": "현금 칩",
+    "sub": "큰손 직구",
+    "note": "큰손이 빚 없이 제 돈으로 사는 맞춤형 칩과 네트워크 장비가 병목이에요. 주문이 실적 안내로 바로 찍히는 회사가 벌어요.",
+    "cos": [
+     "아리스타 ANET",
+     "브로드컴 AVGO"
+    ],
+    "why": [
+     {
+      "nm": "아리스타 ANET",
+      "why": "AI 네트워크 스위치. 최근 분기 매출 +58%·이익 +82%, RS 94, 통신장비 업종 1위"
+     },
+     {
+      "nm": "브로드컴 AVGO",
+      "why": "맞춤형 AI 칩. 분기 AI 매출 223억(+245%)에서 다음 분기 260억 달러로 안내, 50일선 위"
+     }
+    ]
+   },
+   {
+    "n": "메모리",
+    "sub": "공급 빠듯",
+    "note": "고대역폭 메모리는 계약으로 묶여 빠듯해요. 범용 칩값은 꺾이기 시작해서, 계약 비중이 큰 곳이 더 버텨요.",
+    "cos": [
+     "마이크론 MU",
+     "SK하이닉스",
+     "삼성전자"
+    ],
+    "why": [
+     {
+      "nm": "마이크론 MU",
+      "why": "2027년 고대역폭 메모리 매진, 다음 분기 매출 안내 665~695억 달러(지난 공부, 8-K)"
+     },
+     {
+      "nm": "SK하이닉스",
+      "why": "12/30 심자외선 장비 9.3조 원 계약, 3월 극자외선 11.9조 원과 합쳐 21조 원대. 중국 매출 비중 23.7%"
+     },
+     {
+      "nm": "삼성전자",
+      "why": "12월 메모리 수출 호황의 큰 몫. 다만 중국 매출 비중 22.9%라 중국 장기계약 축소에 걸려요"
+     }
+    ]
+   },
+   {
+    "n": "칩 공장 장비",
+    "sub": "메모리 증설",
+    "note": "메모리 회사가 용인·이천·청주 증설에 장비를 미리 사요. 노광장비는 만들 수 있는 양이 정해져 있어 먼저 계약한 곳이 받아요.",
+    "cos": [
+     "에이에스엠엘 ASML",
+     "케이씨텍"
+    ],
+    "why": [
+     {
+      "nm": "에이에스엠엘 ASML",
+      "why": "SK하이닉스 65.3억 유로 계약. 다만 새 법으로 150일 안 중국 판매·수리가 묶일 수 있고, 50일선 아래"
+     },
+     {
+      "nm": "케이씨텍",
+      "why": "메모리 공장 연마 장비. 석 달 +17.3%, 50일선·200일선 위(확인한 숫자는 주가뿐)"
+     }
+    ]
+   }
+  ],
+  "chk": [
+   "12월 반도체 수출 744.5억 달러·+258.5%·전체의 절반 넘음: 맞음(52.7%, 산업부 1/1 잠정)",
+   "SK하이닉스 ASML 심자외선 노광장비 9.3조 원: 맞음(65.3억 유로, 12/30 공시). 마지막 인도일은 2027년 말과 2028년 말로 기사마다 달라요",
+   "수출 규제법 서명 없이 1/1 시행: 맞음(여러 보도). 뉴스위크만 1/2로 적었어요",
+   "PC용 D램 최신 칩 46달러(9.8%↓)·옛 칩 28달러: 맞음. 다만 모듈값 280달러는 그대로라 PC용 D램 전체는 보합이에요",
+   "마이크론 분기 636억·다음 약 680억 달러, 브로드컴 AI 223억·다음 260억 달러: 이번엔 검색 못 함(지난 공부에서 공식 자료로 맞음)"
+  ],
+  "src": [
+   {
+    "t": "12월 수출 1413억 달러…반도체가 절반 넘어",
+    "u": "https://www.famtimes.co.kr/news/articleView.html?idxno=708149",
+    "d": "2027-01-01"
+   },
+   {
+    "t": "한국 수출 1조1,931억 달러, 반도체 5,342억 달러가 전체의 44.8%",
+    "u": "https://www.vlsi.kr/ko/korea-semiconductor-exports-2026-record-flash-ko/",
+    "d": "2027-01-01"
+   },
+   {
+    "t": "SK하이닉스, ASML서 '9.3조' DUV 노광장비 도입",
+    "u": "https://zdnet.co.kr/view/?no=20261230203239",
+    "d": "2026-12-30"
+   },
+   {
+    "t": "SK하이닉스, ASML 장비 9.3조 추가 구매…2026년 공시 금액만 21조",
+    "u": "https://www.coxnews.co.kr/news/articleView.html?idxno=7635",
+    "d": "2026-12-30"
+   },
+   {
+    "t": "US Chip Curbs on China Set to Become Law Without Trump's Signature",
+    "u": "https://political.org/2027/01/01/us-chip-curbs-on-china-set-to-become-law-without-trumps-signature/",
+    "d": "2027-01-01"
+   },
+   {
+    "t": "U.S. Law Makes Nvidia China AI-Chip Curbs Binding in 2027",
+    "u": "https://chipdispatch.com/articles/u-s-law-makes-nvidias-china-ai-chip-curbs-binding",
+    "d": "2026-12-31"
+   },
+   {
+    "t": "Even DDR5 Prices Fall 10%; NAND Drops 21% in Two Months",
+    "u": "https://en.sedaily.com/business/2027/01/01/even-ddr5-prices-fall-10-percent-nand-drops-21-percent-in",
+    "d": "2026-12-31"
+   },
+   {
+    "t": "Exclusive-China weighs broader rare earth export curbs in showdown over US chip bill",
+    "u": "https://www.investing.com/news/stock-market-news/exclusivechina-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-5102036",
+    "d": "2026-12-23"
+   },
+   {
+    "t": "China vows retaliation for new U.S. curbs on exports of advanced computer chips",
+    "u": "https://www.washingtontimes.com/news/2026/dec/22/china-vows-retaliation-new-us-curbs-exports-advanced-computer-chips/",
+    "d": "2026-12-22"
+   },
+   {
+    "t": "중국발 메모리 수요둔화… 삼전닉스, 빅테크 의존도 커진다",
+    "u": "https://www.mt.co.kr/article/2026122119461985998",
+    "d": "2026-12-21"
+   }
+  ],
+  "px": {
+   "NVDA": 134.85,
+   "TSM": 339.09,
+   "AVGO": 386.85,
+   "MSFT": 457.31,
+   "AMZN": 270.02,
+   "GOOGL": 281.25,
+   "005930.KS": 176100.0,
+   "000660.KS": 1124000.0,
+   "VRT": 176.13,
+   "ETN": 324.49,
+   "267260.KS": 575000.0,
+   "010120.KS": 156600.0,
+   "CARR": 47.41,
+   "MOD": 253.42,
+   "MRVL": 155.54,
+   "COHR": 239.46,
+   "LITE": 605.44,
+   "FN": 330.72,
+   "MTSI": 226.23,
+   "009150.KS": 888000.0,
+   "AMKR": 29.33,
+   "222800.KQ": 98900.0,
+   "353200.KS": 77800.0,
+   "042700.KS": 162000.0,
+   "AMAT": 286.24,
+   "TER": 215.25,
+   "058470.KQ": 53600.0,
+   "095340.KQ": 108600.0,
+   "CRWV": 51.57,
+   "BE": 205.54,
+   "WMB": 72.65,
+   "KMI": 33.37,
+   "ET": 19.38,
+   "126340.KQ": 103900.0,
+   "089890.KQ": 29150.0,
+   "006400.KS": 473500.0,
+   "373220.KS": 367000.0,
+   "000500.KS": 232500.0,
+   "001440.KS": 21500.0,
+   "298040.KS": 2231000.0,
+   "062040.KS": 141300.0,
+   "GEV": 796.68,
+   "PWR": 659.3,
+   "LRCX": 172.29,
+   "KLAC": 134.24,
+   "ASML": 1354.29,
+   "240810.KQ": 69400.0,
+   "084370.KQ": 68600.0,
+   "281820.KS": 103300.0,
+   "FLNC": 5.81,
+   "ORCL": 111.04,
+   "ANET": 228.02,
+   "420770.KQ": 85200.0,
+   "MU": 680.03,
+   "CEG": 267.2,
+   "VST": 138.68,
+   "TLN": 432.75,
+   "034020.KS": 55800.0
+  },
+  "how": "Claude Code·Max 구독",
+  "dam": [
+   {
+    "b": "메모리",
+    "d": "2026-12-28",
+    "t": "중국 공장에 미국 장비를 건별 허가 없이 들이던 특례가 사라져 설비를 늘리거나 고치기 어려워요",
+    "hit": "삼성 시안·SK하이닉스 우시·다롄 공장. 2027년 허가는 협의 중이고, 지금 가동은 정상이래요",
+    "who": [
+     {
+      "n": "아주경제",
+      "d": "2026-12-28",
+      "u": "https://www.ajunews.com/view/20261228151852213"
+     }
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "b": "",
+    "d": "2027-01-01",
+    "t": "2026년 한국 반도체 수출은 5,342억 달러로 1년 전보다 208% 늘었어요. 전체 수출 1조 1,931억 달러의 44.8%예요(잠정)",
+    "s": "VLSI(산업부 발표 인용)",
+    "u": "https://www.vlsi.kr/ko/korea-semiconductor-exports-2026-record-flash-ko/"
+   },
+   {
+    "b": "메모리",
+    "d": "2026-12-31",
+    "t": "PC 회사의 D램 재고가 4분기 초 7~10주치에서 12월 12~15주치로 늘었어요. 그래서 1분기 PC용 D램 계약값 전망을 0~5%로 낮췄어요",
+    "s": "서울경제 영문(트렌드포스)",
+    "u": "https://en.sedaily.com/business/2027/01/01/even-ddr5-prices-fall-10-percent-nand-drops-21-percent-in"
+   },
+   {
+    "b": "칩 공장 장비",
+    "d": "2026-12-23",
+    "t": "중국이 희토류 전면 수출 금지와, 중국산 희토류가 들어간 외국 칩 장비까지 묶는 안을 검토한대요. 지금은 희토류 17종 중 7종만 허가제예요",
+    "s": "로이터(인베스팅닷컴)",
+    "u": "https://www.investing.com/news/stock-market-news/exclusivechina-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-5102036"
    }
   ],
   "applied": true
