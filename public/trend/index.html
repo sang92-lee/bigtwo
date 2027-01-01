@@ -2017,7 +2017,7 @@ async function czAsk(A0,D,X,fx,c0){const A=JSON.parse(JSON.stringify(A0)),cs={it
 //   그리고 셈 잘못 둘(own): 실적 앞 줄이기와 '조정장 뒤엔 절반 크기'를 서버의 빈 저장소 말고 이 계좌의 돈과 매매로 봄. 실적 4일 안이고 이익이 10%가 안 되면 더 사지도 않음 [55·203줄]. 다시 돌린 기록은 넣으나 빼나 똑같음
 //   11/30~12/28 자료를 보고 고른 조합. lab.rp(12/29) 종가까지의 기록은 이 규칙으로 다시 돌린 값이라 좋게 나오고, 그 뒤만 앞을 모르고 쌓는 기록. 옛 규칙은 mm 계좌가 그대로 이어 가므로 둘을 견주면 됨
 const mmSig=(D,hv)=>(D.brk||[]).filter(x=>!hv.has(x.s)&&mmOK(x)).sort((a,b)=>sepaSc(b,'brk')-sepaSc(a,'brk')||b.rs-a.rs||b.vol-a.vol).map(x=>({s:x.s,px:x.px,stop:x.stop,k:x.co!=null?(x.g==='A'?1:0.66):sepaK(sepaG(x,'brk')),why:`${x.g}등급${flowTag(x.s)}`,o:x})),
-  MML={nm:'미너비니',day:2,once:1,own:1},mmD=(D,X)=>{const f=x=>!(x.ty==='ipo'&&x.nl)&&!(x.cg==='L'&&x.rs<98),b=(D.brk||[]).filter(f),h=new Set(b.map(x=>x.s)),fl=new Set(((X&&X.xs)||[]).filter(x=>String(x.wt||'').startsWith('물길')).map(x=>x.s));return{...D,brk:[...b,...(D.brkq||[]).filter(x=>f(x)&&!h.has(x.s)&&x.sc+(fl.has(x.s)?4:0)>=71.4)]}},
+  MML={nm:'미너비니',day:2,once:1,own:1,pilBe:1},mmD=(D,X)=>{const f=x=>!(x.ty==='ipo'&&x.nl)&&!(x.cg==='L'&&x.rs<98),b=(D.brk||[]).filter(f),h=new Set(b.map(x=>x.s)),fl=new Set(((X&&X.xs)||[]).filter(x=>String(x.wt||'').startsWith('물길')).map(x=>x.s));return{...D,brk:[...b,...(D.brkq||[]).filter(x=>f(x)&&!h.has(x.s)&&x.sc+(fl.has(x.s)?4:0)>=71.4)]}},
   mmWho=X=>(D,hv,did)=>{const P=mmSig(D,hv),h=new Set(P.map(x=>x.s));if(X&&X.mp)X.mp.forEach(x=>{if(!hv.has(x.s)&&!h.has(x.s))P.push({s:x.s,px:x.px,stop:x.stop,k:0.66,why:x.wt+' · 20일 고점을 새로 넘음',o:{piv:x.piv}})});else did.push('후보 자료가 안 와서 오늘은 미너비니 신호만 봤어요');return P};
 const labRk=(L,pl,r)=>L&&!pl?Math.min(0.025,Math.max(0.0125,r)):r;
 async function labMore(A,D,d,fx,keep,did,q,L,ern){const k=s=>isKR(s)?1:fx,eq=(A.cash+A.pos.reduce((a,p)=>a+p.qty*(p.last||p.cost)*k(p.s),0))/fx;
@@ -2067,9 +2067,9 @@ async function acctDay(A,D,who,fx,L){if(!D||!MKV0||(A.asof||'')>=D.asof)return f
   if(!stopd||who){const P0=who?await who(D,hv,did):mmSig(D,hv),P=stopd?P0.filter(x=>x.full):P0,day=(L&&L.day)||(who?3:2),wn=(L&&L.nm)||(who?'Claude':'미너비니');
     const capX=(L&&L.cap)||(bad?(A.pos.some(p=>p.add)?0.5:0.25):(v.expMax!=null?v.expMax:1)),capU=eqU*capX;let invU=A.pos.reduce((a,p)=>a+p.qty*(p.last||p.cost)*k(p.s),0)/fx,cash=A.cash,nb=0,skip=0;
     const pb=new Set(keep.filter(o=>o.side==='buy').map(o=>o.s));
-    // 먹힌 시험 매수를 정상 크기(처음의 네 배, 한 종목 25%까지)로 키움. 손절선은 그대로
+    // 먹힌 시험 매수를 정상 크기(처음의 네 배, 한 종목 25%까지)로 키움. 손절선은 그대로 두되, L.pilBe(겨루기 미너비니, 2027-01-01)면 시험 매수 산 값으로 올림(손절 최대 10%)
     for(const[p0,px]of ups){if(pb.has(p0.s))continue;const u=k(p0.s)/fx,py=!p0.pil,n=Math.min(py?Math.floor(p0.qty*0.5):p0.qty*3,Math.floor(eqU*(py?0.5:0.25)/(px*u))-p0.qty,Math.floor(cash/(px*k(p0.s))),Math.floor((eqU*(py?1:Math.max(capX,0.5))-invU)/(px*u)));if(n<1)continue;
-      invU+=n*px*u;cash-=n*px*k(p0.s);pb.add(p0.s);keep.push({side:'buy',add:1,...(py?{be:1}:{}),s:p0.s,nm:p0.nm||null,n,d,px,stop:p0.stop,why:py?'오른 종목에 더 삼':'시험 매수가 먹혀서 더 삼',who:wn});did.push(`${acNm(p0)} ${n}주 더 살 주문 · 다음 장 시작가로 · ${py?'산 뒤':'시험 매수가'} ${pct(px/p0.cost-1)} 갔어요`)}
+      invU+=n*px*u;cash-=n*px*k(p0.s);pb.add(p0.s);keep.push({side:'buy',add:1,...(py?{be:1}:L&&L.pilBe?{be:1,pu:1}:{}),s:p0.s,nm:p0.nm||null,n,d,px,stop:p0.stop,why:py?'오른 종목에 더 삼':'시험 매수가 먹혀서 더 삼',who:wn});did.push(`${acNm(p0)} ${n}주 더 살 주문 · 다음 장 시작가로 · ${py?'산 뒤':'시험 매수가'} ${pct(px/p0.cost-1)} 갔어요`)}
     for(const x of P){if(pb.has(x.s))continue;if(A.pos.length+pb.size+nb>=mx)break;if(nb>=day){skip++;continue}const u=k(x.s)/fx,r0=(x.px-x.stop)*u;if(!(r0>0))continue;
       const pl=bad&&!x.full,cU=x.full?eqU:capU,n=Math.min(Math.floor(eqU*labRk(L,pl,(pl?rkP:x.rk!=null?x.rk:(v.rk!=null?v.rk:0.025))*x.k)/r0),Math.floor(eqU*(pl?(L&&L.pp)||0.0625:0.25)/(x.px*u)),Math.floor(cash/(x.px*k(x.s))),Math.floor((cU-invU)/(x.px*u)));if(n<1){if(cU-invU<x.px*u)skip++;continue}
       nb++;invU+=n*x.px*u;cash-=n*x.px*k(x.s);const o=x.o||(D.brk||[]).find(y=>y.s===x.s)||{};
@@ -2097,7 +2097,7 @@ async function acctFills(A,did,k,q,upto){const cu=s=>({s,cur:isKR(s)?'KRW':'USD'
     if(o.side==='buy'&&o.when==='m30'&&o.pd===dd){const p=await px30(o.s,dd);if(p==null){keep.push(o);continue}op=p;how='시작 30분 뒤 값'}
     if(o.side==='sell'){const p=A.pos.find(x=>x.s===o.s);if(p&&p.qty>0)sell(p,o.n,op,dd,o.why+' · 장 시작가');continue}
     if(o.add){const p=A.pos.find(x=>x.s===o.s);if(!p||p.add)continue;if(op<=p.stop){did.push(`${acNm(p)} 더 안 샀어요 · 손절선 아래에서 장이 열렸어요`);continue}const n=Math.min(o.n,Math.floor(A.cash/(op*k(o.s))));if(n<1)continue;
-      A.cash-=n*op*k(o.s);const up=o.be&&p.cost>p.stop;if(up){p.log.push([dd,p.stop,+p.cost.toFixed(2),'더 사면서 산 값으로']);p.stop=+p.cost.toFixed(2)}p.cost=+((p.cost*p.qty+op*n)/(p.qty+n)).toFixed(4);p.qty+=n;p.add=1;p.trades.push([dd,'매수',n,op,o.who]);acTr(A).push([dd,o.s,'매수',n,op]);did.push(`${acNm(p)} ${n}주 더 샀어요 · ${how} ${mnyOf(cu(o.s),op)} · ${o.be?'오른 종목에 더 실었어요'+(up?' · 손절선을 산 값으로':''):'시험 매수가 먹혀서 정상 크기로'}`);continue}
+      A.cash-=n*op*k(o.s);const up=o.be&&p.cost>p.stop;if(up){p.log.push([dd,p.stop,+p.cost.toFixed(2),'더 사면서 산 값으로']);p.stop=+p.cost.toFixed(2)}p.cost=+((p.cost*p.qty+op*n)/(p.qty+n)).toFixed(4);p.qty+=n;p.add=1;p.trades.push([dd,'매수',n,op,o.who]);acTr(A).push([dd,o.s,'매수',n,op]);did.push(`${acNm(p)} ${n}주 더 샀어요 · ${how} ${mnyOf(cu(o.s),op)} · ${(o.be&&!o.pu?'오른 종목에 더 실었어요':'시험 매수가 먹혀서 정상 크기로')+(up?' · 손절선을 산 값으로':'')}`);continue}
     if(A.pos.some(x=>x.s===o.s))continue;
     if(o.piv&&op>o.piv*(1+(o.ch||0.05))){did.push(`${o.nm||nmBig(o.s)} 안 샀어요 · ${how==='시작가'?'장 시작가':how} ${mnyOf(cu(o.s),op)}가 피벗보다 ${pct(op/o.piv-1)} 위라 쫓지 않아요`);continue}
     if(op<=o.stop){did.push(`${o.nm||nmBig(o.s)} 안 샀어요 · 손절선 아래에서 장이 열렸어요`);continue}
