@@ -1,7 +1,7 @@
 {
- "t": "2027-01-01T14:27:33+09:00",
+ "t": "2027-01-01T16:27:25+09:00",
  "n": 404,
- "new": 0,
+ "new": 1,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -243,28 +243,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-24 01:26",
-   "s": "GEV",
-   "nm": "GE버노바 GEV",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "송전망",
-   "t": "GE Vernova (GEV) October 2026 Results Analysis: Nine-Month Free Cash Flow Hits $15.3 Billion | Grid Investment, Record Orders, and Trench Deal Fuel Growth Outlo",
-   "u": "https://finance.yahoo.com/energy/articles/ge-vernova-gev-october-2026-162600068.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "srcs": [
-    "https://finance.yahoo.com/energy/articles/ge-vernova-gev-october-2026-162600068.html"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 01:48",
@@ -7246,9 +7224,10 @@
     "연합뉴스TV",
     "텐아시아",
     "데일리바이트",
-    "엑스포츠뉴스"
+    "엑스포츠뉴스",
+    "한국경제"
    ],
-   "more": 7,
+   "more": 8,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -9149,6 +9128,28 @@
    "big": false,
    "srcs": [
     "https://finance.yahoo.com/technology/ai/articles/michael-burry-thinks-ai-biggest-013004675.html"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-01 16:05",
+   "s": "PSX",
+   "nm": "필립스66 PSX",
+   "f": "war",
+   "fk": "에너지·해운",
+   "b": "정유",
+   "t": "Phillips 66 (PSX) Stock May Be Cheap Following Strong Earnings Outlook",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/phillips-66-psx-stock-may-070520742.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/markets/stocks/articles/phillips-66-psx-stock-may-070520742.html"
    ],
    "more": 0,
    "lv": 0,
