@@ -1,7 +1,7 @@
 {
- "t": "2027-01-01T04:27:37+09:00",
+ "t": "2027-01-01T09:52:04+09:00",
  "n": 404,
- "new": 5,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -150,7 +150,10 @@
   "LPG": "Dorian",
   "VLO": "Valero",
   "MPC": "Marathon",
-  "PSX": "Phillips"
+  "PSX": "Phillips",
+  "AMD": "Advanced",
+  "INTC": "Intel",
+  "ARM": "Arm"
  },
  "items": [
   {
@@ -240,28 +243,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-23 23:00",
-   "s": "PANW",
-   "nm": "팔로알토 PANW",
-   "f": "sec",
-   "fk": "보안",
-   "b": "위협 탐지",
-   "t": "Palo Alto Networks to Acquire Terra Security, Bringing Agentic Offensive Security to Defenders",
-   "u": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-acquire-terra-140000671.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "more": 0,
-   "srcs": [
-    "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-acquire-terra-140000671.html"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
    "d": "2026-12-24 00:07",
@@ -7310,6 +7291,35 @@
    "lvw": "의견·전망·소문"
   },
   {
+   "d": "2026-12-30 17:00",
+   "s": "352820.KS",
+   "nm": "하이브",
+   "f": "culture",
+   "fk": "문화·엔터",
+   "b": "",
+   "t": "하이브, ‘백상예술대상·골든디스크’ 품나…HLL중앙 인수 우선협상대상자 선정 - 뉴스로드",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmMU82dXNlcmlXTVVIT2wyY3RtTkJYdzJUd25GaUxwY0xxcmJoTUFvSGc0NVkycWN3MW5temNtMVQwd09aU1UzLXBxVFFPWVNVTlZZY2N3S1BzZU1KTV9LNEhvWFZoeHFsYUw00gFvQVVfeXFMTmtONVFOQlFkVFd4cEFHY3hzTnZqb2tpUXY0VzVtZ0hpVnN4RVFrSWxMUmR4UkJVZ3ptY2dwcU5lNmFPUU1nLS1TbzhjRU9fdS1PWWxXcW9JSGJYQVRzNGdiUXRaTmFIakRkWnJNeEtZ?oc=5",
+   "src": "뉴스로드",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "뉴스로드",
+    "일간스포츠",
+    "매일경제",
+    "스포츠월드",
+    "연합뉴스TV",
+    "텐아시아",
+    "데일리바이트",
+    "엑스포츠뉴스"
+   ],
+   "more": 7,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
    "d": "2026-12-30 17:30",
    "s": "267260.KS",
    "nm": "HD현대일렉트릭",
@@ -8772,55 +8782,6 @@
    "lvw": "크기가 작거나 한두 곳만 씀"
   },
   {
-   "d": "2026-12-31 15:12",
-   "s": "352820.KS",
-   "nm": "하이브",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "",
-   "t": "하이브, 백상·골든디스크 품을까…HLL중앙 인수설에 “확인 불가” [공식] - 일간스포츠",
-   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE93RzZLaXk1UEI3TWl0MUotTHZhZnZpVXZLdHFNRFltMWpKWG0yQUhSTVh6YmU1TDdJY21KXzFRUWs2Y0dzRGFsZlNjeEJUZmtsQzlxVXFiTUptTFU?oc=5",
-   "src": "일간스포츠",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "일간스포츠",
-    "매일경제",
-    "스포츠월드",
-    "연합뉴스TV",
-    "텐아시아"
-   ],
-   "more": 4,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
-  },
-  {
-   "d": "2026-12-31 15:25",
-   "s": "352820.KS",
-   "nm": "하이브",
-   "f": "culture",
-   "fk": "문화·엔터",
-   "b": "",
-   "t": "하이브, HLL중앙 인수 우선협상대상자로 선정 - 데일리바이트",
-   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQS3BBUFpiTkg0VWFJZmNQNjBMNzhSZF9RMEJoUFBvQ3Zja1o1b2xGclNTNlZlMEpEU1BENUZKNFdiZVU1QzFWMFVYcmMwdXMyd0xoM3NpcTVBS0dVSDZ6b3NtOGg3aWtNUTl1Wnd6ZHVoZ3hLUUtxUUlHZlVGNktzQ3BpVWVMZVp2TEdkZl9UQXVCWksxSEE?oc=5",
-   "src": "데일리바이트",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "데일리바이트",
-    "엑스포츠뉴스"
-   ],
-   "more": 1,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
-  },
-  {
    "d": "2026-12-31 15:49",
    "s": "402340.KS",
    "nm": "SK스퀘어",
@@ -9143,6 +9104,50 @@
    "big": false,
    "srcs": [
     "https://www.thestreet.com/investing/stocks/wall-street-veteran-warns-anthropic-stock-investors-about-nvidia"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-01 06:00",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Nvidia Stock Ends Its Worst Year Since 2022 With a $95 Warning",
+   "u": "https://beincrypto.com/nvidia-stock-worst-year-95-warning/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://beincrypto.com/nvidia-stock-worst-year-95-warning/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-01 07:59",
+   "s": "PANW",
+   "nm": "팔로알토 PANW",
+   "f": "sec",
+   "fk": "보안",
+   "b": "위협 탐지",
+   "t": "Bill Ackman Warns of “a Massive Global Cyber Security Problem.” That’s Great News for Palo Alto",
+   "u": "https://www.tikr.com/blog/bill-ackman-warns-of-a-massive-global-cyber-security-problem-thats-great-news-for-palo-alto?ref=yahoofinance&tlnk=yf-261231-mgrj722c&.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://www.tikr.com/blog/bill-ackman-warns-of-a-massive-global-cyber-security-problem-thats-great-news-for-palo-alto"
    ],
    "more": 0,
    "lv": 0,
