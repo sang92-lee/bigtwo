@@ -1,5 +1,5 @@
 {
- "t": "2027-01-01T09:52:04+09:00",
+ "t": "2027-01-01T12:27:31+09:00",
  "n": 404,
  "new": 3,
  "fails": 0,
@@ -243,72 +243,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-24 00:07",
-   "s": "NVDA",
-   "nm": "엔비디아 NVDA",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 금융",
-   "t": "Markets outlook, Bitcoin security threats, S&P's credit rating cut of Nvidia",
-   "u": "https://finance.yahoo.com/video/markets-outlook-bitcoin-security-threats-sps-credit-rating-cut-of-nvidia-150733105.html?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "https://finance.yahoo.com/video/markets-outlook-bitcoin-security-threats-sps-credit-rating-cut-of-nvidia-150733105.html"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-24 00:37",
-   "s": "ASML",
-   "nm": "에이에스엠엘 ASML",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 공장 장비",
-   "t": "ASML sends blunt warning as Congress targets its China business",
-   "u": "https://www.thestreet.com/technology/asml-blunt-warning-congress-china-business?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": true,
-   "big": false,
-   "srcs": [
-    "https://www.thestreet.com/technology/asml-blunt-warning-congress-china-business"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-24 01:00",
-   "s": "MP",
-   "nm": "엠피 머티리얼즈 MP",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "희토류 자석",
-   "t": "One Reason To Buy MP Materials Stock Now",
-   "u": "https://www.trefis.com/stock/mp/articles/637913/one-reason-to-buy-mp-materials-stock-now/2026-12-23?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "https://www.trefis.com/stock/mp/articles/637913/one-reason-to-buy-mp-materials-stock-now/2026-12-23"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-24 01:26",
@@ -6459,9 +6393,10 @@
    "warn": false,
    "big": false,
    "srcs": [
-    "이투데이"
+    "이투데이",
+    "더퍼블릭"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8361,6 +8296,28 @@
    "lvw": "인수·계약·전망·규제가 아님"
   },
   {
+   "d": "2026-12-31 09:03",
+   "s": "034730.KS",
+   "nm": "SK",
+   "f": "valueup",
+   "fk": "지배구조",
+   "b": "자사주소각",
+   "t": "[SK 최태원 재산분할 딜 해부③] SK 주식 10주 중 8주는 담보였는데, 5배 뛴 주가가 만든 '매각 여력' - 비즈니스포스트",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9zWlVKYkxvTXpuem5TMldpUHVFbUVremVJdEdSbm93OUZoYnRxVHlmX2gtdE94WHNIYWdQVFpvcHktTW1VNmRmcmt4U3ZWejVQNlN5LTJoTDJ3Y2RwclI3SmRaSnYxYlpEQXRLNV9ic3ZqWVk?oc=5",
+   "src": "비즈니스포스트",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "비즈니스포스트"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
+  },
+  {
    "d": "2026-12-31 09:37",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -9112,6 +9069,28 @@
    "lvw": "인수·계약·전망·규제가 아님"
   },
   {
+   "d": "2027-01-01 04:41",
+   "s": "ASML",
+   "nm": "에이에스엠엘 ASML",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 공장 장비",
+   "t": "SK hynix Just Agreed to Buy $7 Billion of ASML Equipment to Boost AI Chip Output. Why I See This as a Major Sign of Confidence.",
+   "u": "https://www.barchart.com/story/news/9497970/sk-hynix-just-agreed-to-buy-7-billion-of-asml-equipment-to-boost-ai-chip-output-why-i-see-this-as-a-major-sign-of-confidence?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "https://www.barchart.com/story/news/9497970/sk-hynix-just-agreed-to-buy-7-billion-of-asml-equipment-to-boost-ai-chip-output-why-i-see-this-as-a-major-sign-of-confidence"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
    "d": "2027-01-01 06:00",
    "s": "NVDA",
    "nm": "엔비디아 NVDA",
@@ -9148,6 +9127,28 @@
    "big": false,
    "srcs": [
     "https://www.tikr.com/blog/bill-ackman-warns-of-a-massive-global-cyber-security-problem-thats-great-news-for-palo-alto"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-01 10:30",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Michael Burry Thinks AI’s Biggest Boom Is Already Over — Nvidia Is at the Center of His Warning",
+   "u": "https://finance.yahoo.com/technology/ai/articles/michael-burry-thinks-ai-biggest-013004675.html?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": true,
+   "big": false,
+   "srcs": [
+    "https://finance.yahoo.com/technology/ai/articles/michael-burry-thinks-ai-biggest-013004675.html"
    ],
    "more": 0,
    "lv": 0,
