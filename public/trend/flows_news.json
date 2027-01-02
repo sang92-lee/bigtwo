@@ -1,7 +1,7 @@
 {
- "t": "2027-01-02T16:27:29+09:00",
+ "t": "2027-01-02T18:27:26+09:00",
  "n": 404,
- "new": 0,
+ "new": 3,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -243,28 +243,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-24 07:30",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "원전 전기",
-   "t": "[개장 전 주요공시] 두산에너빌리티 6195억 제주 해상풍력 수주 외 - 자본시장뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9NLWY5SHNwOW9VakdxeWVEb1ZOd1pqV3pDODlZVjE4b2tDcmp3SWpEbHh4ckw4S05YZUFWQnRCMk9DZ3RObkJtaXh6RnZOT2lTckFNUWNRU0ZRdU5VM1ZhdUVLQkJESnN5?oc=5",
-   "src": "자본시장뉴스",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "more": 0,
-   "srcs": [
-    "자본시장뉴스"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-24 08:12",
@@ -6968,9 +6946,10 @@
    "warn": false,
    "big": false,
    "srcs": [
-    "뉴시스"
+    "뉴시스",
+    "미디어데일"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -8080,6 +8059,28 @@
    "lvw": "의견·전망·소문"
   },
   {
+   "d": "2026-12-31 10:40",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI 美 합작지분 1조에 인수…ESS 공장 전환 - 자본시장뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5fTkZmMUpsdnlydVJiaXJQRnR1YjBJeWJlRWpaZUJ0QU1BdzRCZzNiaHVSdjRDQXJBbGN4bVpxa2V0MmplVXVoVkdxWVZ1enpoMXBkOURGbTRoR0pGTHVicW1Ua2FNS2Ro?oc=5",
+   "src": "자본시장뉴스",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "자본시장뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "인수·매각",
+   "step": "발표",
+   "lvw": "같은 일의 되풀이"
+  },
+  {
    "d": "2026-12-31 10:56",
    "s": "000210.KS",
    "nm": "DL",
@@ -8234,6 +8235,29 @@
    "lvw": "인수·계약·전망·규제가 아님"
   },
   {
+   "d": "2026-12-31 11:43",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "Stellantis, 미국 배터리 합작사 지분 8억 1,200만 달러에 삼성SDI에 매각… 철수 결정 - VOCO News",
+   "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9LTDd3N0l2ZmJmcWdpTDRoS2hfekNWU1hkOUx2LW1xbmdtQmtFNlBwZUNTcGR0U3JCSXRPakdBbmxCZVNST0EyczJRVmZxWG95ak5QUUxGZE0tTG12SXppSmhTVllpRjdoLW44dUxMbXBaTUNlUnRzS3Vnaw?oc=5",
+   "src": "VOCO News",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "VOCO News",
+    "remio"
+   ],
+   "more": 1,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "크기가 작거나 한두 곳만 씀"
+  },
+  {
    "d": "2026-12-31 12:10",
    "s": "003550.KS",
    "nm": "LG",
@@ -8300,28 +8324,6 @@
    "lvw": "일어난 일인지 제목으로 모름"
   },
   {
-   "d": "2026-12-31 13:49",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "삼성SDI, 미국 스타플러스에너지(SPE) 지분 전량 인수…ESS 중심 생산체계 재편 - 이코노뉴스",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4ydFdGYXZuMWdRdDZjaGRQZkp2d3dIME0wTXJTZXozMjNzVmthRTdJTmpOMU1WbTZMQVlXOXB0T1Y4b2hZSWNUblVoQTJ2ZG9sbUdUVlJZMHlOVnl0YTFIX0hMdEs4a0k0V1NyUkphRQ?oc=5",
-   "src": "이코노뉴스",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "이코노뉴스"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
-  },
-  {
    "d": "2026-12-31 13:56",
    "s": "207940.KS",
    "nm": "삼성바이오로직스",
@@ -8345,28 +8347,6 @@
    "step": "무산·연기",
    "lvw": "언론사 3곳",
    "bd": "2026-12-31"
-  },
-  {
-   "d": "2026-12-31 14:05",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "삼성SDI, 1조821억 들여 美 스타플러스에너지 지분 전량 인수…북미 단독 생산체제 구축 - 헬스케어N",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1HejR6RmtISG85dEZFaHZmQ1B2c0xPREJWNmFKRjVRdlZTXzZzb0EwOHRMTXRVQzJDSERvN3hSS2g2VVZzMVBXQnpaalBud09DTEQ3ajhtTzV1X0pXR0tZRVJnVkpzd0E3aU93MTNVRmluU0VK?oc=5",
-   "src": "헬스케어N",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "srcs": [
-    "헬스케어N"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-31 14:39",
@@ -8897,6 +8877,28 @@
    "kind": "",
    "step": "",
    "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-01 07:54",
+   "s": "009150.KS",
+   "nm": "삼성전기",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "기판·패키징",
+   "t": "[The Numbers] 엔비디아, 삼성전기 기판 증설에 9조원 투자·29년 가동? 양사 미확인…1월 4일 주가 반응 '주목' - 뉴스스페이스",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBKNkpaYkxiWDZnTm56ZEVNWU1JQ3NWeTJRX0tSbVhvZmdSeDFCU0pCUVdBeXZZeXFDZl9FRGVadVllSDZ0cDFHX2R1WG1PazF0eGRZRjlkOFpIcmZ0Ym9UUg?oc=5",
+   "src": "뉴스스페이스",
+   "ma": false,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "뉴스스페이스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2027-01-01 07:59",
