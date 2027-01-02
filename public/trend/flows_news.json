@@ -1,8 +1,8 @@
 {
- "t": "2027-01-02T19:41:16+09:00",
+ "t": "2027-01-02T20:27:53+09:00",
  "n": 404,
- "new": 1,
- "fails": 0,
+ "new": 2,
+ "fails": 1,
  "en": {
   "NVDA": "NVIDIA",
   "TSM": "Taiwan",
@@ -243,28 +243,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-24 08:12",
-   "s": "012330.KS",
-   "nm": "현대모비스",
-   "f": "robot",
-   "fk": "로봇",
-   "b": "관절 부품",
-   "t": "신한 \"현대모비스, 램프 사업 매각으로 체질 개선⋯전동화ㆍ로봇에 집중\" - 이투데이",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5kbzctdlRWbTNMYjBIeWpaaFd5VWhDbE5HaDFDbU9lX2FoempXM3M4ZHQyTFA0UDN2eEQwa0R5d0NhUkhLekRyYkRsVnNZck9MejZhaQ?oc=5",
-   "src": "이투데이",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "이투데이"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 09:28",
@@ -7354,6 +7332,28 @@
    "lvw": "정부 규제가 실제로 움직임"
   },
   {
+   "d": "2026-12-31 00:30",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "삼성SDI, 1조원 들여 美배터리 합작법인 전량 인수 - 동아일보",
+   "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTE83WkUyT002MUJ6blFUVGZGc3d5NXlFaUxieEtEendGdlVWVG9rR0xKQnlMZHh5XzFiZC1vMHZvNXZYVlN2ZS0xQVp1b2d4c0xzb1BDS1l3Vlo0c1k1SGtyd1BZS1p5aWlTdjBmQWtzSkkxYkg4VWfSAWZBVV95cUxNc0pNYTJTdm5UWlM3MUNkeV9aUGUwZzc4a1MtVlczMU1vUHBBOUk1cnpUcUhIQ1VKaUNzZkVVRWJSNEhIZHRid1NaWVB4ZGlEY3otX2RCbU1SYnlGVGotZTFJbjVZbnc?oc=5",
+   "src": "동아일보",
+   "ma": true,
+   "warn": false,
+   "big": true,
+   "srcs": [
+    "동아일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
    "d": "2026-12-31 00:31",
    "s": "253450.KQ",
    "nm": "스튜디오드래곤",
@@ -8233,28 +8233,6 @@
    "kind": "",
    "step": "",
    "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-31 11:34",
-   "s": "006400.KS",
-   "nm": "삼성SDI",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "삼성SDI, 미국 합작사 지분 51% 쥐고도 1조 원 더 쓴다 - 한국M&A경제신문",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1zSmNETVBXemo3eVE2Z053X2pydEVhUHQ2TXF1VS1IcnlRZnNVQ1lEZ18xZ3R4UjR6Z0RHUk8zZU41WkEtMlRiRXoyTkstS0pwLUVFU3U5OFIxMER4R1hMaXpQTkRjRksyMVE?oc=5",
-   "src": "한국M&A경제신문",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "srcs": [
-    "한국M&A경제신문"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
   },
   {
    "d": "2026-12-31 12:10",
@@ -9162,6 +9140,28 @@
    "kind": "",
    "step": "",
    "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
+   "d": "2027-01-02 20:15",
+   "s": "RKLB",
+   "nm": "로켓랩 RKLB",
+   "f": "space",
+   "fk": "우주",
+   "b": "발사",
+   "t": "Rocket Lab Went 26 for 26 on Launches in 2026. Is a Perfect Record Reason Enough to Buy the Stock?",
+   "u": "https://www.fool.com/investing/2027/01/02/rocket-lab-went-26-for-26-on-launches-in-2026-is-a-perfect-record-reason-enough-to-buy-the-stock/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2027/01/02/rocket-lab-went-26-for-26-on-launches-in-2026-is-a-perfect-record-reason-enough-to-buy-the-stock/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
   }
  ]
 }
