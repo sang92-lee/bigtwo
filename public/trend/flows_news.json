@@ -1,7 +1,7 @@
 {
- "t": "2027-01-02T05:57:45+09:00",
+ "t": "2027-01-02T12:27:51+09:00",
  "n": 404,
- "new": 0,
+ "new": 7,
  "fails": 0,
  "en": {
   "NVDA": "NVIDIA",
@@ -243,160 +243,6 @@
    "kind": "인수·매각",
    "step": "발표",
    "lvw": "1조 원(10억 달러) 이상"
-  },
-  {
-   "d": "2026-12-24 05:51",
-   "s": "TSM",
-   "nm": "TSMC TSM",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "칩 위탁생산",
-   "t": "Taiwan's TSMC to sell TWD6.9bn in green bonds",
-   "u": "http://www.intellinews.com/taiwans-tsmc-to-sell-twd6-9bn-in-green-bonds/?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": true,
-   "srcs": [
-    "http://www.intellinews.com/taiwans-tsmc-to-sell-twd6-9bn-in-green-bonds/"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-24 06:05",
-   "s": "000150.KS",
-   "nm": "두산",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "[재무제표 이야기] 탈원전 10년...'아이러니'한 두산에너빌리티 ‘수주 축포’ - 생생비즈플러스",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9TTVZfY0ttQlJ2dEZJVzQ5enpEb0J5WVdRMFJKdDNPMFItYUQtRHdmZFh5Tl90UDJETEZ6Y3lFMEs2Y2lVZy1qN3J0RjAxd3BTNXZNMDlHTlp0UWRDNEtfMk51M01Ra0sxdmtibg?oc=5",
-   "src": "생생비즈플러스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "생생비즈플러스"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-24 06:05",
-   "s": "034020.KS",
-   "nm": "두산에너빌리티",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "원전 전기",
-   "t": "[재무제표 이야기] 탈원전 10년...'아이러니'한 두산에너빌리티 ‘수주 축포’ - 생생비즈플러스",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9TTVZfY0ttQlJ2dEZJVzQ5enpEb0J5WVdRMFJKdDNPMFItYUQtRHdmZFh5Tl90UDJETEZ6Y3lFMEs2Y2lVZy1qN3J0RjAxd3BTNXZNMDlHTlp0UWRDNEtfMk51M01Ra0sxdmtibg?oc=5",
-   "src": "생생비즈플러스",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "생생비즈플러스"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "새로 따낸 계약 한 건이 아님"
-  },
-  {
-   "d": "2026-12-24 07:00",
-   "s": "BE",
-   "nm": "블룸에너지 BE",
-   "f": "dc",
-   "fk": "데이터센터",
-   "b": "현장 발전",
-   "t": "What Needs To Be True To Buy Bloom Energy Stock?",
-   "u": "https://www.trefis.com/stock/be/articles/637912/what-needs-to-be-true-to-buy-bloom-energy-stock/2026-12-23?.tsrc=rss",
-   "src": "Yahoo",
-   "ma": false,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "https://www.trefis.com/stock/be/articles/637912/what-needs-to-be-true-to-buy-bloom-energy-stock/2026-12-23"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "인수·계약·전망·규제가 아님"
-  },
-  {
-   "d": "2026-12-24 07:00",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "K-배터리, 생존해법 찾아라 … SK·포스코·롯데 “합병·설비 전환, 사업개편 착수” - CEO스코어데일리",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB3dDVBYU9OUzRLWXdyTlBfd25fcG9yMlN2ci04dnE0RW9TTFVTQ0Jla2NkY28tTGRfODZtajFqaWtEU0ozblczbzhVajJwNzY3RkYxbXNyRGVpcmV0Vlc5dzFLOWdVX3Zh?oc=5",
-   "src": "CEO스코어데일리",
-   "ma": true,
-   "warn": false,
-   "big": false,
-   "srcs": [
-    "CEO스코어데일리"
-   ],
-   "more": 0,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
-  },
-  {
-   "d": "2026-12-24 07:12",
-   "s": "034730.KS",
-   "nm": "SK",
-   "f": "valueup",
-   "fk": "지배구조",
-   "b": "자사주소각",
-   "t": "\"SK이노베이션, 인천석화 지분 매각 거래구조 및 시점 긍정적\"-IBK - 한국경제",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9DYkZPTmk5a2hEQ3gwNkh1NGpiaVFId0ZfOFVzTGFVZERQNE13OE8tZFhTSGhhV2cxLTR6VWhnY3E0ak1GQk9VSTBGWnNVajYtS2xMOVdUdjF6dw?oc=5",
-   "src": "한국경제",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 0,
-   "srcs": [
-    "한국경제"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "다른 회사 이야기"
-  },
-  {
-   "d": "2026-12-24 07:12",
-   "s": "096770.KS",
-   "nm": "SK이노베이션",
-   "f": "",
-   "fk": "",
-   "b": "",
-   "t": "\"SK이노베이션, 인천석화 지분 매각 거래구조 및 시점 긍정적\"-IBK - 한국경제",
-   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9DYkZPTmk5a2hEQ3gwNkh1NGpiaVFId0ZfOFVzTGFVZERQNE13OE8tZFhTSGhhV2cxLTR6VWhnY3E0ak1GQk9VSTBGWnNVajYtS2xMOVdUdjF6dw?oc=5",
-   "src": "한국경제",
-   "ma": true,
-   "warn": false,
-   "big": true,
-   "more": 0,
-   "srcs": [
-    "한국경제"
-   ],
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "일어난 일인지 제목으로 모름"
   },
   {
    "d": "2026-12-24 07:30",
@@ -6174,13 +6020,15 @@
    "big": false,
    "srcs": [
     "이투데이",
-    "더퍼블릭"
+    "더퍼블릭",
+    "파이낸셜포스트"
    ],
-   "more": 1,
-   "lv": 0,
-   "kind": "",
-   "step": "",
-   "lvw": "크기가 작거나 한두 곳만 씀"
+   "more": 2,
+   "lv": 2,
+   "kind": "인수·매각",
+   "step": "발표",
+   "lvw": "언론사 3곳",
+   "bd": "2027-01-02"
   },
   {
    "d": "2026-12-30 06:00",
@@ -8121,6 +7969,28 @@
    "lvw": "인수·계약·전망·규제가 아님"
   },
   {
+   "d": "2026-12-31 08:41",
+   "s": "267260.KS",
+   "nm": "HD현대일렉트릭",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "전력",
+   "t": "HD현대일렉트릭, 변압기 공급난 장기화에 증설 속도 - 데이터뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9HeVdHOGcxZ2pmMnZCY0FuWDczUG9TNlFfMmpoQzQ2cF9jREtpMGIzcV9wSFVvd3hOMFhJeXpZaE13MmVmdW0yOXY4a2lSY3NUOERuQXc5ZzJHWmVtTV81UG5DWFc?oc=5",
+   "src": "데이터뉴스",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "데이터뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
+  },
+  {
    "d": "2026-12-31 09:03",
    "s": "034730.KS",
    "nm": "SK",
@@ -8229,6 +8099,28 @@
    "kind": "",
    "step": "",
    "lvw": "의견·전망·소문"
+  },
+  {
+   "d": "2026-12-31 10:56",
+   "s": "042660.KS",
+   "nm": "한화오션",
+   "f": "old",
+   "fk": "조선·방산",
+   "b": "조선",
+   "t": "한화오션, 거제 생산 재개…새해 수주와 수익성이 변수 - 재경일보",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1zNGFxZ3hQXzJmVHdTMUl4RWpoak02RG1qRXBCYjdwVUlsa0VtX1ZqaTJuN29ZcFF3VVFGZTR5WDF5bVRkYmNrUmtXOA?oc=5",
+   "src": "재경일보",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "재경일보"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2026-12-31 11:11",
@@ -8584,6 +8476,28 @@
    "kind": "",
    "step": "",
    "lvw": "새로 따낸 계약 한 건이 아님"
+  },
+  {
+   "d": "2026-12-31 15:39",
+   "s": "068270.KS",
+   "nm": "셀트리온",
+   "f": "health",
+   "fk": "헬스케어",
+   "b": "바이오시밀러",
+   "t": "롯데바이오로직스, 송도 1공장 조기 준공·첫 수주…삼성바이오·셀트리온에 도전 - 약업닷컴",
+   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQSE5Qa2wzVlNSZ1pkaWp0NlBKSk9JYjgzUkZKanpFM0p3b3pVTl9KMnc5OFhacTVzLVdySi1KTXBDa0pkQzZpRzVhc1ZrRGY2Ujl3SVZ2T1pwMElINEFTTmdnZ2VudXVNbDlPRE1nUWN2TWgzZHozdXpkNnRucGIwMlFmaFpWam1pTy1DZU5PdjRhWFdpRVdwUGZHWU43eDlIeWptNnZ3?oc=5",
+   "src": "약업닷컴",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "약업닷컴"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "의견·전망·소문"
   },
   {
    "d": "2026-12-31 15:49",
@@ -8974,9 +8888,10 @@
    "warn": true,
    "big": false,
    "srcs": [
-    "https://beincrypto.com/nvidia-stock-worst-year-95-warning/"
+    "https://beincrypto.com/nvidia-stock-worst-year-95-warning/",
+    "https://www.tikr.com/blog/warning-for-nvidia-investors-not-a-single-analyst-has-cut-its-2028-revenue-forecast-per-cameron-dawson"
    ],
-   "more": 0,
+   "more": 1,
    "lv": 0,
    "kind": "",
    "step": "",
@@ -9025,6 +8940,28 @@
    "kind": "",
    "step": "",
    "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-01 11:38",
+   "s": "012330.KS",
+   "nm": "현대모비스",
+   "f": "robot",
+   "fk": "로봇",
+   "b": "관절 부품",
+   "t": "현대모비스는 '손', LG디스플레이는 '얼굴'… CES서 로봇 부품 수주전 - 더퍼블릭",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBHMmVtT2VWUXVhOXZaSlFuVHBhTHRpQVFoek9MbGxsOWYyY1hzYjVGM3h5SVZTZVJLSWFlMUoyXzBsaW1mQXlpZ2tTUHJBQmpMTUFiMzB6dzFoSng5eG10TnVvOFkxS1B1cXVZ0gFvQVVfeXFMTzZ1eXdzRkt4eWMwR3BETWNuX2xwZWdaRmQyNHFCOEo3NFlBaXBuQjIyNUFMakxEN1FjcXd1dWFkUnQzU05YZTI5a2lhU3lBNG93Um9EaExnOENnYjQ3cThkc0JZdkJDTW5hREJsa0ZR?oc=5",
+   "src": "더퍼블릭",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "더퍼블릭"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "새로 따낸 계약 한 건이 아님"
   },
   {
    "d": "2027-01-01 15:35",
@@ -9157,6 +9094,72 @@
    "kind": "",
    "step": "",
    "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-02 05:50",
+   "s": "AMZN",
+   "nm": "아마존 AMZN",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "자본",
+   "t": "1 Reason to Buy Amazon Stock for the New Year",
+   "u": "https://www.fool.com/investing/2027/01/01/1-reason-to-buy-amazon-stock-for-the-new-year/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2027/01/01/1-reason-to-buy-amazon-stock-for-the-new-year/"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "인수·계약·전망·규제가 아님"
+  },
+  {
+   "d": "2027-01-02 07:53",
+   "s": "NVDA",
+   "nm": "엔비디아 NVDA",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "칩 금융",
+   "t": "Prediction: Nvidia Will Cut Forward Guidance Within the First Few Months of 2027",
+   "u": "https://www.fool.com/investing/2027/01/01/prediction-nvidia-will-cut-forward-guidance-within-the-first-few-months-of-2027/?.tsrc=rss",
+   "src": "Yahoo",
+   "ma": false,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "https://www.fool.com/investing/2027/01/01/prediction-nvidia-will-cut-forward-guidance-within-the-first-few-months-of-2027/"
+   ],
+   "more": 0,
+   "lv": 2,
+   "kind": "실적 전망",
+   "step": "",
+   "lvw": "회사 실적 전망이 바뀜"
+  },
+  {
+   "d": "2027-01-02 09:04",
+   "s": "006400.KS",
+   "nm": "삼성SDI",
+   "f": "dc",
+   "fk": "데이터센터",
+   "b": "현장 발전",
+   "t": "[위클리 PICK 3] 삼성SDI 美 배터리합작사 인수부터 2026년 코스피 '43%' 하락 까지 - 오피니언뉴스",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5FZzdCbWd0aUE5THVNXzlLc0Q3akV6b1NKU19Od25hTHhmOXlFQ0psdlp0SF94N3ZTSDFnRU1sZWVHQmY4bEVkdEdBTVJIWnpsYjM4eFk3cGZZcDVqV05pVWFad0lmZjdZMWJXZTFkbjZXQQ?oc=5",
+   "src": "오피니언뉴스",
+   "ma": true,
+   "warn": false,
+   "big": false,
+   "srcs": [
+    "오피니언뉴스"
+   ],
+   "more": 0,
+   "lv": 0,
+   "kind": "",
+   "step": "",
+   "lvw": "일어난 일인지 제목으로 모름"
   }
  ]
 }
